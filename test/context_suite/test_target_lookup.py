@@ -1,7 +1,8 @@
-"""S-only handoff, source boundaries and bounded retrieval regressions."""
+﻿"""S-only handoff, source boundaries and bounded retrieval regressions."""
 from dataclasses import replace
 import json
 import unittest
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 
@@ -11,6 +12,7 @@ from backend.app.context.context_builder import build_retrieval_query
 from backend.app.context.lightrag_client import MAX_QUERY_CHARS
 from backend.app.context.shared_service import graph_view
 from backend.app.context.source_registry import SourceRegistry
+from backend.app.document_processing import target_lookup
 from backend.app.document_processing.parser.legal_structure_parser import parse_docx
 from backend.app.document_processing.target_lookup import discover_targets, load_catalog
 from backend.app.pipeline import DocumentInput, ParsedDocument
@@ -44,21 +46,23 @@ class SharedTargetLookupTests(unittest.TestCase):
     def test_one_s_has_candidate_for_one_target_and_requests_other_base(self):
         amendment = sample('case_10', '08')
         candidate_v1 = sample('case_10', '05')
-        with TestClient(create_app(settings={})) as client:
-            lookup = client.post('/api/demo/targets', files={'doc_s': (amendment.name, amendment.read_bytes())})
-            self.assertEqual(lookup.status_code, 200, lookup.text)
-            targets = {item['document_number']: item for item in lookup.json()['targets']}
-            self.assertEqual(set(targets), {'05/2011/TT-BTP', '22/2010/TT-BTP'})
-            self.assertEqual(targets['05/2011/TT-BTP']['status'], 'NEEDS_CONFIRMATION')
-            self.assertTrue(targets['05/2011/TT-BTP']['candidates'])
-            self.assertEqual(targets['22/2010/TT-BTP']['status'], 'NEEDS_V1')
-            self.assertTrue(targets['22/2010/TT-BTP']['instructions'])
-            mismatched = client.post('/api/demo/targets/verify-v1',
-                files={'doc_v1': (candidate_v1.name, candidate_v1.read_bytes())},
-                data={'document_number': '22/2010/TT-BTP'})
-            self.assertEqual(mismatched.status_code, 422)
-            self.assertEqual(mismatched.json()['detail']['code'], 'V1_IDENTITY_MISMATCH')
-            self.assertEqual(client.get('/api/demo/targets/candidates/unknown').status_code, 404)
+        fixture_catalog = load_catalog(ROOT, include_civil_corpus=False)
+        with patch('backend.shared_demo.load_catalog', return_value=fixture_catalog):
+            with TestClient(create_app(settings={})) as client:
+                lookup = client.post('/api/demo/targets', files={'doc_s': (amendment.name, amendment.read_bytes())})
+                self.assertEqual(lookup.status_code, 200, lookup.text)
+                targets = {item['document_number']: item for item in lookup.json()['targets']}
+                self.assertEqual(set(targets), {'05/2011/TT-BTP', '22/2010/TT-BTP'})
+                self.assertEqual(targets['05/2011/TT-BTP']['status'], 'NEEDS_CONFIRMATION')
+                self.assertTrue(targets['05/2011/TT-BTP']['candidates'])
+                self.assertEqual(targets['22/2010/TT-BTP']['status'], 'NEEDS_V1')
+                self.assertTrue(targets['22/2010/TT-BTP']['instructions'])
+                mismatched = client.post('/api/demo/targets/verify-v1',
+                    files={'doc_v1': (candidate_v1.name, candidate_v1.read_bytes())},
+                    data={'document_number': '22/2010/TT-BTP'})
+                self.assertEqual(mismatched.status_code, 422)
+                self.assertEqual(mismatched.json()['detail']['code'], 'V1_IDENTITY_MISMATCH')
+                self.assertEqual(client.get('/api/demo/targets/candidates/unknown').status_code, 404)
 
     def test_two_candidate_versions_never_auto_match(self):
         amendment = ROOT / 'data/raw/case_02' / SAMPLES['case_02']['s']
@@ -68,6 +72,55 @@ class SharedTargetLookupTests(unittest.TestCase):
         target, = discover_targets(parsed, [original, replace(original, digest='alternate-snapshot')])['targets']
         self.assertEqual(target['status'], 'NEEDS_CONFIRMATION')
         self.assertEqual(len(target['candidates']), 2)
+
+
+class CivilCorpusTargetLookupTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.lightrag = ROOT / 'data/legal-dataset-study/data/lightrag'
+        cls.catalog = load_catalog(ROOT)
+
+    def test_civil_corpus_loads_into_catalog(self):
+        self.assertGreater(len(self.catalog), 2600)
+
+    def test_auto_match_single_prior_v1_in_civil_corpus(self):
+        amendment = self.lightrag / '152_2024_NĐ-CP.docx'
+        if not amendment.is_file():
+            self.skipTest('Civil corpus DOCX not present')
+        with TestClient(create_app(settings={})) as client:
+            lookup = client.post('/api/demo/targets', files={'doc_s': (amendment.name, amendment.read_bytes())})
+            self.assertEqual(lookup.status_code, 200, lookup.text)
+            targets = {item['document_number']: item for item in lookup.json()['targets']}
+            self.assertIn('62/2015/NĐ-CP', targets)
+            self.assertEqual(targets['62/2015/NĐ-CP']['status'], 'AUTO_MATCH')
+            candidate, = targets['62/2015/NĐ-CP']['candidates']
+            file_resp = client.get('/api/demo/targets/candidates/' + candidate['id'])
+            self.assertEqual(file_resp.status_code, 200)
+
+    def test_multiple_candidates_require_confirmation(self):
+        amendment = self.lightrag / '85_2011_NĐ-CP.docx'
+        if not amendment.is_file():
+            self.skipTest('Civil corpus DOCX not present')
+        with TestClient(create_app(settings={})) as client:
+            lookup = client.post('/api/demo/targets', files={'doc_s': (amendment.name, amendment.read_bytes())})
+            self.assertEqual(lookup.status_code, 200, lookup.text)
+            targets = {item['document_number']: item for item in lookup.json()['targets']}
+            self.assertEqual(targets['100/2006/NĐ-CP']['status'], 'NEEDS_CONFIRMATION')
+            self.assertGreaterEqual(len(targets['100/2006/NĐ-CP']['candidates']), 2)
+
+    def test_multi_target_s_preserves_found_target_when_others_missing(self):
+        amendment = self.lightrag / '01_2017_NĐ-CP.docx'
+        if not amendment.is_file():
+            self.skipTest('Civil corpus DOCX not present')
+        with TestClient(create_app(settings={})) as client:
+            lookup = client.post('/api/demo/targets', files={'doc_s': (amendment.name, amendment.read_bytes())})
+            self.assertEqual(lookup.status_code, 200, lookup.text)
+            targets = {item['document_number']: item for item in lookup.json()['targets']}
+            self.assertIn('43/2014/NĐ-CP', targets)
+            self.assertTrue(targets['43/2014/NĐ-CP']['candidates'])
+            self.assertNotEqual(targets['43/2014/NĐ-CP']['status'], 'NEEDS_V1')
+            self.assertEqual(targets['44/2014/NĐ-CP']['status'], 'NEEDS_V1')
+            self.assertEqual(targets['47/2014/NĐ-CP']['status'], 'NEEDS_V1')
 
 
 class ContextReviewRegressionTests(unittest.TestCase):
