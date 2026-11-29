@@ -246,9 +246,8 @@ def _evaluate_target(number, instructions, matches, *, fixture, s_date, prior_am
             candidates=[entry.summary() for entry in valid_matches],
         )
 
-    # 3. Single candidate: only AUTO_MATCH when positively verified as immediately-before-S
+    # 3. Single unverified candidate -> always NEEDS_CONFIRMATION (never auto-select)
     only = valid_matches[0]
-    v1_date = parse_vn_date(only.date)
     quotes_text = ' '.join(
         f"{ins.get('quote', '')} {ins.get('scope_quote', '')}" for ins in instructions
     )
@@ -261,34 +260,20 @@ def _evaluate_target(number, instructions, matches, *, fixture, s_date, prior_am
             f'T\u00ecm th\u1ea5y 1 b\u1ea3n g\u1ed1c {number} trong kho, nh\u01b0ng S n\u00eau v\u0103n b\u1ea3n n\u00e0y \u0111\u00e3 \u0111\u01b0\u1ee3c s\u1eeda \u0111\u1ed5i, b\u1ed5 sung tr\u01b0\u1edbc \u0111\u00f3{prior_detail}. '
             'B\u1ea3n trong kho l\u00e0 b\u1ea3n g\u1ed1c (ch\u01b0a h\u1ee3p nh\u1ea5t), c\u1ea7n ng\u01b0\u1eddi d\u00f9ng x\u00e1c nh\u1eadn ho\u1eb7c b\u1ed5 sung V1 tr\u01b0\u1edbc khi \u0111\u1ed1i chi\u1ebfu.'
         )
-        status = 'NEEDS_CONFIRMATION'
     elif only.origin == 'CIVIL_CORPUS' or 'kh\u00f4ng ph\u1ea3i b\u1ea3n h\u1ee3p nh\u1ea5t' in only.version_note.casefold():
         reason = (
             f'T\u00ecm th\u1ea5y 1 b\u1ea3n g\u1ed1c {number} (ban h\u00e0nh {only.date}) trong kho VBPL (kh\u00f4ng ph\u1ea3i b\u1ea3n h\u1ee3p nh\u1ea5t); '
-            'ch\u01b0a \u0111\u1ee7 c\u0103n c\u1ee9 t\u1ef1 ch\u1ed1t \u0111\u00e2y l\u00e0 phi\u00ean b\u1ea3n ngay tr\u01b0\u1edbc S. Vui l\u00f2ng x\u00e1c nh\u1eadn ho\u1eb7c b\u1ed5 sung V1 tr\u01b0\u1edbc khi \u0111\u1ed1i chi\u1ebfu.'
+            'ch\u01b0a x\u00e1c minh \u0111\u00e2y l\u00e0 phi\u00ean b\u1ea3n ngay tr\u01b0\u1edbc S. Vui l\u00f2ng x\u00e1c nh\u1eadn ho\u1eb7c b\u1ed5 sung V1 tr\u01b0\u1edbc khi \u0111\u1ed1i chi\u1ebfu.'
         )
-        status = 'NEEDS_CONFIRMATION'
-    elif 'not a consolidated or verified immediately-before-s version' in only.version_note.casefold():
-        reason = (
-            f'T\u00ecm th\u1ea5y 1 b\u1ea3n {number} trong danh m\u1ee5c m\u1eabu nh\u01b0ng ch\u01b0a \u0111\u01b0\u1ee3c x\u00e1c minh l\u00e0 phi\u00ean b\u1ea3n ngay tr\u01b0\u1edbc S. '
-            'Vui l\u00f2ng x\u00e1c nh\u1eadn tr\u01b0\u1edbc khi \u0111\u1ed1i chi\u1ebfu.'
-        )
-        status = 'NEEDS_CONFIRMATION'
-    elif only.origin == 'MANIFEST' and s_date and v1_date and v1_date <= s_date:
-        reason = (
-            f'Kh\u1edbp b\u1ea3n {number} \u0111\u00e3 ki\u1ec3m ch\u1ee9ng trong danh m\u1ee5c m\u1eabu (ban h\u00e0nh {only.date}, tr\u01b0\u1edbc S {s_date.strftime("%d/%m/%Y")}).'
-        )
-        status = 'AUTO_MATCH'
     else:
         reason = (
-            f'T\u00ecm th\u1ea5y 1 b\u1ea3n {number} trong kho nh\u01b0ng thi\u1ebfu c\u0103n c\u1ee9 x\u00e1c minh phi\u00ean b\u1ea3n ngay tr\u01b0\u1edbc S. '
+            f'T\u00ecm th\u1ea5y 1 \u1ee9ng vi\u00ean {number} trong kho nh\u01b0ng ch\u01b0a \u0111\u01b0\u1ee3c x\u00e1c minh l\u00e0 phi\u00ean b\u1ea3n ngay tr\u01b0\u1edbc S. '
             'Vui l\u00f2ng x\u00e1c nh\u1eadn \u1ee9ng vi\u00ean n\u00e0y tr\u01b0\u1edbc khi \u0111\u1ed1i chi\u1ebfu.'
         )
-        status = 'NEEDS_CONFIRMATION'
 
     return dict(
         document_number=number,
-        status=status,
+        status='NEEDS_CONFIRMATION',
         selection_reason=reason,
         instructions=instructions,
         candidates=[only.summary()],

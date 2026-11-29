@@ -73,6 +73,22 @@ class SharedTargetLookupTests(unittest.TestCase):
         self.assertEqual(target['status'], 'NEEDS_CONFIRMATION')
         self.assertEqual(len(target['candidates']), 2)
 
+    def test_single_unverified_candidate_requires_confirmation(self):
+        amendment = ROOT / 'data/raw/case_02' / SAMPLES['case_02']['s']
+        parsed = ParsedDocument(DocumentInput('s', 'AMENDMENT', amendment.name, amendment),
+                                parse_docx(amendment, document_id='s'), 'DOCX')
+        original, = [candidate for candidate in load_catalog(ROOT) if candidate.number == '22/2019/TT-NHNN']
+        unverified_manifest = replace(
+            original,
+            digest='unverified-manifest-digest',
+            date='2019-01-01',
+            origin='MANIFEST',
+            version_note='Ban hanh truoc S nhung chua xac minh phien ban.',
+        )
+        target, = discover_targets(parsed, [unverified_manifest])['targets']
+        self.assertEqual(target['status'], 'NEEDS_CONFIRMATION')
+        self.assertEqual(len(target['candidates']), 1)
+
 
 class CivilCorpusTargetLookupTests(unittest.TestCase):
     @classmethod
