@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import unicodedata
 
-from .amendment_linker import base_document_numbers, iter_directives, target_hint
+from .amendment_linker import analyze_target_hint, base_document_numbers, iter_directives
 from .document_number import identify_document_number, normalize_document_number
 
 # The repository's previously exercised pair. These digests identify the exact
@@ -193,44 +193,42 @@ def load_catalog(root, *, include_civil_corpus=True):
     return list(deduped.values())
 
 
-def _evaluate_target(number, instructions, matches, *, fixture, s_date):
+def _evaluate_target(number, instructions, matches, *, fixture, s_date, prior_amendment_numbers=()):
     if not matches:
         return dict(
             document_number=number,
             status='NEEDS_V1',
-            selection_reason=f'Kho dân sự chưa có file của văn bản {number}. Cần tải lên bản V1 có số hiệu {number} để đối chiếu.',
+            selection_reason=f'Kho d\u00e2n s\u1ef1 ch\u01b0a c\u00f3 file c\u1ee7a v\u0103n b\u1ea3n {number}. C\u1ea7n t\u1ea3i l\u00ean b\u1ea3n V1 c\u00f3 s\u1ed1 hi\u1ec7u {number} \u0111\u1ec3 \u0111\u1ed1i chi\u1ebfu.',
             instructions=instructions,
             candidates=[],
         )
 
     # Filter out candidates issued strictly after S's issuance date
     valid_matches = []
-    excluded_after_s = []
     for entry in matches:
         v1_date = parse_vn_date(entry.date)
         if s_date and v1_date and v1_date > s_date:
-            excluded_after_s.append(entry)
-        else:
-            valid_matches.append(entry)
+            continue
+        valid_matches.append(entry)
 
     if not valid_matches:
         return dict(
             document_number=number,
             status='NEEDS_V1',
             selection_reason=(
-                f'Các bản {number} trong kho đều ban hành sau ngày {s_date.strftime("%d/%m/%Y")} của S, '
-                f'không thể dùng làm phiên bản V1 trước sửa đổi. Cần bổ sung bản V1 ban hành trước S.'
+                f'C\u00e1c b\u1ea3n {number} trong kho \u0111\u1ec1u ban h\u00e0nh sau ng\u00e0y {s_date.strftime("%d/%m/%Y")} c\u1ee7a S, '
+                f'kh\u00f4ng th\u1ec3 d\u00f9ng l\u00e0m phi\u00ean b\u1ea3n V1 tr\u01b0\u1edbc s\u1eeda \u0111\u1ed5i. C\u1ea7n b\u1ed5 sung b\u1ea3n V1 ban h\u00e0nh tr\u01b0\u1edbc S.'
             ),
             instructions=instructions,
             candidates=[],
         )
 
-    # 1. Verified demo fixture
+    # 1. Verified demo fixture (e.g. case_02)
     if fixture and number == DEMO_NUMBER and len(valid_matches) == 1 and valid_matches[0].digest == DEMO_BASE:
         return dict(
             document_number=number,
             status='AUTO_MATCH',
-            selection_reason='Khớp chính xác bản V1 mẫu đã kiểm chứng theo checksum.',
+            selection_reason='Kh\u1edbp ch\u00ednh x\u00e1c b\u1ea3n V1 m\u1eabu \u0111\u00e3 ki\u1ec3m ch\u1ee9ng theo checksum.',
             instructions=instructions,
             candidates=[valid_matches[0].summary()],
         )
@@ -241,41 +239,50 @@ def _evaluate_target(number, instructions, matches, *, fixture, s_date):
             document_number=number,
             status='NEEDS_CONFIRMATION',
             selection_reason=(
-                f'Tìm thấy {len(valid_matches)} ứng viên mang số hiệu {number} trong kho. '
-                'Cần người dùng xác nhận đúng cơ quan ban hành / phiên bản trước sửa đổi.'
+                f'T\u00ecm th\u1ea5y {len(valid_matches)} \u1ee9ng vi\u00ean mang s\u1ed1 hi\u1ec7u {number} trong kho. '
+                'C\u1ea7n ng\u01b0\u1eddi d\u00f9ng x\u00e1c nh\u1eadn \u0111\u00fang c\u01a1 quan ban h\u00e0nh / phi\u00ean b\u1ea3n tr\u01b0\u1edbc s\u1eeda \u0111\u1ed5i.'
             ),
             instructions=instructions,
             candidates=[entry.summary() for entry in valid_matches],
         )
 
-    # 3. Single candidate: verify version basis before S
+    # 3. Single candidate: only AUTO_MATCH when positively verified as immediately-before-S
     only = valid_matches[0]
     v1_date = parse_vn_date(only.date)
-    quotes_text = ' '.join(ins.get('quote', '') for ins in instructions)
-    has_prior_amendment = bool(_PRIOR_AMENDMENT_HINT.search(quotes_text))
+    quotes_text = ' '.join(
+        f"{ins.get('quote', '')} {ins.get('scope_quote', '')}" for ins in instructions
+    )
+    has_prior_amendment = bool(prior_amendment_numbers) or bool(_PRIOR_AMENDMENT_HINT.search(quotes_text))
+    prior_label = ', '.join(prior_amendment_numbers)
 
     if has_prior_amendment:
+        prior_detail = f' theo {prior_label}' if prior_label else ''
         reason = (
-            f'Tìm thấy 1 bản gốc {number} trong kho, nhưng chỉ dẫn của S cho thấy văn bản này đã qua sửa đổi, '
-            'bổ sung trước đó. Cần xác nhận bản gốc này có đủ căn cứ làm V1 hay cần bản hợp nhất.'
+            f'T\u00ecm th\u1ea5y 1 b\u1ea3n g\u1ed1c {number} trong kho, nh\u01b0ng S n\u00eau v\u0103n b\u1ea3n n\u00e0y \u0111\u00e3 \u0111\u01b0\u1ee3c s\u1eeda \u0111\u1ed5i, b\u1ed5 sung tr\u01b0\u1edbc \u0111\u00f3{prior_detail}. '
+            'B\u1ea3n trong kho l\u00e0 b\u1ea3n g\u1ed1c (ch\u01b0a h\u1ee3p nh\u1ea5t), c\u1ea7n ng\u01b0\u1eddi d\u00f9ng x\u00e1c nh\u1eadn ho\u1eb7c b\u1ed5 sung V1 tr\u01b0\u1edbc khi \u0111\u1ed1i chi\u1ebfu.'
+        )
+        status = 'NEEDS_CONFIRMATION'
+    elif only.origin == 'CIVIL_CORPUS' or 'kh\u00f4ng ph\u1ea3i b\u1ea3n h\u1ee3p nh\u1ea5t' in only.version_note.casefold():
+        reason = (
+            f'T\u00ecm th\u1ea5y 1 b\u1ea3n g\u1ed1c {number} (ban h\u00e0nh {only.date}) trong kho VBPL (kh\u00f4ng ph\u1ea3i b\u1ea3n h\u1ee3p nh\u1ea5t); '
+            'ch\u01b0a \u0111\u1ee7 c\u0103n c\u1ee9 t\u1ef1 ch\u1ed1t \u0111\u00e2y l\u00e0 phi\u00ean b\u1ea3n ngay tr\u01b0\u1edbc S. Vui l\u00f2ng x\u00e1c nh\u1eadn ho\u1eb7c b\u1ed5 sung V1 tr\u01b0\u1edbc khi \u0111\u1ed1i chi\u1ebfu.'
         )
         status = 'NEEDS_CONFIRMATION'
     elif 'not a consolidated or verified immediately-before-s version' in only.version_note.casefold():
         reason = (
-            f'Tìm thấy 1 bản {number} trong danh mục mẫu nhưng chưa được xác minh là phiên bản ngay trước S. '
-            'Vui lòng xác nhận trước khi đối chiếu.'
+            f'T\u00ecm th\u1ea5y 1 b\u1ea3n {number} trong danh m\u1ee5c m\u1eabu nh\u01b0ng ch\u01b0a \u0111\u01b0\u1ee3c x\u00e1c minh l\u00e0 phi\u00ean b\u1ea3n ngay tr\u01b0\u1edbc S. '
+            'Vui l\u00f2ng x\u00e1c nh\u1eadn tr\u01b0\u1edbc khi \u0111\u1ed1i chi\u1ebfu.'
         )
         status = 'NEEDS_CONFIRMATION'
-    elif s_date and v1_date and v1_date <= s_date:
+    elif only.origin == 'MANIFEST' and s_date and v1_date and v1_date <= s_date:
         reason = (
-            f'Tìm thấy duy nhất 1 bản {number} (ban hành {only.date}) có thời điểm trước văn bản sửa đổi S '
-            f'(ban hành {s_date.strftime("%d/%m/%Y")}) và không ghi nhận sửa đổi trung gian trong chỉ dẫn.'
+            f'Kh\u1edbp b\u1ea3n {number} \u0111\u00e3 ki\u1ec3m ch\u1ee9ng trong danh m\u1ee5c m\u1eabu (ban h\u00e0nh {only.date}, tr\u01b0\u1edbc S {s_date.strftime("%d/%m/%Y")}).'
         )
         status = 'AUTO_MATCH'
     else:
         reason = (
-            f'Tìm thấy 1 bản {number} trong kho nhưng thiếu đủ căn cứ ngày ban hành giữa S và V1 để tự chốt phiên bản. '
-            'Vui lòng xác nhận ứng viên này.'
+            f'T\u00ecm th\u1ea5y 1 b\u1ea3n {number} trong kho nh\u01b0ng thi\u1ebfu c\u0103n c\u1ee9 x\u00e1c minh phi\u00ean b\u1ea3n ngay tr\u01b0\u1edbc S. '
+            'Vui l\u00f2ng x\u00e1c nh\u1eadn \u1ee9ng vi\u00ean n\u00e0y tr\u01b0\u1edbc khi \u0111\u1ed1i chi\u1ebfu.'
         )
         status = 'NEEDS_CONFIRMATION'
 
@@ -296,19 +303,62 @@ def discover_targets(parsed, catalog):
     s_date_iso = extract_document_date(parsed.tree['source_blocks'])
     s_date = parse_vn_date(s_date_iso)
 
-    groups, unresolved = {}, []
+    blocks_by_text = {}
+    for b in parsed.tree['source_blocks']:
+        raw = b.get('text', '')
+        stripped = re.sub(r'^\s*\u0110i\u1ec1u\s+\d+[a-z\u0111]?\s*[.:]\s*', '', raw, flags=re.I)
+        stripped = re.sub(r'^\s*\d+\s*\.\s*', '', stripped).strip()
+        if stripped and stripped not in blocks_by_text:
+            blocks_by_text[stripped] = b
+
+    groups, prior_by_target, unresolved = {}, {}, []
     for block, text, scope, _ in iter_directives(parsed.tree['source_blocks']):
-        codes, names = target_hint(text, scope)
+        codes, names, prior_codes, used_scope = analyze_target_hint(text, scope)
         source = dict(document_id='s', source_refs=[block['source_ref']], quote=block['text'])
+        if used_scope and scope:
+            scope_block = blocks_by_text.get(scope)
+            if scope_block:
+                source['scope_ref'] = scope_block['source_ref']
+                source['scope_quote'] = scope_block['text']
+            else:
+                source['scope_quote'] = scope
+        if prior_codes:
+            source['prior_amendment_numbers'] = prior_codes
         if len(codes) != 1:
-            unresolved.append(dict(instruction=source, mentioned_numbers=codes, mentioned_names=names,
-                                   reason='AMBIGUOUS_TARGET' if len(codes) > 1 else 'TARGET_NUMBER_UNKNOWN'))
+            if len(codes) > 1:
+                detail_reason = (
+                    f"Ch\u1ec9 d\u1eabn n\u00eau \u0111\u1ed3ng th\u1eddi {len(codes)} s\u1ed1 hi\u1ec7u v\u0103n b\u1ea3n ({', '.join(codes)}) "
+                    "m\u00e0 kh\u00f4ng t\u00e1ch b\u1ea1ch r\u00f5 v\u0103n b\u1ea3n \u0111\u00edch v\u00e0 v\u0103n b\u1ea3n s\u1eeda \u0111\u1ed5i trung gian; gi\u1eef tr\u1ea1ng th\u00e1i m\u01a1 h\u1ed3 \u0111\u1ec3 ki\u1ec3m tra th\u1ee7 c\u00f4ng."
+                )
+                reason_code = 'AMBIGUOUS_TARGET'
+            else:
+                detail_reason = 'Ch\u01b0a x\u00e1c \u0111\u1ecbnh \u0111\u01b0\u1ee3c s\u1ed1 hi\u1ec7u v\u0103n b\u1ea3n \u0111\u00edch trong ch\u1ec9 d\u1eabn ho\u1eb7c c\u00e2u d\u1eabn.'
+                reason_code = 'TARGET_NUMBER_UNKNOWN'
+            unresolved.append(dict(
+                instruction=source,
+                mentioned_numbers=codes,
+                mentioned_names=names,
+                reason=reason_code,
+                detail_reason=detail_reason,
+            ))
             continue
         number = codes[0]
         groups.setdefault(number, []).append(source)
+        if prior_codes:
+            bucket = prior_by_target.setdefault(number, [])
+            for p_code in prior_codes:
+                if p_code not in bucket:
+                    bucket.append(p_code)
 
     targets = [
-        _evaluate_target(number, instructions, by_number.get(number, []), fixture=fixture, s_date=s_date)
+        _evaluate_target(
+            number,
+            instructions,
+            by_number.get(number, []),
+            fixture=fixture,
+            s_date=s_date,
+            prior_amendment_numbers=prior_by_target.get(number, []),
+        )
         for number, instructions in groups.items()
     ]
     return dict(

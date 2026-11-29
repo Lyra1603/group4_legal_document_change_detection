@@ -83,17 +83,25 @@ class CivilCorpusTargetLookupTests(unittest.TestCase):
     def test_civil_corpus_loads_into_catalog(self):
         self.assertGreater(len(self.catalog), 2600)
 
-    def test_auto_match_single_prior_v1_in_civil_corpus(self):
-        amendment = self.lightrag / '152_2024_NĐ-CP.docx'
+    def test_prior_amended_target_requires_confirmation_and_links_18_directives(self):
+        amendment = self.lightrag / '152_2024_N\u0110-CP.docx'
         if not amendment.is_file():
             self.skipTest('Civil corpus DOCX not present')
         with TestClient(create_app(settings={})) as client:
             lookup = client.post('/api/demo/targets', files={'doc_s': (amendment.name, amendment.read_bytes())})
             self.assertEqual(lookup.status_code, 200, lookup.text)
-            targets = {item['document_number']: item for item in lookup.json()['targets']}
-            self.assertIn('62/2015/NĐ-CP', targets)
-            self.assertEqual(targets['62/2015/NĐ-CP']['status'], 'AUTO_MATCH')
-            candidate, = targets['62/2015/NĐ-CP']['candidates']
+            payload = lookup.json()
+            targets = {item['document_number']: item for item in payload['targets']}
+            self.assertIn('62/2015/N\u0110-CP', targets)
+            target = targets['62/2015/N\u0110-CP']
+            self.assertEqual(target['status'], 'NEEDS_CONFIRMATION')
+            self.assertIn('33/2020/N\u0110-CP', target['selection_reason'])
+            self.assertEqual(len(target['instructions']), 18)
+            self.assertTrue(any(ins.get('scope_ref') == 'block:13' for ins in target['instructions']))
+            self.assertEqual(len(payload['unresolved']), 1)
+            self.assertEqual(payload['unresolved'][0]['reason'], 'AMBIGUOUS_TARGET')
+            self.assertEqual(payload['unresolved'][0]['mentioned_numbers'], ['17/2013/N\u0110-CP', '204/2004/N\u0110-CP'])
+            candidate, = target['candidates']
             file_resp = client.get('/api/demo/targets/candidates/' + candidate['id'])
             self.assertEqual(file_resp.status_code, 200)
 
