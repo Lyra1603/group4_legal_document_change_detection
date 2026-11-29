@@ -345,18 +345,23 @@ function renderTargets() {
         selectTargetAction('Dùng phiên bản này',()=>runRequest(signal=>compareTarget(target,candidate,null,signal))));
       card.append(row);
     }
-    const upload = node('input');
-    upload.type = 'file';
-    upload.accept = '.docx,.pdf';
-    upload.dataset.lookupAction = '';
-    upload.setAttribute('aria-label',`Bổ sung V1 cho ${target.document_number}`);
-    upload.addEventListener('change',()=>{
-      const file = upload.files[0];
-      if (file) runRequest(signal=>compareTarget(target,null,file,signal));
-    });
-    const uploadLabel = node('label','Bổ sung V1 cho đích này ');
-    uploadLabel.append(upload);
-    card.append(uploadLabel);
+    if (target.status === 'NEEDS_V1' || target.status === 'NEEDS_CONFIRMATION') {
+      const upload = node('input');
+      upload.type = 'file';
+      upload.accept = '.docx,.pdf';
+      upload.dataset.lookupAction = '';
+      upload.setAttribute('aria-label',`Bổ sung V1 cho ${target.document_number}`);
+      upload.addEventListener('change',()=>{
+        const file = upload.files[0];
+        if (file) runRequest(signal=>compareTarget(target,null,file,signal));
+      });
+      const label = target.status === 'NEEDS_V1'
+        ? `Bổ sung V1 cho ${target.document_number}`
+        : `Nộp V1 khác cho ${target.document_number}`;
+      const uploadLabel = node('label',label,'secondary file-button');
+      uploadLabel.append(upload);
+      card.append(uploadLabel);
+    }
     panel.append(card);
   }
   if (state.lookup.unresolved.length) {

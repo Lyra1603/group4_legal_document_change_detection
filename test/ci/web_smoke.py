@@ -40,7 +40,7 @@ def dot_number(value):
     return f'{value:,}'.replace(',', '.')
 
 
-def check(page, base, graph):
+def check(page, base, graph, evidence_dir):
     path = page.get_by_role('region', name='Đồ thị quan hệ văn bản pháp luật')
     canvas = path.locator('.graph-overview-canvas')
     begin = monotonic()
@@ -85,8 +85,39 @@ def check(page, base, graph):
     page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
     expect(page.get_by_role('heading', name='Báo cáo đối chiếu')).to_be_visible()
     expect(page.locator('#report-items')).to_contain_text('Khoản 5 Điều 16')
+    expect(page.locator('#report-items')).to_contain_text('V1 · Nội dung trước sửa đổi')
+    expect(page.locator('#report-items')).to_contain_text('Phân tích ý nghĩa')
+    expect(page.locator('#report-items')).to_contain_text('Phân loại & mức tác động')
+    expect(page.locator('#report-items')).to_contain_text('Bằng chứng nhận định')
+    expect(page.locator('#report-issues')).to_contain_text('LOCAL_BASELINE_ONLY')
+    expect(page.locator('#target-lookup label.file-button')).to_have_count(0)
+    page.locator('#report-items .semantic-change details').first.click()
+    page.locator('#report-items article.result-card > details').click()
+    page.locator('#results').screenshot(path=evidence_dir / 'tuananh-s-case02-report.png')
+
+    amendment = Path(__file__).resolve().parents[2] / 'data/raw/case_10/08_2014_TT-BTP.docx'
+    page.locator('#s-file').set_input_files(amendment)
+    page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
+    targets = page.locator('#target-lookup')
+    first, missing = targets.locator('.result-card').nth(0), targets.locator('.result-card').nth(1)
+    expect(first).to_contain_text('05/2011/TT-BTP')
+    expect(first).to_contain_text('Có bản ứng viên. Hãy xác nhận đúng phiên bản trước khi đối chiếu.')
+    expect(first.get_by_role('button', name='Dùng phiên bản này')).to_be_visible()
+    expect(first.locator('label.file-button')).to_contain_text('Nộp V1 khác cho 05/2011/TT-BTP')
+    expect(missing).to_contain_text('22/2010/TT-BTP')
+    expect(missing.locator('label.file-button')).to_contain_text('Bổ sung V1 cho 22/2010/TT-BTP')
+    page.locator('#target-lookup').screenshot(path=evidence_dir / 'tuananh-s-case10-v1-actions.png')
+
+    first.get_by_role('button', name='Dùng phiên bản này').click()
+    expect(page.get_by_role('heading', name='Báo cáo đối chiếu')).to_be_visible()
+    expect(page.locator('#report-items')).to_contain_text('Điều 2 / khoản 2')
+    expect(first).to_contain_text('Đã có báo cáo')
+    expect(missing).to_contain_text('Kho chưa có V1 cho đích này. Hãy bổ sung file nếu có.')
     return dict(nodes=nodes, edges=edges, first_paint_ms=painted_ms,
-                sample_s='case_02', verified_source='dataset:56666 · block:22')
+                sample_s='case_02', verified_source='dataset:56666 · block:22',
+                multi_target_s='case_10', retained_target='05/2011/TT-BTP',
+                missing_v1_target='22/2010/TT-BTP',
+                screenshots=['tuananh-s-case02-report.png','tuananh-s-case10-v1-actions.png'])
 
 
 def main():
@@ -104,7 +135,7 @@ def main():
         page_errors = []
         page.on('pageerror', lambda error: page_errors.append(str(error)))
         try:
-            result = check(page, base, graph)
+            result = check(page, base, graph, args.output_dir)
             if page_errors:
                 raise AssertionError(page_errors)
         except Exception:

@@ -105,4 +105,5 @@ Trước khi gộp đoạn, cả Qwen và GPT-OSS 20B qua Groq Free đều gặp
 
 - case_02 tự nạp bản V1 đã ghim theo checksum và chạy đối chiếu.
 - case_10 nhận diện hai đích. 05/2011/TT-BTP có bản ứng viên cần xác nhận. 22/2010/TT-BTP yêu cầu bổ sung V1. Kết quả cho đích có nguồn được giữ khi đích kia còn thiếu.
+- Browser smoke kiểm tra riêng thao tác theo từng đích và lưu ảnh báo cáo case_02 ([bản trước/sau, diễn giải, mức độ và bằng chứng](../data/demo-results/web-demo-s-case02-report.png)) cùng lựa chọn ứng viên/bổ sung V1 case_10 ([trạng thái từng đích](../data/demo-results/web-demo-s-case10-target-actions.png)). Semantic/Scorer trong lượt demo vẫn là baseline cục bộ; không xác nhận ngữ nghĩa hoặc hiệu lực pháp lý.
 - Với khoản dài, câu truy xuất dùng các đoạn sát vị trí thay đổi. Bước Semantic vẫn nhận Text Diff đầy đủ. Đồ thị ẩn nút/cạnh thiếu nguồn và ghi số lượng hoặc lý do trong phần kiểm tra nguồn.
