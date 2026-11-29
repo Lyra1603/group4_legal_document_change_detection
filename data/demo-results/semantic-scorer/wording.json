@@ -1,0 +1,198 @@
+{
+  "comparison_id": "55d1a326-db50-4650-afbe-1482dafa1f01",
+  "base_document": {
+    "document_id": "v1",
+    "role": "BASE",
+    "filename": "synthetic-v1.docx"
+  },
+  "amendment_document": {
+    "document_id": "s",
+    "role": "AMENDMENT",
+    "filename": "synthetic-s.docx"
+  },
+  "reference_documents": [],
+  "status": "PARTIAL",
+  "results": [
+    {
+      "amendment": {
+        "amendment_id": "s:amendment_1",
+        "operation": "AMEND",
+        "instruction": {
+          "document_id": "s",
+          "source_refs": [
+            "block:2"
+          ],
+          "quote": "Sửa đổi khoản 1 Điều 2 như sau:"
+        },
+        "target_document": "v1",
+        "target_locator": "Điều 2 / khoản 1",
+        "target_unit_ids": [
+          "v1:n3"
+        ],
+        "applicability": "APPLIES",
+        "before_text": "1. Bên nhận tài sản phải nộp hồ sơ chậm nhất vào ngày 15.",
+        "after_text": "1. Bên nhận tài sản phải nộp hồ sơ không muộn hơn ngày 15.",
+        "after_basis": "QUOTED",
+        "evidence": [
+          {
+            "document_id": "s",
+            "source_refs": [
+              "block:2"
+            ],
+            "quote": "Sửa đổi khoản 1 Điều 2 như sau:"
+          },
+          {
+            "document_id": "s",
+            "source_refs": [
+              "block:3"
+            ],
+            "quote": "1. Bên nhận tài sản phải nộp hồ sơ không muộn hơn ngày 15."
+          },
+          {
+            "document_id": "v1",
+            "source_refs": [
+              "block:3"
+            ],
+            "quote": "1. Bên nhận tài sản phải nộp hồ sơ chậm nhất vào ngày 15."
+          }
+        ],
+        "effect_info": [],
+        "context": {
+          "general_context": "",
+          "evidence": [],
+          "references": []
+        },
+        "needs_review": true,
+        "review_reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      "text_diff": {
+        "amendment_id": "s:amendment_1",
+        "changes": [
+          {
+            "type": "REPLACE",
+            "old_text": "c",
+            "new_text": "k",
+            "old_start": 35,
+            "old_end": 36,
+            "new_start": 35,
+            "new_end": 36
+          },
+          {
+            "type": "REPLACE",
+            "old_text": "ậ",
+            "new_text": "ông ",
+            "old_start": 37,
+            "old_end": 38,
+            "new_start": 37,
+            "new_end": 41
+          },
+          {
+            "type": "INSERT",
+            "old_text": "",
+            "new_text": "uộn",
+            "old_start": 39,
+            "old_end": 39,
+            "new_start": 42,
+            "new_end": 45
+          },
+          {
+            "type": "INSERT",
+            "old_text": "",
+            "new_text": "hơ",
+            "old_start": 40,
+            "old_end": 40,
+            "new_start": 46,
+            "new_end": 48
+          },
+          {
+            "type": "DELETE",
+            "old_text": "hất vào",
+            "new_text": "",
+            "old_start": 41,
+            "old_end": 48,
+            "new_start": 49,
+            "new_end": 49
+          }
+        ]
+      },
+      "semantic_diff": {
+        "amendment_id": "s:amendment_1",
+        "changes": [
+          {
+            "change_id": "s:amendment_1:change_1",
+            "is_meaningful_change": false,
+            "diff_details": "Đổi cách diễn đạt thời hạn tương đương; phần còn lại giữ nguyên.",
+            "aspects": [],
+            "evidence": [
+              {
+                "document_id": "s",
+                "source_refs": [
+                  "block:2"
+                ],
+                "quote": "Sửa đổi khoản 1 Điều 2 như sau:"
+              },
+              {
+                "document_id": "s",
+                "source_refs": [
+                  "block:3"
+                ],
+                "quote": "1. Bên nhận tài sản phải nộp hồ sơ không muộn hơn ngày 15."
+              },
+              {
+                "document_id": "v1",
+                "source_refs": [
+                  "block:3"
+                ],
+                "quote": "1. Bên nhận tài sản phải nộp hồ sơ chậm nhất vào ngày 15."
+              }
+            ],
+            "old_quote": "1. Bên nhận tài sản phải nộp hồ sơ chậm nhất vào ngày 15.",
+            "new_quote": "1. Bên nhận tài sản phải nộp hồ sơ không muộn hơn ngày 15.",
+            "needs_review": true,
+            "review_reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+          }
+        ],
+        "needs_review": true,
+        "review_reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      "scoring": [
+        {
+          "change_id": "s:amendment_1:change_1",
+          "category": "WORDING_ONLY",
+          "significance": "LOW",
+          "is_critical": false,
+          "reason": "Chỉ đổi cách diễn đạt, giữ nguyên nghĩa.",
+          "needs_review": true,
+          "review_reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "stage": "linker",
+      "code": "CONTEXT_NOT_CONFIRMED",
+      "message": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "amendment_id": "s:amendment_1"
+    },
+    {
+      "stage": "context",
+      "code": "LIGHTRAG_DISABLED",
+      "message": "LightRAG chưa bật; đang dùng nguồn cục bộ, không giả lập retrieval.",
+      "amendment_id": null
+    },
+    {
+      "stage": "semantic",
+      "code": "LOCAL_BASELINE_ONLY",
+      "message": "Demo quy tắc cục bộ; model chưa chọn, không tự xác nhận ngữ cảnh hoặc mức tác động.",
+      "amendment_id": null
+    },
+    {
+      "stage": "context",
+      "code": "REAL_SERVICE_CONFIGURATION_REQUIRED",
+      "message": "LightRAG chưa xác minh được; xem trạng thái Context.",
+      "amendment_id": null
+    }
+  ],
+  "errors": []
+}

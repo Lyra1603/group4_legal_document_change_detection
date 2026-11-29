@@ -1,6 +1,6 @@
 # Yêu cầu bàn giao từ Thọ và đầu ra phân tích của Ngọc Anh
 
-> Đây là tài liệu đề xuất ngày 07/11/2026. Xem [báo cáo bàn giao hiện tại](ngocanh-civil-review.md) để biết kết quả, phạm vi và các xác nhận còn chờ.
+> Đây là tài liệu đề xuất ngày 07/11/2026. Xem [báo cáo bàn giao hiện tại](ngocanh-semantic-scorer-week.md) để xem kết quả tuần 29/11/2026 và các bước bàn giao còn chờ.
 
 Ngày cập nhật: 07/11/2026.
 
@@ -211,7 +211,7 @@ review_reason   Các lý do cần kiểm tra tổng hợp
 
 Chưa hoàn tất: phân tích tổng quát tám nhóm, nhiều SemanticChange độc lập, tự chấm MEDIUM/CRITICAL, phương pháp ngữ nghĩa thứ hai và tích hợp trên dữ liệu thật. Adapter không tự đọc file, tìm đích hoặc xác minh hiệu lực.
 
-Bộ kiểm thử mô tả ở đây dùng dữ liệu synthetic để kiểm tra hành vi phần mềm. Xem [báo cáo bàn giao hiện tại](ngocanh-civil-review.md) để biết kết quả chạy trên dữ liệu thật.
+Bộ kiểm thử mô tả ở đây dùng dữ liệu synthetic để kiểm tra hành vi phần mềm. Xem [báo cáo bàn giao hiện tại](ngocanh-semantic-scorer-week.md) để xem các ca tổng hợp đã chạy qua API.
 
 ## 7. Checklist nhận và bàn giao
 

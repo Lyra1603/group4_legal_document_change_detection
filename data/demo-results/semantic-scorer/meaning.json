@@ -1,0 +1,292 @@
+{
+  "comparison_id": "747a9e24-e798-45ff-9daa-96c2592121f0",
+  "base_document": {
+    "document_id": "v1",
+    "role": "BASE",
+    "filename": "synthetic-v1.docx"
+  },
+  "amendment_document": {
+    "document_id": "s",
+    "role": "AMENDMENT",
+    "filename": "synthetic-s.docx"
+  },
+  "reference_documents": [],
+  "status": "PARTIAL",
+  "results": [
+    {
+      "amendment": {
+        "amendment_id": "s:amendment_1",
+        "operation": "AMEND",
+        "instruction": {
+          "document_id": "s",
+          "source_refs": [
+            "block:2"
+          ],
+          "quote": "Sửa đổi khoản 1 Điều 2 như sau:"
+        },
+        "target_document": "v1",
+        "target_locator": "Điều 2 / khoản 1",
+        "target_unit_ids": [
+          "v1:n3"
+        ],
+        "applicability": "APPLIES",
+        "before_text": "1. Bên giao tài sản phải thông báo trong thời hạn 30 ngày.",
+        "after_text": "1. Bên nhận tài sản có thể thông báo trong thời hạn 15 ngày.",
+        "after_basis": "QUOTED",
+        "evidence": [
+          {
+            "document_id": "s",
+            "source_refs": [
+              "block:2"
+            ],
+            "quote": "Sửa đổi khoản 1 Điều 2 như sau:"
+          },
+          {
+            "document_id": "s",
+            "source_refs": [
+              "block:3"
+            ],
+            "quote": "1. Bên nhận tài sản có thể thông báo trong thời hạn 15 ngày."
+          },
+          {
+            "document_id": "v1",
+            "source_refs": [
+              "block:3"
+            ],
+            "quote": "1. Bên giao tài sản phải thông báo trong thời hạn 30 ngày."
+          }
+        ],
+        "effect_info": [],
+        "context": {
+          "general_context": "",
+          "evidence": [],
+          "references": []
+        },
+        "needs_review": true,
+        "review_reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      "text_diff": {
+        "amendment_id": "s:amendment_1",
+        "changes": [
+          {
+            "type": "REPLACE",
+            "old_text": "giao",
+            "new_text": "nhận",
+            "old_start": 7,
+            "old_end": 11,
+            "new_start": 7,
+            "new_end": 11
+          },
+          {
+            "type": "REPLACE",
+            "old_text": "p",
+            "new_text": "có t",
+            "old_start": 20,
+            "old_end": 21,
+            "new_start": 20,
+            "new_end": 24
+          },
+          {
+            "type": "REPLACE",
+            "old_text": "ải",
+            "new_text": "ể",
+            "old_start": 22,
+            "old_end": 24,
+            "new_start": 25,
+            "new_end": 26
+          },
+          {
+            "type": "REPLACE",
+            "old_text": "30",
+            "new_text": "15",
+            "old_start": 50,
+            "old_end": 52,
+            "new_start": 52,
+            "new_end": 54
+          }
+        ]
+      },
+      "semantic_diff": {
+        "amendment_id": "s:amendment_1",
+        "changes": [
+          {
+            "change_id": "s:amendment_1:change_1",
+            "is_meaningful_change": true,
+            "diff_details": "Đổi chủ thể thực hiện từ “Bên giao tài sản” sang “Bên nhận tài sản”. Đổi cách quy định hành vi từ “phải” sang “có thể”. Thay thời hạn 30 ngày thành 15 ngày.",
+            "aspects": [
+              {
+                "aspect_id": "s:amendment_1:aspect_1",
+                "field_group": "SUBJECT_OBJECT",
+                "old_value": "Bên giao tài sản",
+                "new_value": "Bên nhận tài sản",
+                "interpretation": "Đổi chủ thể thực hiện từ “Bên giao tài sản” sang “Bên nhận tài sản”.",
+                "evidence": [
+                  {
+                    "document_id": "s",
+                    "source_refs": [
+                      "block:2"
+                    ],
+                    "quote": "Sửa đổi khoản 1 Điều 2 như sau:"
+                  },
+                  {
+                    "document_id": "s",
+                    "source_refs": [
+                      "block:3"
+                    ],
+                    "quote": "1. Bên nhận tài sản có thể thông báo trong thời hạn 15 ngày."
+                  },
+                  {
+                    "document_id": "v1",
+                    "source_refs": [
+                      "block:3"
+                    ],
+                    "quote": "1. Bên giao tài sản phải thông báo trong thời hạn 30 ngày."
+                  }
+                ],
+                "old_quote": "1. Bên giao tài sản phải thông báo trong thời hạn 30 ngày.",
+                "new_quote": "1. Bên nhận tài sản có thể thông báo trong thời hạn 15 ngày.",
+                "needs_review": false,
+                "review_reason": ""
+              },
+              {
+                "aspect_id": "s:amendment_1:aspect_2",
+                "field_group": "RIGHTS_DUTIES_ACTIONS",
+                "old_value": "phải",
+                "new_value": "có thể",
+                "interpretation": "Đổi cách quy định hành vi từ “phải” sang “có thể”.",
+                "evidence": [
+                  {
+                    "document_id": "s",
+                    "source_refs": [
+                      "block:2"
+                    ],
+                    "quote": "Sửa đổi khoản 1 Điều 2 như sau:"
+                  },
+                  {
+                    "document_id": "s",
+                    "source_refs": [
+                      "block:3"
+                    ],
+                    "quote": "1. Bên nhận tài sản có thể thông báo trong thời hạn 15 ngày."
+                  },
+                  {
+                    "document_id": "v1",
+                    "source_refs": [
+                      "block:3"
+                    ],
+                    "quote": "1. Bên giao tài sản phải thông báo trong thời hạn 30 ngày."
+                  }
+                ],
+                "old_quote": "1. Bên giao tài sản phải thông báo trong thời hạn 30 ngày.",
+                "new_quote": "1. Bên nhận tài sản có thể thông báo trong thời hạn 15 ngày.",
+                "needs_review": false,
+                "review_reason": ""
+              },
+              {
+                "aspect_id": "s:amendment_1:aspect_3",
+                "field_group": "TIME_QUANTITY",
+                "old_value": "30 ngày",
+                "new_value": "15 ngày",
+                "interpretation": "Thay thời hạn 30 ngày thành 15 ngày.",
+                "evidence": [
+                  {
+                    "document_id": "s",
+                    "source_refs": [
+                      "block:2"
+                    ],
+                    "quote": "Sửa đổi khoản 1 Điều 2 như sau:"
+                  },
+                  {
+                    "document_id": "s",
+                    "source_refs": [
+                      "block:3"
+                    ],
+                    "quote": "1. Bên nhận tài sản có thể thông báo trong thời hạn 15 ngày."
+                  },
+                  {
+                    "document_id": "v1",
+                    "source_refs": [
+                      "block:3"
+                    ],
+                    "quote": "1. Bên giao tài sản phải thông báo trong thời hạn 30 ngày."
+                  }
+                ],
+                "old_quote": "1. Bên giao tài sản phải thông báo trong thời hạn 30 ngày.",
+                "new_quote": "1. Bên nhận tài sản có thể thông báo trong thời hạn 15 ngày.",
+                "needs_review": false,
+                "review_reason": ""
+              }
+            ],
+            "evidence": [
+              {
+                "document_id": "s",
+                "source_refs": [
+                  "block:2"
+                ],
+                "quote": "Sửa đổi khoản 1 Điều 2 như sau:"
+              },
+              {
+                "document_id": "s",
+                "source_refs": [
+                  "block:3"
+                ],
+                "quote": "1. Bên nhận tài sản có thể thông báo trong thời hạn 15 ngày."
+              },
+              {
+                "document_id": "v1",
+                "source_refs": [
+                  "block:3"
+                ],
+                "quote": "1. Bên giao tài sản phải thông báo trong thời hạn 30 ngày."
+              }
+            ],
+            "old_quote": "1. Bên giao tài sản phải thông báo trong thời hạn 30 ngày.",
+            "new_quote": "1. Bên nhận tài sản có thể thông báo trong thời hạn 15 ngày.",
+            "needs_review": true,
+            "review_reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+          }
+        ],
+        "needs_review": true,
+        "review_reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      "scoring": [
+        {
+          "change_id": "s:amendment_1:change_1",
+          "category": "RIGHTS_DUTIES_ACTIONS",
+          "significance": null,
+          "is_critical": null,
+          "reason": "Nhóm chính RIGHTS_DUTIES_ACTIONS lấy từ khía cạnh đã xác định. Chưa đủ căn cứ chấm mức tác động theo rubric.",
+          "needs_review": true,
+          "review_reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý. Nhóm chính RIGHTS_DUTIES_ACTIONS lấy từ khía cạnh đã xác định. Chưa đủ căn cứ chấm mức tác động theo rubric."
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "stage": "linker",
+      "code": "CONTEXT_NOT_CONFIRMED",
+      "message": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "amendment_id": "s:amendment_1"
+    },
+    {
+      "stage": "context",
+      "code": "LIGHTRAG_DISABLED",
+      "message": "LightRAG chưa bật; đang dùng nguồn cục bộ, không giả lập retrieval.",
+      "amendment_id": null
+    },
+    {
+      "stage": "semantic",
+      "code": "LOCAL_BASELINE_ONLY",
+      "message": "Demo quy tắc cục bộ; model chưa chọn, không tự xác nhận ngữ cảnh hoặc mức tác động.",
+      "amendment_id": null
+    },
+    {
+      "stage": "context",
+      "code": "REAL_SERVICE_CONFIGURATION_REQUIRED",
+      "message": "LightRAG chưa xác minh được; xem trạng thái Context.",
+      "amendment_id": null
+    }
+  ],
+  "errors": []
+}

@@ -1,8 +1,4 @@
-"""Conservative rules adapted from Ngọc Anh's baseline at 92074d51536d.
-
-No provider is selected. Completeness is NOT inferred from retrieval success.
-Unconfirmed context, DERIVED or unsupported text keep null semantics + review.
-"""
+"""Source-backed rules for explicit changes in a quoted amendment pair."""
 import re
 import unicodedata
 from copy import deepcopy
@@ -12,6 +8,13 @@ from .text_diff import validate_text_diff
 
 
 _DEADLINE = re.compile(r'trong thời hạn (?P<value>[1-9]\d*) ngày')
+_DUTY = re.compile(
+    r'^(?P<prefix>(?:\d+\. |Điều \d+[.:] )?)'
+    r'(?P<subject>Bên (?:giao|nhận)(?: tài sản)?|Cơ quan|Người nộp hồ sơ) '
+    r'(?P<modal>phải|có thể) (?P<action>[^.!?;]+)\.$'
+)
+_WORDING = re.compile(r'(?<!\w)chậm nhất vào ngày(?= [0-9])')
+_DEADLINE_TYPO = re.compile(r'(?<!\w)thởi hạn(?!\w)')
 _EFFECTIVE_DATE = re.compile(
     r'(?P<prefix>\d+\. Luật này có hiệu lực thi hành từ )'
     r'(?P<value>ngày (?P<day>[0-9]{1,2}) tháng (?P<month>[0-9]{1,2}) năm (?P<year>[0-9]{4}))\.'
@@ -43,7 +46,32 @@ def deadline_values(old, new):
     return x['value'] + ' ngày', y['value'] + ' ngày'
 
 
-def detect_semantic_changes(item, text_diff, *, context_complete=False):
+def _direct_changes(old, new):
+    """Recognize explicit edits only when the rest of the statement matches."""
+    a, b = (_DUTY.fullmatch(text) for text in (old, new))
+    if a and b and a['prefix'] == b['prefix']:
+        deadlines = deadline_values(a['action'], b['action'])
+        if a['action'] == b['action'] or deadlines:
+            changes = []
+            if a['subject'] != b['subject']:
+                changes.append(('SUBJECT_OBJECT', a['subject'], b['subject'],
+                                f"Đổi chủ thể thực hiện từ “{a['subject']}” sang “{b['subject']}”."))
+            if a['modal'] != b['modal']:
+                changes.append(('RIGHTS_DUTIES_ACTIONS', a['modal'], b['modal'],
+                                f"Đổi cách quy định hành vi từ “{a['modal']}” sang “{b['modal']}”."))
+            if deadlines:
+                changes.append(('TIME_QUANTITY', *deadlines,
+                                f'Thay thời hạn {deadlines[0]} thành {deadlines[1]}.'))
+            return changes
+    deadlines = deadline_values(old, new)
+    if deadlines:
+        return [('TIME_QUANTITY', *deadlines,
+                 f'Thay thời hạn {deadlines[0]} thành {deadlines[1]}.')]
+    return []
+
+
+def detect_semantic_changes(item, text_diff, *, context_complete=False,
+                            review_is_context_only=False):
     before, after = item['before_text'], item['after_text']
     refs = deepcopy(item['evidence'] + item['context']['evidence'])
     if item['instruction'] not in refs:
@@ -73,12 +101,18 @@ def detect_semantic_changes(item, text_diff, *, context_complete=False):
         diff_valid = text_diff is not None
     except (ValueError, KeyError, TypeError):
         reasons.append('Text Diff thiếu hoặc không khớp ID, nội dung và offset của mục sửa đổi.')
-    if not context_complete:
-        reasons.append('Chưa xác nhận đủ ngữ cảnh, dẫn chiếu và hiệu lực; model chưa được lựa chọn.')
     if item['after_basis'] != 'QUOTED':
         reasons.append('Nội dung sau là DERIVED/chưa xác định; baseline chưa tự kết luận ngữ nghĩa.')
     if not before or not after or old_quote is None or new_quote is None:
         reasons.append('Chưa có nguyên văn hai phía đủ căn cứ cho baseline.')
+    # A context-only warning allows a local reading of the quoted text.
+    # The warning stays attached to the conclusion and its score.
+    direct_supported = diff_valid and (
+        (context_complete and not reasons)
+        or (review_is_context_only and len(reasons) == 1 and bool(item['review_reason']))
+    )
+    if not context_complete and not review_is_context_only:
+        reasons.append('Chưa xác nhận đủ ngữ cảnh, dẫn chiếu và hiệu lực; model chưa được lựa chọn.')
     aspects, meaningful = [], None
     details = ('Đã kiểm tra Text Diff; chưa đủ căn cứ kết luận tác động ngữ nghĩa.' if diff_valid
                else 'Chưa có Text Diff hợp lệ cho cặp nội dung trước/sau.')
@@ -94,21 +128,25 @@ def detect_semantic_changes(item, text_diff, *, context_complete=False):
                     'old_value': effective_dates[0], 'new_value': effective_dates[1], 'interpretation': details,
                     'evidence': refs, 'old_quote': old_quote, 'new_quote': new_quote,
                     'needs_review': False, 'review_reason': ''}]
-    elif not reasons:
+    elif direct_supported:
         old, new = (unicodedata.normalize('NFC', t).strip() for t in (before, after))
         if old == new:
-            return {'amendment_id': item['amendment_id'], 'changes': [], 'needs_review': False, 'review_reason': ''}
-        if old.replace('chậm nhất vào ngày', 'không muộn hơn ngày') == new.replace('chậm nhất vào ngày', 'không muộn hơn ngày'):
+            return {'amendment_id': item['amendment_id'], 'changes': [],
+                    'needs_review': bool(reasons), 'review_reason': ' '.join(reasons)}
+        if _DEADLINE_TYPO.sub('thời hạn', old) == new:
+            meaningful, details = False, 'Sửa lỗi chính tả “thởi hạn” thành “thời hạn”; nội dung giữ nguyên.'
+        elif _WORDING.sub('không muộn hơn ngày', old) == _WORDING.sub('không muộn hơn ngày', new):
             meaningful, details = False, 'Đổi cách diễn đạt thời hạn tương đương; phần còn lại giữ nguyên.'
         else:
-            values = deadline_values(old, new)
-            if values:
+            changes = _direct_changes(old, new)
+            if changes:
                 meaningful = True
-                details = f'Thay thời hạn {values[0]} thành {values[1]}; phần còn lại giữ nguyên.'
-                aspects = [{'aspect_id': item['amendment_id'] + ':aspect_1', 'field_group': 'TIME_QUANTITY',
-                            'old_value': values[0], 'new_value': values[1], 'interpretation': details,
+                details = ' '.join(change[3] for change in changes)
+                aspects = [{'aspect_id': f"{item['amendment_id']}:aspect_{index}", 'field_group': group,
+                            'old_value': old_value, 'new_value': new_value, 'interpretation': interpretation,
                             'evidence': refs, 'old_quote': old_quote, 'new_quote': new_quote,
-                            'needs_review': False, 'review_reason': ''}]
+                            'needs_review': False, 'review_reason': ''}
+                           for index, (group, old_value, new_value, interpretation) in enumerate(changes, 1)]
     if meaningful is None:
         reasons.append('Chưa xác định thay đổi nghĩa bằng quy tắc đã hỗ trợ; không coi là không đổi nghĩa.')
     reason = ' '.join(dict.fromkeys(reasons))

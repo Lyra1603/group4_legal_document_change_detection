@@ -1,0 +1,162 @@
+{
+  "comparison_id": "9e5faefe-524a-4765-b417-c7cb3770647d",
+  "base_document": {
+    "document_id": "v1",
+    "role": "BASE",
+    "filename": "synthetic-v1.docx"
+  },
+  "amendment_document": {
+    "document_id": "s",
+    "role": "AMENDMENT",
+    "filename": "synthetic-s.docx"
+  },
+  "reference_documents": [],
+  "status": "PARTIAL",
+  "results": [
+    {
+      "amendment": {
+        "amendment_id": "s:amendment_1",
+        "operation": "AMEND",
+        "instruction": {
+          "document_id": "s",
+          "source_refs": [
+            "block:2"
+          ],
+          "quote": "Sửa đổi khoản 1 Điều 2 như sau:"
+        },
+        "target_document": "v1",
+        "target_locator": "Điều 2 / khoản 1",
+        "target_unit_ids": [
+          "v1:n3"
+        ],
+        "applicability": "APPLIES",
+        "before_text": "1. Người nộp hồ sơ phải nộp đúng thởi hạn.",
+        "after_text": "1. Người nộp hồ sơ phải nộp đúng thời hạn.",
+        "after_basis": "QUOTED",
+        "evidence": [
+          {
+            "document_id": "s",
+            "source_refs": [
+              "block:2"
+            ],
+            "quote": "Sửa đổi khoản 1 Điều 2 như sau:"
+          },
+          {
+            "document_id": "s",
+            "source_refs": [
+              "block:3"
+            ],
+            "quote": "1. Người nộp hồ sơ phải nộp đúng thời hạn."
+          },
+          {
+            "document_id": "v1",
+            "source_refs": [
+              "block:3"
+            ],
+            "quote": "1. Người nộp hồ sơ phải nộp đúng thởi hạn."
+          }
+        ],
+        "effect_info": [],
+        "context": {
+          "general_context": "",
+          "evidence": [],
+          "references": []
+        },
+        "needs_review": true,
+        "review_reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      "text_diff": {
+        "amendment_id": "s:amendment_1",
+        "changes": [
+          {
+            "type": "REPLACE",
+            "old_text": "ở",
+            "new_text": "ờ",
+            "old_start": 35,
+            "old_end": 36,
+            "new_start": 35,
+            "new_end": 36
+          }
+        ]
+      },
+      "semantic_diff": {
+        "amendment_id": "s:amendment_1",
+        "changes": [
+          {
+            "change_id": "s:amendment_1:change_1",
+            "is_meaningful_change": false,
+            "diff_details": "Sửa lỗi chính tả “thởi hạn” thành “thời hạn”; nội dung giữ nguyên.",
+            "aspects": [],
+            "evidence": [
+              {
+                "document_id": "s",
+                "source_refs": [
+                  "block:2"
+                ],
+                "quote": "Sửa đổi khoản 1 Điều 2 như sau:"
+              },
+              {
+                "document_id": "s",
+                "source_refs": [
+                  "block:3"
+                ],
+                "quote": "1. Người nộp hồ sơ phải nộp đúng thời hạn."
+              },
+              {
+                "document_id": "v1",
+                "source_refs": [
+                  "block:3"
+                ],
+                "quote": "1. Người nộp hồ sơ phải nộp đúng thởi hạn."
+              }
+            ],
+            "old_quote": "1. Người nộp hồ sơ phải nộp đúng thởi hạn.",
+            "new_quote": "1. Người nộp hồ sơ phải nộp đúng thời hạn.",
+            "needs_review": true,
+            "review_reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+          }
+        ],
+        "needs_review": true,
+        "review_reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      "scoring": [
+        {
+          "change_id": "s:amendment_1:change_1",
+          "category": "WORDING_ONLY",
+          "significance": "LOW",
+          "is_critical": false,
+          "reason": "Chỉ đổi cách diễn đạt, giữ nguyên nghĩa.",
+          "needs_review": true,
+          "review_reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    {
+      "stage": "linker",
+      "code": "CONTEXT_NOT_CONFIRMED",
+      "message": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "amendment_id": "s:amendment_1"
+    },
+    {
+      "stage": "context",
+      "code": "LIGHTRAG_DISABLED",
+      "message": "LightRAG chưa bật; đang dùng nguồn cục bộ, không giả lập retrieval.",
+      "amendment_id": null
+    },
+    {
+      "stage": "semantic",
+      "code": "LOCAL_BASELINE_ONLY",
+      "message": "Demo quy tắc cục bộ; model chưa chọn, không tự xác nhận ngữ cảnh hoặc mức tác động.",
+      "amendment_id": null
+    },
+    {
+      "stage": "context",
+      "code": "REAL_SERVICE_CONFIGURATION_REQUIRED",
+      "message": "LightRAG chưa xác minh được; xem trạng thái Context.",
+      "amendment_id": null
+    }
+  ],
+  "errors": []
+}

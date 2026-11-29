@@ -14,7 +14,7 @@ def score_changes(semantic):
         level = None
         warnings = [entry['review_reason'] or 'Nhận định ngữ nghĩa cần kiểm tra.'
                     for entry in (change, *aspects) if entry['needs_review']]
-        if change['is_meaningful_change'] is False and not aspects and not warnings:
+        if change['is_meaningful_change'] is False and not aspects:
             category, level = 'WORDING_ONLY', 'LOW'
             reason = 'Chỉ đổi cách diễn đạt, giữ nguyên nghĩa.'
         else:
