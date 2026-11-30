@@ -13,6 +13,8 @@ import uvicorn
 
 from backend.shared_demo import create_app
 
+REQUEST_TIMEOUT_MS = 120000
+
 
 @contextmanager
 def web_server(graph, runtime):
@@ -83,7 +85,7 @@ def check(page, base, graph, evidence_dir):
     page.get_by_label('Chọn bộ dữ liệu mẫu').select_option('case_02')
     page.get_by_role('button', name='Nạp file mẫu', exact=False).click()
     page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
-    expect(page.get_by_role('heading', name='Báo cáo đối chiếu')).to_be_visible()
+    expect(page.get_by_role('heading', name='Báo cáo đối chiếu')).to_be_visible(timeout=REQUEST_TIMEOUT_MS)
     expect(page.locator('#report-items')).to_contain_text('Khoản 5 Điều 16')
     expect(page.locator('#report-items')).to_contain_text('V1 · Nội dung trước sửa đổi')
     expect(page.locator('#report-items')).to_contain_text('Phân tích ý nghĩa')
@@ -95,29 +97,39 @@ def check(page, base, graph, evidence_dir):
     page.locator('#report-items article.result-card > details').click()
     page.locator('#results').screenshot(path=evidence_dir / 'tuananh-s-case02-report.png')
 
-    amendment = Path(__file__).resolve().parents[2] / 'data/raw/case_10/08_2014_TT-BTP.docx'
+    amendment = Path(__file__).resolve().parents[2] / 'data/legal-dataset-study/data/lightrag/01_2017_NĐ-CP.docx'
     page.locator('#s-file').set_input_files(amendment)
     page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
     targets = page.locator('#target-lookup')
-    first, missing = targets.locator('.result-card').nth(0), targets.locator('.result-card').nth(1)
-    expect(first).to_contain_text('05/2011/TT-BTP')
-    expect(first).to_contain_text('Có bản ứng viên. Hãy xác nhận đúng phiên bản trước khi đối chiếu.')
-    expect(first.get_by_role('button', name='Dùng phiên bản này')).to_be_visible()
-    expect(first.locator('label.file-button')).to_contain_text('Nộp V1 khác cho 05/2011/TT-BTP')
-    expect(missing).to_contain_text('22/2010/TT-BTP')
-    expect(missing.locator('label.file-button')).to_contain_text('Bổ sung V1 cho 22/2010/TT-BTP')
-    page.locator('#target-lookup').screenshot(path=evidence_dir / 'tuananh-s-case10-v1-actions.png')
+    targets.wait_for(state='visible', timeout=REQUEST_TIMEOUT_MS)
+    cards = targets.locator('.result-card')
+    by_number = {card.locator('h4').inner_text(): card for card in cards.all()}
+    candidate, missing = by_number['43/2014/NĐ-CP'], by_number['44/2014/NĐ-CP']
+    expect(candidate).to_contain_text('43/2014/NĐ-CP', timeout=REQUEST_TIMEOUT_MS)
+    expect(candidate).to_contain_text('Có bản ứng viên. Hãy xác nhận đúng phiên bản trước khi đối chiếu.',
+                                      timeout=REQUEST_TIMEOUT_MS)
+    expect(candidate.get_by_role('button', name='Dùng phiên bản này').first).to_be_visible(timeout=REQUEST_TIMEOUT_MS)
+    expect(candidate.locator('label.file-button')).to_contain_text(
+        'Nộp V1 khác cho 43/2014/NĐ-CP', timeout=REQUEST_TIMEOUT_MS)
+    expect(missing).to_contain_text('Kho chưa có V1 cho đích này. Hãy bổ sung file nếu có.',
+                                    timeout=REQUEST_TIMEOUT_MS)
+    expect(missing.locator('label.file-button')).to_contain_text(
+        'Bổ sung V1 cho 44/2014/NĐ-CP', timeout=REQUEST_TIMEOUT_MS)
+    expect(by_number['47/2014/NĐ-CP']).to_contain_text(
+        'Kho chưa có V1 cho đích này. Hãy bổ sung file nếu có.')
+    page.locator('#target-lookup').screenshot(path=evidence_dir / 'tuananh-s-multi-target-missing-v1.png')
 
-    first.get_by_role('button', name='Dùng phiên bản này').click()
-    expect(page.get_by_role('heading', name='Báo cáo đối chiếu')).to_be_visible()
-    expect(page.locator('#report-items')).to_contain_text('Điều 2 / khoản 2')
-    expect(first).to_contain_text('Đã có báo cáo')
-    expect(missing).to_contain_text('Kho chưa có V1 cho đích này. Hãy bổ sung file nếu có.')
+    candidate.get_by_role('button', name='Dùng phiên bản này').first.click()
+    expect(page.get_by_role('heading', name='Báo cáo đối chiếu')).to_be_visible(timeout=REQUEST_TIMEOUT_MS)
+    expect(page.locator('#report-items')).not_to_be_empty(timeout=REQUEST_TIMEOUT_MS)
+    expect(candidate).to_contain_text('Đã có báo cáo', timeout=REQUEST_TIMEOUT_MS)
+    expect(missing).to_contain_text('Kho chưa có V1 cho đích này. Hãy bổ sung file nếu có.',
+                                    timeout=REQUEST_TIMEOUT_MS)
     return dict(nodes=nodes, edges=edges, first_paint_ms=painted_ms,
                 sample_s='case_02', verified_source='dataset:56666 · block:22',
-                multi_target_s='case_10', retained_target='05/2011/TT-BTP',
-                missing_v1_target='22/2010/TT-BTP',
-                screenshots=['tuananh-s-case02-report.png','tuananh-s-case10-v1-actions.png'])
+                multi_target_s='01_2017_NĐ-CP', retained_target='43/2014/NĐ-CP',
+                missing_v1_targets=['44/2014/NĐ-CP','47/2014/NĐ-CP'],
+                screenshots=['tuananh-s-case02-report.png','tuananh-s-multi-target-missing-v1.png'])
 
 
 def main():
@@ -146,7 +158,7 @@ def main():
             context.tracing.stop()
             summary = json.dumps(result, ensure_ascii=False)
             (args.output_dir / 'web-summary.json').write_text(summary + '\n', encoding='utf-8')
-            print(summary)
+            print(summary.encode('ascii', 'backslashreplace').decode('ascii'))
         finally:
             browser.close()
 

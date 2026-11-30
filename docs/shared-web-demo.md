@@ -104,6 +104,6 @@ Trước khi gộp đoạn, cả Qwen và GPT-OSS 20B qua Groq Free đều gặp
 ### Kiểm thử luồng nộp S
 
 - case_02 tự nạp bản V1 đã ghim theo checksum và chạy đối chiếu.
-- case_10 nhận diện hai đích. 05/2011/TT-BTP có bản ứng viên cần xác nhận. 22/2010/TT-BTP yêu cầu bổ sung V1. Kết quả cho đích có nguồn được giữ khi đích kia còn thiếu.
-- Browser smoke kiểm tra riêng thao tác theo từng đích và lưu ảnh báo cáo case_02 ([bản trước/sau, diễn giải, mức độ và bằng chứng](../data/demo-results/web-demo-s-case02-report.png)) cùng lựa chọn ứng viên/bổ sung V1 case_10 ([trạng thái từng đích](../data/demo-results/web-demo-s-case10-target-actions.png)). Semantic/Scorer trong lượt demo vẫn là baseline cục bộ; không xác nhận ngữ nghĩa hoặc hiệu lực pháp lý.
+- Fixture case_10 kiểm tra đích 05/2011/TT-BTP có ứng viên và 22/2010/TT-BTP cần V1 khi dùng danh mục manifest đã giới hạn. Với toàn bộ kho dân sự hiện tại, browser smoke dùng S `01_2017_NĐ-CP`: 43/2014/NĐ-CP có ứng viên cần xác nhận, còn 44/2014/NĐ-CP và 47/2014/NĐ-CP cần bổ sung V1; kết quả đã chọn vẫn hiển thị cùng các đích thiếu.
+- Browser smoke lưu ảnh báo cáo case_02 ([bản trước/sau, diễn giải, mức độ và bằng chứng](../data/demo-results/web-demo-s-case02-report.png)) và kết quả nhiều đích trong kho hiện tại ([ứng viên và thao tác bổ sung V1 riêng từng đích](../data/demo-results/web-demo-s-multi-target-missing-v1.png)). Semantic/Scorer trong lượt demo vẫn là baseline cục bộ; không xác nhận ngữ nghĩa hoặc hiệu lực pháp lý.
 - Với khoản dài, câu truy xuất dùng các đoạn sát vị trí thay đổi. Bước Semantic vẫn nhận Text Diff đầy đủ. Đồ thị ẩn nút/cạnh thiếu nguồn và ghi số lượng hoặc lý do trong phần kiểm tra nguồn.
