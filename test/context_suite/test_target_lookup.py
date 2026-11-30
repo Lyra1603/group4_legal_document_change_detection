@@ -73,6 +73,36 @@ class SharedTargetLookupTests(unittest.TestCase):
         self.assertEqual(target['status'], 'NEEDS_CONFIRMATION')
         self.assertEqual(len(target['candidates']), 2)
 
+    def test_extract_document_date_ignores_cited_dates_and_skips_filter_when_missing(self):
+        from backend.app.document_processing.target_lookup import extract_document_date
+        blocks_with_citation = [
+            {'source_ref': 'block:1', 'text': 'CH\u00cdNH PH\u1ee6'},
+            {'source_ref': 'block:2', 'text': 'S\u1ed1: 85/2011/N\u0110-CP\tH\u00e0 N\u1ed9i, ng\u00e0y 20 th\u00e1ng 9 n\u0103m 2011'},
+            {'source_ref': 'block:3', 'text': 'NGH\u1eca \u0110\u1ecaNH'},
+            {'source_ref': 'block:4', 'text': 'S\u1eeda \u0111\u1ed5i, b\u1ed5 sung Ngh\u1ecb \u0111\u1ecbnh s\u1ed1 100/2006/N\u0110-CP ng\u00e0y 21 th\u00e1ng 9 n\u0103m 2006'},
+        ]
+        self.assertEqual(extract_document_date(blocks_with_citation), '2011-09-20')
+
+        blocks_missing_header_date = [
+            {'source_ref': 'block:1', 'text': 'CH\u00cdNH PH\u1ee6'},
+            {'source_ref': 'block:2', 'text': 'S\u1ed1: 85/2011/N\u0110-CP'},
+            {'source_ref': 'block:3', 'text': 'NGH\u1eca \u0110\u1ecaNH'},
+            {'source_ref': 'block:4', 'text': 'S\u1eeda \u0111\u1ed5i, b\u1ed5 sung Ngh\u1ecb \u0111\u1ecbnh s\u1ed1 100/2006/N\u0110-CP ng\u00e0y 21 th\u00e1ng 9 n\u0103m 2006'},
+            {'source_ref': 'block:5', 'text': '\u0110i\u1ec1u 1. S\u1eeda \u0111\u1ed5i \u0110i\u1ec1u 1 Ngh\u1ecb \u0111\u1ecbnh s\u1ed1 100/2006/N\u0110-CP.'},
+        ]
+        self.assertEqual(extract_document_date(blocks_missing_header_date), '')
+        parsed = ParsedDocument(
+            DocumentInput('s', 'AMENDMENT', '85_2011_ND-CP.docx', ROOT / 'data/raw/case_02' / SAMPLES['case_02']['s']),
+            {'source_blocks': blocks_missing_header_date},
+            'DOCX',
+        )
+        original, = [c for c in load_catalog(ROOT) if c.number == '22/2019/TT-NHNN']
+        candidate = replace(original, number='100/2006/N\u0110-CP', date='2006-09-21')
+        res = discover_targets(parsed, [candidate])
+        self.assertEqual(res['amendment_document']['document_date'], '')
+        self.assertEqual(res['targets'][0]['status'], 'NEEDS_CONFIRMATION')
+        self.assertEqual(len(res['targets'][0]['candidates']), 1)
+
     def test_single_unverified_candidate_requires_confirmation(self):
         amendment = ROOT / 'data/raw/case_02' / SAMPLES['case_02']['s']
         parsed = ParsedDocument(DocumentInput('s', 'AMENDMENT', amendment.name, amendment),

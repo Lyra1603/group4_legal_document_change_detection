@@ -90,22 +90,70 @@ def parse_vn_date(value):
     return None
 
 
-def extract_document_date(blocks):
-    """Extract issuance date from the header blocks of S (before title/Căn cứ/Điều 1)."""
-    pre_title_lines = []
-    header_lines = []
-    hit_title = False
-    for block in blocks[:25]:
+HEADER_STOP_LINE = re.compile(
+    r'^\s*(?:'
+    r'C\u0103n\s+c\u1ee9|X\u00e9t\s+\u0111\u1ec1\s+ngh\u1ecb|Theo\s+\u0111\u1ec1\s+ngh\u1ecb|'
+    r'\u0110i\u1ec1u\s+1\b|Ch\u01b0\u01a1ng\s+I\b|'
+    r'(?:NGH\u1eca\s+\u0110\u1ecaNH|TH\u00d4NG\s+T\u01af(?:\s+LI\u00caN\s+T\u1ecaCH)?|QUY\u1ebeT\s+\u0110\u1ecaNH|CH\u1ec8\s+TH\u1eca|LU\u1eacT|B\u1ed8\s+LU\u1eacT|PH\u00c1P\s+L\u1ec6NH|NGH\u1eca\s+QUY\u1ebeT)\s*$'
+    r')',
+    re.I,
+)
+HEADER_ISSUANCE_DATE_LINE = re.compile(
+    r'^\s*(?:(?P<place>[^,\d]{2,40}),\s*)?'
+    r'ng\u00e0y\s+(?P<day>\d{1,2})\s*(?:th\u00e1ng\s+|[/\-])\s*(?P<month>\d{1,2})\s*(?:n\u0103m\s+|[/\-])\s*(?P<year>\d{4})'
+    r'\s*[.;]?\s*$',
+    re.I,
+)
+CITATION_PREFIX_HINT = re.compile(
+    r'\b(?:s\u1ed1|ngh\u1ecb\s+\u0111\u1ecbnh|th\u00f4ng\s+t\u01b0|quy\u1ebft\s+\u0111\u1ecbnh|lu\u1eadt|ph\u00e1p\s+l\u1ec7nh|ch\u1ec9\s+th\u1ecb|c\u0103n\s+c\u1ee9|theo)\b',
+    re.I,
+)
+
+
+HEADER_STOP_LINE = re.compile(
+    r'^\s*(?:'
+    r'C\u0103n\s+c\u1ee9|X\u00e9t\s+\u0111\u1ec1\s+ngh\u1ecb|Theo\s+\u0111\u1ec1\s+ngh\u1ecb|'
+    r'\u0110i\u1ec1u\s+1\b|Ch\u01b0\u01a1ng\s+I\b|'
+    r'(?:NGH\u1eca\s+\u0110\u1ecaNH|TH\u00d4NG\s+T\u01af(?:\s+LI\u00caN\s+T\u1ecaCH)?|QUY\u1ebeT\s+\u0110\u1ecaNH|CH\u1ec8\s+TH\u1eca|LU\u1eacT|B\u1ed8\s+LU\u1eacT|PH\u00c1P\s+L\u1ec6NH|NGH\u1eca\s+QUY\u1ebeT)\s*$'
+    r')',
+    re.I,
+)
+HEADER_ISSUANCE_DATE_LINE = re.compile(
+    r'^\s*(?:(?P<place>[^,\d]{2,40}),\s*)?'
+    r'ng\u00e0y\s+(?P<day>\d{1,2})\s*(?:th\u00e1ng\s+|[/\-])\s*(?P<month>\d{1,2})\s*(?:n\u0103m\s+|[/\-])\s*(?P<year>\d{4})'
+    r'\s*[.;]?\s*$',
+    re.I,
+)
+CITATION_PREFIX_HINT = re.compile(
+    r'\b(?:s\u1ed1|ngh\u1ecb\s+\u0111\u1ecbnh|th\u00f4ng\s+t\u01b0|quy\u1ebft\s+\u0111\u1ecbnh|lu\u1eadt|ph\u00e1p\s+l\u1ec7nh|ch\u1ec9\s+th\u1ecb|c\u0103n\s+c\u1ee9|theo)\b',
+    re.I,
+)
+
+
+def extract_document_date(source_blocks):
+    """Extract issuance date strictly from the header date line of S; return '' if absent."""
+    for block in source_blocks[:12]:
         text = block.get('text', '')
-        if re.match(r'^\s*(?:Căn\s+cứ\b|Điều\s+\d+[a-zđ]?\s*[.:]|Chương\s+[IVXLCDM\d]+\b)', text, re.I):
-            break
-        if re.match(r'^\s*(?:Bộ\s+luật|Luật|Nghị\s+định|Thông\s+tư|Nghị\s+quyết|Quyết\s+định|Chỉ\s+thị)\b', text, re.I):
-            hit_title = True
-        if not hit_title:
-            pre_title_lines.append(text)
-        header_lines.append(text)
-    parsed = parse_vn_date('\n'.join(pre_title_lines)) or parse_vn_date('\n'.join(header_lines))
-    return parsed.isoformat() if parsed else ''
+        for raw_line in text.splitlines():
+            line = raw_line.strip()
+            if not line:
+                continue
+            if HEADER_STOP_LINE.match(line):
+                return ''
+            segments = [seg.strip() for seg in re.split(r'\t+|\s{3,}', line) if seg.strip()]
+            for seg in segments:
+                match = HEADER_ISSUANCE_DATE_LINE.match(seg)
+                if not match:
+                    continue
+                place = (match.group('place') or '').strip()
+                if place and CITATION_PREFIX_HINT.search(place):
+                    continue
+                day = int(match.group('day'))
+                month = int(match.group('month'))
+                year = int(match.group('year'))
+                if 1 <= day <= 31 and 1 <= month <= 12 and 1900 <= year <= 2100:
+                    return f'{year:04d}-{month:02d}-{day:02d}'
+    return ''
 
 
 def _load_civil_candidates(root, data_dir):
