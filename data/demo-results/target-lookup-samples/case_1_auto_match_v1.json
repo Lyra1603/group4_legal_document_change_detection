@@ -1,0 +1,39 @@
+{
+  "amendment_document": {
+    "filename": "08_2020_TT-NHNN.docx",
+    "document_date": "2020-08-14"
+  },
+  "targets": [
+    {
+      "document_number": "22/2019/TT-NHNN",
+      "status": "AUTO_MATCH",
+      "selection_reason": "Khớp chính xác bản V1 mẫu đã kiểm chứng theo checksum.",
+      "instructions": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:12"
+          ],
+          "quote": "Khoản 5 Điều 16 được sửa đổi, bổ sung như sau:",
+          "scope_ref": "block:11",
+          "scope_quote": "Điều 1. Sửa đổi, bổ sung một số điều của Thông tư số 22/2019/TT-NHNN ngày 15 tháng 11 năm 2019 của Thống đốc Ngân hàng Nhà nước Việt Nam quy định các giới hạn, tỷ lệ bảo đảm an toàn trong hoạt động của ngân hàng, chi nhánh ngân hàng nước ngoài"
+        }
+      ],
+      "candidates": [
+        {
+          "id": "86ca5e63ea042be08896b56e90be4167d0f49fd8671eb6eabedcbddda6f03b7d",
+          "filename": "22_2019_TT-NHNN_v1.docx",
+          "title": "Thông tư 22/2019/TT-NHNN",
+          "document_date": "",
+          "effective_date": "",
+          "validity_status": "",
+          "issuing_body": "",
+          "source": "data/raw/case_02",
+          "version_note": "Bản dùng trong cặp demo đã kiểm chứng."
+        }
+      ]
+    }
+  ],
+  "unresolved": [],
+  "issues": []
+}
