@@ -13,15 +13,24 @@ from backend.app.context.document_graph import CATALOG_PATH, CORPUS_DIR
 from backend.app.document_processing.parser.legal_structure_parser import parse_docx
 
 
-def read_rows(text):
-    return list(csv.DictReader(io.StringIO(text)))
+def read_rows(text, *, require_download_status=False):
+    reader = csv.DictReader(io.StringIO(text))
+    columns = reader.fieldnames or []
+    if require_download_status and 'download_status' not in columns:
+        raise ValueError('Current catalogue is missing required column: download_status')
+    return columns, list(reader)
 
 
 def check_baseline(base, current):
     old_text = subprocess.check_output(
         ['git', 'show', f'{base}:{CATALOG_PATH}']).decode('utf-8-sig')
-    previous = read_rows(old_text)
-    old_success = {row['id'] for row in previous if row['download_status'] == 'success'}
+    columns, previous = read_rows(old_text)
+    if 'download_status' in columns:
+        old_success = {row['id'] for row in previous if row['download_status'] == 'success'}
+    else:
+        print('WARNING: Baseline catalogue predates download_status; previous successful records cannot be compared.',
+              flush=True)
+        old_success = set()
     dropped = sorted(old_success - current.keys())
     deleted = subprocess.check_output(
         ['git', 'diff', '--no-renames', '--name-only', '--diff-filter=D', '-z',
@@ -36,7 +45,7 @@ def check_baseline(base, current):
 
 def validate(root, output, base=None):
     catalog = root / CATALOG_PATH
-    rows = read_rows(catalog.read_text(encoding='utf-8-sig'))
+    _, rows = read_rows(catalog.read_text(encoding='utf-8-sig'), require_download_status=True)
     successful = [row for row in rows if row['download_status'] == 'success']
     by_id = {row['id']: row for row in successful}
     if len(by_id) != len(successful) or '' in by_id:

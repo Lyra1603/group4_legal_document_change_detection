@@ -35,19 +35,49 @@ def _normalize_identity(text):
     return ' '.join(unicodedata.normalize('NFC', text).casefold().split()).strip(' .;:')
 
 
+PRIOR_AMENDMENT_CLAUSE = re.compile(
+    r'\b(?:\u0111\u00e3\s+)?\u0111\u01b0\u1ee3c\s+s\u1eeda\s+\u0111\u1ed5i,\s*b\u1ed5\s+sung\b(?P<tail>.*)$', re.I | re.S)
+PRIOR_AMENDMENT_AGENT = re.compile(r'\b(?:theo|b\u1edfi|t\u1ea1i|c\u1ee7a)\b', re.I)
+
+
+def _split_target_and_prior(target):
+    """Separate target document from intermediate amending documents in a lead-in clause."""
+    match = PRIOR_AMENDMENT_CLAUSE.search(target)
+    if not match:
+        return target, []
+    head = target[:match.start()]
+    tail = match.group('tail')
+    head_codes = DOC_CODE.findall(head)
+    head_names = DOCUMENT_NAME.findall(head)
+    tail_codes = list(dict.fromkeys(normalize_document_number(c) for c in DOC_CODE.findall(tail)))
+    if (head_codes or head_names) and tail_codes and PRIOR_AMENDMENT_AGENT.search(tail):
+        return head, tail_codes
+    return target, []
+
+
 def _document_hint(text):
     """Read only the target part of a phrase command, not its quoted payload."""
     phrase = PHRASE.search(text)
-    target = phrase['locator'] if phrase else text
+    raw_target = phrase['locator'] if phrase else text
+    target, prior_codes = _split_target_and_prior(raw_target)
     codes = list(dict.fromkeys(normalize_document_number(code) for code in DOC_CODE.findall(target)))
+    prior_codes = [code for code in prior_codes if code not in codes]
     names = list(dict.fromkeys(_normalize_identity(m.group()) for m in DOCUMENT_NAME.finditer(target)))
-    return codes, names, bool(DOCUMENT_REFERENCE.search(target))
+    return codes, names, bool(DOCUMENT_REFERENCE.search(target)), prior_codes
+
+
+def analyze_target_hint(text, scope):
+    codes, names, explicit, prior_codes = _document_hint(text)
+    used_scope = False
+    if not (codes or names or explicit):
+        codes, names, _, scope_prior = _document_hint(scope)
+        prior_codes = list(dict.fromkeys(prior_codes + scope_prior))
+        used_scope = True
+    return codes, names, prior_codes, used_scope
 
 
 def target_hint(text, scope):
-    codes, names, explicit = _document_hint(text)
-    if not (codes or names or explicit):
-        codes, names, _ = _document_hint(scope)
+    codes, names, _, _ = analyze_target_hint(text, scope)
     return codes, names
 
 
