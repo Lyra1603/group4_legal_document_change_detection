@@ -1,4 +1,5 @@
-"""Classify semantic aspects and apply the agreed wording-only severity."""
+"""Classify semantic aspects and apply the supported severity rules."""
+from .semantic_diff import deadline_values
 
 PRIORITY = ('CONSEQUENCES_SANCTIONS', 'RIGHTS_DUTIES_ACTIONS', 'SUBJECT_OBJECT',
             'CONDITIONS_EXCEPTIONS', 'PROCEDURE_AUTHORITY', 'TIME_QUANTITY',
@@ -17,11 +18,22 @@ def score_changes(semantic):
         if change['is_meaningful_change'] is False and not aspects:
             category, level = 'WORDING_ONLY', 'LOW'
             reason = 'Chỉ đổi cách diễn đạt, giữ nguyên nghĩa.'
+        elif change['is_meaningful_change'] is True and aspects and not warnings and all(
+            aspect['field_group'] == 'TIME_QUANTITY'
+            and aspect['old_quote'] and aspect['new_quote']
+            and deadline_values(aspect['old_quote'], aspect['new_quote']) == (
+                aspect['old_value'], aspect['new_value'])
+            and all(any(quote in ref['quote'] for ref in aspect['evidence'])
+                    for quote in (aspect['old_quote'], aspect['new_quote']))
+            for aspect in aspects
+        ):
+            level = 'HIGH'
+            reason = 'Thời hạn thay đổi và có trích dẫn đối chiếu trước và sau.'
         else:
             reason = (f'Nhóm chính {category} lấy từ khía cạnh đã xác định. ' if category else '')
             reason += 'Chưa đủ căn cứ chấm mức tác động theo rubric.'
             warnings.append(reason)
         scores.append({'change_id': change['change_id'], 'category': category, 'significance': level,
-                       'is_critical': False if level == 'LOW' else None, 'reason': reason,
+                       'is_critical': False if level is not None else None, 'reason': reason,
                        'needs_review': bool(warnings), 'review_reason': ' '.join(dict.fromkeys(warnings))})
     return scores

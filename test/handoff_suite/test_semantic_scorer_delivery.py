@@ -4,9 +4,11 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 import unittest
+from copy import deepcopy
 
 from fastapi.testclient import TestClient
 
+from backend.app.change_analysis.scorer import score_changes
 from backend.app.schemas.report_validation import validate_report
 from backend.shared_demo import create_app
 from test.demo_suite.test_web_demo import amendment_docx, base_docx
@@ -43,6 +45,36 @@ def compare(client, pairs):
 
 
 class SemanticScorerDeliveryTests(unittest.TestCase):
+    def test_verified_deadline_change_keeps_high_severity(self):
+        old, new = ('Bên nhận tài sản phải thông báo trong thời hạn 30 ngày.',
+                    'Bên nhận tài sản phải thông báo trong thời hạn 15 ngày.')
+        with TemporaryDirectory() as runtime, TestClient(
+            create_app(settings={}, runtime=Path(runtime))
+        ) as client:
+            response = compare(client, [(old, new)])
+            self.assertEqual(response.status_code, 200, response.text)
+            row, = response.json()['results']
+
+        # The local web demo still flags context for verification.
+        self.assertIsNone(row['scoring'][0]['significance'])
+        semantic = deepcopy(row['semantic_diff'])
+        change, = semantic['changes']
+        aspect, = change['aspects']
+        change.update(needs_review=False, review_reason='')
+        semantic.update(needs_review=False, review_reason='')
+        score, = score_changes(semantic)
+        self.assertEqual(score['change_id'], change['change_id'])
+        self.assertEqual(score['category'], 'TIME_QUANTITY')
+        self.assertEqual(score['significance'], 'HIGH')
+        self.assertIs(score['is_critical'], False)
+        self.assertFalse(score['needs_review'])
+
+        aspect['evidence'] = [ref for ref in aspect['evidence']
+                              if aspect['new_quote'] not in ref['quote']]
+        score, = score_changes(semantic)
+        self.assertIsNone(score['significance'])
+        self.assertTrue(score['needs_review'])
+
     def test_api_reports_and_scoring_join(self):
         expected = {
             MEANING: (True, 'RIGHTS_DUTIES_ACTIONS', None),
