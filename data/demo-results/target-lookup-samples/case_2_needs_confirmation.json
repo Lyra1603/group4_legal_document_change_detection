@@ -1,0 +1,153 @@
+{
+  "amendment_document": {
+    "filename": "85_2011_NĐ-CP.docx",
+    "document_date": "2006-09-21"
+  },
+  "targets": [
+    {
+      "document_number": "100/2006/NĐ-CP",
+      "status": "NEEDS_CONFIRMATION",
+      "selection_reason": "Tìm thấy 2 ứng viên mang số hiệu 100/2006/NĐ-CP trong kho. Cần người dùng xác nhận đúng cơ quan ban hành / phiên bản trước sửa đổi.",
+      "instructions": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:14"
+          ],
+          "quote": "1. Bổ sung các khoản 11, 12, 13, 14 và 15 Điều 4 như sau:"
+        },
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:21"
+          ],
+          "quote": "2. Điều 10 được sửa đổi như sau:"
+        },
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:24"
+          ],
+          "quote": "3. Bổ sung Điều 19a vào sau Điều 19:"
+        },
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:31"
+          ],
+          "quote": "4. Bổ sung Điều 20a vào sau Điều 20:"
+        },
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:37"
+          ],
+          "quote": "5. Khoản 2 Điều 23 được sửa đổi như sau:"
+        },
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:39"
+          ],
+          "quote": "6. Điều 26 được sửa đổi như sau:"
+        },
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:44"
+          ],
+          "quote": "7. Điều 28 được sửa đổi như sau:"
+        },
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:49"
+          ],
+          "quote": "8. Điều 36 được sửa đổi như sau:"
+        },
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:54"
+          ],
+          "quote": "9. Khoản 1 Điều 37 được sửa đổi như sau:"
+        },
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:56"
+          ],
+          "quote": "10. Điểm a khoản 1 Điều 39 được sửa đổi như sau:"
+        },
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:59"
+          ],
+          "quote": "11. Điều 41 được sửa đổi như sau:"
+        },
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:72"
+          ],
+          "quote": "12. Bổ sung Điều 45a vào sau Điều 45:"
+        },
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:82"
+          ],
+          "quote": "13. Bổ sung khoản 4 Điều 46 như sau:"
+        },
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:86"
+          ],
+          "quote": "14. Thay cụm từ “Bộ Văn hóa - Thông tin” bằng cụm từ “Bộ Văn hóa, Thể thao và Du lịch”."
+        },
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:87"
+          ],
+          "quote": "Thay cụm từ “Sở Văn hóa - Thông tin” bằng cụm từ “Sở Văn hóa, Thể thao và Du lịch”."
+        },
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:88"
+          ],
+          "quote": "Thay cụm từ “Cục Bản quyền tác giả Văn học - Nghệ thuật” bằng cụm từ “Cục Bản quyền tác giả”."
+        }
+      ],
+      "candidates": [
+        {
+          "id": "c6007a57242312ffdc44bebe047fc861f2a43a9a7057687f57ce87ba8575895d",
+          "filename": "100_2006_NĐ-CP.docx",
+          "title": "Nghị định số 100/2006/NĐ-CP Quy định chi tiết và hướng dẫn thi hành một số điều của Bộ luật Dân sự, Luật Sở hữu trí tuệ về quyền tác giả và quyền liên quan",
+          "document_date": "2006-09-21",
+          "effective_date": "",
+          "validity_status": "",
+          "issuing_body": "Chính phủ",
+          "source": "https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=15289",
+          "version_note": "Dataset HTML snapshot converted to DOCX; not a consolidated or verified immediately-before-S version."
+        },
+        {
+          "id": "c7fb8c5074b8282eb23f5b09eeefa6e49cc92f86f6fb85943f08c3480ce7fe8d",
+          "filename": "100_2006_NĐ-CP.docx",
+          "title": "Nghị định số 100/2006/NĐ-CP Quy định chi tiết và hướng dẫn thi hành một số điều của Bộ luật Dân sự, Luật Sở hữu trí tuệ về quyền tác giả và quyền liên quan",
+          "document_date": "21/09/2006",
+          "effective_date": "17/10/2006",
+          "validity_status": "Hết hiệu lực toàn bộ",
+          "issuing_body": "Chính phủ",
+          "source": "https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=15289",
+          "version_note": "Kho dân sự (ID 15289); ban hành 21/09/2006; hiệu lực 17/10/2006; bản gốc từ dữ liệu VBPL (không phải bản hợp nhất)."
+        }
+      ]
+    }
+  ],
+  "unresolved": [],
+  "issues": []
+}
