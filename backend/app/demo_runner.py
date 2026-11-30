@@ -49,6 +49,8 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
     boundary = adapt_documents(parsed)
     check_deadline(deadline)
     items, warnings = link_amendments(boundary, verified_base_number=verified_base_number)
+    context_only_review_ids = {w['amendment_id'] for w in warnings
+                               if w['code'] == 'CONTEXT_NOT_CONFIRMED'}
     if context_client is None:
         warnings.append(issue('context', 'LIGHTRAG_DISABLED', 'LightRAG chưa bật; đang dùng nguồn cục bộ, không giả lập retrieval.'))
     warnings.append(issue('semantic', 'LOCAL_BASELINE_ONLY', 'Demo quy tắc cục bộ; model chưa chọn, không tự xác nhận ngữ cảnh hoặc mức tác động.'))
@@ -89,7 +91,11 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
         context, text, semantic = run_semantic_stage(item,
             context_prepare=lambda value: prepare_index(value, registry, context_client),
             context_work=lambda value, diff: build_context(value, registry, context_client, text_diff=diff),
-            text_diff=compute_text_diff, semantic_diff=detect_semantic_changes)
+            text_diff=compute_text_diff,
+            semantic_diff=lambda enriched, diff: detect_semantic_changes(
+                enriched, diff, review_is_context_only=(
+                    item['amendment_id'] in context_only_review_ids
+                    and enriched['review_reason'] == item['review_reason'])))
         validate_amendment(context.amendment, boundary.documents, boundary.clauses)
         score = score_changes(semantic)
         result = {'amendment': context.amendment, 'text_diff': text, 'semantic_diff': semantic, 'scoring': score}

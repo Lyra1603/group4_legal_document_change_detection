@@ -1,4 +1,4 @@
-"""Conservative scoring adapted from Ngọc Anh 92074d51536d; no invented severity."""
+"""Classify semantic aspects and apply the supported severity rules."""
 from .semantic_diff import deadline_values
 
 PRIORITY = ('CONSEQUENCES_SANCTIONS', 'RIGHTS_DUTIES_ACTIONS', 'SUBJECT_OBJECT',
@@ -13,20 +13,27 @@ def score_changes(semantic):
         groups = {a['field_group'] for a in aspects}
         category = next((g for g in PRIORITY if g in groups), None)
         level = None
-        reason = change['review_reason']
-        if change['is_meaningful_change'] is False and not aspects and not change['needs_review']:
+        warnings = [entry['review_reason'] or 'Nhận định ngữ nghĩa cần kiểm tra.'
+                    for entry in (change, *aspects) if entry['needs_review']]
+        if change['is_meaningful_change'] is False and not aspects:
             category, level = 'WORDING_ONLY', 'LOW'
-        elif change['is_meaningful_change'] is True and aspects and not change['needs_review']:
-            supported = all(a['field_group'] == 'TIME_QUANTITY' and a['old_quote'] and a['new_quote']
-                            and deadline_values(a['old_quote'], a['new_quote']) == (a['old_value'], a['new_value'])
-                            and all(any(q in e['quote'] for e in a['evidence']) for q in (a['old_quote'], a['new_quote']))
-                            for a in aspects)
-            if supported:
-                level = 'HIGH'
-        if level is None:
-            reason = reason or 'Chưa đủ căn cứ chấm mức tác động theo rubric; cần kiểm tra.'
+            reason = 'Chỉ đổi cách diễn đạt, giữ nguyên nghĩa.'
+        elif change['is_meaningful_change'] is True and aspects and not warnings and all(
+            aspect['field_group'] == 'TIME_QUANTITY'
+            and aspect['old_quote'] and aspect['new_quote']
+            and deadline_values(aspect['old_quote'], aspect['new_quote']) == (
+                aspect['old_value'], aspect['new_value'])
+            and all(any(quote in ref['quote'] for ref in aspect['evidence'])
+                    for quote in (aspect['old_quote'], aspect['new_quote']))
+            for aspect in aspects
+        ):
+            level = 'HIGH'
+            reason = 'Thời hạn thay đổi và có trích dẫn đối chiếu trước và sau.'
+        else:
+            reason = (f'Nhóm chính {category} lấy từ khía cạnh đã xác định. ' if category else '')
+            reason += 'Chưa đủ căn cứ chấm mức tác động theo rubric.'
+            warnings.append(reason)
         scores.append({'change_id': change['change_id'], 'category': category, 'significance': level,
-                       'is_critical': level == 'CRITICAL' if level else None,
-                       'reason': 'Chưa chấm mức tác động khi ngữ nghĩa/ngữ cảnh chưa xác nhận.' if level is None else 'Áp dụng quy tắc pilot đã hỗ trợ, không suy mức từ số chữ thay đổi.',
-                       'needs_review': bool(reason), 'review_reason': reason})
+                       'is_critical': False if level is not None else None, 'reason': reason,
+                       'needs_review': bool(warnings), 'review_reason': ' '.join(dict.fromkeys(warnings))})
     return scores
