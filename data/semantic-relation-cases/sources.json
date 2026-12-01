@@ -1,0 +1,37 @@
+{
+  "change": {
+    "kind": "RENAME_ONLY",
+    "target_number": "99/2022/NĐ-CP",
+    "article": "10",
+    "clause": "1",
+    "evidence": {
+      "document_number": "18/2026/NĐ-CP",
+      "locator": "Điểm đ khoản 10 Điều 11",
+      "source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/2161-vbhn-btp.pdf#page=13",
+      "quote": "Cụm từ “Sở Tài nguyên và Môi trường” được thay thế bởi cụm từ “Sở Nông nghiệp và Môi trường”",
+      "source_locator": "Chú thích 11 tại khoản 1 Điều 10 của 2161/VBHN-BTP",
+      "verification": "EXTERNAL_REFERENCE_CARRIED_FROM_HCI"
+    },
+    "target_version_sha256": "c2f4d202f6caacbdaa8e09fee5359ed65817151288dd6293ffaa08f9cef43b4c"
+  },
+  "documents": [
+    {
+      "id": "159372",
+      "number": "99/2022/NĐ-CP",
+      "path": "99_2022_NĐ-CP.docx",
+      "sha256": "c2f4d202f6caacbdaa8e09fee5359ed65817151288dd6293ffaa08f9cef43b4c"
+    },
+    {
+      "id": "147004",
+      "number": "21/2021/NĐ-CP",
+      "path": "21_2021_NĐ-CP.docx",
+      "sha256": "356477b491847762bbbf5079990cda3529dc303c8468f282400c0f0f8f3b9d91"
+    },
+    {
+      "id": "95942",
+      "number": "91/2015/QH13",
+      "path": "91_2015_QH13.docx",
+      "sha256": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784"
+    }
+  ]
+}
