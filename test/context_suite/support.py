@@ -27,6 +27,8 @@ class ContractServer:
     def __init__(self, workspace="demo", behavior="normal"):
         self.workspace, self.behavior = workspace, behavior
         self.records = []
+        self.tracks = {}
+        self.track_counter = 0
         self.calls = []
         self.deleted = []
         self.queries = []
@@ -42,15 +44,23 @@ class ContractServer:
         if path == "/documents/status_counts":
             return httpx.Response(200, json={"status_counts": {"processed": len(self.records), "pending": 0}})
         if path == "/documents/texts":
-            self.records = [{"id": f"doc-{i}", "file_path": s, "content": t,
+            batch = [{"id": f"doc-{len(self.records)+i}", "file_path": s, "content": t,
                              "status": "pending" if self.behavior == "pending" else "processed"}
                             for i, (s, t) in enumerate(zip(body["file_sources"], body["texts"]))]
+            self.records.extend(batch)
+            self.track_counter += 1
+            track_id = "track-demo" if self.track_counter == 1 else f"track-demo-{self.track_counter}"
+            self.tracks[track_id] = batch
             if self.behavior == "lost_ack":
                 raise httpx.ReadTimeout("contract double lost ack", request=request)
-            return httpx.Response(200, json={"status": "success", "track_id": "track-demo"})
-        if path == "/documents/track_status/track-demo":
-            return httpx.Response(200, json={"track_id": "track-demo", "documents": self.records,
-                                           "total_count": len(self.records), "status_summary": {}})
+            return httpx.Response(200, json={"status": "success", "track_id": track_id})
+        if path.startswith("/documents/track_status/"):
+            track_id = path.rsplit("/", 1)[-1]
+            if track_id not in self.tracks:
+                return httpx.Response(404, json={"error": "unknown track"})
+            docs = self.tracks[track_id]
+            return httpx.Response(200, json={"track_id": track_id, "documents": docs,
+                                           "total_count": len(docs), "status_summary": {}})
         if path == "/query/data":
             self.queries.append(body['query'])
             if self.behavior == "timeout":
@@ -72,6 +82,8 @@ class ContractServer:
                 return httpx.Response(200, json={"status": "busy", "doc_id": "", "message": "busy"})
             self.deleted.extend(body["doc_ids"])
             self.records = [r for r in self.records if r["id"] not in body["doc_ids"]]
+            for track_id, docs in self.tracks.items():
+                self.tracks[track_id] = [r for r in docs if r["id"] not in body["doc_ids"]]
             return httpx.Response(200, json={"status": "deletion_started", "doc_id": "", "message": "scheduled"})
         if path == "/graphs":
             return httpx.Response(200, json={"nodes": [], "edges": [], "test_double": True})
