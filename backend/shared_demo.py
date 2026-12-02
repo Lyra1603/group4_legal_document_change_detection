@@ -63,7 +63,7 @@ def _inspect_upload(upload, document_id, role, inspect):
         upload.file.close()
 
 
-def create_app(*, settings=None, runtime=None, service=None, document_graph_path=None):
+def create_app(*, settings=None, runtime=None, service=None, document_graph_path=None, semantic_graph_cases=None):
     service = service or SharedContextService(ROOT, runtime or ROOT / 'runtime/lightrag/shared',
         read_provider_env(os.getenv('POCS_PROVIDER_ENV_FILE')) if settings is None else settings)
 
@@ -178,7 +178,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
 
     @lru_cache(maxsize=1)
     def document_graph():
-        return DocumentGraphView(graph_path)
+        return DocumentGraphView(graph_path, semantic_path=semantic_graph_cases, root=ROOT)
 
     def require_document_graph():
         try:
@@ -200,6 +200,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         node_id: Annotated[str | None, Query(max_length=240)] = None,
         offset: Annotated[int, Query(ge=0)] = 0,
         limit: Annotated[int, Query(ge=1, le=40)] = 12,
+        relations: Annotated[str | None, Query(max_length=100)] = None,
     ):
         graph = require_document_graph()
         if q is not None:
@@ -210,7 +211,8 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         if selected not in graph.nodes:
             raise HTTPException(404, detail=dict(code='DOCUMENT_GRAPH_NODE_NOT_FOUND',
                                 message='Văn bản không có trong đồ thị.'))
-        return {**graph.summary, **graph.selection(selected, offset, limit)}
+        allowed = None if relations is None else set(relations.split(','))
+        return {**graph.summary, **graph.selection(selected, offset, limit, relations=allowed)}
 
     @app.get('/api/demo/corpus')
     def corpus():
@@ -251,6 +253,7 @@ def main():
     parser.add_argument('--port', type=int, default=8000)
     parser.add_argument('--provider-env-file', type=Path)
     parser.add_argument('--document-graph-file', type=Path)
+    parser.add_argument('--semantic-graph-cases', type=Path, help='cases.json from the civil semantic CLI')
     parser.add_argument('--check-providers', action='store_true',
                         help='Run two small Groq/Jina requests without starting the web server')
     args = parser.parse_args()
@@ -273,7 +276,8 @@ def main():
         if (location / 'docker.exe').exists():
             os.environ['PATH'] = str(location) + os.pathsep + os.environ.get('PATH', '')
     import uvicorn
-    uvicorn.run(create_app(settings=settings, document_graph_path=args.document_graph_file),
+    uvicorn.run(create_app(settings=settings, document_graph_path=args.document_graph_file,
+                           semantic_graph_cases=args.semantic_graph_cases),
                 host=args.host, port=args.port, workers=1)
 
 

@@ -1,6 +1,6 @@
 import {createGraphOverview} from './document-graph-overview.js';
 
-import {relationStyles} from './document-graph-renderer.js';
+import {relationGroups, relationStyles} from './document-graph-renderer.js';
 
 const labels = Object.fromEntries(Object.entries(relationStyles).map(([key, value]) => [key, value.label]));
 const statuses = {AVAILABLE:'Có toàn văn DOCX', MISSING_FULL_TEXT:'Chưa có toàn văn', READ_ERROR:'Không đọc được DOCX'};
@@ -32,7 +32,10 @@ export function mountDocumentGraph(make, request) {
   evidence.hidden = true;
   const switcher = make('div', undefined, 'graph-overview-tools graph-view-controls');
   const fullView = make('div', undefined, 'graph-overview');
-  panel.append(heading, totals, switcher, form, results, fullView, neighborhood, evidence);
+  const filters = make('div');
+  const review = make('p', undefined, 'meta');
+  review.hidden = true;
+  panel.append(heading, totals, switcher, filters, review, form, results, fullView, neighborhood, evidence);
   document.querySelector('[aria-labelledby="upload-title"]').before(panel);
 
   const number = new Intl.NumberFormat('vi-VN');
@@ -50,14 +53,17 @@ export function mountDocumentGraph(make, request) {
     return control;
   }
 
-  const overview = createGraphOverview(fullView, make, request, id => setMode(false, id));
+  const overview = createGraphOverview(fullView, make, request, id => setMode(false, id),
+    filters, () => { if (!fullMode) select(selectionId); });
   const fullButton = button('Toàn bộ đồ thị', () => setMode(true));
   const detailButton = button('Quanh một văn bản', () => setMode(false));
   switcher.append(fullButton, detailButton);
 
-  function showTotals(nodes, edges) {
+  function showTotals(nodes, edges, issues = []) {
     totals.textContent = number.format(nodes) + ' nút · ' + number.format(edges) + ' cạnh';
     form.hidden = !nodes;
+    review.hidden = !issues.length;
+    review.textContent = issues.length ? 'Quan hệ ngữ nghĩa cần rà soát · ' + issues.join(' · ') : '';
   }
 
   async function setMode(full, id = selectionId) {
@@ -69,7 +75,7 @@ export function mountDocumentGraph(make, request) {
     detailButton.setAttribute('aria-pressed', String(!full));
     if (full) {
       const snapshot = await overview.load();
-      if (fullMode && snapshot) showTotals(snapshot.node_count, snapshot.edge_count);
+      if (fullMode && snapshot) showTotals(snapshot.node_count, snapshot.edge_count, snapshot.semantic_review);
       else if (fullMode) totals.textContent = '';
     } else {
       select(id);
@@ -96,8 +102,17 @@ export function mountDocumentGraph(make, request) {
     if (edge.target_resolution === 'OUTSIDE_CATALOG') {
       evidence.append(make('p', 'Đích ngoài danh mục. Số hiệu được giữ theo đoạn nguồn.', 'meta'));
     }
-    evidence.append(make('p', 'Nguồn ' + (source.source?.path || source.id), 'meta'));
-    for (const entry of edge.evidence) {
+    const semantic = edge.relation === 'SEMANTIC';
+    if (semantic) evidence.append(make('p', edge.case_id, 'meta'), make('p', edge.explanation),
+      make('p', 'Quan hệ giữa hai quy định. Đánh giá tác động của một chỉ dẫn S cần đối chiếu trước–sau riêng.', 'meta'));
+    else evidence.append(make('p', 'Nguồn ' + (source.source?.path || source.id), 'meta'));
+    for (const [index, entry] of edge.evidence.entries()) {
+      if (semantic) {
+        const locator = [entry.article && 'Điều ' + entry.article, entry.clause && 'Khoản ' + entry.clause,
+          entry.point && 'Điểm ' + entry.point].filter(Boolean).join(' · ');
+        evidence.append(make('h4', (index === 0 ? 'Đầu nguồn · ' : 'Đầu đích · ') + title(index === 0 ? source : target)),
+          make('p', locator, 'meta'), make('p', entry.path, 'meta'));
+      }
       evidence.append(make('p', entry.document_id + ' · ' + entry.source_refs.join(', '), 'meta'),
         make('blockquote', entry.quote, 'instruction'));
     }
@@ -162,7 +177,7 @@ export function mountDocumentGraph(make, request) {
         const [from, to] = fromCurrent ? [a, b] : [b, a];
         const group = svgElement('g', {class:'graph-network-link'});
         const coords = {x1:from[0], y1:from[1], x2:to[0], y2:to[1]};
-        const edgeLabel = labels[edge.relation] || edge.relation;
+        const edgeLabel = relationGroups.find(group => group.types.includes(edge.relation))?.label || edge.relation;
         const style = relationStyles[edge.relation];
         if (style) group.style.setProperty('--relation-color', style.color);
         group.append(svgElement('line', {...coords, class:'graph-link-hit'}),
@@ -211,7 +226,7 @@ export function mountDocumentGraph(make, request) {
     current.append(make('p', [node.id, node.source?.path].filter(Boolean).join(' · '), 'meta'));
     neighborhood.append(current);
     if (!data.total) {
-      neighborhood.append(drawNetwork(node, [], new Map()), make('p', 'Văn bản này chưa có cạnh trong đồ thị.'));
+      neighborhood.append(drawNetwork(node, [], new Map()), make('p', 'Văn bản này chưa có cạnh theo bộ lọc đang chọn.'));
       return;
     }
     const connections = make('div', undefined, 'graph-connections');
@@ -247,7 +262,7 @@ export function mountDocumentGraph(make, request) {
 
   async function select(id, offset = 0) {
     const run = ++selectionRun;
-    const params = new URLSearchParams({offset});
+    const params = new URLSearchParams({offset, relations:overview.enabledRelations().join(',')});
     if (id) params.set('node_id', id);
     evidence.hidden = true;
     neighborhood.replaceChildren(make('p', 'Đang đọc quan hệ…', 'meta'));
@@ -255,7 +270,7 @@ export function mountDocumentGraph(make, request) {
       const data = await request(endpoint + '?' + params);
       if (run !== selectionRun) return;
       selectionId = data.node?.id;
-      if (!fullMode) showTotals(data.node_count, data.edge_count);
+      if (!fullMode) showTotals(data.node_count, data.edge_count, data.semantic_review);
       renderNeighborhood(data);
     } catch (error) {
       if (run !== selectionRun) return;
