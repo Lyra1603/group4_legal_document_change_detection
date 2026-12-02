@@ -1,6 +1,8 @@
 ﻿"""S-only handoff, source boundaries and bounded retrieval regressions."""
 from dataclasses import replace
 import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
@@ -63,6 +65,33 @@ class SharedTargetLookupTests(unittest.TestCase):
                 self.assertEqual(mismatched.status_code, 422)
                 self.assertEqual(mismatched.json()['detail']['code'], 'V1_IDENTITY_MISMATCH')
                 self.assertEqual(client.get('/api/demo/targets/candidates/unknown').status_code, 404)
+
+    def test_candidate_download_reuses_catalog_and_rechecks_snapshot(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = root / 'data'
+            data.mkdir()
+            source = data / 'v1.docx'
+            source.write_bytes(b'original')
+            v1 = target_lookup.Candidate('22/2019/TT-NHNN', source, target_lookup.file_digest(source),
+                                         '', '', '', '')
+            with patch('backend.shared_demo.ROOT', root), patch(
+                    'backend.shared_demo.load_catalog', return_value=[v1]) as load:
+                with TestClient(create_app(settings={})) as client:
+                    url = '/api/demo/targets/candidates/' + v1.id
+                    self.assertEqual(client.get(url).content, b'original')
+                    self.assertEqual(client.get(url).content, b'original')
+                    self.assertEqual(load.call_count, 1)
+                    (data / 'manifest.csv').write_text('changed', encoding='utf-8')
+                    self.assertEqual(client.get(url).content, b'original')
+                    self.assertEqual(load.call_count, 2)
+                    source.write_bytes(b'changed version')
+                    response = client.get(url)
+                    self.assertEqual(response.status_code, 404)
+                    self.assertEqual(response.json()['detail']['code'], 'V1_CANDIDATE_UNAVAILABLE')
+                    source.unlink()
+                    self.assertEqual(client.get(url).status_code, 404)
+                    self.assertEqual(load.call_count, 3)
 
     def test_two_candidate_versions_never_auto_match(self):
         amendment = ROOT / 'data/raw/case_02' / SAMPLES['case_02']['s']
