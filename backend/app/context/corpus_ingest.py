@@ -253,6 +253,47 @@ class CorpusEvidenceRegistry:
         raise ValueError("RETRIEVAL_QUOTE_NOT_LITERAL_SOURCE")
 
 
+def query_indexed_corpus(root, manifest_path, config, query):
+    """Verify the workspace and query its ready tracks without reindexing."""
+    if not manifest_path.is_file():
+        raise RetrievalError("CORPUS_MANIFEST_NOT_READY")
+    try:
+        manifest_lock = lock_file(manifest_path.with_name(manifest_path.name + ".lock"))
+    except OSError:
+        raise RetrievalError("CORPUS_MANIFEST_NOT_READY") from None
+    try:
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            if (manifest["format"] != FORMAT or manifest["state"] != "READY"
+                    or manifest["workspace"] != config.workspace or manifest["upstream_commit"] != UPSTREAM_COMMIT):
+                raise ValueError("manifest is not ready for this workspace")
+            snapshot = manifest["snapshot_id"]
+            ledger_dir = manifest_path.parent / "client-ledger"
+            if not re.fullmatch(r"[0-9a-f]{64}", snapshot) or not ledger_dir.is_dir():
+                raise ValueError("invalid snapshot or ledger")
+        except (OSError, ValueError, KeyError, TypeError):
+            raise RetrievalError("CORPUS_MANIFEST_NOT_READY") from None
+        client = LightRAGClient(config, "corpus_" + snapshot[:24], ledger_dir,
+                                deadline=time.monotonic() + 90, resume=True)
+        try:
+            registry = CorpusEvidenceRegistry(root, manifest, client.tracks)
+            indexed = {source for track in client.tracks if track["phase"] == "READY"
+                       for source in track["sources"]}
+            if client.ledger.stem != manifest.get("endpoint_hash") or not registry.sources or indexed != set(registry.sources):
+                raise RetrievalError("RESUME_LEDGER_MANIFEST_MISMATCH")
+            evidence = [registry.evidence(chunk) for chunk in client.query(query)["chunks"]]
+            if not evidence:
+                raise RetrievalError("RETRIEVAL_EMPTY")
+            return dict(evidence=evidence, source_kind="INDEXED_DOCX", snapshot_id=snapshot,
+                        graph=None, legal_impact_confirmed=False)
+        finally:
+            client.close()
+    except (OSError, ValueError, KeyError, TypeError):
+        raise RetrievalError("RETRIEVAL_SOURCE_MISMATCH") from None
+    finally:
+        unlock_file(manifest_lock)
+
+
 def run_corpus_ingest(root: Path, manifest_path: Path, report_path: Path,
                       config, *, batch_size: int = 100, deadline_seconds: int = 1800,
                       query: str | None = None, transport=None, catalog: Path | None = None) -> dict:

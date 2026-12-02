@@ -162,7 +162,7 @@ class SharedContextService:
         with self.state_lock:
             return deepcopy(self.comparisons.get(comparison_id))
 
-    def compare(self, parsed, comparison_id, deadline):
+    def compare(self, parsed, comparison_id, deadline, *, catalog=None):
         server = client = None
         artifact = dict(state='FAILED', issues=[], items=[], graph=None,
                         index_scope='CITED_AMENDMENT_BLOCKS_AND_UPLOADED_REFERENCES')
@@ -191,10 +191,11 @@ class SharedContextService:
                     except (RetrievalError, ValueError):
                         artifact['issues'].append('GRAPH_UNAVAILABLE_OR_UNVERIFIED')
             base = next(document for document in parsed if document.document.role == 'BASE')
+            catalog = catalog if catalog is not None else lambda: load_catalog(self.root)
             outcome = run_demo_analysis(parsed, comparison_id, deadline,
                 context_client=client, context_sink=capture,
                 pack_context_blocks=self.settings.get('LEGAL_AI_PROVIDER') == 'groq-jina',
-                verified_base_number=base_identity(base, load_catalog(self.root)))
+                verified_base_number=base_identity(base, catalog))
             artifact['state'] = 'READY' if artifact['items'] and all(x['verified'] for x in artifact['items']) and not artifact['issues'] else 'PARTIAL'
             for code in artifact['issues']:
                 outcome.warnings.append(issue('context', code, 'LightRAG chưa xác minh được; xem trạng thái Context.'))

@@ -3,23 +3,28 @@ import argparse
 import json
 from contextlib import asynccontextmanager
 from functools import lru_cache
+from hashlib import sha256
 import logging
 import os
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
+from threading import Lock
 from time import monotonic
 from typing import Annotated
+from urllib.parse import quote
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel, Field
 
 from . import demo
 from .main import DEADLINE_SECONDS, _save_upload
 from .app.pipeline import PipelineInputError, parse_documents
 from .app.document_processing.document_number import normalize_document_number
-from .app.document_processing.target_lookup import base_identity, discover_targets, load_catalog
+from .app.document_processing.target_lookup import CIVIL_CATALOG_REL, base_identity, discover_targets, load_catalog
+from .app.config import LightRAGConfig
+from .app.context.corpus_ingest import query_indexed_corpus
 from .app.context.corpus_document_graph import GRAPH_FILENAME, RUN_DIRECTORY
 from .app.context.document_graph_view import DocumentGraphView
 from .app.context.owned_server import read_provider_env
@@ -33,6 +38,10 @@ MESSAGES = {
     'DEMO_BUSY': 'Máy chủ đang xử lý một lượt khác; vui lòng thử lại sau.',
     'INDEX_NOT_READY': 'Kho chưa index thành công; chưa thể truy xuất.',
     'CORPUS_RESTART_REQUIRED': 'Lượt index trước chưa hoàn tất hoặc đã lỗi. Quản trị kiểm tra dịch vụ, rồi khởi động lại demo để tạo kho riêng mới.',
+    'SERVER_RESERVED': 'Kho DOCX đang được kiểm tra hoặc truy xuất. Hãy thử lại sau.',
+    'CORPUS_MANIFEST_NOT_READY': 'Chỉ mục DOCX đã cấu hình chưa sẵn sàng hoặc sai workspace.',
+    'RESUME_LEDGER_MANIFEST_MISMATCH': 'Lô đã nạp không khớp với danh mục nguồn DOCX.',
+    'RETRIEVAL_SOURCE_MISMATCH': 'Không đối chiếu được kết quả với file và nguyên văn trong kho.',
     'INDEX_FAILED': 'Index thất bại. Quản trị kiểm tra provider, quota/billing và cấu hình model.',
     'RETRIEVAL_HTTP_ERROR': 'Dịch vụ truy xuất từ chối hoặc chưa xử lý được yêu cầu.',
     'RETRIEVAL_EMPTY': 'Không nhận được bằng chứng; chưa thể kết luận nội dung pháp luật.',
@@ -60,7 +69,8 @@ def _inspect_upload(upload, document_id, role, inspect):
         upload.file.close()
 
 
-def create_app(*, settings=None, runtime=None, service=None, document_graph_path=None):
+def create_app(*, settings=None, runtime=None, service=None, document_graph_path=None, semantic_graph_cases=None,
+               indexed_corpus=None):
     service = service or SharedContextService(ROOT, runtime or ROOT / 'runtime/lightrag/shared',
         read_provider_env(os.getenv('POCS_PROVIDER_ENV_FILE')) if settings is None else settings)
 
@@ -73,7 +83,8 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
 
     app = FastAPI(title='PoCS Shared Context Demo', lifespan=lifespan)
     app.state.context_service = service
-    app.state.analysis_runner = service.compare
+    app.state.analysis_runner = lambda parsed, comparison_id, deadline: service.compare(
+        parsed, comparison_id, deadline, catalog=lambda: catalog().values())
     # Reuse upload/validation and sample/static routes. Shared health/config/index
     # are explicit overrides; the old local-rules demo remains unchanged.
     app.router.routes.extend(r for r in demo.app.router.routes
@@ -87,31 +98,75 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
     @app.get('/health')
     def health():
         return dict(api='ok', mode='SHARED_CONTEXT', provider_configured=service.configured,
-                    corpus_state=service.status()['state'], semantic_mode='LOCAL_BASELINE')
+                    corpus_state='ATTACHED' if indexed_corpus is not None else service.status()['state'],
+                    semantic_mode='LOCAL_BASELINE')
 
     @app.get('/api/demo/config')
     def config():
         return {**demo.demo_config(), 'mode': 'SHARED_CONTEXT', 'lightrag_enabled': True,
                 'provider_configured': service.configured, 'model_selected': False,
                 'semantic_mode': 'LOCAL_BASELINE', 'server_key_required_in_browser': False,
-                'target_lookup_enabled': True}
+                'target_lookup_enabled': True, 'indexed_docx_enabled': indexed_corpus is not None}
 
     def failure(exc):
-        return HTTPException(409 if exc.code in ('DEMO_BUSY', 'CORPUS_RESTART_REQUIRED') else 503,
+        return HTTPException(409 if exc.code in ('DEMO_BUSY', 'CORPUS_RESTART_REQUIRED', 'SERVER_RESERVED') else 503,
             detail=dict(code=exc.code, message=MESSAGES.get(exc.code, 'Truy xuất chưa thành công; không kết luận không có thay đổi.')))
+
+    catalog_files = (ROOT / CIVIL_CATALOG_REL, ROOT / 'data/manifest.csv')
+    catalog_lock = Lock()
+    catalog_revision = None
+    catalog_entries = {}
+
+    def revision():
+        result = []
+        for path in catalog_files:
+            try:
+                info = path.stat()
+                result.append((info.st_mtime_ns, info.st_size, info.st_ino, info.st_ctime_ns))
+            except FileNotFoundError:
+                result.append(None)
+        return tuple(result)
+
+    def catalog():
+        nonlocal catalog_revision, catalog_entries
+        with catalog_lock:
+            current = revision()
+            if catalog_revision != current:
+                entries = {item.id: item for item in load_catalog(ROOT)}
+                if current != revision():
+                    raise HTTPException(503, detail=dict(code='V1_CATALOG_CHANGED',
+                                        message='Danh mục V1 đang cập nhật. Hãy tìm lại văn bản gốc.'))
+                catalog_revision, catalog_entries = current, entries
+            return catalog_entries
 
     @app.post('/api/demo/targets')
     def targets(doc_s: Annotated[UploadFile, File()]):
         return _inspect_upload(doc_s, 's', 'AMENDMENT',
-                               lambda parsed: discover_targets(parsed, load_catalog(ROOT)))
+                               lambda parsed: discover_targets(parsed, catalog().values()))
 
     @app.get('/api/demo/targets/candidates/{candidate_id}')
     def candidate_file(candidate_id: str):
-        for entry in load_catalog(ROOT):
-            if entry.id == candidate_id:
-                return FileResponse(entry.path, filename=entry.path.name)
+        nonlocal catalog_revision
+        entries = catalog()
+        entry = entries.get(candidate_id)
+        if entry is not None:
+            try:
+                path = entry.path.resolve(strict=True)
+                payload = path.read_bytes() if path.is_relative_to((ROOT / 'data').resolve()) else None
+            except OSError:
+                payload = None
+            if payload is not None and sha256(payload).hexdigest() == entry.digest:
+                media_type = ('application/pdf' if path.suffix.lower() == '.pdf'
+                              else 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+                return Response(payload, media_type=media_type, headers={
+                    'Content-Disposition': "attachment; filename*=UTF-8''" + quote(entry.path.name, safe=''),
+                    'Cache-Control': 'no-store',
+                })
+            with catalog_lock:
+                if catalog_entries is entries:
+                    catalog_revision = None
         raise HTTPException(404, detail=dict(code='V1_CANDIDATE_UNAVAILABLE',
-                            message='Phiên bản đã chọn không còn trong kho đã kiểm tra.'))
+                            message='Phiên bản đã chọn đã đổi hoặc không còn trong kho. Hãy tìm lại V1.'))
 
     @app.post('/api/demo/targets/verify-v1')
     def verify_v1(doc_v1: Annotated[UploadFile, File()], document_number: Annotated[str, Form()]):
@@ -120,7 +175,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         except ValueError:
             raise HTTPException(422, detail=dict(code='INVALID_TARGET_NUMBER',
                                 message='Số hiệu đích không hợp lệ.')) from None
-        actual = _inspect_upload(doc_v1, 'v1', 'BASE', lambda parsed: base_identity(parsed, load_catalog(ROOT)))
+        actual = _inspect_upload(doc_v1, 'v1', 'BASE', lambda parsed: base_identity(parsed, lambda: catalog().values()))
         if actual != expected:
             message = (f'File có số hiệu {actual}, đích yêu cầu {expected}.' if actual
                        else f'Chưa xác minh được số hiệu của file. Hãy bổ sung bản có số hiệu {expected}.')
@@ -131,7 +186,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
 
     @lru_cache(maxsize=1)
     def document_graph():
-        return DocumentGraphView(graph_path)
+        return DocumentGraphView(graph_path, semantic_path=semantic_graph_cases, root=ROOT)
 
     def require_document_graph():
         try:
@@ -153,6 +208,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         node_id: Annotated[str | None, Query(max_length=240)] = None,
         offset: Annotated[int, Query(ge=0)] = 0,
         limit: Annotated[int, Query(ge=1, le=40)] = 12,
+        relations: Annotated[str | None, Query(max_length=100)] = None,
     ):
         graph = require_document_graph()
         if q is not None:
@@ -163,14 +219,20 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         if selected not in graph.nodes:
             raise HTTPException(404, detail=dict(code='DOCUMENT_GRAPH_NODE_NOT_FOUND',
                                 message='Văn bản không có trong đồ thị.'))
-        return {**graph.summary, **graph.selection(selected, offset, limit)}
+        allowed = None if relations is None else set(relations.split(','))
+        return {**graph.summary, **graph.selection(selected, offset, limit, relations=allowed)}
 
     @app.get('/api/demo/corpus')
     def corpus():
+        if indexed_corpus is not None:
+            return dict(state='ATTACHED', source_kind='INDEXED_DOCX', sources={}, issues=[])
         return service.status()
 
     @app.post('/api/demo/corpus/index', status_code=202)
     def index_corpus():
+        if indexed_corpus is not None:
+            raise HTTPException(409, detail=dict(code='CORPUS_READ_ONLY',
+                                message='Chỉ mục DOCX do quản trị nạp trước.'))
         try:
             return service.start_corpus()
         except RetrievalError as exc:
@@ -181,6 +243,8 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         if not body.query.strip():
             raise HTTPException(422, detail=dict(code='QUERY_INVALID', message='Cần nhập câu hỏi.'))
         try:
+            if indexed_corpus is not None:
+                return query_indexed_corpus(*indexed_corpus, body.query.strip())
             return service.query(body.query.strip())
         except RetrievalError as exc:
             raise failure(exc) from None
@@ -204,9 +268,21 @@ def main():
     parser.add_argument('--port', type=int, default=8000)
     parser.add_argument('--provider-env-file', type=Path)
     parser.add_argument('--document-graph-file', type=Path)
+    parser.add_argument('--semantic-graph-cases', type=Path, help='cases.json from the civil semantic CLI')
+    parser.add_argument('--indexed-corpus-root', type=Path)
+    parser.add_argument('--indexed-corpus-manifest', type=Path)
     parser.add_argument('--check-providers', action='store_true',
                         help='Run two small Groq/Jina requests without starting the web server')
     args = parser.parse_args()
+    indexed_corpus = None
+    if args.indexed_corpus_root or args.indexed_corpus_manifest:
+        if not (args.indexed_corpus_root and args.indexed_corpus_manifest):
+            parser.error('Pass both --indexed-corpus-root and --indexed-corpus-manifest')
+        try:
+            indexed_corpus = (args.indexed_corpus_root.resolve(strict=True),
+                              args.indexed_corpus_manifest.resolve(strict=True), LightRAGConfig.from_env())
+        except (KeyError, ValueError, OSError):
+            parser.error('Invalid paths or POCS_LIGHTRAG configuration for indexed DOCX')
     try:
         settings = read_provider_env(args.provider_env_file)
     except (ValueError, OSError):
@@ -226,7 +302,8 @@ def main():
         if (location / 'docker.exe').exists():
             os.environ['PATH'] = str(location) + os.pathsep + os.environ.get('PATH', '')
     import uvicorn
-    uvicorn.run(create_app(settings=settings, document_graph_path=args.document_graph_file),
+    uvicorn.run(create_app(settings=settings, document_graph_path=args.document_graph_file,
+                           semantic_graph_cases=args.semantic_graph_cases, indexed_corpus=indexed_corpus),
                 host=args.host, port=args.port, workers=1)
 
 

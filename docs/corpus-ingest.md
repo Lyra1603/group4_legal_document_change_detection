@@ -1,6 +1,6 @@
 # Nạp kho DOCX vào LightRAG
 
-Chuyển CLI từ [HCI PR #4](https://github.com/BACHCONGDUNG/legal-document-review-hitl/pull/4) tại 6564193decb9305253e9b57fd2d6a292458e4e49. CLI dùng client, parser, định dạng nguồn POCS_SOURCE và cấu hình POCS_LIGHTRAG của PoCS. Điểm nối web demo, tìm V1 và báo cáo không đọc chỉ mục corpus này trong lượt cập nhật.
+Chuyển CLI từ [HCI PR #4](https://github.com/BACHCONGDUNG/legal-document-review-hitl/pull/4) tại 6564193decb9305253e9b57fd2d6a292458e4e49. CLI dùng client, parser, định dạng nguồn POCS_SOURCE và cấu hình POCS_LIGHTRAG của PoCS. Web demo hỗ trợ gắn chỉ mục DOCX đã nạp ở mục truy xuất kho.
 
 ## Chuẩn bị một kho riêng
 
@@ -26,3 +26,15 @@ Chỉ dùng toàn kho sau khi xác nhận hạn mức. Để thử trước, dù
 | Thiếu khối nguồn hoặc một khối vượt giới hạn | File bị đánh dấu FAILED và ghi lý do. Để chạy lại với cách chia đoạn khác, cần snapshot và workspace riêng phù hợp cấu hình. |
 
 Manifest, ledger và báo cáo nằm trong runtime/lightrag theo lệnh trên. Chạy lại với dữ liệu hoặc cấu hình sai phạm vi sẽ bị từ chối. CLI đóng kết nối HTTP khi kết thúc và để lại kho server cùng các lô đã xử lý. Các test trong test/context_suite/test_corpus_ingest.py dùng HTTP giả lập, tách riêng với kết quả Docker/provider thật.
+
+## Dùng lại chỉ mục đã nạp trên web
+
+Giữ Docker, workspace và thư mục chứa manifest cùng ledger từ lần chạy CLI. Dùng cùng `POCS_LIGHTRAG_URL`, `POCS_LIGHTRAG_WORKSPACE` và khóa server. Đặt biến môi trường `POCS_LIGHTRAG_MODE` thành `naive` cho ca kiểm chứng dưới đây.
+
+~~~powershell
+python -m backend.shared_demo --port 8002 --indexed-corpus-root <thu-muc-docx-da-nap> --indexed-corpus-manifest <thu-muc-runtime>/manifest.json
+~~~
+
+Mở **Truy xuất LightRAG trên kho DOCX đã nạp**. Mỗi truy vấn kiểm lại các lô đã xác nhận trên server. Khi mở kết quả, web hiển thị DOCX, SHA-256, các vị trí block và nguyên văn. Luồng đối chiếu S–V1 tiếp tục dùng phạm vi truy xuất riêng của từng lượt.
+
+Ca kiểm chứng dùng hai DOCX `26_2008_L-CTN.docx` và `24_2008_L-CTN.docx`. Nếu chép hai file vào thư mục thử, dùng hai hàng CSV thành công với ID gốc và đổi `download_path` thành đường dẫn tương đối trong thư mục thử. Câu hỏi **Trong Lệnh 26/2008/L-CTN, nghị quyết nào được công bố? Trích đúng dòng bắt đầu bằng Nghị quyết.** Kỳ vọng chứa đoạn từ `dataset:12316`, `26_2008_L-CTN.docx`, `block:9`.

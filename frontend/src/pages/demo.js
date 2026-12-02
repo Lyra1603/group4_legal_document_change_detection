@@ -335,6 +335,7 @@ function renderTargets() {
       : target.status === 'NEEDS_V1' ? 'Kho chưa có V1 cho đích này. Hãy bổ sung file nếu có.'
       : 'Có bản ứng viên. Hãy xác nhận đúng phiên bản trước khi đối chiếu.';
     card.append(node('p',status));
+    if (target.selection_reason) card.append(node('p', target.selection_reason, 'source selection-reason'));
     if (target.error) card.append(node('p',target.error,'report-issue error'));
     sourceInstructions(card,target.instructions);
     if (target.report) card.append(selectTargetAction('Xem báo cáo đích này',()=>showReport(target.report)));

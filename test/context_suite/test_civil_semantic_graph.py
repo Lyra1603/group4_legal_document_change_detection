@@ -73,6 +73,42 @@ class CivilSemanticGraphTests(unittest.TestCase):
 
 
 class CivilSemanticCliTests(unittest.TestCase):
+    def test_web_rg04_uses_both_real_nodes_and_keeps_direct_edges_during_review(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        from backend.app.context.document_graph_view import DocumentGraphView
+        from backend.civil_semantic_cli import DATA, DEFAULT_FIXTURE, ROOT, run
+
+        with TemporaryDirectory() as temp:
+            folder = Path(temp)
+            run(DATA / "lightrag", DATA / "ung_vien_dan_su.csv", folder / "cases", DEFAULT_FIXTURE)
+            cases = folder / "cases/cases.json"
+            fixture = json.loads(DEFAULT_FIXTURE.read_text(encoding="utf-8"))
+            nodes = [dict(id="dataset:" + r["id"], number=r["number"], full_text_status="AVAILABLE",
+                          source={"path": (DATA / "lightrag" / r["path"]).relative_to(ROOT).as_posix()},
+                          version={"snapshot_sha256": r["sha256"]}) for r in fixture["documents"]]
+            direct = dict(id="direct", source_id=nodes[0]["id"], target_id=nodes[2]["id"], relation="CITES")
+            path = folder / "graph.json"
+            path.write_text(json.dumps(dict(nodes=nodes, edges=[direct])), encoding="utf-8")
+            graph = DocumentGraphView(path, semantic_path=cases, root=ROOT)
+            self.assertEqual(graph.semantic_review, [])
+            semantic, original = graph.selection(nodes[0]["id"], 0, 12)["edges"]
+            self.assertEqual(semantic["id"], "semantic:RG-04")
+            self.assertEqual([r["source_refs"] for r in semantic["evidence"]], [["block:60"], ["block:121"]])
+            self.assertEqual(original, direct)
+            self.assertEqual(graph.selection(nodes[0]["id"], 0, 12, relations={"CITES"})["edges"], [direct])
+
+            for altered, expected in (
+                ([nodes[0], nodes[2]], "NODE_MISSING"),
+                ([nodes[0], {**nodes[1], "version": {"snapshot_sha256": "wrong"}}, nodes[2]], "SNAPSHOT_MISMATCH"),
+            ):
+                path.write_text(json.dumps(dict(nodes=altered, edges=[direct])), encoding="utf-8")
+                graph = DocumentGraphView(path, semantic_path=cases, root=ROOT)
+                self.assertEqual(graph.edges, [direct])
+                self.assertEqual(graph.semantic_review, [f"RG-04 · target: {expected}"])
+
     def test_grounded_count_excludes_semantic_labels_without_an_attribute(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory

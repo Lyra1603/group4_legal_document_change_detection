@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0",
+  "purpose": "Đáp án để kiểm thử báo cáo cấp S theo từng chỉ dẫn.",
+  "cases": [
+    {
+      "case_id": "RG-06",
+      "source_fixture": "sources.json",
+      "source_case": "RG-06",
+      "expected": {
+        "status": "NO_IMPACT_SHOWN",
+        "document_id": "dataset:147004",
+        "reason": "Điểm đ khoản 10 Điều 11 của 18/2026/NĐ-CP đổi tên cơ quan ở khoản 1 Điều 10 của 99/2022/NĐ-CP. Riêng chỉ dẫn này không sửa mốc tại Điều 6."
+      }
+    },
+    {
+      "case_id": "RG-07",
+      "source_status": "SOURCE_VERIFIED_SCOPED",
+      "scope": "Thế chấp quyền sử dụng đất thuộc trường hợp khoản 2 Điều 23 dùng mốc đăng ký.",
+      "amendment": {
+        "number": "18/2026/NĐ-CP",
+        "document_id": "vbpl:187582",
+        "issued": "2026-01-14",
+        "effective_from": "2026-01-15",
+        "locator": "Khoản 3 Điều 11",
+        "source_refs": [
+          "Công báo 61 trang 93–94",
+          "PDF trang 21–22"
+        ],
+        "source_url": "https://vbpl.moj.gov.vn/FileData/TW/Lists/vbpq/Attachments/187582/VanBanGoc_2026_61_18_2026_N%C4%90-CP.pdf#page=21",
+        "instruction_quote": "Sửa đổi, bổ sung điểm a khoản 1 Điều 6 như sau:",
+        "repo_snapshot": null
+      },
+      "base": {
+        "number": "99/2022/NĐ-CP",
+        "document_id": "dataset:159372",
+        "version_sha256": "c2f4d202f6caacbdaa8e09fee5359ed65817151288dd6293ffaa08f9cef43b4c",
+        "path": "data/legal-dataset-study/data/lightrag/99_2022_NĐ-CP.docx",
+        "locator": "Điểm a khoản 1 Điều 6",
+        "before": {
+          "source_refs": [
+            "block:60"
+          ],
+          "quote": "ghi, cập nhật nội dung đăng ký vào Sổ địa chính",
+          "version_history_url": "https://vbpl.moj.gov.vn/botuphap/Pages/vbpq-lichsu.aspx?ItemID=159372&Keyword=&dvid=41"
+        },
+        "after": {
+          "quote": "cập nhật nội dung đăng ký vào Cơ sở dữ liệu",
+          "source_kind": "AMENDMENT_REPLACEMENT_TEXT",
+          "source_refs": [
+            "Công báo 61 trang 93",
+            "2161/VBHN-BTP trang 6, chú thích 8"
+          ],
+          "corroborating_source_url": "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/2161-vbhn-btp.pdf#page=6"
+        }
+      },
+      "related_document": {
+        "number": "21/2021/NĐ-CP",
+        "document_id": "dataset:147004",
+        "version_sha256": "356477b491847762bbbf5079990cda3529dc303c8468f282400c0f0f8f3b9d91",
+        "path": "data/legal-dataset-study/data/lightrag/21_2021_NĐ-CP.docx",
+        "locator": "Khoản 2 Điều 23",
+        "source_refs": [
+          "block:121"
+        ],
+        "quote": "thời điểm đăng ký tại cơ quan có thẩm quyền theo quy định của pháp luật liên quan",
+        "source_url": "https://vbpl.moj.gov.vn/haiphong/Pages/vbpq-toanvan.aspx?ItemID=147004&Keyword="
+      },
+      "expected": {
+        "status": "POTENTIALLY_AFFECTED",
+        "direct_target_number": "99/2022/NĐ-CP",
+        "related_document_id": "dataset:147004",
+        "reason": "B dùng thời điểm đăng ký làm mốc phát sinh hiệu lực đối kháng. Với quyền sử dụng đất, S thay sự kiện ghi nhận mốc từ Sổ địa chính bằng cập nhật vào Cơ sở dữ liệu. Cách xác định mốc theo B vì thế có thể bị ảnh hưởng trong phạm vi ca.",
+        "limits": [
+          "Chưa có hồ sơ giao dịch để xác định hai mốc có khác nhau trong thực tế.",
+          "S được đối chiếu trên bản Công báo, nằm ngoài kho DOCX PoCS. Cần ghim bản tải lên để kiểm thử báo cáo cấp S từ đầu.",
+          "Đáp án để Đức Anh và Dũng rà phạm vi trước khi dùng chấm báo cáo."
+        ]
+      }
+    }
+  ]
+}

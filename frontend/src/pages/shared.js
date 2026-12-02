@@ -26,7 +26,10 @@ async function request(path, options = {}) {
 function evidenceList(parent, entries = []) {
   for (const item of entries) {
     const box = make('details');
-    box.append(make('summary', `${item.document_id} · ${(item.source_refs || []).join(', ')}`), make('pre',item.quote || ''));
+    box.append(make('summary', `${item.document_id} · ${(item.source_refs || []).join(', ')}`));
+    if (item.relative_path) box.append(make('p', item.relative_path, 'meta'));
+    if (item.version) box.append(make('p', 'SHA-256 ' + item.version, 'meta'));
+    box.append(make('pre', item.quote || ''));
     parent.append(box);
   }
 }
@@ -52,21 +55,26 @@ if(config.mode==='SHARED_CONTEXT'){
   document.querySelector('.version').textContent='Demo máy chủ chung';
   const scope=document.querySelector('.scope');scope.replaceChildren(make('strong','LightRAG do máy chủ quản lý'),make('span','Không nhập API key trên trình duyệt. Có thể nộp S trước để tìm V1; truy xuất chưa tự xác nhận hiệu lực. Semantic/Scorer hiện là baseline quy tắc cục bộ.'));
   const panel=make('section',undefined,'workspace shared-context');
-  panel.append(make('h2','Truy xuất LightRAG trên metadata mẫu'),make('p','Hai bản ghi Bộ luật Dân sự 2005 và 2015 từ th1nhng0; chưa nạp toàn văn, chưa xác minh tình trạng hiệu lực hiện tại. Kết quả truy xuất đi kèm vị trí nguồn.'),make('p','Toàn nhóm dùng chung kho demo này. Nút index chỉ nạp bộ metadata đã chọn trên máy chủ.'));
+  const indexed = config.indexed_docx_enabled;
+  const corpusTitle = indexed ? 'Truy xuất LightRAG trên kho DOCX đã nạp' : 'Truy xuất LightRAG trên metadata mẫu';
+  panel.append(make('h2', corpusTitle), make('p', indexed
+    ? 'Truy vấn chỉ mục DOCX đã nạp bằng CLI. Mở kết quả để xem đoạn nguồn và checksum.'
+    : 'Hai bản ghi Bộ luật Dân sự 2005 và 2015 từ th1nhng0. Kết quả truy xuất đi kèm vị trí nguồn.'));
   const status=make('p','Đang đọc trạng thái…'),error=make('p','','message error');error.setAttribute('role','alert');
   const start=make('button','Index metadata thật','primary'),refresh=make('button','Cập nhật trạng thái','secondary');
   const sourceBox=make('div'),graphBox=make('div'),results=make('div');
-  const form=make('form'),label=make('label','Câu hỏi truy xuất metadata'),input=make('textarea');
+  const form=make('form'),label=make('label', indexed ? 'Câu hỏi truy xuất DOCX' : 'Câu hỏi truy xuất metadata'),input=make('textarea');
   input.id='metadata-query';label.htmlFor=input.id;input.maxLength=8000;input.rows=3;
-  input.value='Bộ luật Dân sự số 91/2015/QH13 do cơ quan nào ban hành, ngày có hiệu lực ghi trong metadata là gì?';
+  input.value=indexed ? '' : 'Bộ luật Dân sự số 91/2015/QH13 do cơ quan nào ban hành, ngày có hiệu lực ghi trong metadata là gì?';
   const submit=make('button','Truy xuất thật','primary');submit.type='submit';
   form.append(label,input,submit);panel.append(status,error,start,refresh,sourceBox,form,results,graphBox);
   const metadata = make('details',undefined,'workspace shared-context');
-  metadata.append(make('summary','Thử truy xuất LightRAG trên kho metadata mẫu'),panel);
+  metadata.append(make('summary', corpusTitle),panel);
+  start.hidden = indexed;
   document.querySelector('footer').before(metadata);
   let polling=null,alive=true,operationError='';
   function render(data){
-    status.textContent=`Kho: ${data.state} · nguồn: ${data.source_kind} · toàn văn: chưa nạp`;
+    status.textContent=indexed ? 'Chỉ mục DOCX do quản trị cấu hình' : `Kho: ${data.state} · nguồn: ${data.source_kind} · toàn văn: chưa nạp`;
     error.textContent=operationError || (data.issues||[]).join(' · ');
     if (data.state === 'FAILED' && !operationError) {
       const hints = {
@@ -78,8 +86,8 @@ if(config.mode==='SHARED_CONTEXT'){
       const hint = (data.issues || []).map(code => hints[code]).find(Boolean);
       error.textContent += ' — ' + (hint || 'Chưa lập được chỉ mục. Quản trị kiểm tra cấu hình dịch vụ AI.');
     }
-    start.disabled=!config.provider_configured||data.state!=='IDLE';submit.disabled=data.state!=='READY';
-    if(!config.provider_configured)error.textContent='Máy chủ chưa cấu hình đủ provider. Thành viên không cần nhập key trên UI.';
+    start.disabled=!config.provider_configured||data.state!=='IDLE';submit.disabled=!indexed && data.state!=='READY';
+    if(!indexed && !config.provider_configured)error.textContent='Máy chủ chưa cấu hình đủ provider. Thành viên không cần nhập key trên UI.';
     sourceBox.replaceChildren();
     for(const [id,source] of Object.entries(data.sources||{})){
       const d=make('details');d.append(make('summary',`${id} · ${source.metadata.title} · ID ${source.dataset_id}`),make('pre',JSON.stringify(source,null,2)));sourceBox.append(d);
@@ -93,6 +101,7 @@ if(config.mode==='SHARED_CONTEXT'){
   refresh.addEventListener('click',()=>load().catch(e=>{error.textContent=e.message;}));
   form.addEventListener('submit',async event=>{
     event.preventDefault();submit.disabled=true;operationError='';error.textContent='';
+    results.replaceChildren();
     try{const data=await request('/api/demo/corpus/query',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:input.value})});
       results.replaceChildren(make('h3','Bằng chứng truy xuất thật — không phải kết luận tác động'));evidenceList(results,data.evidence);showRetrievalSources(graphBox,data.graph);
     }catch(e){operationError=e.message;error.textContent=e.message;}finally{await load();}

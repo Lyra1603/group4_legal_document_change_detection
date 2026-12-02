@@ -187,10 +187,14 @@ def _load_civil_candidates(root, data_dir):
             if eff_date:
                 note_parts.append(f'hiệu lực {eff_date}')
             note_parts.append('bản gốc từ dữ liệu VBPL (không phải bản hợp nhất)')
+            try:
+                digest = file_digest(path)
+            except FileNotFoundError:
+                continue
             items.append(Candidate(
                 number=number,
                 path=path,
-                digest=file_digest(path),
+                digest=digest,
                 title=(row.get('title') or '').strip() or path.stem,
                 date=doc_date,
                 source=source,
@@ -228,16 +232,13 @@ def load_catalog(root, *, include_civil_corpus=True):
                     row['document_date'], row['source_page_url'], row['content_state_note'],
                     issuing_body=row.get('issuing_body', ''), origin='MANIFEST'
                 ))
-    if include_civil_corpus:
-        candidates.extend(_load_civil_candidates(root, data))
-
     deduped = {}
     for candidate in candidates:
-        if not candidate.matches_file():
-            continue
-        # Prefer verified manifest/demo entry when identical file bytes appear in both
-        if candidate.id not in deduped or deduped[candidate.id].origin == 'CIVIL_CORPUS':
-            deduped[candidate.id] = candidate
+        if candidate.matches_file():
+            deduped.setdefault(candidate.id, candidate)
+    if include_civil_corpus:
+        for candidate in _load_civil_candidates(root, data):
+            deduped.setdefault(candidate.id, candidate)
     return list(deduped.values())
 
 
@@ -419,6 +420,7 @@ def base_identity(parsed, catalog):
         return numbers[0] if len(numbers) == 1 else None
 
     digest = file_digest(parsed.document.path)
-    identities = {entry.number for entry in catalog if entry.digest == digest}
+    entries = catalog() if callable(catalog) else catalog
+    identities = {entry.number for entry in entries if entry.digest == digest}
     return next(iter(identities)) if len(identities) == 1 else None
 

@@ -1,4 +1,4 @@
-import {createGraphRenderer, relationStyles} from './document-graph-renderer.js';
+import {createGraphRenderer, relationGroups, relationStyles} from './document-graph-renderer.js';
 const spacing = 23;
 
 export function arrange(nodes, edges) {
@@ -98,7 +98,7 @@ export function edgeGeometry(positions, edges) {
   });
 }
 
-export function createGraphOverview(container, make, request, openNeighborhood) {
+export function createGraphOverview(container, make, request, openNeighborhood, filterPanel, onFilterChange) {
   const toolbar = make('div', undefined, 'graph-overview-tools');
   const message = make('p', undefined, 'meta');
   message.setAttribute('role', 'status');
@@ -119,8 +119,7 @@ export function createGraphOverview(container, make, request, openNeighborhood) 
   const ctx = canvas.getContext('2d');
   const mapCtx = map.getContext('2d');
   const enabled = new Set(Object.keys(relationStyles));
-  const inputs = new Map();
-  const counts = new Map();
+  const controls = [];
   let data, renderer, layout, identities, pending, mapTransform;
   let width = 1, height = 1, dpr = 1, fitScale = 1;
   let scale = 1, x = 0, y = 0, frame = 0, idleTimer = 0;
@@ -150,36 +149,38 @@ export function createGraphOverview(container, make, request, openNeighborhood) 
 
   function changeFilters() {
     if (!data) return;
-    for (const [type, input] of inputs) input.checked = enabled.has(type);
+    for (const {types, input} of controls) input.checked = types.every(type => enabled.has(type));
     const visible = [...enabled].reduce((sum, type) => sum + renderer.edgeBuckets.get(type).length, 0);
     message.textContent = 'Đang hiện ' + number.format(data.nodes.length) + ' nút · ' + number.format(visible) +
       (visible === data.edges.length ? ' cạnh' : ' / ' + number.format(data.edges.length) + ' cạnh đang hiện');
     updateSelection();
     redraw(true);
+    onFilterChange();
   }
 
-  for (const [type, style] of Object.entries(relationStyles)) {
+  for (const {types, label, color} of relationGroups) {
     const item = make('label');
-    item.style.setProperty('--relation-color', style.color);
+    item.style.setProperty('--relation-color', color);
     const input = make('input');
     input.type = 'checkbox';
     input.checked = true;
     input.disabled = true;
-    inputs.set(type, input);
     const count = make('span', '', 'graph-filter-count');
     count.setAttribute('aria-hidden', 'true');
-    counts.set(type, count);
+    controls.push({types, input, count});
     input.addEventListener('change', () => {
-      if (input.checked) enabled.add(type);
-      else enabled.delete(type);
+      for (const type of types) {
+        if (input.checked) enabled.add(type);
+        else enabled.delete(type);
+      }
       changeFilters();
     });
-    item.append(input, make('span', '', 'graph-filter-swatch'), make('span', style.label), count);
+    item.append(input, make('span', '', 'graph-filter-swatch'), make('span', label), count);
     filters.append(item);
   }
   const clearEdges = button('Chỉ hiện nút', () => { enabled.clear(); changeFilters(); });
   const resetEdges = button('Hiện tất cả cạnh', () => {
-    for (const type of inputs.keys()) enabled.add(type);
+    for (const type of Object.keys(relationStyles)) enabled.add(type);
     changeFilters();
   });
   filters.append(clearEdges, resetEdges);
@@ -204,7 +205,8 @@ export function createGraphOverview(container, make, request, openNeighborhood) 
   });
   toolbar.append(button('Thu nhỏ', () => zoom(1/1.4)), zoomValue,
     button('Phóng to', () => zoom(1.4)), button('Vừa khung', fit), expand);
-  container.append(filters, toolbar, message, stage, selected,
+  filterPanel.append(filters);
+  container.append(toolbar, message, stage, selected,
     make('p', 'Kéo để di chuyển. Chọn nút để hiện chiều cạnh. Bấm bản đồ nhỏ để chuyển vùng.', 'meta'));
 
   function paint() {
@@ -316,9 +318,9 @@ export function createGraphOverview(container, make, request, openNeighborhood) 
       const geometry = edgeGeometry(layout.positions, result.edges);
       identities = new Map(result.nodes.map((node, index) => [node.id, index]));
       renderer = createGraphRenderer(ctx, mapCtx, layout, geometry, result.nodes);
-      for (const [type, input] of inputs) {
+      for (const {types, input, count} of controls) {
         input.disabled = false;
-        counts.get(type).textContent = number.format(renderer.edgeBuckets.get(type).length);
+        count.textContent = number.format(types.reduce((sum, type) => sum + renderer.edgeBuckets.get(type).length, 0));
       }
       filters.disabled = false;
       data = result;
@@ -405,7 +407,7 @@ export function createGraphOverview(container, make, request, openNeighborhood) 
     moveTo((event.offsetX-mapTransform.x)/mapTransform.scale, (event.offsetY-mapTransform.y)/mapTransform.scale);
   });
 
-  return {load, async focus(id) {
+  return {load, enabledRelations: () => [...enabled], async focus(id) {
     await load();
     const index = identities?.get(id);
     if (index !== undefined) select(index, true);

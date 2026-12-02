@@ -1,12 +1,22 @@
+const directLabels = {
+  BASIS:'Căn cứ',
+  CITES:'Dẫn chiếu',
+  SUPPLEMENTS:'Bổ sung',
+  REPEALS:'Bãi bỏ',
+  AMENDS:'Sửa đổi',
+};
+const directStyle = {color:'#087662', opacity:0.55, dash:[]};
+const semanticStyle = {color:'#a31372', label:'Quan hệ ngữ nghĩa', opacity:0.92, dash:[10, 4, 2, 4]};
+export const relationGroups = [
+  {...directStyle, label:'Quan hệ trực tiếp', types:Object.keys(directLabels)},
+  {...semanticStyle, types:['SEMANTIC']},
+];
 export const relationStyles = {
-  AMENDS:{color:'#b82436', label:'Sửa đổi', opacity:0.77, dash:[]},
-  SUPPLEMENTS:{color:'#aa5100', label:'Bổ sung', opacity:0.79, dash:[8, 4]},
-  REPEALS:{color:'#772cb1', label:'Bãi bỏ', opacity:0.83, dash:[2, 4]},
-  CITES:{color:'#1256af', label:'Dẫn chiếu', opacity:0.46, dash:[9, 3, 2, 3]},
-  BASIS:{color:'#087662', label:'Căn cứ', opacity:0.42, dash:[4, 4]},
+  ...Object.fromEntries(Object.entries(directLabels).map(([type, label]) => [type, {...directStyle, label}])),
+  SEMANTIC:semanticStyle,
 };
 
-const drawOrder = ['BASIS', 'CITES', 'SUPPLEMENTS', 'REPEALS', 'AMENDS'];
+const drawOrder = Object.keys(relationStyles);
 const edgePath = (path, edge) => {
   path.moveTo(edge.ax, edge.ay);
   path.quadraticCurveTo(edge.mx, edge.my, edge.bx, edge.by);
