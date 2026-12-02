@@ -23,6 +23,8 @@ from .main import DEADLINE_SECONDS, _save_upload
 from .app.pipeline import PipelineInputError, parse_documents
 from .app.document_processing.document_number import normalize_document_number
 from .app.document_processing.target_lookup import CIVIL_CATALOG_REL, base_identity, discover_targets, load_catalog
+from .app.config import LightRAGConfig
+from .app.context.corpus_ingest import query_indexed_corpus
 from .app.context.corpus_document_graph import GRAPH_FILENAME, RUN_DIRECTORY
 from .app.context.document_graph_view import DocumentGraphView
 from .app.context.owned_server import read_provider_env
@@ -36,6 +38,10 @@ MESSAGES = {
     'DEMO_BUSY': 'Máy chủ đang xử lý một lượt khác; vui lòng thử lại sau.',
     'INDEX_NOT_READY': 'Kho chưa index thành công; chưa thể truy xuất.',
     'CORPUS_RESTART_REQUIRED': 'Lượt index trước chưa hoàn tất hoặc đã lỗi. Quản trị kiểm tra dịch vụ, rồi khởi động lại demo để tạo kho riêng mới.',
+    'SERVER_RESERVED': 'Kho DOCX đang được kiểm tra hoặc truy xuất. Hãy thử lại sau.',
+    'CORPUS_MANIFEST_NOT_READY': 'Chỉ mục DOCX đã cấu hình chưa sẵn sàng hoặc sai workspace.',
+    'RESUME_LEDGER_MANIFEST_MISMATCH': 'Lô đã nạp không khớp với danh mục nguồn DOCX.',
+    'RETRIEVAL_SOURCE_MISMATCH': 'Không đối chiếu được kết quả với file và nguyên văn trong kho.',
     'INDEX_FAILED': 'Index thất bại. Quản trị kiểm tra provider, quota/billing và cấu hình model.',
     'RETRIEVAL_HTTP_ERROR': 'Dịch vụ truy xuất từ chối hoặc chưa xử lý được yêu cầu.',
     'RETRIEVAL_EMPTY': 'Không nhận được bằng chứng; chưa thể kết luận nội dung pháp luật.',
@@ -63,7 +69,8 @@ def _inspect_upload(upload, document_id, role, inspect):
         upload.file.close()
 
 
-def create_app(*, settings=None, runtime=None, service=None, document_graph_path=None, semantic_graph_cases=None):
+def create_app(*, settings=None, runtime=None, service=None, document_graph_path=None, semantic_graph_cases=None,
+               indexed_corpus=None):
     service = service or SharedContextService(ROOT, runtime or ROOT / 'runtime/lightrag/shared',
         read_provider_env(os.getenv('POCS_PROVIDER_ENV_FILE')) if settings is None else settings)
 
@@ -91,17 +98,18 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
     @app.get('/health')
     def health():
         return dict(api='ok', mode='SHARED_CONTEXT', provider_configured=service.configured,
-                    corpus_state=service.status()['state'], semantic_mode='LOCAL_BASELINE')
+                    corpus_state='ATTACHED' if indexed_corpus is not None else service.status()['state'],
+                    semantic_mode='LOCAL_BASELINE')
 
     @app.get('/api/demo/config')
     def config():
         return {**demo.demo_config(), 'mode': 'SHARED_CONTEXT', 'lightrag_enabled': True,
                 'provider_configured': service.configured, 'model_selected': False,
                 'semantic_mode': 'LOCAL_BASELINE', 'server_key_required_in_browser': False,
-                'target_lookup_enabled': True}
+                'target_lookup_enabled': True, 'indexed_docx_enabled': indexed_corpus is not None}
 
     def failure(exc):
-        return HTTPException(409 if exc.code in ('DEMO_BUSY', 'CORPUS_RESTART_REQUIRED') else 503,
+        return HTTPException(409 if exc.code in ('DEMO_BUSY', 'CORPUS_RESTART_REQUIRED', 'SERVER_RESERVED') else 503,
             detail=dict(code=exc.code, message=MESSAGES.get(exc.code, 'Truy xuất chưa thành công; không kết luận không có thay đổi.')))
 
     catalog_files = (ROOT / CIVIL_CATALOG_REL, ROOT / 'data/manifest.csv')
@@ -216,10 +224,15 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
 
     @app.get('/api/demo/corpus')
     def corpus():
+        if indexed_corpus is not None:
+            return dict(state='ATTACHED', source_kind='INDEXED_DOCX', sources={}, issues=[])
         return service.status()
 
     @app.post('/api/demo/corpus/index', status_code=202)
     def index_corpus():
+        if indexed_corpus is not None:
+            raise HTTPException(409, detail=dict(code='CORPUS_READ_ONLY',
+                                message='Chỉ mục DOCX do quản trị nạp trước.'))
         try:
             return service.start_corpus()
         except RetrievalError as exc:
@@ -230,6 +243,8 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         if not body.query.strip():
             raise HTTPException(422, detail=dict(code='QUERY_INVALID', message='Cần nhập câu hỏi.'))
         try:
+            if indexed_corpus is not None:
+                return query_indexed_corpus(*indexed_corpus, body.query.strip())
             return service.query(body.query.strip())
         except RetrievalError as exc:
             raise failure(exc) from None
@@ -254,9 +269,20 @@ def main():
     parser.add_argument('--provider-env-file', type=Path)
     parser.add_argument('--document-graph-file', type=Path)
     parser.add_argument('--semantic-graph-cases', type=Path, help='cases.json from the civil semantic CLI')
+    parser.add_argument('--indexed-corpus-root', type=Path)
+    parser.add_argument('--indexed-corpus-manifest', type=Path)
     parser.add_argument('--check-providers', action='store_true',
                         help='Run two small Groq/Jina requests without starting the web server')
     args = parser.parse_args()
+    indexed_corpus = None
+    if args.indexed_corpus_root or args.indexed_corpus_manifest:
+        if not (args.indexed_corpus_root and args.indexed_corpus_manifest):
+            parser.error('Pass both --indexed-corpus-root and --indexed-corpus-manifest')
+        try:
+            indexed_corpus = (args.indexed_corpus_root.resolve(strict=True),
+                              args.indexed_corpus_manifest.resolve(strict=True), LightRAGConfig.from_env())
+        except (KeyError, ValueError, OSError):
+            parser.error('Invalid paths or POCS_LIGHTRAG configuration for indexed DOCX')
     try:
         settings = read_provider_env(args.provider_env_file)
     except (ValueError, OSError):
@@ -277,7 +303,7 @@ def main():
             os.environ['PATH'] = str(location) + os.pathsep + os.environ.get('PATH', '')
     import uvicorn
     uvicorn.run(create_app(settings=settings, document_graph_path=args.document_graph_file,
-                           semantic_graph_cases=args.semantic_graph_cases),
+                           semantic_graph_cases=args.semantic_graph_cases, indexed_corpus=indexed_corpus),
                 host=args.host, port=args.port, workers=1)
 
 

@@ -3,6 +3,8 @@ from pathlib import Path
 import tempfile
 import unittest
 from time import monotonic
+from functools import partial
+from unittest.mock import patch
 
 import httpx
 from docx import Document
@@ -11,7 +13,7 @@ from backend.app.config import LightRAGConfig
 from backend.app.context.chunk_builder import build_chunks
 from backend.app.context.corpus_ingest import (
     CorpusEvidenceRegistry, discover_docx, load_or_create_manifest,
-    parse_corpus_file, run_corpus_ingest, save_manifest, snapshot_id, source_map_entry,
+    parse_corpus_file, query_indexed_corpus, run_corpus_ingest, save_manifest, snapshot_id, source_map_entry,
 )
 from backend.app.context.lightrag_client import LightRAGClient, RetrievalError
 from test.context_suite.support import ContractServer, sample
@@ -135,6 +137,23 @@ class CorpusIngestTests(unittest.TestCase):
         self.assertEqual(server.calls.count(("POST", "/documents/texts")), posts)
         self.assertEqual(second_report["state"], "READY")
 
+
+    def test_attached_index_checks_same_tracks_and_never_submits_documents(self):
+        config = LightRAGConfig("http://contract-double:9621", "demo", poll_interval=.001)
+        server = ContractServer()
+        manifest = self.root.parent / "manifest.json"
+        transport = httpx.MockTransport(server)
+        run_corpus_ingest(self.root, manifest, self.root.parent / "run.json", config, transport=transport)
+        posts = server.calls.count(("POST", "/documents/texts"))
+        import backend.app.context.corpus_ingest as corpus
+        with patch.object(corpus, "LightRAGClient", partial(LightRAGClient, transport=transport)):
+            result = query_indexed_corpus(self.root, manifest, config, "tìm văn bản")
+            self.assertEqual(result["source_kind"], "INDEXED_DOCX")
+            self.assertEqual(result["evidence"][0]["relative_path"], "sample.docx")
+            self.assertEqual(server.calls.count(("POST", "/documents/texts")), posts)
+            self.docx.write_bytes(b"changed")
+            with self.assertRaisesRegex(RetrievalError, "RETRIEVAL_SOURCE_MISMATCH"):
+                query_indexed_corpus(self.root, manifest, config, "tìm văn bản")
 
     def test_catalog_limits_ingestion_and_preserves_pocs_dataset_id(self):
         catalog = self.root / "catalog.csv"
