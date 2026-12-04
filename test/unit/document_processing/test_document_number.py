@@ -62,6 +62,53 @@ class DocumentNumberTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 normalize_document_number(value)
 
+    def test_clean_number_wrappers_and_historical_forms(self):
+        cases = {'Số: 01/2021/NQ-HĐTP': '01/2021/NQ-HĐTP',
+                 'Quyết định số 05/2016/QĐ-UBND': '05/2016/QĐ-UBND',
+                 "'47/2025/QĐ-UBND": '47/2025/QĐ-UBND',
+                 '12/CT-UBND (năm 2009)': '12/CT-UBND',
+                 '48/2025/QĐ-UBND.': '48/2025/QĐ-UBND',
+                 '23-LCT/HĐNN8': '23-LCT/HĐNN8', '05-89/TTLN': '05-89/TTLN',
+                 '293A/2007/UBTVQH12': '293A/2007/UBTVQH12',
+                 '02a/2015/TT-BTP': '02A/2015/TT-BTP',
+                 '66.11/2026/NQ-CP': '66.11/2026/NQ-CP',
+                 '1249 /QĐ.HC': '1249/QĐ.HC', '1632 QĐ/UB': '1632 QĐ/UB',
+                 '01/TTLT-VKSNDTC-BNN&PTNT': '01/TTLT-VKSNDTC-BNN&PTNT', '169': '169'}
+        for raw, expected in cases.items():
+            with self.subTest(raw=raw):
+                self.assertEqual(normalize_document_number(raw), expected)
+        for raw in ('13/2015/TT-BTС', '40/2019/QÐ-UBND', 'KhôngSố/2008/QĐ-UBND',
+                    '81-TT/LB lỗi', '22/2016/TTLT-BNNPTNT-', '12/2020/TT-BTP; 13/2020/TT-BTP'):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                normalize_document_number(raw)
+
+    def test_missing_number_recovered_from_header_and_evidence_retained(self):
+        number, evidence = identify_document_number('Số: 01/2003/QĐ-BKHCN\nCăn cứ Luật số 91/2015/QH13', provided='Không số')
+        self.assertEqual(number, '01/2003/QĐ-BKHCN')
+        self.assertEqual(evidence[0]['status'], 'missing')
+        self.assertEqual(evidence[0]['raw_value'], 'Không số')
+        self.assertEqual(evidence[1]['source'], 'document_header')
+        number, evidence = identify_document_number('Số: 13/2015/TT-BTC', provided='13/2015/TT-BTС')
+        self.assertEqual(number, '13/2015/TT-BTC')
+        self.assertEqual(evidence[0]['status'], 'unusable')
+        self.assertIsNone(identify_document_number('Căn cứ Luật số 91/2015/QH13', provided='Không số')[0])
+
+    def test_inline_spans_do_not_split_document_number(self):
+        source = self.html_source('<p>Số: <b>01</b>/2003/<span>QĐ-BKHCN</span></p><p>Căn cứ Luật số 91/2015/QH13</p>')
+        output, report = convert_html_to_docx(source, document_number='Không số')
+        self.assertEqual(output.name, '01_2003_QĐ-BKHCN.docx')
+        self.assertEqual(json.loads(report.read_text(encoding='utf-8'))['document_number'], '01/2003/QĐ-BKHCN')
+
+    def test_dataset_missing_number_fallback_and_conflicts(self):
+        source = self.html_source('<p>Điều 1. Nội dung</p>')
+        output, report = convert_html_to_docx(source, document_number='Không số', dataset_id='9683')
+        self.assertEqual(output.name, 'khong-so-9683.docx')
+        self.assertIsNone(json.loads(report.read_text(encoding='utf-8'))['document_number'])
+        with self.assertRaisesRegex(ValueError, 'xung đột'):
+            identify_document_number('Số: 01/2020/TT-BTP', provided='02/2020/TT-BTP')
+        with self.assertRaisesRegex(ValueError, 'xung đột'):
+            identify_document_number('Số: 15/2002/TTLT-BTC-BTP', provided='15/2002/TTLT/BTC-BTP')
+
     def test_html_default_name_from_metadata_table(self):
         source=self.html_source('<table><tr><td>Số ký hiệu</td><td>84/2026/TT-BXD</td></tr></table><p>Điều 1. Nội dung</p>')
         output,log=convert_html_to_docx(source)

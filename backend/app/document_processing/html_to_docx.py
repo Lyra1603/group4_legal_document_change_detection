@@ -32,14 +32,15 @@ from docx.shared import Cm, Pt, RGBColor
 from lxml import etree, html
 
 if __package__:
-    from .document_number import identify_document_number, resolve_docx_output
+    from .document_number import identify_document_number, resolve_docx_output, dataset_docx_filename
+    from .html_content import OMIT, parse_html_content, html_identity_text
 else:
-    from document_number import identify_document_number, resolve_docx_output
+    from document_number import identify_document_number, resolve_docx_output, dataset_docx_filename
+    from html_content import OMIT, parse_html_content, html_identity_text
 
 BLOCKS = frozenset(('p', 'div', 'section', 'article', 'header', 'footer', 'main',
                     'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'table', 'ul', 'ol',
                     'li', 'blockquote', 'pre', 'center', 'address', 'dl', 'dt', 'dd'))
-OMIT = frozenset(('head', 'script', 'style', 'noscript', 'template'))
 ALIGN = {'left': WD_ALIGN_PARAGRAPH.LEFT, 'center': WD_ALIGN_PARAGRAPH.CENTER,
          'right': WD_ALIGN_PARAGRAPH.RIGHT, 'justify': WD_ALIGN_PARAGRAPH.JUSTIFY}
 
@@ -318,10 +319,13 @@ class _Converter:
         table = parent.add_table(rows=len(rows), cols=width)
         table.style = 'Table Grid'
         self.table_count += 1
+        # Each planned rectangle is disjoint. Original cell handles outside a
+        # merged rectangle remain valid, avoiding a full grid scan per cell.
+        cells = table._cells
         for r, c, rs, cs, source in plan:
-            target = table.cell(r, c)
+            target = cells[r * width + c]
             if rs > 1 or cs > 1:
-                target = target.merge(table.cell(r + rs - 1, c + cs - 1))
+                target = target.merge(cells[(r + rs - 1) * width + c + cs - 1])
                 self.merged_cells += 1
             self.block(target, source)
             # Remove only empty paragraphs introduced by python-docx before content.
@@ -331,7 +335,7 @@ class _Converter:
 
 
 def convert_html_to_docx(input_path, output_path=None, encoding=None, source_url=None,
-                         document_number=None, output_dir=None, write_report=True):
+                         document_number=None, output_dir=None, write_report=True, dataset_id=None, audit=None):
     source = Path(input_path)
     if not source.is_file():
         raise FileNotFoundError(f'Không tìm thấy {source}')
@@ -339,40 +343,29 @@ def convert_html_to_docx(input_path, output_path=None, encoding=None, source_url
         raise ValueError('Đầu vào phải .html/.htm.')
     raw = source.read_bytes()
     decoded, chosen_encoding = _decode(raw, encoding)
-    parser = html.HTMLParser(no_network=True, remove_comments=True)
-    try:
-        tree = html.document_fromstring(decoded, parser=parser)
-    except (etree.ParserError, ValueError) as error:
-        raise ValueError('HTML không đọc được hoặc rỗng.') from error
-    body = tree.find('body')
-    if body is None:
-        raise ValueError('HTML không có phần thân văn bản.')
+    tree, body, omitted, _ = parse_html_content(decoded)
     doc = Document()
     converter = _Converter(doc)
-    omitted = 0
-    for element in list(body.iterdescendants()):
-        if _tag(element) in OMIT and element.getparent() is not None:
-            element.drop_tree()
-            omitted += 1
     expected = ''.join(body.itertext())
-    if not _compact(expected):
-        raise ValueError('HTML có body rỗng/không có chữ; không tạo DOCX trắng. Kiểm tra nguồn PDF nếu có.')
-    if '\x00' in decoded:
-        raise ValueError('HTML có ký tự NUL; kiểm tra encoding/nguồn.')
     title_node = tree.find('head/title')
     source_title = ''.join(title_node.itertext()).strip() if title_node is not None else ''
     metadata_numbers = [element.get('content') for element in tree.xpath('//meta[@name][@content]')
                         if element.get('name', '').lower() in ('document-number', 'document_number', 'docnumber', 'so_ky_hieu')
                         and element.get('content', '').strip()]
     number, number_evidence = identify_document_number(
-        '\n'.join(body.itertext()), title=source_title, metadata=metadata_numbers, provided=document_number)
-    output = resolve_docx_output(source, output_path, number, output_dir)
+        html_identity_text(body), title=source_title, metadata=metadata_numbers, provided=document_number)
+    if dataset_id is not None:
+        if output_path is not None:
+            raise ValueError('dataset_id không dùng cùng output_path.')
+        output = (Path(output_dir) if output_dir else source.parent) / dataset_docx_filename(number, dataset_id)
+    else:
+        output = resolve_docx_output(source, output_path, number, output_dir)
     log = output.with_suffix('.report.json')
     for target in (output, log):
         if target.exists():
             raise FileExistsError(f'Đã tồn tại {target}; hãy chọn đầu ra mới.')
     if not number:
-        converter.warn('DOCUMENT_NUMBER_NOT_FOUND', 'Không xác định được số ký hiệu; chỉ dùng tên đầu ra thủ công đã cung cấp.')
+        converter.warn('DOCUMENT_NUMBER_NOT_FOUND', 'Không xác định được số ký hiệu; dùng tên dự phòng theo ID hoặc tên thủ công, cần kiểm tra.')
     section = doc.sections[0]
     section.page_width, section.page_height = Cm(21), Cm(29.7)
     section.top_margin, section.bottom_margin = Cm(2), Cm(2)
@@ -448,6 +441,9 @@ def convert_html_to_docx(input_path, output_path=None, encoding=None, source_url
             for target in created:
                 target.unlink(missing_ok=True)
             raise
+    if audit is not None:
+        audit.update(document_number=number, document_number_evidence=number_evidence,
+                     output_sha256=report['output_sha256'])
     return output.resolve(), log.resolve() if write_report else None
 
 

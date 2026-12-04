@@ -105,6 +105,38 @@ class CandidateDownloadTests(unittest.TestCase):
         for content in ('<html><head><title>Tên luật</title></head></html>','<body><img src="x"></body>','<body>&nbsp;\u200b</body>'):
             with self.subTest(content=content), self.assertRaises(ValueError): downloader.validate_html(content)
 
+    def test_repaired_html_passes_same_parser_as_conversion(self):
+        from backend.app.document_processing.html_content import parse_html_content
+        from backend.app.document_processing.html_to_docx import convert_html_to_docx
+        from docx import Document
+        for index, content in enumerate((
+            '<html><head><title>Tên</title><body><p>Điều 1. Nội dung</p></body></html>',
+            '<html><body></body><p>Điều 1. Nội dung</p></html>')):
+            with self.subTest(content=content):
+                self.assertGreater(downloader.validate_html(content)['non_whitespace_characters'], 0)
+                source = self.root / f'repair-{index}.html'
+                source.write_text(content, encoding='utf-8')
+                output, _ = convert_html_to_docx(source, self.root / f'repair-{index}.docx')
+                self.assertIn('Điều 1. Nội dung', '\n'.join(p.text for p in Document(output).paragraphs))
+        for content in ('<body>\u200b\ufeff</body>', '<body><noscript>Điều 1</noscript></body>'):
+            with self.subTest(content=content), self.assertRaises(ValueError):
+                parse_html_content(content)
+
+    def test_failure_catalog_updates_by_id_and_removes_resolved(self):
+        self.run_download(['1'], stream_factory=lambda: iter([{'id':'1', 'content_html':'<body></body>'}]))
+        catalog = self.csv.with_name('docx_failures.csv')
+        def records():
+            with catalog.open(encoding='utf-8-sig', newline='') as handle:
+                return list(csv.DictReader(handle))
+        first = records()
+        self.assertEqual(len(first), 1)
+        self.assertEqual(first[0]['failure_stage'], 'html_validation')
+        self.assertTrue(first[0]['last_attempt_at'])
+        self.run_download(['1'], stream_factory=lambda: iter([{'id':'1', 'content_html':'<body></body>'}]))
+        self.assertEqual(len(records()), 1)
+        self.run_download(['1'], convert_docx=True, stream_factory=lambda: iter([{'id':'1', 'content_html':HTML}]))
+        self.assertEqual(records(), [])
+
     def test_batch_stream_used_once_and_closed_after_found_ids(self):
         closed=[]
         def documents():

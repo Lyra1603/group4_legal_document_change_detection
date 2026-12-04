@@ -240,7 +240,8 @@ def expand_candidates(metadata_path, candidates_path, *, evidence_path=None, rep
         raise ValueError('Metadata phải có đúng 17 cột của snapshot đã chốt; cần review nếu schema thay đổi.')
     registry = {r['id']: r for r in metadata}
     existing_columns, existing = _load(candidates_path) if candidates_path.exists() else (columns, [])
-    tracking_columns = ['download_status', 'download_result', 'download_path']
+    tracking_columns = ['download_status', 'download_result', 'download_path',
+                        'resolved_document_number', 'document_number_evidence', 'docx_sha256']
     if [c for c in existing_columns if c not in tracking_columns] != columns:
         raise ValueError('Ứng viên cũ không cùng schema metadata; không tự bỏ cột hoặc ghi đè.')
     for row in existing:

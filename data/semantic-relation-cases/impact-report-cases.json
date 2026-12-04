@@ -34,7 +34,7 @@
         "number": "99/2022/NĐ-CP",
         "document_id": "dataset:159372",
         "version_sha256": "c2f4d202f6caacbdaa8e09fee5359ed65817151288dd6293ffaa08f9cef43b4c",
-        "path": "data/legal-dataset-study/data/lightrag/99_2022_NĐ-CP.docx",
+        "path": "data/legal-dataset-study/data/lightrag/99_2022_NĐ-CP-159372.docx",
         "locator": "Điểm a khoản 1 Điều 6",
         "before": {
           "source_refs": [
@@ -57,7 +57,7 @@
         "number": "21/2021/NĐ-CP",
         "document_id": "dataset:147004",
         "version_sha256": "356477b491847762bbbf5079990cda3529dc303c8468f282400c0f0f8f3b9d91",
-        "path": "data/legal-dataset-study/data/lightrag/21_2021_NĐ-CP.docx",
+        "path": "data/legal-dataset-study/data/lightrag/21_2021_NĐ-CP-147004.docx",
         "locator": "Khoản 2 Điều 23",
         "source_refs": [
           "block:121"

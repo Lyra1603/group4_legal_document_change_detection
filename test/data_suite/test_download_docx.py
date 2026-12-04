@@ -35,7 +35,7 @@ class DownloadDocxTests(unittest.TestCase):
         result=report['results'][0]
         self.assertEqual(result['status'],'converted')
         target=Path(result['path'])
-        self.assertEqual(target.name,'100_2006_NĐ-CP.docx')
+        self.assertEqual(target.name,'100_2006_NĐ-CP-1.docx')
         self.assertFalse(list(self.output.glob('*.report.json')))
         self.assertEqual([p.suffix for p in self.output.iterdir()], ['.docx'])
         before=target.read_bytes()
@@ -45,6 +45,23 @@ class DownloadDocxTests(unittest.TestCase):
             manifest_path=None,convert_docx=True,stream_factory=no_network)
         self.assertEqual(repeated['results'][0]['status'],'skipped_unverified')
         self.assertEqual(target.read_bytes(),before)
+
+    def test_missing_metadata_uses_html_and_saves_resolution_without_changing_source(self):
+        with self.csv.open('w', encoding='utf-8', newline='') as handle:
+            writer = csv.DictWriter(handle, fieldnames=['id','so_ky_hieu','title'])
+            writer.writeheader()
+            writer.writerow({'id':'1', 'so_ky_hieu':'Không số', 'title':'Văn bản'})
+        report = self.run_case('<p>Số: 01/2003/QĐ-BKHCN</p><p>Điều 1. Nội dung</p>')
+        self.assertEqual(report['counts'], {'converted':1})
+        self.assertEqual(Path(report['results'][0]['path']).name, '01_2003_QĐ-BKHCN-1.docx')
+        with self.csv.open(encoding='utf-8-sig') as handle:
+            row = next(csv.DictReader(handle))
+        self.assertEqual(row['so_ky_hieu'], 'Không số')
+        self.assertEqual(row['resolved_document_number'], '01/2003/QĐ-BKHCN')
+        self.assertEqual(json.loads(row['document_number_evidence'])[0]['status'], 'missing')
+        self.assertEqual(len(row['docx_sha256']), 64)
+        retry = self.run_case()
+        self.assertEqual(retry['counts'], {'skipped_unverified':1})
 
     def test_conflicting_number_preserves_html_and_reports_error(self):
         report=self.run_case('<html><body><p>Số: 99/2026/TT-BTP</p></body></html>')
@@ -56,7 +73,7 @@ class DownloadDocxTests(unittest.TestCase):
     def test_dry_run_creates_no_files(self):
         report=self.run_case(dry_run=True)
         self.assertEqual(report['results'][0]['status'],'would_download_and_convert')
-        self.assertEqual(Path(report['results'][0]['path']).name,'100_2006_NĐ-CP.docx')
+        self.assertEqual(Path(report['results'][0]['path']).name,'100_2006_NĐ-CP-1.docx')
         self.assertFalse(self.output.exists())
 
     def test_corrupt_docx_is_not_overwritten(self):
@@ -71,3 +88,14 @@ class DownloadDocxTests(unittest.TestCase):
     def test_legacy_document_number(self):
         from backend.app.document_processing.document_number import normalize_document_number
         self.assertEqual(normalize_document_number('68-HĐBT'), '68-HĐBT')
+
+
+    def test_same_number_different_ids_create_distinct_docx(self):
+        with self.csv.open('a',encoding='utf-8',newline='') as stream:
+            csv.writer(stream).writerow(['2','100/2006/NĐ-CP','Other document'])
+        report=module.download_documents(['1','2'],candidates_path=self.csv,output_dir=self.output,
+            manifest_path=None,convert_docx=True,
+            stream_factory=lambda:iter([{'id':identity,'content_html':HTML} for identity in ('1','2')]))
+        self.assertEqual(report['counts'],{'converted':2})
+        self.assertEqual({p.name for p in self.output.glob('*.docx')},
+                         {'100_2006_NĐ-CP-1.docx','100_2006_NĐ-CP-2.docx'})
