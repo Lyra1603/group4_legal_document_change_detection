@@ -12,7 +12,6 @@ from collections import Counter
 import csv
 from datetime import datetime, timezone
 import hashlib
-from html.parser import HTMLParser
 import io
 import json
 import os
@@ -32,51 +31,13 @@ DEFAULT_MANIFEST = REPO_ROOT / 'data/manifest.csv'
 _ID = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]*\Z')
 
 
-class _VisibleHTML(HTMLParser):
-    """Kiểm tra có chữ trong body; không thực thi HTML, tải ảnh hoặc CSS."""
-    IGNORED = {'head', 'title', 'script', 'style', 'noscript', 'template'}
-
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.ignored = 0
-        self.in_body = False
-        self.has_body = False
-        self.body_text = []
-        self.fragment_text = []
-
-    def handle_starttag(self, tag, attrs):
-        if tag in self.IGNORED:
-            self.ignored += 1
-        if tag == 'body':
-            self.has_body = self.in_body = True
-
-    def handle_startendtag(self, tag, attrs):
-        pass
-
-    def handle_endtag(self, tag):
-        if tag in self.IGNORED:
-            self.ignored = max(0, self.ignored - 1)
-        if tag == 'body':
-            self.in_body = False
-
-    def handle_data(self, value):
-        if not self.ignored:
-            self.fragment_text.append(value)
-            if self.in_body:
-                self.body_text.append(value)
-
-
 def validate_html(content):
-    if not isinstance(content, str) or not content.strip():
-        raise ValueError('Nguồn HTML rỗng.')
-    reader = _VisibleHTML()
-    reader.feed(content)
-    reader.close()
-    text = ''.join(reader.body_text if reader.has_body else reader.fragment_text)
-    visible = re.sub(r'[\s\u200b\ufeff]+', '', text)
-    if not visible:
-        raise ValueError('HTML không có chữ trong body; không lưu khung HTML trắng/nguồn chỉ có ảnh.')
-    return {'has_body': reader.has_body, 'non_whitespace_characters': len(visible)}
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    from backend.app.document_processing.html_content import parse_html_content
+    _, _, _, count = parse_html_content(content)
+    return {'has_body': bool(re.search(r'<body(?:\s|>)', content, re.I)),
+            'non_whitespace_characters': count}
 
 
 def load_candidates(path):
@@ -188,8 +149,13 @@ def _existing(row, output, files, registered):
     number = re.sub(r'\s+', '', row.get('so_ky_hieu', '')).translate(str.maketrans({'–': '-', '—': '-'}))
     safe = re.sub(r'[<>:"/\\|?*\x00-\x1f]', '_', number)
     possible_names = [f'vbpl-{identity}.docx', f'vbpl-{identity}.pdf']
+    try:
+        possible_names.insert(0, _docx_filename(row))
+    except ValueError:
+        pass  # Invalid numbers remain conversion errors, not a failed batch plan.
     if safe:
         possible_names += [safe + extension for extension in ('.docx', '.pdf', '.html', '.htm')]
+    possible_names += [name for name in files if name.endswith('-' + identity.casefold() + '.docx')]
     for name in dict.fromkeys(possible_names):
         for path in sorted(files.get(name.casefold(), [])):
             status, reason = _check_existing_file(path)
@@ -233,17 +199,34 @@ def _save(content, row, output):
 
 
 
+class SourceQualityError(ValueError):
+    pass
+
+
 class DocxConversionError(ValueError):
     pass
 
 
-def _convert_source(source, row, output):
+def _docx_filename(row):
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    from backend.app.document_processing.document_number import dataset_docx_filename
+    return dataset_docx_filename(row.get('resolved_document_number') or row.get('so_ky_hieu', ''), row['id'])
+
+
+def _convert_source(source, row, output, audit=None):
     if str(REPO_ROOT) not in sys.path:
         sys.path.insert(0, str(REPO_ROOT))
     from backend.app.document_processing.html_to_docx import convert_html_to_docx
+    if str(SCRIPT_DIR) not in sys.path:
+        sys.path.insert(0, str(SCRIPT_DIR))
+    from source_quality import assess_source
+    quality = assess_source(Path(source).read_text(encoding='utf-8-sig'), row)
+    if quality['decision'] == 'REJECT':
+        raise SourceQualityError(json.dumps(quality, ensure_ascii=False))
     try:
         target, _ = convert_html_to_docx(source, document_number=row.get('so_ky_hieu', ''),
-                                          output_dir=output, write_report=False)
+                                          output_dir=output, dataset_id=row['id'], write_report=False, audit=audit)
     except FileExistsError:
         raise
     except Exception as error:
@@ -251,13 +234,13 @@ def _convert_source(source, row, output):
     return target
 
 
-def _save_docx(content, row, output):
+def _save_docx(content, row, output, audit=None):
     validate_html(content)
     # HTML is temporary and never written into the download directory.
     with tempfile.TemporaryDirectory(prefix='pocs_html_') as temporary:
         source = Path(temporary) / 'source.html'
         source.write_text(content, encoding='utf-8')
-        return _convert_source(source, row, output)
+        return _convert_source(source, row, output, audit)
 
 
 def _convert_result(result, row, dry_run):
@@ -269,18 +252,22 @@ def _convert_result(result, row, dry_run):
             sys.path.insert(0, str(REPO_ROOT))
         from backend.app.document_processing.document_number import normalize_document_number
         try:
-            number = normalize_document_number(row.get('so_ky_hieu', ''))
+            _docx_filename(row)
         except ValueError as error:
             result.update(status='conversion_error', reason=f'Chưa thể đặt tên DOCX: {error}')
             return
         status = 'would_download_and_convert' if result['status'] == 'would_download' else 'would_convert'
-        target = source.parent / (number.replace('/', '_') + '.docx')
+        target = source.parent / _docx_filename(row)
         result.update(status=status, path=str(target),
                       reason='Dự kiến tải và chuyển DOCX theo số hiệu; thư mục đích chỉ lưu DOCX.')
     elif result['status'] == 'skipped_existing':
         try:
-            target = _convert_source(source, row, source.parent)
+            audit = {}
+            target = _convert_source(source, row, source.parent, audit)
+            result.update(audit)
             result.update(status='converted', path=str(target), reason='Đã chuyển HTML có sẵn thành DOCX.')
+        except SourceQualityError as error:
+            result.update(status='source_quality_rejected', reason=str(error))
         except Exception as error:
             result.update(status='conversion_error', reason=f'{type(error).__name__}: {error}')
 
@@ -288,6 +275,7 @@ def _convert_result(result, row, dry_run):
 
 
 DOWNLOAD_COLUMNS = ('download_status', 'download_result', 'download_path')
+NUMBER_COLUMNS = ('resolved_document_number', 'document_number_evidence', 'docx_sha256')
 
 
 class CandidateUpdateError(RuntimeError):
@@ -296,6 +284,49 @@ class CandidateUpdateError(RuntimeError):
 
 def relative_download_path(target):
     return Path(os.path.relpath(Path(target).resolve(), REPO_ROOT.resolve())).as_posix() if target else ''
+
+
+FAILURE_COLUMNS = ('id', 'so_ky_hieu', 'title', 'failure_stage', 'failure_code',
+                   'failure_detail', 'dataset_revision', 'last_attempt_at')
+
+
+def sync_docx_failures(candidates_path, attempt=None):
+    """Current unresolved failures; historical attempt time/revision stay unknown."""
+    path = Path(candidates_path).with_name('docx_failures.csv')
+    previous = {}
+    if path.exists():
+        with path.open(encoding='utf-8-sig', newline='') as handle:
+            previous = {row['id']: row for row in csv.DictReader(handle)}
+    stages = {'not_found': 'source_lookup', 'download_error': 'source_download',
+              'empty_or_invalid_html': 'html_validation', 'conversion_error': 'docx_conversion',
+              'source_quality_rejected': 'source_quality', 'write_error': 'file_write', 'skipped_unverified': 'existing_file_check',
+              'existing_invalid': 'existing_file_check', 'existing_identity_conflict': 'existing_file_check'}
+    failures = []
+    for row in load_candidates(candidates_path).values():
+        if row.get('download_status') != 'failed':
+            continue
+        code, _, detail = row.get('download_result', '').partition(':')
+        old = previous.get(row['id'], {})
+        record = {key: row.get(key, '') for key in ('id', 'so_ky_hieu', 'title')}
+        record.update(failure_stage=stages.get(code, 'unknown'), failure_code=code,
+                      failure_detail=detail.strip(), dataset_revision=old.get('dataset_revision', ''),
+                      last_attempt_at=old.get('last_attempt_at', ''))
+        if attempt and attempt['id'] == row['id']:
+            record.update(dataset_revision=REVISION, last_attempt_at=datetime.now(timezone.utc).isoformat())
+        failures.append(record)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, suffix='.tmp', delete=False,
+                                         mode='w', encoding='utf-8-sig', newline='') as handle:
+            temporary = Path(handle.name)
+            writer = csv.DictWriter(handle, fieldnames=FAILURE_COLUMNS)
+            writer.writeheader()
+            writer.writerows(failures)
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+    return path
 
 
 class CandidateProgress:
@@ -312,10 +343,16 @@ class CandidateProgress:
             columns = list(reader.fieldnames or [])
             rows = list(reader)
             columns.extend(c for c in DOWNLOAD_COLUMNS if c not in columns)
+            if 'document_number_evidence' in result:
+                columns.extend(c for c in NUMBER_COLUMNS if c not in columns)
             matches = [r for r in rows if r['id'] == result['id']]
             if len(matches) != 1:
                 raise CandidateUpdateError('Candidate ID is missing or duplicated.')
             row = matches[0]
+            if 'document_number_evidence' in result:
+                row['resolved_document_number'] = result.get('document_number') or ''
+                row['document_number_evidence'] = json.dumps(result['document_number_evidence'], ensure_ascii=False)
+                row['docx_sha256'] = result.get('output_sha256', '')
             row['download_status'] = 'success' if result['status'] in {
                 'downloaded', 'converted', 'skipped_existing'} else 'failed'
             row['download_result'] = result['status'] + ': ' + result.get('reason', '')
@@ -337,6 +374,7 @@ class CandidateProgress:
                     raise CandidateUpdateError('Candidate CSV changed during update; refusing to overwrite.')
                 os.replace(temporary, self.path)
                 self.expected = payload
+                sync_docx_failures(self.path, result)
             finally:
                 if temporary is not None:
                     temporary.unlink(missing_ok=True)
@@ -405,11 +443,15 @@ def download_documents(ids=None, *, all_candidates=False, candidates_path=DEFAUL
                     else:
                         content = document.get('content_html') or ''
                         if convert_docx:
-                            path = _save_docx(content, candidates[identity], output)
+                            audit = {}
+                            path = _save_docx(content, candidates[identity], output, audit)
+                            result.update(audit)
                             result.update(status='converted', path=str(path), reason='Đã lưu DOCX theo số hiệu.')
                         else:
                             path = _save(content, candidates[identity], output)
                             result.update(status='downloaded', path=str(path), reason='Đã lưu HTML và bản ghi nguồn.')
+                except SourceQualityError as error:
+                    result.update(status='source_quality_rejected', reason=str(error))
                 except DocxConversionError as error:
                     result.update(status='conversion_error', reason=str(error))
                 except ValueError as error:
@@ -441,7 +483,7 @@ def download_documents(ids=None, *, all_candidates=False, candidates_path=DEFAUL
         for result in results:
             _convert_result(result, candidates[result['id']], dry_run)
     counts = dict(Counter(row['status'] for row in results))
-    failures = {'conversion_error', 'existing_invalid', 'existing_identity_conflict', 'empty_or_invalid_html', 'write_error', 'not_found', 'download_error'}
+    failures = {'source_quality_rejected', 'conversion_error', 'existing_invalid', 'existing_identity_conflict', 'empty_or_invalid_html', 'write_error', 'not_found', 'download_error'}
     return {'dataset': DATASET, 'revision': REVISION, 'candidates': str(Path(candidates_path).resolve()),
             'output_dir': str(output), 'dry_run': dry_run, 'total_candidates': len(candidates),
             'considered': len(results), 'unexamined_due_to_limit': len(requested) - len(results),

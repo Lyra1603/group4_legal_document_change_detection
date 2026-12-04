@@ -131,7 +131,7 @@ class CivilSemanticCliTests(unittest.TestCase):
     def test_corpus_nd99_grounds_the_registration_event_in_its_own_version(self):
         from backend.civil_semantic_cli import DATA, scan
 
-        path = DATA / "lightrag" / "99_2022_NĐ-CP.docx"
+        path = DATA / "lightrag" / "99_2022_NĐ-CP-159372.docx"
         _, rows = scan(path, path.name, [{"id": "159372", "so_ky_hieu": "99/2022/NĐ-CP"}])
         role, = [row["values"]["semantic_role"] for row in rows if "semantic_role" in row["values"]]
         self.assertTrue(role["value"].endswith("ghi, cập nhật nội dung đăng ký vào Sổ địa chính"))

@@ -102,6 +102,17 @@ class DownloadStatusTests(unittest.TestCase):
         self.assertEqual(metadata.read_bytes(), metadata_before)
 
 
+    def test_metadata_filter_keeps_document_number_audit(self):
+        metadata = self.root / 'metadata.csv'
+        self.write(metadata, self.rows)
+        self.run_download(['1'], [{'id':'1', 'content_html':'<body>Điều 1. Nội dung</body>'}], convert_docx=True)
+        before = self.read()
+        rules.expand_candidates(metadata, self.candidates)
+        after = self.read()
+        for key in ('so_ky_hieu', 'resolved_document_number', 'document_number_evidence', 'docx_sha256'):
+            self.assertEqual(after[0][key], before[0][key])
+        self.assertEqual(after[1]['resolved_document_number'], '')
+
     def test_download_paths_work_in_relocated_checkout(self):
         source = self.root / 'source-repo'
         folder = source / 'data/legal-dataset-study/data'
@@ -116,7 +127,7 @@ class DownloadStatusTests(unittest.TestCase):
         shutil.copytree(source, clone)
         with (clone / candidates.relative_to(source)).open(encoding='utf-8-sig', newline='') as handle:
             rows = list(csv.DictReader(handle))
-        self.assertEqual(rows[0]['download_path'], 'data/legal-dataset-study/data/lightrag/1_2020_NĐ-CP.docx')
+        self.assertEqual(rows[0]['download_path'], 'data/legal-dataset-study/data/lightrag/1_2020_NĐ-CP-1.docx')
         for row in rows:
             self.assertFalse(Path(row['download_path']).is_absolute())
             self.assertFalse(PureWindowsPath(row['download_path']).is_absolute())

@@ -8,9 +8,11 @@ Thư mục khảo sát nguồn văn bản pháp luật, lọc ứng viên dân s
 legal-dataset-study/
 ├── download_metadata.py           Tải metadata, xuất CSV và gọi bộ lọc ứng viên
 ├── civil_metadata_rules.py        Bổ sung quy tắc lọc dữ liệu dân sự từ metadata
+├── rename_docx_with_ids.py         Kiểm tra/đổi tên DOCX theo số hiệu và ID, xuất ánh xạ
 ├── open_document.py               Tải ứng viên thành DOCX theo số hiệu
 └── data/
     ├── README.md                 Hướng dẫn sử dụng thư mục
+    ├── docx_filename_migration.csv  Tên cũ/mới, ID, hash và căn cứ ánh xạ
     ├── metadata.csv              Metadata gốc xuất từ dataset
     ├── thong_ke_linh_vuc.csv      Thống kê số văn bản theo linh_vuc
     ├── ung_vien_dan_su.csv        Danh sách ứng viên sau các lượt lọc metadata
@@ -127,7 +129,7 @@ Xét danh sách ứng viên và thử tối đa 10 văn bản chưa có:
 & $studyPython -u .\open_document.py --all-candidates --limit 10 --output-dir .\data\lightrag
 ```
 
-Mặc định thư mục đích chỉ nhận DOCX theo số hiệu, ví dụ `100_2006_NĐ-CP.docx`. HTML được xử lý trong thư mục tạm rồi dọn, không tạo HTML, `.source.json` hoặc `.report.json` cho mỗi DOCX. Thư mục đích được tạo khi cần lưu kết quả. `data/lightrag/` hiện có 9 DOCX mẫu; đây là thư mục tài liệu, chưa phải chỉ mục hoặc knowledge graph LightRAG đã xây dựng.
+Mặc định thư mục đích chỉ nhận DOCX theo số hiệu, ví dụ `100_2006_NĐ-CP-15289.docx`. HTML được xử lý trong thư mục tạm rồi dọn, không tạo HTML, `.source.json` hoặc `.report.json` cho mỗi DOCX. Thư mục đích được tạo khi cần lưu kết quả. `data/lightrag/` có 2.669 DOCX tại lần đổi tên ngày 29/11/2026; đây là kho tài liệu nguồn. Chỉ mục và đồ thị runtime phải được dựng riêng từ CSV hiện tại.
 
 ### Kiểm tra trùng và nguồn
 
@@ -147,7 +149,7 @@ Mỗi văn bản đã xử lý trong lần tải thật được cập nhật ng
 | --- | --- |
 | `download_status` | `success`: đã tải/chuyển thành công hoặc file đã có khớp nguồn; `failed`: lỗi hoặc chưa xác minh được file trùng tên |
 | `download_result` | Trạng thái chi tiết và lý do, ví dụ `converted`, `empty_or_invalid_html`, `skipped_unverified` |
-| `download_path` | Đường dẫn tương đối từ gốc repo, dùng dấu `/`, ví dụ `data/legal-dataset-study/data/lightrag/91_2015_QH13.docx`. Ghép với gốc checkout hiện tại khi đọc; không tính từ CSV hay thư mục terminal. Với `failed`, file có thể không tồn tại |
+| `download_path` | Đường dẫn tương đối từ gốc repo, dùng dấu `/`, ví dụ `data/legal-dataset-study/data/lightrag/91_2015_QH13-95942.docx`. Ghép với gốc checkout hiện tại khi đọc; không tính từ CSV hay thư mục terminal. Với `failed`, file có thể không tồn tại |
 
 ID chưa xử lý giữ nguyên giá trị cũ hoặc để trống. `--dry-run` không thêm cột hay ghi trạng thái. Lần chạy sau ghi kết quả mới nhất của ID được xử lý; trạng thái không tự loại ID khỏi lần tải sau. Chạy lại bộ lọc metadata giữ các cột này; `metadata.csv` không bị sửa. Không chạy đồng thời nhiều tiến trình cập nhật cùng CSV. Khi dừng giữa chừng, các kết quả đã ghi được giữ lại; ID chưa có kết quả không bị gán `failed`.
 
@@ -241,3 +243,130 @@ Chạy tại thư mục gốc repo bằng môi trường Python đang sử dụn
 | Bộ lọc báo ứng viên không khớp metadata | Kiểm tra dataset, revision và giá trị gốc; không ghép hoặc ghi đè trước khi làm rõ |
 
 Đầu ra ngoài repo được ghi bằng đường dẫn tương đối có `../`; chỉ dữ liệu nằm trong repo mới đi cùng bản clone. Không chọn đích ở ổ đĩa khác nếu cần lưu đường dẫn tương đối.
+
+## Tên DOCX theo ID dataset
+
+Trong `data/lightrag/`, tên là `<số-hiệu-đã-đổi-dấu-/>-<id>.docx`, ví dụ `33_2024_QĐ-UBND-174137.docx`. Giữ nguyên ID gốc và toàn bộ metadata nguồn. Hai ID khác nhau có thể có cùng số hiệu nhưng phải có tên file riêng. `open_document.py` dùng quy ước này cho các DOCX tải mới; converter HTML/PDF gọi riêng vẫn giữ cách đặt tên mặc định của converter.
+
+`rename_docx_with_ids.py` chạy từ gốc repo với Python để kiểm tra trước; thêm `--apply` để đổi tên. Công cụ kiểm tra ứng viên với metadata, không ghi đè tên đích, kiểm tra hash DOCX trước/sau và xuất `data/docx_filename_migration.csv` bên trong thư mục nghiên cứu. Dữ liệu nguồn/ID/trạng thái tải không đổi. File chưa có ánh xạ success chỉ được đổi tên khi có kiểm tra header/tiêu đề riêng; việc đó không tự xác nhận provenance hoặc nâng trạng thái thành success.
+
+Các dòng failed từng trỏ nhầm tên đang do ID khác sở hữu được chuyển sang đường dẫn dự kiến có ID của chính dòng đó; đường dẫn failed có thể chưa có file. Không dùng file của ID khác làm kết quả tải. Tên cũ trong báo cáo chạy lịch sử, ví dụ `data/demo-results/document-graph-pilot-live.json`, giữ nguyên để bảo toàn bằng chứng lần chạy; tra migration CSV để tìm vị trí file hiện tại. Dựng lại các graph/cache runtime sau khi đổi tên để dùng đường dẫn mới. Các fixture `data/raw` và bộ test độc lập không thuộc kho dataset nên giữ tên hiện có.
+
+Tên DOCX trong kho được giới hạn 100 ký tự để tương thích checkout Windows có đường dẫn sâu. Khi số hiệu quá dài, chỉ phần số hiệu trong tên được rút gọn và đánh dấu `~`; ID dataset giữ nguyên đầy đủ, số hiệu gốc trong metadata/CSV không bị sửa. Áp dụng cùng một quy tắc cho migration, tải mới và dry-run.
+
+
+### Bảng theo dõi chưa hoàn thành
+
+`docx_failures.csv` tổng hợp các ID có trạng thái `failed` trong CSV ứng viên.
+Các cột gồm `id`, `so_ky_hieu`, `title`, `failure_stage`, `failure_code`,
+`failure_detail`, `dataset_revision`, `last_attempt_at`.
+Bảng được đồng bộ sau mỗi kết quả, cập nhật theo ID và bỏ dòng khi ứng viên thành công.
+Thời điểm và revision của các lỗi lịch sử chưa được ghi nhận được để trống;
+không suy đoán từ ngày tạo bảng. Đây là trạng thái hiện tại, không phải lịch sử mọi lần thử.
+Bảng còn bao gồm các ca có file nhưng chưa xác minh, không đồng nghĩa tất cả đều lỗi HTML.
+
+Kiểm tra HTML và chuyển DOCX cùng dùng bộ phân tích `html_content.py` dựa trên lxml,
+không chạy JavaScript, tải tài nguyên ngoài hoặc OCR. Cả hai cùng bỏ qua
+head/script/style/noscript/template, từ chối nội dung chỉ có khoảng trắng hoặc ký tự vô hình U+200B/U+FEFF.
+
+
+### Nhận diện và làm sạch số ký hiệu khi tải DOCX
+
+`document_number.py` dùng chung cho nhận diện số hiệu và đặt tên. Quy tắc này là
+cách xử lý dữ liệu, không phải công cụ chứng nhận một văn bản có thể thức hợp pháp.
+Không sửa `id`, `title`, `so_ky_hieu` hoặc nội dung HTML/DOCX gốc để ép khớp mẫu.
+
+- Bỏ nhãn đầu trường như `Số:`, `Số ký hiệu:`, `Quyết định số`; bỏ dấu nháy bao ngoài,
+  dấu chấm kết thúc, và chú thích đúng dạng `(năm YYYY)`; giữ số 0 đầu.
+- Chuẩn hóa NFC, chữ hoa, các dạng dấu gạch ngang và khoảng trắng quanh dấu phân cách.
+  Giữ dấu `/`, `-`, dấu chấm nội bộ và hậu tố chữ của số hiệu lịch sử;
+  không tự thêm năm/cơ quan hoặc đổi `/` thành `-` để giải quyết xung đột.
+- `Không số`, `không có`, `không có số`, giá trị trống được coi là thiếu thông tin:
+  tiếp tục tìm số hiệu có nhãn ở đầu HTML, thẻ metadata và tiêu đề xác định chính văn bản.
+  Không tìm số bất kỳ trong phần căn cứ/nội dung làm số hiệu của chính văn bản.
+- Nếu metadata không sử dụng được nhưng HTML có số hiệu nhận diện rõ ràng, dùng bằng chứng HTML,
+  giữ giá trị metadata bị loại trong bằng chứng. Không tự đổi ký tự Cyrillic sang Latin hoặc
+  cắt ghi chú bất kỳ như `lỗi file`. Nếu không có bằng chứng thay thế thì tiếp tục báo lỗi.
+- Nếu nhiều số hiệu hợp lệ khác nhau, giữ lỗi xung đột. Nếu chỉ thiếu số và không tìm thấy số,
+  tên dự phòng là `khong-so-ID.docx`; không coi ID là số ký hiệu pháp luật.
+- Trong luồng dataset, tên có số là `so_ky_hieu-ID.docx` (dấu `/` và khoảng trắng trong tên thay bằng `_`).
+  Các trường `resolved_document_number`, `document_number_evidence` (JSON chứa giá trị gốc,
+  giá trị nhận diện, nguồn và trạng thái), `docx_sha256` được ghi riêng sau chuyển đổi thành công.
+  Bước lọc metadata giữ các trường theo dõi này. Không thay metadata gốc.
+- Bộ đọc ghép chữ trong các thẻ inline trước khi nhận diện: số hiệu bị chia thành nhiều `span/b`
+  vẫn được đọc thành một cụm; đoạn, ô bảng và xuống dòng được dùng làm ranh giới.
+- Dry-run không đọc nguồn; tên dự kiến có thể đổi khi tìm được số hiệu trong HTML.
+  `success` của tải/chuyển không có nghĩa đã được duyệt pháp lý hoặc duyệt bố cục.
+
+Căn cứ và giới hạn:
+
+1. Luật 64/2025/QH15, khoản 3 Điều 7: yêu cầu số/ký hiệu thể hiện thứ tự, năm, loại và cơ quan/người ban hành.
+   Đã đối chiếu bản DOCX người dùng cung cấp (`64_2025_QH15_639239.docx`).
+   [CSDL quốc gia](https://vbpl.moj.gov.vn/botuphap/Pages/vbpq-vanbanlienquan.aspx?ItemID=175440).
+2. Nghị định 30/2020/NĐ-CP, điểm c khoản 2 Điều 8, khoản 1 Điều 15 và Phụ lục I phần II mục 3:
+   phân biệt nhãn trình bày và số/ký hiệu, quy định thể thức văn bản hành chính.
+   Đã đọc bản DOCX người dùng cung cấp (`30_2020_ND-CP_436532.docx`).
+   [Toàn văn](https://thuvienphapluat.vn/van-ban/bo-may-hanh-chinh/Nghi-dinh-30-2020-ND-CP-cong-tac-van-thu-436532.aspx).
+3. Nghị định 78/2025/NĐ-CP, Điều 71 và Phụ lục I: bổ sung căn cứ thể thức VBQPPL;
+   không áp mẫu văn bản hiện đại để sửa số hiệu lịch sử. Nghị định 78 đã được sửa đổi bởi
+   [Nghị định 187/2025/NĐ-CP](https://thuvienphapluat.vn/van-ban/Bo-may-hanh-chinh/Nghi-dinh-187-2025-ND-CP-sua-doi-Nghi-dinh-79-2025-ND-CP-xu-ly-van-ban-quy-pham-phap-luat-665054.aspx),
+   trong đó có Phụ lục I về thể thức; các căn cứ này không được dùng để tự đính chính số hiệu của văn bản cũ.
+   [Văn bản](https://thuvienphapluat.vn/van-ban/Bo-may-hanh-chinh/Nghi-dinh-78-2025-ND-CP-bien-phap-to-chuc-thi-hanh-Luat-ban-hanh-van-ban-quy-pham-phap-luat-650683.aspx).
+4. Bằng chứng về dạng lịch sử:
+   [23-LCT/HĐNN8, ID 2311](https://vbpl.moj.gov.vn/bonoivu/Pages/vbpq-toanvan.aspx?ItemID=2311),
+   [293A/2007/UBTVQH12, ID 13194](https://vbpl.moj.gov.vn/cantho/Pages/vbpq-toanvan.aspx?ItemID=13194&Keyword=).
+   Các thao tác bỏ dấu nháy/tiền tố là chính sách làm sạch trường dữ liệu của dự án,
+   không phải quy định pháp luật cho phép tự đính chính văn bản.
+
+
+Kiểm tra hồi quy ngày 29/11/2026: `number_rules_retest.csv` ghi kết quả thử lại
+192 ca `conversion_error` bằng HTML thật từ snapshot đã chốt, trên CSV và thư mục DOCX tạm riêng.
+134 ca tạo DOCX, 58 ca còn lỗi; trong 134 ca có 23 ca tên dự phòng `khong-so-ID.docx`,
+chưa tìm được số hiệu chứ không phải đã khôi phục được số hiệu.
+Nhóm số hiệu không hợp lệ cũ: 132/141 chuyển được; nhóm xung đột cũ: 2/38 chuyển được.
+Các nhóm danh sách (6), bảng (3), U+FFFD (3), toàn vẹn chữ (1) vẫn bị chặn.
+Đây là báo cáo thử nghiệm, không tự cập nhật trạng thái của kho chính;
+CSV báo cáo chỉ lưu tên file, không chứa đường dẫn tuyệt đối của máy chạy.
+
+
+## Kiểm tra số ký hiệu từ HTML đã có
+
+`../audit_document_numbers.py` đối chiếu `so_ky_hieu` trong metadata với số đọc từ phần định danh HTML bằng bộ đọc dùng chung. Chỉ xét nhãn số ký hiệu của chính văn bản trước phần Căn cứ/Điều/Chương; không dùng tiêu đề metadata làm bằng chứng HTML. Không tải mạng hoặc cập nhật CSV ứng viên, metadata, DOCX.
+
+Chạy từ thư mục `legal-dataset-study` bằng Python có lxml:
+
+```powershell
+python -B .\audit_document_numbers.py --html-dir "đường dẫn thư mục HTML"
+```
+
+Mặc định kiểm tra các file `vbpl-ID.html` trong thư mục được chỉ định và có ID trong ứng viên. Thêm `--all-candidates` để liệt kê cả ứng viên chưa có HTML. Kết quả ở `document_number_audit.csv`; `html_filename` chỉ chứa tên file, `html_sha256` xác định snapshot đã kiểm tra.
+
+Trạng thái: `MATCH` khớp sau chuẩn hóa; `HTML_MISSING` không đọc được số từ phần định danh HTML; `METADATA_MISSING` metadata không có số nhưng HTML có; `CONFLICT` hai số khác nhau; `BOTH_MISSING` cả hai chưa có số; `HTML_NOT_AVAILABLE` chưa có file; `METADATA_INVALID` số metadata không qua quy tắc nhận diện; `HTML_CHECK_ERROR` không đọc được HTML hoặc phần định danh có xung đột. Thiếu số không đồng nghĩa thiếu toàn văn hay văn bản không hợp lệ.
+
+Các cột `verified_number`, `verification_source`, `review_note` dành cho xác minh thủ công và được giữ khi chạy lại. Kết quả tự động của ID được kiểm tra được cập nhật; các ID cũ ngoài lượt chạy được giữ nguyên. Bảng này chưa được dùng để điều khiển tải dữ liệu hoặc dựng graph.
+
+
+## Kiểm tra chất lượng kho DOCX
+
+`../audit_corpus_quality.py` là bộ rà soát độc lập, chỉ ghi `corpus_quality_audit.csv`. Chạy bằng Python có `lxml`:
+
+```powershell
+python -B .\audit_corpus_quality.py --html-dir .\data --html-dir "C:\Users\DELL\OneDrive - vnu.edu.vn\Desktop\đang học\POCS\cache pocs\check html"
+```
+
+Mỗi dòng gồm ID, tên DOCX, số byte/ký tự/đoạn/Điều, hash DOCX, trạng thái tải trong CSV, kiểm tra hash khi có hash đã ghi, nguồn HTML cục bộ và hash của nó, mẫu đầu/cuối nguồn và DOCX, cùng các cờ cần rà soát. Bộ so sánh nguồn lấy ba đoạn ở đầu, giữa, cuối HTML và tìm trong DOCX theo thứ tự chữ; đây là kiểm tra mẫu, không chứng minh đủ toàn văn. `PASS_SAMPLED` chỉ có nghĩa các kiểm tra mẫu đã đạt. `UNVERIFIED` nghĩa thiếu HTML cục bộ; `REVIEW` là có dấu hiệu nghi vấn; `FAIL` dành cho DOCX không đọc được hoặc khác hash đã ghi. File rất ngắn, không có Điều hoặc thiếu dấu hiệu kết thúc chỉ gắn cờ để xem tay vì có loại văn bản hợp lệ rất ngắn.
+
+Bảng không sửa `ung_vien_dan_su.csv`, metadata hoặc DOCX, cũng không tự loại tài liệu khỏi LightRAG. `download_integrity=NO_RECORDED_HASH` nêu rõ chưa có hash tải để đối chiếu. `dataset_revision` là revision mà script tải hiện tại cấu hình, không chứng minh provenance của mọi file lịch sử. Giữ `review_note` khi chạy lại.
+
+Thêm `--dataset-source` để đọc toàn bộ snapshot HTML đã chốt từ Hugging Face và so sánh theo ID ngay trong lúc chạy; dữ liệu HTML chỉ giữ trong bộ nhớ. Lệnh cần mạng và có thể mất thời gian. Không có bản ghi content cho ID thì trạng thái nguồn tiếp tục là `SOURCE_NOT_LOCAL`.
+
+Cập nhật kiểm tra chuyển đổi: trước khi dò ba cửa sổ, audit so toàn bộ chữ nguồn với DOCX sau khi bỏ khoảng trắng. Với HTML có danh sách, dựng ánh xạ các nhãn do bộ chuyển sinh và chỉ bỏ đúng nhãn tại vị trí đoạn tương ứng khi đối chiếu. Không bỏ chữ/số bất kỳ trong nội dung. `FULL_TEXT_MATCH_IGNORING_LAYOUT_AND_GENERATED_LIST_LABELS` xác nhận chữ và thứ tự khớp theo phép chuẩn hóa này, không chứng minh HTML nguồn đầy đủ hoặc bố cục giống bản gốc. `conversion_review_groups.csv` lưu phân nhóm 170 cảnh báo cũ và kết quả kiểm tra lại. Các ngưỡng tỷ lệ 0,98/1,02 phục vụ ưu tiên rà soát, không phải chuẩn pháp lý.
+
+
+## Sàng lọc HTML trước khi tạo DOCX
+
+`../source_quality.py` được `open_document.py` gọi trước bước chuyển DOCX. Body không có chữ bị từ chối; nội dung ngắn, rất gần tiêu đề metadata và không có dấu hiệu điều khoản thực chất bị từ chối với `TITLE_OR_SUMMARY_ONLY`. Ngưỡng nhận diện hiện tại: tối đa 90 từ, độ tương đồng chuỗi từ với title >= 0,75 và không có các dấu hiệu điều khoản, quyết nghị/quyết định có dấu hai chấm, hiệu lực, trách nhiệm hoặc công bố. Đây là heuristic thận trọng, không phải chuẩn xác nhận tính hợp pháp hay toàn vẹn văn bản.
+
+Từ chối nguồn ghi `source_quality_rejected` qua cơ chế trạng thái hiện có; lý do có ID, hash HTML, quy tắc và đoạn bằng chứng trong `download_result`/`docx_failures.csv`. Dataset/revision vẫn dùng cấu hình downloader. Văn bản ngắn hoặc có ký tự thay thế nhưng chưa đủ bằng chứng loại nhận `REVIEW` trong báo cáo; hiện không tự chặn chuyển đổi các ca REVIEW. `ACCEPT` chỉ có nghĩa chưa phát hiện điều kiện chặn. Không áp dụng hồi tố để xóa hoặc đổi trạng thái file đã có. Chế độ `--html-only` tiếp tục lưu HTML phục vụ nghiên cứu.
+
+`source_quality_screening.json` là kết quả thử quy tắc trên snapshot ứng viên: 4.071 bản ghi content tìm được, gồm ACCEPT 3.748, REJECT 320 (bao gồm body rỗng và chỉ trích yếu), REVIEW 3; 22 ID không có content không nằm trong báo cáo này. Sáu ca cực ngắn đã xác minh đều bị chặn.
