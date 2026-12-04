@@ -130,7 +130,7 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     page.locator('#report-items article.result-card > details').click()
     page.locator('#results').screenshot(path=evidence_dir / 'tuananh-s-case02-report.png')
 
-    amendment_152 = Path(__file__).resolve().parents[2] / 'data/legal-dataset-study/data/lightrag/152_2024_NĐ-CP.docx'
+    amendment_152 = Path(__file__).resolve().parents[2] / 'data/legal-dataset-study/data/lightrag/152_2024_NĐ-CP-171896.docx'
     page.locator('#s-file').set_input_files(amendment_152)
     page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
     card_62 = page.locator('#target-lookup .result-card').filter(
@@ -141,7 +141,7 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     expect(page.get_by_role('heading', name='Báo cáo đối chiếu')).to_be_hidden()
     card_62.screenshot(path=evidence_dir / 'v1-152-2024.png')
 
-    amendment = Path(__file__).resolve().parents[2] / 'data/legal-dataset-study/data/lightrag/01_2017_NĐ-CP.docx'
+    amendment = Path(__file__).resolve().parents[2] / 'data/legal-dataset-study/data/lightrag/01_2017_NĐ-CP-119683.docx'
     page.locator('#s-file').set_input_files(amendment)
     page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
     targets = page.locator('#target-lookup')
