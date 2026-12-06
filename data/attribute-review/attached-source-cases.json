@@ -1,0 +1,774 @@
+{
+  "19_2011_QĐ-UBND-39169.docx": [
+    {
+      "id": "dataset:39169:attachment:block:24:block:33:0:335",
+      "document_id": "dataset:39169",
+      "article": "1",
+      "clause": "1",
+      "point": null,
+      "source_ref": "block:33",
+      "start": 0,
+      "end": 335,
+      "quote": "1.1. Quy định này điều chỉnh các quan hệ về trình tự, thủ tục thực hiện các công việc: thu hồi đất; giao đất; cho thuê đất; chuyển mục đích sử dụng đất; cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất (sau đây gọi là Giấy chứng nhận); đăng ký biến động về đất đai trên địa bàn tỉnh Quảng Nam.",
+      "values": {
+        "actor": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "object": {
+          "value": "quyền sử dụng đất",
+          "start": 173,
+          "end": 190,
+          "status": "FOUND"
+        },
+        "activity": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "modality": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "right_or_duty": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "condition": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "exception": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "territory": {
+          "value": "trên địa bàn tỉnh Quảng Nam",
+          "start": 307,
+          "end": 334,
+          "status": "FOUND"
+        },
+        "temporal_scope": {
+          "value": null,
+          "status": "NOT_FOUND"
+        }
+      },
+      "semantic_labels": [
+        {
+          "code": "PROCEDURE",
+          "label": "Đề cập trình tự, thủ tục",
+          "value": "trình tự",
+          "start": 44,
+          "end": 52,
+          "status": "FOUND"
+        },
+        {
+          "code": "TERRITORIAL_SCOPE",
+          "label": "Phạm vi địa bàn",
+          "value": "trên địa bàn tỉnh Quảng Nam",
+          "start": 307,
+          "end": 334,
+          "status": "FOUND"
+        }
+      ],
+      "component_id": "attachment:block:24",
+      "component_type": "ATTACHED_REGULATION",
+      "extraction_scope": "ATTACHED_BODY",
+      "structure_rule": "ATTACHED_BODY_V1",
+      "rule_basis": "REF-4231-ARTICLE-63-4",
+      "attachment_header_source_ref": "block:24",
+      "attachment_declaration_evidence": {
+        "source_ref": "block:20",
+        "start": 8,
+        "end": 53,
+        "quote": "Ban hành kèm theo Quyết định này bản Quy định"
+      },
+      "attachment_link_evidence": {
+        "source_ref": "block:27",
+        "start": 0,
+        "end": 90,
+        "quote": "(Ban hành kèm theo Quyết định số 19 /2011/QĐ-UBND ngày 25 /7/2011 của UBND tỉnh Quảng Nam)"
+      }
+    },
+    {
+      "id": "dataset:39169:attachment:block:24:block:34:0:188",
+      "document_id": "dataset:39169",
+      "article": "1",
+      "clause": "1",
+      "point": null,
+      "source_ref": "block:34",
+      "start": 0,
+      "end": 188,
+      "quote": "1.2. Những hồ sơ đã nộp hoặc đã đăng ký cấp Giấy chứng nhận trước ngày Quy định này có hiệu lực thi hành thì cơ quan tiếp nhận hồ sơ tiếp tục thực hiện, không phải thiết lập lại hồ sơ mới.",
+      "values": {
+        "actor": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "object": {
+          "value": "hồ sơ",
+          "start": 11,
+          "end": 16,
+          "status": "FOUND"
+        },
+        "activity": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "modality": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "right_or_duty": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "condition": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "exception": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "territory": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "temporal_scope": {
+          "value": null,
+          "status": "NOT_FOUND"
+        }
+      },
+      "semantic_labels": [],
+      "component_id": "attachment:block:24",
+      "component_type": "ATTACHED_REGULATION",
+      "extraction_scope": "ATTACHED_BODY",
+      "structure_rule": "ATTACHED_BODY_V1",
+      "rule_basis": "REF-4231-ARTICLE-63-4",
+      "attachment_header_source_ref": "block:24",
+      "attachment_declaration_evidence": {
+        "source_ref": "block:20",
+        "start": 8,
+        "end": 53,
+        "quote": "Ban hành kèm theo Quyết định này bản Quy định"
+      },
+      "attachment_link_evidence": {
+        "source_ref": "block:27",
+        "start": 0,
+        "end": 90,
+        "quote": "(Ban hành kèm theo Quyết định số 19 /2011/QĐ-UBND ngày 25 /7/2011 của UBND tỉnh Quảng Nam)"
+      }
+    },
+    {
+      "id": "dataset:39169:attachment:block:24:block:35:0:247",
+      "document_id": "dataset:39169",
+      "article": "1",
+      "clause": "1",
+      "point": null,
+      "source_ref": "block:35",
+      "start": 0,
+      "end": 247,
+      "quote": "1.3. Trình tự thủ tục giao lại đất, cho thuê đất đối với khu vực đã giao đất một lần cho Ban quản lý Khu kinh tế mở Chu Lai được thực hiện theo Điều 128 của Nghị định 181/2004/NĐ-CP ngày 29 tháng 10 năm 2004 của Chính phủ về thi hành Luật Đất đai.",
+      "values": {
+        "actor": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "object": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "activity": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "modality": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "right_or_duty": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "condition": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "exception": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "territory": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "temporal_scope": {
+          "value": null,
+          "status": "NOT_FOUND"
+        }
+      },
+      "semantic_labels": [
+        {
+          "code": "PROCEDURE",
+          "label": "Đề cập trình tự, thủ tục",
+          "value": "Trình tự",
+          "start": 5,
+          "end": 13,
+          "status": "FOUND"
+        }
+      ],
+      "component_id": "attachment:block:24",
+      "component_type": "ATTACHED_REGULATION",
+      "extraction_scope": "ATTACHED_BODY",
+      "structure_rule": "ATTACHED_BODY_V1",
+      "rule_basis": "REF-4231-ARTICLE-63-4",
+      "attachment_header_source_ref": "block:24",
+      "attachment_declaration_evidence": {
+        "source_ref": "block:20",
+        "start": 8,
+        "end": 53,
+        "quote": "Ban hành kèm theo Quyết định này bản Quy định"
+      },
+      "attachment_link_evidence": {
+        "source_ref": "block:27",
+        "start": 0,
+        "end": 90,
+        "quote": "(Ban hành kèm theo Quyết định số 19 /2011/QĐ-UBND ngày 25 /7/2011 của UBND tỉnh Quảng Nam)"
+      }
+    },
+    {
+      "id": "dataset:39169:attachment:block:24:block:39:0:250",
+      "document_id": "dataset:39169",
+      "article": "1",
+      "clause": "2",
+      "point": null,
+      "source_ref": "block:39",
+      "start": 0,
+      "end": 250,
+      "quote": "2.3. Hộ gia đình, cá nhân; cộng đồng dân cư; cơ sở tôn giáo; tổ chức trong nước; tổ chức nước ngoài; cá nhân nước ngoài; người Việt Nam định cư ở nước ngoài và các đối tượng khác có liên quan đến việc quản lý, sử dụng đất trên địa bàn tỉnh Quảng Nam.",
+      "values": {
+        "actor": {
+          "value": "Hộ gia đình",
+          "start": 5,
+          "end": 16,
+          "status": "FOUND"
+        },
+        "object": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "activity": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "modality": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "right_or_duty": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "condition": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "exception": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "territory": {
+          "value": "trên địa bàn tỉnh Quảng Nam",
+          "start": 222,
+          "end": 249,
+          "status": "FOUND"
+        },
+        "temporal_scope": {
+          "value": null,
+          "status": "NOT_FOUND"
+        }
+      },
+      "semantic_labels": [
+        {
+          "code": "TERRITORIAL_SCOPE",
+          "label": "Phạm vi địa bàn",
+          "value": "trên địa bàn tỉnh Quảng Nam",
+          "start": 222,
+          "end": 249,
+          "status": "FOUND"
+        }
+      ],
+      "component_id": "attachment:block:24",
+      "component_type": "ATTACHED_REGULATION",
+      "extraction_scope": "ATTACHED_BODY",
+      "structure_rule": "ATTACHED_BODY_V1",
+      "rule_basis": "REF-4231-ARTICLE-63-4",
+      "attachment_header_source_ref": "block:24",
+      "attachment_declaration_evidence": {
+        "source_ref": "block:20",
+        "start": 8,
+        "end": 53,
+        "quote": "Ban hành kèm theo Quyết định này bản Quy định"
+      },
+      "attachment_link_evidence": {
+        "source_ref": "block:27",
+        "start": 0,
+        "end": 90,
+        "quote": "(Ban hành kèm theo Quyết định số 19 /2011/QĐ-UBND ngày 25 /7/2011 của UBND tỉnh Quảng Nam)"
+      }
+    },
+    {
+      "id": "dataset:39169:attachment:block:24:block:41:0:464",
+      "document_id": "dataset:39169",
+      "article": "2",
+      "clause": "1",
+      "point": null,
+      "source_ref": "block:41",
+      "start": 0,
+      "end": 464,
+      "quote": "1. Tổ chức trong nước, cơ sở tôn giáo, tổ chức nước ngoài, cá nhân nước ngoài, người Việt Nam định cư ở nước ngoài có nhu cầu sử dụng đất thực hiện dự án đầu tư hoặc đang sử dụng đất, chủ sở hữu tài sản gắn liền với đất có nhu cầu cấp Giấy chứng nhận hoặc đăng ký biến động sau khi cấp Giấy chứng nhận nộp hồ sơ và nhận kết quả tại Văn phòng Đăng ký quyền sử dụng đất thuộc Sở Tài nguyên và Môi trường (sau đây gọi là Văn phòng Đăng ký quyền sử dụng đất cấp tỉnh).",
+      "values": {
+        "actor": {
+          "value": "chủ sở hữu",
+          "start": 184,
+          "end": 194,
+          "status": "FOUND"
+        },
+        "object": {
+          "value": "tài sản gắn liền với đất",
+          "start": 195,
+          "end": 219,
+          "status": "FOUND"
+        },
+        "activity": {
+          "value": "nộp hồ sơ",
+          "start": 302,
+          "end": 311,
+          "status": "FOUND"
+        },
+        "modality": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "right_or_duty": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "condition": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "exception": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "territory": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "temporal_scope": {
+          "value": null,
+          "status": "NOT_FOUND"
+        }
+      },
+      "semantic_labels": [],
+      "component_id": "attachment:block:24",
+      "component_type": "ATTACHED_REGULATION",
+      "extraction_scope": "ATTACHED_BODY",
+      "structure_rule": "ATTACHED_BODY_V1",
+      "rule_basis": "REF-4231-ARTICLE-63-4",
+      "attachment_header_source_ref": "block:24",
+      "attachment_declaration_evidence": {
+        "source_ref": "block:20",
+        "start": 8,
+        "end": 53,
+        "quote": "Ban hành kèm theo Quyết định này bản Quy định"
+      },
+      "attachment_link_evidence": {
+        "source_ref": "block:27",
+        "start": 0,
+        "end": 90,
+        "quote": "(Ban hành kèm theo Quyết định số 19 /2011/QĐ-UBND ngày 25 /7/2011 của UBND tỉnh Quảng Nam)"
+      }
+    }
+  ],
+  "55_2006_QĐ-UBND-49067.docx": [
+    {
+      "id": "dataset:49067:attachment:block:23:block:39:0:94",
+      "document_id": "dataset:49067",
+      "article": "1",
+      "clause": "1",
+      "point": null,
+      "source_ref": "block:39",
+      "start": 0,
+      "end": 94,
+      "quote": "1.2. Nhà nước thu hồi đất để sử dụng vào mục đích phát triển kinh tế trong các trường hợp sau:",
+      "values": {
+        "actor": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "object": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "activity": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "modality": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "right_or_duty": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "condition": {
+          "value": "trường hợp sau:",
+          "start": 79,
+          "end": 94,
+          "status": "FOUND"
+        },
+        "exception": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "territory": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "temporal_scope": {
+          "value": null,
+          "status": "NOT_FOUND"
+        }
+      },
+      "semantic_labels": [
+        {
+          "code": "CONDITION",
+          "label": "Điều kiện áp dụng",
+          "value": "trường hợp sau:",
+          "start": 79,
+          "end": 94,
+          "status": "FOUND"
+        }
+      ],
+      "component_id": "attachment:block:23",
+      "component_type": "ATTACHED_REGULATION",
+      "extraction_scope": "ATTACHED_BODY",
+      "structure_rule": "ATTACHED_BODY_V1",
+      "rule_basis": "REF-4231-ARTICLE-63-4",
+      "attachment_header_source_ref": "block:23",
+      "attachment_declaration_evidence": {
+        "source_ref": "block:16",
+        "start": 8,
+        "end": 49,
+        "quote": "Ban hành kèm theo Quyết định này Quy định"
+      },
+      "attachment_link_evidence": {
+        "source_ref": "block:25",
+        "start": 0,
+        "end": 93,
+        "quote": "( Kèm theo Quyết định số 55/2006/QĐ-UBND ngày 15 tháng 12 năm 2006 của UBND tỉnh Quảng Nam )."
+      }
+    },
+    {
+      "id": "dataset:49067:attachment:block:23:block:47:0:63",
+      "document_id": "dataset:49067",
+      "article": "1",
+      "clause": "3",
+      "point": null,
+      "source_ref": "block:47",
+      "start": 0,
+      "end": 63,
+      "quote": "3. Các trường hợp không thuộc phạm vi áp dụng tại Quy định này:",
+      "values": {
+        "actor": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "object": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "activity": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "modality": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "right_or_duty": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "condition": {
+          "value": "trường hợp không thuộc phạm vi áp dụng tại Quy định này:",
+          "start": 7,
+          "end": 63,
+          "status": "FOUND"
+        },
+        "exception": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "territory": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "temporal_scope": {
+          "value": null,
+          "status": "NOT_FOUND"
+        }
+      },
+      "semantic_labels": [
+        {
+          "code": "CONDITION",
+          "label": "Điều kiện áp dụng",
+          "value": "trường hợp không thuộc phạm vi áp dụng tại Quy định này:",
+          "start": 7,
+          "end": 63,
+          "status": "FOUND"
+        }
+      ],
+      "component_id": "attachment:block:23",
+      "component_type": "ATTACHED_REGULATION",
+      "extraction_scope": "ATTACHED_BODY",
+      "structure_rule": "ATTACHED_BODY_V1",
+      "rule_basis": "REF-4231-ARTICLE-63-4",
+      "attachment_header_source_ref": "block:23",
+      "attachment_declaration_evidence": {
+        "source_ref": "block:16",
+        "start": 8,
+        "end": 49,
+        "quote": "Ban hành kèm theo Quyết định này Quy định"
+      },
+      "attachment_link_evidence": {
+        "source_ref": "block:25",
+        "start": 0,
+        "end": 93,
+        "quote": "( Kèm theo Quyết định số 55/2006/QĐ-UBND ngày 15 tháng 12 năm 2006 của UBND tỉnh Quảng Nam )."
+      }
+    },
+    {
+      "id": "dataset:49067:attachment:block:23:block:49:0:70",
+      "document_id": "dataset:49067",
+      "article": "1",
+      "clause": "3",
+      "point": null,
+      "source_ref": "block:49",
+      "start": 0,
+      "end": 70,
+      "quote": "3.2. Các trường hợp không thuộc phạm vi quy định tại khoản 1 Điều này.",
+      "values": {
+        "actor": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "object": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "activity": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "modality": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "right_or_duty": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "condition": {
+          "value": "trường hợp không thuộc phạm vi quy định tại khoản 1 Điều này",
+          "start": 9,
+          "end": 69,
+          "status": "FOUND"
+        },
+        "exception": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "territory": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "temporal_scope": {
+          "value": null,
+          "status": "NOT_FOUND"
+        }
+      },
+      "semantic_labels": [
+        {
+          "code": "CONDITION",
+          "label": "Điều kiện áp dụng",
+          "value": "trường hợp không thuộc phạm vi quy định tại khoản 1 Điều này",
+          "start": 9,
+          "end": 69,
+          "status": "FOUND"
+        }
+      ],
+      "component_id": "attachment:block:23",
+      "component_type": "ATTACHED_REGULATION",
+      "extraction_scope": "ATTACHED_BODY",
+      "structure_rule": "ATTACHED_BODY_V1",
+      "rule_basis": "REF-4231-ARTICLE-63-4",
+      "attachment_header_source_ref": "block:23",
+      "attachment_declaration_evidence": {
+        "source_ref": "block:16",
+        "start": 8,
+        "end": 49,
+        "quote": "Ban hành kèm theo Quyết định này Quy định"
+      },
+      "attachment_link_evidence": {
+        "source_ref": "block:25",
+        "start": 0,
+        "end": 93,
+        "quote": "( Kèm theo Quyết định số 55/2006/QĐ-UBND ngày 15 tháng 12 năm 2006 của UBND tỉnh Quảng Nam )."
+      }
+    },
+    {
+      "id": "dataset:49067:attachment:block:23:block:51:0:232",
+      "document_id": "dataset:49067",
+      "article": "2",
+      "clause": "1",
+      "point": null,
+      "source_ref": "block:51",
+      "start": 0,
+      "end": 232,
+      "quote": "1. Tổ chức, cộng đồng dân cư, cơ sở tôn giáo, hộ gia đình, cá nhân trong nước, người Việt Nam định cư ở nước ngoài; tổ chức, cá nhân nước ngoài đang sử dụng đất bị Nhà nước thu hồi đất ( dưới đây gọi chung là người bị thu hồi đất ).",
+      "values": {
+        "actor": {
+          "value": "hộ gia đình",
+          "start": 46,
+          "end": 57,
+          "status": "FOUND"
+        },
+        "object": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "activity": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "modality": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "right_or_duty": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "condition": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "exception": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "territory": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "temporal_scope": {
+          "value": null,
+          "status": "NOT_FOUND"
+        }
+      },
+      "semantic_labels": [],
+      "component_id": "attachment:block:23",
+      "component_type": "ATTACHED_REGULATION",
+      "extraction_scope": "ATTACHED_BODY",
+      "structure_rule": "ATTACHED_BODY_V1",
+      "rule_basis": "REF-4231-ARTICLE-63-4",
+      "attachment_header_source_ref": "block:23",
+      "attachment_declaration_evidence": {
+        "source_ref": "block:16",
+        "start": 8,
+        "end": 49,
+        "quote": "Ban hành kèm theo Quyết định này Quy định"
+      },
+      "attachment_link_evidence": {
+        "source_ref": "block:25",
+        "start": 0,
+        "end": 93,
+        "quote": "( Kèm theo Quyết định số 55/2006/QĐ-UBND ngày 15 tháng 12 năm 2006 của UBND tỉnh Quảng Nam )."
+      }
+    },
+    {
+      "id": "dataset:49067:attachment:block:23:block:52:0:157",
+      "document_id": "dataset:49067",
+      "article": "2",
+      "clause": "2",
+      "point": null,
+      "source_ref": "block:52",
+      "start": 0,
+      "end": 157,
+      "quote": "2. Người bị thu hồi đất, bị thiệt hại về tài sản gắn liền với đất thu hồi, được bồi thường đất, tài sản, được hỗ trợ và bố trí tái định cư theo Quy định này.",
+      "values": {
+        "actor": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "object": {
+          "value": "tài sản gắn liền với đất",
+          "start": 41,
+          "end": 65,
+          "status": "FOUND"
+        },
+        "activity": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "modality": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "right_or_duty": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "condition": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "exception": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "territory": {
+          "value": null,
+          "status": "NOT_FOUND"
+        },
+        "temporal_scope": {
+          "value": null,
+          "status": "NOT_FOUND"
+        }
+      },
+      "semantic_labels": [],
+      "component_id": "attachment:block:23",
+      "component_type": "ATTACHED_REGULATION",
+      "extraction_scope": "ATTACHED_BODY",
+      "structure_rule": "ATTACHED_BODY_V1",
+      "rule_basis": "REF-4231-ARTICLE-63-4",
+      "attachment_header_source_ref": "block:23",
+      "attachment_declaration_evidence": {
+        "source_ref": "block:16",
+        "start": 8,
+        "end": 49,
+        "quote": "Ban hành kèm theo Quyết định này Quy định"
+      },
+      "attachment_link_evidence": {
+        "source_ref": "block:25",
+        "start": 0,
+        "end": 93,
+        "quote": "( Kèm theo Quyết định số 55/2006/QĐ-UBND ngày 15 tháng 12 năm 2006 của UBND tỉnh Quảng Nam )."
+      }
+    }
+  ]
+}

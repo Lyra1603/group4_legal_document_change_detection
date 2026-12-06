@@ -1,0 +1,307 @@
+{
+  "before": {
+    "schema_version": "1.0",
+    "corpus_snapshot_sha256": "a770b2b6d3b52c76bf416184b02c2a7cd9cc1501cd2ad6d10906a64ee8e6b58a",
+    "files": 3692,
+    "files_read": 3692,
+    "files_passed": 2361,
+    "status_counts": {
+      "NO_GROUNDED_ATTRIBUTES": 1331,
+      "EXTRACTED": 2361
+    },
+    "failure_reasons": {
+      "NO_PARSED_ARTICLES": 621,
+      "NO_ATTRIBUTE_PATTERN_MATCH": 710
+    },
+    "parser_status_counts": {
+      "FAILED": 621,
+      "PARTIAL": 823,
+      "SUCCESS": 2248
+    },
+    "metadata_status_counts": {
+      "MATCHED": 3687,
+      "MISSING": 5
+    },
+    "corpus_attribute_records": 86848,
+    "field_counts": {
+      "activity": 5368,
+      "actor": 34530,
+      "condition": 32079,
+      "exception": 3189,
+      "modality": 30690,
+      "object": 22894,
+      "right_or_duty": 29777,
+      "semantic_role": 5,
+      "temporal_scope": 9476,
+      "territory": 3396
+    },
+    "edges": 2,
+    "other_decisions": {
+      "REJECTED": 1
+    },
+    "file_relation_counts": {
+      "INSUFFICIENT_DATA": 1339,
+      "NO_RELATION_FOUND": 2350,
+      "HAS_RELATION": 3
+    }
+  },
+  "after": {
+    "schema_version": "1.0",
+    "corpus_snapshot_sha256": "a770b2b6d3b52c76bf416184b02c2a7cd9cc1501cd2ad6d10906a64ee8e6b58a",
+    "files": 3692,
+    "files_read": 3692,
+    "files_passed": 2375,
+    "status_counts": {
+      "NO_GROUNDED_ATTRIBUTES": 1317,
+      "EXTRACTED": 2375
+    },
+    "failure_reasons": {
+      "NO_PARSED_ARTICLES": 621,
+      "NO_ATTRIBUTE_PATTERN_MATCH": 696
+    },
+    "parser_status_counts": {
+      "FAILED": 621,
+      "PARTIAL": 823,
+      "SUCCESS": 2248
+    },
+    "metadata_status_counts": {
+      "MATCHED": 3687,
+      "MISSING": 5
+    },
+    "corpus_attribute_records": 97955,
+    "field_counts": {
+      "activity": 10725,
+      "actor": 44689,
+      "condition": 32079,
+      "exception": 3189,
+      "modality": 30690,
+      "object": 37473,
+      "right_or_duty": 29777,
+      "semantic_role": 5,
+      "temporal_scope": 9476,
+      "territory": 3396
+    },
+    "edges": 2,
+    "other_decisions": {
+      "REJECTED": 1
+    },
+    "file_relation_counts": {
+      "INSUFFICIENT_DATA": 1325,
+      "NO_RELATION_FOUND": 2364,
+      "HAS_RELATION": 3
+    }
+  },
+  "after_long_path_and_review": {
+    "schema_version": "1.0",
+    "corpus_snapshot_sha256": "0468b96763f779ff61de1bcfc9f176aff7186fe6c390c2e0dedfe0874c83eb00",
+    "files": 3694,
+    "files_read": 3694,
+    "files_passed": 2377,
+    "status_counts": {
+      "NO_GROUNDED_ATTRIBUTES": 1317,
+      "EXTRACTED": 2377
+    },
+    "failure_reasons": {
+      "NO_PARSED_ARTICLES": 621,
+      "NO_ATTRIBUTE_PATTERN_MATCH": 696
+    },
+    "parser_status_counts": {
+      "FAILED": 621,
+      "PARTIAL": 823,
+      "SUCCESS": 2250
+    },
+    "metadata_status_counts": {
+      "MATCHED": 3689,
+      "MISSING": 5
+    },
+    "corpus_attribute_records": 98239,
+    "field_counts": {
+      "activity": 10736,
+      "actor": 44884,
+      "condition": 32207,
+      "exception": 3192,
+      "modality": 30766,
+      "object": 37541,
+      "right_or_duty": 29849,
+      "semantic_role": 5,
+      "temporal_scope": 9522,
+      "territory": 3396
+    },
+    "edges": 2,
+    "other_decisions": {
+      "REJECTED": 1
+    },
+    "file_relation_counts": {
+      "INSUFFICIENT_DATA": 1325,
+      "NO_RELATION_FOUND": 2366,
+      "HAS_RELATION": 3
+    },
+    "review_candidate_records": 80344,
+    "files_with_review_candidates": 3387
+  },
+  "after_numbered_body": {
+    "schema_version": "1.0",
+    "corpus_snapshot_sha256": "0468b96763f779ff61de1bcfc9f176aff7186fe6c390c2e0dedfe0874c83eb00",
+    "files": 3694,
+    "files_read": 3694,
+    "files_passed": 2727,
+    "status_counts": {
+      "NO_GROUNDED_ATTRIBUTES": 967,
+      "EXTRACTED": 2727
+    },
+    "failure_reasons": {
+      "NO_PARSED_ARTICLES": 271,
+      "NO_ATTRIBUTE_PATTERN_MATCH": 696
+    },
+    "parser_status_counts": {
+      "FAILED": 621,
+      "PARTIAL": 823,
+      "SUCCESS": 2250
+    },
+    "attribute_structure_counts": {
+      "UNSUPPORTED": 271,
+      "ARTICLES": 3073,
+      "NUMBERED_BODY": 350
+    },
+    "metadata_status_counts": {
+      "MATCHED": 3689,
+      "MISSING": 5
+    },
+    "corpus_attribute_records": 107831,
+    "field_counts": {
+      "activity": 12210,
+      "actor": 48901,
+      "condition": 35252,
+      "exception": 3313,
+      "modality": 34397,
+      "object": 40920,
+      "right_or_duty": 33384,
+      "semantic_role": 5,
+      "temporal_scope": 10291,
+      "territory": 3900
+    },
+    "edges": 2,
+    "other_decisions": {
+      "REJECTED": 1
+    },
+    "file_relation_counts": {
+      "INSUFFICIENT_DATA": 981,
+      "NO_RELATION_FOUND": 2710,
+      "HAS_RELATION": 3
+    },
+    "review_candidate_records": 70752,
+    "files_with_review_candidates": 3363
+  },
+  "after_source_body_v2": {
+    "schema_version": "1.0",
+    "corpus_snapshot_sha256": "0468b96763f779ff61de1bcfc9f176aff7186fe6c390c2e0dedfe0874c83eb00",
+    "files": 3694,
+    "files_read": 3694,
+    "files_passed": 2798,
+    "status_counts": {
+      "EXTRACTED": 2798,
+      "NO_GROUNDED_ATTRIBUTES": 896
+    },
+    "failure_reasons": {
+      "NO_PARSED_ARTICLES": 200,
+      "NO_ATTRIBUTE_PATTERN_MATCH": 696
+    },
+    "parser_status_counts": {
+      "FAILED": 621,
+      "PARTIAL": 823,
+      "SUCCESS": 2250
+    },
+    "attribute_structure_counts": {
+      "SOURCE_BODY": 421,
+      "ARTICLES": 3073,
+      "UNSUPPORTED": 200
+    },
+    "metadata_status_counts": {
+      "MATCHED": 3689,
+      "MISSING": 5
+    },
+    "corpus_attribute_records": 110179,
+    "field_counts": {
+      "activity": 12410,
+      "actor": 49428,
+      "condition": 36147,
+      "exception": 3338,
+      "modality": 35672,
+      "object": 41429,
+      "right_or_duty": 34634,
+      "semantic_role": 5,
+      "temporal_scope": 10560,
+      "territory": 3960
+    },
+    "edges": 2,
+    "other_decisions": {
+      "REJECTED": 1
+    },
+    "file_relation_counts": {
+      "NO_RELATION_FOUND": 2779,
+      "INSUFFICIENT_DATA": 912,
+      "HAS_RELATION": 3
+    },
+    "review_candidate_records": 68404,
+    "files_with_review_candidates": 3347
+  },
+  "after_legal_reference_attachments": {
+    "schema_version": "1.0",
+    "corpus_snapshot_sha256": "0468b96763f779ff61de1bcfc9f176aff7186fe6c390c2e0dedfe0874c83eb00",
+    "files": 3694,
+    "files_read": 3694,
+    "files_passed": 2928,
+    "status_counts": {
+      "EXTRACTED": 2928,
+      "NO_GROUNDED_ATTRIBUTES": 766
+    },
+    "failure_reasons": {
+      "NO_PARSED_ARTICLES": 200,
+      "NO_ATTRIBUTE_PATTERN_MATCH": 566
+    },
+    "parser_status_counts": {
+      "FAILED": 621,
+      "PARTIAL": 823,
+      "SUCCESS": 2250
+    },
+    "attribute_structure_counts": {
+      "SOURCE_BODY": 421,
+      "ARTICLES": 3073,
+      "UNSUPPORTED": 200
+    },
+    "files_with_attached_attributes": 219,
+    "attached_attribute_records": 17844,
+    "attachment_status_counts": {
+      "NEEDS_REVIEW": 95,
+      "SOURCE_LINKED": 221
+    },
+    "metadata_status_counts": {
+      "MATCHED": 3689,
+      "MISSING": 5
+    },
+    "corpus_attribute_records": 128023,
+    "field_counts": {
+      "activity": 14380,
+      "actor": 56727,
+      "condition": 41957,
+      "exception": 3552,
+      "modality": 40134,
+      "object": 50756,
+      "right_or_duty": 38885,
+      "semantic_role": 5,
+      "temporal_scope": 12422,
+      "territory": 5140
+    },
+    "edges": 2,
+    "other_decisions": {
+      "REJECTED": 1
+    },
+    "file_relation_counts": {
+      "NO_RELATION_FOUND": 2909,
+      "INSUFFICIENT_DATA": 782,
+      "HAS_RELATION": 3
+    },
+    "review_candidate_records": 50922,
+    "files_with_review_candidates": 3345
+  }
+}

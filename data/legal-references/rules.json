@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "rules": [
+    {
+      "id": "REF-4231-ARTICLE-63-4",
+      "source_path": "data/legal-references/03 - Số ký hiệu và cấu trúc văn bản/4231-VBHN-BTP.html",
+      "sha256": "d66dc673c9a877436e4717704c1ea6ef7655a3c4629783f55d2f10383f368224",
+      "locator": "Điều 63 khoản 4",
+      "observed_text": "Văn bản ban hành kèm theo văn bản quy phạm pháp luật gồm hai phần",
+      "engineering_use": "Phân biệt văn bản ban hành và văn bản được ban hành kèm theo; yêu cầu chỉ dẫn cha, tiêu đề và liên kết khớp cả loại văn bản và số hiệu cha.",
+      "legal_applicability_verified": false,
+      "temporal_note": "Tham chiếu thiết kế; không mặc định quy định năm 2025 áp dụng hồi tố cho corpus lịch sử.",
+      "consumers": [
+        "backend/app/context/attached_provisions.py"
+      ]
+    }
+  ]
+}

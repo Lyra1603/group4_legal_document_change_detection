@@ -1,0 +1,3166 @@
+[
+  {
+    "path": "01_1998_TT-NHNN17-7884.docx",
+    "document_id": "dataset:7884",
+    "version_sha256": "448707ef19e0f5acd1f6192327307052aaa1883e9dd5b54e3fa020c7fddb8e75",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 1562,
+    "table_characters": 0,
+    "attributes": 2,
+    "fields": [
+      "modality",
+      "right_or_duty",
+      "temporal_scope"
+    ],
+    "examples": [
+      {
+        "id": "dataset:7884:block:8:0:125",
+        "document_id": "dataset:7884",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:8",
+        "start": 0,
+        "end": 125,
+        "quote": "Thông tư này có hiệu lực sau 15 ngày kể từ ngày ký. Các quy định trước đây trái với Thông tư này không còn hiệu lực thi hành.",
+        "unit_label": null,
+        "section_label": null,
+        "source_line_label": null,
+        "scope_evidence": "EXPLICIT_BODY_MARKER",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": "kể từ ngày ký",
+            "start": 37,
+            "end": 50,
+            "status": "FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "TEMPORAL_SCOPE",
+            "label": "Mốc hoặc thời hạn áp dụng",
+            "value": "kể từ ngày ký",
+            "start": 37,
+            "end": 50,
+            "status": "FOUND"
+          }
+        ]
+      },
+      {
+        "id": "dataset:7884:block:9:0:277",
+        "document_id": "dataset:7884",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:9",
+        "start": 0,
+        "end": 277,
+        "quote": "Chánh Văn phòng Thống đốc, Vụ trưởng Vụ Quản lý các tổ chức tín dụng nhân dân, thủ trưởng các đơn vị có liên quan thuộc NHNNTW, Giám đốc Chi nhánh Ngân hàng Nhà nước các tỉnh, thành phố, Chủ tịch HĐQT QTDKV, QTDTW có trách nhiệm tổ chức thực hiện các quy định của Thông tư này.",
+        "unit_label": null,
+        "section_label": null,
+        "source_line_label": null,
+        "scope_evidence": "EXPLICIT_BODY_MARKER",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": "có trách nhiệm",
+            "start": 214,
+            "end": 228,
+            "status": "FOUND"
+          },
+          "right_or_duty": {
+            "value": "có trách nhiệm tổ chức thực hiện các quy định của Thông tư này",
+            "start": 214,
+            "end": 276,
+            "status": "FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "DUTY",
+            "label": "Quy định nghĩa vụ",
+            "value": "có trách nhiệm",
+            "start": 214,
+            "end": 228,
+            "status": "FOUND"
+          }
+        ]
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2000_CT-UB-29554.docx",
+    "document_id": "dataset:29554",
+    "version_sha256": "c6a41472ed147fb206da18d14e19b74755ae85aacc772bf0695b301f0faaa7bf",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 4575,
+    "table_characters": 0,
+    "attributes": 5,
+    "fields": [
+      "actor",
+      "condition",
+      "modality",
+      "right_or_duty",
+      "temporal_scope",
+      "territory"
+    ],
+    "examples": [
+      {
+        "id": "dataset:29554:block:7:0:756",
+        "document_id": "dataset:29554",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:7",
+        "start": 0,
+        "end": 756,
+        "quote": "1. Kể từ ngày 01/01/2000, các tổ chức, cá nhân được phép khai thác khoáng sản, sau đây gọi chung là các đối tượng khai thác khoáng sản (quy định tại điều 15, điều 16 Nghị định 68/CP ngày 01/11/1996 của Chinh phủ) trước khi tiến hành khai thác khoáng sản phải gửi một khoản tiền tại một tổ chức tín dụng đóng trên địa bàn tỉnh Lào Cai (gọi là ký quỹ) để đảm bảo thực hiện nghĩa vụ phục hồi môi trường do hoạt động khai thác của mình gây ra (kể cả các đối tượng đã được cấp giấy phép khai thác trước ngày 01/01/2000 mà giấy phép đó vẫn còn thời hạn). Các đối tượng được phép khai thác khoáng sản nếu không thực hiện việc ký quỹ sẽ không được phép tiến hành khai thác hoặc sẽ bị thu hồi giấy phép khai thác theo quy định của Pháp luật về hoạt động khoáng sản.",
+        "unit_label": "1",
+        "section_label": null,
+        "source_line_label": "1",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": "tổ chức, cá nhân",
+            "start": 30,
+            "end": 46,
+            "status": "FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": "phải",
+            "start": 254,
+            "end": 258,
+            "status": "FOUND"
+          },
+          "right_or_duty": {
+            "value": "phải gửi một khoản tiền tại một tổ chức tín dụng đóng trên địa bàn tỉnh Lào Cai (gọi là ký quỹ) để đảm bảo thực hiện nghĩa vụ phục hồi môi trường do hoạt động khai thác của mình gây ra (kể cả các đối tượng đã được cấp giấy phép khai thác trước ngày 01/01/2000 mà giấy phép đó vẫn còn thời hạn)",
+            "start": 254,
+            "end": 547,
+            "status": "FOUND"
+          },
+          "condition": {
+            "value": "nếu không thực hiện việc ký quỹ sẽ không được phép tiến hành khai thác hoặc sẽ bị thu hồi giấy phép khai thác theo quy định của Pháp luật về hoạt động khoáng sản",
+            "start": 594,
+            "end": 755,
+            "status": "FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": "trên địa bàn tỉnh Lào Cai (gọi là ký quỹ) để đảm bảo thực hiện nghĩa vụ phục hồi môi trường do hoạt động khai thác của mình gây ra (kể cả các đối tượng đã được cấp giấy phép khai thác trước ngày 01/01/2000 mà giấy phép đó vẫn còn thời hạn)",
+            "start": 308,
+            "end": 547,
+            "status": "FOUND"
+          },
+          "temporal_scope": {
+            "value": "Kể từ ngày 01/01/2000",
+            "start": 3,
+            "end": 24,
+            "status": "FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "DUTY",
+            "label": "Quy định nghĩa vụ",
+            "value": "phải",
+            "start": 254,
+            "end": 258,
+            "status": "FOUND"
+          },
+          {
+            "code": "PROHIBITION",
+            "label": "Quy định cấm",
+            "value": "không được",
+            "start": 629,
+            "end": 639,
+            "status": "FOUND"
+          },
+          {
+            "code": "CONDITION",
+            "label": "Điều kiện áp dụng",
+            "value": "nếu không thực hiện việc ký quỹ sẽ không được phép tiến hành khai thác hoặc sẽ bị thu hồi giấy phép khai thác theo quy định của Pháp luật về hoạt động khoáng sản",
+            "start": 594,
+            "end": 755,
+            "status": "FOUND"
+          },
+          {
+            "code": "TEMPORAL_SCOPE",
+            "label": "Mốc hoặc thời hạn áp dụng",
+            "value": "Kể từ ngày 01/01/2000",
+            "start": 3,
+            "end": 24,
+            "status": "FOUND"
+          },
+          {
+            "code": "TERRITORIAL_SCOPE",
+            "label": "Phạm vi địa bàn",
+            "value": "trên địa bàn tỉnh Lào Cai (gọi là ký quỹ) để đảm bảo thực hiện nghĩa vụ phục hồi môi trường do hoạt động khai thác của mình gây ra (kể cả các đối tượng đã được cấp giấy phép khai thác trước ngày 01/01/2000 mà giấy phép đó vẫn còn thời hạn)",
+            "start": 308,
+            "end": 547,
+            "status": "FOUND"
+          }
+        ]
+      },
+      {
+        "id": "dataset:29554:block:8:0:612",
+        "document_id": "dataset:29554",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:8",
+        "start": 0,
+        "end": 612,
+        "quote": "2. Sở Khoa học Công nghệ và Môi trường tố chức thẩm định các dự toán chi phí phục hồi môi trường của các báo cáo đánh giá tác động môi trường (ĐTM), mức chi phí này phải được xác định rõ trong báo cáo ĐTM, trình UBND tỉnh phê chuẩn theo thẩm quyền. Trường hợp các đối tượng khai thác khoáng sản chưa lập báo cáo ĐTM hoặc đã có báo cáo ĐTM nhưng chưa có dự toán chi phí phục hồi môi trường thì Sở Khoa học Công nghệ và Môi trường có trách nhiệm thông báo các đối tượng đó biết và bổ sung nội dung này, trình Hội đổng thẩm định báo cáo ĐTM thẩm định theo phân cấp, mới được tiếp tục tiến hành khai thác khoáng sản.",
+        "unit_label": "2",
+        "section_label": null,
+        "source_line_label": "2",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": "phải",
+            "start": 165,
+            "end": 169,
+            "status": "FOUND"
+          },
+          "right_or_duty": {
+            "value": "phải được xác định rõ trong báo cáo ĐTM, trình UBND tỉnh phê chuẩn theo thẩm quyền",
+            "start": 165,
+            "end": 247,
+            "status": "FOUND"
+          },
+          "condition": {
+            "value": "Trường hợp các đối tượng khai thác khoáng sản chưa lập báo cáo ĐTM hoặc đã có báo cáo ĐTM nhưng chưa có dự toán chi phí phục hồi môi trường",
+            "start": 249,
+            "end": 388,
+            "status": "FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "DUTY",
+            "label": "Quy định nghĩa vụ",
+            "value": "phải",
+            "start": 165,
+            "end": 169,
+            "status": "FOUND"
+          },
+          {
+            "code": "CONDITION",
+            "label": "Điều kiện áp dụng",
+            "value": "Trường hợp các đối tượng khai thác khoáng sản chưa lập báo cáo ĐTM hoặc đã có báo cáo ĐTM nhưng chưa có dự toán chi phí phục hồi môi trường",
+            "start": 249,
+            "end": 388,
+            "status": "FOUND"
+          }
+        ]
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2001_CT-TTG-23561.docx",
+    "document_id": "dataset:23561",
+    "version_sha256": "8adf7b07adf14d1a612e9d345d9843902bfc5fadc30e29d8465dd50d4cd181b3",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 6395,
+    "table_characters": 171,
+    "attributes": 7,
+    "fields": [
+      "actor",
+      "modality",
+      "object",
+      "right_or_duty",
+      "temporal_scope"
+    ],
+    "examples": [
+      {
+        "id": "dataset:23561:block:8:0:420",
+        "document_id": "dataset:23561",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:8",
+        "start": 0,
+        "end": 420,
+        "quote": "1. Các Bộ, cơ quan ngang Bộ, cơ quan thuộc Chính phủ và ủy ban nhân dân các tỉnh, thành phố trực thuộc Trung ương phải tiến hành việc rà soát các văn bản quy phạm pháp luật hiện hành do Bộ, ngành, địa phương mình ban hành và hoàn thành việc sửa đổi, bổ sung hoặc hủy bỏ các văn bản có liên quan không còn phù hợp với Nghị định mới về công chứng, chứng thực; báo cáo kết quả cho Bộ Tư pháp trước ngày 31 tháng 3 năm 2001.",
+        "unit_label": "1",
+        "section_label": "I",
+        "source_line_label": "1",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": "ủy ban nhân dân",
+            "start": 56,
+            "end": 71,
+            "status": "FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": "phải",
+            "start": 114,
+            "end": 118,
+            "status": "FOUND"
+          },
+          "right_or_duty": {
+            "value": "phải tiến hành việc rà soát các văn bản quy phạm pháp luật hiện hành do Bộ, ngành, địa phương mình ban hành và hoàn thành việc sửa đổi, bổ sung hoặc hủy bỏ các văn bản có liên quan không còn phù hợp với Nghị định mới về công chứng, chứng thực",
+            "start": 114,
+            "end": 356,
+            "status": "FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "DUTY",
+            "label": "Quy định nghĩa vụ",
+            "value": "phải",
+            "start": 114,
+            "end": 118,
+            "status": "FOUND"
+          }
+        ]
+      },
+      {
+        "id": "dataset:23561:block:9:0:708",
+        "document_id": "dataset:23561",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:9",
+        "start": 0,
+        "end": 708,
+        "quote": "Riêng về việc sao y giấy tờ, Bộ Tư pháp phối hợp với Bộ Giáo dục và Đào tạo, Bộ Lao động - Thương binh và Xã hội và Ban Tổ chức - Cán bộ Chính phủ tiến hành rà soát để hủy bỏ các quy định bắt buộc người dân phải nộp bản sao giấy tờ do Phòng Công chứng chứng nhận trong hồ sơ tuyển sinh, tuyển dụng, bổ nhiệm, tuyển lao động, giải quyết chính sách...; Bộ Giáo dục và Đào tạo có trách nhiệm hướng dẫn các trường học, cơ sở giáo dục và đào tạo trong cả nước về việc cấp bản sao văn bằng, chứng chỉ và các giấy tờ khác từ sổ gốc, không dồn công việc cho cơ quan công chứng, chứng thực. Cơ quan, tổ chức khi tiếp nhận giấy tờ xét thấy cần bản chính để đối chiếu, thì phải tự mình đối chiếu bản chụp với bản chính.",
+        "unit_label": "1",
+        "section_label": "I",
+        "source_line_label": null,
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": "hồ sơ",
+            "start": 269,
+            "end": 274,
+            "status": "FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": "phải",
+            "start": 207,
+            "end": 211,
+            "status": "FOUND"
+          },
+          "right_or_duty": {
+            "value": "phải nộp bản sao giấy tờ do Phòng Công chứng chứng nhận trong hồ sơ tuyển sinh, tuyển dụng, bổ nhiệm, tuyển lao động, giải quyết chính sách",
+            "start": 207,
+            "end": 346,
+            "status": "FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "DUTY",
+            "label": "Quy định nghĩa vụ",
+            "value": "phải",
+            "start": 207,
+            "end": 211,
+            "status": "FOUND"
+          }
+        ]
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2001_TANDTC-VKSNDTC-BVHTT-80429.docx",
+    "document_id": "dataset:80429",
+    "version_sha256": "2382ffca4e6c5c18547e23b97edc7e64c2247e804bd13b05fee772cf4216da2c",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 22978,
+    "table_characters": 0,
+    "attributes": 55,
+    "fields": [
+      "activity",
+      "actor",
+      "condition",
+      "exception",
+      "modality",
+      "object",
+      "right_or_duty",
+      "temporal_scope"
+    ],
+    "examples": [
+      {
+        "id": "dataset:80429:block:6:0:94",
+        "document_id": "dataset:80429",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:6",
+        "start": 0,
+        "end": 94,
+        "quote": "1. Các tranh chấp liên quan đến quyền tác giả thuộc thẩm quyền giải quyết của toà án nhân dân.",
+        "unit_label": "1",
+        "section_label": "I",
+        "source_line_label": "1",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": "quyền tác giả",
+            "start": 32,
+            "end": 45,
+            "status": "FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": []
+      },
+      {
+        "id": "dataset:80429:block:8:0:167",
+        "document_id": "dataset:80429",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:8",
+        "start": 0,
+        "end": 167,
+        "quote": "1.1. Các tranh chấp về quyền tác giả đối với tác phẩm (tranh chấp ai là người trực tiếp sáng tạo toàn bộ hoặc một phần tác phẩm văn học, nghệ thuật, khoa học...) giữa:",
+        "unit_label": "1.1",
+        "section_label": "I",
+        "source_line_label": "1.1",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": "quyền tác giả",
+            "start": 23,
+            "end": 36,
+            "status": "FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": []
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2001_TTLT-TANDTC-VKSNDTC-BTP-27879.docx",
+    "document_id": "dataset:27879",
+    "version_sha256": "8699a9b08aff70216213157a5564569edb84ce8b7aaf612685a8d8a18d49c8e9",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 9097,
+    "table_characters": 172,
+    "attributes": 9,
+    "fields": [
+      "condition",
+      "modality",
+      "object",
+      "right_or_duty",
+      "temporal_scope"
+    ],
+    "examples": [
+      {
+        "id": "dataset:27879:block:7:0:694",
+        "document_id": "dataset:27879",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:7",
+        "start": 0,
+        "end": 694,
+        "quote": "1. Theo quy định tại điểm a khoản 3 Nghị quyết số 35 của Quốc hội, trong trường hợp quan hệ vợ chồng được xác lập trước ngày 03/01/1987 (ngày Luật Hôn nhân và gia đình năm 1986 có hiệu lực) mà chưa đăng ký kết hôn, nếu một bên hoặc cả hai bên có yêu cầu ly hôn, thì Toà án thụ lý vụ án và áp dụng quy định về ly hôn của Luật Hôn nhân và gia đình năm 2000 để giải quyết vụ án ly hôn theo thủ tục chung. Cần chú ý là trong trường hợp sau khi quan hệ vợ chồng đã được xác lập họ mới thực hiện việc đăng ký kết hôn, thì quan hệ vợ chồng của họ vẫn được công nhận kể từ ngày xác lập (ngày họ bắt đầu chung sống với nhau như vợ chồng), chứ không phải là chỉ được công nhận kể từ ngày đăng ký kết hôn.",
+        "unit_label": "1",
+        "section_label": null,
+        "source_line_label": "1",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": "trong trường hợp quan hệ vợ chồng được xác lập trước ngày 03/01/1987 (ngày Luật Hôn nhân và gia đình năm 1986 có hiệu lực) mà chưa đăng ký kết hôn, nếu một bên hoặc cả hai bên có yêu cầu ly hôn,",
+            "start": 67,
+            "end": 261,
+            "status": "FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": "kể từ ngày xác lập (ngày họ bắt đầu chung sống với nhau như vợ chồng)",
+            "start": 559,
+            "end": 628,
+            "status": "FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "CONDITION",
+            "label": "Điều kiện áp dụng",
+            "value": "trong trường hợp quan hệ vợ chồng được xác lập trước ngày 03/01/1987 (ngày Luật Hôn nhân và gia đình năm 1986 có hiệu lực) mà chưa đăng ký kết hôn, nếu một bên hoặc cả hai bên có yêu cầu ly hôn,",
+            "start": 67,
+            "end": 261,
+            "status": "FOUND"
+          },
+          {
+            "code": "PROCEDURE",
+            "label": "Đề cập trình tự, thủ tục",
+            "value": "thủ tục",
+            "start": 387,
+            "end": 394,
+            "status": "FOUND"
+          },
+          {
+            "code": "TEMPORAL_SCOPE",
+            "label": "Mốc hoặc thời hạn áp dụng",
+            "value": "kể từ ngày xác lập (ngày họ bắt đầu chung sống với nhau như vợ chồng)",
+            "start": 559,
+            "end": 628,
+            "status": "FOUND"
+          }
+        ]
+      },
+      {
+        "id": "dataset:27879:block:9:0:541",
+        "document_id": "dataset:27879",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:9",
+        "start": 0,
+        "end": 541,
+        "quote": "a. Kể từ ngày 01/01/2001 cho đến ngày 01/01/2003 nếu họ chưa đăng ký kết hôn hoặc đã đăng ký kết hôn mà họ có yêu cầu ly hôn, thì Toà án thụ lý vụ án và áp dụng quy định về ly hôn của Luật Hôn nhân và gia đình năm 2000 để giải quyết vụ án ly hôn theo thủ tục chung. Cần chú ý trong trường hợp họ thực hiện việc đăng ký kết hôn theo quy định tại điểm b khoản 3 Nghị quyết số 35 của Quốc hội, thì quan hệ của họ vẫn được công nhận là đã xác lập kể từ ngày họ bắt đầu chung sống với nhau như vợ chồng, chứ không phải kể từ ngày đăng ký kết hôn.",
+        "unit_label": "a",
+        "section_label": null,
+        "source_line_label": "a",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": "nếu họ chưa đăng ký kết hôn hoặc đã đăng ký kết hôn mà họ có yêu cầu ly hôn,",
+            "start": 49,
+            "end": 125,
+            "status": "FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": "Kể từ ngày 01/01/2001 cho đến ngày 01/01/2003 nếu họ chưa đăng ký kết hôn hoặc đã đăng ký kết hôn mà họ có yêu cầu ly hôn",
+            "start": 3,
+            "end": 124,
+            "status": "FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "CONDITION",
+            "label": "Điều kiện áp dụng",
+            "value": "nếu họ chưa đăng ký kết hôn hoặc đã đăng ký kết hôn mà họ có yêu cầu ly hôn,",
+            "start": 49,
+            "end": 125,
+            "status": "FOUND"
+          },
+          {
+            "code": "PROCEDURE",
+            "label": "Đề cập trình tự, thủ tục",
+            "value": "thủ tục",
+            "start": 251,
+            "end": 258,
+            "status": "FOUND"
+          },
+          {
+            "code": "TEMPORAL_SCOPE",
+            "label": "Mốc hoặc thời hạn áp dụng",
+            "value": "Kể từ ngày 01/01/2001 cho đến ngày 01/01/2003 nếu họ chưa đăng ký kết hôn hoặc đã đăng ký kết hôn mà họ có yêu cầu ly hôn",
+            "start": 3,
+            "end": 124,
+            "status": "FOUND"
+          }
+        ]
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2002_CT-UB-71613.docx",
+    "document_id": "file:01_2002_CT-UB-71613.docx",
+    "version_sha256": "3f285c140b191116d90192c50e8a5af9297b6d7eb76717e2239b169c1314e8d0",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 6792,
+    "table_characters": 264,
+    "attributes": 9,
+    "fields": [
+      "actor",
+      "modality",
+      "right_or_duty"
+    ],
+    "examples": [
+      {
+        "id": "file:01_2002_CT-UB-71613.docx:block:9:0:279",
+        "document_id": "file:01_2002_CT-UB-71613.docx",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:9",
+        "start": 0,
+        "end": 279,
+        "quote": "1.  Tập trung tuyên truyền sâu rộng trong cán bộ và nhân dân các quy định pháp luật về thi hành án dân sự bằng nhiều hình thức, giúp mọi người hiểu biết, nâng cao ý thức chấp hành pháp luật, tạo điều kiện thuận lợi cho cơ quan thi hành án dân sự thực hiện tốt nhiệm vụ được giao.",
+        "unit_label": "1",
+        "section_label": null,
+        "source_line_label": "1",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": "cơ quan thi hành án dân sự",
+            "start": 219,
+            "end": 245,
+            "status": "FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": []
+      },
+      {
+        "id": "file:01_2002_CT-UB-71613.docx:block:10:0:1051",
+        "document_id": "file:01_2002_CT-UB-71613.docx",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:10",
+        "start": 0,
+        "end": 1051,
+        "quote": "2. UBND các huyện thị phải xác định công tác thi hành án dân sự là một trong những nhiệm vụ quan trọng của cấp mình, có trách nhiệm tổ chức chỉ đạo công tác thi hành án tại địa phương. Để việc chỉ đạo thực hiện thi hành có hiệu quả UBND các huyện, thị xã phải thành lập ngay Ban chỉ đạo công tác thi hành án dân sự ở cấp mình do Chủ tịch hoặc Phó Chủ tịch UBND làm Trưởng ban, các thành viên Ban chỉ đạo là đại diện lãnh đạo các cơ quan: Công an, Bộ phận thi hành án và mời một đại diện Viện Kiềm sát, Tòa án và đại diện các tổ chức Chính trị xã hội tham gia để chỉ đạo hoạt động thi hành án dân sự. Đồng thời có biện pháp chỉ đạo các Phòng, Ban và UBND các xã. phường, thị trấn nâng cao trách nhiệm trong việc phối hợp với cơ quan thi hành án trong công tác tổ chức thi hành án trên địa bàn; tạo điều  thuận lợi về phương tiện, hỗ trợ về kinh phí để cơ quan thi hành án giảm bớt khó khăn khi thực hiện nhiệm vụ. Chỉ đạo UBND các xã, phường, thị trấn tổ Chức thực hiện tốt việc đôn đốc thi hành án đối với những việc có giá trị không quá 500.000 đồng.",
+        "unit_label": "2",
+        "section_label": null,
+        "source_line_label": "2",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": "Tòa án",
+            "start": 502,
+            "end": 508,
+            "status": "FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": "phải",
+            "start": 22,
+            "end": 26,
+            "status": "FOUND"
+          },
+          "right_or_duty": {
+            "value": "phải xác định công tác thi hành án dân sự là một trong những nhiệm vụ quan trọng của cấp mình, có trách nhiệm tổ chức chỉ đạo công tác thi hành án tại địa phương",
+            "start": 22,
+            "end": 183,
+            "status": "FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "DUTY",
+            "label": "Quy định nghĩa vụ",
+            "value": "phải",
+            "start": 22,
+            "end": 26,
+            "status": "FOUND"
+          }
+        ]
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2002_TT-BTP-22588.docx",
+    "document_id": "dataset:22588",
+    "version_sha256": "f97189e24a0b20c498a36d132d4f9ce05833e9949b3cc23c7b696b8f57de38ea",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 29510,
+    "table_characters": 0,
+    "attributes": 114,
+    "fields": [
+      "activity",
+      "actor",
+      "condition",
+      "modality",
+      "object",
+      "right_or_duty",
+      "temporal_scope"
+    ],
+    "examples": [
+      {
+        "id": "dataset:22588:block:12:0:282",
+        "document_id": "dataset:22588",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:12",
+        "start": 0,
+        "end": 282,
+        "quote": "1.1. Thẩm quyền, nhiệm vụ và quyền hạn của Cục Đăng ký quốc gia giao dịch bảo đảm thuộc Bộ Tư pháp (sau đây gọi tắt là Cục Đăng ký) và các Chi nhánh của Cục Đăng ký đặt tại một số địa phương (sau đây gọi tắt là Chi nhánh) trong việc đăng ký, cung cấp thông tin về giao dịch bảo đảm;",
+        "unit_label": "1.1",
+        "section_label": "I",
+        "source_line_label": "1.1",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": "cung cấp thông tin",
+            "start": 242,
+            "end": 260,
+            "status": "FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": []
+      },
+      {
+        "id": "dataset:22588:block:13:0:116",
+        "document_id": "dataset:22588",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:13",
+        "start": 0,
+        "end": 116,
+        "quote": "1.2. Trình tự, thủ tục đăng ký, cung cấp thông tin về giao dịch bảo đảm được thực hiện tại Cục Đăng ký và Chi nhánh.",
+        "unit_label": "1.2",
+        "section_label": "I",
+        "source_line_label": "1.2",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": "cung cấp thông tin",
+            "start": 32,
+            "end": 50,
+            "status": "FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "PROCEDURE",
+            "label": "Đề cập trình tự, thủ tục",
+            "value": "Trình tự",
+            "start": 5,
+            "end": 13,
+            "status": "FOUND"
+          }
+        ]
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2003_NQ-HĐTP-19859.docx",
+    "document_id": "dataset:19859",
+    "version_sha256": "e7b5cd928d8f1c36f8bfaf9a0e1883af31d8ace40e40fb3f6c766cf7f7b7ea35",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 21735,
+    "table_characters": 0,
+    "attributes": 67,
+    "fields": [
+      "activity",
+      "actor",
+      "condition",
+      "exception",
+      "modality",
+      "object",
+      "right_or_duty",
+      "temporal_scope"
+    ],
+    "examples": [
+      {
+        "id": "dataset:19859:block:11:0:284",
+        "document_id": "dataset:19859",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:11",
+        "start": 0,
+        "end": 284,
+        "quote": "Theo quy định tại Điều 130 Bộ luật Dân sự thì thoả thuận về đặt cọc là một giao dịch dân sự; do đó, việc đặt cọc chỉ có hiệu lực khi có đủ các điều kiện quy định tại Điều 131 Bộ luật Dân sự và phải được lập thành văn bản (có thể lập thành văn bản riêng hoặc ghi trong hợp đồng chính).",
+        "unit_label": "1",
+        "section_label": "I",
+        "source_line_label": null,
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": "phải",
+            "start": 193,
+            "end": 197,
+            "status": "FOUND"
+          },
+          "right_or_duty": {
+            "value": "phải được lập thành văn bản (có thể lập thành văn bản riêng hoặc ghi trong hợp đồng chính)",
+            "start": 193,
+            "end": 283,
+            "status": "FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "DUTY",
+            "label": "Quy định nghĩa vụ",
+            "value": "phải",
+            "start": 193,
+            "end": 197,
+            "status": "FOUND"
+          }
+        ]
+      },
+      {
+        "id": "dataset:19859:block:13:0:380",
+        "document_id": "dataset:19859",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:13",
+        "start": 0,
+        "end": 380,
+        "quote": "a) Trong trường hợp đặt cọc chỉ để bảo đảm cho việc giao kết hợp đồng hoặc chỉ để bảo đảm cho việc thực hiện hợp đồng hoặc vừa để bảo đảm cho việc giao kết hợp đồng vừa để bảo đảm cho việc thực hiện hợp đồng thì bên nào có lỗi làm cho hợp đồng không được giao kết hoặc không được thực hiện hoặc bị vô hiệu, thì phải chịu phạt cọc theo quy định tại khoản 2 Điều 363 Bộ luật Dân sự.",
+        "unit_label": "a",
+        "section_label": "I",
+        "source_line_label": "a",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": "giao kết hợp đồng",
+            "start": 52,
+            "end": 69,
+            "status": "FOUND"
+          },
+          "modality": {
+            "value": "không được",
+            "start": 244,
+            "end": 254,
+            "status": "FOUND"
+          },
+          "right_or_duty": {
+            "value": "không được giao kết hoặc không được thực hiện hoặc bị vô hiệu, thì phải chịu phạt cọc theo quy định tại khoản 2 Điều 363 Bộ luật Dân sự",
+            "start": 244,
+            "end": 379,
+            "status": "FOUND"
+          },
+          "condition": {
+            "value": "Trong trường hợp đặt cọc chỉ để bảo đảm cho việc giao kết hợp đồng hoặc chỉ để bảo đảm cho việc thực hiện hợp đồng hoặc vừa để bảo đảm cho việc giao kết hợp đồng vừa để bảo đảm cho việc thực hiện hợp đồng",
+            "start": 3,
+            "end": 207,
+            "status": "FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "DUTY",
+            "label": "Quy định nghĩa vụ",
+            "value": "phải",
+            "start": 311,
+            "end": 315,
+            "status": "FOUND"
+          },
+          {
+            "code": "PROHIBITION",
+            "label": "Quy định cấm",
+            "value": "không được",
+            "start": 244,
+            "end": 254,
+            "status": "FOUND"
+          },
+          {
+            "code": "CONDITION",
+            "label": "Điều kiện áp dụng",
+            "value": "Trong trường hợp đặt cọc chỉ để bảo đảm cho việc giao kết hợp đồng hoặc chỉ để bảo đảm cho việc thực hiện hợp đồng hoặc vừa để bảo đảm cho việc giao kết hợp đồng vừa để bảo đảm cho việc thực hiện hợp đồng",
+            "start": 3,
+            "end": 207,
+            "status": "FOUND"
+          }
+        ]
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2004_NQ-HĐTP-19469.docx",
+    "document_id": "dataset:19469",
+    "version_sha256": "eb1af84d53876a297790539ff16e16ad70e3527da50beabe72ffd03e1f73385f",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 29471,
+    "table_characters": 0,
+    "attributes": 86,
+    "fields": [
+      "activity",
+      "actor",
+      "condition",
+      "exception",
+      "modality",
+      "object",
+      "right_or_duty",
+      "temporal_scope"
+    ],
+    "examples": [
+      {
+        "id": "dataset:19469:block:10:0:35",
+        "document_id": "dataset:19469",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:10",
+        "start": 0,
+        "end": 35,
+        "quote": "1. Trách nhiệm bồi thường thiệt hại",
+        "unit_label": "1",
+        "section_label": "I",
+        "source_line_label": "1",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": "bồi thường thiệt hại",
+            "start": 15,
+            "end": 35,
+            "status": "FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": []
+      },
+      {
+        "id": "dataset:19469:block:11:0:162",
+        "document_id": "dataset:19469",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:11",
+        "start": 0,
+        "end": 162,
+        "quote": "Theo quy định tại Điều 609 Bộ Luật Dân sự, về nguyên tắc chung thì trách nhiệm bồi thường thiệt hại ngoài hợp đồng chỉ phát sinh khi có đầy đủ các yếu tố sau đây:",
+        "unit_label": "1",
+        "section_label": "I",
+        "source_line_label": null,
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": "bồi thường thiệt hại",
+            "start": 79,
+            "end": 99,
+            "status": "FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": []
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2004_TTLT-VKSNDTC-BCA-TANDTC-BTP-BQP-18525.docx",
+    "document_id": "dataset:18525",
+    "version_sha256": "500642324a56bd8f9f97a550562fe4a4c7272651e06d09515106de5bc1a408c5",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 28710,
+    "table_characters": 0,
+    "attributes": 73,
+    "fields": [
+      "activity",
+      "actor",
+      "condition",
+      "exception",
+      "modality",
+      "object",
+      "right_or_duty",
+      "temporal_scope"
+    ],
+    "examples": [
+      {
+        "id": "dataset:18525:block:8:0:43",
+        "document_id": "dataset:18525",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:8",
+        "start": 0,
+        "end": 43,
+        "quote": "1. Các trường hợp được bồi thường thiệt hại",
+        "unit_label": "1",
+        "section_label": "I",
+        "source_line_label": "1",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": "bồi thường thiệt hại",
+            "start": 23,
+            "end": 43,
+            "status": "FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": "trường hợp được bồi thường thiệt hại",
+            "start": 7,
+            "end": 43,
+            "status": "FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "CONDITION",
+            "label": "Điều kiện áp dụng",
+            "value": "trường hợp được bồi thường thiệt hại",
+            "start": 7,
+            "end": 43,
+            "status": "FOUND"
+          }
+        ]
+      },
+      {
+        "id": "dataset:18525:block:9:0:144",
+        "document_id": "dataset:18525",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:9",
+        "start": 0,
+        "end": 144,
+        "quote": "Điều 1 của Nghị quyết số 388 quy định cụ thể những trường hợp được bồi thường thiệt hại, tuy nhiên khi thi hành quy định của Điều này cần chú ý:",
+        "unit_label": "1",
+        "section_label": "I",
+        "source_line_label": null,
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": "bồi thường thiệt hại",
+            "start": 67,
+            "end": 87,
+            "status": "FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": "trường hợp được bồi thường thiệt hại, tuy nhiên khi thi hành quy định của Điều này cần chú ý:",
+            "start": 51,
+            "end": 144,
+            "status": "FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "CONDITION",
+            "label": "Điều kiện áp dụng",
+            "value": "trường hợp được bồi thường thiệt hại, tuy nhiên khi thi hành quy định của Điều này cần chú ý:",
+            "start": 51,
+            "end": 144,
+            "status": "FOUND"
+          }
+        ]
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2005_NQ-HĐTP-16114.docx",
+    "document_id": "dataset:16114",
+    "version_sha256": "d7468cbbcdf2092c3818c5fff4d2191690111986529050abb38a841146dc4147",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 42106,
+    "table_characters": 0,
+    "attributes": 85,
+    "fields": [
+      "activity",
+      "actor",
+      "condition",
+      "exception",
+      "modality",
+      "object",
+      "right_or_duty",
+      "temporal_scope"
+    ],
+    "examples": [
+      {
+        "id": "dataset:16114:block:16:0:659",
+        "document_id": "dataset:16114",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:16",
+        "start": 0,
+        "end": 659,
+        "quote": "d) Trong trường hợp căn cứ vào hướng dẫn tại các điểm a, b và c tiểu mục 1.1 này mà khó xác định được tranh chấp hoặc yêu cầu đó thuộc nhiệm vụ, quyền hạn của Tòa chuyên trách nào, thì Chánh án Tòa án nhân dân tỉnh, thành phố trực thuộc Trung ương Quyết định phân công cho một Tòa chuyên trách giải quyết theo thủ tục chung. Trường hợp sau khi thụ lý vụ việc dân sự mới phát hiện được vụ việc dân sự thuộc nhiệm vụ, quyền hạn của Tòa chuyên trách khác, thì Tòa chuyên trách đã thụ lý tiếp tục giải quyết vụ việc dân sự theo thủ tục chung, nhưng cần ghi số, ký hiệu và trích yếu trong bản án, quyết định theo đúng hướng dẫn tại Mục 2 Phần I của Nghị quyết này.",
+        "unit_label": "d",
+        "section_label": "I",
+        "source_line_label": "d",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": "Tòa án nhân dân",
+            "start": 194,
+            "end": 209,
+            "status": "FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": "Trong trường hợp căn cứ vào hướng dẫn tại các điểm a, b và c tiểu mục 1",
+            "start": 3,
+            "end": 74,
+            "status": "FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "CONDITION",
+            "label": "Điều kiện áp dụng",
+            "value": "Trong trường hợp căn cứ vào hướng dẫn tại các điểm a, b và c tiểu mục 1",
+            "start": 3,
+            "end": 74,
+            "status": "FOUND"
+          },
+          {
+            "code": "PROCEDURE",
+            "label": "Đề cập trình tự, thủ tục",
+            "value": "thủ tục",
+            "start": 310,
+            "end": 317,
+            "status": "FOUND"
+          }
+        ]
+      },
+      {
+        "id": "dataset:16114:block:17:0:265",
+        "document_id": "dataset:16114",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:17",
+        "start": 0,
+        "end": 265,
+        "quote": "1.2. Tòa dân sự, Tòa kinh tế, Tòa lao động Tòa án nhân dân tối cao giám đốc thẩm, tái thẩm những vụ việc tương ứng được hướng dẫn tại tiểu Mục 1.1 Mục 1 Phần I Nghị quyết này mà bản án, quyết định đã có hiệu lực pháp luật của Tòa án nhân dân cấp tỉnh bị kháng nghị.",
+        "unit_label": "1.2",
+        "section_label": "I",
+        "source_line_label": "1.2",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": "Tòa án nhân dân",
+            "start": 43,
+            "end": 58,
+            "status": "FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": []
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2005_TT-BTNMT-16001.docx",
+    "document_id": "dataset:16001",
+    "version_sha256": "e867f633ee424705cf96d0701b8f3df5ea35bb5f17c39ef3d9fb0ecff2e1f835",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 41514,
+    "table_characters": 0,
+    "attributes": 113,
+    "fields": [
+      "activity",
+      "actor",
+      "condition",
+      "modality",
+      "object",
+      "right_or_duty",
+      "temporal_scope"
+    ],
+    "examples": [
+      {
+        "id": "dataset:16001:block:6:0:103",
+        "document_id": "dataset:16001",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:6",
+        "start": 0,
+        "end": 103,
+        "quote": "1. Về hồ sơ xin giao đất, thuê đất, chuyển mục đích sử dụng đất đã nhận trước ngày 16 tháng 11 năm 2004",
+        "unit_label": "1",
+        "section_label": "I",
+        "source_line_label": "1",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": "hồ sơ",
+            "start": 6,
+            "end": 11,
+            "status": "FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": []
+      },
+      {
+        "id": "dataset:16001:block:7:0:381",
+        "document_id": "dataset:16001",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:7",
+        "start": 0,
+        "end": 381,
+        "quote": "1.1. Đối với hồ sơ xin giao đất, thuê đất, chuyển mục đích sử dụng đất đã nộp trước ngày 16 tháng 11 năm 2004 (ngày Nghị định 181 có hiệu lực thi hành) thì tiếp tục thực hiện giao đất, cho thuê đất, cho phép chuyển mục đích sử dụng đất theo quy định của pháp luật về đất đai trước ngày 01 tháng 07 năm 2004 (ngày Luật Đất đai có hiệu lực thi hành) nếu thuộc các trường hợp sau đây:",
+        "unit_label": "1.1",
+        "section_label": "I",
+        "source_line_label": "1.1",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": "hồ sơ",
+            "start": 13,
+            "end": 18,
+            "status": "FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": "nếu thuộc các trường hợp sau đây:",
+            "start": 348,
+            "end": 381,
+            "status": "FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "CONDITION",
+            "label": "Điều kiện áp dụng",
+            "value": "nếu thuộc các trường hợp sau đây:",
+            "start": 348,
+            "end": 381,
+            "status": "FOUND"
+          }
+        ]
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2006_TT-NHNN-16536.docx",
+    "document_id": "dataset:16536",
+    "version_sha256": "7ddef80f6b11144413885a66d7c88528dd025e540ae64c3740b680385df26dc4",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 2935,
+    "table_characters": 0,
+    "attributes": 9,
+    "fields": [
+      "actor",
+      "condition",
+      "modality",
+      "right_or_duty",
+      "temporal_scope"
+    ],
+    "examples": [
+      {
+        "id": "dataset:16536:block:7:0:144",
+        "document_id": "dataset:16536",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:7",
+        "start": 0,
+        "end": 144,
+        "quote": "a) Phối hợp với các ban, ngành tại địa phương, tham mưu cho Chủ tịch Ủy ban nhân dân tỉnh, thành phố trong việc thành lập Quỹ bảo lãnh tín dụng.",
+        "unit_label": "a",
+        "section_label": null,
+        "source_line_label": "a",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": "Ủy ban nhân dân",
+            "start": 69,
+            "end": 84,
+            "status": "FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": []
+      },
+      {
+        "id": "dataset:16536:block:8:0:159",
+        "document_id": "dataset:16536",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:8",
+        "start": 0,
+        "end": 159,
+        "quote": "b) Cử đại diện tham gia Ban trù bị thành lập Quỹ bảo lãnh tín dụng và Hội đồng quản lý Quỹ bảo lãnh tín dụng, theo đề nghị của Ủy ban nhân dân tỉnh, thành phố.",
+        "unit_label": "b",
+        "section_label": null,
+        "source_line_label": "b",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": "Ủy ban nhân dân",
+            "start": 127,
+            "end": 142,
+            "status": "FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": []
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2007_TT-BKHCN-14011.docx",
+    "document_id": "dataset:14011",
+    "version_sha256": "9f84e34f7fa8e863a204b0c126603a18573a581658d6c5f83c25e1676df76e38",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 213348,
+    "table_characters": 0,
+    "attributes": 562,
+    "fields": [
+      "activity",
+      "actor",
+      "condition",
+      "exception",
+      "modality",
+      "object",
+      "right_or_duty",
+      "temporal_scope"
+    ],
+    "examples": [
+      {
+        "id": "dataset:14011:block:11:0:40",
+        "document_id": "dataset:14011",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:11",
+        "start": 0,
+        "end": 40,
+        "quote": "THỦ TỤC XÁC LẬP QUYỀN SỞ HỮU CÔNG NGHIỆP",
+        "unit_label": null,
+        "section_label": null,
+        "source_line_label": null,
+        "scope_evidence": "EXPLICIT_BODY_MARKER",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": "QUYỀN SỞ HỮU",
+            "start": 16,
+            "end": 28,
+            "status": "FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "PROCEDURE",
+            "label": "Đề cập trình tự, thủ tục",
+            "value": "THỦ TỤC",
+            "start": 0,
+            "end": 7,
+            "status": "FOUND"
+          }
+        ]
+      },
+      {
+        "id": "dataset:14011:block:14:0:24",
+        "document_id": "dataset:14011",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:14",
+        "start": 0,
+        "end": 24,
+        "quote": "QUYỀN SỞ HỮU CÔNG NGHIỆP",
+        "unit_label": null,
+        "section_label": null,
+        "source_line_label": null,
+        "scope_evidence": "EXPLICIT_BODY_MARKER",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": "QUYỀN SỞ HỮU",
+            "start": 0,
+            "end": 12,
+            "status": "FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": []
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2007_TTLT-BTP-BNV-11674.docx",
+    "document_id": "dataset:11674",
+    "version_sha256": "4e7072099544f505c4559cb9c24d1dbbf8adcf72845ae73a13d9a9439391f2f1",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 10836,
+    "table_characters": 190,
+    "attributes": 17,
+    "fields": [
+      "actor",
+      "condition",
+      "modality",
+      "object",
+      "right_or_duty",
+      "temporal_scope"
+    ],
+    "examples": [
+      {
+        "id": "dataset:11674:block:8:0:602",
+        "document_id": "dataset:11674",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:8",
+        "start": 0,
+        "end": 602,
+        "quote": "1. Thi hành án dân sự cấp tỉnh có các phòng trực thuộc để giúp Trưởng Thi hành án dân sự tỉnh, thành phố trực thuộc Trung ương (sau đây gọi chung là Trưởng Thi hành án dân sự cấp tỉnh) thực hiện nhiệm vụ, quyền hạn của đơn vị mình theo quy định của pháp luật. Số lượng các phòng thuộc Thi hành án dân sự cấp tỉnh phải căn cứ vào khối lượng và tính chất phức tạp của các vụ việc thi hành án, địa bàn quản lý và các yếu tố khác có liên quan, nhưng tối đa không quá 03 phòng. Riêng Thi hành án dân sự thành phố Hà Nội và Thi hành án dân sự thành phố Hồ Chí Minh có thể thành lập tối đa không quá 05 phòng.",
+        "unit_label": "1",
+        "section_label": "I",
+        "source_line_label": "1",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": "phải",
+            "start": 313,
+            "end": 317,
+            "status": "FOUND"
+          },
+          "right_or_duty": {
+            "value": "phải căn cứ vào khối lượng và tính chất phức tạp của các vụ việc thi hành án, địa bàn quản lý và các yếu tố khác có liên quan, nhưng tối đa không quá 03 phòng",
+            "start": 313,
+            "end": 471,
+            "status": "FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "DUTY",
+            "label": "Quy định nghĩa vụ",
+            "value": "phải",
+            "start": 313,
+            "end": 317,
+            "status": "FOUND"
+          }
+        ]
+      },
+      {
+        "id": "dataset:11674:block:15:0:261",
+        "document_id": "dataset:11674",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:15",
+        "start": 0,
+        "end": 261,
+        "quote": "Đối với những địa phương do yêu cầu tổ chức, hoạt động mà không nhất thiết phải thành lập 03 phòng chuyên môn như hướng dẫn tại các điểm a, b và c khoản này thì nhiệm vụ kiểm tra, giải quyết khiếu nại, tố cáo do phòng nghiệp vụ và tổ chức thi hành án thực hiện.",
+        "unit_label": "c",
+        "section_label": "I",
+        "source_line_label": null,
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": "phải",
+            "start": 75,
+            "end": 79,
+            "status": "FOUND"
+          },
+          "right_or_duty": {
+            "value": "phải thành lập 03 phòng chuyên môn như hướng dẫn tại các điểm a, b và c khoản này thì nhiệm vụ kiểm tra, giải quyết khiếu nại, tố cáo do phòng nghiệp vụ và tổ chức thi hành án thực hiện",
+            "start": 75,
+            "end": 260,
+            "status": "FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "DUTY",
+            "label": "Quy định nghĩa vụ",
+            "value": "phải",
+            "start": 75,
+            "end": 79,
+            "status": "FOUND"
+          }
+        ]
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2008_CT-UBND-64863.docx",
+    "document_id": "dataset:64863",
+    "version_sha256": "36957d05370b9afe592c2f2d5f0db52b6a541bb5937bc3338b4e4781730b98fa",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 7136,
+    "table_characters": 0,
+    "attributes": 12,
+    "fields": [
+      "actor",
+      "modality",
+      "object",
+      "right_or_duty",
+      "temporal_scope",
+      "territory"
+    ],
+    "examples": [
+      {
+        "id": "dataset:64863:block:7:0:243",
+        "document_id": "dataset:64863",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:7",
+        "start": 0,
+        "end": 243,
+        "quote": "1. Các sở, ngành căn cứ Luật Đất đai và các văn bản hướng dẫn thi hành Luật, rà soát sửa đổi, bổ sung hoặc ban hành mới các văn bản hướng dẫn thi hành Luật đất đai trên địa bàn tỉnh theo hướng chi tiết, cụ thể trình UBND tỉnh trong quý I/2008.",
+        "unit_label": "1",
+        "section_label": null,
+        "source_line_label": "1",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": "trên địa bàn tỉnh theo hướng chi tiết",
+            "start": 164,
+            "end": 201,
+            "status": "FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "TERRITORIAL_SCOPE",
+            "label": "Phạm vi địa bàn",
+            "value": "trên địa bàn tỉnh theo hướng chi tiết",
+            "start": 164,
+            "end": 201,
+            "status": "FOUND"
+          }
+        ]
+      },
+      {
+        "id": "dataset:64863:block:8:0:611",
+        "document_id": "dataset:64863",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:8",
+        "start": 0,
+        "end": 611,
+        "quote": "- Sở Tài nguyên và Môi trường chủ trì phối hợp với các sở, ngành liên quan dự thảo ban hành hoặc sửa đổi các quy định về hạn mức giao đất ở, hạn mức công nhận đất ở; về diện tịch tối thiểu được phép tách thửa, về trình tự thủ tục hành chính trong giao đất, cho thuê đất, chuyển mục đích sử dụng đất, thu hồi đất; về đo đạc bản đồ; quy định về giao đất có thu tiền sử dụng đất làm mặt bằng sản xuất kinh doanh hoặc đất ở khi nhà nước thu hồi đất nông nghiệp… Ban hành hướng dẫn đăng ký quyền sử dụng đất, lập hồ sơ địa chính, cấp giấy chứng nhận quyền sử dụng đất, hạn mức đất ở và hạn mức công trình nhận đất ở.",
+        "unit_label": "1",
+        "section_label": null,
+        "source_line_label": null,
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": "quyền sử dụng đất",
+            "start": 485,
+            "end": 502,
+            "status": "FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "PROCEDURE",
+            "label": "Đề cập trình tự, thủ tục",
+            "value": "trình tự",
+            "start": 213,
+            "end": 221,
+            "status": "FOUND"
+          }
+        ]
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2008_TT-BKHCN-24409.docx",
+    "document_id": "dataset:24409",
+    "version_sha256": "e26e634dcb44ae0d1fa5a1f73dc2cffd98d33c714b4441e7de6655974b064504",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 21792,
+    "table_characters": 590,
+    "attributes": 40,
+    "fields": [
+      "activity",
+      "actor",
+      "condition",
+      "modality",
+      "object",
+      "right_or_duty",
+      "temporal_scope"
+    ],
+    "examples": [
+      {
+        "id": "dataset:24409:block:11:0:47",
+        "document_id": "dataset:24409",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:11",
+        "start": 0,
+        "end": 47,
+        "quote": "d) Giám định các quyền sở hữu công nghiệp khác.",
+        "unit_label": "d",
+        "section_label": "I",
+        "source_line_label": "d",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": "quyền sở hữu",
+            "start": 17,
+            "end": 29,
+            "status": "FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": []
+      },
+      {
+        "id": "dataset:24409:block:20:0:517",
+        "document_id": "dataset:24409",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:20",
+        "start": 0,
+        "end": 517,
+        "quote": "Cá nhân được cấp Thẻ giám định viên chỉ được lựa chọn một trong hai hình thức hoạt động quy định tại khoản 1 Điều 44 của Nghị định số 105/2006/NĐ-CP. Trường hợp cá nhân chọn hình thức hoạt động dưới danh nghĩa của tổ chức giám định sở hữu công nghiệp thì giám định viên phải được ghi nhận vào Danh sách giám định viên thuộc tổ chức theo thủ tục cấp Giấy chứng nhận tổ chức giám định và hình thức hoạt động đó được ghi nhận vào Danh sách giám định viên sở hữu công nghiệp quy định tại khoản 6 Mục III của Thông tư này.",
+        "unit_label": "4",
+        "section_label": "I",
+        "source_line_label": null,
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": "phải",
+            "start": 270,
+            "end": 274,
+            "status": "FOUND"
+          },
+          "right_or_duty": {
+            "value": "phải được ghi nhận vào Danh sách giám định viên thuộc tổ chức theo thủ tục cấp Giấy chứng nhận tổ chức giám định và hình thức hoạt động đó được ghi nhận vào Danh sách giám định viên sở hữu công nghiệp quy định tại khoản 6 Mục III của Thông tư này",
+            "start": 270,
+            "end": 516,
+            "status": "FOUND"
+          },
+          "condition": {
+            "value": "Trường hợp cá nhân chọn hình thức hoạt động dưới danh nghĩa của tổ chức giám định sở hữu công nghiệp",
+            "start": 150,
+            "end": 250,
+            "status": "FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "DUTY",
+            "label": "Quy định nghĩa vụ",
+            "value": "phải",
+            "start": 270,
+            "end": 274,
+            "status": "FOUND"
+          },
+          {
+            "code": "CONDITION",
+            "label": "Điều kiện áp dụng",
+            "value": "Trường hợp cá nhân chọn hình thức hoạt động dưới danh nghĩa của tổ chức giám định sở hữu công nghiệp",
+            "start": 150,
+            "end": 250,
+            "status": "FOUND"
+          },
+          {
+            "code": "PROCEDURE",
+            "label": "Đề cập trình tự, thủ tục",
+            "value": "thủ tục",
+            "start": 337,
+            "end": 344,
+            "status": "FOUND"
+          }
+        ]
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2008_TTLT-TANDTC-VKSNDTC-BCA-BTP-11640.docx",
+    "document_id": "dataset:11640",
+    "version_sha256": "df186b0e897f806c20c0dfb00a8952ffabe81ece076ba2d09ac2fb96ad79f774",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 7750,
+    "table_characters": 579,
+    "attributes": 15,
+    "fields": [
+      "actor",
+      "condition",
+      "modality",
+      "object",
+      "right_or_duty",
+      "temporal_scope"
+    ],
+    "examples": [
+      {
+        "id": "dataset:11640:block:7:0:98",
+        "document_id": "dataset:11640",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:7",
+        "start": 0,
+        "end": 98,
+        "quote": "1. Việc truy cứu trách nhiệm hình sự đối với các hành vi xâm phạm quyền tác giả và quyền liên quan",
+        "unit_label": "1",
+        "section_label": null,
+        "source_line_label": "1",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": "quyền tác giả",
+            "start": 66,
+            "end": 79,
+            "status": "FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": []
+      },
+      {
+        "id": "dataset:11640:block:10:0:311",
+        "document_id": "dataset:11640",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:10",
+        "start": 0,
+        "end": 311,
+        "quote": "b) Gây thiệt hại vật chất cho chủ thể quyền tác giả hoặc quyền liên quan từ 50.000.000 đồng đến dưới 150.000.000 đồng (bao gồm thiệt hại do xâm phạm quyền tác giả hoặc quyền liên quan và thiệt hại mà chủ thể quyền tác giả hoặc quyền liên quan phải chi phí cho việc khắc phục hậu quả do hành vi xâm phạm gây ra);",
+        "unit_label": "b",
+        "section_label": null,
+        "source_line_label": "b",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": "quyền tác giả",
+            "start": 38,
+            "end": 51,
+            "status": "FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": "phải",
+            "start": 243,
+            "end": 247,
+            "status": "FOUND"
+          },
+          "right_or_duty": {
+            "value": "phải chi phí cho việc khắc phục hậu quả do hành vi xâm phạm gây ra)",
+            "start": 243,
+            "end": 310,
+            "status": "FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "DUTY",
+            "label": "Quy định nghĩa vụ",
+            "value": "phải",
+            "start": 243,
+            "end": 247,
+            "status": "FOUND"
+          }
+        ]
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2010_CT-UBND-84863.docx",
+    "document_id": "dataset:84863",
+    "version_sha256": "d19c3de4ded3453978140bfd4ba60a49b9b683caa3fdd6ca0f277d858234452a",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 10133,
+    "table_characters": 0,
+    "attributes": 21,
+    "fields": [
+      "activity",
+      "actor",
+      "condition",
+      "modality",
+      "object",
+      "right_or_duty",
+      "territory"
+    ],
+    "examples": [
+      {
+        "id": "dataset:84863:block:8:0:310",
+        "document_id": "dataset:84863",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:8",
+        "start": 0,
+        "end": 310,
+        "quote": "b) Chỉ đạo cấp mình và ngành dọc cấp dưới có trách nhiệm phối hợp với cơ quan thi hành án dân sự thực hiện công việc có liên quan (Phối hợp cưỡng chế, cung cấp thông tin, tài liệu có liên quan) khi có yêu cầu của Chấp hành viên, Thủ trưởng cơ quan Thi hành án theo Điều 11 của Luật Thi hành án dân sự năm 2008;",
+        "unit_label": "b",
+        "section_label": null,
+        "source_line_label": "b",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": "cơ quan thi hành án dân sự",
+            "start": 70,
+            "end": 96,
+            "status": "FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": "cung cấp thông tin",
+            "start": 151,
+            "end": 169,
+            "status": "FOUND"
+          },
+          "modality": {
+            "value": "có trách nhiệm",
+            "start": 42,
+            "end": 56,
+            "status": "FOUND"
+          },
+          "right_or_duty": {
+            "value": "có trách nhiệm phối hợp với cơ quan thi hành án dân sự thực hiện công việc có liên quan (Phối hợp cưỡng chế, cung cấp thông tin, tài liệu có liên quan) khi có yêu cầu của Chấp hành viên, Thủ trưởng cơ quan Thi hành án theo Điều 11 của Luật Thi hành án dân sự năm 2008",
+            "start": 42,
+            "end": 309,
+            "status": "FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "DUTY",
+            "label": "Quy định nghĩa vụ",
+            "value": "có trách nhiệm",
+            "start": 42,
+            "end": 56,
+            "status": "FOUND"
+          }
+        ]
+      },
+      {
+        "id": "dataset:84863:block:9:0:403",
+        "document_id": "dataset:84863",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:9",
+        "start": 0,
+        "end": 403,
+        "quote": "Các cơ quan, tổ chức, cá nhân đang nắm giữ thông tin hoặc quản lý tài sản, tài khoản của người phải thi hành án có trách nhiệm cung cấp thông tin đầy đủ, kịp thời, chính xác khi có yêu cầu của người được thi hành án hoặc người đại diện ủy quyền của người được thi hành án theo Điều 6, Nghị định số 58/2009/NĐ-CP ngày 13 tháng 7 năm 2009 của Chính phủ hướng dẫn thi hành Luật Thi hành án dân sự năm 2008.",
+        "unit_label": "b",
+        "section_label": null,
+        "source_line_label": null,
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": "tổ chức, cá nhân",
+            "start": 13,
+            "end": 29,
+            "status": "FOUND"
+          },
+          "object": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "activity": {
+            "value": "cung cấp thông tin",
+            "start": 127,
+            "end": 145,
+            "status": "FOUND"
+          },
+          "modality": {
+            "value": "phải",
+            "start": 95,
+            "end": 99,
+            "status": "FOUND"
+          },
+          "right_or_duty": {
+            "value": "phải thi hành án có trách nhiệm cung cấp thông tin đầy đủ, kịp thời, chính xác khi có yêu cầu của người được thi hành án hoặc người đại diện ủy quyền của người được thi hành án theo Điều 6, Nghị định số 58/2009/NĐ-CP ngày 13 tháng 7 năm 2009 của Chính phủ hướng dẫn thi hành Luật Thi hành án dân sự năm 2008",
+            "start": 95,
+            "end": 402,
+            "status": "FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "DUTY",
+            "label": "Quy định nghĩa vụ",
+            "value": "phải",
+            "start": 95,
+            "end": 99,
+            "status": "FOUND"
+          }
+        ]
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  },
+  {
+    "path": "01_2014_CT-UBND-96839.docx",
+    "document_id": "dataset:96839",
+    "version_sha256": "051fcdd8821f52be59b24e4308f8674df421ad1c722729a14993a6571f8b8c62",
+    "category": "SOURCE_BODY_SUPPORTED",
+    "source_characters": 6739,
+    "table_characters": 187,
+    "attributes": 14,
+    "fields": [
+      "activity",
+      "actor",
+      "condition",
+      "modality",
+      "object",
+      "right_or_duty",
+      "temporal_scope",
+      "territory"
+    ],
+    "examples": [
+      {
+        "id": "dataset:96839:block:8:0:559",
+        "document_id": "dataset:96839",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:8",
+        "start": 0,
+        "end": 559,
+        "quote": "a) Chủ trì thực hiện việc rà soát các văn bản quy phạm pháp luật của Hội đồng nhân dân và Uỷ ban nhân dân tỉnh ban hành liên quan đến các quy định về đăng ký cấp Giấy chứng nhận, trong đó có Quy chế phối hợp cung cấp thông tin trong công tác cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất trên địa bàn tỉnh đã ban hành theo Quyết định số 28/2012/QĐ-UBND ngày 11 tháng 10 năm 2012 của Uỷ ban nhân dân tỉnh để kịp thời kiến nghị sửa đổi, bổ sung cho phù hợp với điều kiện thực tế tại địa phương và quy định pháp luật;",
+        "unit_label": "a",
+        "section_label": null,
+        "source_line_label": "a",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": "Hội đồng nhân dân",
+            "start": 69,
+            "end": 86,
+            "status": "FOUND"
+          },
+          "object": {
+            "value": "quyền sử dụng đất",
+            "start": 262,
+            "end": 279,
+            "status": "FOUND"
+          },
+          "activity": {
+            "value": "cung cấp thông tin",
+            "start": 208,
+            "end": 226,
+            "status": "FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": "trên địa bàn tỉnh đã ban hành theo Quyết định số 28/2012/QĐ-UBND ngày 11 tháng 10 năm 2012 của Uỷ ban nhân dân tỉnh để kịp thời kiến nghị sửa đổi",
+            "start": 333,
+            "end": 478,
+            "status": "FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "TERRITORIAL_SCOPE",
+            "label": "Phạm vi địa bàn",
+            "value": "trên địa bàn tỉnh đã ban hành theo Quyết định số 28/2012/QĐ-UBND ngày 11 tháng 10 năm 2012 của Uỷ ban nhân dân tỉnh để kịp thời kiến nghị sửa đổi",
+            "start": 333,
+            "end": 478,
+            "status": "FOUND"
+          }
+        ]
+      },
+      {
+        "id": "dataset:96839:block:10:0:285",
+        "document_id": "dataset:96839",
+        "article": null,
+        "clause": null,
+        "point": null,
+        "extraction_scope": "SOURCE_BODY",
+        "structure_rule": "LEGACY_SOURCE_BODY_V2",
+        "source_ref": "block:10",
+        "start": 0,
+        "end": 285,
+        "quote": "c) Tổ chức thực hiện việc cấp đổi Giấy chứng nhận cho các hộ dân có sử dụng đất và sở hữu nhà ở trước ngày 15 tháng 10 năm 1993 đối với những trường hợp có sai sót trong việc xác định diện tích đất ở theo đúng quy định của pháp luật, thời gian hoàn thành đến ngày 31 tháng 12 năm 2015;",
+        "unit_label": "c",
+        "section_label": null,
+        "source_line_label": "c",
+        "scope_evidence": "SOURCE_ITEM_LABEL",
+        "values": {
+          "actor": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "object": {
+            "value": "nhà ở",
+            "start": 90,
+            "end": 95,
+            "status": "FOUND"
+          },
+          "activity": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "modality": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "right_or_duty": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "condition": {
+            "value": "trường hợp có sai sót trong việc xác định diện tích đất ở theo đúng quy định của pháp luật, thời gian hoàn thành đến ngày 31 tháng 12 năm 2015",
+            "start": 142,
+            "end": 284,
+            "status": "FOUND"
+          },
+          "exception": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "territory": {
+            "value": null,
+            "status": "NOT_FOUND"
+          },
+          "temporal_scope": {
+            "value": null,
+            "status": "NOT_FOUND"
+          }
+        },
+        "semantic_labels": [
+          {
+            "code": "CONDITION",
+            "label": "Điều kiện áp dụng",
+            "value": "trường hợp có sai sót trong việc xác định diện tích đất ở theo đúng quy định của pháp luật, thời gian hoàn thành đến ngày 31 tháng 12 năm 2015",
+            "start": 142,
+            "end": 284,
+            "status": "FOUND"
+          }
+        ]
+      }
+    ],
+    "verification": "SOURCE_SPANS_CHECKED_LEGAL_STATUS_NOT_VERIFIED"
+  }
+]
