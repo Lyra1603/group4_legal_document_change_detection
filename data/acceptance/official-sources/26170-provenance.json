@@ -1,0 +1,16 @@
+{
+  "document_number": "05/2011/TT-BTP",
+  "source_url": "https://vbpl.vn/botuphap/Pages/vbpq-toanvan.aspx?ItemID=26170",
+  "snapshot_path": "data/acceptance/official-sources/26170-rendered.json",
+  "snapshot_sha256": "282950d7433ece68ba811392a64e85bc28d34bcbec9c52d9913c3172d432cb06",
+  "derived_path": "data/acceptance/official-sources/05_2011_TT-BTP-official-derived.docx",
+  "derived_sha256": "1a4796fad64a01f04ebb3834d38fe749e75efc3e68924a90171d26a9d2d2a70b",
+  "preparation": "Rendered source lines 70–448; strip web link decorations and Markdown heading markers; one nonempty source line per DOCX paragraph. No invented header. Original local DOCX untouched.",
+  "limitations": [
+    "Rendered text snapshot, not original HTML/PDF",
+    "Linked appendices are not included",
+    "Layout/paragraphs differ from original source",
+    "Historical V1 immediately before S not independently verified"
+  ],
+  "legal_version_verified": false
+}

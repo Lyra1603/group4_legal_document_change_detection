@@ -1,0 +1,134 @@
+"""S reports keep target failures and source bindings scoped to one analysis."""
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import patch
+from urllib.parse import quote
+
+from fastapi.testclient import TestClient
+
+from backend.app.document_processing.target_lookup import Candidate
+from backend.shared_demo import ROOT, create_app
+from test.demo_suite.test_web_demo import docx
+
+
+class SAnalysisTests(unittest.TestCase):
+    def test_real_two_target_run_keeps_result_after_failed_retry(self):
+        raw = ROOT / 'data/raw/case_10'
+        corpus = ROOT / 'data/legal-dataset-study/data/lightrag'
+        source = raw / '08_2014_TT-BTP.docx'
+        paths = [raw / '05_2011_TT-BTP.docx', corpus / '22_2010_TT-BTP-25860.docx']
+        entries = [
+            Candidate(number, path, sha256(path.read_bytes()).hexdigest(), '', '',
+                      'test catalog', 'Historical version unverified')
+            for number, path in zip(('05/2011/TT-BTP', '22/2010/TT-BTP'), paths)
+        ]
+
+        def file(path):
+            return path.name, path.read_bytes()
+
+        with TemporaryDirectory() as runtime, patch('backend.shared_demo.load_catalog', return_value=entries):
+            with TestClient(create_app(settings={}, runtime=Path(runtime))) as client:
+                initial = client.post('/api/demo/analyses', files={'doc_s': file(source)})
+                self.assertEqual(initial.status_code, 200, initial.text[:500])
+                report = initial.json()
+                url = '/api/demo/analyses/' + report['analysis_id']
+                self.assertEqual(report['coverage']['targets_with_diff'], 0)
+                self.assertEqual(report['coverage']['indirect_analysis'], 'NOT_RUN')
+                self.assertIsNone(report['indirect_impacts'])
+                self.assertEqual({item['reason'] for item in report['unresolved_amendments']},
+                                 {'V1_SELECTION_REQUIRED'})
+                self.assertEqual(len(report['effect_info']), 2)
+
+                def submit(entry, base, amendment=source):
+                    response = client.post(url + '/targets/' + quote(entry.number, safe=''),
+                                           data={'candidate_id': entry.id},
+                                           files={'doc_s': file(amendment), 'doc_v1': file(base)})
+                    self.assertEqual(response.status_code, 200, response.text[:500])
+                    return response.json()
+
+                first = submit(entries[0], paths[0])
+                self.assertEqual(first['coverage']['targets_with_diff'], 1)
+                self.assertEqual(first['targets'][0]['source_bindings']['v1']['content_sha256'],
+                                 entries[0].digest)
+                self.assertEqual(first['targets'][0]['source_bindings']['s'], report['amendment_document'])
+                first_comparison = first['targets'][0]['report']['comparison_id']
+                first_links = first['targets'][0]['instruction_results']
+                self.assertTrue(any(len(ids) == 3 for ids in first_links.values()))
+
+                wrong = submit(entries[1], paths[0])
+                self.assertEqual(wrong['errors'][0]['code'], 'V1_CANDIDATE_CHANGED')
+                self.assertEqual(wrong['targets'][0]['report']['comparison_id'], first_comparison)
+                swapped_s = submit(entries[0], paths[0], amendment=paths[1])
+                self.assertEqual(swapped_s['errors'][0]['code'], 'ANALYSIS_SOURCE_MISMATCH')
+                self.assertEqual(swapped_s['targets'][0]['report']['comparison_id'], first_comparison)
+
+                final = submit(entries[1], paths[1])
+                self.assertEqual(final['analysis_id'], report['analysis_id'])
+                self.assertEqual(final['corpus_snapshot_id'], report['corpus_snapshot_id'])
+                self.assertEqual(final['targets'][0]['report']['comparison_id'], first_comparison)
+                self.assertIsNotNone(final['targets'][1]['report'])
+                self.assertEqual(final['targets'][1]['source_bindings']['v1']['content_sha256'],
+                                 entries[1].digest)
+                self.assertEqual(final['status'], 'PARTIAL')
+                self.assertEqual(client.get(url).json(), final)
+                self.assertFalse(any(entry['target_id'] == entries[1].number for entry in final['errors']))
+                self.assertEqual(client.get('/api/demo/analyses/unknown').status_code, 404)
+
+
+    def test_same_number_targets_use_cited_authority_and_date_before_comparison(self):
+        folder = ROOT / 'data/legal-dataset-study/data/lightrag'
+        number = '55/2006/QĐ-UBND'
+        entries = []
+        for key, issuer, date in [(49067, 'UBND tỉnh Quảng Nam', '15/12/2006'),
+                                   (56281, 'UBND tỉnh Quảng Ngãi', '22/09/2006')]:
+            path = folder / f'55_2006_QĐ-UBND-{key}.docx'
+            entries.append(Candidate(number, path, sha256(path.read_bytes()).hexdigest(),
+                                     '', date, 'test catalog', 'History unverified', issuing_body=issuer))
+        correct, wrong = entries
+        with TemporaryDirectory() as runtime, patch('backend.shared_demo.load_catalog', return_value=entries):
+            with TestClient(create_app(settings={}, runtime=Path(runtime))) as client:
+                for citation in [
+                    ' của Ủy ban nhân dân tỉnh Quảng Nam',
+                    ' ngày 15 tháng 12 năm 2006',
+                    ' ngày 15 tháng 12 năm 2006 của UBND tỉnh Quảng Nam',
+                ]:
+                    with self.subTest(citation=citation):
+                        s = docx(f'Điều 1. Sửa đổi một số điều của Quyết định số {number}{citation}',
+                                 'Điều 1 được sửa đổi như sau:', '“Điều 1. Nội dung mới kiểm thử.”')
+                        files = {'doc_s': ('s.docx', s)}
+                        initial = client.post('/api/demo/analyses', files=files).json()
+                        target, = initial['targets']
+                        self.assertEqual([entry['id'] for entry in target['candidates']], [correct.id])
+                        endpoint = f"/api/demo/analyses/{initial['analysis_id']}/targets/{quote(number, safe='')}"
+                        wrong_files = {**files, 'doc_v1': (wrong.path.name, wrong.path.read_bytes())}
+                        rejected = client.post(endpoint, files=wrong_files).json()
+                        self.assertEqual(rejected['errors'][0]['code'], 'V1_IDENTITY_MISMATCH')
+                        self.assertEqual(rejected['coverage']['targets_with_diff'], 0)
+                        self.assertIsNone(rejected['targets'][0]['report'])
+
+                        legacy = client.post('/api/compare', files=wrong_files)
+                        self.assertEqual(legacy.status_code, 422)
+                        self.assertEqual(legacy.json()['detail']['code'], 'V1_IDENTITY_MISMATCH')
+
+                        accepted = client.post(endpoint, data={'candidate_id': correct.id},
+                            files={**files, 'doc_v1': (correct.path.name, correct.path.read_bytes())}).json()
+                        self.assertEqual(accepted['errors'], [])
+                        self.assertEqual(accepted['coverage']['targets_with_diff'], 1)
+                        self.assertEqual(accepted['targets'][0]['source_bindings']['v1']['content_sha256'],
+                                         correct.digest)
+
+                s = docx(f'Điều 1. Sửa đổi một số điều của Quyết định số {number}',
+                         'Điều 1 được sửa đổi như sau:', '“Điều 1. Nội dung mới kiểm thử.”')
+                files = {'doc_s': ('s.docx', s)}
+                initial = client.post('/api/demo/analyses', files=files).json()
+                endpoint = f"/api/demo/analyses/{initial['analysis_id']}/targets/{quote(number, safe='')}"
+                ambiguous = client.post(endpoint, data={'candidate_id': correct.id},
+                    files={**files, 'doc_v1': (correct.path.name, correct.path.read_bytes())}).json()
+                self.assertEqual(ambiguous['errors'][0]['code'], 'V1_IDENTITY_AMBIGUOUS')
+                self.assertEqual(ambiguous['coverage']['targets_with_diff'], 0)
+
+
+if __name__ == '__main__':
+    unittest.main()

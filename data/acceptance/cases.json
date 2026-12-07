@@ -1,0 +1,352 @@
+{
+  "schema_version": "1.0",
+  "baseline_sha": "474f74621d0cfbde0203906dd9397c27b6b3b5aa",
+  "sources": {
+    "S09": {
+      "path": "data/raw/case_09/85_2011_NĐ-CP.docx",
+      "sha256": "d09dea1bbb284f42a1374ca13f0bd7af63b2181b218a7192b64ad1f0ddc486bd",
+      "provenance": "LOCAL_RAW_COPY; official download and historical version not independently verified"
+    },
+    "V09": {
+      "path": "data/raw/case_09/100_2006_NĐ-CP.docx",
+      "sha256": "073f85859587d64662d919b3c3fcb80a516283195d2bd6c948c88ddb424da105",
+      "provenance": "LOCAL_RAW_COPY; official download and historical version not independently verified"
+    },
+    "S10": {
+      "path": "data/raw/case_10/08_2014_TT-BTP.docx",
+      "sha256": "7563a8f02b6850e2e09621c467d4d2d519b9ff929217ab9db386570db16ce141",
+      "provenance": "LOCAL_RAW_COPY; official download and historical version not independently verified"
+    },
+    "V10": {
+      "path": "data/raw/case_10/05_2011_TT-BTP.docx",
+      "sha256": "62336a97782deac81126de4d5cafc32b3b02bfda216691382ae9533c330af462",
+      "provenance": "LOCAL_RAW_COPY; official download and historical version not independently verified"
+    },
+    "V10_OFFICIAL_DERIVED": {
+      "path": "data/acceptance/official-sources/05_2011_TT-BTP-official-derived.docx",
+      "sha256": "1a4796fad64a01f04ebb3834d38fe749e75efc3e68924a90171d26a9d2d2a70b",
+      "provenance": "Derived from official VBPL rendered text; see official-sources/26170-provenance.json; no linked appendices; historical legal version not verified"
+    }
+  },
+  "cases": [
+    {
+      "id": "AC-01",
+      "title": "Sửa toàn Điều 10",
+      "s": "S09",
+      "available_v1": [
+        "V09"
+      ],
+      "evidence": [
+        {
+          "source": "S09",
+          "paragraph_start": 12,
+          "paragraph_end_exclusive": 13,
+          "text": "Điều 1. Sửa đổi, bổ sung một số điều của Nghị định số 100/2006/NĐ-CP ngày 21 tháng 9 năm 2006 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Bộ luật Dân sự, Luật Sở hữu trí tuệ về quyền tác giả và quyền liên quan:"
+        },
+        {
+          "source": "S09",
+          "paragraph_start": 20,
+          "paragraph_end_exclusive": 23,
+          "text": "2. Điều 10 được sửa đổi như sau:\n“1. Bài giảng, bài phát biểu và bài nói khác quy định tại điểm b khoản 1 Điều 14 của Luật Sở hữu trí tuệ là loại hình tác phẩm thể hiện bằng ngôn ngữ nói và phải được định hình dưới một hình thức vật chất nhất định.\n2. Trong trường hợp tác giả tự thực hiện việc định hình bài giảng, bài phát biểu, bài nói khác dưới hình thức bản ghi âm, ghi hình, thì tác giả được hưởng quyền tác giả đối với bài giảng, bài phát biểu, bài nói khác, đồng thời là chủ sở hữu quyền đối với bản ghi âm, ghi hình theo quy định tại khoản 2 Điều 44 của Luật Sở hữu trí tuệ.”"
+        },
+        {
+          "source": "V09",
+          "paragraph_start": 83,
+          "paragraph_end_exclusive": 85,
+          "text": "Điều 10. Bài giảng, bài phát biểu và bài nói khác \nBài giảng, bài phát biểu và bài nói khác quy định tại điểm b khoản 1 Điều 14 của Luật Sở hữu trí tuệ là loại hình tác phẩm thể hiện bằng ngôn ngữ nói và phải được định hình dưới một hình thức vật chất nhất định."
+        }
+      ],
+      "expected": [
+        "Đích 100/2006/NĐ-CP Điều 10; AMEND toàn điều, không nhầm Điều 1 của S.",
+        "Before là Điều 10 V1; after là hai khoản tại đoạn 21–22 S, bỏ dấu trích dẫn ngoài cùng. Không giữ phần cũ trong phạm vi thay thế.",
+        "Có bằng chứng cho chỉ dẫn, before và after; không tuyên bố hợp nhất toàn văn."
+      ],
+      "legal_review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AC-02",
+      "title": "Bổ sung Điều 19a",
+      "s": "S09",
+      "available_v1": [
+        "V09"
+      ],
+      "evidence": [
+        {
+          "source": "S09",
+          "paragraph_start": 23,
+          "paragraph_end_exclusive": 30,
+          "text": "3. Bổ sung Điều 19a vào sau Điều 19:\n“Điều 19a. Quyền tác giả đối với chương trình máy tính\n1. Tác giả chương trình máy tính quy định tại điểm m khoản 1 Điều 14, Điều 22 của Luật Sở hữu trí tuệ được hưởng các quyền nhân thân quy định tại các khoản 1, 2 và 4 Điều 19 của Luật Sở hữu trí tuệ.\nTổ chức, cá nhân đầu tư tài chính và cơ sở vật chất - kỹ thuật để sáng tạo chương trình máy tính và tác giả chương trình máy tính có thể thỏa thuận khi ký hợp đồng sáng tạo về quyền đặt tên chương trình máy tính quy định tại khoản 1 Điều 19 của Luật Sở hữu trí tuệ, về việc chỉnh sửa, nâng cấp chương trình máy tính quy định tại khoản 4 Điều 19 của Luật Sở hữu trí tuệ.\n2. Tổ chức, cá nhân đầu tư tài chính và cơ sở vật chất - kỹ thuật để sáng tạo chương trình máy tính là chủ sở hữu quyền tác giả được hưởng quyền công bố quy định tại khoản 3 Điều 19 và các quyền tài sản độc quyền quy định tại Điều 20 của Luật Sở hữu trí tuệ.\nTác giả chương trình máy tính được hưởng tiền nhuận bút và quyền lợi vật chất khác theo thỏa thuận với chủ sở hữu quyền tác giả.\n3. Tổ chức, cá nhân có quyền sử dụng hợp pháp bản sao chương trình máy tính có thể làm không quá một bản sao dự phòng, để thay thế khi bản sao đó bị mất, bị hư hỏng hoặc không thể sử dụng được.”"
+        },
+        {
+          "source": "V09",
+          "paragraph_start": 104,
+          "paragraph_end_exclusive": 109,
+          "text": "Điều 19. Quyền tác giả đối với tác phẩm điện ảnh, tác phẩm sân khấu\n1. Tác phẩm điện ảnh, sân khấu được sáng tạo bởi tập thể tác giả. Những người tham gia sáng tạo tác phẩm điện ảnh, sân khấu quy định tại khoản 1 Điều 21 của Luật Sở hữu trí tuệ được hưởng các quyền nhân thân đối với phần sáng tạo của mình theo quy định tại các khoản 1, 2 và 4 Điều 19 của Luật Sở hữu trí tuệ.\nNhà sản xuất, đạo diễn, tác giả kịch bản có thể thoả thuận về việc thực hiện các quyền đặt tên tác phẩm điện ảnh quy định tại khoản 1 Điều 19 của Luật Sở hữu trí tuệ và việc sửa chữa kịch bản tác phẩm điện ảnh quy định tại khoản 4 Điều 19 của Luật Sở hữu trí tuệ.\n2. Tổ chức, cá nhân đầu tư tài chính và cơ sở vật chất - kỹ thuật để sản xuất tác phẩm điện ảnh, dàn dựng tác phẩm sân khấu quy định tại khoản 2 Điều 21 của Luật Sở hữu trí tuệ là chủ sở hữu các quyền quy định tại khoản 3 Điều 19 và Điều 20 của Luật Sở hữu trí tuệ.\nTổ chức, cá nhân đầu tư tài chính và cơ sở vật chất - kỹ thuật để sản xuất tác phẩm điện ảnh, dàn dựng tác phẩm sân khấu có thể thoả thuận về việc thực hiện các quyền quy định tại khoản 3 Điều 19, Điều 20 của Luật Sở hữu trí tuệ và nghĩa vụ quy định tại khoản 3 Điều 21 của Luật Sở hữu trí tuệ."
+        }
+      ],
+      "expected": [
+        "ADD Điều 19a sau Điều 19 của 100/2006/NĐ-CP; nội dung đoạn 24–29 S.",
+        "Không ghi đè Điều 19, không đổi 19a thành 19 hoặc số thứ tự chỉ dẫn 3.",
+        "Before của đơn vị mới là không tồn tại trong đầu vào; không coi là lỗi mất dữ liệu."
+      ],
+      "legal_review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AC-03",
+      "title": "Sửa khoản 6 và thêm khoản 6a, 6b",
+      "s": "S10",
+      "available_v1": [
+        "V10"
+      ],
+      "evidence": [
+        {
+          "source": "S10",
+          "paragraph_start": 20,
+          "paragraph_end_exclusive": 21,
+          "text": "Điều 1. Sửa đổi, bổ sung một số điều của Thông tư số 05/2011/TT-BTP ngày 16 tháng 02 năm 2011 của Bộ Tư pháp hướng dẫn một số vấn đề về đăng ký, cung cấp thông tin về giao dịch bảo đảm, hợp đồng, thông báo việc kê biên tài sản thi hành án theo phương thức trực tiếp, bưu điện, fax, thư điện tử tại Trung tâm Đăng ký giao dịch, tài sản của Cục Đăng ký quốc gia giao dịch bảo đảm thuộc Bộ Tư pháp"
+        },
+        {
+          "source": "S10",
+          "paragraph_start": 30,
+          "paragraph_end_exclusive": 34,
+          "text": "2. Sửa đổi khoản 6 và bổ sung khoản 6a, 6b Điều 3 như sau:\n“6. Quyền tài sản phát sinh từ quyền tác giả, quyền sở hữu công nghiệp, quyền đối với giống cây trồng; quyền đòi nợ; quyền được bồi thường thiệt hại phát sinh từ hợp đồng.\n6a. Quyền tài sản phát sinh từ các hợp đồng, giao dịch về bất động sản phù hợp với quy định tại Điều 181 Bộ luật Dân sự năm 2005 và quy định tại khoản 3 Điều 47 Nghị định 83/2010/NĐ-CP ngày 23/7/2010, cụ thể là: Quyền tài sản phát sinh từ hợp đồng mua bán nhà ở, hợp đồng góp vốn xây dựng nhà ở, hợp đồng hợp tác kinh doanh nhà ở (bao gồm cả nhà ở xã hội) của tổ chức, cá nhân mua của doanh nghiệp kinh doanh bất động sản theo các dự án xây dựng được cơ quan có thẩm quyền phê duyệt; quyền tài sản phát sinh từ hợp đồng mua bán, góp vốn, hợp tác kinh doanh tài sản khác gắn liền với đất; Quyền tài sản phát sinh từ hợp đồng chuyển nhượng, hợp đồng góp vốn, hợp đồng hợp tác kinh doanh, hợp đồng thuê quyền sử dụng đất ở gắn với hạ tầng kỹ thuật được chủ đầu tư dự án giao kết hợp pháp theo quy định của pháp luật về nhà ở; Các khoản phải thu, quyền thụ hưởng bảo hiểm, các khoản phí mà chủ đầu tư thu được trong quá trình đầu tư, kinh doanh, phát triển dự án xây dựng nhà ở; Các khoản lợi thu được từ việc kinh doanh, khai thác giá trị của quyền sử dụng đất hoặc hạ tầng kỹ thuật trên đất (lợi tức của thửa đất hoặc của hạ tầng kỹ thuật trên đất); Quyền tài sản khác theo quy định của pháp luật.\n6b. Quyền tài sản phát sinh từ hợp đồng, giao dịch về tàu bay, tàu biển phù hợp với quy định tại Điều 181 Bộ luật Dân sự năm 2005 và quy định tại khoản 1, khoản 2 Điều 47 Nghị định 83/2010/NĐ-CP ngày 23/7/2010, cụ thể là: Quyền tài sản phát sinh từ hợp đồng thuê đóng tàu biển; Quyền bồi hoàn, quyền bồi thường thiệt hại phát sinh từ hợp đồng mua bán tàu bay, tàu biển; quyền thụ hưởng bảo hiểm theo hợp đồng bảo hiểm đối với tàu bay, tàu biển; lợi tức thu được từ việc khai thác tàu bay, tàu biển; Quyền tài sản khác theo quy định của pháp luật”."
+        },
+        {
+          "source": "V10",
+          "paragraph_start": 32,
+          "paragraph_end_exclusive": 45,
+          "text": "Điều 3. Tài sản thuộc trường hợp đăng ký giao dịch bảo đảm và thông báo việc kê biên\nCác tài sản thuộc trường hợp đăng ký giao dịch bảo đảm và thông báo việc kê biên bao gồm:\n1. Ô tô, xe máy, các phương tiện giao thông cơ giới đường bộ khác; các phương tiện giao thông đường sắt;\n2. Tàu cá; các phương tiện giao thông đường thủy nội địa;\n3. Máy móc, thiết bị, dây chuyền sản xuất, nguyên liệu, nhiên liệu, vật liệu, hàng tiêu dùng, các hàng hoá khác, kim khí quý, đá quý;\n4. Tiền Việt Nam, ngoại tệ;\n5. Cổ phiếu, trái phiếu, hối phiếu, kỳ phiếu, chứng chỉ tiền gửi, chứng chỉ quỹ, séc và các loại giấy tờ có giá khác theo quy định của pháp luật, trị giá được thành tiền và được phép giao dịch;\n6. Quyền tài sản phát sinh từ quyền tác giả, quyền sở hữu công nghiệp, quyền đối với giống cây trồng; quyền đòi nợ, các quyền tài sản khác thuộc sở hữu của bên bảo đảm phát sinh từ hợp đồng hoặc từ các căn cứ pháp lý khác (trừ quyền sử dụng đất, quyền sở hữu nhà ở); \n7. Quyền tài sản đối với phần vốn góp trong doanh nghiệp, dự án;\n8. Quyền khai thác tài nguyên thiên nhiên, chi phí san lấp, giải tỏa, giải phóng mặt bằng được dùng để bảo đảm thực hiện nghĩa vụ dân sự theo quy định của pháp luật;\n9. Lợi tức, quyền được nhận số tiền bảo hiểm đối với tài sản bảo đảm hoặc các lợi ích khác thu được từ tài sản bảo đảm nêu tại Điều này;\n10. Các động sản khác theo quy định tại khoản 2 Điều 174 của Bộ luật Dân sự;\n11. Các tài sản gắn liền với đất không thuộc thẩm quyền đăng ký của Văn phòng đăng ký quyền sử dụng đất tỉnh, thành phố trực thuộc Trung ương và Văn phòng đăng ký quyền sử dụng đất quận, huyện, thị xã, thành phố thuộc tỉnh như: tài sản gắn liền với đất được xây dựng trên nhiều thửa đất (tài sản liên tuyến); nhà ở, công trình xây dựng làm bằng các vật liệu tạm thời (tranh, tre, nứa, lá, đất); các công trình phụ trợ như nhà để xe, nhà bếp, nhà thép tiền chế, khung nhà xưởng, nhà kho; giếng nước; giếng khoan; giàn khoan; bể nước; sân; tường rào; cột điện; trạm điện; trạm bơm, hệ thống phát, tải điện; hệ thống hoặc đường ống cấp thoát nước sinh hoạt; đường nội bộ và các công trình phụ trợ khác."
+        }
+      ],
+      "expected": [
+        "Đích 05/2011/TT-BTP Điều 3: AMEND khoản 6, ADD khoản 6a, ADD khoản 6b.",
+        "After tương ứng đoạn 31,32,33 S; không nhập ba khoản thành một; giữ các khoản khác.",
+        "Các căn cứ được dẫn trong nội dung không tự trở thành đích sửa đổi trực tiếp."
+      ],
+      "legal_review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AC-04",
+      "title": "Sửa khoản 1 và bãi bỏ khoản 2",
+      "s": "S10",
+      "available_v1": [
+        "V10"
+      ],
+      "evidence": [
+        {
+          "source": "S10",
+          "paragraph_start": 20,
+          "paragraph_end_exclusive": 21,
+          "text": "Điều 1. Sửa đổi, bổ sung một số điều của Thông tư số 05/2011/TT-BTP ngày 16 tháng 02 năm 2011 của Bộ Tư pháp hướng dẫn một số vấn đề về đăng ký, cung cấp thông tin về giao dịch bảo đảm, hợp đồng, thông báo việc kê biên tài sản thi hành án theo phương thức trực tiếp, bưu điện, fax, thư điện tử tại Trung tâm Đăng ký giao dịch, tài sản của Cục Đăng ký quốc gia giao dịch bảo đảm thuộc Bộ Tư pháp"
+        },
+        {
+          "source": "S10",
+          "paragraph_start": 34,
+          "paragraph_end_exclusive": 36,
+          "text": "3. Sửa đổi khoản 1 và bãi bỏ khoản 2 Điều 4 như sau:\n“1. Trung tâm Đăng ký có thẩm quyền đăng ký, cung cấp thông tin về giao dịch bảo đảm; đăng ký, cung cấp thông tin về hợp đồng mua trả chậm, trả dần có bảo lưu quyền sở hữu của bên bán, hợp đồng thuê tài sản, hợp đồng cho thuê tài chính và hợp đồng chuyển giao quyền đòi nợ; thông báo việc kê biên tài sản thi hành án và cung cấp thông tin về tài sản kê biên (sau đây gọi là đăng ký, thông báo, cung cấp thông tin về giao dịch bảo đảm, hợp đồng, thông báo việc kê biên)”."
+        },
+        {
+          "source": "V10",
+          "paragraph_start": 45,
+          "paragraph_end_exclusive": 49,
+          "text": "Điều 4. Phạm vi thẩm quyền của Trung tâm Đăng ký\n1. Trung tâm Đăng ký có thẩm quyền đăng ký, cung cấp thông tin về giao dịch bảo đảm; đăng ký, cung cấp thông tin về hợp đồng mua trả chậm, trả dần có bảo lưu quyền sở hữu của bên bán, hợp đồng thuê tài sản, hợp đồng cho thuê tài chính và hợp đồng chuyển giao quyền đòi nợ; thông báo việc kê biên tài sản thi hành án và cung cấp thông tin về tài sản kê biên (sau đây gọi là đăng ký, thông báo, cung cấp thông tin về giao dịch bảo đảm, hợp đồng, thông báo việc kê biên) theo yêu cầu của cá nhân, tổ chức trong phạm vi cả nước, không phân biệt thẩm quyền theo địa giới hành chính nơi Trung tâm Đăng ký đặt trụ sở.\n2. Cá nhân, tổ chức có quyền lựa chọn một trong các Trung tâm Đăng ký thực hiện việc đăng ký, cung cấp thông tin về giao dịch bảo đảm, hợp đồng và thông báo việc kê biên.\n3. Việc đăng ký, thông báo và cung cấp thông tin về giao dịch bảo đảm, hợp đồng, thông báo việc kê biên tại các Trung tâm Đăng ký có giá trị pháp lý như nhau."
+        }
+      ],
+      "expected": [
+        "AMEND khoản 1 Điều 4 bằng đoạn 35 S; REPEAL khoản 2 Điều 4 của 05/2011/TT-BTP.",
+        "Bãi bỏ không có nội dung mới, vẫn có before và bằng chứng; không báo không thay đổi.",
+        "Chưa hỗ trợ REPEAL phải giữ mục chưa xử lý kèm lý do, không báo hoàn tất toàn ca."
+      ],
+      "legal_review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AC-05",
+      "title": "Thay cụm từ trên phạm vi văn bản",
+      "s": "S09",
+      "available_v1": [
+        "V09"
+      ],
+      "evidence": [
+        {
+          "source": "S09",
+          "paragraph_start": 12,
+          "paragraph_end_exclusive": 13,
+          "text": "Điều 1. Sửa đổi, bổ sung một số điều của Nghị định số 100/2006/NĐ-CP ngày 21 tháng 9 năm 2006 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Bộ luật Dân sự, Luật Sở hữu trí tuệ về quyền tác giả và quyền liên quan:"
+        },
+        {
+          "source": "S09",
+          "paragraph_start": 85,
+          "paragraph_end_exclusive": 88,
+          "text": "14. Thay cụm từ “Bộ Văn hóa - Thông tin” bằng cụm từ “Bộ Văn hóa, Thể thao và Du lịch”.\nThay cụm từ “Sở Văn hóa - Thông tin” bằng cụm từ “Sở Văn hóa, Thể thao và Du lịch”.\nThay cụm từ “Cục Bản quyền tác giả Văn học - Nghệ thuật” bằng cụm từ “Cục Bản quyền tác giả”."
+        }
+      ],
+      "expected": [
+        "Nhận ba cặp thay cụm từ đúng chiều ở đoạn 85–87 S.",
+        "Tìm vị trí thực sự khớp trong V1, dẫn vị trí và nội dung cũ; không bịa Article/Clause cho chỉ dẫn không định vị.",
+        "Không suy diễn số lần thay bằng số lượng ba chỉ dẫn; không thay phần ngoài phạm vi văn bản đích."
+      ],
+      "legal_review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AC-06",
+      "title": "S nhiều đích, thiếu V1 của một đích",
+      "s": "S10",
+      "available_v1": [
+        "V10"
+      ],
+      "evidence": [
+        {
+          "source": "S10",
+          "paragraph_start": 20,
+          "paragraph_end_exclusive": 21,
+          "text": "Điều 1. Sửa đổi, bổ sung một số điều của Thông tư số 05/2011/TT-BTP ngày 16 tháng 02 năm 2011 của Bộ Tư pháp hướng dẫn một số vấn đề về đăng ký, cung cấp thông tin về giao dịch bảo đảm, hợp đồng, thông báo việc kê biên tài sản thi hành án theo phương thức trực tiếp, bưu điện, fax, thư điện tử tại Trung tâm Đăng ký giao dịch, tài sản của Cục Đăng ký quốc gia giao dịch bảo đảm thuộc Bộ Tư pháp"
+        },
+        {
+          "source": "S10",
+          "paragraph_start": 166,
+          "paragraph_end_exclusive": 167,
+          "text": "Điều 2. Sửa đổi, bổ sung một số điều của Thông tư số 22/2010/TT- BTP ngày 06 tháng 12 năm 2010 của Bộ Tư pháp hướng dẫn về đăng ký, cung cấp thông tin trực tuyến giao dịch bảo đảm, hợp đồng, thông báo việc kê biên tài sản thi hành án"
+        },
+        {
+          "source": "S10",
+          "paragraph_start": 187,
+          "paragraph_end_exclusive": 188,
+          "text": "6. Bãi bỏ khoản 2 và khoản 3 Điều 7."
+        }
+      ],
+      "expected": [
+        "Nhận hai đích 05/2011/TT-BTP và 22/2010/TT-BTP.",
+        "Tiếp tục đích có V1; đích 22/2010 ghi thiếu V1/chưa xác minh, không dùng V1 của đích khác.",
+        "Giữ chỉ dẫn bãi bỏ khoản 2,3 Điều 7 của 22/2010 trong danh sách chưa giải quyết; không báo không tác động."
+      ],
+      "legal_review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AC-07",
+      "title": "S với kho V1 trống",
+      "s": "S10",
+      "available_v1": [],
+      "evidence": [
+        {
+          "source": "S10",
+          "paragraph_start": 20,
+          "paragraph_end_exclusive": 21,
+          "text": "Điều 1. Sửa đổi, bổ sung một số điều của Thông tư số 05/2011/TT-BTP ngày 16 tháng 02 năm 2011 của Bộ Tư pháp hướng dẫn một số vấn đề về đăng ký, cung cấp thông tin về giao dịch bảo đảm, hợp đồng, thông báo việc kê biên tài sản thi hành án theo phương thức trực tiếp, bưu điện, fax, thư điện tử tại Trung tâm Đăng ký giao dịch, tài sản của Cục Đăng ký quốc gia giao dịch bảo đảm thuộc Bộ Tư pháp"
+        },
+        {
+          "source": "S10",
+          "paragraph_start": 166,
+          "paragraph_end_exclusive": 167,
+          "text": "Điều 2. Sửa đổi, bổ sung một số điều của Thông tư số 22/2010/TT- BTP ngày 06 tháng 12 năm 2010 của Bộ Tư pháp hướng dẫn về đăng ký, cung cấp thông tin trực tuyến giao dịch bảo đảm, hợp đồng, thông báo việc kê biên tài sản thi hành án"
+        }
+      ],
+      "expected": [
+        "Vẫn nhận hai đích từ S; cả hai thiếu V1.",
+        "Không tạo before giả, không báo hoàn tất hoặc không thay đổi.",
+        "Có cách bổ sung V1 và tiếp tục, không mất S đã nhập."
+      ],
+      "legal_review": "PENDING",
+      "execution": "NOT_RUN",
+      "upload_v1": "V10_OFFICIAL_DERIVED",
+      "input_note": "Inventory remains empty. Positive upload uses independently readable official-derived source. Original V10 retained as negative identity/recovery check; expectations unchanged."
+    },
+    {
+      "id": "AC-08",
+      "title": "Từ chối V1 sai số hiệu",
+      "s": "S10",
+      "available_v1": [
+        "V09"
+      ],
+      "evidence": [
+        {
+          "source": "S10",
+          "paragraph_start": 20,
+          "paragraph_end_exclusive": 21,
+          "text": "Điều 1. Sửa đổi, bổ sung một số điều của Thông tư số 05/2011/TT-BTP ngày 16 tháng 02 năm 2011 của Bộ Tư pháp hướng dẫn một số vấn đề về đăng ký, cung cấp thông tin về giao dịch bảo đảm, hợp đồng, thông báo việc kê biên tài sản thi hành án theo phương thức trực tiếp, bưu điện, fax, thư điện tử tại Trung tâm Đăng ký giao dịch, tài sản của Cục Đăng ký quốc gia giao dịch bảo đảm thuộc Bộ Tư pháp"
+        },
+        {
+          "source": "S10",
+          "paragraph_start": 166,
+          "paragraph_end_exclusive": 167,
+          "text": "Điều 2. Sửa đổi, bổ sung một số điều của Thông tư số 22/2010/TT- BTP ngày 06 tháng 12 năm 2010 của Bộ Tư pháp hướng dẫn về đăng ký, cung cấp thông tin trực tuyến giao dịch bảo đảm, hợp đồng, thông báo việc kê biên tài sản thi hành án"
+        },
+        {
+          "source": "V09",
+          "paragraph_start": 0,
+          "paragraph_end_exclusive": 4,
+          "text": "NGHỊ ĐỊNH\nQuy định chi tiết và hướng dẫn thi hành một số điều của Bộ luật Dân sự,\nLuật Sở hữu trí tuệ về quyền tác giả và quyền liên quan\n_____________________________________"
+        }
+      ],
+      "expected": [
+        "100/2006/NĐ-CP không phải hai đích TT-BTP của S.",
+        "Không ghép chỉ vì có cùng số Điều/Khoản; báo thiếu V1 phù hợp và lý do từ chối."
+      ],
+      "legal_review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AC-09",
+      "title": "Phân biệt căn cứ và đích sửa đổi",
+      "s": "S10",
+      "available_v1": [
+        "V10"
+      ],
+      "evidence": [
+        {
+          "source": "S10",
+          "paragraph_start": 13,
+          "paragraph_end_exclusive": 18,
+          "text": "Căn cứ Nghị định số 65/2005/NĐ-CP ngày 19 tháng 5 năm 2005 của Chính phủ sửa đổi, bổ sung một số điều của Nghị định số 16/2001/NĐ-CP ngày 02 tháng 5 năm 2001 của Chính phủ về tổ chức và hoạt động của Công ty cho thuê tài chính;\nCăn cứ Nghị định số 95/2008/NĐ-CP ngày 25 tháng 8 năm 2008 của Chính phủ sửa đổi, bổ sung một số điều của Nghị định số 16/2001/NĐ-CP ngày 02 tháng 5 năm 2001 của Chính phủ về tổ chức và hoạt động của Công ty cho thuê tài chính;\nCăn cứ Nghị định số 163/2006/NĐ-CP ngày 29 tháng 12 năm 2006 của Chính phủ về giao dịch bảo đảm;\nCăn cứ Nghị định số 83/2010/NĐ-CP ngày 23 tháng 7 năm 2010 của Chính phủ về đăng ký giao dịch bảo đảm;\nCăn cứ Nghị định số 11/2012/NĐ-CP ngày 22 tháng 02 năm 2012 của Chính phủ về sửa đổi, bổ sung một số điều của Nghị định số 163/2006/NĐ-CP ngày 29 tháng 12 năm 2006 của Chính phủ về giao dịch bảo đảm;"
+        },
+        {
+          "source": "S10",
+          "paragraph_start": 20,
+          "paragraph_end_exclusive": 21,
+          "text": "Điều 1. Sửa đổi, bổ sung một số điều của Thông tư số 05/2011/TT-BTP ngày 16 tháng 02 năm 2011 của Bộ Tư pháp hướng dẫn một số vấn đề về đăng ký, cung cấp thông tin về giao dịch bảo đảm, hợp đồng, thông báo việc kê biên tài sản thi hành án theo phương thức trực tiếp, bưu điện, fax, thư điện tử tại Trung tâm Đăng ký giao dịch, tài sản của Cục Đăng ký quốc gia giao dịch bảo đảm thuộc Bộ Tư pháp"
+        },
+        {
+          "source": "S10",
+          "paragraph_start": 166,
+          "paragraph_end_exclusive": 167,
+          "text": "Điều 2. Sửa đổi, bổ sung một số điều của Thông tư số 22/2010/TT- BTP ngày 06 tháng 12 năm 2010 của Bộ Tư pháp hướng dẫn về đăng ký, cung cấp thông tin trực tuyến giao dịch bảo đảm, hợp đồng, thông báo việc kê biên tài sản thi hành án"
+        }
+      ],
+      "expected": [
+        "Các nghị định trong phần Căn cứ không tự trở thành đích sửa đổi trực tiếp.",
+        "Đích sửa đổi xác định từ Điều 1,2 là 05/2011 và 22/2010 TT-BTP.",
+        "Quan hệ căn cứ nếu hiển thị phải có nhãn riêng; không coi là tác động gián tiếp đã xác nhận."
+      ],
+      "legal_review": "PENDING",
+      "execution": "NOT_RUN"
+    },
+    {
+      "id": "AC-10",
+      "title": "Hiệu lực và chuyển tiếp",
+      "s": "S10",
+      "available_v1": [
+        "V10"
+      ],
+      "evidence": [
+        {
+          "source": "S10",
+          "paragraph_start": 241,
+          "paragraph_end_exclusive": 247,
+          "text": "Điều 3. Điều khoản thi hành\n1. Thông tư này có hiệu lực từ ngày 15 tháng 4 năm 2014.\n2. Ban hành kèm theo Thông tư này biểu mẫu về Văn bản đề nghị khôi phục lại kết quả đăng ký giao dịch bảo đảm.\n3. Điều khoản chuyển tiếp\na) Các Trung tâm đăng ký có trách nhiệm tiếp nhận, giải quyết yêu cầu đăng ký, cung cấp thông tin về giao dịch bảo đảm, hợp đồng, thông báo việc kê biên tài sản thi hành án trong phạm vi địa giới hành chính theo quyết định của Bộ trưởng Bộ Tư pháp nhằm đáp ứng tốt nhất yêu cầu của các tổ chức, cá nhân và bảo đảm hiệu quả hoạt động của hệ thống đăng ký giao dịch bảo đảm.\nb) Trong trường hợp chưa được cấp mã số khách hàng thường xuyên và tài khoản đăng ký trực tuyến thì cá nhân, tổ chức thực hiện các thủ tục theo quy định tại Thông tư này."
+        }
+      ],
+      "expected": [
+        "Hiển thị mốc 15/04/2014 từ Điều 3 khoản 1 S, kèm bằng chứng.",
+        "Giữ điều khoản chuyển tiếp Điều 3 khoản 3; không chèn chúng thành nội dung sửa V1.",
+        "Không tự tuyên bố V1 đầu vào đúng phiên bản ngay trước hiệu lực S khi chưa xác minh lịch sử."
+      ],
+      "legal_review": "PENDING",
+      "execution": "NOT_RUN"
+    }
+  ]
+}

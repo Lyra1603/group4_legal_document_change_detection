@@ -1,4 +1,4 @@
-﻿"""S-only handoff, source boundaries and bounded retrieval regressions."""
+"""S-only handoff, source boundaries and bounded retrieval regressions."""
 from dataclasses import replace
 import json
 from pathlib import Path
@@ -140,13 +140,18 @@ class SharedTargetLookupTests(unittest.TestCase):
         unverified_manifest = replace(
             original,
             digest='unverified-manifest-digest',
-            date='2019-01-01',
+            date='2019-11-15',  # Same issuance date cited in S, different unverified bytes.
             origin='MANIFEST',
             version_note='Ban hanh truoc S nhung chua xac minh phien ban.',
         )
         target, = discover_targets(parsed, [unverified_manifest])['targets']
         self.assertEqual(target['status'], 'NEEDS_CONFIRMATION')
         self.assertEqual(len(target['candidates']), 1)
+
+        wrong_date = replace(unverified_manifest, date='2019-01-01')
+        target, = discover_targets(parsed, [wrong_date])['targets']
+        self.assertEqual(target['status'], 'NEEDS_V1')
+        self.assertEqual(target['candidates'], [])
 
 
 class CivilCorpusTargetLookupTests(unittest.TestCase):

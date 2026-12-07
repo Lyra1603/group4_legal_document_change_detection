@@ -119,6 +119,8 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     page.get_by_role('button', name='Nạp file mẫu', exact=False).click()
     page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
     expect(page.get_by_role('heading', name='Báo cáo đối chiếu')).to_be_visible(timeout=REQUEST_TIMEOUT_MS)
+    expect(page.get_by_role('heading', name='Báo cáo tổng hợp văn bản S')).to_be_visible()
+    expect(page.locator('#target-lookup')).to_contain_text('1/1 đích có kết quả so sánh')
     expect(page.locator('#report-items')).to_contain_text('Khoản 5 Điều 16')
     expect(page.locator('#report-items')).to_contain_text('V1 · Nội dung trước sửa đổi')
     expect(page.locator('#report-items')).to_contain_text('Phân tích ý nghĩa')
@@ -127,7 +129,8 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     expect(page.locator('#report-issues')).to_contain_text('LOCAL_BASELINE_ONLY')
     expect(page.locator('#target-lookup label.file-button')).to_have_count(0)
     page.locator('#report-items .semantic-change details').first.click()
-    page.locator('#report-items article.result-card > details').click()
+    page.locator('#report-items article.result-card > details > summary').filter(
+        has_text='bằng chứng nguồn').click()
     page.locator('#results').screenshot(path=evidence_dir / 'tuananh-s-case02-report.png')
 
     amendment_152 = Path(__file__).resolve().parents[2] / 'data/legal-dataset-study/data/lightrag/152_2024_NĐ-CP-171896.docx'
@@ -146,7 +149,7 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
     targets = page.locator('#target-lookup')
     targets.wait_for(state='visible', timeout=REQUEST_TIMEOUT_MS)
-    cards = targets.locator('.result-card')
+    cards = targets.locator('.result-card').filter(has=page.locator('h4'))
     by_number = {card.locator('h4').inner_text(): card for card in cards.all()}
     candidate, missing = by_number['43/2014/NĐ-CP'], by_number['44/2014/NĐ-CP']
     expect(candidate).to_contain_text('43/2014/NĐ-CP', timeout=REQUEST_TIMEOUT_MS)
@@ -172,6 +175,14 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     expect(candidate).to_contain_text('Đã có báo cáo', timeout=REQUEST_TIMEOUT_MS)
     expect(missing).to_contain_text('Kho chưa có V1 cho đích này. Hãy bổ sung file nếu có.',
                                     timeout=REQUEST_TIMEOUT_MS)
+    with page.expect_download() as export:
+        targets.get_by_role('button', name='Tải báo cáo cấp S (JSON)').click()
+    analysis = json.loads(export.value.path().read_text(encoding='utf-8'))
+    assert analysis['coverage']['targets_with_diff'] >= 1
+    assert analysis['coverage']['indirect_analysis'] == 'NOT_RUN'
+    assert any(item['reason'] == 'MISSING_V1' for item in analysis['unresolved_amendments'])
+    assert all(t['source_bindings']['s']['content_sha256'] == analysis['amendment_document']['content_sha256']
+               for t in analysis['targets'] if t['report'])
     return dict(nodes=nodes, edges=edges, first_paint_ms=painted_ms,
                 sample_s='case_02', verified_source='dataset:56666 · block:22',
                 multi_target_s='01_2017_NĐ-CP', retained_target='43/2014/NĐ-CP',

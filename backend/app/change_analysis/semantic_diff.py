@@ -92,9 +92,14 @@ def detect_semantic_changes(item, text_diff, *, context_complete=False,
     for ref in item['context']['references']:
         if ref['status'] != 'AVAILABLE' or not ref['evidence']:
             reasons.append('Dẫn chiếu chưa đủ căn cứ: ' + ref['reference_id'])
+    document_effect_reasons = []
     for effect in item['effect_info']:
         if effect['needs_review'] or effect['review_reason']:
-            reasons.append(effect['review_reason'] or 'Hiệu lực/chuyển tiếp cần kiểm tra.')
+            reason = effect['review_reason'] or 'Hiệu lực/chuyển tiếp cần kiểm tra.'
+            if effect.get('scope') == 'AMENDMENT_DOCUMENT':
+                document_effect_reasons.append(reason)
+            else:
+                reasons.append(reason)
     diff_valid = False
     try:
         validate_text_diff(item, text_diff)
@@ -111,6 +116,9 @@ def detect_semantic_changes(item, text_diff, *, context_complete=False,
         (context_complete and not reasons)
         or (review_is_context_only and len(reasons) == 1 and bool(item['review_reason']))
     )
+    # Unverified application dates of S remain review reasons. They do not
+    # change what is verifiable in the quoted before/after pair.
+    reasons.extend(document_effect_reasons)
     if not context_complete and not review_is_context_only:
         reasons.append('Chưa xác nhận đủ ngữ cảnh, dẫn chiếu và hiệu lực; model chưa được lựa chọn.')
     aspects, meaningful = [], None
