@@ -2,3 +2,11 @@
 data/legal-references/**/*.pdf binary
 data/legal-references/**/*.docx binary
 data/legal-references/**/*.html -text
+
+# Preserve pinned acceptance inputs and fold generated run evidence in PR diffs.
+data/acceptance/cases.json -text whitespace=cr-at-eol
+data/acceptance/run_*.py -text whitespace=cr-at-eol
+data/acceptance/official-sources/*-rendered.json -text whitespace=cr-at-eol
+data/acceptance/official-sources/*.docx binary
+data/acceptance/**/evidence/** -text linguist-generated whitespace=cr-at-eol
+data/acceptance/evidence/** -text linguist-generated whitespace=cr-at-eol

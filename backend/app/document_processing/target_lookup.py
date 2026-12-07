@@ -1,4 +1,4 @@
-﻿"""Exact-number lookup for the shared demo. The catalog is local and source-bound."""
+"""Exact-number lookup for the shared demo. The catalog is local and source-bound."""
 import csv
 from dataclasses import dataclass
 from datetime import date
@@ -7,7 +7,8 @@ from pathlib import Path
 import re
 import unicodedata
 
-from .amendment_linker import analyze_target_hint, base_document_numbers, iter_directives
+from ..pipeline import PipelineInputError
+from .amendment_linker import DOC_CODE, analyze_target_hint, base_document_numbers, iter_directives
 from .document_number import identify_document_number, normalize_document_number
 
 # The repository's previously exercised pair. These digests identify the exact
@@ -329,6 +330,147 @@ def _evaluate_target(number, instructions, matches, *, fixture, s_date, prior_am
     )
 
 
+
+# Local authorities can issue distinct documents under the same number.
+_LOCAL_AUTHORITY = re.compile(
+    r'(?P<body>ủy ban nhân dân|uỷ ban nhân dân|ubnd|hội đồng nhân dân|hđnd)\s+'
+    r'(?P<level>tỉnh|thành phố|huyện|quận|xã|phường|thị xã|thị trấn)\s+'
+    r'(?P<name>[^\W_]+(?:[ \t]+[^\W_]+){0,5})',
+    re.I,
+)
+_CITED_ISSUER = re.compile(r'^\s*,?\s*(?:của|do)\s+', re.I)
+_CITED_DATE = re.compile(
+    r'^\s*,?\s*ngày\s+(?:\d{1,2}\s+tháng\s+\d{1,2}\s+năm\s+\d{4}|\d{1,2}/\d{1,2}/\d{4})',
+    re.I,
+)
+
+
+def _local_issuer(value):
+    text = ' '.join(unicodedata.normalize('NFC', value).split())
+    text = re.split(r'\bcộng hoà\b|\bcộng hòa\b', text, maxsplit=1, flags=re.I)[0]
+    match = _LOCAL_AUTHORITY.match(text)
+    if not match:
+        return ''
+    names = []
+    for word in match['name'].split():
+        if not (word[0].isupper() or word.isdecimal()):
+            break
+        names.append(word.casefold())
+    if not names:
+        return ''
+    body = 'UBND' if match['body'].casefold() in {'ủy ban nhân dân', 'uỷ ban nhân dân', 'ubnd'} else 'HĐND'
+    return f'{body} {match["level"].casefold()} {" ".join(names)}'
+
+
+def _citation_identity(number, citations):
+    issuers, dates = set(), set()
+    for text in citations:
+        # A quotation can itself contain a document number being edited.
+        target_text = re.sub(r'“[^”]*”|"[^"]*"', ' | ', text)
+        for code in DOC_CODE.finditer(target_text):
+            if normalize_document_number(code.group()) != number:
+                continue
+            suffix = target_text[code.end():]
+            issued = _CITED_DATE.match(suffix)
+            if issued:
+                value = parse_vn_date(issued.group())
+                if value:
+                    dates.add(value)
+                suffix = suffix[issued.end():]
+            issuer_prefix = _CITED_ISSUER.match(suffix)
+            if issuer_prefix:
+                issuer = _local_issuer(suffix[issuer_prefix.end():])
+                if issuer:
+                    issuers.add(issuer)
+    return issuers, dates
+
+
+def _conflicts(value, expected):
+    return bool(value and expected and value not in expected)
+
+
+def _header_issuer(blocks):
+    previous = ''
+    for block in blocks[:12]:
+        for line in block['text'].splitlines():
+            if HEADER_STOP_LINE.match(line):
+                return ''
+            # The authority and locality can be on successive header lines.
+            segment = re.split(r'\t+|\s{3,}', line.strip(), maxsplit=1)[0]
+            issuer = _local_issuer(segment) or _local_issuer(previous + ' ' + segment)
+            if issuer:
+                return issuer
+            previous = segment
+    return ''
+
+
+def verify_comparison_base(base, amendment, catalog=None, *, expected_number=None,
+                           verified_number=None):
+    """Check identity evidence in S before diffing the selected V1."""
+    entries = None
+
+    def get_entries():
+        nonlocal entries
+        if entries is None:
+            entries = tuple(catalog() if callable(catalog) else catalog or ())
+        return entries
+
+    actual = verified_number or base_identity(base, get_entries)
+    if expected_number and actual != expected_number:
+        message = (f'File có số hiệu {actual}, đích yêu cầu {expected_number}.' if actual else
+                   f'Chưa xác minh được số hiệu của file. Hãy bổ sung bản có số hiệu {expected_number}.')
+        raise PipelineInputError('V1_IDENTITY_MISMATCH', message)
+    if not actual:
+        return actual
+
+    citations = []
+    for _, text, scope, _ in iter_directives(amendment.tree['source_blocks']):
+        numbers, _, _, used_scope = analyze_target_hint(text, scope)
+        if numbers == [actual]:
+            citations.append(scope if used_scope else text)
+    if not citations:
+        return actual
+
+    issuers, dates = _citation_identity(actual, citations)
+    if len(issuers) > 1 or len(dates) > 1:
+        raise PipelineInputError('V1_IDENTITY_AMBIGUOUS',
+                                 'Chỉ dẫn cùng số hiệu nêu khác cơ quan hoặc ngày ban hành. Cần xác định đích.')
+    is_local = bool(re.search(r'/(?:QĐ|NQ)-(?:UBND|HĐND|UB)$', actual))
+    if not (issuers or dates or is_local):
+        return actual
+
+    catalog_matches = [entry for entry in get_entries() if entry.number == actual]
+    digest = file_digest(base.document.path) if catalog_matches else None
+    matching_upload = [entry for entry in catalog_matches if entry.digest == digest]
+    blocks = base.tree['source_blocks']
+    observed = {_header_issuer(blocks), *(_local_issuer(entry.issuing_body) for entry in matching_upload)} - {''}
+    observed_dates = {parse_vn_date(extract_document_date(blocks)),
+                      *(parse_vn_date(entry.date) for entry in matching_upload)} - {None}
+    if any(_conflicts(issuer, issuers) for issuer in observed):
+        raise PipelineInputError('V1_IDENTITY_MISMATCH',
+                                 f'Cơ quan ban hành của V1 không khớp chỉ dẫn của S về {actual}.')
+    if any(_conflicts(issued, dates) for issued in observed_dates):
+        raise PipelineInputError('V1_IDENTITY_MISMATCH',
+                                 f'Ngày ban hành của V1 không khớp chỉ dẫn của S về {actual}.')
+    if issuers and not observed:
+        raise PipelineInputError('V1_IDENTITY_UNVERIFIED',
+                                 f'Chưa xác minh được cơ quan ban hành của V1 {actual}.')
+
+    known_issuers = {_local_issuer(entry.issuing_body) for entry in catalog_matches} - {''}
+    if not issuers and len(known_issuers) > 1:
+        # A date only disambiguates if it is known for the uploaded file and
+        # the remaining catalogue candidates identify a single authority.
+        applicable = [entry for entry in catalog_matches
+                      if not _conflicts(parse_vn_date(entry.date), dates)]
+        possible_issuers = {_local_issuer(entry.issuing_body) for entry in applicable}
+        if (not dates or not observed_dates or len(possible_issuers) != 1
+                or '' in possible_issuers or any(not parse_vn_date(entry.date) for entry in applicable)
+                or (observed and not observed.issubset(possible_issuers))):
+            raise PipelineInputError('V1_IDENTITY_AMBIGUOUS',
+                                     f'Có nhiều cơ quan dùng số hiệu {actual}. Chưa đủ căn cứ phân biệt đích.')
+    return actual
+
+
 def discover_targets(parsed, catalog):
     by_number = {}
     for entry in catalog:
@@ -384,17 +526,21 @@ def discover_targets(parsed, catalog):
                 if p_code not in bucket:
                     bucket.append(p_code)
 
-    targets = [
-        _evaluate_target(
-            number,
-            instructions,
-            by_number.get(number, []),
-            fixture=fixture,
-            s_date=s_date,
-            prior_amendment_numbers=prior_by_target.get(number, []),
-        )
-        for number, instructions in groups.items()
-    ]
+    targets = []
+    for number, instructions in groups.items():
+        issuers, dates = _citation_identity(
+            number, (ins.get('scope_quote', ins['quote']) for ins in instructions))
+        matches = by_number.get(number, [])
+        compatible = [
+            entry for entry in matches
+            if not _conflicts(_local_issuer(entry.issuing_body), issuers)
+            and not _conflicts(parse_vn_date(entry.date), dates)
+        ]
+        target = _evaluate_target(number, instructions, compatible, fixture=fixture,
+                                  s_date=s_date, prior_amendment_numbers=prior_by_target.get(number, []))
+        if matches and not compatible:
+            target['selection_reason'] = f'Các bản {number} trong kho có ngày hoặc cơ quan ban hành khác chỉ dẫn của S.'
+        targets.append(target)
     return dict(
         amendment_document=dict(
             filename=parsed.document.filename,

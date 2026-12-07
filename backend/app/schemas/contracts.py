@@ -1,5 +1,5 @@
 from typing import Optional, Literal
-from typing_extensions import TypedDict
+from typing_extensions import NotRequired, TypedDict
 
 class SourceBlock(TypedDict):
     source_ref: str
@@ -37,6 +37,7 @@ class ReferenceRequirement(TypedDict):
 
 
 class EffectInfo(TypedDict):
+    scope: NotRequired[Literal["AMENDMENT_DOCUMENT"]]
     text: str
     applies_to: str
     evidence: list[EvidenceRef]
