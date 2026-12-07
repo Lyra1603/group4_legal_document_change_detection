@@ -1,16 +1,26 @@
 """Read explicitly linked attached regulations without changing the shared parser."""
 import re
 from .civil_semantic_graph import extract_attributes
+from ..document_processing.document_number import normalize_document_number
 from ..document_processing.parser.legal_structure_parser import _Parser, _lines, _cut_at_annex
 
 TITLE = re.compile(r"^(QUY ĐỊNH|QUY CHẾ|ĐIỀU LỆ)$", re.I)
 LINK = re.compile(r"^\s*\(?\s*(?:Ban hành\s+)?[Kk]èm theo\b", re.I)
 PARENT_KIND = re.compile(r"^(QUYẾT ĐỊNH|NGHỊ QUYẾT|NGHỊ ĐỊNH|THÔNG TƯ(?: LIÊN (?:TỊCH|NGÀNH|BỘ))?|LUẬT|BỘ LUẬT)\s*:?$", re.I)
+LINK_DATE = re.compile(r"\s+ngày\s+(?=[0-9]+\s*(?:[/.-]|tháng\b))", re.I)
 RULE_BASIS = "REF-4231-ARTICLE-63-4"
 
 
-def compact(text):
-    return re.sub(r"\s+", "", text).upper().replace("Đ", "D")
+def link_document_number(text, kind_prefix):
+    link = LINK.match(text)
+    if link is None or (kind := kind_prefix.match(text, link.end())) is None:
+        return None
+    number = LINK_DATE.split(text[kind.end():], maxsplit=1)[0]
+    number = re.sub(r"\)\s*\.?\s*$", "", number)
+    try:
+        return normalize_document_number(number)
+    except ValueError:
+        return None
 
 
 def extract_attached_attributes(tree, document_id, parent_number):
@@ -57,13 +67,18 @@ def extract_attached_attributes(tree, document_id, parent_number):
             if found:
                 declaration=dict(source_ref=span["source_ref"],start=span["start"]+found.start(),end=span["start"]+found.end(),quote=found.group())
                 break
-        matches=[]
-        if parent_number and len(parent_kinds)==1:
-            parent_kind=next(iter(parent_kinds))
-            component["parent_type"]=parent_kind
-            kind_pattern=r"\s*".join(re.escape(c) for c in compact(parent_kind))
-            pattern=re.compile(kind_pattern+r"\s+(?:số\s*)?"+r"\s*".join(re.escape(c) for c in compact(parent_number))+r"(?![A-Z0-9/–—-])", re.I)
-            matches=[b for b in links if pattern.search(b["text"].replace("đ", "d").replace("Đ", "D"))]
+        matches = []
+        if parent_number and len(parent_kinds) == 1:
+            parent_kind = next(iter(parent_kinds))
+            component["parent_type"] = parent_kind
+            kind_pattern = r"\s+".join(re.escape(word) for word in parent_kind.split())
+            kind_prefix = re.compile(rf"\s+{kind_pattern}\s+(?:số\b\s*[:：]?\s*)?", re.I)
+            try:
+                expected_number = normalize_document_number(parent_number)
+            except ValueError:
+                pass
+            else:
+                matches = [b for b in links if link_document_number(b["text"], kind_prefix) == expected_number]
         if not declaration or len(matches)!=1:
             component["reason"]="PARENT_DECLARATION_TYPE_OR_IDENTITY_UNVERIFIED"
             components.append(component);continue

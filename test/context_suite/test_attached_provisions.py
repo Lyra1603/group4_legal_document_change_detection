@@ -44,13 +44,30 @@ class AttachedProvisionTests(unittest.TestCase):
             self.assertEqual(parts[0]["status"],"NEEDS_REVIEW")
 
     def test_parent_number_prefix_is_not_an_exact_match(self):
-        for suffix in ("-ABC", "/ABC", "–ABC"):
-            rows, parts = extract_attached_attributes(
-                self.parse(self.lines("5/2006/QĐ-UBND" + suffix)),
-                "dataset:test", "5/2006/QĐ-UBND",
-            )
-            self.assertEqual(rows, [])
-            self.assertEqual(parts[0]["status"], "NEEDS_REVIEW")
+        for separator in ("-", "/", "–"):
+            for before, after in (("", ""), (" ", ""), ("", " "), (" ", " ")):
+                suffix = f"{before}{separator}{after}ABC"
+                with self.subTest(suffix=suffix):
+                    rows, parts = extract_attached_attributes(
+                        self.parse(self.lines("5/2006/QĐ-UBND" + suffix)),
+                        "dataset:test", "5/2006/QĐ-UBND",
+                    )
+                    self.assertEqual((parts[0]["status"], len(rows)), ("NEEDS_REVIEW", 0))
+
+    def test_complete_suffixed_number_can_match_its_own_parent(self):
+        rows, parts = extract_attached_attributes(
+            self.parse(self.lines("5 /2006/QĐ-UBND – ABC")),
+            "dataset:test", "5/2006/QĐ-UBND-ABC",
+        )
+        self.assertEqual((parts[0]["status"], len(rows)), ("SOURCE_LINKED", 1))
+
+    def test_unverified_number_does_not_export_attributes(self):
+        for number in ("5/2006/QĐ-UBND /", "5/2006/QĐ-UBND bản sao"):
+            with self.subTest(number=number):
+                rows, parts = extract_attached_attributes(
+                    self.parse(self.lines(number)), "dataset:test", "5/2006/QĐ-UBND",
+                )
+                self.assertEqual((parts[0]["status"], len(rows)), ("NEEDS_REVIEW", 0))
 
     def test_same_number_with_different_document_kind_is_not_joined(self):
         lines=self.lines("91/2015/QH13")
