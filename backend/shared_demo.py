@@ -84,8 +84,8 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
 
     app = FastAPI(title='pocs Shared Context Demo', lifespan=lifespan)
     app.state.context_service = service
-    app.state.analysis_runner = lambda parsed, comparison_id, deadline: service.compare(
-        parsed, comparison_id, deadline, catalog=lambda: catalog().values())
+    app.state.analysis_runner = lambda parsed, comparison_id, deadline, **kwargs: service.compare(
+        parsed, comparison_id, deadline, **({"catalog": lambda: catalog().values()} | kwargs))
     # Reuse upload/validation and sample/static routes. Shared health/config/index
     # are explicit overrides; the old local-rules demo remains unchanged.
     app.router.routes.extend(r for r in demo.app.router.routes
@@ -141,7 +141,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
                 catalog_revision, catalog_entries = current, entries
             return catalog_entries
 
-    add_analysis_routes(app, catalog, _inspect_upload)
+    add_analysis_routes(app, catalog, _inspect_upload, service.context)
 
     @app.post('/api/demo/targets')
     def targets(doc_s: Annotated[UploadFile, File()]):

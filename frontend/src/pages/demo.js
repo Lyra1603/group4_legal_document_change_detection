@@ -393,6 +393,30 @@ function renderTargets() {
     if (target.error) card.append(node('p',target.error.message || target.error,'report-issue error'));
     sourceInstructions(card,target.instructions);
     if (target.report) card.append(selectTargetAction('Xem báo cáo đích này',()=>showReport(target.report,{withContext:!scoped})));
+    if (target.report) {
+      const retrieval = target.retrieval;
+      const section = node('details',undefined,'target-context');
+      section.append(node('summary','Ngữ cảnh và đoạn nguồn của đích này'));
+      if (!retrieval?.retrieval_attempted) {
+        section.append(node('p','Chưa truy xuất được ngữ cảnh. Báo cáo trước–sau vẫn có thể xem.'));
+      } else {
+        section.append(node('p','Trạng thái truy xuất: ' + retrieval.state));
+        if (!retrieval.items.some(item => item.evidence?.length)) {
+          section.append(node('p','Chưa có đoạn nguồn truy xuất đã xác minh.'));
+        }
+        if (retrieval.issues?.length) section.append(node('p',retrieval.issues.join(' · '),'review-reason'));
+        for (const item of retrieval.items) {
+          section.append(node('h5',item.amendment_id),node('p',item.general_context || ''));
+          for (const evidence of item.evidence || []) {
+            const source = node('details');
+            source.append(node('summary',evidence.document_id + ' · ' + evidence.source_refs.join(', ')),
+              node('blockquote',evidence.quote));
+            section.append(source);
+          }
+        }
+      }
+      card.append(section);
+    }
     for (const candidate of target.candidates) {
       const row = node('div',null,'report-issue');
       row.append(node('strong',candidate.filename),

@@ -8,7 +8,6 @@ from uuid import uuid4
 
 from fastapi import File, Form, HTTPException, Response, UploadFile
 
-from .app.demo_runner import run_demo_analysis
 from .app.document_processing.effect_extractor import extract_effect_info
 from .app.document_processing.target_lookup import discover_targets, file_digest
 from .app.pipeline import PipelineInputError, run_comparison
@@ -16,7 +15,7 @@ from .app.s_analysis import Analysis, AnalysisStore, snapshot_id, source_binding
 from .main import DEADLINE_SECONDS, MAX_REFERENCE_FILES, _comparison_lock, _save_upload
 
 
-def add_analysis_routes(app, catalog, inspect_upload):
+def add_analysis_routes(app, catalog, inspect_upload, get_context=None):
     store = AnalysisStore()
 
     @app.post('/api/demo/analyses')
@@ -53,7 +52,7 @@ def add_analysis_routes(app, catalog, inspect_upload):
                 target = analysis.target(target_id)
                 try:
                     report, bindings, selection = compare_target(
-                        analysis, target, doc_v1, doc_s, references, candidate_id, catalog)
+                        analysis, target, doc_v1, doc_s, references, candidate_id, catalog, app.state.analysis_runner)
                     if report['errors']:
                         problem = report['errors'][0]
                         analysis.attempt_errors[target_id] = {'code': problem['code'], 'message': problem['message']}
@@ -63,7 +62,8 @@ def add_analysis_routes(app, catalog, inspect_upload):
                             'message': 'Lần đối chiếu mới chưa có kết quả dùng được. Báo cáo trước vẫn được giữ.',
                         }
                     else:
-                        analysis.save_comparison(target_id, report, bindings, selection)
+                        analysis.save_comparison(target_id, report, bindings, selection,
+                                                 get_context(report["comparison_id"]) if get_context else None)
                 except PipelineInputError as exc:
                     analysis.attempt_errors[target_id] = {'code': exc.code, 'message': str(exc)}
                 except HTTPException as exc:
@@ -74,7 +74,7 @@ def add_analysis_routes(app, catalog, inspect_upload):
                 upload.file.close()
 
 
-def compare_target(analysis, target, base, amendment, references, candidate_id, catalog):
+def compare_target(analysis, target, base, amendment, references, candidate_id, catalog, runner):
     if len(references) > MAX_REFERENCE_FILES:
         raise PipelineInputError('TOO_MANY_REFERENCES', 'Quá số file tham chiếu cho phép.')
     if not _comparison_lock.acquire(blocking=False):
@@ -113,8 +113,8 @@ def compare_target(analysis, target, base, amendment, references, candidate_id, 
                                                  'Danh mục V1 đã đổi. Hãy tìm lại văn bản gốc từ S.')
                     return entries
 
-                return run_demo_analysis(parsed, comparison_id, inner_deadline,
-                                         base_catalog=identity_catalog, expected_base_number=expected)
+                return runner(parsed, comparison_id, inner_deadline,
+                                         catalog=identity_catalog, expected_base_number=expected)
 
             report = run_comparison(documents, str(uuid4()), deadline=deadline, analysis_runner=analyze)
             bindings = {doc.document_id: source_binding(doc, digests[doc.document_id],

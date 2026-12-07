@@ -132,3 +132,31 @@ class SAnalysisTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class SAnalysisContextTests(unittest.TestCase):
+    def test_selected_target_uses_shared_retrieval_service(self):
+        from backend.app.context.shared_service import SharedContextService
+        from test.context_suite.test_shared_demo import DoubleOwnedServer, SETTINGS
+        from test.demo_suite.test_web_demo import base_docx, amendment_docx
+        base = docx("Số: 01/2020/NĐ-CP", "Điều 2. Thời hạn", "Phải báo cáo trong 30 ngày.")
+        amendment = amendment_docx("Thay cụm từ “30 ngày” bằng “15 ngày” tại Điều 2 của văn bản số 01/2020/NĐ-CP.")
+        for enabled in (False, True):
+            with self.subTest(enabled=enabled), TemporaryDirectory() as directory:
+                service = SharedContextService(ROOT, directory, SETTINGS if enabled else {},
+                    **({"server_factory": DoubleOwnedServer} if enabled else {}))
+                with patch("backend.shared_demo.load_catalog", return_value=[]), TestClient(create_app(service=service)) as client:
+                    report = client.post("/api/demo/analyses", files={"doc_s":("s.docx",amendment)}).json()
+                    target = report["targets"][0]["target_id"]
+                    response = client.post("/api/demo/analyses/"+report["analysis_id"]+"/targets/"+quote(target,safe=""),
+                        files={"doc_s":("s.docx",amendment),"doc_v1":("v1.docx",base)})
+                    self.assertEqual(response.status_code,200,response.text)
+                    result=response.json()
+                    selected=result["targets"][0]
+                    self.assertIsNotNone(selected["report"])
+                    if enabled:
+                        self.assertTrue(selected["retrieval"]["items"])
+                        self.assertNotEqual(result["coverage"]["retrieval"],"NOT_RUN")
+                        self.assertTrue(any(item["evidence"] for item in selected["retrieval"]["items"]))
+                    else:
+                        self.assertEqual(result["coverage"]["retrieval"],"NOT_RUN")
+                    self.assertTrue(any(item["text_diff"] for item in selected["report"]["results"]))

@@ -120,7 +120,9 @@ class Analysis:
                                     'FAILED' if not analyzed else
                                     'PARTIAL' if unresolved or errors or any(
                                         t['status'] != 'SUCCESS' for t in targets) else 'COMPLETE'),
-                'retrieval': 'NOT_RUN', 'indirect_analysis': 'NOT_RUN',
+                'retrieval': ('NOT_RUN' if not any(t.get('retrieval', {}).get('retrieval_attempted') for t in targets)
+                              else 'COMPLETE' if targets and all(t.get('retrieval', {}).get('state') == 'READY' for t in targets)
+                              else 'PARTIAL'), 'indirect_analysis': 'NOT_RUN',
             },
             'targets': targets, 'unresolved_amendments': unresolved,
             'effect_info': self.effects,
@@ -133,7 +135,7 @@ class Analysis:
             'errors': errors,
         }
 
-    def save_comparison(self, target_id, report, bindings, selection):
+    def save_comparison(self, target_id, report, bindings, selection, retrieval=None):
         validate_report(report)
         identities = [report['base_document'], report['amendment_document'],
                       *report['reference_documents']]
@@ -145,6 +147,7 @@ class Analysis:
         self.comparisons[target_id] = {
             'report': report, 'source_bindings': bindings,
             'selection': selection, 'version_id': bindings['v1']['version_id'],
+            'retrieval': retrieval or {'state': 'NOT_RUN', 'items': [], 'issues': []},
         }
         self.attempt_errors.pop(target_id, None)
 
