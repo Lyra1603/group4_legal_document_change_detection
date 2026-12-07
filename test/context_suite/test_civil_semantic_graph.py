@@ -24,6 +24,23 @@ class CivilSemanticGraphTests(unittest.TestCase):
         self.assertTrue(all(v['status']=='NOT_FOUND' for v in row['values'].values()))
         self.assertEqual(row['semantic_labels'][0]['code'], 'PROHIBITION')
 
+    def test_extended_civil_vocabulary_keeps_source_offsets(self):
+        cases = [
+            ("Người thừa kế có quyền phân chia di sản.", "Người thừa kế", "di sản", "phân chia di sản"),
+            ("Bên thuê phải thực hiện hợp đồng thuê.", "Bên thuê", "hợp đồng thuê", "thực hiện hợp đồng"),
+            ("Người tiêu dùng có quyền yêu cầu bồi thường thiệt hại.", "Người tiêu dùng", None, "bồi thường thiệt hại"),
+        ]
+        for text, actor, obj, activity in cases:
+            with self.subTest(text=text):
+                attrs = extract_block(text, 9)
+                self.assertEqual(attrs["actor"]["value"], actor)
+                self.assertEqual(attrs["activity"]["value"], activity)
+                if obj: self.assertEqual(attrs["object"]["value"], obj)
+                for value in attrs.values():
+                    if value["status"] == "FOUND":
+                        self.assertEqual(text[value["start"]-9:value["end"]-9], value["value"])
+        self.assertEqual(extract_block("Người thừa kế không có quyền chuyển nhượng.")["right_or_duty"]["status"], "NOT_FOUND")
+
     def test_source_spans_and_absent_fields(self):
         text = "Người yêu cầu phải nộp hồ sơ nếu có thay đổi, trừ trường hợp luật có quy định khác."
         attrs = extract_block(text)
@@ -73,6 +90,39 @@ class CivilSemanticGraphTests(unittest.TestCase):
 
 
 class CivilSemanticCliTests(unittest.TestCase):
+    def test_long_path_is_scanned_and_unstructured_candidates_stay_review_only(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from docx import Document
+        import json
+        from backend.civil_semantic_cli import run, filesystem_path
+        with TemporaryDirectory() as temp:
+            corpus = filesystem_path(Path(temp) / ("a" * 90) / ("b" * 90) / ("c" * 90))
+            corpus.mkdir(parents=True)
+            document = Document()
+            text = "Người thừa kế có quyền phân chia di sản."
+            document.add_paragraph(text)
+            document.save(str(corpus / "review.docx"))
+            output = Path(temp) / "result"
+            catalog = Path(temp) / "catalog.csv"
+            catalog.write_text("id,so_ky_hieu,download_status,download_path\n123,1/2025/NĐ-CP,success,review.docx\n", encoding="utf-8")
+            stats, _ = run(corpus, catalog, output)
+            self.assertEqual(stats["metadata_status_counts"], {"MATCHED": 1})
+            self.assertEqual(stats["files"], 1)
+            self.assertEqual(stats["files_passed"], 0)
+            self.assertEqual(stats["edges"], 0)
+            candidates = json.loads((output / "review-candidates.json").read_text(encoding="utf-8"))
+            self.assertEqual(candidates[0]["status"], "NEEDS_REVIEW")
+            self.assertEqual(candidates[0]["region"], "BEFORE_BODY")
+            for candidate in candidates:
+                for value in candidate["values"].values():
+                    self.assertEqual(text[value["start"]:value["end"]], value["value"])
+            (corpus / "review.docx").unlink()
+            corpus.rmdir()
+            corpus.parent.rmdir()
+            corpus.parent.parent.rmdir()
+
+
     def test_web_rg04_uses_both_real_nodes_and_keeps_direct_edges_during_review(self):
         import json
         from pathlib import Path
@@ -171,7 +221,7 @@ class CivilSemanticCliTests(unittest.TestCase):
         self.assertEqual(nodes["unknown.docx"]["relation_reason"], "DOCUMENT_NUMBER_UNRESOLVED")
         self.assertEqual(relations["corpus_snapshot_sha256"], stats["corpus_snapshot_sha256"])
 
-    def test_pinned_pocs_cases_reopen_both_endpoints(self):
+    def test_pinned_HCI_cases_reopen_both_endpoints(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory
 

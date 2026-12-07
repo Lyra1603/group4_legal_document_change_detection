@@ -1,0 +1,4 @@
+# Preserve legal reference originals and their recorded checksums.
+data/legal-references/**/*.pdf binary
+data/legal-references/**/*.docx binary
+data/legal-references/**/*.html -text

@@ -9,13 +9,18 @@ ACTORS = (
     r"bên (?:bảo đảm|thế chấp|cầm cố)|chủ đầu tư|người thứ ba|người phải thi hành án|"
     r"tổ chức, cá nhân|cá nhân, pháp nhân|chủ sở hữu|người sử dụng đất|"
     r"ủy ban nhân dân(?: cấp (?:tỉnh|huyện|xã))?|hội đồng nhân dân|tòa án(?: nhân dân)?|"
-    r"cơ quan thi hành án dân sự|người được thi hành án|người có quyền lợi, nghĩa vụ liên quan"
+    r"cơ quan thi hành án dân sự|người được thi hành án|người có quyền lợi, nghĩa vụ liên quan|"
+    r"người lao động|người sử dụng lao động|người tiêu dùng|bên mua|bên bán|"
+    r"bên thuê|bên cho thuê|người thừa kế|người để lại di sản|người đại diện|"
+    r"hộ gia đình|doanh nghiệp|hợp tác xã"
 )
 OBJECTS = (
     r"quyền sử dụng đất|tài sản gắn liền với đất(?: hình thành trong tương lai)?|"
     r"hợp đồng (?:bảo đảm|thế chấp)|biện pháp bảo đảm|tài sản (?:bảo đảm|thế chấp|ký quỹ)|"
     r"hồ sơ(?: đăng ký)?|phiếu yêu cầu(?: đăng ký)?|quyền tài sản|"
-    r"nghĩa vụ được bảo đảm|tàu bay|tàu biển|động sản|bất động sản"
+    r"nghĩa vụ được bảo đảm|tàu bay|tàu biển|động sản|bất động sản|"
+    r"di sản|nhà ở|hợp đồng mua bán|hợp đồng thuê|hợp đồng lao động|"
+    r"quyền sở hữu|quyền tác giả|quyền sở hữu công nghiệp|tiền bồi thường"
 )
 PATTERNS = {
     "actor": rf"(?:{ACTORS})\b",
@@ -23,7 +28,9 @@ PATTERNS = {
     "activity": (
         r"(?:đăng ký (?:thay đổi|thế chấp|biện pháp bảo đảm)|xóa đăng ký|hủy đăng ký|"
         r"nộp hồ sơ|xử lý tài sản bảo đảm|gửi vào tài khoản phong tỏa|"
-        r"cập nhật nội dung đăng ký|giao tài sản|cung cấp thông tin|nắm giữ tài sản bảo đảm)\b"
+        r"cập nhật nội dung đăng ký|giao tài sản|cung cấp thông tin|nắm giữ tài sản bảo đảm|"
+        r"chuyển nhượng|bồi thường thiệt hại|giao kết hợp đồng|thực hiện hợp đồng|"
+        r"chấm dứt hợp đồng|phân chia di sản|khai nhận di sản|đăng ký quyền sở hữu)\b"
     ),
     "modality": r"(?:không được|phải|được quyền|có quyền|có nghĩa vụ|có trách nhiệm)\b",
     "right_or_duty": (

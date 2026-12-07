@@ -5,18 +5,43 @@ from collections import Counter, defaultdict
 import csv
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 from unicodedata import normalize
 from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
 
-from .app.context.civil_semantic_graph import extract_attributes, relate, verify_change
+from .app.context.civil_semantic_graph import extract_attributes, extract_block, relate, verify_change
+from .app.context.numbered_provisions import extract_numbered_attributes
+from .app.context.attached_provisions import extract_attached_attributes
 from .app.document_processing.document_number import normalize_document_number
 from .app.document_processing.parser.legal_structure_parser import parse_docx
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data/legal-dataset-study/data"
 DEFAULT_FIXTURE = ROOT / Path("data/semantic-relation-cases/sources.json")
+
+
+def filesystem_path(path):
+    """Use extended Windows paths for IO and consistent catalog identity."""
+    path = Path(path).resolve()
+    value = str(path)
+    if os.name == "nt" and not value.startswith("\\\\?\\"):
+        value = "\\\\?\\UNC\\" + value[2:] if value.startswith("\\\\") else "\\\\?\\" + value
+    return Path(value)
+
+
+def review_candidates(tree):
+    """Keep excluded source wording for review without treating it as an active rule."""
+    result = []
+    blocks = {b["source_ref"]: b for b in tree["source_blocks"]}
+    for segment in tree.get("outside", []):
+        block = blocks[segment["source_ref"]]
+        text = block["text"][segment["start"]:segment["end"]]
+        values = {k:v for k,v in extract_block(text, segment["start"]).items() if v["status"] == "FOUND"}
+        if values:
+            result.append(dict(source_ref=segment["source_ref"], start=segment["start"], end=segment["end"], quote=text, region=segment["region"], block_kind=block["kind"], values=values, status="NEEDS_REVIEW", reason="OUTSIDE_PARSED_BODY"))
+    return result
 
 
 def write_json(path, payload):
@@ -43,7 +68,7 @@ def read_catalog(path, corpus):
                 numbers[number].add(row["id"])
             if row.get("download_status") == "success" and row.get("download_path"):
                 relative = Path(row["download_path"])
-                candidates = [(ROOT / relative).resolve(), (corpus / relative).resolve()]
+                candidates = [filesystem_path(ROOT / relative), filesystem_path(corpus / relative)]
                 files = {p for p in candidates if p.is_relative_to(corpus) and p.is_file()}
                 if len(files) != 1:
                     continue
@@ -74,6 +99,18 @@ def scan(path, display_path, metadata):
         node["version_sha256"] = digest
         tree = parse_docx(path, doc_id)
         attrs = list(extract_attributes(tree, doc_id, node["number"]))
+        fallback = list(extract_numbered_attributes(tree, doc_id))
+        attrs.extend(fallback)
+        attached, components = extract_attached_attributes(tree, doc_id, node["number"])
+        attrs.extend(attached)
+        node["attachment_components"] = components
+        node["attached_attribute_records"] = len(attached)
+        node["attribute_scopes"] = sorted({r.get("extraction_scope", "ARTICLES") for r in attrs})
+        covered = {(r["source_ref"], r["start"], r["end"]) for r in fallback + attached}
+        candidates = [r for r in review_candidates(tree) if (r["source_ref"], r["start"], r["end"]) not in covered]
+        node["review_candidates"] = candidates
+        node["review_candidate_count"] = len(candidates)
+        node["attribute_structure"] = "SOURCE_BODY" if fallback else "ARTICLES" if tree["articles"] else "UNSUPPORTED"
         has_attribute = any(value["status"] == "FOUND" for attr in attrs for value in attr["values"].values())
         node.update(
             status="EXTRACTED" if has_attribute else "NO_GROUNDED_ATTRIBUTES",
@@ -138,7 +175,7 @@ def validate_cases(decisions, fixture, corpus):
 
 
 def run(corpus, catalog_path, output, case_sources=None):
-    corpus = corpus.resolve()
+    corpus = filesystem_path(corpus)
     if not corpus.is_dir():
         raise ValueError(f"Không tìm thấy thư mục DOCX: {corpus}")
     paths = sorted(
@@ -162,6 +199,7 @@ def run(corpus, catalog_path, output, case_sources=None):
         paths = sorted(expected)
     output.mkdir(parents=True, exist_ok=False)
     statuses, field_counts = Counter(), Counter()
+    review_records = []
     nodes, role_docs = [], []
     snapshot = sha256()
 
@@ -171,6 +209,7 @@ def run(corpus, catalog_path, output, case_sources=None):
             node, attrs = scan(path, relative, catalog.get(path.resolve(), []))
             if node["number"] in ambiguous_numbers:
                 node["identity_review"] = "AMBIGUOUS_CATALOG_IDENTITY"
+            review_records.extend(dict(document_id=node["document_id"], path=relative, version_sha256=node["version_sha256"], **candidate) for candidate in node.pop("review_candidates", []))
             nodes.append(node)
             snapshot.update(json.dumps([relative, node["version_sha256"]]).encode())
             statuses[node["status"]] += 1
@@ -207,12 +246,19 @@ def run(corpus, catalog_path, output, case_sources=None):
         "status_counts": dict(statuses),
         "failure_reasons": dict(Counter(n["reason"] for n in nodes if "reason" in n)),
         "parser_status_counts": dict(Counter(n["parser_status"] for n in nodes if "parser_status" in n)),
+        "attribute_structure_counts": dict(Counter(n.get("attribute_structure", "READ_ERROR") for n in nodes)),
+        "files_with_attached_attributes": sum(n.get("attached_attribute_records", 0) > 0 for n in nodes),
+        "attached_attribute_records": sum(n.get("attached_attribute_records", 0) for n in nodes),
+        "attachment_status_counts": dict(Counter(c["status"] for n in nodes for c in n.get("attachment_components", []))),
         "metadata_status_counts": dict(Counter(n["metadata_status"] for n in nodes)),
         "corpus_attribute_records": sum(n["attributes_count"] for n in nodes),
         "field_counts": dict(sorted(field_counts.items())),
         "edges": len(edges), "other_decisions": dict(Counter(edge["status"] for edge in other)),
         "file_relation_counts": dict(Counter(n["relation_status"] for n in nodes)),
     }
+    write_json(output / "review-candidates.json", review_records)
+    stats["review_candidate_records"] = len(review_records)
+    stats["files_with_review_candidates"] = sum(n.get("review_candidate_count", 0) > 0 for n in nodes)
     write_json(output / "nodes.json", nodes)
     write_json(output / "relations.json", {**output_metadata, "edges": edges, "other_decisions": other})
     write_json(output / "statistics.json", stats)
