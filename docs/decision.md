@@ -1,10 +1,21 @@
 # DECISION — Quyết định triển khai và hợp đồng module
 
+**Đối chiếu triển khai ngày 07/12/2026.** Main `41a670e` đã có demo S nhiều đích, các mẫu ADD/REPEAL và ngữ cảnh LightRAG theo từng đích. Xem [trạng thái hiện tại](common-baseline.md) và [hợp đồng demo cấp S](s-analysis-demo.md). Các phân công, quyết định và kết quả mang ngày/commit tháng 11 bên dưới được đọc theo mốc lịch sử. Nghiệm thu phiên bản pháp lý, LLM và tác động gián tiếp tiếp tục theo BRD/SRS.
+
 Tài liệu ghi các quyết định đã chốt và phạm vi áp dụng của chúng. Quy ước chạy thử được ghi ngay tại mục liên quan. Sau phiên 1, nhóm cập nhật những quyết định mới dựa trên báo cáo chạy thật. [Workflow](workflow.md) quy định cách đề xuất, review và ghi nhận thay đổi.
 
 **Đồng bộ ngày 12/11/2026:** Dùng bản Dũng `6dbda8d` làm nền và các quyết định Đức Anh đã xác nhận dưới đây. [Nền chung](common-baseline.md) tách rõ thiết kế mục tiêu, code tại `c192f43`, fixture giả định và kiểm thử thật. Không đổi schema hoặc thuật toán trong đợt đồng bộ tài liệu này.
 
 **Cập nhật phân công ngày 13/11/2026:** Đức Anh duyệt thay đổi từ `bachdung/docs` tại `ad4c272c7f5426bbc9c5891112c8e6cfe4f6f4b0`. Semantic Diff/Scorer chuyển sang Dũng + Đức Anh + Ngọc Anh; Tuấn Anh phụ trách UI/lỗi trả về. Giữ nguyên các quyết định schema, null/PARTIAL, HTTP và phạm vi demo đã chốt. Người làm chính và reviewer từng phần trong nhóm ba người còn cần xác nhận.
+
+## Quyết định thực thi được xác định qua main ngày 07/12/2026
+
+- Demo cấp S dùng ba điểm gọi POST /api/demo/analyses, GET /api/demo/analyses/{analysis_id} và POST /api/demo/analyses/{analysis_id}/targets/{target_id}. ComparisonReport tiếp tục là hợp đồng từng đích.
+- ID chỉ dẫn cấp S dựa trên vị trí nguồn; kết quả cục bộ được định danh bằng target_id và amendment_id. Binding giữ hash S, V1 và snapshot danh mục để kiểm tra khi gửi lại.
+- API cấp S và /api/compare dùng chung dịch vụ đối chiếu. Ngữ cảnh retrieval được lưu vào từng đích; cấu hình thiếu giữ kết quả cục bộ và thông báo truy xuất.
+- CLI nhập kho có manifest và cơ chế chạy tiếp. Báo cáo demo cấp S lưu trong bộ nhớ một worker; lựa chọn lưu bền của sản phẩm còn mở.
+- Chọn hoặc upload đúng file giữ historical_version_verified=false. Trích hiệu lực/chuyển tiếp cung cấp bằng chứng để rà soát.
+- Các công nghệ model/rubric và cơ chế tìm–kiểm chứng B tiếp tục cần quyết định. Màu nút hoặc độ phủ thuộc tính chưa xác nhận đúng phiên bản và tác động.
 
 ## Bổ sung nghiệp vụ hai loại quan hệ — 27/11/2026
 

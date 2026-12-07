@@ -1,5 +1,27 @@
 # Nền DOCX chung — trạng thái và bàn giao
 
+## Trạng thái triển khai ngày 07/12/2026
+
+Đối chiếu main `41a670e` sau PR #29, #30 và #31. Luồng demo dùng chung chạy bằng `backend.shared_demo:app`. Người dùng nộp S, nhận danh sách đích, chọn ứng viên hoặc bổ sung V1 cho từng đích và tải báo cáo cấp S. `/api/compare` tiếp tục trả ComparisonReport cho một cặp.
+
+| Thành phần | Hiện có và phạm vi đã kiểm tra | Phần tiếp tục hoàn thiện |
+| --- | --- | --- |
+| Kho và nguồn | Kho main có 3.682 DOCX; CSV có 3.677 success và 416 failed. Có ID trong tên tệp, kiểm tra nguồn và báo cáo chất lượng. | Duyệt phạm vi dân sự, độ đầy đủ nguồn và lịch sử phiên bản; số liệu độ phủ thuộc tính trong báo cáo riêng dùng snapshot 3.694 tệp. |
+| Nhận đích từ S | Tra số hiệu, metadata, ứng viên và kiểm tra V1 đã chọn hoặc upload. | Xác minh V1 ngay trước S theo chuỗi sửa đổi và hiệu lực. |
+| Đối chiếu trực tiếp | Mẫu thay toàn điều, thêm/bãi bỏ, thao tác hỗn hợp và thay cụm từ có nguồn; Text Diff theo từng mục. | Các dạng ngoài mẫu, xung đột chỉ dẫn, thứ tự áp dụng và phiên bản trung gian. |
+| Điều phối cấp S | analysis_id, snapshot danh mục, hash S/V1, kết quả và lỗi theo đích, chỉ dẫn chưa xử lý, JSON tổng hợp. | Validator đầy đủ theo SRS §1.8, lưu phiên bền và kiểm chứng lịch sử V1. |
+| Ngữ cảnh LightRAG | API cấp S dùng dịch vụ của /api/compare; lưu và mở ngữ cảnh, đoạn nguồn theo từng đích. Có CLI nhập kho theo lô và dùng lại chỉ mục trên web. | Luồng so sánh giới hạn ở các khối bằng chứng được chọn và tài liệu tham chiếu nộp thêm. Truy xuất phục vụ tìm B cần tích hợp riêng. |
+| Thuộc tính và đồ thị | Thuộc tính có span nguồn, hỗ trợ thêm thân không có Điều và phần kèm theo; quan hệ văn bản và pilot quan hệ ngữ nghĩa. | Tích hợp ranh giới phần kèm theo vào đối chiếu trực tiếp; mở rộng và đánh giá cạnh ngữ nghĩa. |
+| Semantic/Scorer | Quy tắc cục bộ giữ bằng chứng và null/review khi thiếu căn cứ. | LLM và rubric dân sự được duyệt, bộ nhãn đánh giá độc lập. |
+| Hiệu lực/chuyển tiếp | Trích và hiển thị một số mẫu có nguồn trong S. | Tính phạm vi áp dụng theo thời điểm, đối tượng và ngoại lệ. |
+| Tác động gián tiếp | Có pilot/ca quan hệ riêng. Báo cáo cấp S ghi indirect_analysis=NOT_RUN và indirect_impacts=null. | Tìm B, kiểm chứng cơ chế tác động từ trước–sau, tổng hợp bằng chứng vào báo cáo cấp S. |
+
+Báo cáo demo được giữ trong bộ nhớ tối đa tám lượt với thời gian không hoạt động 30 phút; ngữ cảnh được sao vào kết quả của từng đích. Ca web bật truy xuất ở PR #31 dùng LightRAG giả lập qua HTTP; ca tắt dùng cấu hình rỗng. Kiểm chứng provider thật của điểm nối cấp S còn cần thực hiện. Kết quả CI và các ca mẫu xác nhận phạm vi triển khai đã thử, còn yêu cầu nghiệm thu pháp lý và đánh giá toàn kho tiếp tục theo SRS.
+
+Các mục nghiệp vụ mục tiêu của BRD/SRS tiếp tục áp dụng, gồm lựa chọn phiên bản có căn cứ, hai loại quan hệ độc lập, tác động gián tiếp và báo cáo một phần. Các ghi chú tháng 11 bên dưới giữ ý nghĩa lịch sử khi mô tả nền tại commit tương ứng. [Luồng API cấp S](s-analysis-demo.md) · [Nạp kho](corpus-ingest.md) · [Thuộc tính](attribute-coverage-review.md)
+
+## Các mốc triển khai trước ngày 07/12/2026
+
 ## Hiện trạng ngày 20/11/2026 sau PR #7
 
 Mốc main: `95e1d79f42e682fba361ecf36fc45321f52a2d9d`. Phần căn cứ và kết quả 12/11 phía dưới là lịch sử, không dùng làm trạng thái mới nhất. BRD/SRS kế thừa từ PR #9 (`e745237`) và Architecture mới mô tả hệ thống mục tiêu chỉ S trong kho dân sự, chưa phải demo đã có.

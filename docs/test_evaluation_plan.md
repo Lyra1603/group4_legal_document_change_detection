@@ -1,5 +1,7 @@
 # Kế hoạch kiểm thử và đánh giá
 
+**Đối chiếu triển khai ngày 07/12/2026.** Main `41a670e` đã có demo S nhiều đích, các mẫu ADD/REPEAL và ngữ cảnh LightRAG theo từng đích. Xem [trạng thái hiện tại](common-baseline.md) và [hợp đồng demo cấp S](s-analysis-demo.md). Các phân công, quyết định và kết quả mang ngày/commit tháng 11 bên dưới được đọc theo mốc lịch sử. Nghiệm thu phiên bản pháp lý, LLM và tác động gián tiếp tiếp tục theo BRD/SRS.
+
 **Dự án:** Legal Document Change Detection — POCS, Nhóm 4
 **Phiên bản:** 0.3 — Bổ sung kiểm chứng hai loại quan hệ ngày 27/11/2026
 **Ngày tạo:** 08/11/2026

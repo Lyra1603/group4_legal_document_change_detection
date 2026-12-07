@@ -16,22 +16,10 @@ Một S có thể sửa nhiều văn bản. Kết quả gồm từng đích, tr�
 
 B liên quan đến V1 chưa chứng minh B bị ảnh hưởng. Phải chỉ ra quy định B sử dụng phần nào của V1 và phần thay đổi làm cách hiểu hoặc áp dụng B khác đi thế nào. Không tự kết luận B bị sửa hoặc hết hiệu lực. Không tìm thấy ứng viên cũng không chứng minh không có tác động ngoài phạm vi đã rà soát.
 
-### Code đã có và phần chưa triển khai
+### Code đã có và phần tiếp tục hoàn thiện
 
-Mốc code đối chiếu là main sau PR #7, commit `95e1d79f42e682fba361ecf36fc45321f52a2d9d`. BRD/SRS của PR #9 tại `e745237` được kế thừa trong lần cập nhật tài liệu này. Không lấy code trên nhánh thử nghiệm riêng làm khả năng của main.
+Main `41a670e` đã có luồng S nhiều đích và báo cáo tổng hợp, nhận ứng viên hoặc V1 bổ sung, các mẫu thao tác trực tiếp và ngữ cảnh LightRAG theo đích. CLI nạp kho theo lô và pilot quan hệ ngữ nghĩa được giữ riêng. Phiên bản V1 theo hiệu lực, LLM/rubric và tác động gián tiếp trong phiên cấp S còn cần hoàn thiện. [Bảng phạm vi hiện tại](common-baseline.md) · [API cấp S](s-analysis-demo.md)
 
-| Thành phần | Đã có trong nền chung | Khoảng cách tới nghiệp vụ mục tiêu |
-| --- | --- | --- |
-| Reader/Parser/Adapter | Parser DOCX, nguồn block, cây và adapter; PR #6 có kiểm thử hồi quy | PDF xuyên luồng và nguồn/phiên bản trong kho dân sự cần kiểm chứng |
-| Linker | Quy tắc hẹp nhận V1/S đã chuẩn hóa, dựng một số cặp trước/sau | Trích yêu cầu độc lập với V1, nhiều đích và thao tác mở rộng chưa hoàn chỉnh |
-| Text Diff | Kết quả theo amendment_id, offset ký tự Python | Kiểm thử trên các loại sửa đổi mở rộng |
-| Context | PR #7 tách index/query; query nhận TextDiffResult sau điểm chờ | Demo tắt retrieval; chưa có truy xuất đích hoặc tác động gián tiếp |
-| LightRAG client | HTTP client thử nghiệm, pin upstream và kiểm thử mô phỏng | Chưa nghiệm thu dịch vụ thật; client hiện dành một server/storage riêng cho một comparison, chưa dùng được như kho bền vững dùng chung |
-| Semantic/Scorer | Quy tắc giới hạn, giữ null/review khi thiếu căn cứ | LLM, rubric dân sự và kiểm chứng tác động gián tiếp chưa hoàn thành |
-| API/UI | Demo DOCX nhận V1 + S + tham chiếu, trả ComparisonReport | Đầu vào chỉ S và báo cáo cấp S ở SRS §1.8 chưa có API/schema/validator thực thi |
-| Kho và điều phối cấp S | Chưa triển khai trong nền chung | Danh mục dân sự, phiên bản kho, xác định đích và tổng hợp nhiều báo cáo |
-
-[Nền chung](common-baseline.md) giữ lệnh chạy và bằng chứng. Tài liệu này mô tả đích triển khai, không xác nhận hệ thống mới đã chạy.
 
 ## 2. Thành phần và ranh giới trách nhiệm
 
@@ -158,9 +146,9 @@ Client thử nghiệm hiện dành server/storage riêng cho một comparison v�
 
 ## 5. API, lỗi và contract
 
-**API đang chạy:** POST /api/compare nhận doc_v1, doc_s, reference_files; backend.demo:app trả ComparisonReport theo schema hiện có. backend.main:app chưa gắn runner, trả 501/ANALYSIS_NOT_CONFIGURED sau đầu vào hợp lệ. Không sửa route/schema/code trong đợt tài liệu này.
+**API đang chạy:** backend.shared_demo:app cung cấp API cấp S và /api/compare, dùng chung dịch vụ so sánh. API cấp S nhận S, sau đó nhận V1 theo từng đích. backend.demo:app tiếp tục phục vụ demo cục bộ theo cặp. Xem s-analysis-demo.md để biết multipart, mapping nguồn và thời gian giữ báo cáo.
 
-**API mục tiêu:** S bắt buộc, bối cảnh/nguồn bổ sung tùy chọn, báo cáo cấp S theo SRS §1.8 gồm analysis_id, snapshot/coverage, targets, unresolved_amendments, indirect_impacts và trạng thái/lỗi. Tên endpoint, multipart, kiểu dữ liệu đầy đủ, mapping ID và validator cấp S cần được bên API/schema/UI review trước code. Chưa có api-contract.md, không dẫn file đó như hợp đồng thực thi.
+**Hợp đồng nghiệp vụ mục tiêu:** S bắt buộc, bối cảnh/nguồn bổ sung tùy chọn, báo cáo cấp S theo SRS §1.8 gồm analysis_id, snapshot/coverage, targets, unresolved_amendments, indirect_impacts và trạng thái/lỗi. Endpoint và multipart demo đã được mô tả trong s-analysis-demo.md; mapping ID và kiểm tra nguồn từng đích đã có. Kiểu dữ liệu và validator đầy đủ cho tác động gián tiếp còn cần review. Chưa có api-contract.md, không dẫn file đó như hợp đồng thực thi.
 
 Giữ ComparisonReport/AmendmentResult, tám nhóm field_group và quy tắc null/review trong từng đích. Hợp đồng cấp S là lớp bao mới, không thêm khóa vào payload cũ để lách validator. Kiểm tra report cục bộ không thay kiểm tra liên kết nhiều đích hoặc bằng chứng gián tiếp.
 

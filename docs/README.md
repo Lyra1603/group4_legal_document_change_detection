@@ -1,5 +1,7 @@
 # Group 4 — Legal Document Change Detection
 
+**Đối chiếu triển khai ngày 07/12/2026.** Main `41a670e` đã có demo S nhiều đích, các mẫu ADD/REPEAL và ngữ cảnh LightRAG theo từng đích. Xem [trạng thái hiện tại](common-baseline.md) và [hợp đồng demo cấp S](s-analysis-demo.md). Các phân công, quyết định và kết quả mang ngày/commit tháng 11 bên dưới được đọc theo mốc lịch sử. Nghiệm thu phiên bản pháp lý, LLM và tác động gián tiếp tiếp tục theo BRD/SRS.
+
 Mục tiêu POCS: từ một S, tự tìm đích/phiên bản trong kho dân sự nhóm chuẩn bị, giải thích thay đổi trực tiếp và kiểm chứng tác động gián tiếp. Nền đang chạy vẫn là demo V1 + S; xem [nền chung](common-baseline.md) để phân biệt code với mục tiêu.
 
 - [BRD](brd.md), [SRS](srs.md), [Architecture](architecture.md)
