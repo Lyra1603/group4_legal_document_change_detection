@@ -80,6 +80,7 @@ def load_rg04(path, nodes, root):
 class DocumentGraphView:
     def __init__(self, path, *, semantic_path=None, root=None):
         graph = json.loads(path.read_text(encoding='utf-8'))
+        self.corpus_binding = graph.get('corpus_binding')
         self.nodes = {node['id']: node for node in graph['nodes']}
         self.edges = graph['edges']
         self.semantic_review = []

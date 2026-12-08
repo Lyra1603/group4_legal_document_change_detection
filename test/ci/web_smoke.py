@@ -52,7 +52,7 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     edges += int(verify_semantic)
     assert nodes and edges and amendments
     all_edges = f'Đang hiện {dot_number(nodes)} nút · {dot_number(edges)} cạnh'
-    expect(path.get_by_text(all_edges, exact=True)).to_be_visible()
+    expect(path.get_by_text(all_edges, exact=True)).to_be_visible(timeout=REQUEST_TIMEOUT_MS)
     # Verify an actual painted Canvas, independently of the status text.
     page.wait_for_function("""
         () => {

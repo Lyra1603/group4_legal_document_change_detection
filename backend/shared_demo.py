@@ -25,7 +25,9 @@ from .app.pipeline import PipelineInputError, parse_documents
 from .app.document_processing.document_number import normalize_document_number
 from .app.document_processing.target_lookup import CIVIL_CATALOG_REL, base_identity, discover_targets, load_catalog
 from .app.config import LightRAGConfig
-from .app.context.corpus_ingest import query_indexed_corpus
+from .app.context.corpus_ingest import query_indexed_corpus, discover_docx, catalog_document_ids
+from .app.context.corpus_snapshot import BindingVerifier, capture_binding, require_binding, verify_manifest_binding
+from .app.context.document_graph import CATALOG_PATH, CORPUS_DIR
 from .app.context.corpus_document_graph import GRAPH_FILENAME, RUN_DIRECTORY
 from .app.context.document_graph_view import DocumentGraphView
 from .app.context.owned_server import read_provider_env
@@ -43,6 +45,9 @@ MESSAGES = {
     'CORPUS_MANIFEST_NOT_READY': 'Chỉ mục DOCX đã cấu hình chưa sẵn sàng hoặc sai workspace.',
     'RESUME_LEDGER_MANIFEST_MISMATCH': 'Lô đã nạp không khớp với danh mục nguồn DOCX.',
     'RETRIEVAL_SOURCE_MISMATCH': 'Không đối chiếu được kết quả với file và nguyên văn trong kho.',
+    'CORPUS_BINDING_REQUIRED': 'Chưa có thông tin snapshot chung. Cần dựng lại đồ thị và manifest lập chỉ mục có danh mục CSV.',
+    'CORPUS_SNAPSHOT_MISMATCH': 'CSV hoặc DOCX đã thay đổi so với snapshot. Cần dựng lại đồ thị và lập chỉ mục cùng bộ dữ liệu.',
+    'CORPUS_INDEX_SCOPE_MISMATCH': 'Danh sách văn bản trong chỉ mục không khớp với danh mục CSV và DOCX hiện tại.',
     'INDEX_FAILED': 'Index thất bại. Quản trị kiểm tra provider, quota/billing và cấu hình model.',
     'RETRIEVAL_HTTP_ERROR': 'Dịch vụ truy xuất từ chối hoặc chưa xử lý được yêu cầu.',
     'RETRIEVAL_EMPTY': 'Không nhận được bằng chứng; chưa thể kết luận nội dung pháp luật.',
@@ -71,7 +76,10 @@ def _inspect_upload(upload, document_id, role, inspect):
 
 
 def create_app(*, settings=None, runtime=None, service=None, document_graph_path=None, semantic_graph_cases=None,
-               indexed_corpus=None):
+               indexed_corpus=None, snapshot_root=None, indexed_catalog=None):
+    snapshot_root = Path(snapshot_root or ROOT)
+    snapshot_catalog = Path(indexed_catalog or snapshot_root / CATALOG_PATH)
+    binding_verifier = BindingVerifier()
     service = service or SharedContextService(ROOT, runtime or ROOT / 'runtime/lightrag/shared',
         read_provider_env(os.getenv('POCS_PROVIDER_ENV_FILE')) if settings is None else settings)
 
@@ -187,26 +195,72 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
     graph_path = document_graph_path or ROOT / RUN_DIRECTORY / GRAPH_FILENAME
 
     @lru_cache(maxsize=1)
-    def document_graph():
+    def load_document_graph(revision):
         return DocumentGraphView(graph_path, semantic_path=semantic_graph_cases, root=ROOT)
 
     def require_document_graph():
         try:
-            return document_graph()
+            paths = [graph_path] + ([semantic_graph_cases] if semantic_graph_cases else [])
+            revision = tuple((str(path), path.stat().st_size, path.stat().st_mtime_ns)
+                             if path.exists() else (str(path), None, None) for path in paths)
+            graph = load_document_graph(revision)
+            if graph.corpus_binding is None:
+                graph.summary['snapshot_status'] = 'UNVERIFIED'
+                graph.summary['corpus_snapshot_id'] = None
+            else:
+                try:
+                    current = binding_verifier.current(snapshot_root / CORPUS_DIR, snapshot_catalog)
+                except OSError:
+                    raise ValueError('CORPUS_SNAPSHOT_MISMATCH') from None
+                require_binding(graph.corpus_binding, current)
+                graph.summary['snapshot_status'] = 'MATCHED'
+                graph.summary['corpus_snapshot_id'] = graph.corpus_binding['snapshot_id']
+            return graph
         except FileNotFoundError:
             raise HTTPException(503, detail=dict(code='DOCUMENT_GRAPH_NOT_BUILT',
                                 message='Chưa dựng đồ thị. Chạy python -m backend.document_graph_cli --mode corpus, rồi khởi động demo với --document-graph-file.')) from None
-        except (OSError, ValueError, TypeError, KeyError):
+        except ValueError as exc:
+            if str(exc).startswith('CORPUS_'):
+                raise failure(RetrievalError(str(exc))) from None
+            raise HTTPException(503, detail=dict(code='DOCUMENT_GRAPH_INVALID',
+                                message='Không đọc được dữ liệu đồ thị.')) from None
+        except (OSError, TypeError, KeyError):
             raise HTTPException(503, detail=dict(code='DOCUMENT_GRAPH_INVALID',
                                 message='Không đọc được dữ liệu đồ thị.')) from None
 
     def graph_for_impact():
         try:
-            return require_document_graph()
+            graph = require_document_graph()
+            return graph if graph.corpus_binding is not None else None
         except HTTPException:
             return None
 
     add_analysis_routes(app, catalog, _inspect_upload, service.context, graph_for_impact)
+
+    def integration_status():
+        graph = require_document_graph()
+        result = dict(graph.summary, index_status='NOT_ATTACHED', integration_status='GRAPH_ONLY')
+        if graph.corpus_binding is None:
+            result['integration_status'] = 'UNVERIFIED'
+        if indexed_corpus is not None:
+            corpus_root, manifest_path, _ = indexed_corpus
+            try:
+                manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+                current = capture_binding(corpus_root, snapshot_catalog)
+                require_binding(graph.corpus_binding, current)
+                verify_manifest_binding(manifest, current, discover_docx(corpus_root),
+                                        catalog_document_ids(corpus_root, snapshot_catalog, repo_root=snapshot_root))
+                result['index_status'] = manifest.get('state', 'UNKNOWN')
+                result['integration_status'] = ('MATCHED' if manifest.get('state') == 'READY'
+                                                else 'INDEX_NOT_READY')
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                result.update(integration_status='MISMATCH', index_status='UNVERIFIED',
+                              issue=str(exc) if isinstance(exc, ValueError) else 'CORPUS_BINDING_REQUIRED')
+        return result
+
+    @app.get('/api/demo/integration')
+    def integration():
+        return integration_status()
 
     @app.get('/api/demo/document-graph/overview')
     def document_graph_overview():
@@ -254,7 +308,11 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
             raise HTTPException(422, detail=dict(code='QUERY_INVALID', message='Cần nhập câu hỏi.'))
         try:
             if indexed_corpus is not None:
-                return query_indexed_corpus(*indexed_corpus, body.query.strip())
+                graph = require_document_graph()
+                if graph.corpus_binding is None:
+                    raise RetrievalError('CORPUS_BINDING_REQUIRED')
+                return query_indexed_corpus(*indexed_corpus, body.query.strip(),
+                                            catalog=snapshot_catalog, expected_binding=graph.corpus_binding, repo_root=snapshot_root)
             return service.query(body.query.strip())
         except RetrievalError as exc:
             raise failure(exc) from None
@@ -281,6 +339,7 @@ def main():
     parser.add_argument('--semantic-graph-cases', type=Path, help='cases.json from the civil semantic CLI')
     parser.add_argument('--indexed-corpus-root', type=Path)
     parser.add_argument('--indexed-corpus-manifest', type=Path)
+    parser.add_argument('--indexed-corpus-catalog', type=Path, help='CSV used to build the attached index')
     parser.add_argument('--check-providers', action='store_true',
                         help='Run two small Groq/Jina requests without starting the web server')
     args = parser.parse_args()
@@ -313,7 +372,8 @@ def main():
             os.environ['PATH'] = str(location) + os.pathsep + os.environ.get('PATH', '')
     import uvicorn
     uvicorn.run(create_app(settings=settings, document_graph_path=args.document_graph_file,
-                           semantic_graph_cases=args.semantic_graph_cases, indexed_corpus=indexed_corpus),
+                           semantic_graph_cases=args.semantic_graph_cases, indexed_corpus=indexed_corpus,
+                           indexed_catalog=args.indexed_corpus_catalog),
                 host=args.host, port=args.port, workers=1)
 
 
