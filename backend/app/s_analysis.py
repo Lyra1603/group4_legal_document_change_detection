@@ -38,6 +38,7 @@ class Analysis:
     lock: Lock = field(default_factory=Lock)
     comparisons: dict = field(default_factory=dict)
     attempt_errors: dict = field(default_factory=dict)
+    indirect: dict = field(default_factory=dict)
 
     def target(self, target_id):
         for target in self.lookup['targets']:
@@ -108,6 +109,13 @@ class Analysis:
                             'detail': item['review_reason'],
                         })
             targets.append(target)
+        checked = [findings for findings, _ in self.indirect.values() if findings is not None]
+        impacts = [item for findings in checked for item in findings] if checked else None
+        analysis_status = 'PARTIAL' if checked else 'NOT_RUN'
+        indirect_warnings = [
+            ('INDIRECT_ANALYSIS_SCOPE', key + ': ' + detail)
+            for key, (_, detail) in self.indirect.items()
+        ] or [('INDIRECT_ANALYSIS_NOT_RUN', 'Chưa phân tích tác động gián tiếp.')]
         return {
             'analysis_id': self.analysis_id,
             'amendment_document': self.amendment_document,
@@ -122,14 +130,14 @@ class Analysis:
                                         t['status'] != 'SUCCESS' for t in targets) else 'COMPLETE'),
                 'retrieval': ('NOT_RUN' if not any(t.get('retrieval', {}).get('retrieval_attempted') for t in targets)
                               else 'COMPLETE' if targets and all(t.get('retrieval', {}).get('state') == 'READY' for t in targets)
-                              else 'PARTIAL'), 'indirect_analysis': 'NOT_RUN',
+                              else 'PARTIAL'), 'indirect_analysis': analysis_status,
             },
             'targets': targets, 'unresolved_amendments': unresolved,
             'effect_info': self.effects,
-            'indirect_impacts': None,
+            'indirect_impacts': impacts,
             'status': 'PARTIAL' if useful else 'FAILED',
             'warnings': [{'code': code, 'message': message} for code, message in [
-                ('INDIRECT_ANALYSIS_NOT_RUN', 'Chưa phân tích tác động gián tiếp.'),
+                *indirect_warnings,
                 *[(code, 'Chưa nhận diện được chỉ dẫn thuộc mẫu hỗ trợ.') for code in self.lookup['issues']],
             ]],
             'errors': errors,

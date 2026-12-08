@@ -28,7 +28,12 @@
         ],
         "source_url": "https://vbpl.moj.gov.vn/FileData/TW/Lists/vbpq/Attachments/187582/VanBanGoc_2026_61_18_2026_N%C4%90-CP.pdf#page=21",
         "instruction_quote": "Sửa đổi, bổ sung điểm a khoản 1 Điều 6 như sau:",
-        "repo_snapshot": null
+        "repo_snapshot": null,
+        "official_docx": {
+          "publication_url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-18-2026-nd-cp-468765.htm",
+          "link_label": "2026_61_18/2026/NĐ-CP.docx",
+          "sha256": "5bb2873f55619438cd0fb0d0e455c941b39c00e584354c2f4bc1ae636af4ed44"
+        }
       },
       "base": {
         "number": "99/2022/NĐ-CP",
@@ -72,7 +77,7 @@
         "reason": "B dùng thời điểm đăng ký làm mốc phát sinh hiệu lực đối kháng. Với quyền sử dụng đất, S thay sự kiện ghi nhận mốc từ Sổ địa chính bằng cập nhật vào Cơ sở dữ liệu. Cách xác định mốc theo B vì thế có thể bị ảnh hưởng trong phạm vi ca.",
         "limits": [
           "Chưa có hồ sơ giao dịch để xác định hai mốc có khác nhau trong thực tế.",
-          "S được đối chiếu trên bản Công báo, nằm ngoài kho DOCX PoCS. Cần ghim bản tải lên để kiểm thử báo cáo cấp S từ đầu.",
+          "File S được tải từ Công báo và xác định bằng SHA-256. Nộp đúng DOCX Công báo để lặp lại ca.",
           "Đáp án để Đức Anh và Dũng rà phạm vi trước khi dùng chấm báo cáo."
         ]
       }

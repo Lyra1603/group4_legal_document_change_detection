@@ -141,8 +141,6 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
                 catalog_revision, catalog_entries = current, entries
             return catalog_entries
 
-    add_analysis_routes(app, catalog, _inspect_upload, service.context)
-
     @app.post('/api/demo/targets')
     def targets(doc_s: Annotated[UploadFile, File()]):
         return _inspect_upload(doc_s, 's', 'AMENDMENT',
@@ -197,10 +195,18 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
             return document_graph()
         except FileNotFoundError:
             raise HTTPException(503, detail=dict(code='DOCUMENT_GRAPH_NOT_BUILT',
-                                message='Chưa dựng đồ thị văn bản.')) from None
+                                message='Chưa dựng đồ thị. Chạy python -m backend.document_graph_cli --mode corpus, rồi khởi động demo với --document-graph-file.')) from None
         except (OSError, ValueError, TypeError, KeyError):
             raise HTTPException(503, detail=dict(code='DOCUMENT_GRAPH_INVALID',
                                 message='Không đọc được dữ liệu đồ thị.')) from None
+
+    def graph_for_impact():
+        try:
+            return require_document_graph()
+        except HTTPException:
+            return None
+
+    add_analysis_routes(app, catalog, _inspect_upload, service.context, graph_for_impact)
 
     @app.get('/api/demo/document-graph/overview')
     def document_graph_overview():
