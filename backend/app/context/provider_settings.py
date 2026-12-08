@@ -55,6 +55,7 @@ def groq_demo_options(model):
     if model == 'qwen/qwen3.8-27b':
         options['OPENAI_LLM_REASONING_EFFORT'] = 'none'
     elif model in ('openai/gpt-oss-20b', 'openai/gpt-oss-120b'):
+        options['OPENAI_LLM_MAX_COMPLETION_TOKENS'] = '1536'
         options['OPENAI_LLM_REASONING_EFFORT'] = 'low'
     return options
 

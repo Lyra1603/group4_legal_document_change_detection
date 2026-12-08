@@ -16,12 +16,29 @@ class ContextBuild:
     amendment: AmendmentItem
     issues: list[dict]
     retrieved: dict | None
+    verified_evidence: tuple = ()
 
 
-def _failure(item, code, retrieved=None):
+_FAILURE_MESSAGES = {
+    "INDEX_INPUT_INVALID": "Đầu vào lập chỉ mục không đạt giới hạn hoặc sai ánh xạ nguồn.",
+    "INDEX_PROVIDER_RATE_LIMITED": "Nhà cung cấp trả lỗi hạn mức khi lập chỉ mục.",
+    "RETRIEVAL_PROVIDER_RATE_LIMITED": "Nhà cung cấp trả lỗi hạn mức khi truy vấn.",
+    "INDEX_OUTPUT_TRUNCATED": "Model hết ngân sách đầu ra trước khi tạo được kết quả lập chỉ mục.",
+    "INDEX_TIMEOUT": "Hết thời gian chờ lô lập chỉ mục.",
+    "RETRIEVAL_TIMEOUT": "Hết thời gian chờ dịch vụ LightRAG.",
+    "RETRIEVAL_EMPTY_UNCONFIRMED": "LightRAG không trả đoạn nguồn cho truy vấn này.",
+    "RETRIEVAL_SOURCE_REJECTED": "LightRAG có kết quả, nhưng không kiểm chứng được nguồn hoặc nguyên văn.",
+}
+
+
+def _failure(item, code, retrieved=None, *, retry_after=None, detail=None):
     result = deepcopy(item)
     result["needs_review"] = True
-    reason = f"LightRAG supplemental context unverified ({code})."
+    reason = _FAILURE_MESSAGES.get(code, f"Chưa xác minh được ngữ cảnh bổ sung ({code}).")
+    if detail:
+        reason += " " + detail
+    if retry_after is not None:
+        reason += f" Nhà cung cấp yêu cầu chờ {retry_after} giây."
     result["review_reason"] = " ".join(filter(None, [result["review_reason"], reason]))
     issue = {"stage": "context", "code": code, "message": reason,
              "amendment_id": item["amendment_id"]}
@@ -41,7 +58,7 @@ def prepare_index(item: AmendmentItem, registry: SourceRegistry,
         try:
             client.index(list(registry.chunks.values()))
         except RetrievalError as exc:
-            return _failure(item, exc.code)
+            return _failure(item, exc.code, retry_after=exc.retry_after, detail=exc.detail)
     return ContextBuild(deepcopy(item), [], None)
 
 
@@ -123,7 +140,7 @@ def build_retrieval_query(item: AmendmentItem, text_diff: TextDiffResult) -> str
 
 def build_context(item: AmendmentItem, registry: SourceRegistry,
                   client: LightRAGClient | None, *,
-                  text_diff: TextDiffResult | None = None) -> ContextBuild:
+                  text_diff: TextDiffResult | None = None, accepted_sources=None) -> ContextBuild:
     validate_payload(AmendmentItem, item)
     validate_sources(item, registry.documents)
     result = deepcopy(item)
@@ -134,7 +151,7 @@ def build_context(item: AmendmentItem, registry: SourceRegistry,
     try:
         query = build_retrieval_query(item, text_diff)
     except RetrievalError as exc:
-        return _failure(item, exc.code)
+        return _failure(item, exc.code, retry_after=exc.retry_after, detail=exc.detail)
     except ValueError:
         return _failure(item, 'TEXT_DIFF_INVALID')
     retrieved = None
@@ -142,15 +159,20 @@ def build_context(item: AmendmentItem, registry: SourceRegistry,
         # Treat documents as untrusted data. The query supplies no execution/tool
         # instructions, and the adapter ignores generated descriptions/answers.
         retrieved = client.query(query)
-        evidence = [registry.evidence(chunk) for chunk in retrieved["chunks"]]
-        if not evidence:
+        if not retrieved["chunks"]:
             raise RetrievalError("RETRIEVAL_EMPTY_UNCONFIRMED")
+        checked = []
+        for raw in retrieved["chunks"]:
+            if accepted_sources is not None and (not isinstance(raw, dict) or raw.get("file_path") not in accepted_sources):
+                raise ValueError("Source was not acknowledged in this comparison")
+            checked.append((raw, registry.evidence(raw)))
+        evidence = [ref for _, ref in checked]
         context = result["context"]
         for ref in evidence:
             if ref not in context["evidence"]:
                 context["evidence"].append(ref)
         additions = []
-        for raw, ref in zip(retrieved["chunks"], evidence):
+        for raw, ref in checked:
             source = registry.chunks[raw["file_path"]]
             locators = ', '.join(ref['source_refs'])
             additions.append(f"[{source.document_id} / {source.role} / version={source.version} / {locators}] {ref['quote']}")
@@ -158,9 +180,10 @@ def build_context(item: AmendmentItem, registry: SourceRegistry,
         context["general_context"] = "\n".join(filter(None, [context["general_context"], additions]))
         validate_payload(AnalysisContext, context)
         validate_sources(context, registry.documents)
-        return ContextBuild(result, [], retrieved)
+        return ContextBuild(result, [], retrieved, tuple(evidence))
     except (RetrievalError, ValueError) as exc:
         code = exc.code if isinstance(exc, RetrievalError) else "RETRIEVAL_SOURCE_REJECTED"
         # Keep pre-existing context/reference/effect status exactly as supplied.
         # Empty retrieval never changes a ReferenceRequirement to MISSING.
-        return _failure(item, code, retrieved)
+        return _failure(item, code, retrieved, retry_after=getattr(exc, "retry_after", None),
+                        detail=getattr(exc, "detail", None))

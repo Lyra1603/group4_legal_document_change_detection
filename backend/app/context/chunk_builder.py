@@ -3,7 +3,7 @@
 One Reader block per record. Oversized blocks fail rather than silently losing
 text. LightRAG may rechunk; registry validation handles literal substrings only.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import json
 import re
@@ -48,6 +48,34 @@ class SourceChunk:
     @property
     def source_refs(self) -> tuple[str, ...]:
         return (self.source_ref, *self.additional_source_refs)
+
+
+def split_long_chunks(chunks: list[SourceChunk], max_chars: int) -> list[SourceChunk]:
+    """Use literal spans from oversized blocks, retaining their source locator."""
+    output = []
+    for chunk in chunks:
+        if len(chunk.text) <= max_chars:
+            output.append(chunk)
+            continue
+        header = chunk.indexed_text[:-len(chunk.text)]
+        start = 0
+        while start < len(chunk.text):
+            end = min(start + max_chars, len(chunk.text))
+            window = chunk.text[start:end]
+            if end < len(chunk.text):
+                stops = list(re.finditer(r"[\n;.!?]\s+|\s+", window))
+                sentence = next((m for m in reversed(stops) if m.end() >= max_chars // 2
+                                 and m.group()[0] in "\n;.!?"), None)
+                boundary = sentence or next((m for m in reversed(stops) if m.end() >= max_chars // 2), None)
+                if boundary:
+                    end = start + boundary.end()
+            text = chunk.text[start:end].strip()
+            if text:
+                token = hashlib.sha256(f"{chunk.file_source}:{start}:{end}".encode()).hexdigest()
+                output.append(replace(chunk, file_source=f"pocs_{token}.txt", text=text,
+                                      indexed_text=header + text))
+            start = end
+    return output
 
 
 def pack_adjacent_chunks(chunks: list[SourceChunk], max_chars: int) -> list[SourceChunk]:
