@@ -27,7 +27,7 @@ Copy-Item deploy/lightrag/context-provider.env.example deploy/lightrag/.env.groq
 
 Quản trị dùng [Groq Free](https://console.groq.com/keys) cho trích xuất thực thể, quan hệ và từ khóa. Dùng [Jina Embeddings](https://jina.ai/api-dashboard/key-manager) cho các vector tìm kiếm. Điền `GROQ_API_KEY` và `JINA_API_KEY` vào `.env.groq-jina` trên máy chủ. Git bỏ qua file này. Thành viên sử dụng qua web.
 
-Mẫu cấu hình chọn Qwen 3.8 27B qua Groq và jina-embeddings-v4 (2048 chiều). Kiểm tra đúng model, hạn mức và số dư thử nghiệm trong bảng điều khiển của hai dịch vụ. Có thể chọn lại Gemini hoặc OpenAI bằng cấu hình rõ ràng. Chỉ mục được dựng mới cho mỗi instance và dùng cùng một model embedding khi nạp và truy vấn.
+Mẫu cấu hình chọn openai/gpt-oss-20b qua Groq và jina-embeddings-v4 (2048 chiều). Kiểm tra đúng model, hạn mức và số dư thử nghiệm trong bảng điều khiển của hai dịch vụ. Có thể chọn lại Gemini hoặc OpenAI bằng cấu hình rõ ràng. Chỉ mục được dựng mới cho mỗi instance và dùng cùng một model embedding khi nạp và truy vấn.
 
 Kiểm tra kết nối bằng hai yêu cầu nhỏ với dữ liệu giả định trước khi chạy web:
 
@@ -37,7 +37,13 @@ python -m backend.shared_demo --provider-env-file deploy/lightrag/.env.groq-jina
 
 Cả Groq và Jina cần trả về OK. Lệnh kiểm tra nội dung JSON từ Groq và độ dài vector Jina. Lệnh chỉ in trạng thái, mã HTTP và số chiều nếu đạt.
 
-Với Groq–Jina, máy chủ đặt giới hạn 12 đoạn mỗi lần gửi lập chỉ mục và 2.500 ký tự nguồn mỗi đoạn. Khi số đoạn vượt giới hạn một lần gửi, bộ đối chiếu ưu tiên nguồn từng chỉ dẫn, gửi từng đoạn và giãn thời điểm bắt đầu lô khoảng 30 giây trong cùng workspace của lượt. Nếu chạm hạn mức hoặc hết ngân sách, các mục đã xác minh vẫn được giữ. Đoạn dài giữ nguyên văn theo vị trí block. Chế độ tìm đoạn mặc định với Groq–Jina là naive, cấu hình được bằng POCS_LIGHTRAG_MODE. Hạn mức model vẫn do nhà cung cấp quyết định. Lỗi 429, hết thời gian, truy xuất rỗng và sai nguồn được báo riêng. Chỉ dùng văn bản công khai được phép gửi cho nhà cung cấp.
+Với Groq–Jina, demo đặt giới hạn 12 đoạn mỗi lần gửi lập chỉ mục và 2.500 ký tự nguồn mỗi đoạn. Khi cần nhiều lô, bộ đối chiếu ưu tiên block của từng chỉ dẫn, giữ định danh và vị trí nguồn. Nếu hết ngân sách, báo cáo giữ Text Diff và bằng chứng từ các lô đã xác minh.
+
+Mỗi instance LightRAG của demo Groq–Jina dùng bộ chuyển tiếp chỉ lắng nghe trên loopback của máy chủ. Docker Desktop gọi qua `host.docker.internal`. Bộ chuyển tiếp cấp một mã tạm riêng cho mỗi instance và chỉ gửi yêu cầu chat tới Groq với đúng model đã cấu hình. Jina nhận yêu cầu embedding trực tiếp từ LightRAG. Với Docker native khác Docker Desktop, cần kiểm chứng khả năng kết nối loopback trước khi dùng cấu hình này. Lệnh `--check-providers` kiểm tra riêng, nên chạy trước các lượt demo.
+
+Đặt `GROQ_RPM`, `GROQ_TPM` theo [Limits của tổ chức](https://console.groq.com/settings/limits). `GROQ_RPD` và `GROQ_TPD` tùy chọn, giá trị 0 bỏ giới hạn ngày do ứng dụng tự đặt. Bộ chuyển tiếp chỉ gửi một request tại một thời điểm, dự trù token đầu ra, chừa phần dư và cập nhật từ token đã dùng và header của Groq. Header request là số liệu theo ngày. Với 429, bộ chuyển tiếp ưu tiên thời gian chờ do Groq trả, thử lại tối đa một lần trong thời hạn của lượt và ghi riêng trường hợp hết quota ngày. Giới hạn nội bộ tính từ lúc mở tiến trình, còn hạn mức Groq dùng chung với các lượt gọi khác trong tổ chức. Xem [mô tả header của Groq](https://console.groq.com/docs/rate-limits#rate-limit-headers).
+
+File `groq-requests.jsonl` trong thư mục runtime ghi mã phản hồi, token ước lượng/thực tế nếu có, thời gian chờ và số liệu hạn mức nhìn thấy được. File này không chứa prompt, body phản hồi hay khóa. Chế độ truy xuất mặc định là `naive`. Chế độ truy xuất dùng LLM tạo từ khóa cũng qua cùng bộ chuyển tiếp. Semantic/Scorer hiện dùng quy tắc cục bộ. Chỉ dùng văn bản công khai được phép gửi cho nhà cung cấp.
 
 ## Dựng đồ thị và khởi động demo
 
@@ -46,10 +52,10 @@ Tạo thư mục kết quả mới khi dựng lại. Thêm hai đường dẫn �
 ~~~powershell
 python -m backend.document_graph_cli --mode corpus --output-dir runtime/lightrag/demo-graph
 python -m backend.civil_semantic_cli --verify-cases --output-dir runtime/lightrag/demo-semantic
-python -m backend.shared_demo --provider-env-file deploy/lightrag/.env.groq-jina --host 127.0.0.1 --port 8002 --document-graph-file runtime/lightrag/demo-graph/document-graph.json --semantic-graph-cases runtime/lightrag/demo-semantic/cases.json
+python -m backend.shared_demo --provider-env-file deploy/lightrag/.env.groq-jina --host 127.0.0.1 --port 8002 --runtime-dir runtime/lightrag/demo-run --document-graph-file runtime/lightrag/demo-graph/document-graph.json --semantic-graph-cases runtime/lightrag/demo-semantic/cases.json
 ~~~
 
-Kiểm tra model trong cấu hình local. Bản thử dùng openai/gpt-oss-20b **qua Groq**, cùng embedding Jina đã cấu hình. Dùng host 0.0.0.0 thay cho 127.0.0.1 khi quản trị chủ động mở truy cập LAN.
+Có thể đặt `$env:LEGAL_DEADLINE_SECONDS='480'` trước khi khởi động để chạy ca nhiều đích có đủ thời gian chờ. Mặc định là 300 giây mỗi đích. Kiểm tra model trong cấu hình local. Bản thử dùng openai/gpt-oss-20b **qua Groq**, cùng embedding Jina đã cấu hình. Dùng host 0.0.0.0 thay cho 127.0.0.1 khi quản trị chủ động mở truy cập LAN.
 
 Máy chủ mở `http://127.0.0.1:8002`. Thành viên cùng LAN mở `http://<IP-máy-chủ>:8002`; nếu firewall chặn thì quản trị cho phép đúng cổng trên mạng của nhóm. Không tự public lên Internet. Chạy đúng **một process/worker**, không dùng reload hoặc nhiều worker vì lock, nguồn và kết quả demo được giữ trong process này. Chỉ tiến trình chủ cần Docker và provider credentials.
 

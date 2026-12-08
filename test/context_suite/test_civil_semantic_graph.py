@@ -123,7 +123,7 @@ class CivilSemanticCliTests(unittest.TestCase):
             corpus.parent.parent.rmdir()
 
 
-    def test_web_rg04_uses_both_real_nodes_and_keeps_direct_edges_during_review(self):
+    def test_web_checks_both_edges_independently_and_keeps_direct_edges(self):
         import json
         from pathlib import Path
         from tempfile import TemporaryDirectory
@@ -144,7 +144,11 @@ class CivilSemanticCliTests(unittest.TestCase):
             path.write_text(json.dumps(dict(nodes=nodes, edges=[direct])), encoding="utf-8")
             graph = DocumentGraphView(path, semantic_path=cases, root=ROOT)
             self.assertEqual(graph.semantic_review, [])
-            semantic, original = graph.selection(nodes[0]["id"], 0, 12)["edges"]
+            semantic, mortgage, original = graph.selection(nodes[0]["id"], 0, 12)["edges"]
+            self.assertEqual(graph.summary["semantic_edge_count"], 2)
+            self.assertEqual(mortgage["id"], "semantic:BLDS-319")
+            self.assertEqual([(end["document_id"], end["article"]) for end in mortgage["evidence"]],
+                             [("dataset:159372", "6"), ("dataset:95942", "319")])
             self.assertEqual(semantic["id"], "semantic:RG-04")
             self.assertEqual([r["source_refs"] for r in semantic["evidence"]], [["block:60"], ["block:121"]])
             self.assertEqual(original, direct)
@@ -156,8 +160,18 @@ class CivilSemanticCliTests(unittest.TestCase):
             ):
                 path.write_text(json.dumps(dict(nodes=altered, edges=[direct])), encoding="utf-8")
                 graph = DocumentGraphView(path, semantic_path=cases, root=ROOT)
-                self.assertEqual(graph.edges, [direct])
+                self.assertEqual(graph.edges, [mortgage, direct])
                 self.assertEqual(graph.semantic_review, [f"RG-04 · target: {expected}"])
+            path.write_text(json.dumps(dict(nodes=nodes, edges=[direct])), encoding="utf-8")
+            case_results = json.loads(cases.read_text(encoding="utf-8"))
+            cases.write_text(json.dumps(case_results + [case_results[0]]), encoding="utf-8")
+            self.assertEqual(DocumentGraphView(path, semantic_path=cases, root=ROOT).edges,
+                             [semantic, mortgage, direct])
+            conflicting = {**case_results[0], "passed": False}
+            cases.write_text(json.dumps(case_results + [conflicting]), encoding="utf-8")
+            view = DocumentGraphView(path, semantic_path=cases, root=ROOT)
+            self.assertEqual(view.edges, [mortgage, direct])
+            self.assertEqual(view.semantic_review, ["RG-04: CONFLICTING_RESULTS"])
 
     def test_grounded_count_excludes_semantic_labels_without_an_attribute(self):
         from pathlib import Path

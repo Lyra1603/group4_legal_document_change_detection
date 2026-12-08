@@ -4,6 +4,8 @@ import re
 from ..document_processing.document_number import normalize_document_number
 
 
+# Positive findings depend on validation of a concrete S/V1/B mechanism.
+# BLDS-319 has a verified relation, with no approved impact case in this scope.
 _LAND_REGISTRATION = re.compile(
     r"Thời điểm có hiệu lực của đăng ký đối với quyền sử dụng đất[^;]*? là thời điểm ([^;]+)", re.I
 )
@@ -24,18 +26,18 @@ def analyze_indirect(graph, target_id, report, bindings):
     if graph is None:
         return None, 'Chưa có đồ thị cùng cạnh ngữ nghĩa đã xác minh.'
     number = normalize_document_number(target_id)
-    edges = [edge for edge in graph.edges if edge['relation'] == 'SEMANTIC' and edge.get('case_id') == 'RG-04'
-             and graph.nodes[edge['source_id']].get('number') == number]
-    if not edges:
+    candidates = graph.semantic_sources.get(number, ())
+    if not candidates:
         return None, 'Chưa có cạnh ngữ nghĩa đã xác minh cho văn bản đích này.'
+    edges = [edge for edge in candidates
+             if bindings['v1']['content_sha256'] == edge['evidence'][0]['version_sha256']]
+    if not edges:
+        return None, 'Bản V1 đã chọn chưa khớp checksum của đầu cạnh ngữ nghĩa.'
     impacts = []
     reviewed = False
     missing = False
     for edge in edges:
         v1, related = edge['evidence']
-        if bindings['v1']['content_sha256'] != v1['version_sha256']:
-            missing = True
-            continue
         source_locator = locator(v1).casefold()
         for result in report['results']:
             item = result['amendment']
@@ -59,8 +61,8 @@ def analyze_indirect(graph, target_id, report, bindings):
             reviewed = True
             if old == new:
                 continue
-            # Pilot supports the verified RG-04 mechanism and the actual land-registration replacement shape.
-            if (_trigger(v1['quote']) != old or 'sổ địa chính' not in old or 'cơ sở dữ liệu' not in new):
+            if (edge.get('case_id') != 'RG-04' or _trigger(v1['quote']) != old
+                    or 'sổ địa chính' not in old or 'cơ sở dữ liệu' not in new):
                 missing = True
                 continue
             s_evidence = next((e for e in item['evidence'] if e['document_id'] == 's'
@@ -89,7 +91,7 @@ def analyze_indirect(graph, target_id, report, bindings):
                 ],
             })
     if missing:
-        return impacts if reviewed else None, 'Có vị trí hoặc bản chụp chưa đủ căn cứ để kiểm chứng tác động.'
+        return impacts if reviewed else None, 'Có chỉ dẫn chạm điều khoản nguồn hoặc chưa rõ vị trí. Cần căn cứ riêng để xác minh tác động tại từng quy định sử dụng mốc.'
     if reviewed:
         return impacts, 'Đã rà trong phạm vi các điều khoản và cạnh ngữ nghĩa hiện có.'
     return None, 'Chưa xác định được điều khoản cần rà theo cạnh ngữ nghĩa.'

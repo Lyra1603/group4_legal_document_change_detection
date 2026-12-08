@@ -104,7 +104,9 @@ def compare_target(analysis, target, base, amendment, references, candidate_id, 
                 'kind': ('DEMO_AUTO_MATCH' if target['status'] == 'AUTO_MATCH' else 'CATALOG_SELECTED')
                         if candidate else 'UPLOADED',
                 'candidate_id': candidate_id,
-                'reason': target['selection_reason'] if candidate else 'V1 do người dùng bổ sung.',
+                'reason': (target['selection_reason'] if candidate else
+                           'V1 do người dùng bổ sung. Đã kiểm tra số hiệu và ghi checksum bản chụp. '
+                           'Chưa xác minh đây là phiên bản lịch sử trước ngày sửa đổi.'),
                 'historical_version_verified': False,
             }
 

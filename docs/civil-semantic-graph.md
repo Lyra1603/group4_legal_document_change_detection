@@ -1,6 +1,6 @@
 # Pilot quan hệ ngữ nghĩa dân sự
 
-Chuyển quy tắc và CLI từ [HCI PR #3](https://github.com/BACHCONGDUNG/legal-document-review-hitl/pull/3) tại 3847de2f9ad997c244e118c9999887b4d5914732. Pilot xuất kết quả riêng. Chiều cạnh ngữ nghĩa dùng trong pilot là **quy định xác định mốc → quy định sử dụng mốc**. Quy ước áp dụng cho sản phẩm còn cần thống nhất theo BRD §8.7 và SRS §1.9. Web có thể thêm RG-04 vào đồ thị PoCS PR #23 bằng cờ `--semantic-graph-cases` với kết quả `cases.json`.
+Chuyển quy tắc và CLI từ [HCI PR #3](https://github.com/BACHCONGDUNG/legal-document-review-hitl/pull/3) tại 3847de2f9ad997c244e118c9999887b4d5914732. Pilot xuất kết quả riêng. Chiều cạnh ngữ nghĩa dùng trong pilot là **quy định xác định mốc → quy định sử dụng mốc**. Quy ước áp dụng cho sản phẩm còn cần thống nhất theo BRD §8.7 và SRS §1.9. Web có thể thêm RG-04 và BLDS-319 vào đồ thị PoCS PR #23 bằng cờ `--semantic-graph-cases` với kết quả `cases.json`.
 
 Chạy từ gốc PoCS sau khi cài requirements-demo.txt. Chọn thư mục mới mỗi lượt.
 
@@ -21,13 +21,15 @@ RG-06 dùng đoạn chỉ dẫn và vị trí nguồn chuyển từ fixture HCI.
 
 Kết quả sinh trong runtime gồm attributes.jsonl, nodes.json, relations.json, statistics.json và cases.json. Bỏ cờ --verify-cases để khảo sát toàn thư mục. Báo cáo toàn kho có thể lớn.
 
-## Mở RG-04 trên web 8002
+## Mở RG-04 và BLDS-319 trên web 8002
 
 ~~~powershell
-python -m backend.civil_semantic_cli --verify-cases --output-dir runtime/lightrag/semantic-rg04
-python -m backend.shared_demo --port 8002 --document-graph-file runtime/lightrag/document-relation-graph/document-graph.json --semantic-graph-cases runtime/lightrag/semantic-rg04/cases.json
+python -m backend.civil_semantic_cli --verify-cases --output-dir runtime/lightrag/demo-semantic
+python -m backend.shared_demo --port 8002 --document-graph-file runtime/lightrag/document-relation-graph/document-graph.json --semantic-graph-cases runtime/lightrag/demo-semantic/cases.json
 ~~~
 
 Tìm **99/2022/NĐ-CP**, mở **Quanh một văn bản**, rồi chọn cạnh **Quan hệ ngữ nghĩa**. Hai đầu cần khớp ID và số hiệu của nút, checksum của đồ thị và DOCX hiện có, vị trí và nguyên văn đã trích trong CLI. Nếu kiểm tra thất bại, web hiển thị lý do rà soát và vẫn mở các cạnh trực tiếp.
 
 Bộ lọc **Quan hệ trực tiếp** gom sửa đổi, bổ sung, bãi bỏ, dẫn chiếu và căn cứ. Khi mở bằng chứng, tên từng quan hệ vẫn được giữ. Cạnh **Quan hệ ngữ nghĩa** cho biết quy định ở đầu đích sử dụng nội dung gì từ quy định ở đầu nguồn.
+
+Web kiểm từng cạnh, đối chiếu ID, checksum và vị trí nguyên văn ở hai đầu. Một ca trùng hoàn toàn chỉ hiện một lần. Ca cùng mã nhưng khác nội dung được ghi để rà soát. Phân tích tác động dương tính qua báo cáo cấp S hiện chỉ có đáp án đối chiếu cho RG-07 bằng cạnh RG-04. Xem BLDS-319 trên đồ thị để đọc quan hệ giữa hai quy định.
