@@ -56,8 +56,7 @@ phần bằng chứng LightRAG cho metadata mẫu và lượt đối chiếu.
 Chế độ `--mode real` của CLI giữ bộ thử hai DOCX và ba đoạn trích, với kiểm
 tra ID, nguyên văn và vị trí nguồn. Xem [lệnh chạy thật](document-graph-pilot.md#2-chạy-trên-máy-thành-viên)
 và [cách cấu hình web dùng chung](shared-web-demo.md). Kết quả truy xuất thật
-được lưu riêng với dữ liệu đồ thị. Cạnh ngữ nghĩa và phân tích tác động gián
-tiếp thuộc phạm vi đợt sau.
+được lưu riêng với dữ liệu đồ thị. Có thể nạp cạnh RG-04 để đọc hai nguồn trên đồ thị và rà tác động trong phạm vi ca hỗ trợ. Xem [lệnh dựng và chạy chung](shared-web-demo.md#dựng-đồ-thị-và-khởi-động-demo).
 
 ## Kiểm tra tự động đồ thị trên GitHub
 

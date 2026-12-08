@@ -37,13 +37,19 @@ python -m backend.shared_demo --provider-env-file deploy/lightrag/.env.groq-jina
 
 Cả Groq và Jina cần trả về OK. Lệnh kiểm tra nội dung JSON từ Groq và độ dài vector Jina. Lệnh chỉ in trạng thái, mã HTTP và số chiều nếu đạt.
 
-Chế độ Groq–Jina dành cho kho demo nhỏ. Mỗi lượt lập chỉ mục nhận tối đa 12 đoạn, 2500 ký tự nguồn mỗi đoạn. Các block liền nhau trong cùng văn bản được gộp khi nằm trong giới hạn. Trích dẫn vẫn lưu tất cả vị trí nguồn của đoạn. LightRAG xử lý tuần tự, giới hạn đầu ra 1024 token mỗi lần gọi Groq và tắt lượt trích xuất bổ sung. Đây là giới hạn khối lượng thử nghiệm. Hạn mức thực tế vẫn do nhà cung cấp quyết định. Khi vượt giới hạn đầu vào, backend giữ Text Diff và báo INDEX_INPUT_INVALID. Chỉ sử dụng văn bản công khai được phép gửi cho hai nhà cung cấp khi chạy demo này.
+Với Groq–Jina, máy chủ đặt giới hạn 12 đoạn mỗi lần gửi lập chỉ mục và 2.500 ký tự nguồn mỗi đoạn. Khi số đoạn vượt giới hạn một lần gửi, bộ đối chiếu ưu tiên nguồn từng chỉ dẫn, gửi từng đoạn và giãn thời điểm bắt đầu lô khoảng 30 giây trong cùng workspace của lượt. Nếu chạm hạn mức hoặc hết ngân sách, các mục đã xác minh vẫn được giữ. Đoạn dài giữ nguyên văn theo vị trí block. Chế độ tìm đoạn mặc định với Groq–Jina là naive, cấu hình được bằng POCS_LIGHTRAG_MODE. Hạn mức model vẫn do nhà cung cấp quyết định. Lỗi 429, hết thời gian, truy xuất rỗng và sai nguồn được báo riêng. Chỉ dùng văn bản công khai được phép gửi cho nhà cung cấp.
 
-## Khởi động bằng một lệnh
+## Dựng đồ thị và khởi động demo
 
-```powershell
-python -m backend.shared_demo --provider-env-file deploy/lightrag/.env.groq-jina --host 0.0.0.0 --port 8002
-```
+Tạo thư mục kết quả mới khi dựng lại. Thêm hai đường dẫn đồ thị sau khi các lệnh tạo dữ liệu đã xong.
+
+~~~powershell
+python -m backend.document_graph_cli --mode corpus --output-dir runtime/lightrag/demo-graph
+python -m backend.civil_semantic_cli --verify-cases --output-dir runtime/lightrag/demo-semantic
+python -m backend.shared_demo --provider-env-file deploy/lightrag/.env.groq-jina --host 127.0.0.1 --port 8002 --document-graph-file runtime/lightrag/demo-graph/document-graph.json --semantic-graph-cases runtime/lightrag/demo-semantic/cases.json
+~~~
+
+Kiểm tra model trong cấu hình local. Bản thử dùng openai/gpt-oss-20b **qua Groq**, cùng embedding Jina đã cấu hình. Dùng host 0.0.0.0 thay cho 127.0.0.1 khi quản trị chủ động mở truy cập LAN.
 
 Máy chủ mở `http://127.0.0.1:8002`. Thành viên cùng LAN mở `http://<IP-máy-chủ>:8002`; nếu firewall chặn thì quản trị cho phép đúng cổng trên mạng của nhóm. Không tự public lên Internet. Chạy đúng **một process/worker**, không dùng reload hoặc nhiều worker vì lock, nguồn và kết quả demo được giữ trong process này. Chỉ tiến trình chủ cần Docker và provider credentials.
 
