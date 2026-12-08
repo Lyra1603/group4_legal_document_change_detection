@@ -39,9 +39,28 @@ class RetrievalError(RuntimeError):
         super().__init__(code)
 
 
+_GROQ_FAILURES = {
+    'GROQ_REQUEST_TOO_LARGE': 'INPUT_TOO_LARGE',
+    'GROQ_DAILY_LIMIT': 'DAILY_LIMIT',
+    'GROQ_UPSTREAM_TIMEOUT': 'TIMEOUT',
+    'GROQ_BUDGET_TIMEOUT': 'TIMEOUT',
+    'GROQ_RATE_LIMIT_WAIT': 'RATE_LIMIT_WAIT',
+    'GROQ_UPSTREAM_RATE_LIMITED': 'RATE_LIMITED',
+    'GROQ_ACCESS_DENIED': 'ACCESS_DENIED',
+    'GROQ_UPSTREAM_UNAVAILABLE': 'UNAVAILABLE',
+}
+
+
+def _groq_failure(message):
+    return next((code for marker, code in _GROQ_FAILURES.items() if marker in message), None)
+
+
 def _index_failure_code(docs):
     # Return only known codes. Provider messages can contain input or secrets.
     errors = [str(doc.get('error_msg') or '') for doc in docs if doc.get('status') == 'failed']
+    for message in errors:
+        if code := _groq_failure(message):
+            return 'INDEX_PROVIDER_' + code
     rules = (
         ('INDEX_OUTPUT_TRUNCATED', r'EmptyTruncatedResponseError|empty.+truncat'),
         ('INDEX_PROVIDER_RATE_LIMITED', r'\b(?:429|RateLimitError|RESOURCE_EXHAUSTED|RATE_TOKEN_LIMIT_EXCEEDED|RATE_REQUEST_LIMIT_EXCEEDED)\b'),
@@ -190,9 +209,6 @@ class LightRAGClient:
                 raise RetrievalError("RETRIEVAL_TIMEOUT")
             try:
                 with self.http.stream(method, path, timeout=min(self.config.timeout, remaining), **kwargs) as r:
-                    if r.status_code in {500, 502, 503, 504} and retryable and attempt == 0:
-                        time.sleep(min(1.0, max(0.0, end - time.monotonic())))
-                        continue
                     if r.status_code == 429:
                         hint = r.headers.get("Retry-After", "")
                         delay = int(hint) if re.fullmatch(r"[0-9]{1,6}", hint) else None
@@ -209,6 +225,13 @@ class LightRAGClient:
                         code = "INDEX_PROVIDER_RATE_LIMITED" if indexing else "RETRIEVAL_PROVIDER_RATE_LIMITED"
                         raise RetrievalError(code, retry_after=delay)
                     if r.status_code >= 300:
+                        if path == "/query/data":
+                            first = next(r.iter_bytes(chunk_size=4096), b"")
+                            if code := _groq_failure(first.decode("utf-8", errors="replace")):
+                                raise RetrievalError("RETRIEVAL_PROVIDER_" + code)
+                        if r.status_code in {500, 502, 503, 504} and retryable and attempt == 0:
+                            time.sleep(min(1.0, max(0.0, end - time.monotonic())))
+                            continue
                         raise RetrievalError("RETRIEVAL_HTTP_ERROR")
                     data = bytearray()
                     for part in r.iter_bytes():
@@ -398,6 +421,8 @@ class LightRAGClient:
             "chunk_top_k": self.config.top_k, "max_total_tokens": self.config.max_tokens,
             "enable_rerank": False})
         if result.get("status") != "success" or not isinstance(result.get("data"), dict):
+            if code := _groq_failure(str(result.get("message") or "")):
+                raise RetrievalError("RETRIEVAL_PROVIDER_" + code)
             raise RetrievalError("RETRIEVAL_FAILED")
         data = result["data"]
         if not isinstance(data.get("chunks"), list):
@@ -424,9 +449,15 @@ class LightRAGClient:
                 self._save("NO_INGESTION_ACKNOWLEDGED")
                 return None
             tracks = [(track["track_id"], set(track["sources"])) for track in self.tracks]
-            docs = [doc for track_id, sources in tracks for doc in self._track(track_id, sources, deadline=end)]
-            if len(self.ids) != len(self.registry_sources) or any(d.get("status") not in {"processed", "failed"} for d in docs):
-                raise RetrievalError("CLEANUP_PENDING")
+            while True:
+                docs = [doc for track, sources in tracks for doc in self._track(track, sources, deadline=end)]
+                if len(self.ids) == len(self.registry_sources) and all(
+                    doc.get("status") in {"processed", "failed"} for doc in docs
+                ):
+                    break
+                # A provider failure can stop a batch before other acknowledged
+                # documents finish updating their status.
+                self._pause(end, code="CLEANUP_PENDING")
             if docs:
                 response = self._request("DELETE", "/documents/delete_document", deadline=end,
                                          json={"doc_ids": sorted(self.ids.values()),
@@ -435,10 +466,18 @@ class LightRAGClient:
                     raise RetrievalError("CLEANUP_PENDING")
                 while any(self._track(track, sources, deadline=end) for track, sources in tracks):
                     self._pause(end)
-            health = self._request("GET", "/health", deadline=end)
-            counts = self._request("GET", "/documents/status_counts", deadline=end).get("status_counts")
-            if health.get("pipeline_busy") or health.get("pipeline_active") or not isinstance(counts, dict) or not counts or any(v != 0 for v in counts.values()):
-                raise RetrievalError("CLEANUP_PENDING")
+            while True:
+                health = self._request("GET", "/health", deadline=end)
+                counts = self._request("GET", "/documents/status_counts", deadline=end).get("status_counts")
+                if not isinstance(counts, dict) or not counts or any(type(v) is not int for v in counts.values()):
+                    raise RetrievalError("CLEANUP_PENDING")
+                if not (health.get("pipeline_busy") or health.get("pipeline_active") or any(counts.values())):
+                    break
+                if not docs:
+                    raise RetrievalError("CLEANUP_PENDING")
+                # Upstream can drop the last track row before its background deletion
+                # clears the pipeline flag and persists storage.
+                self._pause(end, code="CLEANUP_PENDING")
             self._save("DELETION_CONFIRMED_SERVER_STILL_RESERVED")
             return None
         except RetrievalError:

@@ -79,6 +79,10 @@ if(config.mode==='SHARED_CONTEXT'){
     if (data.state === 'FAILED' && !operationError) {
       const hints = {
         INDEX_PROVIDER_RATE_LIMITED: 'Dịch vụ AI đã chạm hạn mức. Quản trị kiểm tra quota trước khi thử lại.',
+        INDEX_PROVIDER_RATE_LIMIT_WAIT: 'Thời gian chờ ngân sách Groq vượt thời hạn lập chỉ mục.',
+        INDEX_PROVIDER_DAILY_LIMIT: 'Dịch vụ AI đã hết hạn mức trong ngày.',
+        INDEX_PROVIDER_INPUT_TOO_LARGE: 'Một yêu cầu vượt ngân sách token của máy chủ.',
+        INDEX_PROVIDER_TIMEOUT: 'Hết thời gian chờ nhà cung cấp AI.',
         INDEX_PROVIDER_ACCESS_DENIED: 'Dịch vụ AI từ chối truy cập. Quản trị kiểm tra key, quyền model và số dư.',
         INDEX_PROVIDER_UNAVAILABLE: 'Dịch vụ AI tạm thời không phản hồi. Quản trị kiểm tra lại sau.',
         REAL_SERVICE_CONFIGURATION_REQUIRED: 'Máy chủ thiếu cấu hình model hoặc embedding.',

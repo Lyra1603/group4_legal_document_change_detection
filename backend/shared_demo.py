@@ -49,6 +49,11 @@ MESSAGES = {
     'CORPUS_SNAPSHOT_MISMATCH': 'CSV hoặc DOCX đã thay đổi so với snapshot. Cần dựng lại đồ thị và lập chỉ mục cùng bộ dữ liệu.',
     'CORPUS_INDEX_SCOPE_MISMATCH': 'Danh sách văn bản trong chỉ mục không khớp với danh mục CSV và DOCX hiện tại.',
     'INDEX_FAILED': 'Index thất bại. Quản trị kiểm tra provider, quota/billing và cấu hình model.',
+    'RETRIEVAL_PROVIDER_RATE_LIMIT_WAIT': 'Thời gian chờ ngân sách Groq vượt thời hạn truy vấn.',
+    'RETRIEVAL_PROVIDER_RATE_LIMITED': 'Groq báo chạm hạn mức khi truy vấn.',
+    'RETRIEVAL_PROVIDER_DAILY_LIMIT': 'Groq đã hết hạn mức trong ngày.',
+    'RETRIEVAL_PROVIDER_TIMEOUT': 'Hết thời gian chờ Groq trả kết quả.',
+    'RETRIEVAL_PROVIDER_INPUT_TOO_LARGE': 'Yêu cầu truy vấn vượt ngân sách token đã cấu hình.',
     'RETRIEVAL_HTTP_ERROR': 'Dịch vụ truy xuất từ chối hoặc chưa xử lý được yêu cầu.',
     'RETRIEVAL_EMPTY': 'Không nhận được bằng chứng; chưa thể kết luận nội dung pháp luật.',
 }
@@ -335,6 +340,7 @@ def main():
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--port', type=int, default=8000)
     parser.add_argument('--provider-env-file', type=Path)
+    parser.add_argument('--runtime-dir', type=Path, help='Local working files and rate-control diagnostics')
     parser.add_argument('--document-graph-file', type=Path)
     parser.add_argument('--semantic-graph-cases', type=Path, help='cases.json from the civil semantic CLI')
     parser.add_argument('--indexed-corpus-root', type=Path)
@@ -371,7 +377,7 @@ def main():
         if (location / 'docker.exe').exists():
             os.environ['PATH'] = str(location) + os.pathsep + os.environ.get('PATH', '')
     import uvicorn
-    uvicorn.run(create_app(settings=settings, document_graph_path=args.document_graph_file,
+    uvicorn.run(create_app(settings=settings, runtime=args.runtime_dir, document_graph_path=args.document_graph_file,
                            semantic_graph_cases=args.semantic_graph_cases, indexed_corpus=indexed_corpus,
                            indexed_catalog=args.indexed_corpus_catalog),
                 host=args.host, port=args.port, workers=1)

@@ -49,7 +49,8 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     page.goto(base)
     nodes, edges = len(graph['nodes']), len(graph['edges'])
     amendments = sum(edge['relation'] == 'AMENDS' for edge in graph['edges'])
-    edges += int(verify_semantic)
+    semantic_count = 2 if verify_semantic else 0
+    edges += semantic_count
     assert nodes and edges and amendments
     all_edges = f'Đang hiện {dot_number(nodes)} nút · {dot_number(edges)} cạnh'
     expect(path.get_by_text(all_edges, exact=True)).to_be_visible(timeout=REQUEST_TIMEOUT_MS)
@@ -65,7 +66,7 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     painted_ms = round((monotonic() - begin) * 1000)
     path.get_by_role('button', name='Chỉ hiện nút', exact=True).click()
     path.get_by_role('checkbox', name='Quan hệ trực tiếp', exact=True).check()
-    direct_edges = edges - int(verify_semantic)
+    direct_edges = edges - semantic_count
     filtered = (f'Đang hiện {dot_number(nodes)} nút · {dot_number(direct_edges)} / {dot_number(edges)} cạnh đang hiện'
                 if verify_semantic else all_edges)
     expect(path.get_by_text(filtered, exact=True)).to_be_visible()
@@ -94,19 +95,18 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
         path.get_by_role('button', name='Xem bằng chứng quanh nút').click()
         semantic_filter = path.get_by_role('checkbox', name='Quan hệ ngữ nghĩa', exact=True)
         semantic_edge = path.locator('.graph-edge').filter(has_text='Quan hệ ngữ nghĩa')
-        expect(semantic_edge).to_have_count(1)
+        expect(semantic_edge).to_have_count(semantic_count)
         semantic_filter.uncheck()
         expect(semantic_edge).to_have_count(0)
         expect(path.locator('.graph-edge').first).to_be_visible()
         semantic_filter.check()
         direct_filter = path.get_by_role('checkbox', name='Quan hệ trực tiếp', exact=True)
         direct_filter.uncheck()
-        expect(path.locator('.graph-edge')).to_have_count(1)
-        expect(semantic_edge).to_be_visible()
+        expect(path.locator('.graph-edge')).to_have_count(semantic_count)
         direct_filter.check()
         expect(path.locator('.graph-edge').nth(1)).to_be_visible()
         path.locator('.graph-network').screenshot(path=evidence_dir / 'rg04-do-thi.png')
-        semantic_edge.click()
+        path.get_by_role('button', name='Quan hệ ngữ nghĩa · 21/2021/NĐ-CP', exact=True).press('Enter')
         evidence = path.locator('.graph-evidence')
         expect(evidence).to_contain_text('dataset:159372 · block:60')
         expect(evidence).to_contain_text('dataset:147004 · block:121')
@@ -114,6 +114,12 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
         expect(evidence).to_contain_text('Điều 23 · Khoản 2')
         expect(evidence.locator('blockquote')).to_have_count(2)
         evidence.screenshot(path=evidence_dir / 'rg04-hai-dau.png')
+        path.get_by_role('button', name='Quan hệ ngữ nghĩa · 91/2015/QH13', exact=True).press('Enter')
+        expect(evidence).to_contain_text('dataset:159372 · block:60')
+        expect(evidence).to_contain_text('dataset:95942 · block:')
+        expect(evidence).to_contain_text('Điều 319 · Khoản 2')
+        expect(evidence.locator('blockquote')).to_have_count(2)
+        evidence.screenshot(path=evidence_dir / 'blds319-hai-dau.png')
 
     page.get_by_label('Chọn bộ dữ liệu mẫu').select_option('case_02')
     page.get_by_role('button', name='Nạp file mẫu', exact=False).click()

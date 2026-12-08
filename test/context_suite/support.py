@@ -59,12 +59,19 @@ class ContractServer:
             if track_id not in self.tracks:
                 return httpx.Response(404, json={"error": "unknown track"})
             docs = self.tracks[track_id]
+            if self.behavior == "cleanup_inflight":
+                self.behavior = "normal"
+                docs = [{**doc, "status": "processing"} for doc in docs]
             return httpx.Response(200, json={"track_id": track_id, "documents": docs,
                                            "total_count": len(docs), "status_summary": {}})
         if path == "/query/data":
             self.queries.append(body['query'])
             if self.behavior == "timeout":
                 raise httpx.ReadTimeout("contract double timeout", request=request)
+            if self.behavior == "groq_wait":
+                return httpx.Response(500, json={"detail": "GROQ_RATE_LIMIT_WAIT"})
+            if self.behavior == "groq_daily":
+                return httpx.Response(200, json={"status": "fail", "message": "GROQ_DAILY_LIMIT"})
             chunks = [{"file_path": r["file_path"], "content": r["content"],
                        "chunk_id": f"chunk-{i}", "reference_id": str(i)}
                       for i, r in enumerate(self.records)]

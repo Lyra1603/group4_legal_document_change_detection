@@ -14,6 +14,7 @@ import uuid
 from ..demo_runner import run_demo_analysis
 from ..document_processing.target_lookup import load_catalog
 from ..pipeline import issue
+from .groq_relay import GroqBudget, GroqRelay
 from .owned_server import OwnedLightRAG
 from .provider_settings import provider_environment
 from .lightrag_client import RetrievalError
@@ -75,7 +76,7 @@ class SharedContextService:
         self.corpus = dict(state='IDLE', issues=[], source_kind='REAL_DATASET_METADATA',
                            full_text_indexed=False, sources={}, graph=None, evidence=[])
         self.comparisons = OrderedDict()
-        self.next_long_index_at = 0.0
+        self.groq_relay = None
 
     @property
     def configured(self):
@@ -88,7 +89,16 @@ class SharedContextService:
     def _server(self, session, budget):
         if not self.configured:
             raise RetrievalError('REAL_SERVICE_CONFIGURATION_REQUIRED')
-        return self.server_factory(self.runtime, session, self.settings, budget=budget)
+        options = {'budget': budget}
+        if self.server_factory is OwnedLightRAG and self.settings.get('LEGAL_AI_PROVIDER') == 'groq-jina':
+            if self.groq_relay is None:
+                try:
+                    self.runtime.mkdir(parents=True, exist_ok=True)
+                    self.groq_relay = GroqRelay(GroqBudget(self.settings, self.runtime / 'groq-requests.jsonl'))
+                except (ValueError, OSError):
+                    raise RetrievalError('GROQ_RELAY_CONFIGURATION_FAILED') from None
+            options['groq_relay'] = self.groq_relay
+        return self.server_factory(self.runtime, session, self.settings, **options)
 
     def status(self):
         with self.state_lock:
@@ -195,19 +205,10 @@ class SharedContextService:
                         artifact['issues'].append('GRAPH_UNAVAILABLE_OR_UNVERIFIED')
             mixed = self.settings.get('LEGAL_AI_PROVIDER') == 'groq-jina'
 
-            def pace_index():
-                # One extraction at a time on long documents. Leave time for cleanup and the direct report.
-                wait = self.next_long_index_at - time.monotonic()
-                if wait > 0:
-                    if time.monotonic() + wait >= client.deadline:
-                        raise RetrievalError('INDEX_TIMEOUT')
-                    time.sleep(wait)
-                self.next_long_index_at = time.monotonic() + 30
-
             catalog = catalog if catalog is not None else lambda: load_catalog(self.root)
             outcome = run_demo_analysis(parsed, comparison_id, deadline,
                 context_client=client, context_sink=capture, graph_sink=finish_graph,
-                pack_context_blocks=mixed, before_long_batch=pace_index if mixed and client else None,
+                pack_context_blocks=mixed,
                 base_catalog=catalog, expected_base_number=expected_base_number)
             attempted_ids = {item['amendment_id'] for item in artifact['items']}
             if client is not None:
@@ -244,6 +245,8 @@ class SharedContextService:
 
     def close(self):
         self.executor.shutdown(wait=True, cancel_futures=True)
-        if self.corpus_server:
-            return self.corpus_server.finish()
-        return []
+        try:
+            return self.corpus_server.finish() if self.corpus_server else []
+        finally:
+            if self.groq_relay:
+                self.groq_relay.close()

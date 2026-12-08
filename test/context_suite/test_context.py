@@ -64,6 +64,18 @@ class ContextTests(unittest.TestCase):
             list(pool.map(lambda _: client.index(self.chunks), [1, 2]))
         self.assertEqual(server.calls.count(("POST", "/documents/texts")), 1)
 
+    def test_terminal_groq_query_errors_are_preserved_and_not_retried(self):
+        for index, (behavior, expected) in enumerate((
+            ("groq_wait", "RETRIEVAL_PROVIDER_RATE_LIMIT_WAIT"),
+            ("groq_daily", "RETRIEVAL_PROVIDER_DAILY_LIMIT"),
+        )):
+            with self.subTest(behavior=behavior):
+                client, server = self.client(behavior, url=f"http://localhost:{9660 + index}")
+                client.index(self.chunks)
+                result = build_context(self.item, self.registry, client, text_diff=self.diff)
+                self.assertEqual([issue["code"] for issue in result.issues], [expected])
+                self.assertEqual(server.calls.count(("POST", "/query/data")), 1)
+
     def test_same_article_different_document_version_not_merged(self):
         self.assertEqual(self.chunks[2].text, self.chunks[3].text)
         self.assertNotEqual(self.chunks[2].file_source, self.chunks[3].file_source)
@@ -136,6 +148,13 @@ class ContextTests(unittest.TestCase):
         with ThreadPoolExecutor(2) as pool:
             a, b = list(pool.map(run, [1, 2]))
         self.assertTrue(a.isdisjoint(b))
+
+    def test_cleanup_waits_for_an_acknowledged_batch_to_settle(self):
+        client, server = self.client()
+        client.index(self.chunks)
+        server.behavior = "cleanup_inflight"
+        self.assertIsNone(client.cleanup(budget=1))
+        self.assertEqual(set(server.deleted), {"doc-0", "doc-1", "doc-2", "doc-3"})
 
     def test_cleanup_busy_is_pending_and_never_global_delete(self):
         client, server = self.client("cleanup_busy")
