@@ -7,7 +7,7 @@ import unicodedata
 from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
 
-from .civil_semantic_graph import extract_attributes
+from .civil_semantic_graph import RULE_ID, extract_attributes
 from .document_graph import CORPUS_DIR
 from ..document_processing.parser.legal_structure_parser import parse_docx
 
@@ -17,7 +17,17 @@ def search_key(text):
     return ''.join(char for char in normalized if not unicodedata.combining(char))
 
 
-def semantic_endpoint(nodes, root, node_id, endpoint):
+SEMANTIC_CASES = {
+    "RG-04": ("dataset:159372", "dataset:147004",
+              "Điểm a khoản 1 Điều 6 xác định mốc đăng ký quyền sử dụng đất. "
+              "Khoản 2 Điều 23 sử dụng mốc đăng ký để xác định hiệu lực đối kháng."),
+    "BLDS-319": ("dataset:159372", "dataset:95942",
+                 "Điểm a khoản 1 Điều 6 xác định mốc đăng ký đối với quyền sử dụng đất. "
+                 "Khoản 2 Điều 319 dùng thời điểm đăng ký để xác định hiệu lực đối kháng của thế chấp."),
+}
+
+
+def semantic_endpoint(nodes, root, node_id, endpoint, role):
     node = nodes.get(node_id)
     if node is None:
         raise ValueError('NODE_MISSING')
@@ -38,6 +48,7 @@ def semantic_endpoint(nodes, root, node_id, endpoint):
         raise ValueError('DOCX_UNREADABLE') from exc
     fields = ('article', 'clause', 'point', 'source_ref', 'start', 'end', 'quote')
     if not any(all(item[field] == endpoint[field] for field in fields)
+               and item["values"].get("semantic_role", {}).get("code") == role
                for item in extract_attributes(tree, node_id, node.get('number'))):
         raise ValueError('QUOTE_OR_LOCATOR_MISMATCH')
     return {**{field: endpoint[field] for field in fields},
@@ -45,48 +56,64 @@ def semantic_endpoint(nodes, root, node_id, endpoint):
             'version_sha256': digest, 'path': node['source']['path']}
 
 
-def load_rg04(path, nodes, root):
+def load_semantic_cases(path, nodes, root):
     try:
         cases = json.loads(path.read_text(encoding='utf-8'))
-        case, = (item for item in cases if item['case'] == 'RG-04')
-        edge = case['edge']
-        if (case['passed'] is not True or edge['type'] != 'SEMANTIC' or edge['status'] != 'SUPPORTED'
-                or edge['direction'] != 'SOURCE_SETS_EVENT_USED_BY_TARGET'
-                or edge['rule_id'] != 'LAND_SECURITY_REGISTRATION_TIME'
-                or (edge['source_id'], edge['target_id']) != ('dataset:159372', 'dataset:147004')):
-            raise ValueError('CASE_NOT_VERIFIED')
     except FileNotFoundError:
-        return None, ['RG-04: RESULT_MISSING']
-    except (OSError, ValueError, TypeError, KeyError):
-        return None, ['RG-04: RESULT_INVALID']
-    evidence, issues = [], []
-    for side in ('source', 'target'):
-        try:
-            evidence.append(semantic_endpoint(nodes, root, edge[side + '_id'], edge[side]))
-        except (TypeError, KeyError):
-            issues.append(f'RG-04 · {side}: SOURCE_METADATA_INVALID')
-        except ValueError as exc:
-            issues.append(f'RG-04 · {side}: {exc}')
-    if issues:
-        return None, issues
-    return dict(
-        id='semantic:RG-04', case_id='RG-04', source_id=edge['source_id'], target_id=edge['target_id'],
-        relation='SEMANTIC', evidence=evidence,
-        explanation=('Điểm a khoản 1 Điều 6 xác định mốc đăng ký quyền sử dụng đất. '
-                     'Khoản 2 Điều 23 sử dụng mốc đăng ký để xác định hiệu lực đối kháng.'),
-    ), []
+        return [], ['SEMANTIC: RESULT_MISSING']
+    except (OSError, ValueError):
+        return [], ['SEMANTIC: RESULT_INVALID']
+    if not isinstance(cases, list):
+        return [], ['SEMANTIC: RESULT_INVALID']
+
+    accepted, issues = [], []
+    for case_id, (source_id, target_id, explanation) in SEMANTIC_CASES.items():
+        matches = [case for case in cases if isinstance(case, dict) and case.get('case') == case_id]
+        if not matches:
+            continue
+        case = matches[0]
+        if any(other != case for other in matches[1:]):
+            issues.append(f'{case_id}: CONFLICTING_RESULTS')
+            continue
+        edge = case.get('edge')
+        expected = {'type': 'SEMANTIC', 'status': 'SUPPORTED', 'rule_id': RULE_ID,
+                    'direction': 'SOURCE_SETS_EVENT_USED_BY_TARGET', 'relation': 'REGISTRATION_TIME_APPLIES',
+                    'source_id': source_id, 'target_id': target_id}
+        if case.get('passed') is not True or not isinstance(edge, dict) or any(
+                edge.get(key) != value for key, value in expected.items()):
+            issues.append(f'{case_id}: CASE_NOT_VERIFIED')
+            continue
+        evidence = []
+        for side, role in [('source', 'sets_registration_time'), ('target', 'uses_registration_time')]:
+            try:
+                evidence.append(semantic_endpoint(nodes, root, edge[side + '_id'], edge[side], role))
+            except (TypeError, KeyError, AttributeError):
+                issues.append(f'{case_id} · {side}: SOURCE_METADATA_INVALID')
+            except ValueError as exc:
+                issues.append(f'{case_id} · {side}: {exc}')
+        if len(evidence) == 2:
+            accepted.append(dict(id='semantic:' + case_id, case_id=case_id, rule_id=RULE_ID,
+                                 source_id=source_id, target_id=target_id, relation='SEMANTIC',
+                                 evidence=evidence, explanation=explanation))
+    return accepted, issues
 
 
 class DocumentGraphView:
     def __init__(self, path, *, semantic_path=None, root=None):
         graph = json.loads(path.read_text(encoding='utf-8'))
         self.nodes = {node['id']: node for node in graph['nodes']}
-        self.edges = graph['edges']
-        self.semantic_review = []
+        self.edges = [edge for edge in graph['edges'] if edge['relation'] != 'SEMANTIC']
+        self.semantic_review = (['SEMANTIC: USE_VERIFIED_CASE_FILE']
+                                if len(self.edges) != len(graph['edges']) else [])
         if semantic_path is not None:
-            edge, self.semantic_review = load_rg04(semantic_path, self.nodes, root)
-            if edge is not None:
-                self.edges.insert(0, edge)
+            edges, issues = load_semantic_cases(semantic_path, self.nodes, root)
+            self.edges[0:0] = edges
+            self.semantic_review.extend(issues)
+        self.semantic_sources = defaultdict(list)
+        for edge in self.edges:
+            if edge['relation'] == 'SEMANTIC':
+                number = self.nodes[edge['source_id']]['number']
+                self.semantic_sources[number].append(edge)
         self.incident = defaultdict(list)
         for edge in self.edges:
             for key in ('source_id', 'target_id'):
