@@ -89,7 +89,7 @@ class CorpusGraphTests(unittest.TestCase):
     def test_shared_graph_api_reports_missing_data_and_paginates_neighbors(self):
         path = self.root / 'graph.json'
         with TestClient(create_app(settings={}, runtime=self.root / 'runtime',
-                                   document_graph_path=path)) as client:
+                                   document_graph_path=path, snapshot_root=self.root)) as client:
             endpoint = '/api/demo/document-graph'
             missing = client.get(endpoint)
             self.assertEqual(missing.status_code, 503)

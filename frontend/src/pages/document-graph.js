@@ -68,6 +68,8 @@ export function mountDocumentGraph(make, request) {
       + number.format(counts.MISSING_FULL_TEXT || 0) + ' thiếu toàn văn'
       + (readError ? ' · ' + number.format(readError) + ' lỗi đọc' : '') + ' | '
       + number.format(direct) + ' cạnh trực tiếp · ' + number.format(semantic) + ' cạnh ngữ nghĩa';
+    totals.textContent += data.snapshot_status === 'MATCHED'
+      ? ' · Kho và đồ thị cùng snapshot' : ' · Chưa xác minh snapshot kho và đồ thị';
     form.hidden = !nodes;
     review.hidden = !issues.length;
     review.textContent = issues.length ? 'Quan hệ ngữ nghĩa cần rà soát · ' + issues.join(' · ') : '';

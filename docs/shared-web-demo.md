@@ -111,3 +111,40 @@ Kiểm chứng Groq–Jina qua web bằng bộ metadata thật trên, sau đó c
 - case_02 tự nạp bản V1 đã ghim theo checksum và chạy đối chiếu.
 - case_10 nhận diện hai đích. 05/2011/TT-BTP có bản ứng viên cần xác nhận. 22/2010/TT-BTP yêu cầu bổ sung V1. Kết quả cho đích có nguồn được giữ khi đích kia còn thiếu.
 - Với khoản dài, câu truy xuất dùng các đoạn sát vị trí thay đổi. Bước Semantic vẫn nhận Text Diff đầy đủ. Đồ thị ẩn nút/cạnh thiếu nguồn và ghi số lượng hoặc lý do trong phần kiểm tra nguồn.
+
+
+## Snapshot chung giữa danh mục, DOCX, đồ thị và chỉ mục
+
+Đồ thị dựng bằng `document_graph_cli --mode corpus` ghi thêm `corpus_binding` gồm hash CSV ứng viên, danh sách đường dẫn DOCX tương đối và hash từng file. Mọi DOCX trong thư mục đều thuộc snapshot, kể cả file chưa được chọn qua bản ghi success. Nhờ vậy thêm, xóa, đổi tên hoặc sửa file cũng làm đổi snapshot. ID này không phụ thuộc đường dẫn máy tính và không chứng nhận hiệu lực hay thứ tự sửa đổi pháp lý.
+
+Khi lập chỉ mục bằng `backend.corpus_cli`, truyền `--catalog data/legal-dataset-study/data/ung_vien_dan_su.csv` và `--root data/legal-dataset-study/data/lightrag`. Manifest ghi cùng `corpus_binding`, bên cạnh `snapshot_id` sẵn có của lượt index. ID lượt index cũ vẫn dùng để nhận diện ledger, không thay bằng ID mới. Chỉ những DOCX được ánh xạ qua bản ghi success mới được index; snapshot chung vẫn theo dõi toàn bộ thư mục.
+
+Khi resume, binding phải khớp. Nếu nguồn thay đổi giữa lúc index, manifest không được đánh dấu READY. Với manifest cũ thiếu binding hoặc nguồn đã đổi, quản trị dựng lại đồ thị và dùng manifest/workspace riêng cho snapshot đã duyệt; không tự xóa chỉ mục cũ hoặc tự gắn nhãn mới cho nó.
+
+Kiểm tra offline, không gọi model:
+
+```powershell
+python -m backend.corpus_snapshot_cli --graph runtime/lightrag/demo-graph/document-graph.json
+# Khi đã có manifest index thật, thêm --manifest <duong-dan-manifest.json>
+```
+
+`GRAPH_ONLY` nghĩa là CSV/DOCX/đồ thị khớp, chưa kiểm tra chỉ mục. `MATCHED` khi cả manifest READY có cùng binding và ánh xạ ID/hash đúng với các file success; đây chỉ là kiểm tra cục bộ, chưa phải kiểm tra sức khỏe dịch vụ hoặc chất lượng retrieval. `INDEX_NOT_READY` nghĩa là snapshot khớp nhưng manifest chưa READY. Lệnh trả mã lỗi khác 0 khi thiếu binding, nguồn lệch hoặc chỉ mục chưa sẵn sàng.
+
+Demo có `GET /api/demo/integration` để xem trạng thái này. Khi gắn chỉ mục, có thể truyền `--indexed-corpus-catalog` nếu CSV không ở vị trí mặc định. API query kiểm tra binding, danh sách ID và hash trước khi gọi LightRAG; kiểm tra ledger/workspace và nguyên văn nguồn hiện có vẫn được giữ. API đồ thị kiểm tra lại danh sách file và thông tin thay đổi mỗi yêu cầu; hash file không đổi được cache trong tiến trình theo size/mtime/ctime/inode. File thay đổi được hash lại trước khi dùng đồ thị. Lượt kiểm tra đầu tiên có thể chậm hơn do đọc hash toàn kho. Kiểm tra offline/build/ingest luôn đọc hash mới, không dùng cache này. Cơ chế cache giả định filesystem cục bộ bình thường, không chống sửa file có chủ ý rồi giữ nguyên mọi thuộc tính stat. Đồ thị cũ thiếu binding chỉ được xem với trạng thái UNVERIFIED và không được dùng cho phân tích tác động gián tiếp. Các lượt đối chiếu dùng chỉ mục riêng theo nguồn nộp vào vẫn giữ phạm vi riêng, chưa tự trở thành chỉ mục toàn kho.
+
+Kiểm thử bổ sung: `python -m unittest test.context_suite.test_corpus_snapshot -v`.
+
+
+### Tập thử nhỏ có thể tái hiện
+
+```powershell
+python -m test.ci.snapshot_pilot --output-dir runtime/lightrag/snapshot-pilot
+# Sau khi kiểm tra provider và khóa còn hiệu lực:
+python -m test.ci.snapshot_pilot --output-dir runtime/lightrag/snapshot-pilot --provider-env-file <file-cau-hinh> --budget 1800
+```
+
+Bước chuẩn bị sao chép bốn DOCX thật (ID 26170, 56666, 159372, 147004), tạo CSV cùng snapshot, dựng cạnh sửa đổi 08/2014/TT-BTP → 05/2011/TT-BTP và kiểm chứng riêng cạnh ngữ nghĩa 99/2022/NĐ-CP → 21/2021/NĐ-CP. Đây là hai ca riêng; chưa có S thật trong tập này sửa 99/2022 để nghiệm thu chuỗi tác động gián tiếp. Những văn bản chỉ được dẫn chiếu mà không nằm trong bốn file vẫn hiện là thiếu toàn văn.
+
+Lượt thật dùng container/workspace riêng và index toàn văn bốn file qua `run_corpus_ingest` (truyền `repo_root` để giải đúng đường dẫn CSV của tập mẫu). Sau READY, script kiểm tra binding và truy xuất ba câu hỏi bằng LightRAG chế độ naive: ID, hash, vị trí và nguyên văn phải được adapter kiểm chứng; từng câu hỏi còn phải tìm thấy văn bản kỳ vọng. Sau đó script sửa một bản sao DOCX, yêu cầu query phải bị từ chối vì lệch snapshot, rồi khôi phục file. Kết quả và bằng chứng nằm trong `pilot-summary.json` và `index/*.json`, không có API key. Container thử được dừng và gỡ sau lượt chạy; READY trong artifact là kết quả lịch sử, không có nghĩa dịch vụ còn chạy. Sau lượt index lỗi, dùng thư mục output mới cho lần chạy mới.
+
+`MATCHED_VERIFIED` của tập mẫu không chứng minh chất lượng ngữ nghĩa toàn kho hoặc tác động gián tiếp. Các test dùng HTTP double được ghi riêng, không tính là lượt LightRAG thật.
