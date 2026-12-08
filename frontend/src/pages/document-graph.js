@@ -59,8 +59,15 @@ export function mountDocumentGraph(make, request) {
   const detailButton = button('Quanh một văn bản', () => setMode(false));
   switcher.append(fullButton, detailButton);
 
-  function showTotals(nodes, edges, issues = []) {
-    totals.textContent = number.format(nodes) + ' nút · ' + number.format(edges) + ' cạnh';
+  function showTotals(data) {
+    const {node_count: nodes, edge_count: edges, semantic_review: issues = [],
+      full_text_counts: counts = {}, direct_edge_count: direct = edges, semantic_edge_count: semantic = 0} = data;
+    const available = (counts.AVAILABLE || 0) + (counts.AVAILABLE_IN_PILOT || 0) + (counts.AVAILABLE_OUTSIDE_PILOT || 0);
+    const readError = counts.READ_ERROR || 0;
+    totals.textContent = number.format(nodes) + ' nút · ' + number.format(available) + ' có DOCX · '
+      + number.format(counts.MISSING_FULL_TEXT || 0) + ' thiếu toàn văn'
+      + (readError ? ' · ' + number.format(readError) + ' lỗi đọc' : '') + ' | '
+      + number.format(direct) + ' cạnh trực tiếp · ' + number.format(semantic) + ' cạnh ngữ nghĩa';
     form.hidden = !nodes;
     review.hidden = !issues.length;
     review.textContent = issues.length ? 'Quan hệ ngữ nghĩa cần rà soát · ' + issues.join(' · ') : '';
@@ -75,7 +82,7 @@ export function mountDocumentGraph(make, request) {
     detailButton.setAttribute('aria-pressed', String(!full));
     if (full) {
       const snapshot = await overview.load();
-      if (fullMode && snapshot) showTotals(snapshot.node_count, snapshot.edge_count, snapshot.semantic_review);
+      if (fullMode && snapshot) showTotals(snapshot);
       else if (fullMode) totals.textContent = '';
     } else {
       select(id);
@@ -270,7 +277,7 @@ export function mountDocumentGraph(make, request) {
       const data = await request(endpoint + '?' + params);
       if (run !== selectionRun) return;
       selectionId = data.node?.id;
-      if (!fullMode) showTotals(data.node_count, data.edge_count, data.semantic_review);
+      if (!fullMode) showTotals(data);
       renderNeighborhood(data);
     } catch (error) {
       if (run !== selectionRun) return;

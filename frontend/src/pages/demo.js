@@ -342,7 +342,23 @@ function renderAnalysisSummary(panel, report) {
     node('p',(labels[report.status] || report.status) + ' · ' + report.coverage.targets_with_diff
       + '/' + report.coverage.target_count + ' đích có kết quả so sánh'),
     node('p',report.coverage.catalog_candidates + ' ứng viên trong danh mục tại lúc tìm đích','source'),
-    node('p','Tác động gián tiếp: chưa phân tích.','review-reason'));
+    node('p',report.coverage.indirect_analysis === 'NOT_RUN'
+      ? 'Tác động gián tiếp: chưa phân tích.'
+      : 'Tác động gián tiếp: đã rà trong phạm vi cạnh và điều khoản có căn cứ.','review-reason'));
+  for (const warning of report.warnings.filter(item => item.code === 'INDIRECT_ANALYSIS_SCOPE')) {
+    summary.append(node('p',warning.message,'review-reason'));
+  }
+  for (const impact of report.indirect_impacts || []) {
+    const entry = node('details');
+    entry.append(node('summary','Có thể ảnh hưởng · ' + impact.related_document_number + ' · ' + impact.related_locator),
+      node('p',impact.reason));
+    for (const evidence of impact.evidence) {
+      entry.append(node('h5',evidence.role),node('p',sourceLabel(evidence, {}),'source'),
+        node('blockquote',evidence.quote));
+      if (evidence.path) entry.append(node('p',evidence.path,'source'));
+    }
+    summary.append(entry);
+  }
   if (report.unresolved_amendments.length) {
     const pending = node('details');
     pending.append(node('summary',report.unresolved_amendments.length + ' mục chưa xử lý'));
@@ -389,7 +405,15 @@ function renderTargets() {
       : lookupStatus === 'NEEDS_V1' ? 'Kho chưa có V1 cho đích này. Hãy bổ sung file nếu có.'
       : 'Có bản ứng viên. Hãy xác nhận đúng phiên bản trước khi đối chiếu.';
     card.append(node('p',status));
-    if (target.selection_reason) card.append(node('p', target.selection_reason, 'source selection-reason'));
+    if (target.report) {
+      const base = target.source_bindings?.v1 || target.report.base_document;
+      const historical = target.selection?.historical_version_verified;
+      card.append(node('p','V1 đã dùng: ' + base.filename,'source'),
+        node('p',historical ? 'Đã xác minh phiên bản lịch sử.'
+          : 'Đã xác nhận file cho đích này. Phiên bản lịch sử chưa được xác minh.','source'));
+    } else if (target.selection_reason) {
+      card.append(node('p', target.selection_reason, 'source selection-reason'));
+    }
     if (target.error) card.append(node('p',target.error.message || target.error,'report-issue error'));
     sourceInstructions(card,target.instructions);
     if (target.report) card.append(selectTargetAction('Xem báo cáo đích này',()=>showReport(target.report,{withContext:!scoped})));
@@ -404,9 +428,11 @@ function renderTargets() {
         if (!retrieval.items.some(item => item.evidence?.length)) {
           section.append(node('p','Chưa có đoạn nguồn truy xuất đã xác minh.'));
         }
-        if (retrieval.issues?.length) section.append(node('p',retrieval.issues.join(' · '),'review-reason'));
         for (const item of retrieval.items) {
           section.append(node('h5',item.amendment_id),node('p',item.general_context || ''));
+          for (const issue of item.issues || []) {
+            section.append(node('p',issue.code + ' · ' + issue.message,'review-reason'));
+          }
           for (const evidence of item.evidence || []) {
             const source = node('details');
             source.append(node('summary',evidence.document_id + ' · ' + evidence.source_refs.join(', ')),
@@ -415,6 +441,7 @@ function renderTargets() {
           }
         }
       }
+      if (retrieval?.issues?.length) section.append(node('p',retrieval.issues.join(' · '),'review-reason'));
       card.append(section);
     }
     for (const candidate of target.candidates) {
@@ -434,7 +461,7 @@ function renderTargets() {
         const file = upload.files[0];
         if (file) runRequest(signal=>compareTarget(target,null,file,signal));
       });
-      const label = lookupStatus === 'NEEDS_V1'
+      const label = lookupStatus === 'NEEDS_V1' && !target.report
         ? `Bổ sung V1 cho ${target.document_number}`
         : `Nộp V1 khác cho ${target.document_number}`;
       const uploadLabel = node('label',label,'secondary file-button');

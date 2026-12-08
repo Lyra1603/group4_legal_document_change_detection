@@ -75,6 +75,7 @@ class SharedContextService:
         self.corpus = dict(state='IDLE', issues=[], source_kind='REAL_DATASET_METADATA',
                            full_text_indexed=False, sources={}, graph=None, evidence=[])
         self.comparisons = OrderedDict()
+        self.next_long_index_at = 0.0
 
     @property
     def configured(self):
@@ -171,7 +172,7 @@ class SharedContextService:
             if not acquired:
                 raise RetrievalError('DEMO_BUSY')
             server = self._server(uuid.uuid4().hex, max(30, min(600, int(deadline - time.monotonic()))))
-            server.deadline = min(server.deadline, deadline)
+            server.deadline = min(server.deadline, deadline - 42)
             server.comparison_id = comparison_id
             client = server.start()
             artifact["retrieval_attempted"] = True
@@ -183,19 +184,42 @@ class SharedContextService:
         try:
             def capture(context, text, registry):
                 artifact['items'].append(dict(amendment_id=context.amendment['amendment_id'],
-                    evidence=context.amendment['context']['evidence'],
+                    evidence=list(context.verified_evidence),
                     general_context=context.amendment['context']['general_context'],
-                    verified=bool(client and client.ready and not context.issues), issues=context.issues))
-                if client is not None and client.ready:
+                    verified=bool(context.verified_evidence and not context.issues), issues=context.issues))
+            def finish_graph(registry):
+                if client is not None and client.ready and any(item['evidence'] for item in artifact['items']):
                     try:
                         artifact['graph'] = graph_view(client.graph(), registry)
                     except (RetrievalError, ValueError):
                         artifact['issues'].append('GRAPH_UNAVAILABLE_OR_UNVERIFIED')
+            mixed = self.settings.get('LEGAL_AI_PROVIDER') == 'groq-jina'
+
+            def pace_index():
+                # One extraction at a time on long documents. Leave time for cleanup and the direct report.
+                wait = self.next_long_index_at - time.monotonic()
+                if wait > 0:
+                    if time.monotonic() + wait >= client.deadline:
+                        raise RetrievalError('INDEX_TIMEOUT')
+                    time.sleep(wait)
+                self.next_long_index_at = time.monotonic() + 30
+
             catalog = catalog if catalog is not None else lambda: load_catalog(self.root)
             outcome = run_demo_analysis(parsed, comparison_id, deadline,
-                context_client=client, context_sink=capture,
-                pack_context_blocks=self.settings.get('LEGAL_AI_PROVIDER') == 'groq-jina',
+                context_client=client, context_sink=capture, graph_sink=finish_graph,
+                pack_context_blocks=mixed, before_long_batch=pace_index if mixed and client else None,
                 base_catalog=catalog, expected_base_number=expected_base_number)
+            attempted_ids = {item['amendment_id'] for item in artifact['items']}
+            if client is not None:
+                for result in outcome.results:
+                    item = result['amendment']
+                    aid = item['amendment_id']
+                    if item['applicability'] != 'APPLIES' or aid in attempted_ids:
+                        continue
+                    artifact['items'].append(dict(amendment_id=aid, evidence=[], general_context='', verified=False,
+                        issues=[{**issue('context', 'RETRIEVAL_SCOPE_NOT_PROCESSED',
+                                         'Chỉ truy xuất từng mục sửa đổi có đủ nội dung trước và sau.'),
+                                 'amendment_id': aid}]))
             artifact['state'] = 'READY' if artifact['items'] and all(x['verified'] for x in artifact['items']) and not artifact['issues'] else 'PARTIAL'
             for code in artifact['issues']:
                 outcome.warnings.append(issue('context', code, 'LightRAG chưa xác minh được; xem trạng thái Context.'))

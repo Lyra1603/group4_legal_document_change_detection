@@ -57,6 +57,20 @@ class SAnalysisTests(unittest.TestCase):
                 first_links = first['targets'][0]['instruction_results']
                 self.assertTrue(any(len(ids) == 3 for ids in first_links.values()))
 
+                result = next(item for item in first['targets'][0]['report']['results']
+                              if item['amendment']['target_locator'] == 'Điều 14 / khoản 2')
+                change, = result['semantic_diff']['changes']
+                aspect, = change['aspects']
+                score, = result['scoring']
+                self.assertTrue(change['is_meaningful_change'])
+                self.assertEqual(aspect['field_group'], 'PROCEDURE_AUTHORITY')
+                self.assertIn('văn bản chứng nhận nội dung đăng ký', aspect['old_quote'])
+                self.assertIn('01 bản sao Giấy chứng nhận', aspect['new_quote'])
+                self.assertEqual({ref['document_id'] for ref in aspect['evidence']}, {'v1', 's'})
+                self.assertEqual(score['change_id'], change['change_id'])
+                self.assertIsNone(score['significance'])
+                self.assertTrue(score['needs_review'])
+
                 wrong = submit(entries[1], paths[0])
                 self.assertEqual(wrong['errors'][0]['code'], 'V1_CANDIDATE_CHANGED')
                 self.assertEqual(wrong['targets'][0]['report']['comparison_id'], first_comparison)

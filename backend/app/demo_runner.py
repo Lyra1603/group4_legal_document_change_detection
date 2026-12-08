@@ -13,8 +13,9 @@ from .document_processing.amendment_linker import link_amendments
 from .change_analysis.text_diff import compute_text_diff
 from .change_analysis.semantic_diff import detect_semantic_changes
 from .change_analysis.scorer import score_changes
-from .context.context_builder import build_context, prepare_index
-from .context.chunk_builder import build_chunks, pack_adjacent_chunks
+from .context.context_builder import ContextBuild, _failure, build_context, prepare_index
+from .context.chunk_builder import build_chunks, pack_adjacent_chunks, split_long_chunks
+from .context.lightrag_client import RetrievalError
 from .context.source_registry import SourceRegistry
 from .context.semantic_bridge import run_semantic_stage
 from .schemas.report_validation import validate_amendment, validate_report, validate_sources
@@ -52,7 +53,8 @@ def classify_demo_results(results):
     return 'SUCCESS'
 
 
-def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, context_sink=None, pack_context_blocks=False,
+def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, context_sink=None, graph_sink=None, pack_context_blocks=False,
+                      before_long_batch=None,
                       verified_base_number=None, base_catalog=None, expected_base_number=None):
     base = next(document for document in parsed if document.document.role == 'BASE')
     amendment = next(document for document in parsed if document.document.role == 'AMENDMENT')
@@ -72,29 +74,92 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
                                if w['code'] == 'CONTEXT_NOT_CONFIRMED'}
     if context_client is None:
         warnings.append(issue('context', 'LIGHTRAG_DISABLED', 'LightRAG chưa bật; đang dùng nguồn cục bộ, không giả lập retrieval.'))
-    warnings.append(issue('semantic', 'LOCAL_BASELINE_ONLY', 'Demo quy tắc cục bộ; model chưa chọn, không tự xác nhận ngữ cảnh hoặc mức tác động.'))
+    warnings.append(issue('semantic', 'LOCAL_BASELINE_ONLY', 'Demo dùng các quy tắc ngữ nghĩa có phạm vi hẹp; xem căn cứ và trạng thái của từng nhận định.'))
     if context_client is None and any(p.document.role == 'REFERENCE' for p in parsed):
         warnings.append(issue('context', 'REFERENCES_NOT_ANALYZED', 'Đã đọc tài liệu tham chiếu nhưng chưa truy xuất/đối chiếu đầy đủ; không tự xác nhận đủ ngữ cảnh.'))
     # Version labels here mean uploaded content identity only, not legal effect.
     versions = {d: 'uploaded-source' for d in boundary.documents}
     chunks = build_chunks(comparison_id, list(boundary.documents.values()), versions,
                           max_chunks=5000, max_chars=100000)
+    by_item = {}
     if context_client is not None and items:
-        # Explicit narrow coverage: index all source blocks cited by recognized
-        # amendments plus uploaded reference blocks; never truncate silently.
-        selected = set()
         for item in items:
-            for evidence in [item['instruction'], *item['evidence']]:
-                selected.update((evidence['document_id'], ref) for ref in evidence['source_refs'])
-            for effect in item['effect_info']:
-                for evidence in effect['evidence']:
-                    selected.update((evidence['document_id'],ref) for ref in evidence['source_refs'])
+            sources = [item['instruction'], *item['evidence']]
+            sources.extend(e for effect in item['effect_info'] for e in effect['evidence'])
+            by_item[item['amendment_id']] = {(e['document_id'], ref) for e in sources for ref in e['source_refs']}
+        selected = set().union(*by_item.values())
         chunks = [c for c in chunks if (c.document_id, c.source_ref) in selected or c.role == 'REFERENCE']
         if pack_context_blocks:
-            chunks = pack_adjacent_chunks(chunks, context_client.config.max_chunk_chars)
+            limit = context_client.config.max_chunk_chars
+            chunks = split_long_chunks(pack_adjacent_chunks(chunks, limit), limit)
         warnings.append(issue('context', 'RETRIEVAL_SCOPE_LIMITED',
-            'LightRAG chỉ index các block bằng chứng chỉ dẫn/đích và tài liệu tham chiếu đã nộp; chưa phải toàn bộ kho pháp luật.'))
+            'Chỉ mục tạm ưu tiên block nguồn của từng chỉ dẫn và có thể thiếu phần tham chiếu.'))
     registry = SourceRegistry(chunks, list(boundary.documents.values()))
+    batched = pack_context_blocks and context_client is not None and len(chunks) > context_client.config.max_chunks
+    indexed = set()
+    index_error = None
+    partial_index = {}
+    # Fill each batch in order of first use. Source IDs stay unique within the comparison.
+    ordered = {}
+    item_chunks = {}
+    if batched:
+        for key, refs in by_item.items():
+            selected_chunks = [c for c in chunks if any((c.document_id, ref) in refs for ref in c.source_refs)]
+            item_chunks[key] = {c.file_source for c in selected_chunks}
+            ordered.update((c.file_source, c) for c in selected_chunks)
+        ordered.update((c.file_source, c) for c in chunks)
+
+    def with_index_failure(value, error):
+        key = value['amendment_id']
+        if batched and item_chunks[key] & indexed and getattr(context_client, 'ready', False):
+            partial_index[key] = error
+            return ContextBuild(value, [], None)
+        return _failure(value, error.code, retry_after=error.retry_after, detail=error.detail)
+
+    def prepare(value):
+        nonlocal index_error
+        if context_client is None:
+            return prepare_index(value, registry, None)
+        if index_error is not None:
+            return with_index_failure(value, index_error)
+        if not batched:
+            if not indexed:
+                prepared = prepare_index(value, registry, context_client)
+                if prepared.issues:
+                    index_error = RetrievalError(prepared.issues[0]['code'])
+                    return prepared
+                indexed.update(registry.chunks)
+        else:
+            needed = item_chunks[value['amendment_id']]
+            if not needed:
+                return _failure(value, 'INDEX_SOURCE_NOT_AVAILABLE')
+            try:
+                while not needed <= indexed:
+                    # Send this item's missing sources first, then fill remaining capacity.
+                    remaining = [key for key in ordered if key not in indexed]
+                    remaining.sort(key=lambda key: key not in needed)
+                    if before_long_batch is not None:
+                        before_long_batch()
+                    size = 1 if before_long_batch is not None else min(3, context_client.config.max_chunks)
+                    batch = remaining[:size]
+                    context_client.index_batch([ordered[key] for key in batch])
+                    indexed.update(batch)
+            except RetrievalError as exc:
+                index_error = exc
+                return with_index_failure(value, exc)
+        return ContextBuild(value, [], None)
+
+    def retrieve(value, diff):
+        context = build_context(value, registry, context_client, text_diff=diff, accepted_sources=indexed)
+        error = partial_index.get(value['amendment_id'])
+        if error is None:
+            return context
+        partial = _failure(context.amendment, error.code, context.retrieved,
+                           retry_after=error.retry_after, detail=error.detail)
+        partial.issues.extend(context.issues)
+        partial.verified_evidence = context.verified_evidence
+        return partial
+
     results = []
     max_chars = int(os.getenv('POCS_DEMO_MAX_UNIT_CHARS', '12000'))
     if max_chars < 1:
@@ -119,8 +184,8 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
             results.append({'amendment': item, 'text_diff': None, 'semantic_diff': None, 'scoring': None})
             continue
         context, text, semantic = run_semantic_stage(item,
-            context_prepare=lambda value: prepare_index(value, registry, context_client),
-            context_work=lambda value, diff: build_context(value, registry, context_client, text_diff=diff),
+            context_prepare=prepare,
+            context_work=retrieve,
             text_diff=compute_text_diff,
             semantic_diff=lambda enriched, diff: detect_semantic_changes(
                 enriched, diff, review_is_context_only=(
@@ -134,6 +199,9 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
             context_sink(context, text, registry)
         warnings.extend(context.issues)
         results.append(result)
+    if graph_sink is not None and indexed:
+        graph_sink(SourceRegistry([chunk for key, chunk in registry.chunks.items() if key in indexed],
+                                  list(registry.documents.values())))
     status = classify_demo_results(results)
     if status == 'FAILED':
         warnings.append(issue('analysis', 'NO_USABLE_ANALYSIS',

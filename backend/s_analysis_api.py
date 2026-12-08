@@ -8,6 +8,7 @@ from uuid import uuid4
 
 from fastapi import File, Form, HTTPException, Response, UploadFile
 
+from .app.context.indirect_impact import analyze_indirect
 from .app.document_processing.effect_extractor import extract_effect_info
 from .app.document_processing.target_lookup import discover_targets, file_digest
 from .app.pipeline import PipelineInputError, run_comparison
@@ -15,7 +16,7 @@ from .app.s_analysis import Analysis, AnalysisStore, snapshot_id, source_binding
 from .main import DEADLINE_SECONDS, MAX_REFERENCE_FILES, _comparison_lock, _save_upload
 
 
-def add_analysis_routes(app, catalog, inspect_upload, get_context=None):
+def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_graph=None):
     store = AnalysisStore()
 
     @app.post('/api/demo/analyses')
@@ -64,6 +65,8 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None):
                     else:
                         analysis.save_comparison(target_id, report, bindings, selection,
                                                  get_context(report["comparison_id"]) if get_context else None)
+                        if get_graph is not None:
+                            analysis.indirect[target_id] = analyze_indirect(get_graph(), target_id, report, bindings)
                 except PipelineInputError as exc:
                     analysis.attempt_errors[target_id] = {'code': exc.code, 'message': str(exc)}
                 except HTTPException as exc:

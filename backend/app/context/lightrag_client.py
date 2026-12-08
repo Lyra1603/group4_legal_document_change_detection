@@ -7,6 +7,7 @@ or dynamic workspace switching is used.
 """
 from __future__ import annotations
 
+from email.utils import parsedate_to_datetime
 import hashlib
 import json
 import os
@@ -31,8 +32,10 @@ MAX_QUERY_CHARS = 8000
 
 class RetrievalError(RuntimeError):
     """Safe code only; response bodies/credentials must not enter logs/errors."""
-    def __init__(self, code: str):
+    def __init__(self, code: str, *, retry_after=None, detail=None):
         self.code = code
+        self.retry_after = retry_after
+        self.detail = detail
         super().__init__(code)
 
 
@@ -40,6 +43,7 @@ def _index_failure_code(docs):
     # Return only known codes. Provider messages can contain input or secrets.
     errors = [str(doc.get('error_msg') or '') for doc in docs if doc.get('status') == 'failed']
     rules = (
+        ('INDEX_OUTPUT_TRUNCATED', r'EmptyTruncatedResponseError|empty.+truncat'),
         ('INDEX_PROVIDER_RATE_LIMITED', r'\b(?:429|RateLimitError|RESOURCE_EXHAUSTED|RATE_TOKEN_LIMIT_EXCEEDED|RATE_REQUEST_LIMIT_EXCEEDED)\b'),
         ('INDEX_PROVIDER_ACCESS_DENIED', r'\b(?:401|402|403|AUTHZ_INSUFFICIENT_BALANCE|AUTH_INVALID_API_KEY)\b'),
         ('INDEX_PROVIDER_UNAVAILABLE', r'\b(?:502|503|504|SERVICE_UNAVAILABLE)\b'),
@@ -48,6 +52,18 @@ def _index_failure_code(docs):
         if any(re.search(pattern, message, re.IGNORECASE) for message in errors):
             return code
     return 'INDEX_FAILED'
+
+
+def _index_failure(docs):
+    code = _index_failure_code(docs)
+    waits = []
+    if code == 'INDEX_PROVIDER_RATE_LIMITED':
+        for doc in docs:
+            match = re.search(r'try again in (\d+(?:\.\d+)?)(ms|s)\b', str(doc.get('error_msg') or ''), re.I)
+            if match:
+                seconds = float(match[1]) / (1000 if match[2].lower() == 'ms' else 1)
+                waits.append(min(86400, int(seconds + 0.999)))
+    return RetrievalError(code, retry_after=max(waits) if waits else None)
 
 
 def lock_file(lock_path):
@@ -177,8 +193,21 @@ class LightRAGClient:
                     if r.status_code in {500, 502, 503, 504} and retryable and attempt == 0:
                         time.sleep(min(1.0, max(0.0, end - time.monotonic())))
                         continue
-                    if r.status_code == 429 and method == "POST" and path == "/documents/texts":
-                        raise RetrievalError("INDEX_PROVIDER_RATE_LIMITED")
+                    if r.status_code == 429:
+                        hint = r.headers.get("Retry-After", "")
+                        delay = int(hint) if re.fullmatch(r"[0-9]{1,6}", hint) else None
+                        if hint and delay is None:
+                            try:
+                                delay = max(0, int(parsedate_to_datetime(hint).timestamp() - time.time() + 0.999))
+                            except (ValueError, TypeError, OverflowError, OSError):
+                                pass
+                        indexing = method == "POST" and path == "/documents/texts"
+                        if (not indexing and retryable and attempt == 0 and delay is not None
+                                and time.monotonic() + delay < end):
+                            time.sleep(delay)
+                            continue
+                        code = "INDEX_PROVIDER_RATE_LIMITED" if indexing else "RETRIEVAL_PROVIDER_RATE_LIMITED"
+                        raise RetrievalError(code, retry_after=delay)
                     if r.status_code >= 300:
                         raise RetrievalError("RETRIEVAL_HTTP_ERROR")
                     data = bytearray()
@@ -265,9 +294,13 @@ class LightRAGClient:
 
     def _index_batch(self, chunks: list[SourceChunk]):
         sources = {c.file_source for c in chunks}
-        if (not chunks or len(sources) != len(chunks) or len(chunks) > self.config.max_chunks
-                or any(c.comparison_id != self.comparison_id or len(c.text) > self.config.max_chunk_chars for c in chunks)):
-            raise RetrievalError("INDEX_INPUT_INVALID")
+        oversized = sum(len(c.text) > self.config.max_chunk_chars for c in chunks)
+        foreign = sum(c.comparison_id != self.comparison_id for c in chunks)
+        if not chunks or len(sources) != len(chunks) or len(chunks) > self.config.max_chunks or oversized or foreign:
+            raise RetrievalError("INDEX_INPUT_INVALID", detail=(
+                f"Số đoạn {len(chunks)}/{self.config.max_chunks}, vượt độ dài {oversized}, "
+                f"trùng nguồn {len(chunks) - len(sources)}, sai lượt đối chiếu {foreign}."
+            ))
         if self.state.get("phase") == "SUBMITTING_UNKNOWN_UNTIL_ACK":
             raise RetrievalError("INDEX_SUBMISSION_UNCERTAIN")
         prior = next((track for track in self.tracks if set(track.get("sources", [])) == sources), None)
@@ -281,7 +314,7 @@ class LightRAGClient:
                     prior["phase"] = "FAILED"
                     self.track_id = track_id
                     self._save("BATCH_FAILED")
-                    raise RetrievalError(_index_failure_code(docs))
+                    raise _index_failure(docs)
                 if len(docs) == len(chunks) and all(d.get("status") == "processed" for d in docs):
                     prior["phase"] = "READY"
                     self.track_id = track_id
@@ -290,7 +323,7 @@ class LightRAGClient:
                     self._save("READY" if self.ready else "BATCH_READY")
                     return
                 self.track_id = track_id
-                self._pause(self.deadline)
+                self._pause(self.deadline, code="INDEX_TIMEOUT")
         if sources & self.registry_sources:
             raise RetrievalError("INDEX_SOURCE_DUPLICATE")
         if not self.submitted:
@@ -316,14 +349,14 @@ class LightRAGClient:
             if any(d.get("status") == "failed" for d in docs):
                 track["phase"] = "FAILED"
                 self._save("BATCH_FAILED")
-                raise RetrievalError(_index_failure_code(docs))
+                raise _index_failure(docs)
             if len(docs) == len(chunks) and all(d.get("status") == "processed" for d in docs):
                 track["phase"] = "READY"
                 phases = {t.get("phase") for t in self.tracks}
                 self.ready = "READY" in phases and phases <= {"READY", "FAILED"}
                 self._save("READY" if self.ready else "BATCH_READY")
                 return
-            self._pause(self.deadline)
+            self._pause(self.deadline, code="INDEX_TIMEOUT")
 
     def _resume_tracks(self):
         for track in self.tracks:
@@ -343,16 +376,16 @@ class LightRAGClient:
                     self.track_id = track_id
                     break
                 self.track_id = track_id
-                self._pause(self.deadline)
+                self._pause(self.deadline, code="INDEX_TIMEOUT")
         phases = {t.get("phase") for t in self.tracks}
         self.ready = bool(self.tracks) and "READY" in phases and phases <= {"READY", "FAILED"}
         self.submitted = bool(self.tracks)
         self._save("READY" if self.ready else "RESUMED")
 
-    def _pause(self, deadline):
+    def _pause(self, deadline, *, code="INDEX_NOT_READY"):
         remaining = deadline - time.monotonic()
         if remaining <= 0:
-            raise RetrievalError("INDEX_NOT_READY")
+            raise RetrievalError(code)
         time.sleep(min(self.config.poll_interval, remaining))
 
     def query(self, query: str):
@@ -390,7 +423,8 @@ class LightRAGClient:
                     return "CLEANUP_PENDING"
                 self._save("NO_INGESTION_ACKNOWLEDGED")
                 return None
-            docs = self._track(deadline=end)
+            tracks = [(track["track_id"], set(track["sources"])) for track in self.tracks]
+            docs = [doc for track_id, sources in tracks for doc in self._track(track_id, sources, deadline=end)]
             if len(self.ids) != len(self.registry_sources) or any(d.get("status") not in {"processed", "failed"} for d in docs):
                 raise RetrievalError("CLEANUP_PENDING")
             if docs:
@@ -399,7 +433,7 @@ class LightRAGClient:
                                                "delete_file": False, "delete_llm_cache": True})
                 if response.get("status") != "deletion_started":
                     raise RetrievalError("CLEANUP_PENDING")
-                while self._track(deadline=end):
+                while any(self._track(track, sources, deadline=end) for track, sources in tracks):
                     self._pause(end)
             health = self._request("GET", "/health", deadline=end)
             counts = self._request("GET", "/documents/status_counts", deadline=end).get("status_counts")

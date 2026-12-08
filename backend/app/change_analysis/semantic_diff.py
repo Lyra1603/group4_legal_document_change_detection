@@ -70,6 +70,18 @@ def _direct_changes(old, new):
     return []
 
 
+def _registration_notice_change(before, after):
+    """Recognize the stated deliverable in a source-quoted notice procedure."""
+    prefix = 'Trung tâm Đăng ký gửi '
+    old = 'văn bản chứng nhận nội dung đăng ký'
+    new = ('01 bản sao Giấy chứng nhận đăng ký giao dịch bảo đảm, hợp đồng, '
+           'thông báo việc kê biên tài sản thi hành án')
+    if (prefix + old + ' ' in before and prefix + new + ' ' in after
+            and prefix + new not in before and prefix + old not in after):
+        return old, new
+    return None
+
+
 def detect_semantic_changes(item, text_diff, *, context_complete=False,
                             review_is_context_only=False):
     before, after = item['before_text'], item['after_text']
@@ -129,7 +141,21 @@ def detect_semantic_changes(item, text_diff, *, context_complete=False,
     if (diff_valid and old_quote and new_quote and item['operation'] == 'AMEND'
             and item['applicability'] == 'APPLIES' and item['target_unit_ids']):
         effective_dates = _effective_date_values(old_quote, new_quote)
-    if effective_dates:
+    notice = (_registration_notice_change(old_quote, new_quote)
+              if diff_valid and item['operation'] == 'AMEND' and item['applicability'] == 'APPLIES'
+              and item['target_unit_ids'] and old_quote and new_quote else None)
+    if notice:
+        meaningful = True
+        details = ('Trung tâm Đăng ký gửi loại giấy tờ được nêu cụ thể hơn: '
+                   'một bản sao Giấy chứng nhận. Khi thực hiện thủ tục, cần đối chiếu loại giấy tờ phải gửi.')
+        aspects = [{'aspect_id': item['amendment_id'] + ':aspect_1', 'field_group': 'PROCEDURE_AUTHORITY',
+                    'old_value': notice[0], 'new_value': notice[1], 'interpretation': details,
+                    'evidence': [ref for ref in refs if (
+                        ref['document_id'] == item['target_document'] and notice[0] in ref['quote']
+                        or ref['document_id'] == item['instruction']['document_id'] and notice[1] in ref['quote'])],
+                    'old_quote': notice[0], 'new_quote': notice[1],
+                    'needs_review': False, 'review_reason': ''}]
+    elif effective_dates:
         meaningful = True
         details = f'Khoản được sửa đổi ghi ngày hiệu lực của văn bản đích từ {effective_dates[0]} thành {effective_dates[1]}.'
         aspects = [{'aspect_id': item['amendment_id'] + ':aspect_1', 'field_group': 'SCOPE_EFFECT_TRANSITION',

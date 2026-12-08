@@ -114,7 +114,8 @@ class OwnedLightRAG:
             raise RetrievalError('SERVER_PORT_UNVERIFIED')
         config=LightRAGConfig('http://'+address,workspace,api_key=server_key,
                               timeout=180, top_k=8, max_tokens=3000 if mixed else 6000,
-                              max_chunks=12 if mixed else 30, max_chunk_chars=2500 if mixed else 5000)
+                              max_chunks=12 if mixed else 30, max_chunk_chars=2500 if mixed else 5000,
+                              mode=settings.get('POCS_LIGHTRAG_MODE', 'naive' if mixed else 'mix'))
         self.client=LightRAGClient(config,self.comparison_id,self.directory/'leases',deadline=self.deadline)
         startup=min(self.deadline,time.monotonic()+90)
         while time.monotonic()<startup:

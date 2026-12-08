@@ -94,8 +94,14 @@ class DocumentGraphView:
                 if node_id not in self.nodes:
                     raise ValueError('Graph edge has an unknown endpoint')
                 self.incident[node_id].append(edge)
+        node_statuses = defaultdict(int)
+        for node in self.nodes.values():
+            node_statuses[node['full_text_status']] += 1
+        semantic_edges = sum(edge['relation'] == 'SEMANTIC' for edge in self.edges)
         self.summary = dict(node_count=len(self.nodes), edge_count=len(self.edges),
-                            semantic_review=self.semantic_review)
+                            full_text_counts=dict(node_statuses),
+                            direct_edge_count=len(self.edges) - semantic_edges,
+                            semantic_edge_count=semantic_edges, semantic_review=self.semantic_review)
         self.default_id = ('dataset:56666' if 'dataset:56666' in self.nodes
                            else next(iter(self.incident), next(iter(self.nodes), None)))
         self.index = [
