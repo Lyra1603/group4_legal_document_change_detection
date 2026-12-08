@@ -1,6 +1,5 @@
 # Bảng thuật ngữ
 
-**Phạm vi thiết kế và nền chạy:** SRS mô tả mục tiêu của dự án. Đối chiếu code hiện tại và phần sau merge tại [common-baseline.md](common-baseline.md). Nền chung dùng `backend.demo:app`, DOCX, chưa bật LightRAG/model; thêm/bãi bỏ và nhiều đích chưa được demo tự áp dụng. Không đổi schema trong đợt đồng bộ 12/11. Fixture 30 → 15 ngày giữ mức tác động null và report PARTIAL, không là gold ngữ nghĩa đã duyệt.
 
 | Thuật ngữ | Định nghĩa đề xuất |
 | :--- | :--- |
@@ -21,7 +20,7 @@
 
 Người dùng nộp một văn bản sửa đổi S, có thể kèm bối cảnh. Hệ thống tìm các văn bản bị sửa và phiên bản trước sửa đổi V1 trong kho VBQPPL dân sự tiếng Việt do nhóm chuẩn bị. DOCX và PDF có lớp chữ là định dạng hỗ trợ. Hệ thống dựng nội dung sau sửa đổi ở cấp quy định, phân tích thay đổi trực tiếp và tìm tác động có thể có lên quy định trong các văn bản khác.
 
-**Phân biệt mục tiêu và code:** luồng chỉ S và báo cáo cấp S dưới đây là đặc tả cần triển khai. Nền sau PR #7 (`95e1d79`) vẫn nhận V1 + S qua `/api/compare`, demo tắt LightRAG/model; schema mục 1.1–1.7 không thay đổi trong đợt tài liệu này. Xem [nền chung](common-baseline.md).
+**Phạm vi thiết kế và nền chạy:** demo dùng chung đã có đầu vào S, báo cáo nhiều đích và ngữ cảnh LightRAG theo từng đích. Phạm vi triển khai cụ thể tại main `41a670e` được ghi trong [nền chung](common-baseline.md). Yêu cầu lựa chọn phiên bản pháp lý, phân tích nghĩa bằng LLM và tác động gián tiếp tiếp tục là mục tiêu phải hoàn thiện.
 
 Luồng xử lý mục tiêu:
 S + bối cảnh tùy chọn → Reader/Parser → Trích yêu cầu từ S → Agent truy xuất văn bản, phiên bản và quy định đích trong kho dân sự → Dựng nội dung trước/sau và chuẩn bị ngữ cảnh → Text Diff → Semantic Diff → Classifier & Scorer → Tìm và kiểm chứng tác động gián tiếp → Báo cáo cấp S. LightRAG hỗ trợ truy xuất. LLM và bộ quy tắc dân sự hỗ trợ diễn giải và chấm mức độ.
@@ -35,7 +34,7 @@ gọi Pipeline và trả báo cáo để giao diện hiển thị.
 
 Không triển khai Evaluator như một module/đầu việc độc lập. Kiểm thử chủ yếu do owner bên cung cấp và bên nhận tại từng điểm nối cùng thực hiện; Dũng điều phối tích hợp/Pipeline/API, Đức Anh điều phối kế hoạch đánh giá. Phép đo với đáp án chuẩn được thực hiện bằng kiểm thử/script trong `test/` khi cần, không mất trách nhiệm kiểm tra nghiệp vụ.
 
-Các kiểu dữ liệu mục 1.1–1.7 mô tả hợp đồng backend hiện có cho một đích. Mục 1.8 đặc tả hợp đồng cấp S cần triển khai. Các bộ kiểm tra của hợp đồng hiện có tiếp tục áp dụng ở cấp từng đích. Kiểm tra quan hệ giữa nhiều đích, văn bản và bằng chứng tác động thuộc hợp đồng cấp S.
+Các kiểu dữ liệu mục 1.1–1.7 mô tả hợp đồng backend hiện có cho một đích. Mục 1.8 đặc tả hợp đồng cấp S mục tiêu. API demo đã triển khai một phần dữ liệu và kiểm tra quan hệ nguồn; phần tác động gián tiếp và validator đầy đủ còn cần hoàn thiện. Các bộ kiểm tra của hợp đồng hiện có tiếp tục áp dụng ở cấp từng đích. Kiểm tra quan hệ giữa nhiều đích, văn bản và bằng chứng tác động thuộc hợp đồng cấp S.
 
 ## 1. Data Structures (Cấu trúc dữ liệu dùng chung)
 
@@ -375,7 +374,7 @@ Thứ tự kiểm tra: validate_payload(ExtractedDocument, document) và validat
 
 ### 1.8 Hợp đồng báo cáo cấp S
 
-Bảng mô tả dữ liệu tối thiểu cần triển khai. Tên trường dùng để đặc tả điểm nối. Hợp đồng API và validator thực thi cần được cập nhật tương ứng.
+Bảng mô tả dữ liệu tối thiểu của sản phẩm mục tiêu. API demo cấp S đã có analysis_id, snapshot danh mục, targets, source_bindings, instruction_results, unresolved_amendments và ngữ cảnh retrieval theo đích. Các bộ kiểm tra ComparisonReport vẫn áp dụng. Tác động gián tiếp, đối chiếu lịch sử phiên bản và validator cấp S đầy đủ còn cần hoàn thiện. Điểm gọi và vòng đời thực thi được ghi tại [luồng cấp S](s-analysis-demo.md).
 
 | Trường | Nội dung tối thiểu |
 |---|---|

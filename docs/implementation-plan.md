@@ -1,5 +1,7 @@
 # KẾ HOẠCH TRIỂN KHAI POCS THEO PHIÊN CODE
 
+**Đối chiếu triển khai ngày 07/12/2026.** Main `41a670e` đã có demo S nhiều đích, các mẫu ADD/REPEAL và ngữ cảnh LightRAG theo từng đích. Xem [trạng thái hiện tại](common-baseline.md) và [hợp đồng demo cấp S](s-analysis-demo.md). Các phân công, quyết định và kết quả mang ngày/commit tháng 11 bên dưới được đọc theo mốc lịch sử. Nghiệm thu phiên bản pháp lý, LLM và tác động gián tiếp tiếp tục theo BRD/SRS.
+
 Phạm vi nghiệp vụ lấy từ [BRD](brd.md), yêu cầu và dữ liệu từ [SRS](srs.md), cấu trúc và luồng chạy từ [Architecture](architecture.md). Xem [Decision](decision.md) để tra các quyết định đã chốt và [Workflow](workflow.md) để thực hiện quy trình làm việc.
 
 ## Phạm vi kế hoạch sau cập nhật nghiệp vụ ngày 20/11/2026

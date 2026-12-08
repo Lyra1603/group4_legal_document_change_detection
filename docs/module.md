@@ -1,5 +1,7 @@
 # MODULE — Phân công, cấu trúc và bàn giao
 
+**Đối chiếu triển khai ngày 07/12/2026.** Main `41a670e` đã có demo S nhiều đích, các mẫu ADD/REPEAL và ngữ cảnh LightRAG theo từng đích. Xem [trạng thái hiện tại](common-baseline.md) và [hợp đồng demo cấp S](s-analysis-demo.md). Các phân công, quyết định và kết quả mang ngày/commit tháng 11 bên dưới được đọc theo mốc lịch sử. Nghiệm thu phiên bản pháp lý, LLM và tác động gián tiếp tiếp tục theo BRD/SRS.
+
 **Dự án:** Legal Document Change Detection — POCS, Nhóm 4
 **Phiên bản:** Bản đầu tiên
 **Trạng thái:** Đang hoàn thiện theo các quyết định trong [decision.md](decision.md)
@@ -230,7 +232,7 @@ Phiên 1 giữ toàn văn cùng một đơn vị đối chiếu ở cả hai tr�
 
 Các fixture mô tả hợp đồng tại từng điểm nối. Trạng thái chỉ mục, câu query và dữ liệu hiển thị trong fixture dùng để mô phỏng, theo [README của bộ fixture](../data/module_handoff_fixtures/README.md). Tên hàm và chi tiết tích hợp còn mở được chốt khi có kết quả chạy.
 
-Binding code hiện tại: `adapt_documents(parsed) -> BoundaryData(documents, clauses, units)`; `link_amendments(boundary) -> (items, issues)`; `compute_text_diff(item)`; `detect_semantic_changes(item, text_diff)`; `score_changes(semantic)` (chưa nhận item riêng như wrapper fixture); runner `(parsed, comparison_id, deadline) -> AnalysisOutcome`. Fixture đóng gói input không quy định chữ ký hàm. Khi nối dùng adapter tại bên gọi, không sửa contract TypedDict hoặc buộc mọi module đổi hàm theo tên khóa JSON. PR #7 đã thực hiện điểm ghép query sau Text Diff và chuẩn bị index bằng kiểm thử HTTP mô phỏng; demo vẫn tắt retrieval. Đây là lõi từng đích, không phải query tìm V1 từ S hoặc tìm tác động lên B.
+Binding code hiện tại: `adapt_documents(parsed) -> BoundaryData(documents, clauses, units)`; `link_amendments(boundary) -> (items, issues)`; `compute_text_diff(item)`; `detect_semantic_changes(item, text_diff)`; `score_changes(semantic)` (chưa nhận item riêng như wrapper fixture); runner `(parsed, comparison_id, deadline) -> AnalysisOutcome`. Fixture đóng gói input không quy định chữ ký hàm. Khi nối dùng adapter tại bên gọi, không sửa contract TypedDict hoặc buộc mọi module đổi hàm theo tên khóa JSON. PR #7 đã thực hiện điểm ghép query sau Text Diff và chuẩn bị index bằng kiểm thử HTTP mô phỏng; demo tại mốc PR #7 tắt retrieval. Sau PR #31, demo dùng chung có truy xuất ngữ cảnh cho từng đích qua cùng dịch vụ /api/compare. Bước tìm B và phân tích tác động gián tiếp còn cần tích hợp.
 
 ### Bổ sung điểm nối từ quyết định Use Case ngày 20/11/2026
 

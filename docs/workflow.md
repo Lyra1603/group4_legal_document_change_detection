@@ -1,5 +1,7 @@
 # WORKFLOW — Quy trình làm việc, Git và kiểm thử chéo
 
+**Đối chiếu triển khai ngày 07/12/2026.** Main `41a670e` đã có demo S nhiều đích, các mẫu ADD/REPEAL và ngữ cảnh LightRAG theo từng đích. Xem [trạng thái hiện tại](common-baseline.md) và [hợp đồng demo cấp S](s-analysis-demo.md). Các phân công, quyết định và kết quả mang ngày/commit tháng 11 bên dưới được đọc theo mốc lịch sử. Nghiệm thu phiên bản pháp lý, LLM và tác động gián tiếp tiếp tục theo BRD/SRS.
+
 **Dự án:** Legal Document Change Detection — POCS, Nhóm 4
 **Phiên bản:** Bản đầu tiên
 **Trạng thái:** Bản dự thảo để nhóm đọc và thống nhất áp dụng
