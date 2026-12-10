@@ -1,0 +1,120 @@
+{
+  "input": "data/conversion-experiments/list-label-recovery/input-html/bbcde560-5353-11f1-b312-a130b2d24eaf.html",
+  "output": "data/legal-dataset-study/data/lightrag/34_2026_QĐ-UBND-bbcde560-5353-11f1-b312-a130b2d24eaf.docx",
+  "document_number": "34/2026/QĐ-UBND",
+  "document_number_evidence": [
+    {
+      "raw_value": "34/2026/QĐ-UBND",
+      "value": "34/2026/QĐ-UBND",
+      "source": "provided_metadata",
+      "status": "unchanged"
+    },
+    {
+      "raw_value": "34/2026/QĐ-UBND",
+      "value": "34/2026/QĐ-UBND",
+      "source": "document_header",
+      "status": "unchanged"
+    }
+  ],
+  "automatic_output_name": true,
+  "source_url": null,
+  "input_sha256": "7cec3ea38149a7cb4a25d7aa339eb0403a8f493f7587906f09ff643cf04ea247",
+  "output_sha256": "c2797af2e43792188fa176f15b49a56f88abec562aa7f46a145ea030d3a9cfe9",
+  "encoding": "utf-8",
+  "status": "needs_review",
+  "whitespace_policy": "Collapse HTML source indentation outside pre/pre-wrap; preserve explicit br; trim paragraph edge spaces.",
+  "integrity_non_whitespace_exact_match": true,
+  "non_whitespace_length_before": 5713,
+  "non_whitespace_length_after": 5713,
+  "paragraph_count": 68,
+  "table_count": 2,
+  "merged_cell_count": 0,
+  "linearized_table_count": 0,
+  "table_overlap_policy": "reject",
+  "table_layout_verified": null,
+  "generated_list_labels": [
+    {
+      "output_paragraph_0based": 44,
+      "prefix": "1. "
+    },
+    {
+      "output_paragraph_0based": 45,
+      "prefix": "2. "
+    },
+    {
+      "output_paragraph_0based": 46,
+      "prefix": "3. "
+    },
+    {
+      "output_paragraph_0based": 48,
+      "prefix": "• "
+    },
+    {
+      "output_paragraph_0based": 49,
+      "prefix": "• "
+    },
+    {
+      "output_paragraph_0based": 50,
+      "prefix": "• "
+    },
+    {
+      "output_paragraph_0based": 51,
+      "prefix": "• "
+    },
+    {
+      "output_paragraph_0based": 52,
+      "prefix": "• "
+    },
+    {
+      "output_paragraph_0based": 53,
+      "prefix": "• "
+    },
+    {
+      "output_paragraph_0based": 54,
+      "prefix": "• "
+    },
+    {
+      "output_paragraph_0based": 55,
+      "prefix": "• "
+    },
+    {
+      "output_paragraph_0based": 56,
+      "prefix": "• "
+    },
+    {
+      "output_paragraph_0based": 57,
+      "prefix": "• "
+    },
+    {
+      "output_paragraph_0based": 58,
+      "prefix": "• "
+    },
+    {
+      "output_paragraph_0based": 59,
+      "prefix": "• "
+    },
+    {
+      "output_paragraph_0based": 60,
+      "prefix": "• "
+    },
+    {
+      "output_paragraph_0based": 67,
+      "prefix": "•"
+    }
+  ],
+  "links": [],
+  "warnings": [
+    {
+      "code": "CSS_NOT_RENDERED",
+      "message": "Không thực thi CSS ngoài/class hoặc ẩn/hiện theo trình duyệt; giữ chữ trong body, cần kiểm tra bố cục/khối ẩn."
+    }
+  ],
+  "requires_visual_review": true,
+  "limitations": [
+    "Không chứng nhận toàn văn nguồn đủ/chính xác hoặc đúng phiên bản pháp lý.",
+    "Không khôi phục bố cục bản in; không tải ảnh/CSS, không OCR.",
+    "Nhãn danh sách HTML được tạo thành chữ và ghi riêng; cần duyệt trước khi dùng làm nhãn pháp lý.",
+    "So sánh bỏ qua khoảng trắng; không chứng minh ngắt đoạn hoặc khoảng cách từ đúng."
+  ],
+  "intermediate_files_retained": false
+}

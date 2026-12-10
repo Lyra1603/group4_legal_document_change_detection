@@ -269,6 +269,10 @@ class _Converter:
                     added = [p._p]
                 from docx.text.paragraph import Paragraph
                 p = Paragraph(added[0], parent)
+                # A blank source item still occupies its list number. A trailing
+                # separator on an otherwise empty paragraph is trimmed later.
+                if not ''.join(p._p.xpath('.//w:t/text()')).strip():
+                    label = label.rstrip()
                 run = p.add_run(label); _font(run)
                 p._p.remove(run._r)
                 position = 1 if p._p.pPr is not None else 0
@@ -392,7 +396,12 @@ def convert_html_to_docx(input_path, output_path=None, encoding=None, source_url
     if tree.xpath('//link[@rel="stylesheet"]|//style'):
         converter.warn('STYLESHEET_NOT_RENDERED', 'Không dựng lại stylesheet của trang web; chỉ ánh xạ định dạng inline cơ bản.')
     paragraph_indices = {p: i for i, p in enumerate(doc.element.body.iter(qn('w:p')))}
-    prefixes = {paragraph_indices[p]: prefix for p, prefix in converter.labels}
+    prefixes = {}
+    for paragraph, prefix in converter.labels:
+        index = paragraph_indices[paragraph]
+        # Outer list labels are prepended after nested labels on the same
+        # paragraph; retain all generated labels in their actual output order.
+        prefixes[index] = prefix + prefixes.get(index, '')
     if _compact(_doc_text(doc, prefixes)) != _compact(expected):
         raise RuntimeError('Kiểm tra toàn vẹn thất bại: chữ/thứ tự ngoài khoảng trắng khác HTML; không xuất đầu ra.')
     output.parent.mkdir(parents=True, exist_ok=True)

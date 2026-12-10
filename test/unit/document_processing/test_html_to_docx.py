@@ -66,6 +66,27 @@ class HtmlToDocxTests(unittest.TestCase):
         self.assertEqual(len(report['generated_list_labels']),3)
         self.assertTrue(report['integrity_non_whitespace_exact_match'])
 
+    def test_empty_list_item_keeps_number_without_failing_integrity(self):
+        doc, report = self.convert('<ol start="2"><li></li><li>Nội dung</li></ol>')
+        self.assertEqual([p.text for p in doc.paragraphs], ['2.', '3. Nội dung'])
+        self.assertEqual(report['generated_list_labels'][0]['prefix'], '2.')
+        self.assertTrue(report['integrity_non_whitespace_exact_match'])
+
+
+    def test_whitespace_only_list_item_keeps_next_number(self):
+        doc, report = self.convert('<ol><li><span>&nbsp;</span></li><li>A</li></ol>')
+        self.assertTrue(doc.paragraphs[0].text.startswith('1.'))
+        self.assertEqual(doc.paragraphs[1].text, '2. A')
+        self.assertTrue(report['integrity_non_whitespace_exact_match'])
+
+
+    def test_nested_list_without_parent_text_retains_all_generated_prefixes(self):
+        doc, report = self.convert('<ol><li><ul><li>A</li></ul></li><li>B</li></ol>')
+        self.assertEqual([p.text for p in doc.paragraphs], ['1. • A', '2. B'])
+        self.assertEqual(report['generated_list_labels'][0]['prefix'], '1. • ')
+        self.assertTrue(report['integrity_non_whitespace_exact_match'])
+
+
     def test_encoding_and_replacement_character_fail_closed(self):
         text='<html><head><meta charset="windows-1258"></head><body><p>ABC</p></body></html>'
         _, report=self.convert(text,encoding='cp1258')

@@ -1,0 +1,140 @@
+{
+  "status": "COMPLETE",
+  "completed_at": "2026-12-04T09:52:47.312539+00:00",
+  "imported": [
+    {
+      "id": "171299",
+      "path": "data/legal-dataset-study/data/lightrag/37_2024_QĐ-UBND-171299.docx",
+      "source_sha256": "5b68ad2d01ff0603ed9c18afa5cc1f6b1b99c54e9ca4332e63d82aa28db45928",
+      "docx_sha256": "37f64de469272c19f70bc81e0f5f8334e58a9ec209c813e1a39aeea52dc739b3",
+      "dataset_revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+      "warning_codes": [
+        "IMAGES_NOT_EMBEDDED",
+        "CSS_NOT_RENDERED"
+      ]
+    },
+    {
+      "id": "128926",
+      "path": "data/legal-dataset-study/data/lightrag/16_2018_QĐ-UBND-128926.docx",
+      "source_sha256": "bca2265afc4aacead006daedeec9fdf5c411a75e04a72ccc040a01bc2ac836f5",
+      "docx_sha256": "6e15139b81865dee7869d015dc4d953da1d9a106214ce74b0cbeb68f6f75e31e",
+      "dataset_revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+      "warning_codes": [
+        "CSS_NOT_RENDERED"
+      ]
+    },
+    {
+      "id": "138470",
+      "path": "data/legal-dataset-study/data/lightrag/39_2019_QĐ-UBND-138470.docx",
+      "source_sha256": "7dac4728f0acf62625b329f3fe1c2eb18d7528a662f2d67adebb6670e137ca7e",
+      "docx_sha256": "2d14cffb8b83cd112042c60ad6b99bc229ebc92edb9798bddbda44d44bafd7ba",
+      "dataset_revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+      "warning_codes": [
+        "IMAGES_NOT_EMBEDDED",
+        "CSS_NOT_RENDERED"
+      ]
+    },
+    {
+      "id": "174366",
+      "path": "data/legal-dataset-study/data/lightrag/79_2024_QĐ-UBND-174366.docx",
+      "source_sha256": "ce24c4d4f544e0d224ed35b96a4dd153cfc222df1c2d67ff7a83beefeeaf6b93",
+      "docx_sha256": "31756a3a8a6f7424fb20b29eac626933ce7407d992e3e4468e6c11dc2c9efb0d",
+      "dataset_revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+      "warning_codes": [
+        "CSS_NOT_RENDERED"
+      ]
+    },
+    {
+      "id": "bbcde560-5353-11f1-b312-a130b2d24eaf",
+      "path": "data/legal-dataset-study/data/lightrag/34_2026_QĐ-UBND-bbcde560-5353-11f1-b312-a130b2d24eaf.docx",
+      "source_sha256": "7cec3ea38149a7cb4a25d7aa339eb0403a8f493f7587906f09ff643cf04ea247",
+      "docx_sha256": "c2797af2e43792188fa176f15b49a56f88abec562aa7f46a145ea030d3a9cfe9",
+      "dataset_revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+      "warning_codes": [
+        "CSS_NOT_RENDERED"
+      ]
+    },
+    {
+      "id": "127706",
+      "path": "data/legal-dataset-study/data/lightrag/72_2017_QĐ-UBND-127706.docx",
+      "source_sha256": "ad6280ffd71c750909c7b8729289881736a88dd09b908ce643cf5fdeb96b65fa",
+      "docx_sha256": "98df71e2b37fa8b468bc0306e8d84211ae1fe5b7bd80e8f01cc665a23612c456",
+      "dataset_revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+      "warning_codes": [
+        "IMAGES_NOT_EMBEDDED",
+        "STYLESHEET_NOT_RENDERED"
+      ]
+    },
+    {
+      "id": "165018",
+      "path": "data/legal-dataset-study/data/lightrag/06_2024_QĐ-UBND-165018.docx",
+      "source_sha256": "85fa130a26f778109e82d0c3d8e5d027254e03b998d5f2f2c65aa836b091728d",
+      "docx_sha256": "c55b456aa89adc9bdc065a4bde0d02fb58a997a49efb674060e92397b372dfd8",
+      "dataset_revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+      "warning_codes": [
+        "STYLESHEET_NOT_RENDERED"
+      ]
+    },
+    {
+      "id": "170350",
+      "path": "data/legal-dataset-study/data/lightrag/28_2024_QĐ-UBND-170350.docx",
+      "source_sha256": "7dc435becb4b2be5e47ddd49239aa0e6341f2379dd707e72671da330d6f96b05",
+      "docx_sha256": "d34ed6975411e5056f7d355593fa7fa4eeaf9a148ec3a4e72fa71f3c8364ab4e",
+      "dataset_revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+      "warning_codes": [
+        "IMAGES_NOT_EMBEDDED",
+        "CSS_NOT_RENDERED"
+      ]
+    },
+    {
+      "id": "118459",
+      "path": "data/legal-dataset-study/data/lightrag/02_2017_QĐ-UBND-118459.docx",
+      "source_sha256": "88ce2dafa3c7a0afd1e2bf398ea9f63a2ce77ceca65b0a6843f497375032a4ae",
+      "docx_sha256": "7490b23d8179504cede1a54c501ea49b2dcd75c1bdc7c95055d04ed2b36d76c4",
+      "dataset_revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+      "warning_codes": [
+        "CSS_NOT_RENDERED"
+      ]
+    },
+    {
+      "id": "136337",
+      "path": "data/legal-dataset-study/data/lightrag/45_2015_TT-BTNMT-136337.docx",
+      "source_sha256": "b7eb0cc34b93f74237861ad2b2100fc66eccfb4b48173820156e65e6e3dee8a7",
+      "docx_sha256": "8eb571dd0ece496220632ac53100c31c91d704d6f6c7e7069c34bf74af9a3cb2",
+      "dataset_revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+      "warning_codes": [
+        "CSS_NOT_RENDERED"
+      ]
+    },
+    {
+      "id": "147838",
+      "path": "data/legal-dataset-study/data/lightrag/15_2021_QĐ-UBND-147838.docx",
+      "source_sha256": "501e55e3e97f4b5dccd346264c4204c25c56abb7944be3556d13fd69c71f949a",
+      "docx_sha256": "b43ccc9f814a9714194a0a42fa2a58402b498eff6e4b4d2253590b3aef175f94",
+      "dataset_revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+      "warning_codes": [
+        "CSS_NOT_RENDERED"
+      ]
+    },
+    {
+      "id": "98397",
+      "path": "data/legal-dataset-study/data/lightrag/07_2016_QĐ-UBND-98397.docx",
+      "source_sha256": "b9d056511c73dcc0e02a50379e392cd79588605fce374c6d7f940c704a75b7cc",
+      "docx_sha256": "9912d1a6611bc9caebe0b3f9bc0fe2e5b1dbfb14046b90bbdbf96c1ac5902539",
+      "dataset_revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+      "warning_codes": [
+        "LINK_TARGETS_IN_REPORT",
+        "STYLESHEET_NOT_RENDERED"
+      ]
+    }
+  ],
+  "success_before": 3677,
+  "success_after": 3689,
+  "failed_after": 404,
+  "docx_files_after": 3694,
+  "unrelated_rows_unchanged": true,
+  "metadata_unchanged": true,
+  "tables_imported": 0,
+  "candidate_csv_sha256": "d317bcb76d69bf5180898040d2662b6f9274b7c9c501a59d622da006913687ef",
+  "scope": "Only 12 LIST_LABEL_INTEGRITY recoveries. Overlapping-table experiments excluded."
+}
