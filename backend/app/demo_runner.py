@@ -54,7 +54,7 @@ def classify_demo_results(results):
 
 
 def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, context_sink=None, graph_sink=None, pack_context_blocks=False,
-                      before_long_batch=None,
+                      before_long_batch=None, context_provider=None,
                       verified_base_number=None, base_catalog=None, expected_base_number=None):
     base = next(document for document in parsed if document.document.role == 'BASE')
     amendment = next(document for document in parsed if document.document.role == 'AMENDMENT')
@@ -72,10 +72,10 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
         warnings.append(issue('effect','EFFECT_INFO_NOT_EXTRACTED','Chưa trích được điều khoản hiệu lực/chuyển tiếp theo mẫu hỗ trợ; không kết luận văn bản không có quy định này.'))
     context_only_review_ids = {w['amendment_id'] for w in warnings
                                if w['code'] == 'CONTEXT_NOT_CONFIRMED'}
-    if context_client is None:
+    if context_client is None and context_provider is None:
         warnings.append(issue('context', 'LIGHTRAG_DISABLED', 'LightRAG chưa bật; đang dùng nguồn cục bộ, không giả lập retrieval.'))
     warnings.append(issue('semantic', 'LOCAL_BASELINE_ONLY', 'Demo dùng các quy tắc ngữ nghĩa có phạm vi hẹp; xem căn cứ và trạng thái của từng nhận định.'))
-    if context_client is None and any(p.document.role == 'REFERENCE' for p in parsed):
+    if context_client is None and context_provider is None and any(p.document.role == 'REFERENCE' for p in parsed):
         warnings.append(issue('context', 'REFERENCES_NOT_ANALYZED', 'Đã đọc tài liệu tham chiếu nhưng chưa truy xuất/đối chiếu đầy đủ; không tự xác nhận đủ ngữ cảnh.'))
     # Version labels here mean uploaded content identity only, not legal effect.
     versions = {d: 'uploaded-source' for d in boundary.documents}
@@ -159,6 +159,14 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
         partial.issues.extend(context.issues)
         partial.verified_evidence = context.verified_evidence
         return partial
+
+    if context_provider is not None:
+        if context_client is not None:
+            raise ValueError('Choose an index client or a read-only context provider')
+        prepare = lambda value: context_provider.prepare(value, registry)
+        retrieve = lambda value, diff: context_provider.retrieve(value, diff, registry)
+        warnings.append(issue('context','PINNED_SOURCE_SCOPE_LIMITED',
+            'Chỉ truy xuất chỉ mục đoạn nguồn đã ghim; chưa xác nhận đủ ngữ cảnh toàn văn.'))
 
     results = []
     max_chars = int(os.getenv('POCS_DEMO_MAX_UNIT_CHARS', '12000'))

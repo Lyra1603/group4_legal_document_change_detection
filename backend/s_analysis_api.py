@@ -16,7 +16,7 @@ from .app.s_analysis import Analysis, AnalysisStore, snapshot_id, source_binding
 from .main import DEADLINE_SECONDS, MAX_REFERENCE_FILES, _comparison_lock, _save_upload
 
 
-def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_graph=None):
+def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_graph=None, decorate_lookup=None):
     store = AnalysisStore()
 
     @app.post('/api/demo/analyses')
@@ -26,6 +26,8 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
         def inspect(parsed):
             entries = tuple(catalog().values())
             lookup = discover_targets(parsed, entries)
+            if decorate_lookup is not None:
+                lookup = decorate_lookup(lookup)
             binding = source_binding(parsed.document, file_digest(parsed.document.path))
             return store.add(Analysis(binding, snapshot_id(entries), len(entries), lookup,
                                       extract_effect_info(parsed)))

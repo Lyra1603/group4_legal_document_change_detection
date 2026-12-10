@@ -99,6 +99,8 @@ jobs:
           python -m test.ci.web_smoke
           --graph-file "$RUNNER_TEMP/graph-pilot/document-graph.json"
           --output-dir "$RUNNER_TEMP/web-check"
+      - name: Verify pinned graph retrieval and per-target report with and without retrieval
+        run: python -m test.ci.pinned_web_smoke --output-dir "$RUNNER_TEMP/pinned-web-check"
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
@@ -107,6 +109,10 @@ jobs:
             ${{ runner.temp }}/web-check/web-summary.json
             ${{ runner.temp }}/web-check/failure.png
             ${{ runner.temp }}/web-check/trace.zip
+            ${{ runner.temp }}/pinned-web-check/summary.json
+            ${{ runner.temp }}/pinned-web-check/enabled.png
+            ${{ runner.temp }}/pinned-web-check/disabled.png
+            ${{ runner.temp }}/pinned-web-check/failure.png
 
   corpus:
     name: Corpus integrity

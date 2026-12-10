@@ -148,3 +148,7 @@ Bước chuẩn bị sao chép bốn DOCX thật (ID 26170, 56666, 159372, 14700
 Lượt thật dùng container/workspace riêng và index toàn văn bốn file qua `run_corpus_ingest` (truyền `repo_root` để giải đúng đường dẫn CSV của tập mẫu). Sau READY, script kiểm tra binding và truy xuất ba câu hỏi bằng LightRAG chế độ naive: ID, hash, vị trí và nguyên văn phải được adapter kiểm chứng; từng câu hỏi còn phải tìm thấy văn bản kỳ vọng. Sau đó script sửa một bản sao DOCX, yêu cầu query phải bị từ chối vì lệch snapshot, rồi khôi phục file. Kết quả và bằng chứng nằm trong `pilot-summary.json` và `index/*.json`, không có API key. Container thử được dừng và gỡ sau lượt chạy; READY trong artifact là kết quả lịch sử, không có nghĩa dịch vụ còn chạy. Sau lượt index lỗi, dùng thư mục output mới cho lần chạy mới.
 
 `MATCHED_VERIFIED` của tập mẫu không chứng minh chất lượng ngữ nghĩa toàn kho hoặc tác động gián tiếp. Các test dùng HTTP double được ghi riêng, không tính là lượt LightRAG thật.
+
+## Truy xuất trực tiếp từ nút và báo cáo đúng đích
+
+Xem [demo kho được ghim theo snapshot](pinned-corpus-demo.md) để chuẩn bị từ checkout mới, chạy bằng provider hiện có hoặc tắt retrieval. Nguồn xác minh theo ID/hash/nguyên văn không đồng nghĩa đã xác nhận độ liên quan.

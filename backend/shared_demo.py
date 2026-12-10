@@ -48,6 +48,9 @@ MESSAGES = {
     'CORPUS_BINDING_REQUIRED': 'Chưa có thông tin snapshot chung. Cần dựng lại đồ thị và manifest lập chỉ mục có danh mục CSV.',
     'CORPUS_SNAPSHOT_MISMATCH': 'CSV hoặc DOCX đã thay đổi so với snapshot. Cần dựng lại đồ thị và lập chỉ mục cùng bộ dữ liệu.',
     'CORPUS_INDEX_SCOPE_MISMATCH': 'Danh sách văn bản trong chỉ mục không khớp với danh mục CSV và DOCX hiện tại.',
+    'DOCUMENT_NOT_IN_INDEX_SCOPE': 'Văn bản này chưa có đoạn nguồn trong chỉ mục mẫu.',
+    'RETRIEVAL_SOURCE_REJECTED': 'Không xác minh được nguồn trả về; không sử dụng kết quả.',
+    'EVIDENCE_NOT_RETAINED': 'Đoạn nguồn đã hết phiên lưu; hãy truy xuất lại.',
     'INDEX_FAILED': 'Index thất bại. Quản trị kiểm tra provider, quota/billing và cấu hình model.',
     'RETRIEVAL_PROVIDER_RATE_LIMIT_WAIT': 'Thời gian chờ ngân sách Groq vượt thời hạn truy vấn.',
     'RETRIEVAL_PROVIDER_RATE_LIMITED': 'Groq báo chạm hạn mức khi truy vấn.',
@@ -81,7 +84,7 @@ def _inspect_upload(upload, document_id, role, inspect):
 
 
 def create_app(*, settings=None, runtime=None, service=None, document_graph_path=None, semantic_graph_cases=None,
-               indexed_corpus=None, snapshot_root=None, indexed_catalog=None):
+               indexed_corpus=None, snapshot_root=None, indexed_catalog=None, corpus_reader=None):
     snapshot_root = Path(snapshot_root or ROOT)
     snapshot_catalog = Path(indexed_catalog or snapshot_root / CATALOG_PATH)
     binding_verifier = BindingVerifier()
@@ -121,7 +124,8 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
                 'provider_configured': service.configured, 'model_selected': False,
                 'semantic_mode': 'LOCAL_BASELINE', 'server_key_required_in_browser': False,
                 'target_lookup_enabled': True, 's_analysis_enabled': True,
-                'indexed_docx_enabled': indexed_corpus is not None}
+                'indexed_docx_enabled': indexed_corpus is not None or corpus_reader is not None,
+                'graph_retrieval_enabled': corpus_reader is not None}
 
     def failure(exc):
         return HTTPException(409 if exc.code in ('DEMO_BUSY', 'CORPUS_RESTART_REQUIRED', 'SERVER_RESERVED') else 503,
@@ -154,10 +158,20 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
                 catalog_revision, catalog_entries = current, entries
             return catalog_entries
 
+    def decorate_lookup(lookup):
+        if corpus_reader is not None:
+            versions = {chunk.version for chunk in corpus_reader.registry.chunks.values()}
+            entries = catalog()
+            for target in lookup['targets']:
+                for candidate in target['candidates']:
+                    entry = entries.get(candidate['id'])
+                    candidate['index_snapshot_match'] = bool(entry and entry.digest in versions)
+        return lookup
+
     @app.post('/api/demo/targets')
     def targets(doc_s: Annotated[UploadFile, File()]):
         return _inspect_upload(doc_s, 's', 'AMENDMENT',
-                               lambda parsed: discover_targets(parsed, catalog().values()))
+                               lambda parsed: decorate_lookup(discover_targets(parsed, catalog().values())))
 
     @app.get('/api/demo/targets/candidates/{candidate_id}')
     def candidate_file(candidate_id: str):
@@ -201,7 +215,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
 
     @lru_cache(maxsize=1)
     def load_document_graph(revision):
-        return DocumentGraphView(graph_path, semantic_path=semantic_graph_cases, root=ROOT)
+        return DocumentGraphView(graph_path, semantic_path=semantic_graph_cases, root=snapshot_root)
 
     def require_document_graph():
         try:
@@ -240,14 +254,23 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         except HTTPException:
             return None
 
-    add_analysis_routes(app, catalog, _inspect_upload, service.context, graph_for_impact)
+    add_analysis_routes(app, catalog, _inspect_upload, service.context, graph_for_impact, decorate_lookup)
 
     def integration_status():
         graph = require_document_graph()
         result = dict(graph.summary, index_status='NOT_ATTACHED', integration_status='GRAPH_ONLY')
         if graph.corpus_binding is None:
             result['integration_status'] = 'UNVERIFIED'
-        if indexed_corpus is not None:
+        if corpus_reader is not None:
+            try:
+                status = corpus_reader.status()
+                require_binding(graph.corpus_binding, corpus_reader.binding)
+                result.update(index_status=status['state'], integration_status='MATCHED_FOR_SCOPE',
+                              index_scope=status['index_scope'], full_corpus_indexed=False)
+            except (RetrievalError, ValueError) as exc:
+                result.update(index_status='UNVERIFIED', integration_status='MISMATCH',
+                              issue=exc.code if isinstance(exc,RetrievalError) else str(exc))
+        elif indexed_corpus is not None:
             corpus_root, manifest_path, _ = indexed_corpus
             try:
                 manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
@@ -289,17 +312,53 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
             raise HTTPException(404, detail=dict(code='DOCUMENT_GRAPH_NODE_NOT_FOUND',
                                 message='Văn bản không có trong đồ thị.'))
         allowed = None if relations is None else set(relations.split(','))
-        return {**graph.summary, **graph.selection(selected, offset, limit, relations=allowed)}
+        result = {**graph.summary, **graph.selection(selected, offset, limit, relations=allowed)}
+        if corpus_reader is not None:
+            result['retrieval_coverage'] = corpus_reader.coverage(selected)
+        return result
+
+    class GraphQueryInput(BaseModel):
+        node_id: str = Field(min_length=1, max_length=240)
+        query: str = Field(min_length=1, max_length=1000)
+
+    @app.post('/api/demo/document-graph/retrieve')
+    def graph_retrieve(body: GraphQueryInput):
+        if corpus_reader is None:
+            raise HTTPException(503, detail=dict(code='CORPUS_READER_NOT_ATTACHED', message='Chưa gắn chỉ mục truy xuất.'))
+        graph = require_document_graph()
+        if body.node_id not in graph.nodes:
+            raise HTTPException(404, detail=dict(code='DOCUMENT_GRAPH_NODE_NOT_FOUND', message='Không có nút này.'))
+        try:
+            require_binding(graph.corpus_binding, corpus_reader.binding)
+            return corpus_reader.search(body.query, body.node_id)
+        except ValueError:
+            raise failure(RetrievalError('CORPUS_SNAPSHOT_MISMATCH')) from None
+        except RetrievalError as exc:
+            raise failure(exc) from None
+
+    @app.get('/api/demo/corpus/evidence/{evidence_id}')
+    def corpus_evidence(evidence_id: str):
+        if corpus_reader is None:
+            raise HTTPException(503, detail=dict(code='CORPUS_READER_NOT_ATTACHED', message='Chưa gắn chỉ mục.'))
+        try:
+            return corpus_reader.evidence(evidence_id)
+        except RetrievalError as exc:
+            raise failure(exc) from None
 
     @app.get('/api/demo/corpus')
     def corpus():
+        if corpus_reader is not None:
+            try:
+                return corpus_reader.status()
+            except RetrievalError as exc:
+                raise failure(exc) from None
         if indexed_corpus is not None:
             return dict(state='ATTACHED', source_kind='INDEXED_DOCX', sources={}, issues=[])
         return service.status()
 
     @app.post('/api/demo/corpus/index', status_code=202)
     def index_corpus():
-        if indexed_corpus is not None:
+        if indexed_corpus is not None or corpus_reader is not None:
             raise HTTPException(409, detail=dict(code='CORPUS_READ_ONLY',
                                 message='Chỉ mục DOCX do quản trị nạp trước.'))
         try:
@@ -312,6 +371,10 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         if not body.query.strip():
             raise HTTPException(422, detail=dict(code='QUERY_INVALID', message='Cần nhập câu hỏi.'))
         try:
+            if corpus_reader is not None:
+                graph = require_document_graph()
+                require_binding(graph.corpus_binding, corpus_reader.binding)
+                return corpus_reader.search(body.query)
             if indexed_corpus is not None:
                 graph = require_document_graph()
                 if graph.corpus_binding is None:
@@ -319,6 +382,8 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
                 return query_indexed_corpus(*indexed_corpus, body.query.strip(),
                                             catalog=snapshot_catalog, expected_binding=graph.corpus_binding, repo_root=snapshot_root)
             return service.query(body.query.strip())
+        except ValueError:
+            raise failure(RetrievalError('CORPUS_SNAPSHOT_MISMATCH')) from None
         except RetrievalError as exc:
             raise failure(exc) from None
 
