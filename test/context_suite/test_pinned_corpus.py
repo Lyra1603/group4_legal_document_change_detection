@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 from time import monotonic
 from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 from fastapi.testclient import TestClient
 from backend.app.context.document_graph import prepare_pilot,CORPUS_DIR,CATALOG_PATH
@@ -96,6 +97,28 @@ class PinnedCorpusTests(unittest.TestCase):
         for result in outcome.results:
             if result['text_diff'] is not None and result['amendment']['operation']=='AMEND':
                 self.assertTrue(any(e['document_id'] in {'s','v1'} for e in result['amendment']['context']['evidence']))
+
+    def test_setup_failure_releases_gate_without_caching_empty_result(self):
+        parsed = self.parsed()
+        options = dict(catalog=lambda: load_catalog(ROOT), expected_base_number='05/2011/TT-BTP')
+        with patch.object(self.reader, 'report_context', side_effect=OSError('test source read failed')):
+            with self.assertRaises(OSError):
+                self.service.compare(parsed, 'failed-setup', monotonic() + 120, **options)
+
+        self.assertIsNone(self.service.context('failed-setup'))
+        result = self.service.compare(parsed, 'after-failure', monotonic() + 120, **options)
+        self.assertTrue(any(item['text_diff'] for item in result.results))
+        self.assertTrue(self.service.context('after-failure')['retrieval_attempted'])
+        self.assertGreater(self.client.calls, 0)
+
+    def test_busy_comparison_leaves_the_other_calls_gate_locked(self):
+        with self.service.gate:
+            with patch.object(self.reader, 'report_context') as setup:
+                with self.assertRaisesRegex(RetrievalError, 'DEMO_BUSY'):
+                    self.service.compare([], 'busy', monotonic() + 120)
+                setup.assert_not_called()
+            self.assertTrue(self.service.gate.locked())
+        self.assertIsNone(self.service.context('busy'))
 
     def test_same_number_different_bytes_cannot_borrow_index_context(self):
         parsed=self.parsed()
