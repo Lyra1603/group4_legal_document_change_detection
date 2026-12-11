@@ -259,7 +259,8 @@ class CorpusEvidenceRegistry:
         raise ValueError("RETRIEVAL_QUOTE_NOT_LITERAL_SOURCE")
 
 
-def query_indexed_corpus(root, manifest_path, config, query, *, catalog=None, expected_binding=None, repo_root=None):
+def query_indexed_corpus(root, manifest_path, config, query, *, catalog=None, expected_binding=None,
+                         repo_root=None, deadline=None):
     """Verify the workspace and query its ready tracks without reindexing."""
     if not manifest_path.is_file():
         raise RetrievalError("CORPUS_MANIFEST_NOT_READY")
@@ -291,8 +292,11 @@ def query_indexed_corpus(root, manifest_path, config, query, *, catalog=None, ex
                     require_binding(expected_binding, binding)
             except (OSError, ValueError, KeyError, TypeError) as exc:
                 raise RetrievalError(str(exc) if isinstance(exc, ValueError) else "CORPUS_BINDING_REQUIRED") from None
+        query_deadline = time.monotonic() + 90
+        if deadline is not None:
+            query_deadline = min(query_deadline, deadline)
         client = LightRAGClient(config, "corpus_" + snapshot[:24], ledger_dir,
-                                deadline=time.monotonic() + 90, resume=True)
+                                deadline=query_deadline, resume=True)
         try:
             registry = CorpusEvidenceRegistry(root, manifest, client.tracks)
             indexed = {source for track in client.tracks if track["phase"] == "READY"
@@ -321,7 +325,7 @@ def query_indexed_corpus(root, manifest_path, config, query, *, catalog=None, ex
 def run_corpus_ingest(root: Path, manifest_path: Path, report_path: Path,
                       config, *, batch_size: int = 100, deadline_seconds: int = 1800,
                       query: str | None = None, transport=None, catalog: Path | None = None,
-                      repo_root: Path | None = None) -> dict:
+                      repo_root: Path | None = None, deadline: float | None = None) -> dict:
     """Index a pinned DOCX snapshot in bounded batches on a dedicated server."""
     manifest_path = manifest_path.resolve()
     report_path = report_path.resolve()
@@ -331,13 +335,13 @@ def run_corpus_ingest(root: Path, manifest_path: Path, report_path: Path,
     lock = lock_file(manifest_path.with_name(manifest_path.name + ".lock"))
     try:
         return _run_corpus_ingest(root, manifest_path, report_path, config, batch_size,
-                                  deadline_seconds, query, transport, catalog, repo_root)
+                                  deadline_seconds, query, transport, catalog, repo_root, deadline)
     finally:
         unlock_file(lock)
 
 
 def _run_corpus_ingest(root, manifest_path, report_path, config, batch_size,
-                       deadline_seconds, query, transport, catalog, repo_root=None):
+                       deadline_seconds, query, transport, catalog, repo_root, deadline):
     if not 1 <= batch_size <= config.max_chunks:
         raise ValueError("BATCH_SIZE_OUT_OF_RANGE")
     if not 30 <= deadline_seconds <= 86400:
@@ -359,8 +363,11 @@ def _run_corpus_ingest(root, manifest_path, report_path, config, batch_size,
     ledger_dir = manifest_path.parent / "client-ledger"
     ledger_file = ledger_dir / (endpoint_hash + ".json")
     manifest = load_or_create_manifest(manifest_path, files, safe_config, batch_size, document_ids, binding)
+    index_deadline = time.monotonic() + deadline_seconds
+    if deadline is not None:
+        index_deadline = min(index_deadline, deadline)
     client = LightRAGClient(config, corpus_id, ledger_dir,
-                            deadline=time.monotonic() + deadline_seconds,
+                            deadline=index_deadline,
                             resume=ledger_file.exists(), transport=transport)
     report = {"format": "pocs-lightrag-corpus-run-v1", "snapshot_id": snapshot,
               "corpus_snapshot_id": binding['snapshot_id'] if binding else None,

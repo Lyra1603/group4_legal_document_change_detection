@@ -17,6 +17,7 @@ from backend.app.context.corpus_ingest import (catalog_document_ids, discover_do
 from backend.app.context.corpus_snapshot import capture_binding, require_binding, verify_manifest_binding
 from backend.app.context.document_graph import CATALOG_PATH, CORPUS_DIR
 from backend.app.context.document_graph_view import DocumentGraphView
+from backend.app.context.groq_relay import GroqBudget, GroqRelay
 from backend.app.context.lightrag_client import RetrievalError
 from backend.app.context.owned_server import OwnedLightRAG, read_provider_env
 from backend.app.context.civil_semantic_graph import relate
@@ -106,8 +107,16 @@ def run_live(output, provider_file, budget):
     require_binding(graph.get('corpus_binding'), binding)
     summary = json.loads((output / 'pilot-summary.json').read_text(encoding='utf-8'))
     summary.update(status='RUNNING', live_lightRAG=True, retrieval=[], failure=None)
-    server = OwnedLightRAG(output / 'server', uuid4().hex, settings_from_file(provider_file), budget=budget)
+    server = relay = rate_budget = None
     try:
+        settings = settings_from_file(provider_file)
+        if settings.get('LEGAL_AI_PROVIDER') == 'groq-jina':
+            try:
+                rate_budget = GroqBudget(settings, output / 'groq-requests.jsonl')
+                relay = GroqRelay(rate_budget)
+            except (KeyError, OSError, ValueError, RuntimeError):
+                raise RetrievalError('PILOT_GROQ_RELAY_UNAVAILABLE') from None
+        server = OwnedLightRAG(output / 'server', uuid4().hex, settings, budget=budget, groq_relay=relay)
         client = server.start()
         config = replace(client.config, mode='naive')
         client.close()
@@ -116,7 +125,7 @@ def run_live(output, provider_file, budget):
         manifest_path = job / 'manifest.json'
         report = run_corpus_ingest(corpus, manifest_path, job / 'run.json', config,
                                   catalog=catalog, repo_root=sample, batch_size=min(12, config.max_chunks),
-                                  deadline_seconds=budget)
+                                  deadline_seconds=budget, deadline=server.deadline)
         if report['state'] != 'READY':
             raise RetrievalError(report.get('fatal_error') or 'INDEX_NOT_READY')
         manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
@@ -124,7 +133,7 @@ def run_live(output, provider_file, budget):
                                 catalog_document_ids(corpus, catalog, repo_root=sample))
         for name, text, expected in QUERIES:
             result = query_indexed_corpus(corpus, manifest_path, config, text, catalog=catalog,
-                                          expected_binding=binding, repo_root=sample)
+                                          expected_binding=binding, repo_root=sample, deadline=server.deadline)
             found = expected in {item['document_id'] for item in result['evidence']}
             write(job / (name + '.json'), result)
             summary['retrieval'].append(dict(case=name, expected_document_id=expected, found=found,
@@ -135,7 +144,7 @@ def run_live(output, provider_file, budget):
             first.write_bytes(original + b'\nsnapshot-drift-test')
             try:
                 query_indexed_corpus(corpus, manifest_path, config, QUERIES[0][1],
-                                     catalog=catalog, expected_binding=binding, repo_root=sample)
+                                     catalog=catalog, expected_binding=binding, repo_root=sample, deadline=server.deadline)
             except RetrievalError as exc:
                 summary['drift_rejected'] = exc.code == 'CORPUS_SNAPSHOT_MISMATCH'
                 summary['drift_code'] = exc.code
@@ -150,8 +159,14 @@ def run_live(output, provider_file, budget):
         summary.update(status='FAILED', failure=exc.code if isinstance(exc, RetrievalError)
                        else str(exc) if isinstance(exc, ValueError) else 'LOCAL_RUNTIME_ERROR')
     finally:
-        summary['cleanup_issues'] = server.finish()
-        summary['server_stopped_after_test'] = not server.started
+        try:
+            summary['cleanup_issues'] = server.finish() if server is not None else []
+            summary['server_stopped_after_test'] = server is None or not server.started
+        finally:
+            if relay is not None:
+                relay.close()
+            elif rate_budget is not None:
+                rate_budget.client.close()
         write(output / 'pilot-summary.json', summary)
     return summary
 
