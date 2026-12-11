@@ -10,3 +10,6 @@ data/acceptance/official-sources/*-rendered.json -text whitespace=cr-at-eol
 data/acceptance/official-sources/*.docx binary
 data/acceptance/**/evidence/** -text linguist-generated whitespace=cr-at-eol
 data/acceptance/evidence/** -text linguist-generated whitespace=cr-at-eol
+
+# Snapshot evidence must retain exact bytes for manifest hashes.
+data/conversion-experiments/list-label-recovery/input-html/*.html -text -whitespace

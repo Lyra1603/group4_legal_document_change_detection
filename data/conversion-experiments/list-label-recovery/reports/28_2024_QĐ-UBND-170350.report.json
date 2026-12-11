@@ -1,0 +1,92 @@
+{
+  "input": "data/conversion-experiments/list-label-recovery/input-html/170350.html",
+  "output": "data/legal-dataset-study/data/lightrag/28_2024_QĐ-UBND-170350.docx",
+  "document_number": "28/2024/QĐ-UBND",
+  "document_number_evidence": [
+    {
+      "raw_value": "28/2024/QĐ-UBND",
+      "value": "28/2024/QĐ-UBND",
+      "source": "provided_metadata",
+      "status": "unchanged"
+    },
+    {
+      "raw_value": "28/2024/QĐ-UBND",
+      "value": "28/2024/QĐ-UBND",
+      "source": "document_header",
+      "status": "unchanged"
+    }
+  ],
+  "automatic_output_name": true,
+  "source_url": null,
+  "input_sha256": "7dc435becb4b2be5e47ddd49239aa0e6341f2379dd707e72671da330d6f96b05",
+  "output_sha256": "d34ed6975411e5056f7d355593fa7fa4eeaf9a148ec3a4e72fa71f3c8364ab4e",
+  "encoding": "utf-8",
+  "status": "needs_review",
+  "whitespace_policy": "Collapse HTML source indentation outside pre/pre-wrap; preserve explicit br; trim paragraph edge spaces.",
+  "integrity_non_whitespace_exact_match": true,
+  "non_whitespace_length_before": 34922,
+  "non_whitespace_length_after": 34922,
+  "paragraph_count": 2951,
+  "table_count": 6,
+  "merged_cell_count": 48,
+  "linearized_table_count": 0,
+  "table_overlap_policy": "reject",
+  "table_layout_verified": null,
+  "generated_list_labels": [
+    {
+      "output_paragraph_0based": 1376,
+      "prefix": "•"
+    },
+    {
+      "output_paragraph_0based": 1380,
+      "prefix": "•"
+    },
+    {
+      "output_paragraph_0based": 1384,
+      "prefix": "•"
+    },
+    {
+      "output_paragraph_0based": 1388,
+      "prefix": "•"
+    },
+    {
+      "output_paragraph_0based": 1392,
+      "prefix": "•"
+    },
+    {
+      "output_paragraph_0based": 1396,
+      "prefix": "•"
+    },
+    {
+      "output_paragraph_0based": 1400,
+      "prefix": "•"
+    },
+    {
+      "output_paragraph_0based": 1404,
+      "prefix": "•"
+    },
+    {
+      "output_paragraph_0based": 1408,
+      "prefix": "•"
+    }
+  ],
+  "links": [],
+  "warnings": [
+    {
+      "code": "IMAGES_NOT_EMBEDDED",
+      "message": "Không tải/nhúng ảnh hoặc OCR; cần kiểm tra phần nội dung chỉ có trong ảnh."
+    },
+    {
+      "code": "CSS_NOT_RENDERED",
+      "message": "Không thực thi CSS ngoài/class hoặc ẩn/hiện theo trình duyệt; giữ chữ trong body, cần kiểm tra bố cục/khối ẩn."
+    }
+  ],
+  "requires_visual_review": true,
+  "limitations": [
+    "Không chứng nhận toàn văn nguồn đủ/chính xác hoặc đúng phiên bản pháp lý.",
+    "Không khôi phục bố cục bản in; không tải ảnh/CSS, không OCR.",
+    "Nhãn danh sách HTML được tạo thành chữ và ghi riêng; cần duyệt trước khi dùng làm nhãn pháp lý.",
+    "So sánh bỏ qua khoảng trắng; không chứng minh ngắt đoạn hoặc khoảng cách từ đúng."
+  ],
+  "intermediate_files_retained": false
+}
