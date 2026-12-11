@@ -51,7 +51,7 @@ function showRetrievalSources(container, graph) {
 
 const config=await request('/api/demo/config');
 if(config.mode==='SHARED_CONTEXT'){
-  mountDocumentGraph(make, request);
+  mountDocumentGraph(make, request, {retrievalEnabled: config.graph_retrieval_enabled});
   document.querySelector('.version').textContent='Demo máy chủ chung';
   const scope=document.querySelector('.scope');scope.replaceChildren(make('strong','LightRAG do máy chủ quản lý'),make('span','Không nhập API key trên trình duyệt. Có thể nộp S trước để tìm V1; truy xuất chưa tự xác nhận hiệu lực. Semantic/Scorer hiện là baseline quy tắc cục bộ.'));
   const panel=make('section',undefined,'workspace shared-context');
@@ -74,7 +74,7 @@ if(config.mode==='SHARED_CONTEXT'){
   document.querySelector('footer').before(metadata);
   let polling=null,alive=true,operationError='';
   function render(data){
-    status.textContent=indexed ? 'Chỉ mục DOCX do quản trị cấu hình' : `Kho: ${data.state} · nguồn: ${data.source_kind} · toàn văn: chưa nạp`;
+    status.textContent=indexed ? (data.index_scope === 'SELECTED_DOCX_BLOCKS_ONLY' ? `Chỉ mục mẫu: ${data.indexed_blocks} đoạn từ ${data.source_documents} văn bản · chưa index toàn văn` : 'Chỉ mục DOCX do quản trị cấu hình') : `Kho: ${data.state} · nguồn: ${data.source_kind} · toàn văn: chưa nạp`;
     error.textContent=operationError || (data.issues||[]).join(' · ');
     if (data.state === 'FAILED' && !operationError) {
       const hints = {
@@ -124,7 +124,7 @@ if(config.mode==='SHARED_CONTEXT'){
     contextPanel.hidden=false;contextPanel.replaceChildren(make('h2','LightRAG của lượt đối chiếu'));
     try{const data=await request('/api/demo/contexts/'+encodeURIComponent(comparison));
       if (activeComparison !== comparison) return;
-      contextPanel.append(make('p',`Trạng thái: ${data.state} · phạm vi: các block được dẫn làm bằng chứng và tài liệu tham chiếu đã nộp.`));
+      contextPanel.append(make('p',`Trạng thái: ${data.state} · ` + (data.index_scope === 'SELECTED_DOCX_BLOCKS_ONLY' ? 'Chỉ truy xuất các đoạn nguồn đã ghim, ánh xạ theo hash với file của báo cáo; chưa đủ ngữ cảnh toàn văn.' : 'Phạm vi: các block được dẫn làm bằng chứng và tài liệu tham chiếu đã nộp.')));
       if(data.issues.length)contextPanel.append(make('p',data.issues.join(' · '),'message error'));
       for(const item of data.items){contextPanel.append(make('h3',item.amendment_id),make('p',item.verified?'Truy xuất đã kiểm tra nguồn':'Truy xuất chưa được xác minh'),make('pre',item.general_context));evidenceList(contextPanel,item.evidence);}
       const graph=make('div');contextPanel.append(graph);showRetrievalSources(graph,data.graph);

@@ -7,6 +7,7 @@ from time import monotonic
 from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
 
+from .corpus_snapshot import capture_binding, require_binding
 from .document_graph import (
     CATALOG_PATH, CORPUS_DIR, DATASET, REVISION, _metadata_node, _number, _relations,
 )
@@ -26,6 +27,7 @@ def build_corpus_graph(root):
     started = monotonic()
     root = root.resolve()
     catalog = root / CATALOG_PATH
+    binding = capture_binding(root / CORPUS_DIR, catalog)
     snapshot = catalog.read_bytes()
     with catalog.open(encoding='utf-8-sig', newline='') as stream:
         rows = list(csv.DictReader(stream))
@@ -177,7 +179,8 @@ def build_corpus_graph(root):
                    file_issues_by_reason=dict(Counter(item['reason'] for item in file_issues)),
                    parser_warnings_by_code=dict(warning_counts),
                    elapsed_seconds=round(monotonic() - started, 2))
-    graph = dict(dataset=DATASET, revision=REVISION, catalog_path=CATALOG_PATH,
+    require_binding(binding, capture_binding(corpus, catalog))
+    graph = dict(corpus_binding=binding, dataset=DATASET, revision=REVISION, catalog_path=CATALOG_PATH,
                  catalog_sha256=sha256(snapshot).hexdigest(), legal_effect_verified=False,
                  summary=summary, nodes=list(nodes.values()), edges=edges)
     return graph, dict(summary=summary, files=files, file_issues=file_issues,

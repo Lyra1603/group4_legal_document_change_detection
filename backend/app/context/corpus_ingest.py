@@ -15,6 +15,7 @@ from urllib.parse import urlsplit
 from ..document_processing.parser.legal_structure_parser import parse_docx
 from ..schemas.contracts import ExtractedDocument
 from ..schemas.report_validation import validate_payload
+from .corpus_snapshot import capture_binding, require_binding, verify_manifest_binding
 from .chunk_builder import SourceChunk, build_chunks, pack_adjacent_chunks
 from .lightrag_client import LightRAGClient, RetrievalError, UPSTREAM_COMMIT, lock_file, unlock_file
 
@@ -54,9 +55,9 @@ def stable_document_id(relative: str) -> str:
     return "doc_" + hashlib.sha256(relative.encode("utf-8")).hexdigest()[:24]
 
 
-def catalog_document_ids(root: Path, catalog: Path) -> dict[str, str]:
+def catalog_document_ids(root: Path, catalog: Path, *, repo_root=None) -> dict[str, str]:
     """Select only CSV success rows mapped to an exact in-scope DOCX."""
-    repo = Path(__file__).resolve().parents[3]
+    repo = Path(repo_root) if repo_root is not None else Path(__file__).resolve().parents[3]
     result = {}
     used = set()
     with catalog.open(encoding="utf-8-sig", newline="") as stream:
@@ -142,7 +143,7 @@ def new_manifest(files: list[tuple[str, Path, str]], snapshot: str,
 
 
 def load_or_create_manifest(path: Path, files: list[tuple[str, Path, str]],
-                            config: dict, batch_size: int, document_ids=None) -> dict:
+                            config: dict, batch_size: int, document_ids=None, corpus_binding=None) -> dict:
     snapshot = snapshot_id(files, document_ids)
     if path.exists():
         try:
@@ -159,9 +160,14 @@ def load_or_create_manifest(path: Path, files: list[tuple[str, Path, str]],
                 or manifest.get("endpoint_hash") != config.get("endpoint_hash")
                 or set(manifest.get("files", {})) != {relative for relative, _, _ in files}):
             raise ValueError("MANIFEST_SCOPE_MISMATCH")
+        if corpus_binding is not None:
+            require_binding(manifest.get("corpus_binding"), corpus_binding)
         return manifest
     path.parent.mkdir(parents=True, exist_ok=True)
-    return new_manifest(files, snapshot, config, batch_size, document_ids)
+    manifest = new_manifest(files, snapshot, config, batch_size, document_ids)
+    if corpus_binding is not None:
+        manifest["corpus_binding"] = corpus_binding
+    return manifest
 
 
 def save_manifest(path: Path, manifest: dict) -> None:
@@ -253,7 +259,8 @@ class CorpusEvidenceRegistry:
         raise ValueError("RETRIEVAL_QUOTE_NOT_LITERAL_SOURCE")
 
 
-def query_indexed_corpus(root, manifest_path, config, query):
+def query_indexed_corpus(root, manifest_path, config, query, *, catalog=None, expected_binding=None,
+                         repo_root=None, deadline=None):
     """Verify the workspace and query its ready tracks without reindexing."""
     if not manifest_path.is_file():
         raise RetrievalError("CORPUS_MANIFEST_NOT_READY")
@@ -273,8 +280,23 @@ def query_indexed_corpus(root, manifest_path, config, query):
                 raise ValueError("invalid snapshot or ledger")
         except (OSError, ValueError, KeyError, TypeError):
             raise RetrievalError("CORPUS_MANIFEST_NOT_READY") from None
+        if catalog is not None or manifest.get("corpus_binding") is not None or expected_binding is not None:
+            try:
+                if catalog is None:
+                    raise ValueError("CORPUS_BINDING_REQUIRED")
+                binding = capture_binding(root, catalog)
+                files = discover_docx(root)
+                document_ids = catalog_document_ids(root, catalog, repo_root=repo_root)
+                verify_manifest_binding(manifest, binding, files, document_ids)
+                if expected_binding is not None:
+                    require_binding(expected_binding, binding)
+            except (OSError, ValueError, KeyError, TypeError) as exc:
+                raise RetrievalError(str(exc) if isinstance(exc, ValueError) else "CORPUS_BINDING_REQUIRED") from None
+        query_deadline = time.monotonic() + 90
+        if deadline is not None:
+            query_deadline = min(query_deadline, deadline)
         client = LightRAGClient(config, "corpus_" + snapshot[:24], ledger_dir,
-                                deadline=time.monotonic() + 90, resume=True)
+                                deadline=query_deadline, resume=True)
         try:
             registry = CorpusEvidenceRegistry(root, manifest, client.tracks)
             indexed = {source for track in client.tracks if track["phase"] == "READY"
@@ -284,7 +306,13 @@ def query_indexed_corpus(root, manifest_path, config, query):
             evidence = [registry.evidence(chunk) for chunk in client.query(query)["chunks"]]
             if not evidence:
                 raise RetrievalError("RETRIEVAL_EMPTY")
+            if catalog is not None:
+                try:
+                    require_binding(binding, capture_binding(root, catalog))
+                except (OSError, ValueError):
+                    raise RetrievalError("CORPUS_SNAPSHOT_MISMATCH") from None
             return dict(evidence=evidence, source_kind="INDEXED_DOCX", snapshot_id=snapshot,
+                        corpus_snapshot_id=binding['snapshot_id'] if catalog is not None else None,
                         graph=None, legal_impact_confirmed=False)
         finally:
             client.close()
@@ -296,7 +324,8 @@ def query_indexed_corpus(root, manifest_path, config, query):
 
 def run_corpus_ingest(root: Path, manifest_path: Path, report_path: Path,
                       config, *, batch_size: int = 100, deadline_seconds: int = 1800,
-                      query: str | None = None, transport=None, catalog: Path | None = None) -> dict:
+                      query: str | None = None, transport=None, catalog: Path | None = None,
+                      repo_root: Path | None = None, deadline: float | None = None) -> dict:
     """Index a pinned DOCX snapshot in bounded batches on a dedicated server."""
     manifest_path = manifest_path.resolve()
     report_path = report_path.resolve()
@@ -306,19 +335,20 @@ def run_corpus_ingest(root: Path, manifest_path: Path, report_path: Path,
     lock = lock_file(manifest_path.with_name(manifest_path.name + ".lock"))
     try:
         return _run_corpus_ingest(root, manifest_path, report_path, config, batch_size,
-                                  deadline_seconds, query, transport, catalog)
+                                  deadline_seconds, query, transport, catalog, repo_root, deadline)
     finally:
         unlock_file(lock)
 
 
 def _run_corpus_ingest(root, manifest_path, report_path, config, batch_size,
-                       deadline_seconds, query, transport, catalog):
+                       deadline_seconds, query, transport, catalog, repo_root, deadline):
     if not 1 <= batch_size <= config.max_chunks:
         raise ValueError("BATCH_SIZE_OUT_OF_RANGE")
     if not 30 <= deadline_seconds <= 86400:
         raise ValueError("DEADLINE_OUT_OF_RANGE")
     root = root.resolve(strict=True)
-    document_ids = catalog_document_ids(root, catalog) if catalog else None
+    binding = capture_binding(root, catalog) if catalog else None
+    document_ids = catalog_document_ids(root, catalog, repo_root=repo_root) if catalog else None
     files = [file for file in discover_docx(root) if document_ids is None or file[0] in document_ids]
     if not files:
         raise ValueError("NO_DOCX_FILES")
@@ -332,11 +362,15 @@ def _run_corpus_ingest(root, manifest_path, report_path, config, batch_size,
     safe_config["endpoint_hash"] = endpoint_hash
     ledger_dir = manifest_path.parent / "client-ledger"
     ledger_file = ledger_dir / (endpoint_hash + ".json")
-    manifest = load_or_create_manifest(manifest_path, files, safe_config, batch_size, document_ids)
+    manifest = load_or_create_manifest(manifest_path, files, safe_config, batch_size, document_ids, binding)
+    index_deadline = time.monotonic() + deadline_seconds
+    if deadline is not None:
+        index_deadline = min(index_deadline, deadline)
     client = LightRAGClient(config, corpus_id, ledger_dir,
-                            deadline=time.monotonic() + deadline_seconds,
+                            deadline=index_deadline,
                             resume=ledger_file.exists(), transport=transport)
     report = {"format": "pocs-lightrag-corpus-run-v1", "snapshot_id": snapshot,
+              "corpus_snapshot_id": binding['snapshot_id'] if binding else None,
               "code_commit": _git_head(root),
               "workspace": config.workspace, "upstream_commit": UPSTREAM_COMMIT,
               "provider_label": os.getenv("POCS_LIGHTRAG_PROVIDER_LABEL"),
@@ -429,6 +463,11 @@ def _run_corpus_ingest(root, manifest_path, report_path, config, batch_size,
              "status": track.get("phase")}
             for track in client.tracks
         ]
+        if binding is not None:
+            try:
+                require_binding(binding, capture_binding(root, catalog))
+            except (OSError, ValueError):
+                report["fatal_error"] = "CORPUS_SNAPSHOT_MISMATCH"
         if report["fatal_error"]:
             manifest["state"] = "INTERRUPTED"
         elif counts.get("PENDING", 0) or counts.get("INTERRUPTED", 0) or counts.get("PARSING", 0) or counts.get("INDEXING", 0):
