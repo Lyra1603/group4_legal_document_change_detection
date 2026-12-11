@@ -1,0 +1,406 @@
+{
+  "input": "data/conversion-experiments/list-label-recovery/input-html/171299.html",
+  "output": "data/legal-dataset-study/data/lightrag/37_2024_QĐ-UBND-171299.docx",
+  "document_number": "37/2024/QĐ-UBND",
+  "document_number_evidence": [
+    {
+      "raw_value": "37/2024/QĐ-UBND",
+      "value": "37/2024/QĐ-UBND",
+      "source": "provided_metadata",
+      "status": "unchanged"
+    }
+  ],
+  "automatic_output_name": true,
+  "source_url": null,
+  "input_sha256": "5b68ad2d01ff0603ed9c18afa5cc1f6b1b99c54e9ca4332e63d82aa28db45928",
+  "output_sha256": "37f64de469272c19f70bc81e0f5f8334e58a9ec209c813e1a39aeea52dc739b3",
+  "encoding": "utf-8",
+  "status": "needs_review",
+  "whitespace_policy": "Collapse HTML source indentation outside pre/pre-wrap; preserve explicit br; trim paragraph edge spaces.",
+  "integrity_non_whitespace_exact_match": true,
+  "non_whitespace_length_before": 23732,
+  "non_whitespace_length_after": 23732,
+  "paragraph_count": 1341,
+  "table_count": 5,
+  "merged_cell_count": 18,
+  "linearized_table_count": 0,
+  "table_overlap_policy": "reject",
+  "table_layout_verified": null,
+  "generated_list_labels": [
+    {
+      "output_paragraph_0based": 55,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 60,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 65,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 70,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 75,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 80,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 85,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 90,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 95,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 100,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 105,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 110,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 115,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 120,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 123,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 395,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 400,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 405,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 410,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 415,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 420,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 425,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 435,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 440,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 445,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 450,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 455,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 460,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 962,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 967,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 972,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 977,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 982,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 992,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 997,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1002,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1007,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1012,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1017,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1022,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1027,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1032,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1037,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1042,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1047,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1052,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1057,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1062,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1072,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1077,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1082,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1087,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1092,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1097,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1102,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1107,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1112,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1117,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1122,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1127,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1132,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1137,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1142,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1147,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1152,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1157,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1162,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1167,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1172,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1177,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1182,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1187,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1192,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1197,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1202,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1207,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1212,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1217,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1222,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1227,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1232,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1237,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1242,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1247,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1252,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1257,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1262,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1267,
+      "prefix": "1."
+    },
+    {
+      "output_paragraph_0based": 1272,
+      "prefix": "1."
+    }
+  ],
+  "links": [],
+  "warnings": [
+    {
+      "code": "IMAGES_NOT_EMBEDDED",
+      "message": "Không tải/nhúng ảnh hoặc OCR; cần kiểm tra phần nội dung chỉ có trong ảnh."
+    },
+    {
+      "code": "CSS_NOT_RENDERED",
+      "message": "Không thực thi CSS ngoài/class hoặc ẩn/hiện theo trình duyệt; giữ chữ trong body, cần kiểm tra bố cục/khối ẩn."
+    }
+  ],
+  "requires_visual_review": true,
+  "limitations": [
+    "Không chứng nhận toàn văn nguồn đủ/chính xác hoặc đúng phiên bản pháp lý.",
+    "Không khôi phục bố cục bản in; không tải ảnh/CSS, không OCR.",
+    "Nhãn danh sách HTML được tạo thành chữ và ghi riêng; cần duyệt trước khi dùng làm nhãn pháp lý.",
+    "So sánh bỏ qua khoảng trắng; không chứng minh ngắt đoạn hoặc khoảng cách từ đúng."
+  ],
+  "intermediate_files_retained": false
+}
