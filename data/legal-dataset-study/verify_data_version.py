@@ -20,7 +20,8 @@ def text_hash(path):
 
 def inventory(root):
  records=[]
- for path in sorted((root/CORPUS).glob('*.docx')):
+ # Sort normalized strings: Path ordering differs on Windows and Linux.
+ for path in sorted((root/CORPUS).glob('*.docx'),key=lambda p:p.relative_to(root).as_posix()):
   records.append([path.relative_to(root).as_posix(),sha256(path.read_bytes()).hexdigest()])
  encoded=json.dumps(records,ensure_ascii=False,separators=(',',':')).encode('utf-8')
  return dict(count=len(records),sha256=sha256(encoded).hexdigest())

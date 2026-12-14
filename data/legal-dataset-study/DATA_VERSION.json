@@ -8,11 +8,11 @@
     "Normalized source CSV contents",
     "Downloader, conversion, audit, intake, graph acquisition and indexing tools"
   ],
-  "normalization": "CSV/code ignore UTF-8 BOM and CRLF/LF only. DOCX are byte-exact. Runtime, credentials and historical legal validity are outside this version.",
+  "normalization": "CSV/code ignore UTF-8 BOM and CRLF/LF only. DOCX are byte-exact; inventory paths use portable Unicode string ordering. Runtime, credentials and historical legal validity are outside this version.",
   "signature": {
     "docx": {
       "count": 3694,
-      "sha256": "dc56b3de98884bed3263b61da7c60ef17aaeb8b14a1fca75cda34300003d676f"
+      "sha256": "96ac02b2ffdbecaf9437dc7dd7f4bb3470dba153f2c4d4610967cfeee2b3f699"
     },
     "candidate_rows": 4093,
     "download_status": {
@@ -52,7 +52,7 @@
       "data/legal-dataset-study/rename_docx_with_ids.py": "7a7d965866948e68f25f9bbd38867d88d75abe63e1277ffffe65a28819fdecb1",
       "data/legal-dataset-study/source_quality.py": "25a39aee4426078342ad66e4d03f813d46715c8a52e2dab6f5dfcb34065ff06e",
       "data/legal-dataset-study/stage_corpus_batch.py": "663f232bb85c7dea8050a92c82cae7f4527316c089e096cd261e86caf4c87020",
-      "data/legal-dataset-study/verify_data_version.py": "26f3bde75650622895ded52c72029abdf2bba8dbeb65d28b00040e2c33ee2d3f"
+      "data/legal-dataset-study/verify_data_version.py": "d9996394b1a9c356c840dcfc0775421367229ba30679afc80f5f785491aa5607"
     }
   }
 }

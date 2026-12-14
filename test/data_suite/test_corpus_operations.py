@@ -61,6 +61,13 @@ class CorpusOperationsTests(unittest.TestCase):
   self.assertEqual(row['id'],self.identity);self.assertIn('QUALITY_AUDIT_MISSING',row['flags'])
   write_csv(self.data/'corpus_quality_audit.csv',[dict(id=self.identity,docx_sha256='old',quality_status='PASS_SAMPLED',source_status='SOURCE_READABLE',flags='')])
   self.assertIn('QUALITY_AUDIT_STALE',list(readiness.build(self.data,self.corpus))[0]['flags'])
+ def test_inventory_order_is_portable_across_operating_systems(self):
+  import json
+  (self.corpus/'a.docx').write_bytes(b'lowercase')
+  (self.corpus/'B.docx').write_bytes(b'uppercase')
+  records=sorted([[p.relative_to(self.root).as_posix(),sha256(p.read_bytes()).hexdigest()] for p in self.corpus.glob('*.docx')])
+  expected=sha256(json.dumps(records,ensure_ascii=False,separators=(',',':')).encode('utf-8')).hexdigest()
+  self.assertEqual(version.inventory(self.root)['sha256'],expected)
  def test_version_detects_content_drift_but_ignores_text_newlines(self):
   installed=self.corpus/self.file.name;installed.write_bytes(self.file.read_bytes())
   tool=self.root/'tool.py';tool.write_bytes(b'print(1)\r\n')
