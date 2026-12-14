@@ -1,0 +1,21 @@
+# Phiên bản dữ liệu dân sự
+
+Mốc `civil-data-2026.12.14` được ghi tại DATA_VERSION.json. Phiên bản này gồm nội dung/tên 3.694 DOCX trong kho, 11 CSV nguồn và 20 tệp công cụ của luồng tải, chuyển đổi, audit, hàng đợi, nhập kho chờ duyệt, đồ thị và index. Số liệu danh mục: 4.093 ID, 3.689 success, 404 failed. Không đồng nhất trạng thái success với đã duyệt pháp lý.
+
+```powershell
+python -X utf8 data/legal-dataset-study/verify_data_version.py
+```
+
+Lệnh đọc và băm lại đầu vào, trả MATCHED hoặc MISMATCH cùng danh sách thành phần lệch. Không sửa dữ liệu, không truy cập mạng. CSV/code chỉ chuẩn hóa BOM UTF-8 và CRLF/LF; DOCX phải khớp từng byte. Khi có thay đổi dữ liệu hoặc công cụ có chủ ý, rà diff và cập nhật manifest như một phần của PR, không dùng việc ghi lại hash để tự xác nhận dữ liệu hợp lệ.
+
+Mốc này không bao gồm credential, cache, chỉ mục runtime hoặc kết luận hiệu lực/phiên bản pháp lý. Snapshot và header nguồn vẫn dùng định dạng POCS. Các báo cáo kiểm tra, bộ fixture và tài liệu dự án có vòng đời riêng, không phải bản thay thế kho văn bản.
+
+## Kết quả kiểm tra trên kho
+
+- 3.694 DOCX hiện diện; 3.689 bản được đưa vào đồ thị theo bản ghi success. Năm file chưa có ánh xạ success vẫn được nêu riêng.
+- Kiểm kê: 399 ID thiếu DOCX; 12 DOCX thiếu audit tổng hợp; 1.117 dòng có CONTENT_REVIEW; 2.688 dòng thiếu hash tải đã ghi. Đây là cờ rà soát, không phải tự động loại văn bản.
+- Dựng toàn kho sau sửa dấu nháy: 5.545 nút, 15.497 cạnh văn bản; 1.856 nhóm hàng đợi cần thu thập. Số lượng cạnh không chứng minh chất lượng pháp lý hoặc tác động ngữ nghĩa.
+- Ba ca S–V1 thực tế chạy với API local: không lỗi nghiệm thu; 20 mục thiếu/nhiều ứng viên hoặc chưa phân giải được giữ để rà.
+- Lượt so sánh cùng một đồ thị chỉ sinh STILL_PRESENT; một mục biến mất không được tự coi là đã tìm đủ nguồn.
+
+Tham khảo [quy trình kiểm kê và bổ sung kho](CORPUS_READINESS.md), [nghiệm thu S–V1](../acceptance/S_V1_AUDIT.md) và [bằng chứng khôi phục danh sách](../conversion-experiments/list-label-recovery/README.md). Các lệnh nghiệm thu chỉ ghi thư mục runtime, không tự nhập lô chờ duyệt vào kho chính.

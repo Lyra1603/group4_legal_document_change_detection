@@ -113,8 +113,8 @@
   "pdf_margin_removals": [],
   "change_location_note": "paragraph là chỉ số 0-based trong DOCX trung gian; output_paragraph_0based là chỉ số đầu ra. Sửa theo PDF có before/after và vị trí PDF.",
   "pdf_page_number_candidates": [],
-  "input": "C:\\Users\\DELL\\OneDrive - vnu.edu.vn\\Desktop\\đang học\\tương tác\\Human-in-the-Loop-System-for-Reviewing-Legal-Document-Changes-with-Explainable-AI\\data\\test_pdf_to_docx\\case_02\\input.pdf",
-  "output": "C:\\Users\\DELL\\OneDrive - vnu.edu.vn\\Desktop\\đang học\\tương tác\\Human-in-the-Loop-System-for-Reviewing-Legal-Document-Changes-with-Explainable-AI\\data\\test_pdf_to_docx\\case_02\\converted.docx",
+  "input": "data/test_pdf_to_docx/case_02/input.pdf",
+  "output": "data/test_pdf_to_docx/case_02/converted.docx",
   "sparse_pdf_pages": [],
   "intermediate_files_retained": false
 }

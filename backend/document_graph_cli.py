@@ -8,6 +8,7 @@ from uuid import uuid4
 
 from .app.context.case_runner import retrieve_candidates
 from .app.context.corpus_document_graph import GRAPH_FILENAME, build_corpus_graph
+from .app.context.corpus_frontier import write_frontier
 from .app.context.document_graph import prepare_pilot
 from .app.context.lightrag_client import RetrievalError, UPSTREAM_COMMIT
 from .app.context.owned_server import OwnedLightRAG, read_provider_env
@@ -88,6 +89,7 @@ def main():
         args.output_dir.mkdir(parents=True, exist_ok=False)
         _write_json(args.output_dir / GRAPH_FILENAME, graph)
         _write_json(args.output_dir / 'build-report.json', report)
+        write_frontier(args.output_dir / 'corpus-frontier.csv', report['needs_review'])
         print(json.dumps(graph['summary'], ensure_ascii=False), flush=True)
         return 0
     selection = json.loads(args.selection.read_text(encoding='utf-8-sig'))

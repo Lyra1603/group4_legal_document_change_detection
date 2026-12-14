@@ -62,6 +62,9 @@ jobs:
         if: ${{ hashFiles('test/data_suite/test_*.py') != '' }}
         run: python -m unittest discover -s test/data_suite -v
 
+      - name: Verify recorded civil data version
+        run: python -X utf8 data/legal-dataset-study/verify_data_version.py
+
       - name: Check schema
         run: python -m unittest discover -s test/schema_suite -v
 

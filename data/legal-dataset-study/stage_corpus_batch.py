@@ -1,0 +1,112 @@
+"""Prepare a reviewable DOCX batch without modifying the live corpus."""
+import argparse
+import csv
+from hashlib import sha256
+import json
+from pathlib import Path
+from zipfile import BadZipFile, ZipFile
+
+from lxml import etree
+
+from audit_corpus_quality import docx_text, read_csv
+
+ROOT = Path(__file__).resolve().parents[2]
+CATALOG = Path("data/legal-dataset-study/data/ung_vien_dan_su.csv")
+CORPUS = CATALOG.parent / "lightrag"
+REVISION = "8977887f17be2defae4c5171d55562e1cde7d695"
+
+
+def unique_by_id(rows):
+    result = {}
+    for row in rows:
+        identity = row["id"].strip()
+        if not identity or identity in result:
+            raise ValueError(f"Missing or duplicate ID: {identity!r}")
+        result[identity] = row
+    return result
+
+
+def build(stage, root, source):
+    catalog = unique_by_id(read_csv(root / CATALOG))
+    metadata = unique_by_id(read_csv(root / CATALOG.with_name("metadata.csv")))
+    files = sorted(stage.glob("*.docx"))
+    for identity, row in unique_by_id(read_csv(source)).items():
+        current = catalog.get(identity)
+        known = metadata.get(identity)
+        number = row.get("so_ky_hieu", "")
+        matches = [path for path in files if path.name.endswith(f"-{identity}.docx")]
+        record = dict(id=identity, number=number, status="REVIEW", detail="")
+        if not known or not number or number != known["so_ky_hieu"]:
+            record.update(detail="ID_OR_METADATA_NUMBER_MISMATCH")
+        elif not matches:
+            record.update(status="NEEDS_SOURCE", detail=row.get("download_result", ""))
+        elif len(matches) != 1:
+            record.update(detail="MULTIPLE_STAGED_FILES")
+        else:
+            path, = matches
+            try:
+                payload = path.read_bytes()
+                digest = sha256(payload).hexdigest()
+                with ZipFile(path) as package:
+                    package.getinfo("word/document.xml")
+                body, _ = docx_text(path)
+            except (OSError, ValueError, KeyError, BadZipFile, etree.XMLSyntaxError):
+                record.update(detail="UNREADABLE_DOCX")
+                yield record, None, None
+                continue
+            record.update(filename=path.name, sha256=digest)
+            if (not body or row.get("download_status") != "success"
+                    or row.get("docx_sha256") != digest
+                    or row.get("resolved_document_number") != number
+                    or not row.get("document_number_evidence")):
+                record.update(detail="TEXT_HASH_OR_IDENTITY_NOT_VERIFIED")
+            else:
+                installed = sorted((root / CORPUS).glob(f"*-{identity}.docx"))
+                if len(installed) == 1 and sha256(installed[0].read_bytes()).hexdigest() == digest:
+                    record.update(status="ALREADY_PRESENT")
+                elif installed or (current and current.get("download_status") == "success"):
+                    record.update(detail="EXISTING_CORPUS_RECORD_CONFLICT")
+                else:
+                    record.update(status="READY_FOR_SOURCE_REVIEW", new_catalog_id=current is None,
+                                  source_revision=REVISION, historical_version_verified=False)
+                    patch = {**(current or known), "download_status": "success",
+                             "download_result": "Staged DOCX, pending source review",
+                             "download_path": (CORPUS / path.name).as_posix(),
+                             "docx_sha256": digest, "resolved_document_number": number,
+                             "document_number_evidence": row["document_number_evidence"]}
+                    yield record, patch, payload
+                    continue
+        yield record, None, None
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--stage", required=True, type=Path)
+    parser.add_argument("--candidates", required=True, type=Path)
+    parser.add_argument("--output-dir", required=True, type=Path)
+    args = parser.parse_args()
+    results = list(build(args.stage, ROOT, args.candidates))
+    if not results:
+        parser.error("No candidate rows")
+    args.output_dir.mkdir(parents=True, exist_ok=False)
+    records, patches = [], []
+    for record, patch, payload in results:
+        records.append(record)
+        if patch:
+            path = args.output_dir / patch["download_path"]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(payload)
+            patches.append(patch)
+    (args.output_dir / "review.json").write_text(
+        json.dumps(records, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    fields = list(dict.fromkeys(key for row in patches for key in row)) or ["id"]
+    with (args.output_dir / "catalog-patch.csv").open("w", encoding="utf-8-sig", newline="") as stream:
+        writer = csv.DictWriter(stream, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(patches)
+    for record in records:
+        print(record["id"], record["status"], record["detail"])
+
+
+if __name__ == "__main__":
+    main()

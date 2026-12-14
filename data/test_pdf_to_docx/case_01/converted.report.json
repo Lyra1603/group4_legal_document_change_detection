@@ -1163,8 +1163,8 @@
     "10",
     "11"
   ],
-  "input": "C:\\Users\\DELL\\OneDrive - vnu.edu.vn\\Desktop\\đang học\\tương tác\\Human-in-the-Loop-System-for-Reviewing-Legal-Document-Changes-with-Explainable-AI\\data\\test_pdf_to_docx\\case_01\\input.pdf",
-  "output": "C:\\Users\\DELL\\OneDrive - vnu.edu.vn\\Desktop\\đang học\\tương tác\\Human-in-the-Loop-System-for-Reviewing-Legal-Document-Changes-with-Explainable-AI\\data\\test_pdf_to_docx\\case_01\\converted.docx",
+  "input": "data/test_pdf_to_docx/case_01/input.pdf",
+  "output": "data/test_pdf_to_docx/case_01/converted.docx",
   "sparse_pdf_pages": [],
   "intermediate_files_retained": false
 }

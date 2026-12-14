@@ -1,0 +1,58 @@
+{
+  "format": "pocs-civil-data-version-v1",
+  "version": "civil-data-2026.12.14",
+  "dataset": "th1nhng0/vietnamese-legal-documents",
+  "dataset_revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+  "scope": [
+    "DOCX bytes and filenames in the corpus",
+    "Normalized source CSV contents",
+    "Downloader, conversion, audit, intake, graph acquisition and indexing tools"
+  ],
+  "normalization": "CSV/code ignore UTF-8 BOM and CRLF/LF only. DOCX are byte-exact. Runtime, credentials and historical legal validity are outside this version.",
+  "signature": {
+    "docx": {
+      "count": 3694,
+      "sha256": "dc56b3de98884bed3263b61da7c60ef17aaeb8b14a1fca75cda34300003d676f"
+    },
+    "candidate_rows": 4093,
+    "download_status": {
+      "failed": 404,
+      "success": 3689
+    },
+    "csv_files": {
+      "data/legal-dataset-study/data/conversion_review_groups.csv": "5808e306fca52f6285a70531953cf6e40333e9aa26934ecd2c0a9526220aeb36",
+      "data/legal-dataset-study/data/corpus_quality_audit.csv": "1984c047e9cfe7d3ccc805203ecad320d1ff7990ba474317f15a190f739f9a0c",
+      "data/legal-dataset-study/data/document_number_audit.csv": "ac24c378ccc52e0c3a263eeba257808eb79ff6fd9ffb75c2eb125320931d3d98",
+      "data/legal-dataset-study/data/docx_failures.csv": "fc7fddd6d33401fb9226ff68aaffa37bd476090296cb328fc2a3227413d844ab",
+      "data/legal-dataset-study/data/docx_filename_migration.csv": "20a4992def904a91e24aeb75524d1123b7c27e549f3d0e333772c69858f43126",
+      "data/legal-dataset-study/data/metadata.csv": "9ff8a7c091ad5597ececee782020d60d7b0a2e4ce957d4ff8818635e7ed30338",
+      "data/legal-dataset-study/data/number_rules_retest.csv": "4787a6c6d8ad7589e887aba4b66dce61e3c8708f23171517760c76dd7fb41536",
+      "data/legal-dataset-study/data/short_source_review.csv": "3601daaabd0fe23a61b8605335d4006acf3771cee815969f1f71569c40610c1d",
+      "data/legal-dataset-study/data/thong_ke_linh_vuc.csv": "b95343b07e874458db84d7b183594a716be043f6db047d52811416ed4a5ed6c9",
+      "data/legal-dataset-study/data/ung_vien_dan_su.csv": "d66f3042d779b4907035ad0cf04f171b5ac2c6618df21b1510f59fd9f5e8bcee",
+      "data/legal-dataset-study/data/ung_vien_dan_su_luot2_evidence.csv": "f07e514a1b70cffc5aa92b877edc812be1fe5fa46acfc155d6e3a3d3897bfdca"
+    },
+    "tool_files": {
+      "backend/app/context/corpus_document_graph.py": "1554e72e34d0e002b16008de4ea5b520ef39771420f2b6e3df177e510274a2e8",
+      "backend/app/context/corpus_frontier.py": "e4d78804a537b39dfdb4f523037f977fadd0b591b9a7d82758071e3ccfed9f9b",
+      "backend/app/context/corpus_ingest.py": "f4c39804088c6d03826908527b20698d7e9bd694493c3fecbb0e06a8ea043161",
+      "backend/app/context/corpus_snapshot.py": "a0bd97c9bf2911eef4ed58ba141e5dbe5b581b0529b4e0a0a5a893f36b19fd44",
+      "backend/app/context/document_graph.py": "d87c449409bc5ea9c365c591e25c0f2f8478c70a5218217a776005389857a191",
+      "backend/app/document_processing/html_to_docx.py": "7db4f24ff5d9f406a48114272052d080d15509a03df4562558002de281035728",
+      "backend/corpus_cli.py": "587f036f386d942eaf440563a51311e6e794169f7960dd30cc4dd42fd27d353d",
+      "backend/corpus_frontier_cli.py": "ae2e5b7b3d15b02964a865c48b96c0884497da1cca820990807d0dbdd13d05c2",
+      "backend/document_graph_cli.py": "3f0f149141aaeab725d109c41aa7d1240d59539a88392b24e5302c0a85541ab3",
+      "data/acceptance/audit_s_v1.py": "d407a270be5e6ea3b147f58f22c1818534a46ea933ca0b2ea77e510aa6b4d4ca",
+      "data/legal-dataset-study/audit_corpus_quality.py": "dda6bff5334694469c8d8d2ee1430f97170b6b03fe4896020cf7970e7880f455",
+      "data/legal-dataset-study/audit_corpus_readiness.py": "9ab726a38ae55eb7966b06da36f92f426a5b48697a0eb4038681ac8bf03f9634",
+      "data/legal-dataset-study/audit_document_numbers.py": "025801c2909401a0de2874f62ade3e8849a69a3c03e270f329778d9eb6a2e25c",
+      "data/legal-dataset-study/civil_metadata_rules.py": "35484383617a98b955f24fa1b28545aa4c1cdf910f28a3c578d7a770eced5ed4",
+      "data/legal-dataset-study/download_metadata.py": "721d6518b15519b77c118d9f25907fa488836718c21d64e4374973a2378465bc",
+      "data/legal-dataset-study/open_document.py": "c70598970be86ae4f71b92ccd0e9ea28a843149ec600969408359259972eabe7",
+      "data/legal-dataset-study/rename_docx_with_ids.py": "7a7d965866948e68f25f9bbd38867d88d75abe63e1277ffffe65a28819fdecb1",
+      "data/legal-dataset-study/source_quality.py": "25a39aee4426078342ad66e4d03f813d46715c8a52e2dab6f5dfcb34065ff06e",
+      "data/legal-dataset-study/stage_corpus_batch.py": "663f232bb85c7dea8050a92c82cae7f4527316c089e096cd261e86caf4c87020",
+      "data/legal-dataset-study/verify_data_version.py": "26f3bde75650622895ded52c72029abdf2bba8dbeb65d28b00040e2c33ee2d3f"
+    }
+  }
+}
