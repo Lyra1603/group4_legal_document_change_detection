@@ -71,8 +71,12 @@ def _relations(document_id, own_number, blocks, *, track_inline_quotes=False):
         text = unicodedata.normalize('NFC', raw).strip()
         if track_inline_quotes:
             started_inside = bool(quote_stack)
-            for char in text:
-                if quote_stack and char == quote_stack[-1]:
+            for index, char in enumerate(text):
+                # Converted DOCX can open a replacement with a straight quote
+                # and end its final paragraph with a curly closing quote.
+                mixed_closer = (started_inside and index == len(text) - 1
+                                and char == '”' and quote_stack == ['"'])
+                if quote_stack and (char == quote_stack[-1] or mixed_closer):
                     quote_stack.pop()
                 elif char in ('“', '"'):
                     quote_stack.append('”' if char == '“' else '"')

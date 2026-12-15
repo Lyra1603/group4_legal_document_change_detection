@@ -1,6 +1,6 @@
 # Nạp kho DOCX vào LightRAG
 
-Chuyển CLI từ [HCI PR #4](https://github.com/BACHCONGDUNG/legal-document-review-hitl/pull/4) tại 6564193decb9305253e9b57fd2d6a292458e4e49. CLI dùng client, parser, định dạng nguồn POCS_SOURCE và cấu hình POCS_LIGHTRAG của PoCS. Web demo hỗ trợ gắn chỉ mục DOCX đã nạp ở mục truy xuất kho.
+CLI dùng client, parser, định dạng nguồn POCS_SOURCE và cấu hình POCS_LIGHTRAG của PoCS. Web demo hỗ trợ gắn chỉ mục DOCX đã nạp ở mục truy xuất kho.
 
 ## Chuẩn bị một kho riêng
 

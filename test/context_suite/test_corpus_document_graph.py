@@ -86,6 +86,23 @@ class CorpusGraphTests(unittest.TestCase):
         self.assertEqual([(e['relation'], e['target_id']) for e in graph['edges']],
                          [('AMENDS', 'dataset:target'), ('BASIS', 'number:04/2020/NĐ-CP')])
 
+    def test_mixed_quote_closer_restores_scope_after_replacement(self):
+        self.add_source('target', '01/2020/NĐ-CP', ['Điều 1. Nội dung'])
+        self.add_source('source', '03/2020/NĐ-CP', [
+            'Sửa đổi Điều 1 Nghị định số 01/2020/NĐ-CP như sau:',
+            '"Điều 1. Nội dung thay thế',
+            'Sửa đổi Điều 2 Nghị định số 02/2020/NĐ-CP “trích dẫn lồng”.',
+            'Kết thúc nội dung thay thế.”',
+            'Điều 2. Sửa đổi, bổ sung Nghị định số 01/2020/NĐ-CP',
+            '1. Bổ sung khoản 2 Điều 3 như sau:',
+        ])
+        graph, report = self.build()
+        self.assertEqual([(e['relation'], e['target_id']) for e in graph['edges']],
+                         [('AMENDS', 'dataset:target'), ('SUPPLEMENTS', 'dataset:target')])
+        self.assertEqual([item['source_refs'] for item in graph['edges'][1]['evidence']],
+                         [['block:6'], ['block:5']])
+        self.assertNotIn('UNCLOSED_QUOTATION', report['summary']['review_by_reason'])
+
     def test_shared_graph_api_reports_missing_data_and_paginates_neighbors(self):
         path = self.root / 'graph.json'
         with TestClient(create_app(settings={}, runtime=self.root / 'runtime',

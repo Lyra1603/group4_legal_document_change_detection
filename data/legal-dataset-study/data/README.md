@@ -370,3 +370,9 @@ Cập nhật kiểm tra chuyển đổi: trước khi dò ba cửa sổ, audit s
 Từ chối nguồn ghi `source_quality_rejected` qua cơ chế trạng thái hiện có; lý do có ID, hash HTML, quy tắc và đoạn bằng chứng trong `download_result`/`docx_failures.csv`. Dataset/revision vẫn dùng cấu hình downloader. Văn bản ngắn hoặc có ký tự thay thế nhưng chưa đủ bằng chứng loại nhận `REVIEW` trong báo cáo; hiện không tự chặn chuyển đổi các ca REVIEW. `ACCEPT` chỉ có nghĩa chưa phát hiện điều kiện chặn. Không áp dụng hồi tố để xóa hoặc đổi trạng thái file đã có. Chế độ `--html-only` tiếp tục lưu HTML phục vụ nghiên cứu.
 
 `source_quality_screening.json` là kết quả thử quy tắc trên snapshot ứng viên: 4.071 bản ghi content tìm được, gồm ACCEPT 3.748, REJECT 320 (bao gồm body rỗng và chỉ trích yếu), REVIEW 3; 22 ID không có content không nằm trong báo cáo này. Sáu ca cực ngắn đã xác minh đều bị chặn.
+
+## Kiểm kê, hàng đợi bổ sung và nhập kho chờ duyệt
+
+Xem [CORPUS_READINESS.md](../CORPUS_READINESS.md) cho kiểm kê audit/hash, hàng đợi đích thiếu nguồn, so sánh đồ thị trước–sau và chuẩn bị lô DOCX chờ duyệt. Các công cụ chỉ ghi thư mục đầu ra; việc áp dụng patch vào kho chính cần bước duyệt riêng. Xem [nghiệm thu S–V1](../../acceptance/S_V1_AUDIT.md) để kiểm tra đích và V1 trên dữ liệu thực.
+
+Mốc và kiểm tra phiên bản kho/công cụ được ghi tại [DATA_VERSION.md](../DATA_VERSION.md).

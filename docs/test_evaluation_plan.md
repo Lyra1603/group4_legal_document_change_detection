@@ -13,7 +13,7 @@ Tài liệu quy định cách chuẩn bị và thực hiện kiểm thử module
 
 Đầu vào mục tiêu là S cùng kho dân sự cố định và nguồn bổ sung nếu có. V1 + S + tham chiếu vẫn là đầu vào của lõi/demo hiện có để kiểm thử hồi quy. S chứa chỉ dẫn sửa đổi, không mặc định là bản V2 đầy đủ. Kế hoạch bao gồm cả xử lý thành công, thiếu căn cứ, chưa xác định và thất bại.
 
-Đây là kế hoạch của POCS. Việc lấy ý kiến người dùng của HCI được quản lý theo dự án HCI; không mặc định biến thành yêu cầu đánh giá riêng của POCS.
+Đây là kế hoạch của POCS. Phạm vi lấy ý kiến người dùng và các yêu cầu đánh giá bổ sung cần được nhóm thống nhất riêng.
 
 Không triển khai lại một module Evaluator độc lập. Có thể dùng test hoặc script để tính số đo; mỗi phép đo phải có dữ liệu, quy tắc và kết quả kiểm chứng được.
 
