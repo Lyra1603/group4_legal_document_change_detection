@@ -51,7 +51,7 @@
       "data/legal-dataset-study/open_document.py": "c70598970be86ae4f71b92ccd0e9ea28a843149ec600969408359259972eabe7",
       "data/legal-dataset-study/rename_docx_with_ids.py": "7a7d965866948e68f25f9bbd38867d88d75abe63e1277ffffe65a28819fdecb1",
       "data/legal-dataset-study/source_quality.py": "25a39aee4426078342ad66e4d03f813d46715c8a52e2dab6f5dfcb34065ff06e",
-      "data/legal-dataset-study/stage_corpus_batch.py": "663f232bb85c7dea8050a92c82cae7f4527316c089e096cd261e86caf4c87020",
+      "data/legal-dataset-study/stage_corpus_batch.py": "5cc475e07a4153735c8eb99d57614ffa2c74e9c6f5f8611c9fe1db5e84c2659e",
       "data/legal-dataset-study/verify_data_version.py": "d9996394b1a9c356c840dcfc0775421367229ba30679afc80f5f785491aa5607"
     }
   }

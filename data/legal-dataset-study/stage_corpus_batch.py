@@ -26,6 +26,21 @@ def unique_by_id(rows):
     return result
 
 
+def catalog_conflict(current, installed_path, number, digest):
+    if current is None:
+        return "CATALOG_RECORD_MISSING"
+    if current.get("download_status") != "success":
+        return "CATALOG_DOWNLOAD_NOT_SUCCESSFUL"
+    if current.get("so_ky_hieu") != number or current.get("resolved_document_number") not in (None, "", number):
+        return "CATALOG_NUMBER_MISMATCH"
+    if (current.get("download_path") or "").replace("\\", "/") != installed_path.as_posix():
+        return "CATALOG_PATH_MISMATCH"
+    # Older successful downloads may lack a hash. The caller compares the actual bytes.
+    if current.get("docx_sha256") and current["docx_sha256"] != digest:
+        return "CATALOG_HASH_MISMATCH"
+    return None
+
+
 def build(stage, root, source):
     catalog = unique_by_id(read_csv(root / CATALOG))
     metadata = unique_by_id(read_csv(root / CATALOG.with_name("metadata.csv")))
@@ -63,7 +78,11 @@ def build(stage, root, source):
             else:
                 installed = sorted((root / CORPUS).glob(f"*-{identity}.docx"))
                 if len(installed) == 1 and sha256(installed[0].read_bytes()).hexdigest() == digest:
-                    record.update(status="ALREADY_PRESENT")
+                    conflict = catalog_conflict(current, installed[0].relative_to(root), number, digest)
+                    if conflict:
+                        record.update(detail=conflict)
+                    else:
+                        record.update(status="ALREADY_PRESENT")
                 elif installed or (current and current.get("download_status") == "success"):
                     record.update(detail="EXISTING_CORPUS_RECORD_CONFLICT")
                 else:

@@ -42,8 +42,36 @@ class CorpusOperationsTests(unittest.TestCase):
   self.assertEqual(payload,self.file.read_bytes());self.assertFalse(any(self.corpus.iterdir()))
   self.assertEqual(before,(self.root/staging.CATALOG).read_bytes())
   (self.corpus/self.file.name).write_bytes(payload)
+  write_csv(self.root/staging.CATALOG,[patch])
   record,patch,payload=list(staging.build(self.stage,self.root,self.candidates))[0]
   self.assertEqual(record['status'],'ALREADY_PRESENT');self.assertIsNone(patch)
+ def test_identical_file_requires_consistent_catalog(self):
+  installed=self.corpus/self.file.name
+  installed.write_bytes(self.file.read_bytes())
+  valid={**self.source,'download_path':installed.relative_to(self.root).as_posix()}
+  for changes,reason in [
+   (None,'CATALOG_RECORD_MISSING'),
+   ({'download_status':'failed'},'CATALOG_DOWNLOAD_NOT_SUCCESSFUL'),
+   ({'download_path':'wrong/'+self.file.name},'CATALOG_PATH_MISMATCH'),
+   ({'download_path':''},'CATALOG_PATH_MISMATCH'),
+   ({'docx_sha256':'stale'},'CATALOG_HASH_MISMATCH'),
+   ({'so_ky_hieu':'other'},'CATALOG_NUMBER_MISMATCH'),
+   ({'resolved_document_number':'other'},'CATALOG_NUMBER_MISMATCH'),
+  ]:
+   with self.subTest(reason=reason,changes=changes):
+    rows=[] if changes is None else [{**valid,**changes}]
+    write_csv(self.root/staging.CATALOG,rows,list(valid))
+    record,patch,payload=list(staging.build(self.stage,self.root,self.candidates))[0]
+    self.assertEqual((record['status'],record['detail']),('REVIEW',reason))
+    self.assertIsNone(patch);self.assertIsNone(payload)
+ def test_legacy_success_with_matching_file_and_no_hash(self):
+  installed=self.corpus/self.file.name
+  installed.write_bytes(self.file.read_bytes())
+  path=installed.relative_to(self.root).as_posix().replace('/','\\')
+  write_csv(self.root/staging.CATALOG,[{**self.source,'download_path':path,'docx_sha256':''}])
+  record,patch,payload=list(staging.build(self.stage,self.root,self.candidates))[0]
+  self.assertEqual(record['status'],'ALREADY_PRESENT')
+  self.assertIsNone(patch);self.assertIsNone(payload)
  def test_different_bytes_and_unverified_identity_are_not_imported(self):
   (self.corpus/self.file.name).write_bytes(self.file.read_bytes()+b'old')
   record,patch,_=list(staging.build(self.stage,self.root,self.candidates))[0]
