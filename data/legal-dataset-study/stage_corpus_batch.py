@@ -4,6 +4,7 @@ import csv
 from hashlib import sha256
 import json
 from pathlib import Path
+import sys
 from zipfile import BadZipFile, ZipFile
 
 from lxml import etree
@@ -11,6 +12,10 @@ from lxml import etree
 from audit_corpus_quality import docx_text, read_csv
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from backend.app.document_processing.document_number import normalize_document_number
+
 CATALOG = Path("data/legal-dataset-study/data/ung_vien_dan_su.csv")
 CORPUS = CATALOG.parent / "lightrag"
 REVISION = "8977887f17be2defae4c5171d55562e1cde7d695"
@@ -26,12 +31,22 @@ def unique_by_id(rows):
     return result
 
 
+def same_number(left, right):
+    if left == right:
+        return True
+    try:
+        return normalize_document_number(left) == normalize_document_number(right)
+    except ValueError:
+        return False
+
+
 def catalog_conflict(current, installed_path, number, digest):
     if current is None:
         return "CATALOG_RECORD_MISSING"
     if current.get("download_status") != "success":
         return "CATALOG_DOWNLOAD_NOT_SUCCESSFUL"
-    if current.get("so_ky_hieu") != number or current.get("resolved_document_number") not in (None, "", number):
+    resolved = current.get("resolved_document_number")
+    if not same_number(current.get("so_ky_hieu"), number) or (resolved and not same_number(resolved, number)):
         return "CATALOG_NUMBER_MISMATCH"
     if (current.get("download_path") or "").replace("\\", "/") != installed_path.as_posix():
         return "CATALOG_PATH_MISMATCH"
@@ -72,7 +87,7 @@ def build(stage, root, source):
             record.update(filename=path.name, sha256=digest)
             if (not body or row.get("download_status") != "success"
                     or row.get("docx_sha256") != digest
-                    or row.get("resolved_document_number") != number
+                    or not same_number(row.get("resolved_document_number"), number)
                     or not row.get("document_number_evidence")):
                 record.update(detail="TEXT_HASH_OR_IDENTITY_NOT_VERIFIED")
             else:
@@ -91,7 +106,7 @@ def build(stage, root, source):
                     patch = {**(current or known), "download_status": "success",
                              "download_result": "Staged DOCX, pending source review",
                              "download_path": (CORPUS / path.name).as_posix(),
-                             "docx_sha256": digest, "resolved_document_number": number,
+                             "docx_sha256": digest, "resolved_document_number": row["resolved_document_number"],
                              "document_number_evidence": row["document_number_evidence"]}
                     yield record, patch, payload
                     continue

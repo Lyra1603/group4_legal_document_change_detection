@@ -72,6 +72,18 @@ class CorpusOperationsTests(unittest.TestCase):
   record,patch,payload=list(staging.build(self.stage,self.root,self.candidates))[0]
   self.assertEqual(record['status'],'ALREADY_PRESENT')
   self.assertIsNone(patch);self.assertIsNone(payload)
+ def test_normalized_source_number_matches_raw_catalog_without_losing_leading_zeros(self):
+  raw='Số: '+self.number.lower()
+  write_csv(self.data/'metadata.csv',[dict(id=self.identity,so_ky_hieu=raw)])
+  write_csv(self.candidates,[{**self.source,'so_ky_hieu':raw}])
+  record,patch,payload=next(staging.build(self.stage,self.root,self.candidates))
+  self.assertEqual(record['status'],'READY_FOR_SOURCE_REVIEW')
+  self.assertEqual(patch['resolved_document_number'],self.number)
+  (self.corpus/self.file.name).write_bytes(payload)
+  write_csv(self.root/staging.CATALOG,[patch])
+  self.assertEqual(next(staging.build(self.stage,self.root,self.candidates))[0]['status'],'ALREADY_PRESENT')
+  write_csv(self.candidates,[{**self.source,'so_ky_hieu':raw,'resolved_document_number':self.number[1:]}])
+  self.assertEqual(next(staging.build(self.stage,self.root,self.candidates))[0]['detail'],'TEXT_HASH_OR_IDENTITY_NOT_VERIFIED')
  def test_different_bytes_and_unverified_identity_are_not_imported(self):
   (self.corpus/self.file.name).write_bytes(self.file.read_bytes()+b'old')
   record,patch,_=list(staging.build(self.stage,self.root,self.candidates))[0]
