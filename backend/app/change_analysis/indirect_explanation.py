@@ -166,6 +166,7 @@ def rule_source_windows(rule, amendment, source_blocks, bindings, edge):
                 ))
                 break
 
+    section_signal = rule.get('impact_basis') == 'CITATION_SECTION_MEANING_CHANGED'
     if amendment is not None:
         instruction = amendment['instruction']
         append_direct('s-instruction', 'S_INSTRUCTION', 's', instruction['source_refs'],
@@ -176,6 +177,12 @@ def rule_source_windows(rule, amendment, source_blocks, bindings, edge):
                 refs = [ref for item in amendment['evidence'] if item['document_id'] == doc
                         for ref in item['source_refs']]
                 append_direct(key, purpose, doc, refs, amendment['target_locator'], role['quote'])
+        if section_signal:
+            for field, purpose, doc in [('before_text', 'V1_BEFORE', 'v1'), ('after_text', 'S_AFTER', 's')]:
+                refs = [ref for item in amendment['evidence'] if item['document_id'] == doc
+                        for ref in item['source_refs']]
+                append_direct(purpose.lower().replace('_', '-'), purpose, doc, refs,
+                              amendment['target_locator'], amendment[field] or '')
     related = rule.get('related_provision')
     identity = ('document_id', 'version_sha256', 'source_ref', 'start', 'end', 'quote')
     endpoint = next((item for side in ('source', 'target') if related and (item := edge.get(side))
@@ -189,6 +196,13 @@ def rule_source_windows(rule, amendment, source_blocks, bindings, edge):
             document_id=related['document_id'], source_ref=related['source_ref'],
             locator=provision_locator(related), quote=quote, block_text=related['quote'],
             version_sha256=related['version_sha256'],
+        ))
+    elif section_signal and related and related.get('source_text') and related['quote'] in related['source_text']:
+        sources.append(ImpactSource(
+            id='b-usage', purpose='B_USAGE',
+            document_id=related['document_id'], source_ref=related['source_ref'],
+            locator=provision_locator(related), quote=related['quote'],
+            block_text=related['source_text'], version_sha256=related['version_sha256'],
         ))
     return sources
 

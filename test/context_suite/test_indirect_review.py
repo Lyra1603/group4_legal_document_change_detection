@@ -11,6 +11,7 @@ from zipfile import ZipFile, ZipInfo
 
 from fastapi.testclient import TestClient
 
+from backend.app.change_analysis.indirect_explanation import rule_source_windows
 from backend.app.change_analysis.semantic_provider import SemanticModel
 from backend.app.context.corpus_document_graph import build_corpus_graph
 from backend.app.context.document_graph import CATALOG_PATH, CORPUS_DIR
@@ -224,3 +225,22 @@ class IndirectReviewTests(unittest.TestCase):
         self.assertEqual(statement['amendment_id'], semantic['amendment_id'])
         self.assertEqual(statement['evidence_ids'], [source['id'] for source in statement['evidence']])
         self.assertEqual({source['document_id'] for source in statement['evidence']}, {'s', 'v1', B_ID})
+
+    def test_section_signal_uses_the_citation_and_the_changed_unit_as_source_windows(self):
+        before, after = 'Thời hạn 30 ngày.', 'Thời hạn 15 ngày.'
+        instruction = dict(document_id='s', source_refs=['block:1'], quote='Sửa khoản 1 Điều 14.')
+        amendment = dict(instruction=instruction, before_text=before, after_text=after,
+                         target_locator='Điều 14 / khoản 1', evidence=[
+                             dict(document_id='v1', source_refs=['block:2'], quote=before),
+                             dict(document_id='s', source_refs=['block:4'], quote=after),
+                         ])
+        citation = 'theo quy định tại Mục 1 Chương II'
+        impact = dict(impact_basis='CITATION_SECTION_MEANING_CHANGED', related_provision=dict(
+            document_id=B_ID, article='23', source_ref='block:10', quote=citation,
+            source_text='Thực hiện ' + citation + '.', version_sha256='c' * 64))
+        blocks = {'v1': {'block:2': before}, 's': {'block:1': instruction['quote'], 'block:4': after}}
+        bindings = {'v1': {'content_sha256': 'a' * 64}, 's': {'content_sha256': 'b' * 64}}
+        sources = rule_source_windows(impact, amendment, blocks, bindings, {})
+        self.assertEqual([source.purpose for source in sources],
+                         ['S_INSTRUCTION', 'V1_BEFORE', 'S_AFTER', 'B_USAGE'])
+        self.assertEqual(sources[-1].quote, citation)

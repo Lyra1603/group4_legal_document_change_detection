@@ -174,7 +174,7 @@ def rule_conclusion(impact):
     rà soát, còn kết luận của `verify_change` nằm ở `impact_status`. Các nhận định
     không có quy tắc đánh giá thì không có kết luận để kiểm chứng.
     """
-    if impact.get('impact_basis') == 'RULE_VERIFIED':
+    if impact.get('impact_basis') in {'RULE_VERIFIED', 'CITATION_SECTION_MEANING_CHANGED'}:
         return impact['impact_status']
     if impact.get('impact_basis'):
         return 'NEEDS_REVIEW'
