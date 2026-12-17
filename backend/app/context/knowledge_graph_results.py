@@ -80,7 +80,7 @@ class KnowledgeGraphResults:
             verified_row, entry = checked[key]
             if verified_row != row:
                 raise ValueError("RELATION_EVIDENCE_INCONSISTENT")
-            evidence.append(entry)
+            evidence.append({**entry, 'semantic_role': row['values']['semantic_role']})
             document = documents.setdefault(doc_id, {**self.document_status[doc_id], "attributes": []})
             document["attributes"].append(row)
         for regenerated in relate(documents.values()):

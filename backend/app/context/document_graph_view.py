@@ -59,7 +59,7 @@ def semantic_endpoint(nodes, root, node_id, endpoint, role=None, *, require_role
     if require_role:
         if not match['values'].get('semantic_role') or any(endpoint.get(k) != v for k, v in match.items()):
             raise ValueError('SEMANTIC_ROLE_MISMATCH')
-        return match, evidence
+        return endpoint, evidence
     return evidence
 
 
