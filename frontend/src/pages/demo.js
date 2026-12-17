@@ -415,8 +415,13 @@ async function runRequest(work) {
   } finally {clearTimeout(timer); setBusy(false);}
 }
 
-function invalidateInputs() {
+function clearAnalysis() {
   state.lookup = null;
+  window.dispatchEvent(new Event('pocs:analysis-clear'));
+}
+
+function invalidateInputs() {
+  clearAnalysis();
   $('#analysis-conclusion-content').replaceChildren();
   clearReport();
   const panel = $('#target-lookup');
@@ -521,6 +526,9 @@ function renderAnalysisSummary(panel, report) {
     node('p',report.coverage.indirect_analysis === 'NOT_RUN'
       ? 'Tác động gián tiếp: chưa phân tích.'
       : 'Tác động gián tiếp: đã rà trong phạm vi cạnh và điều khoản có căn cứ.','review-reason'));
+  if (report.status !== 'SUCCESS') {
+    summary.append(node('p','Đây là kết quả rà soát chưa đầy đủ. Mục chưa xử lý không có nghĩa là không thay đổi. Về Tài liệu để kiểm tra ứng viên hoặc bổ sung V1 cho từng đích.','review-reason'));
+  }
   summary.append(versionLine(report));
   appendVersionDetails(summary, report);
   if (report.scope_check) {
@@ -605,7 +613,9 @@ function renderTargets() {
   const conclusion = $('#analysis-conclusion-content');
   conclusion.replaceChildren();
   if (scoped) {
-    renderAnalysisSummary(conclusion,state.lookup);
+    const report = state.lookup;
+    renderAnalysisSummary(conclusion,report);
+    if (report === state.lookup) window.dispatchEvent(new CustomEvent('pocs:analysis-report',{detail:report}));
     panel.append(selectTargetAction('Xem kết luận và căn cứ',()=>selectStep('conclusion',{focus:true})));
   }
   selectStep(activeStep);
@@ -810,7 +820,9 @@ async function findTargets(signal) {
   const data = new FormData();
   data.append('doc_s',state.s[0]);
   const endpoint = state.config.s_analysis_enabled ? '/api/demo/analyses' : '/api/demo/targets';
-  state.lookup = await requestJson(endpoint,{method:'POST',body:data,signal});
+  const report = await requestJson(endpoint,{method:'POST',body:data,signal});
+  clearAnalysis();
+  state.lookup = report;
   clearReport();
   message();
   renderTargets();

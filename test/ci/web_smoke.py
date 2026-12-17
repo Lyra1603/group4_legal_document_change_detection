@@ -220,6 +220,58 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     html = html_export.value.path().read_text(encoding='utf-8')
     assert analysis['amendment_document']['content_sha256'] in html
     assert '43/2014/NĐ-CP' in html and '44/2014/NĐ-CP' in html
+    # Save a reviewer decision against one concrete target, not the entire analysis.
+    notes_desk = page.locator('#case-desk-review')
+    notes_desk.locator('details > summary').first.click()
+    target_notes = notes_desk.locator('.review-notes-target').filter(has_text='43/2014/NĐ-CP')
+    user_note = 'Đã kiểm tra bản gốc của riêng đích 43.'
+    target_notes.locator('select').select_option('CHECKED_SOURCE')
+    target_notes.locator('textarea').fill(user_note)
+    target_id = target_notes.get_attribute('data-target-id')
+    with page.expect_download() as case_export:
+        notes_desk.get_by_role('button', name='Tải hồ sơ rà soát', exact=True).click()
+    archive_download = case_export.value
+    archive_bytes = archive_download.path().read_bytes()
+    archive = json.loads(archive_bytes)
+    assert archive['report'] == analysis
+    assert {'targetId': target_id, 'status': 'CHECKED_SOURCE', 'note': user_note} in archive['notes']
+
+    page.locator('[data-analysis-step="documents"]').press('Enter')
+    open_desk = page.locator('#case-desk-open')
+    open_desk.locator('details > summary').first.click()
+    archive_input = open_desk.locator('#case-archive-file')
+    offline_http_requests = []
+
+    def track_http(request):
+        if request.url.startswith(('http://', 'https://')):
+            offline_http_requests.append((request.method, request.url))
+
+    page.on('request', track_http)
+    try:
+        archive_input.set_input_files({
+            'name': 'invalid-case.json', 'mimeType': 'application/json', 'buffer': b'not JSON',
+        })
+        expect(open_desk.locator('[data-tone="error"]')).to_be_visible()
+        expect(open_desk.locator('iframe.case-desk-preview')).to_have_count(0)
+
+        archive_input.set_input_files({
+            'name': archive_download.suggested_filename, 'mimeType': 'application/json',
+            'buffer': archive_bytes,
+        })
+        expect(open_desk).to_contain_text(re.compile(r'đã lưu|ngoại tuyến', re.IGNORECASE))
+        saved_card = open_desk.locator('.case-desk-imported')
+        expect(saved_card.get_by_role('heading', name=re.compile('^Bản đã lưu'))).to_contain_text('Bản đã lưu')
+        saved_notes = saved_card.locator('.review-notes-target').filter(has_text='43/2014/NĐ-CP')
+        expect(saved_notes.locator('textarea')).to_have_value(user_note)
+        expect(saved_notes.locator('select')).to_have_value('CHECKED_SOURCE')
+        saved_card.locator('details > summary').click()
+        expect(saved_card.locator('iframe.case-desk-preview')).to_have_attribute('sandbox', '')
+        preview = open_desk.frame_locator('iframe.case-desk-preview')
+        expect(preview.locator('body')).to_contain_text(analysis['amendment_document']['content_sha256'])
+        expect(preview.locator('body')).to_contain_text('43/2014/NĐ-CP')
+        assert not offline_http_requests, f'Opening a saved case used the network: {offline_http_requests}'
+    finally:
+        page.remove_listener('request', track_http)
     # Remove S after a real exported result, then run from a clean state again.
     page.locator('[data-analysis-step="documents"]').click()
     page.locator('#s-list button').click()
@@ -230,6 +282,14 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
     expect(page.locator('#report-items')).to_contain_text('Khoản 5 Điều 16', timeout=REQUEST_TIMEOUT_MS)
     expect(page.locator('#download-json')).to_be_enabled()
+    # The saved case remains independent of the replacement live report.
+    expect(saved_notes.locator('textarea')).to_have_value(user_note)
+    page.locator('[data-analysis-step="conclusion"]').press('Enter')
+    live_notes_details = notes_desk.locator('details').first
+    if live_notes_details.get_attribute('open') is None:
+        live_notes_details.locator('summary').first.click()
+    expect(notes_desk.locator('.review-notes-target textarea').first).to_have_value('')
+    expect(notes_desk.locator('.review-notes-target select').first).to_have_value('PENDING')
     documents_step = page.locator('[data-analysis-step="documents"]')
     diff_step = page.locator('[data-analysis-step="diff"]')
     conclusion_step = page.locator('[data-analysis-step="conclusion"]')
@@ -284,7 +344,7 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
         'document.documentElement.scrollWidth <= innerWidth && document.body.scrollWidth <= innerWidth'
     )
     page.screenshot(path=evidence_dir / 'pocs-mobile-documents.png', full_page=True)
-    return dict(reset_verified=True, keyboard_navigation_verified=True, workbench_verified=True, mobile_width=390,
+    return dict(reset_verified=True, case_desk_verified=True, keyboard_navigation_verified=True, workbench_verified=True, mobile_width=390,
                 nodes=nodes, edges=edges, first_paint_ms=painted_ms,
                 sample_s='case_02', verified_source='dataset:56666 · block:22',
                 multi_target_s='01_2017_NĐ-CP', retained_target='43/2014/NĐ-CP',

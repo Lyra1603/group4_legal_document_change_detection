@@ -84,7 +84,7 @@ function direct(result) { return Boolean(result?.text_diff) && result?.amendment
 function renderChange(result) {
   const a = result?.amendment ?? {};
   const hasDiff = direct(result);
-  const before = a.before_text === '' && a.operation === 'ADD'
+  const before = (a.before_text === '' || a.before_text == null) && a.operation === 'ADD'
     ? '<span class="hint">Đơn vị mới chưa tồn tại trong V1.</span>' : display(a.before_text);
   return `<article class="change"><h3>${label(operations[a.operation] ?? a.operation)} · ${display(a.target_locator)}</h3>
     ${a.instruction?.quote ? '<p class="hint">Chỉ dẫn trong S</p>' + evidence([a.instruction]) : ''}

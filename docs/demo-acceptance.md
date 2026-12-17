@@ -44,3 +44,26 @@ Dùng bản sẽ trình bày và một người chưa quen giao diện. Ghi PASS
 - [ ] Người thử phân biệt được bằng chứng nguồn được trích với nhận định tác động, và biết báo cáo không khẳng định hiệu lực, phiên bản pháp lý hiện hành hay không có tác động.
 
 Giới hạn: các ca mẫu DOCX, danh mục/graph và nguồn được chọn không đại diện toàn bộ pháp luật; PDF/OCR, hiệu lực ngoài kho, tác động ngoài chỉ dẫn nhận diện và độ chính xác pháp lý cần kiểm chứng riêng.
+
+## Trình bày bàn giao hồ sơ rà soát
+
+Dùng bản shared, offline, và một DOCX công khai. Không dùng file `data/demo-results/case_02.json` làm tệp nhập: đó là báo cáo **V1–S đơn lẻ**, không phải hồ sơ phân tích cấp S.
+
+1. **Tạo và ghi chú:** làm ca B, mở hai đích. Nếu đã tự mở đoạn nguồn cho 05/2011/TT-BTP, ghi trạng thái **Đã đối chiếu nguồn** và ghi ngắn: “Đối chiếu đoạn nguồn đang hiển thị; chưa kiểm tra bản có hiệu lực và phụ lục liên kết.” Với 22/2010/TT-BTP chọn **Cần kiểm tra thêm**, ghi “Chưa có V1 trong lượt này; chưa thể đối chiếu.” Hai ghi chú không thay đổi trạng thái báo cáo PARTIAL.
+2. **Xuất và mở lại:** tải **hồ sơ JSON** kèm ghi chú. Trong phiên trình duyệt mới, mở tệp từ mục hồ sơ đã lưu. So mã lượt, các đích, trạng thái kỹ thuật, hai ghi chú, một chỉ dẫn chưa xử lý và một mã đoạn nguồn với bản trước khi xuất. Kiểm tra cảnh báo rằng đây là bản lưu, không tiếp tục phiên xử lý trên máy chủ. Xuất lại và mở lại lần hai nếu muốn chứng minh đã lưu chỉnh sửa của người rà.
+3. **Đối chứng:** thử tệp báo cáo từng cặp nói trên hoặc JSON sai định dạng; giao diện phải giải thích lý do không nhận, không trộn dữ liệu với hồ sơ đang xem. Tệp hồ sơ có giới hạn 10 MiB; một ghi chú mỗi đích, tối đa 2.000 ký tự. Chỉ nói những cổng kiểm tra đã chạy thật.
+4. **Khi trình bày:** cho thầy xem sự khác nhau giữa “có đoạn nguồn”, “người rà đã đọc đoạn nguồn” và “chưa kiểm chứng phiên bản có hiệu lực”. Cả hai trạng thái đầu không phải phê duyệt pháp lý. Bản HTML là bản đọc/in, không dùng để nhập lại; giữ JSON nếu muốn mở lại cùng ghi chú.
+
+**Lưu trữ và riêng tư.** Nhập hồ sơ xử lý trong trình duyệt; không cần gọi provider hoặc gửi lại DOCX cho máy chủ để đọc bản lưu. Không coi ghi chú chưa xuất là đã lưu bền vững; tải hồ sơ JSON trước khi đóng/tải lại trang. Tệp lưu không mã hóa và có thể chứa tên tệp, đoạn nguồn, lý do, mã định danh và ghi chú. Mở/chia sẻ như tài liệu nội bộ, chỉ gửi bản đã kiểm nội dung cho người được phép. Bản lưu không chứa bản DOCX gốc và không phải bản sao phiên backend; ghi chú có thể sửa, không phải dấu kiểm chứng có chữ ký. Nạp DOCX để **tạo** lượt là luồng riêng, có thể gửi đoạn nguồn tới provider nếu quản trị bật chế độ live.
+
+## Rubric các tình huống khó
+
+| Tình huống có nguồn trong repo | PASS cần nhìn thấy | Không kết luận quá mức |
+| --- | --- | --- |
+| Thiếu/ứng viên chưa xác nhận V1: `data/raw/case_10/08_2014_TT-BTP.docx` (ca B). | 05/2011 và 22/2010 là hai đích, có lý do chọn/bổ sung theo từng đích; không biến “ứng viên” thành “bản pháp lý đúng” và không làm mất phần đã đối chiếu khi đích khác còn thiếu. | Nếu audit nạp thủ công cả hai V1, đó là lượt khác với demo cố ý để thiếu. Bản 05/2011 dẫn xuất từ VBPL vẫn thiếu phụ lục liên kết. Nếu muốn chứng minh **nhiều ứng viên cùng một đích**, phải thấy danh sách/CSV của lượt đó, không lấy “hai văn bản đích” thay cho “hai ứng viên V1”. |
+| ADD thực tế: `data/raw/case_09/85_2011_NĐ-CP.docx` + `data/raw/case_09/100_2006_NĐ-CP.docx`, [AC-02](../data/acceptance/cases.json). | Tìm chỉ dẫn bổ sung Điều 19a sau Điều 19; before của Điều 19a không tồn tại, after là nội dung từ S; Điều 19 không bị thay bằng 19a. Lưu đoạn chỉ dẫn và Text Diff nếu pass. | Tiêu chí trong fixture là kỳ vọng ghi từ nguồn, không phải bằng chứng UI/app đã pass. Nếu không pass, cho xem nguồn và nói rõ lỗi. |
+| Phiên bản chưa xác nhận: xem [audit S–V1](../data/acceptance/S_V1_AUDIT.md) và [provenance 05/2011](../data/acceptance/official-sources/26170-provenance.json). | Đọc được số hiệu nguồn, bản tệp/hash, cảnh báo phụ lục hoặc lịch sử; tách lý do nhận file khỏi xác nhận văn bản hợp nhất. | Hash chứng minh nhận diện tệp; không chứng minh đúng phiên bản pháp lý tại ngày hiệu lực của S. |
+
+Kiểm thử có thể lặp lại: chạy `python -X utf8 -m data.acceptance.audit_s_v1 --output-dir runtime/s-v1-audit`. Đây là audit API nội bộ, không gọi provider thật, kiểm ba S và Text Diff khi cung cấp hai bản V1 cho 08/2014/TT-BTP. Mở `s-v1-catalog.json` và `s-v1-frontier.csv` để chỉ đúng nguồn hoặc cảnh báo; audit này không kiểm browser, ghi chú, in HTML hay ADD ở case_09.
+
+Ghi nhận 17/12/2026 trên bản nâng cấp, chạy offline bằng TestClient: audit trả **3 ca, 20 dòng cần rà, 0 lỗi theo audit**. Kiểm tra API riêng với cặp AC-02 của case_09 trả `ADD` cho “Điều 19a (sau Điều 19)”, `before_text: null`, nội dung sau 1.204 ký tự và Text Diff có mặt. Đây là quan sát API, chưa phải PASS cho trình bày UI hoặc thẩm định pháp lý.

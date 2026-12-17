@@ -6,7 +6,7 @@ const data = {
   analysis_id: 'analysis-test', status: 'PARTIAL', amendment_document: {filename:'<script>name</script>', content_sha256:'1234'},
   targets:[
     {document_number:'22/2019/TT-NHNN', report:{status:'PARTIAL', results:[{text_diff:{},amendment:{
-      operation:'ADD',target_locator:'Điều 10a',before_text:'',after_text:'<img src=x onerror=bad()>',
+      operation:'ADD',target_locator:'Điều 10a',before_text:null,after_text:'<img src=x onerror=bad()>',
       evidence:[{document_id:'s',source_refs:['s:block:1'],quote:'Đoạn trích thật & nguyên văn'}],
     }}]}, retrieval:{state:'READY',items:[{verified:true,evidence:[{document_id:'v1',source_refs:['v1:block:4'],quote:'Bằng chứng được xác minh'}]},{verified:false,evidence:[{quote:'Nguồn không được xác minh'}]}]}},
     {document_number:'2/2010', status:'NOT_RUN', error:{message:'Chưa có V1'}},
