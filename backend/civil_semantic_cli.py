@@ -12,6 +12,8 @@ from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
 
 from .app.context.civil_semantic_graph import extract_attributes, extract_block, relate, verify_change
+from .app.context.corpus_snapshot import capture_binding, require_binding
+from .app.context.document_graph import CORPUS_DIR
 from .app.context.numbered_provisions import extract_numbered_attributes
 from .app.context.attached_provisions import extract_attached_attributes
 from .app.document_processing.document_number import normalize_document_number
@@ -69,6 +71,8 @@ def read_catalog(path, corpus):
             if row.get("download_status") == "success" and row.get("download_path"):
                 relative = Path(row["download_path"])
                 candidates = [filesystem_path(ROOT / relative), filesystem_path(corpus / relative)]
+                if relative.is_relative_to(CORPUS_DIR):
+                    candidates.append(filesystem_path(corpus / relative.relative_to(CORPUS_DIR)))
                 files = {p for p in candidates if p.is_relative_to(corpus) and p.is_file()}
                 if len(files) != 1:
                     continue
@@ -127,10 +131,13 @@ def scan(path, display_path, metadata):
 
 def validate_cases(decisions, fixture, corpus):
     """Check the recorded cases using the source documents of this corpus run."""
+    change = fixture["change"]
+
     def decision(number, article, clause):
         matches = [
             item for item in decisions
-            if (item["target"]["number"], item["target"]["article"], item["target"]["clause"])
+            if item["source"]["number"] == change["target_number"]
+            and (item["target"]["number"], item["target"]["article"], item["target"]["clause"])
             == (number, article, clause)
         ]
         if len(matches) != 1:
@@ -156,9 +163,6 @@ def validate_cases(decisions, fixture, corpus):
             block = next(b for b in tree["source_blocks"] if b["source_ref"] == endpoint["source_ref"])
             if block["text"][endpoint["start"]:endpoint["end"]] != endpoint["quote"]:
                 raise ValueError("CASE_SOURCE_QUOTE_MISMATCH")
-    change = fixture["change"]
-    if change.get("target_number") != positive["source"]["number"]:
-        raise ValueError("Số hiệu văn bản được sửa trong RG-06 không khớp với nguồn của cạnh.")
     if change["target_version_sha256"] != positive["source"]["version_sha256"]:
         raise ValueError("CHANGE_FIXTURE_SNAPSHOT_MISMATCH")
     change = {**change, "target_id": positive["source_id"]}
@@ -184,6 +188,7 @@ def run(corpus, catalog_path, output, case_sources=None):
     )
     if not paths:
         raise ValueError(f"Không tìm thấy tệp DOCX: {corpus}")
+    corpus_binding = capture_binding(corpus, catalog_path) if catalog_path and not case_sources else None
     catalog, ambiguous_numbers = read_catalog(catalog_path, corpus)
     fixture = json.loads(case_sources.read_text(encoding="utf-8")) if case_sources else None
     expected = {}
@@ -202,8 +207,9 @@ def run(corpus, catalog_path, output, case_sources=None):
     review_records = []
     nodes, role_docs = [], []
     snapshot = sha256()
+    attribute_index = {}
 
-    with (output / "attributes.jsonl").open("w", encoding="utf-8") as stream:
+    with (output / "attributes.jsonl").open("wb") as stream:
         for path in paths:
             relative = normalize("NFC", path.relative_to(corpus).as_posix())
             node, attrs = scan(path, relative, catalog.get(path.resolve(), []))
@@ -213,12 +219,12 @@ def run(corpus, catalog_path, output, case_sources=None):
             nodes.append(node)
             snapshot.update(json.dumps([relative, node["version_sha256"]]).encode())
             statuses[node["status"]] += 1
+            attribute_index[node["document_id"]] = {"offset": stream.tell(), "count": len(attrs)}
             for attr in attrs:
                 field_counts.update(name for name, value in attr["values"].items() if value["status"] == "FOUND")
-                stream.write(json.dumps(attr, ensure_ascii=False, separators=(",", ":")) + "\n")
+                stream.write((json.dumps(attr, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8"))
             role_attrs = [attr for attr in attrs if "semantic_role" in attr["values"]]
-            if role_attrs:
-                role_docs.append({**node, "attributes": role_attrs})
+            role_docs.append({**node, "attributes": role_attrs})
 
     decisions = relate(role_docs)
     edges = [edge for edge in decisions if edge["status"] == "SUPPORTED"]
@@ -262,6 +268,11 @@ def run(corpus, catalog_path, output, case_sources=None):
     write_json(output / "nodes.json", nodes)
     write_json(output / "relations.json", {**output_metadata, "edges": edges, "other_decisions": other})
     write_json(output / "statistics.json", stats)
+    if corpus_binding:
+        require_binding(corpus_binding, capture_binding(corpus, catalog_path))
+        write_json(output / "attribute-index.json", {
+            **output_metadata, "corpus_binding": corpus_binding, "documents": attribute_index,
+        })
     cases = validate_cases(decisions, fixture, corpus) if fixture else []
     if cases:
         write_json(output / "cases.json", cases)

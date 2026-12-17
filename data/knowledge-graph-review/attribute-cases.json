@@ -1,0 +1,1379 @@
+[
+  {
+    "id": "AT-01",
+    "description": "Nghĩa vụ, điều kiện, ngoại lệ và trường vắng trong khoản về gửi giữ tài sản.",
+    "document_id": "dataset:95942",
+    "document_number": "91/2015/QH13",
+    "path": "data/legal-dataset-study/data/lightrag/91_2015_QH13-95942.docx",
+    "sha256": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+    "source_ref": "block:2421",
+    "start": 0,
+    "end": 97,
+    "quote": "4. Phải bồi thường thiệt hại, nếu làm mất, hư hỏng tài sản gửi giữ, trừ trường hợp bất khả kháng.",
+    "expected": {
+      "disposition": "EXTRACT",
+      "location": {
+        "scope": "ARTICLES",
+        "article": "557",
+        "clause": "4",
+        "point": null
+      },
+      "groups": [
+        {
+          "kind": "DUTY",
+          "meaning": "Bồi thường khi làm mất hoặc hư hỏng tài sản gửi giữ, với ngoại lệ bất khả kháng.",
+          "evidence": {
+            "source_ref": "block:2421",
+            "start": 0,
+            "end": 97,
+            "quote": "4. Phải bồi thường thiệt hại, nếu làm mất, hư hỏng tài sản gửi giữ, trừ trường hợp bất khả kháng."
+          },
+          "fields": {
+            "actor": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            },
+            "modality": {
+              "status": "PRESENT",
+              "value": "Phải",
+              "source_ref": "block:2421",
+              "start": 3,
+              "end": 7
+            },
+            "activity": {
+              "status": "PRESENT",
+              "value": "bồi thường thiệt hại",
+              "source_ref": "block:2421",
+              "start": 8,
+              "end": 28
+            },
+            "right_or_duty": {
+              "status": "PRESENT",
+              "value": "Phải bồi thường thiệt hại",
+              "source_ref": "block:2421",
+              "start": 3,
+              "end": 28
+            },
+            "condition": {
+              "status": "PRESENT",
+              "value": "nếu làm mất, hư hỏng tài sản gửi giữ",
+              "source_ref": "block:2421",
+              "start": 30,
+              "end": 66
+            },
+            "exception": {
+              "status": "PRESENT",
+              "value": "trừ trường hợp bất khả kháng",
+              "source_ref": "block:2421",
+              "start": 68,
+              "end": 96
+            },
+            "territory": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            },
+            "temporal_scope": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            }
+          }
+        }
+      ]
+    },
+    "actual": {
+      "entry_point": "backend.civil_semantic_cli.scan",
+      "parser_status": "PARTIAL",
+      "parsed_articles": 689,
+      "parser_warning_codes": [
+        "TABLE_NOT_PARSED"
+      ],
+      "rows": [
+        {
+          "article": "557",
+          "clause": "4",
+          "point": null,
+          "source_ref": "block:2421",
+          "start": 0,
+          "end": 97,
+          "quote": "4. Phải bồi thường thiệt hại, nếu làm mất, hư hỏng tài sản gửi giữ, trừ trường hợp bất khả kháng.",
+          "scope": "ARTICLES",
+          "fields_found": {
+            "activity": {
+              "value": "bồi thường thiệt hại",
+              "start": 8,
+              "end": 28,
+              "status": "FOUND"
+            },
+            "modality": {
+              "value": "Phải",
+              "start": 3,
+              "end": 7,
+              "status": "FOUND"
+            },
+            "right_or_duty": {
+              "value": "Phải bồi thường thiệt hại",
+              "start": 3,
+              "end": 28,
+              "status": "FOUND"
+            },
+            "condition": {
+              "value": "nếu làm mất, hư hỏng tài sản gửi giữ",
+              "start": 30,
+              "end": 66,
+              "status": "FOUND"
+            },
+            "exception": {
+              "value": "trừ trường hợp bất khả kháng",
+              "start": 68,
+              "end": 96,
+              "status": "FOUND"
+            }
+          },
+          "fields_not_found": [
+            "actor",
+            "object",
+            "territory",
+            "temporal_scope"
+          ],
+          "semantic_label_codes": [
+            "DUTY",
+            "CONDITION",
+            "EXCEPTION"
+          ]
+        }
+      ],
+      "review_candidates": [],
+      "result": "MATCH",
+      "finding": "Đúng vị trí, các trường được chọn và ba nhãn DUTY, CONDITION, EXCEPTION. Chủ thể bên giữ tài sản nằm ở tiêu đề Điều 557. Trường actor của riêng đoạn trích được để trống."
+    },
+    "context_evidence": [
+      {
+        "role": "Tiêu đề xác định bên giữ tài sản",
+        "source_ref": "block:2417",
+        "start": 0,
+        "end": 38,
+        "quote": "Điều 557. Nghĩa vụ của bên giữ tài sản"
+      }
+    ]
+  },
+  {
+    "id": "AT-02",
+    "description": "Điểm b có nghĩa vụ của hai chủ thể. Từ chỉ quyền nằm trong tên của một chủ thể.",
+    "document_id": "dataset:95942",
+    "document_number": "91/2015/QH13",
+    "path": "data/legal-dataset-study/data/lightrag/91_2015_QH13-95942.docx",
+    "sha256": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+    "source_ref": "block:1388",
+    "start": 0,
+    "end": 193,
+    "quote": "b) Sau khi có kết quả bán tài sản thì chủ sở hữu tài sản và bên có quyền xử lý tài sản phải thực hiện các thủ tục theo quy định của pháp luật để chuyển quyền sở hữu tài sản cho bên mua tài sản.",
+    "expected": {
+      "disposition": "EXTRACT",
+      "location": {
+        "scope": "ARTICLES",
+        "article": "304",
+        "clause": "2",
+        "point": "b"
+      },
+      "groups": [
+        {
+          "kind": "DUTY",
+          "meaning": "Chủ sở hữu tài sản và bên có quyền xử lý tài sản cùng làm thủ tục chuyển quyền sở hữu sau khi có kết quả bán.",
+          "evidence": {
+            "source_ref": "block:1388",
+            "start": 0,
+            "end": 193,
+            "quote": "b) Sau khi có kết quả bán tài sản thì chủ sở hữu tài sản và bên có quyền xử lý tài sản phải thực hiện các thủ tục theo quy định của pháp luật để chuyển quyền sở hữu tài sản cho bên mua tài sản."
+          },
+          "fields": {
+            "actor": {
+              "status": "PRESENT",
+              "value": "chủ sở hữu tài sản và bên có quyền xử lý tài sản",
+              "source_ref": "block:1388",
+              "start": 38,
+              "end": 86
+            },
+            "modality": {
+              "status": "PRESENT",
+              "value": "phải",
+              "source_ref": "block:1388",
+              "start": 87,
+              "end": 91
+            },
+            "condition": {
+              "status": "PRESENT",
+              "value": "Sau khi có kết quả bán tài sản",
+              "source_ref": "block:1388",
+              "start": 3,
+              "end": 33
+            },
+            "object": {
+              "status": "PRESENT",
+              "value": "quyền sở hữu tài sản",
+              "source_ref": "block:1388",
+              "start": 152,
+              "end": 172
+            },
+            "activity": {
+              "status": "PRESENT",
+              "value": "chuyển quyền sở hữu tài sản",
+              "source_ref": "block:1388",
+              "start": 145,
+              "end": 172
+            },
+            "right_or_duty": {
+              "status": "PRESENT",
+              "value": "phải thực hiện các thủ tục theo quy định của pháp luật để chuyển quyền sở hữu tài sản cho bên mua tài sản",
+              "source_ref": "block:1388",
+              "start": 87,
+              "end": 192
+            }
+          }
+        }
+      ]
+    },
+    "actual": {
+      "entry_point": "backend.civil_semantic_cli.scan",
+      "parser_status": "PARTIAL",
+      "parsed_articles": 689,
+      "parser_warning_codes": [
+        "TABLE_NOT_PARSED"
+      ],
+      "rows": [
+        {
+          "article": "304",
+          "clause": "2",
+          "point": "b",
+          "source_ref": "block:1388",
+          "start": 0,
+          "end": 193,
+          "quote": "b) Sau khi có kết quả bán tài sản thì chủ sở hữu tài sản và bên có quyền xử lý tài sản phải thực hiện các thủ tục theo quy định của pháp luật để chuyển quyền sở hữu tài sản cho bên mua tài sản.",
+          "scope": "ARTICLES",
+          "fields_found": {
+            "actor": {
+              "value": "chủ sở hữu",
+              "start": 38,
+              "end": 48,
+              "status": "FOUND"
+            },
+            "object": {
+              "value": "quyền sở hữu",
+              "start": 152,
+              "end": 164,
+              "status": "FOUND"
+            },
+            "modality": {
+              "value": "có quyền",
+              "start": 64,
+              "end": 72,
+              "status": "FOUND"
+            },
+            "right_or_duty": {
+              "value": "có quyền xử lý tài sản phải thực hiện các thủ tục theo quy định của pháp luật để chuyển quyền sở hữu tài sản cho bên mua tài sản",
+              "start": 64,
+              "end": 192,
+              "status": "FOUND"
+            }
+          },
+          "fields_not_found": [
+            "activity",
+            "condition",
+            "exception",
+            "territory",
+            "temporal_scope"
+          ],
+          "semantic_label_codes": [
+            "DUTY",
+            "RIGHT",
+            "PROCEDURE"
+          ]
+        }
+      ],
+      "review_candidates": [],
+      "result": "MISMATCH",
+      "finding": "Đúng Điều, Khoản, Điểm và có nhãn DUTY. Modality là ‘có quyền’ từ tên của một bên. Actor chỉ lấy một phần chủ thể thứ nhất, thiếu điều kiện, thiếu hoạt động và gắn nhãn RIGHT sai vai trò."
+    }
+  },
+  {
+    "id": "AT-03",
+    "description": "Hai quy tắc đối lập và ngoại lệ nằm trong cùng một khoản.",
+    "document_id": "dataset:95942",
+    "document_number": "91/2015/QH13",
+    "path": "data/legal-dataset-study/data/lightrag/91_2015_QH13-95942.docx",
+    "sha256": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+    "source_ref": "block:159",
+    "start": 0,
+    "end": 223,
+    "quote": "3. Trẻ em sinh ra mà sống được từ hai mươi bốn giờ trở lên mới chết thì phải được khai sinh và khai tử; nếu sinh ra mà sống dưới hai mươi bốn giờ thì không phải khai sinh và khai tử, trừ trường hợp cha đẻ, mẹ đẻ có yêu cầu.",
+    "expected": {
+      "disposition": "EXTRACT",
+      "location": {
+        "scope": "ARTICLES",
+        "article": "30",
+        "clause": "3",
+        "point": null
+      },
+      "groups": [
+        {
+          "kind": "DUTY",
+          "meaning": "Khai sinh và khai tử cho trẻ sinh ra sống từ 24 giờ trở lên mới chết.",
+          "evidence": {
+            "source_ref": "block:159",
+            "start": 3,
+            "end": 102,
+            "quote": "Trẻ em sinh ra mà sống được từ hai mươi bốn giờ trở lên mới chết thì phải được khai sinh và khai tử"
+          },
+          "fields": {
+            "actor": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            },
+            "activity": {
+              "status": "PRESENT",
+              "value": "khai sinh và khai tử",
+              "source_ref": "block:159",
+              "start": 82,
+              "end": 102
+            },
+            "modality": {
+              "status": "PRESENT",
+              "value": "phải",
+              "source_ref": "block:159",
+              "start": 72,
+              "end": 76
+            },
+            "right_or_duty": {
+              "status": "PRESENT",
+              "value": "phải được khai sinh và khai tử",
+              "source_ref": "block:159",
+              "start": 72,
+              "end": 102
+            },
+            "condition": {
+              "status": "PRESENT",
+              "value": "Trẻ em sinh ra mà sống được từ hai mươi bốn giờ trở lên mới chết",
+              "source_ref": "block:159",
+              "start": 3,
+              "end": 67
+            },
+            "exception": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            }
+          }
+        },
+        {
+          "kind": "NO_DUTY",
+          "meaning": "Trẻ sinh ra sống dưới 24 giờ thuộc nhánh không phải khai sinh, khai tử. Yêu cầu của cha đẻ hoặc mẹ đẻ là ngoại lệ của nhánh này.",
+          "evidence": {
+            "source_ref": "block:159",
+            "start": 104,
+            "end": 222,
+            "quote": "nếu sinh ra mà sống dưới hai mươi bốn giờ thì không phải khai sinh và khai tử, trừ trường hợp cha đẻ, mẹ đẻ có yêu cầu"
+          },
+          "fields": {
+            "actor": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            },
+            "activity": {
+              "status": "PRESENT",
+              "value": "khai sinh và khai tử",
+              "source_ref": "block:159",
+              "start": 161,
+              "end": 181
+            },
+            "modality": {
+              "status": "PRESENT",
+              "value": "không phải",
+              "source_ref": "block:159",
+              "start": 150,
+              "end": 160
+            },
+            "right_or_duty": {
+              "status": "PRESENT",
+              "value": "không phải khai sinh và khai tử",
+              "source_ref": "block:159",
+              "start": 150,
+              "end": 181
+            },
+            "condition": {
+              "status": "PRESENT",
+              "value": "nếu sinh ra mà sống dưới hai mươi bốn giờ",
+              "source_ref": "block:159",
+              "start": 104,
+              "end": 145
+            },
+            "exception": {
+              "status": "PRESENT",
+              "value": "trừ trường hợp cha đẻ, mẹ đẻ có yêu cầu",
+              "source_ref": "block:159",
+              "start": 183,
+              "end": 222
+            }
+          }
+        }
+      ]
+    },
+    "actual": {
+      "entry_point": "backend.civil_semantic_cli.scan",
+      "parser_status": "PARTIAL",
+      "parsed_articles": 689,
+      "parser_warning_codes": [
+        "TABLE_NOT_PARSED"
+      ],
+      "rows": [
+        {
+          "article": "30",
+          "clause": "3",
+          "point": null,
+          "source_ref": "block:159",
+          "start": 0,
+          "end": 223,
+          "quote": "3. Trẻ em sinh ra mà sống được từ hai mươi bốn giờ trở lên mới chết thì phải được khai sinh và khai tử; nếu sinh ra mà sống dưới hai mươi bốn giờ thì không phải khai sinh và khai tử, trừ trường hợp cha đẻ, mẹ đẻ có yêu cầu.",
+          "scope": "ARTICLES",
+          "fields_found": {
+            "modality": {
+              "value": "phải",
+              "start": 72,
+              "end": 76,
+              "status": "FOUND"
+            },
+            "right_or_duty": {
+              "value": "phải được khai sinh và khai tử",
+              "start": 72,
+              "end": 102,
+              "status": "FOUND"
+            },
+            "condition": {
+              "value": "nếu sinh ra mà sống dưới hai mươi bốn giờ",
+              "start": 104,
+              "end": 145,
+              "status": "FOUND"
+            },
+            "exception": {
+              "value": "trừ trường hợp cha đẻ, mẹ đẻ có yêu cầu",
+              "start": 183,
+              "end": 222,
+              "status": "FOUND"
+            }
+          },
+          "fields_not_found": [
+            "actor",
+            "object",
+            "activity",
+            "territory",
+            "temporal_scope"
+          ],
+          "semantic_label_codes": [
+            "DUTY",
+            "CONDITION",
+            "EXCEPTION"
+          ]
+        }
+      ],
+      "review_candidates": [],
+      "result": "MISMATCH",
+      "finding": "Chỉ có một dòng. Nghĩa vụ nhánh từ 24 giờ bị ghép với điều kiện dưới 24 giờ và ngoại lệ của nhánh còn lại."
+    }
+  },
+  {
+    "id": "AT-04",
+    "description": "Thân văn bản không đánh số Điều và có mốc hiệu lực tương đối.",
+    "document_id": "dataset:7884",
+    "document_number": "01/1998/TT-NHNN17",
+    "path": "data/legal-dataset-study/data/lightrag/01_1998_TT-NHNN17-7884.docx",
+    "sha256": "448707ef19e0f5acd1f6192327307052aaa1883e9dd5b54e3fa020c7fddb8e75",
+    "source_ref": "block:8",
+    "start": 0,
+    "end": 51,
+    "quote": "Thông tư này có hiệu lực sau 15 ngày kể từ ngày ký.",
+    "expected": {
+      "disposition": "EXTRACT",
+      "location": {
+        "scope": "SOURCE_BODY",
+        "article": null,
+        "clause": null,
+        "point": null
+      },
+      "groups": [
+        {
+          "kind": "TEMPORAL_SCOPE",
+          "meaning": "Câu ghi hiệu lực của chính Thông tư sau 15 ngày tính từ ngày ký.",
+          "evidence": {
+            "source_ref": "block:8",
+            "start": 0,
+            "end": 51,
+            "quote": "Thông tư này có hiệu lực sau 15 ngày kể từ ngày ký."
+          },
+          "fields": {
+            "temporal_scope": {
+              "status": "PRESENT",
+              "value": "sau 15 ngày kể từ ngày ký",
+              "source_ref": "block:8",
+              "start": 25,
+              "end": 50
+            },
+            "actor": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            },
+            "territory": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            }
+          }
+        }
+      ]
+    },
+    "actual": {
+      "entry_point": "backend.civil_semantic_cli.scan",
+      "parser_status": "FAILED",
+      "parsed_articles": 0,
+      "parser_warning_codes": [
+        "NO_ARTICLES",
+        "STRAIGHT_QUOTE"
+      ],
+      "rows": [
+        {
+          "article": null,
+          "clause": null,
+          "point": null,
+          "source_ref": "block:8",
+          "start": 0,
+          "end": 125,
+          "quote": "Thông tư này có hiệu lực sau 15 ngày kể từ ngày ký. Các quy định trước đây trái với Thông tư này không còn hiệu lực thi hành.",
+          "scope": "SOURCE_BODY",
+          "fields_found": {
+            "temporal_scope": {
+              "value": "kể từ ngày ký",
+              "start": 37,
+              "end": 50,
+              "status": "FOUND"
+            }
+          },
+          "fields_not_found": [
+            "actor",
+            "object",
+            "activity",
+            "modality",
+            "right_or_duty",
+            "condition",
+            "exception",
+            "territory"
+          ],
+          "semantic_label_codes": [
+            "TEMPORAL_SCOPE"
+          ],
+          "unit_label": null,
+          "section_label": null,
+          "scope_evidence": "EXPLICIT_BODY_MARKER"
+        }
+      ],
+      "review_candidates": [],
+      "result": "PARTIAL",
+      "finding": "Nhận đúng SOURCE_BODY dù parser báo NO_ARTICLES. Chỉ lấy ‘kể từ ngày ký’ và làm rơi thời lượng 15 ngày."
+    },
+    "context_evidence": [
+      {
+        "role": "Dấu mốc chuyển vào phần nội dung",
+        "source_ref": "block:6",
+        "start": 0,
+        "end": 54,
+        "quote": "Nay Ngân hàng Nhà nước Trung ương sửa đổi lại như sau:"
+      }
+    ]
+  },
+  {
+    "id": "AT-05",
+    "description": "Mục 1.1 của Quy định ban hành kèm Quyết định có phạm vi địa bàn.",
+    "document_id": "dataset:39169",
+    "document_number": "19/2011/QĐ-UBND",
+    "path": "data/legal-dataset-study/data/lightrag/19_2011_QĐ-UBND-39169.docx",
+    "sha256": "f20b2783d2a4121d302e964547200ddc9dc4e15cffecd903d38c50d64698cae3",
+    "source_ref": "block:33",
+    "start": 0,
+    "end": 335,
+    "quote": "1.1. Quy định này điều chỉnh các quan hệ về trình tự, thủ tục thực hiện các công việc: thu hồi đất; giao đất; cho thuê đất; chuyển mục đích sử dụng đất; cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất (sau đây gọi là Giấy chứng nhận); đăng ký biến động về đất đai trên địa bàn tỉnh Quảng Nam.",
+    "expected": {
+      "disposition": "EXTRACT",
+      "location": {
+        "scope": "ATTACHED_BODY",
+        "article": "1",
+        "clause": "1",
+        "point": null,
+        "source_item": "1.1",
+        "component_id": "attachment:block:24"
+      },
+      "groups": [
+        {
+          "kind": "TERRITORIAL_SCOPE",
+          "meaning": "Quy định kèm theo mô tả các thủ tục đất đai trong phạm vi tỉnh Quảng Nam. Kiểm tra địa bàn và một đối tượng được nêu rõ trong danh sách.",
+          "evidence": {
+            "source_ref": "block:33",
+            "start": 0,
+            "end": 335,
+            "quote": "1.1. Quy định này điều chỉnh các quan hệ về trình tự, thủ tục thực hiện các công việc: thu hồi đất; giao đất; cho thuê đất; chuyển mục đích sử dụng đất; cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất (sau đây gọi là Giấy chứng nhận); đăng ký biến động về đất đai trên địa bàn tỉnh Quảng Nam."
+          },
+          "fields": {
+            "territory": {
+              "status": "PRESENT",
+              "value": "trên địa bàn tỉnh Quảng Nam",
+              "source_ref": "block:33",
+              "start": 307,
+              "end": 334
+            },
+            "object": {
+              "status": "PRESENT",
+              "value": "quyền sử dụng đất",
+              "source_ref": "block:33",
+              "start": 173,
+              "end": 190
+            },
+            "modality": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            }
+          }
+        }
+      ]
+    },
+    "actual": {
+      "entry_point": "backend.civil_semantic_cli.scan",
+      "parser_status": "SUCCESS",
+      "parsed_articles": 3,
+      "parser_warning_codes": [],
+      "rows": [
+        {
+          "article": "1",
+          "clause": "1",
+          "point": null,
+          "source_ref": "block:33",
+          "start": 0,
+          "end": 335,
+          "quote": "1.1. Quy định này điều chỉnh các quan hệ về trình tự, thủ tục thực hiện các công việc: thu hồi đất; giao đất; cho thuê đất; chuyển mục đích sử dụng đất; cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất (sau đây gọi là Giấy chứng nhận); đăng ký biến động về đất đai trên địa bàn tỉnh Quảng Nam.",
+          "scope": "ATTACHED_BODY",
+          "fields_found": {
+            "object": {
+              "value": "quyền sử dụng đất",
+              "start": 173,
+              "end": 190,
+              "status": "FOUND"
+            },
+            "territory": {
+              "value": "trên địa bàn tỉnh Quảng Nam",
+              "start": 307,
+              "end": 334,
+              "status": "FOUND"
+            }
+          },
+          "fields_not_found": [
+            "actor",
+            "activity",
+            "modality",
+            "right_or_duty",
+            "condition",
+            "exception",
+            "temporal_scope"
+          ],
+          "semantic_label_codes": [
+            "PROCEDURE",
+            "TERRITORIAL_SCOPE"
+          ],
+          "component_id": "attachment:block:24"
+        }
+      ],
+      "review_candidates": [],
+      "result": "MATCH",
+      "finding": "Đúng Quy định kèm theo, chỉ mục Điều/Khoản và trích đoạn của các trường được kiểm tra.",
+      "component_status": "SOURCE_LINKED"
+    },
+    "context_evidence": [
+      {
+        "role": "Quyết định ban hành Quy định",
+        "source_ref": "block:20",
+        "start": 0,
+        "end": 136,
+        "quote": "Điều 1. Ban hành kèm theo Quyết định này bản Quy định về trình tự, thủ tục hành chính thi hành Luật Đất đai trên địa bàn tỉnh Quảng Nam."
+      },
+      {
+        "role": "Tiêu đề của Quy định kèm theo",
+        "source_ref": "block:24",
+        "start": 0,
+        "end": 8,
+        "quote": "QUY ĐỊNH"
+      },
+      {
+        "role": "Dòng kèm theo dẫn chiếu đúng Quyết định",
+        "source_ref": "block:27",
+        "start": 0,
+        "end": 90,
+        "quote": "(Ban hành kèm theo Quyết định số 19 /2011/QĐ-UBND ngày 25 /7/2011 của UBND tỉnh Quảng Nam)"
+      }
+    ]
+  },
+  {
+    "id": "AT-06",
+    "description": "Nghĩa vụ nằm trong nội dung được chép để sửa khoản của Thông tư khác.",
+    "document_id": "dataset:56666",
+    "document_number": "08/2014/TT-BTP",
+    "path": "data/legal-dataset-study/data/lightrag/08_2014_TT-BTP-56666.docx",
+    "sha256": "58d648c7707303a7ba3aad549e53fe1f7cc8ae450e098705a4f21e41515891d4",
+    "source_ref": "block:124",
+    "start": 0,
+    "end": 82,
+    "quote": "Người yêu cầu đăng ký phải nộp lệ phí đăng ký đối với những đơn đăng ký trùng lặp.",
+    "expected": {
+      "disposition": "EXCLUDE_QUOTED_PAYLOAD",
+      "location": {
+        "scope": "QUOTATION",
+        "article": "1",
+        "clause": "11",
+        "point": null
+      },
+      "groups": [
+        {
+          "kind": "DUTY_IN_QUOTED_TEXT",
+          "meaning": "Câu được chép quy định người yêu cầu đăng ký nộp lệ phí đối với đơn trùng. Giữ câu làm bằng chứng của phần sửa đổi.",
+          "evidence": {
+            "source_ref": "block:124",
+            "start": 0,
+            "end": 82,
+            "quote": "Người yêu cầu đăng ký phải nộp lệ phí đăng ký đối với những đơn đăng ký trùng lặp."
+          },
+          "fields": {
+            "actor": {
+              "status": "PRESENT",
+              "value": "Người yêu cầu đăng ký",
+              "source_ref": "block:124",
+              "start": 0,
+              "end": 21
+            },
+            "activity": {
+              "status": "PRESENT",
+              "value": "nộp lệ phí đăng ký",
+              "source_ref": "block:124",
+              "start": 27,
+              "end": 45
+            },
+            "modality": {
+              "status": "PRESENT",
+              "value": "phải",
+              "source_ref": "block:124",
+              "start": 22,
+              "end": 26
+            },
+            "right_or_duty": {
+              "status": "PRESENT",
+              "value": "phải nộp lệ phí đăng ký đối với những đơn đăng ký trùng lặp",
+              "source_ref": "block:124",
+              "start": 22,
+              "end": 81
+            },
+            "condition": {
+              "status": "PRESENT",
+              "value": "đối với những đơn đăng ký trùng lặp",
+              "source_ref": "block:124",
+              "start": 46,
+              "end": 81
+            }
+          }
+        }
+      ]
+    },
+    "actual": {
+      "entry_point": "backend.civil_semantic_cli.scan",
+      "parser_status": "PARTIAL",
+      "parsed_articles": 3,
+      "parser_warning_codes": [
+        "DUPLICATE_CLAUSE",
+        "INFERRED_QUOTATION"
+      ],
+      "rows": [],
+      "review_candidates": [],
+      "result": "MATCH",
+      "finding": "Không có dòng thuộc tính giao với đoạn thuộc QUOTATION."
+    },
+    "context_evidence": [
+      {
+        "role": "Lệnh sửa đổi mở phần nội dung được chép",
+        "source_ref": "block:120",
+        "start": 0,
+        "end": 69,
+        "quote": "11. Sửa đổi điểm 2.1 và 2.3 khoản 2, sửa đổi khoản 4 Điều 13 như sau:"
+      }
+    ],
+    "paired_case": "AT-07"
+  },
+  {
+    "id": "AT-07",
+    "description": "Điều khoản thi hành của chính Thông tư sửa đổi ghi một ngày hiệu lực.",
+    "document_id": "dataset:56666",
+    "document_number": "08/2014/TT-BTP",
+    "path": "data/legal-dataset-study/data/lightrag/08_2014_TT-BTP-56666.docx",
+    "sha256": "58d648c7707303a7ba3aad549e53fe1f7cc8ae450e098705a4f21e41515891d4",
+    "source_ref": "block:243",
+    "start": 0,
+    "end": 56,
+    "quote": "1. Thông tư này có hiệu lực từ ngày 15 tháng 4 năm 2014.",
+    "expected": {
+      "disposition": "EXTRACT",
+      "location": {
+        "scope": "ARTICLES",
+        "article": "3",
+        "clause": "1",
+        "point": null
+      },
+      "groups": [
+        {
+          "kind": "TEMPORAL_SCOPE",
+          "meaning": "Điều khoản ghi mốc hiệu lực của Thông tư từ ngày 15 tháng 4 năm 2014.",
+          "evidence": {
+            "source_ref": "block:243",
+            "start": 0,
+            "end": 56,
+            "quote": "1. Thông tư này có hiệu lực từ ngày 15 tháng 4 năm 2014."
+          },
+          "fields": {
+            "temporal_scope": {
+              "status": "PRESENT",
+              "value": "có hiệu lực từ ngày 15 tháng 4 năm 2014",
+              "source_ref": "block:243",
+              "start": 16,
+              "end": 55
+            },
+            "actor": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            },
+            "activity": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            },
+            "object": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            },
+            "territory": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            }
+          }
+        }
+      ]
+    },
+    "actual": {
+      "entry_point": "backend.civil_semantic_cli.scan",
+      "parser_status": "PARTIAL",
+      "parsed_articles": 3,
+      "parser_warning_codes": [
+        "DUPLICATE_CLAUSE",
+        "INFERRED_QUOTATION"
+      ],
+      "rows": [
+        {
+          "article": "3",
+          "clause": "1",
+          "point": null,
+          "source_ref": "block:243",
+          "start": 0,
+          "end": 56,
+          "quote": "1. Thông tư này có hiệu lực từ ngày 15 tháng 4 năm 2014.",
+          "scope": "ARTICLES",
+          "fields_found": {
+            "temporal_scope": {
+              "value": "có hiệu lực từ ngày 15 tháng 4 năm 2014",
+              "start": 16,
+              "end": 55,
+              "status": "FOUND"
+            }
+          },
+          "fields_not_found": [
+            "actor",
+            "object",
+            "activity",
+            "modality",
+            "right_or_duty",
+            "condition",
+            "exception",
+            "territory"
+          ],
+          "semantic_label_codes": [
+            "TEMPORAL_SCOPE"
+          ]
+        }
+      ],
+      "review_candidates": [],
+      "result": "MATCH",
+      "finding": "Đúng Điều 3 khoản 1 và mốc ngày. Các trường được kiểm tra ngoài mốc thời gian được để trống."
+    },
+    "context_evidence": [
+      {
+        "role": "Tiêu đề Điều khoản thi hành",
+        "source_ref": "block:242",
+        "start": 0,
+        "end": 27,
+        "quote": "Điều 3. Điều khoản thi hành"
+      }
+    ],
+    "paired_case": "AT-06"
+  },
+  {
+    "id": "AT-08",
+    "description": "Câu phủ định quyền đòi lại tài sản của chủ sở hữu chứa thêm cụm từ chỉ quyền của người đang chiếm hữu.",
+    "document_id": "dataset:95942",
+    "document_number": "91/2015/QH13",
+    "path": "data/legal-dataset-study/data/lightrag/91_2015_QH13-95942.docx",
+    "sha256": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+    "source_ref": "block:846",
+    "start": 0,
+    "end": 111,
+    "quote": "2. Chủ sở hữu không có quyền đòi lại tài sản từ sự chiếm hữu của chủ thể đang có quyền khác đối với tài sản đó.",
+    "expected": {
+      "disposition": "EXTRACT",
+      "location": {
+        "scope": "ARTICLES",
+        "article": "166",
+        "clause": "2",
+        "point": null
+      },
+      "groups": [
+        {
+          "kind": "NO_RIGHT",
+          "meaning": "Chủ sở hữu không có quyền đòi lại tài sản từ chủ thể đang có quyền khác đối với tài sản đó.",
+          "evidence": {
+            "source_ref": "block:846",
+            "start": 0,
+            "end": 111,
+            "quote": "2. Chủ sở hữu không có quyền đòi lại tài sản từ sự chiếm hữu của chủ thể đang có quyền khác đối với tài sản đó."
+          },
+          "fields": {
+            "actor": {
+              "status": "PRESENT",
+              "value": "Chủ sở hữu",
+              "source_ref": "block:846",
+              "start": 3,
+              "end": 13
+            },
+            "activity": {
+              "status": "PRESENT",
+              "value": "đòi lại tài sản",
+              "source_ref": "block:846",
+              "start": 29,
+              "end": 44
+            },
+            "object": {
+              "status": "PRESENT",
+              "value": "tài sản",
+              "source_ref": "block:846",
+              "start": 37,
+              "end": 44
+            },
+            "modality": {
+              "status": "PRESENT",
+              "value": "không có quyền",
+              "source_ref": "block:846",
+              "start": 14,
+              "end": 28
+            },
+            "right_or_duty": {
+              "status": "PRESENT",
+              "value": "không có quyền đòi lại tài sản từ sự chiếm hữu của chủ thể đang có quyền khác đối với tài sản đó",
+              "source_ref": "block:846",
+              "start": 14,
+              "end": 110
+            }
+          }
+        }
+      ]
+    },
+    "actual": {
+      "entry_point": "backend.civil_semantic_cli.scan",
+      "parser_status": "PARTIAL",
+      "parsed_articles": 689,
+      "parser_warning_codes": [
+        "TABLE_NOT_PARSED"
+      ],
+      "rows": [
+        {
+          "article": "166",
+          "clause": "2",
+          "point": null,
+          "source_ref": "block:846",
+          "start": 0,
+          "end": 111,
+          "quote": "2. Chủ sở hữu không có quyền đòi lại tài sản từ sự chiếm hữu của chủ thể đang có quyền khác đối với tài sản đó.",
+          "scope": "ARTICLES",
+          "fields_found": {
+            "actor": {
+              "value": "Chủ sở hữu",
+              "start": 3,
+              "end": 13,
+              "status": "FOUND"
+            },
+            "modality": {
+              "value": "có quyền",
+              "start": 78,
+              "end": 86,
+              "status": "FOUND"
+            },
+            "right_or_duty": {
+              "value": "có quyền khác đối với tài sản đó",
+              "start": 78,
+              "end": 110,
+              "status": "FOUND"
+            }
+          },
+          "fields_not_found": [
+            "object",
+            "activity",
+            "condition",
+            "exception",
+            "territory",
+            "temporal_scope"
+          ],
+          "semantic_label_codes": [
+            "RIGHT"
+          ]
+        }
+      ],
+      "review_candidates": [],
+      "result": "MISMATCH",
+      "finding": "Dòng ghép Chủ sở hữu với modality ‘có quyền’, lấy quyền trong mệnh đề mô tả người đang chiếm hữu và sinh nhãn RIGHT."
+    }
+  },
+  {
+    "id": "AT-09",
+    "description": "Phân biệt giá trị xuất hiện trong nguồn nhưng ngoài từ điển với trường nguồn bỏ trống.",
+    "document_id": "dataset:95942",
+    "document_number": "91/2015/QH13",
+    "path": "data/legal-dataset-study/data/lightrag/91_2015_QH13-95942.docx",
+    "sha256": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+    "source_ref": "block:162",
+    "start": 0,
+    "end": 33,
+    "quote": "1. Cá nhân có quyền có quốc tịch.",
+    "expected": {
+      "disposition": "EXTRACT",
+      "location": {
+        "scope": "ARTICLES",
+        "article": "31",
+        "clause": "1",
+        "point": null
+      },
+      "groups": [
+        {
+          "kind": "RIGHT",
+          "meaning": "Khoản nêu quyền có quốc tịch của cá nhân.",
+          "evidence": {
+            "source_ref": "block:162",
+            "start": 0,
+            "end": 33,
+            "quote": "1. Cá nhân có quyền có quốc tịch."
+          },
+          "fields": {
+            "actor": {
+              "status": "PRESENT",
+              "value": "Cá nhân",
+              "source_ref": "block:162",
+              "start": 3,
+              "end": 10
+            },
+            "object": {
+              "status": "PRESENT",
+              "value": "quốc tịch",
+              "source_ref": "block:162",
+              "start": 23,
+              "end": 32
+            },
+            "modality": {
+              "status": "PRESENT",
+              "value": "có quyền",
+              "source_ref": "block:162",
+              "start": 11,
+              "end": 19
+            },
+            "activity": {
+              "status": "PRESENT",
+              "value": "có quốc tịch",
+              "source_ref": "block:162",
+              "start": 20,
+              "end": 32
+            },
+            "right_or_duty": {
+              "status": "PRESENT",
+              "value": "có quyền có quốc tịch",
+              "source_ref": "block:162",
+              "start": 11,
+              "end": 32
+            },
+            "condition": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            },
+            "exception": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            },
+            "territory": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            },
+            "temporal_scope": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            }
+          }
+        }
+      ]
+    },
+    "actual": {
+      "entry_point": "backend.civil_semantic_cli.scan",
+      "parser_status": "PARTIAL",
+      "parsed_articles": 689,
+      "parser_warning_codes": [
+        "TABLE_NOT_PARSED"
+      ],
+      "rows": [
+        {
+          "article": "31",
+          "clause": "1",
+          "point": null,
+          "source_ref": "block:162",
+          "start": 0,
+          "end": 33,
+          "quote": "1. Cá nhân có quyền có quốc tịch.",
+          "scope": "ARTICLES",
+          "fields_found": {
+            "modality": {
+              "value": "có quyền",
+              "start": 11,
+              "end": 19,
+              "status": "FOUND"
+            },
+            "right_or_duty": {
+              "value": "có quyền có quốc tịch",
+              "start": 11,
+              "end": 32,
+              "status": "FOUND"
+            }
+          },
+          "fields_not_found": [
+            "actor",
+            "object",
+            "activity",
+            "condition",
+            "exception",
+            "territory",
+            "temporal_scope"
+          ],
+          "semantic_label_codes": [
+            "RIGHT"
+          ]
+        }
+      ],
+      "review_candidates": [],
+      "result": "PARTIAL",
+      "finding": "Có modality, right_or_duty và nhãn RIGHT. ‘Cá nhân’, ‘quốc tịch’, ‘có quốc tịch’ xuất hiện rõ nhưng actor, object và activity đều NOT_FOUND. Điều kiện, ngoại lệ, địa bàn và thời gian vắng thật trong đoạn."
+    }
+  },
+  {
+    "id": "AT-10",
+    "description": "Một khoản ghép giới hạn thời điểm với thủ tục xử lý khi vượt giới hạn.",
+    "document_id": "dataset:159372",
+    "document_number": "99/2022/NĐ-CP",
+    "path": "data/legal-dataset-study/data/lightrag/99_2022_NĐ-CP-159372.docx",
+    "sha256": "c2f4d202f6caacbdaa8e09fee5359ed65817151288dd6293ffaa08f9cef43b4c",
+    "source_ref": "block:476",
+    "start": 0,
+    "end": 350,
+    "quote": "2. Trường hợp đăng ký thay đổi về thời điểm có hiệu lực của hợp đồng bảo đảm thì thời điểm này không được sau thời điểm đăng ký biện pháp bảo đảm. Trường hợp thay đổi thời điểm có hiệu lực của hợp đồng bảo đảm sau thời điểm biện pháp bảo đảm đã được đăng ký thì thực hiện xóa đăng ký đối với nội dung đã được đăng ký và đăng ký mới biện pháp bảo đảm.",
+    "expected": {
+      "disposition": "EXTRACT",
+      "location": {
+        "scope": "ARTICLES",
+        "article": "48",
+        "clause": "2",
+        "point": null
+      },
+      "groups": [
+        {
+          "kind": "PROHIBITION",
+          "meaning": "Trong trường hợp đăng ký thay đổi, không được đặt thời điểm có hiệu lực của hợp đồng bảo đảm sau mốc đăng ký biện pháp bảo đảm.",
+          "evidence": {
+            "source_ref": "block:476",
+            "start": 3,
+            "end": 145,
+            "quote": "Trường hợp đăng ký thay đổi về thời điểm có hiệu lực của hợp đồng bảo đảm thì thời điểm này không được sau thời điểm đăng ký biện pháp bảo đảm"
+          },
+          "fields": {
+            "actor": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            },
+            "object": {
+              "status": "PRESENT",
+              "value": "hợp đồng bảo đảm",
+              "source_ref": "block:476",
+              "start": 60,
+              "end": 76
+            },
+            "modality": {
+              "status": "PRESENT",
+              "value": "không được",
+              "source_ref": "block:476",
+              "start": 95,
+              "end": 105
+            },
+            "activity": {
+              "status": "PRESENT",
+              "value": "đăng ký thay đổi",
+              "source_ref": "block:476",
+              "start": 14,
+              "end": 30
+            },
+            "condition": {
+              "status": "PRESENT",
+              "value": "Trường hợp đăng ký thay đổi về thời điểm có hiệu lực của hợp đồng bảo đảm",
+              "source_ref": "block:476",
+              "start": 3,
+              "end": 76
+            },
+            "right_or_duty": {
+              "status": "PRESENT",
+              "value": "không được sau thời điểm đăng ký biện pháp bảo đảm",
+              "source_ref": "block:476",
+              "start": 95,
+              "end": 145
+            },
+            "temporal_scope": {
+              "status": "PRESENT",
+              "value": "sau thời điểm đăng ký biện pháp bảo đảm",
+              "source_ref": "block:476",
+              "start": 106,
+              "end": 145
+            }
+          }
+        },
+        {
+          "kind": "PROCEDURE",
+          "meaning": "Nếu thay đổi thời điểm có hiệu lực của hợp đồng sau khi đã đăng ký biện pháp bảo đảm, thực hiện xóa đăng ký cũ và đăng ký mới.",
+          "evidence": {
+            "source_ref": "block:476",
+            "start": 147,
+            "end": 349,
+            "quote": "Trường hợp thay đổi thời điểm có hiệu lực của hợp đồng bảo đảm sau thời điểm biện pháp bảo đảm đã được đăng ký thì thực hiện xóa đăng ký đối với nội dung đã được đăng ký và đăng ký mới biện pháp bảo đảm"
+          },
+          "fields": {
+            "actor": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            },
+            "object": {
+              "status": "PRESENT",
+              "value": "biện pháp bảo đảm",
+              "source_ref": "block:476",
+              "start": 332,
+              "end": 349
+            },
+            "modality": {
+              "status": "ABSENT_IN_SPAN",
+              "value": null
+            },
+            "condition": {
+              "status": "PRESENT",
+              "value": "Trường hợp thay đổi thời điểm có hiệu lực của hợp đồng bảo đảm sau thời điểm biện pháp bảo đảm đã được đăng ký",
+              "source_ref": "block:476",
+              "start": 147,
+              "end": 257
+            },
+            "temporal_scope": {
+              "status": "PRESENT",
+              "value": "sau thời điểm biện pháp bảo đảm đã được đăng ký",
+              "source_ref": "block:476",
+              "start": 210,
+              "end": 257
+            },
+            "activity": {
+              "status": "PRESENT",
+              "value": "xóa đăng ký đối với nội dung đã được đăng ký và đăng ký mới biện pháp bảo đảm",
+              "source_ref": "block:476",
+              "start": 272,
+              "end": 349
+            },
+            "right_or_duty": {
+              "status": "PRESENT",
+              "value": "thực hiện xóa đăng ký đối với nội dung đã được đăng ký và đăng ký mới biện pháp bảo đảm",
+              "source_ref": "block:476",
+              "start": 262,
+              "end": 349
+            }
+          }
+        }
+      ]
+    },
+    "actual": {
+      "entry_point": "backend.civil_semantic_cli.scan",
+      "parser_status": "SUCCESS",
+      "parsed_articles": 58,
+      "parser_warning_codes": [],
+      "rows": [
+        {
+          "article": "48",
+          "clause": "2",
+          "point": null,
+          "source_ref": "block:476",
+          "start": 0,
+          "end": 350,
+          "quote": "2. Trường hợp đăng ký thay đổi về thời điểm có hiệu lực của hợp đồng bảo đảm thì thời điểm này không được sau thời điểm đăng ký biện pháp bảo đảm. Trường hợp thay đổi thời điểm có hiệu lực của hợp đồng bảo đảm sau thời điểm biện pháp bảo đảm đã được đăng ký thì thực hiện xóa đăng ký đối với nội dung đã được đăng ký và đăng ký mới biện pháp bảo đảm.",
+          "scope": "ARTICLES",
+          "fields_found": {
+            "object": {
+              "value": "hợp đồng bảo đảm",
+              "start": 60,
+              "end": 76,
+              "status": "FOUND"
+            },
+            "activity": {
+              "value": "đăng ký thay đổi",
+              "start": 14,
+              "end": 30,
+              "status": "FOUND"
+            },
+            "modality": {
+              "value": "không được",
+              "start": 95,
+              "end": 105,
+              "status": "FOUND"
+            },
+            "right_or_duty": {
+              "value": "không được sau thời điểm đăng ký biện pháp bảo đảm",
+              "start": 95,
+              "end": 145,
+              "status": "FOUND"
+            },
+            "condition": {
+              "value": "Trường hợp đăng ký thay đổi về thời điểm có hiệu lực của hợp đồng bảo đảm",
+              "start": 3,
+              "end": 76,
+              "status": "FOUND"
+            }
+          },
+          "fields_not_found": [
+            "actor",
+            "exception",
+            "territory",
+            "temporal_scope"
+          ],
+          "semantic_label_codes": [
+            "PROHIBITION",
+            "CONDITION"
+          ]
+        }
+      ],
+      "review_candidates": [],
+      "result": "PARTIAL",
+      "finding": "Nhận được điều kiện và cấm của vế đầu, thiếu mốc tương đối ở trường temporal_scope và thiếu toàn bộ nhóm thủ tục ở vế thứ hai."
+    }
+  }
+]

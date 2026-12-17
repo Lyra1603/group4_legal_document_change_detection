@@ -9,6 +9,7 @@ from zipfile import BadZipFile
 
 from .civil_semantic_graph import RULE_ID, extract_attributes
 from .document_graph import CORPUS_DIR
+from .knowledge_graph_results import KnowledgeGraphResults
 from ..document_processing.parser.legal_structure_parser import parse_docx
 
 
@@ -27,7 +28,7 @@ SEMANTIC_CASES = {
 }
 
 
-def semantic_endpoint(nodes, root, node_id, endpoint, role):
+def semantic_endpoint(nodes, root, node_id, endpoint, role=None, *, require_role=False):
     node = nodes.get(node_id)
     if node is None:
         raise ValueError('NODE_MISSING')
@@ -47,13 +48,19 @@ def semantic_endpoint(nodes, root, node_id, endpoint, role):
     except (OSError, BadZipFile, ParseError) as exc:
         raise ValueError('DOCX_UNREADABLE') from exc
     fields = ('article', 'clause', 'point', 'source_ref', 'start', 'end', 'quote')
-    if not any(all(item[field] == endpoint[field] for field in fields)
-               and item["values"].get("semantic_role", {}).get("code") == role
-               for item in extract_attributes(tree, node_id, node.get('number'))):
+    match = next((item for item in extract_attributes(tree, node_id, node.get('number'))
+                  if all(item[field] == endpoint[field] for field in fields)
+                  and (role is None or item["values"].get("semantic_role", {}).get("code") == role)), None)
+    if match is None:
         raise ValueError('QUOTE_OR_LOCATOR_MISMATCH')
-    return {**{field: endpoint[field] for field in fields},
-            'document_id': node_id, 'source_refs': [endpoint['source_ref']],
-            'version_sha256': digest, 'path': node['source']['path']}
+    evidence = {**{field: endpoint[field] for field in fields},
+                'document_id': node_id, 'source_refs': [endpoint['source_ref']],
+                'version_sha256': digest, 'path': node['source']['path']}
+    if require_role:
+        if not match['values'].get('semantic_role') or any(endpoint.get(k) != v for k, v in match.items()):
+            raise ValueError('SEMANTIC_ROLE_MISMATCH')
+        return match, evidence
+    return evidence
 
 
 def load_semantic_cases(path, nodes, root):
@@ -77,10 +84,12 @@ def load_semantic_cases(path, nodes, root):
             continue
         edge = case.get('edge')
         expected = {'type': 'SEMANTIC', 'status': 'SUPPORTED', 'rule_id': RULE_ID,
-                    'direction': 'SOURCE_SETS_EVENT_USED_BY_TARGET', 'relation': 'REGISTRATION_TIME_APPLIES',
+                    'relation': 'REGISTRATION_TIME_APPLIES',
                     'source_id': source_id, 'target_id': target_id}
-        if case.get('passed') is not True or not isinstance(edge, dict) or any(
-                edge.get(key) != value for key, value in expected.items()):
+        if (case.get('passed') is not True or not isinstance(edge, dict)
+                or any(edge.get(key) != value for key, value in expected.items())
+                or (edge.get('directed') is not False
+                    and edge.get('direction') != 'SOURCE_SETS_EVENT_USED_BY_TARGET')):
             issues.append(f'{case_id}: CASE_NOT_VERIFIED')
             continue
         evidence = []
@@ -94,12 +103,12 @@ def load_semantic_cases(path, nodes, root):
         if len(evidence) == 2:
             accepted.append(dict(id='semantic:' + case_id, case_id=case_id, rule_id=RULE_ID,
                                  source_id=source_id, target_id=target_id, relation='SEMANTIC',
-                                 evidence=evidence, explanation=explanation))
+                                 evidence=evidence, directed=False, explanation=explanation))
     return accepted, issues
 
 
 class DocumentGraphView:
-    def __init__(self, path, *, semantic_path=None, root=None):
+    def __init__(self, path, *, semantic_path=None, root=None, knowledge_results=None):
         graph = json.loads(path.read_text(encoding='utf-8'))
         self.corpus_binding = graph.get('corpus_binding')
         self.nodes = {node['id']: node for node in graph['nodes']}
@@ -110,9 +119,29 @@ class DocumentGraphView:
             edges, issues = load_semantic_cases(semantic_path, self.nodes, root)
             self.edges[0:0] = edges
             self.semantic_review.extend(issues)
+        self.knowledge = None
+        self.rule_edges = []
+        semantic_status = 'PILOT' if semantic_path is not None else 'NOT_LOADED'
+        if knowledge_results is not None:
+            try:
+                self.knowledge = KnowledgeGraphResults(
+                    knowledge_results, self.corpus_binding, self.nodes, root, semantic_endpoint)
+            except (OSError, KeyError, TypeError, ValueError):
+                self.semantic_review.append('KNOWLEDGE_RESULTS_SOURCE_VERIFICATION_FAILED')
+                semantic_status = 'REVIEW_REQUIRED'
+            else:
+                pilot_pairs = {tuple((edge['source_id'], edge['target_id'],
+                                      *(end['quote'] for end in edge['evidence'][:2])))
+                               for edge in self.edges if edge['relation'] == 'SEMANTIC'}
+                self.edges[0:0] = [edge for edge in self.knowledge.edges
+                                   if (edge['source_id'], edge['target_id'],
+                                       *(end['quote'] for end in edge['evidence'][:2])) not in pilot_pairs]
+                self.rule_edges = self.knowledge.rule_edges
+                self.semantic_review.extend(self.knowledge.issues)
+                semantic_status = 'REVIEW_REQUIRED' if self.knowledge.issues else 'CORPUS_RULES'
         self.semantic_sources = defaultdict(list)
         for edge in self.edges:
-            if edge['relation'] == 'SEMANTIC':
+            if edge.get('case_id') in SEMANTIC_CASES:
                 number = self.nodes[edge['source_id']]['number']
                 self.semantic_sources[number].append(edge)
         self.incident = defaultdict(list)
@@ -129,7 +158,8 @@ class DocumentGraphView:
         self.summary = dict(node_count=len(self.nodes), edge_count=len(self.edges),
                             full_text_counts=dict(node_statuses),
                             direct_edge_count=len(self.edges) - semantic_edges,
-                            semantic_edge_count=semantic_edges, semantic_review=self.semantic_review)
+                            semantic_edge_count=semantic_edges, semantic_review=self.semantic_review,
+                            semantic_data_status=semantic_status)
         self.default_id = ('dataset:56666' if 'dataset:56666' in self.nodes
                            else next(iter(self.incident), next(iter(self.nodes), None)))
         self.index = [

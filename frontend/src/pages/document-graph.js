@@ -105,21 +105,23 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
 
   function showEvidence(edge, source, target) {
     evidence.hidden = false;
-    evidence.replaceChildren(make('h3', title(source) + ' → ' + title(target)),
+    const separator = edge.directed === false ? ' ↔ ' : ' → ';
+    evidence.replaceChildren(make('h3', title(source) + separator + title(target)),
       make('p', labels[edge.relation] || edge.relation));
     if (edge.scope?.length) evidence.append(make('p', 'Phạm vi ' + edge.scope.join(' · '), 'meta'));
     if (edge.target_resolution === 'OUTSIDE_CATALOG') {
       evidence.append(make('p', 'Đích ngoài danh mục. Số hiệu được giữ theo đoạn nguồn.', 'meta'));
     }
     const semantic = edge.relation === 'SEMANTIC';
-    if (semantic) evidence.append(make('p', edge.case_id, 'meta'), make('p', edge.explanation),
+    if (semantic) evidence.append(make('p', edge.case_id || edge.rule_id, 'meta'), make('p', edge.explanation),
       make('p', 'Quan hệ giữa hai quy định. Đánh giá tác động của một chỉ dẫn S cần đối chiếu trước–sau riêng.', 'meta'));
     else evidence.append(make('p', 'Nguồn ' + (source.source?.path || source.id), 'meta'));
     for (const [index, entry] of edge.evidence.entries()) {
       if (semantic) {
         const locator = [entry.article && 'Điều ' + entry.article, entry.clause && 'Khoản ' + entry.clause,
           entry.point && 'Điểm ' + entry.point].filter(Boolean).join(' · ');
-        evidence.append(make('h4', (index === 0 ? 'Đầu nguồn · ' : 'Đầu đích · ') + title(index === 0 ? source : target)),
+        const document = entry.document_id === source.id ? source : target;
+        evidence.append(make('h4', (index < 2 ? 'Quy định · ' : 'Điều kiện liên quan · ') + title(document)),
           make('p', locator, 'meta'), make('p', entry.path, 'meta'));
       }
       evidence.append(make('p', entry.document_id + ' · ' + entry.source_refs.join(', '), 'meta'),
@@ -192,8 +194,9 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
         group.append(svgElement('line', {...coords, class:'graph-link-hit'}),
           svgElement('line', {...coords, class:'graph-link-stroke',
             'stroke-dasharray':style?.dash.join(' ') || 'none',
-            'marker-end':'url(#document-graph-arrow-' + edge.relation + ')'}),
-          svgElement('title', {}, title(fromCurrent ? node : peer) + ' → ' + title(fromCurrent ? peer : node) + ' · ' + edgeLabel));
+            ...(edge.directed === false ? {} : {'marker-end':'url(#document-graph-arrow-' + edge.relation + ')'})}),
+          svgElement('title', {}, title(fromCurrent ? node : peer) +
+            (edge.directed === false ? ' ↔ ' : ' → ') + title(fromCurrent ? peer : node) + ' · ' + edgeLabel));
         const mx = (a[0] + b[0]) / 2 - uy * (offset ? Math.sign(offset) * 8 : 0);
         const my = (a[1] + b[1]) / 2 + ux * (offset ? Math.sign(offset) * 8 : 0);
         const count = edges.filter(item => (item.source_id === node.id) === fromCurrent).length;
