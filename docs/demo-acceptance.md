@@ -32,3 +32,15 @@ Giới thiệu ngắn: “S là văn bản sửa đổi, V1 là bản gốc cầ
 - Tại bước **Kết luận**, tải cả báo cáo **HTML** để mở offline và bản **JSON** để kiểm tra dữ liệu đầy đủ. Với lượt PARTIAL, giữ nguyên nhãn và chỉ trình bày các đoạn nguồn thực sự kiểm được.
 - Nếu UI có tải JSON, lưu file cùng mã ca. Nếu không, mở DevTools → Network → Fetch/XHR trước khi chạy và lưu **response JSON**, không lưu toàn bộ HAR: chọn request tìm đích, verify V1, báo cáo so sánh và context tương ứng. Với luồng nhiều đích, giữ response tổng hợp và từng đích có liên quan; phân biệt trạng thái tổng thể với trạng thái một phép so sánh. Dùng endpoint thực sự xuất hiện trong lượt; danh sách API tham khảo ở [hướng dẫn shared demo](shared-web-demo.md).
 - Với live, lưu thêm kết quả index/query đã kiểm đúng nguồn và thông tin provider đã lọc. Không lưu/chia sẻ khóa, cookie, header xác thực, file env, đường dẫn cá nhân hoặc tài liệu không được phép. Không dùng dữ liệu lịch sử trong repo để thay thế acceptance của bản demo này.
+
+## Rà nhanh trải nghiệm trước demo
+
+Dùng bản sẽ trình bày và một người chưa quen giao diện. Ghi PASS/FAIL/NOT RUN kèm thao tác hoặc ảnh đã quan sát. Đây là checklist giao diện PoCS, không phải kết quả repo HCI hoặc nghiên cứu người dùng.
+
+- [ ] Người thử nhìn được bước hiện tại, biết phải làm gì tiếp theo sau khi nạp S, thiếu V1 hoặc sai V1.
+- [ ] Chỉ dùng bàn phím vẫn chọn/tải được nguồn và mở báo cáo; thứ tự Tab hợp lý, focus nhìn rõ; trạng thái không chỉ phân biệt bằng màu.
+- [ ] Ở màn hình hẹp và mức zoom 200%, người thử vẫn đọc được trước/sau, mã nguồn và cảnh báo mà không bị cắt.
+- [ ] Xuất HTML, mở offline và thử in PDF: mục lục dẫn đến đúng đích; đoạn nguồn/cảnh báo không bị khuất; phân biệt trực tiếp, quan hệ cần rà và chưa đủ căn cứ. Đối chiếu ít nhất một chỉ dẫn chưa xử lý và một đoạn nguồn với JSON.
+- [ ] Người thử phân biệt được bằng chứng nguồn được trích với nhận định tác động, và biết báo cáo không khẳng định hiệu lực, phiên bản pháp lý hiện hành hay không có tác động.
+
+Giới hạn: các ca mẫu DOCX, danh mục/graph và nguồn được chọn không đại diện toàn bộ pháp luật; PDF/OCR, hiệu lực ngoài kho, tác động ngoài chỉ dẫn nhận diện và độ chính xác pháp lý cần kiểm chứng riêng.

@@ -102,6 +102,9 @@ export function createGraphOverview(container, make, request, openNeighborhood, 
   const toolbar = make('div', undefined, 'graph-overview-tools');
   const message = make('p', undefined, 'meta');
   message.setAttribute('role', 'status');
+  const retry = make('button', 'Thử tải lại đồ thị', 'secondary');
+  retry.type = 'button'; retry.hidden = true;
+  retry.addEventListener('click', () => { container.dispatchEvent(new Event('graph-retry')); });
   const stage = make('div', undefined, 'graph-overview-stage');
   const canvas = make('canvas', undefined, 'graph-overview-canvas');
   canvas.tabIndex = 0;
@@ -206,7 +209,7 @@ export function createGraphOverview(container, make, request, openNeighborhood, 
   toolbar.append(button('Thu nhỏ', () => zoom(1/1.4)), zoomValue,
     button('Phóng to', () => zoom(1.4)), button('Vừa khung', fit), expand);
   filterPanel.append(filters);
-  container.append(toolbar, message, stage, selected,
+  container.append(toolbar, message, retry, stage, selected,
     make('p', 'Kéo để di chuyển. Chọn nút để hiện chiều cạnh. Bấm bản đồ nhỏ để chuyển vùng.', 'meta'));
 
   function paint() {
@@ -308,12 +311,19 @@ export function createGraphOverview(container, make, request, openNeighborhood, 
       return Promise.resolve(data);
     }
     if (!ctx) {
+      stage.hidden = true; toolbar.hidden = true;
       message.textContent = 'Trình duyệt này chưa hỗ trợ Canvas.';
       return Promise.resolve();
     }
     if (pending) return pending;
+    retry.hidden = true;
     message.textContent = 'Đang tải toàn bộ đồ thị…';
     pending = request('/api/demo/document-graph/overview').then(result => {
+      if (!result.nodes.length) {
+        message.textContent = 'Chưa có văn bản trong đồ thị. Kiểm tra tệp dữ liệu rồi khởi động lại bản demo.';
+        stage.hidden = true; toolbar.hidden = true;
+        return result;
+      }
       layout = arrange(result.nodes, result.edges);
       const geometry = edgeGeometry(layout.positions, result.edges);
       identities = new Map(result.nodes.map((node, index) => [node.id, index]));
@@ -329,6 +339,7 @@ export function createGraphOverview(container, make, request, openNeighborhood, 
       return data;
     }).catch(error => {
       message.textContent = error.message;
+      retry.hidden = false;
     }).finally(() => { pending = null; });
     return pending;
   }
@@ -410,6 +421,8 @@ export function createGraphOverview(container, make, request, openNeighborhood, 
   return {load, enabledRelations: () => [...enabled], async focus(id) {
     await load();
     const index = identities?.get(id);
-    if (index !== undefined) select(index, true);
+    if (index === undefined) return false;
+    select(index, true);
+    return true;
   }};
 }

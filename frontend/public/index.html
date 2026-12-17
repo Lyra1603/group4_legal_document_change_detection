@@ -7,17 +7,14 @@
   <script type="module" src="/assets/pages/demo.js"></script>
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="/" aria-label="PoCS trang chủ"><span class="brand-icon">P</span> PoCS <span class="brand-detail">LEGAL REVIEW</span></a><span class="version">Bản trình diễn</span></header>
-  <main>
-    <div class="intro">
-      <p class="eyebrow">PoCS · Phân tích văn bản pháp luật</p>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a><header class="topbar"><a class="brand" href="/" aria-label="PoCS trang chủ"><span class="brand-icon">P</span> PoCS <span class="brand-detail">LEGAL REVIEW</span></a><span class="version">Bản trình diễn</span></header>
+  <main id="main-content">
+    <div class="intro"><div class="intro-copy">
+      <p class="eyebrow">Không gian rà soát · PoCS</p>
       <h1>Đối chiếu văn bản pháp luật</h1>
-      <p>Bắt đầu với văn bản sửa đổi <strong>S</strong>. Xác nhận văn bản gốc <strong>V1</strong> cần đối chiếu, rồi kiểm tra nội dung trước và sau sửa đổi.</p>
+      <p>Bắt đầu với văn bản sửa đổi <strong>S</strong>. Xác nhận văn bản gốc <strong>V1</strong> cần đối chiếu, rồi kiểm tra nội dung trước và sau sửa đổi.</p></div><div class="intro-art" aria-hidden="true"><span>S</span><span>V1</span></div>
     </div>
-    <aside class="scope" aria-label="Cách đọc kết quả">
-      <div><strong>Căn cứ đối chiếu</strong><span>Đọc phần trích dẫn và nguồn đi kèm để tự đối chiếu với văn bản gốc.</span></div>
-      <div><strong>Cần kiểm tra thêm</strong><span>Không xem suy luận ngữ nghĩa hoặc mục thiếu căn cứ là kết luận pháp lý. Kiểm tra cả phạm vi áp dụng và hiệu lực.</span></div>
-    </aside>
+
     <nav class="analysis-steps" aria-label="Các bước phân tích">
       <button type="button" class="secondary" data-analysis-step="documents" aria-current="step">1. Tài liệu</button>
       <button type="button" class="secondary" data-analysis-step="diff" disabled>2. Trước – sau</button>
@@ -31,20 +28,25 @@
           <div class="upload-slot" data-role="s"><div class="slot-heading"><span class="slot-number">S</span><h3>Văn bản sửa đổi <span class="required">*</span></h3></div><label class="dropzone" for="s-file"><span class="upload-icon" aria-hidden="true">↥</span><strong>Chọn văn bản sửa đổi</strong><span>hoặc kéo thả file vào đây</span><small>Chứa chỉ dẫn tác động đến V1</small><input id="s-file" type="file" accept=".docx,.pdf" aria-label="Chọn văn bản sửa đổi S"></label><ul class="file-list" id="s-list"></ul></div>
         </div>
         <div class="references"><div><h3>Tài liệu tham chiếu <span class="optional">Tùy chọn</span></h3><p>Có thể chọn nhiều file. Việc cung cấp file chưa xác nhận các dẫn chiếu đã được phân tích đầy đủ.</p></div><label class="secondary file-button" for="reference-files">+ Thêm tài liệu<input id="reference-files" type="file" multiple accept=".docx,.pdf" aria-label="Thêm tài liệu tham chiếu"></label></div><ul class="file-list" id="references-list"></ul>
-        <div class="sample-row"><label for="sample-select">Dùng dữ liệu có sẵn trong repo</label><select id="sample-select" aria-label="Chọn bộ dữ liệu mẫu"><option value="">Chọn một bộ V1–S…</option></select><button id="load-sample" type="button" class="text-button">Nạp file mẫu ↗</button></div>
+        <div class="sample-row"><label for="sample-select"><strong>Thử với tài liệu mẫu</strong><span>Không cần tải lên tài liệu riêng.</span></label><select id="sample-select" aria-label="Chọn bộ dữ liệu mẫu"><option value="">Chọn một bộ V1–S…</option></select><button id="load-sample" type="button" class="text-button">Nạp file mẫu ↗</button></div>
         <div id="form-message" class="message" role="alert" hidden></div>
         <div class="form-footer"><p id="limits">Đang đọc cấu hình giới hạn file…</p><button class="primary" id="submit-button" type="submit" disabled>Bắt đầu đối chiếu <span aria-hidden="true">→</span></button></div>
-        <p id="processing" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span> Đang đọc và phân tích tài liệu. Vui lòng chờ…</p>
+        <p id="flow-hint">Chọn tài liệu hoặc nạp bộ mẫu để bắt đầu.</p>
+        <p id="processing" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span> <span id="processing-stage">Đang đọc và phân tích tài liệu. Vui lòng chờ…</span></p>
       </form>
     </section>
     <section id="results" class="workspace" aria-labelledby="results-title" hidden>
-      <div class="section-head"><div><p class="eyebrow">02 / KẾT QUẢ</p><h2 id="results-title">Báo cáo đối chiếu</h2></div><button id="download-json" type="button" class="secondary">Tải báo cáo JSON ↓</button></div>
+      <div class="section-head"><div><p class="eyebrow">02 / TRƯỚC VÀ SAU</p><h2 id="results-title">Báo cáo đối chiếu</h2></div><button id="download-json" type="button" class="secondary">Tải báo cáo JSON ↓</button></div>
       <p class="stage-note">Kiểm tra đúng điều khoản và đúng nguồn trước khi dùng phần thay đổi trong kết luận.</p><div id="report-meta"></div><div id="report-summary" class="summary-grid"></div><div id="report-issues"></div><div id="report-items"></div>
     </section>
     <section id="analysis-conclusion" class="workspace" aria-labelledby="analysis-conclusion-title" hidden>
-      <h2 id="analysis-conclusion-title">Kết luận và căn cứ</h2>
+      <div class="section-head"><div><p class="eyebrow">03 / RÀ SOÁT</p><h2 id="analysis-conclusion-title">Kết luận và căn cứ</h2></div></div>
       <p class="stage-note">Phân biệt phần có trích dẫn để kiểm tra với phần chưa đủ căn cứ. Xem lại các mục cần kiểm tra trước khi chốt kết luận.</p><div id="analysis-conclusion-content"></div>
     </section>
+    <aside class="scope" aria-label="Cách đọc kết quả"><h2>Cách đọc kết quả</h2>
+      <div><strong>Căn cứ đối chiếu</strong><span>Đọc phần trích dẫn và nguồn đi kèm để tự đối chiếu với văn bản gốc.</span></div>
+      <div><strong>Cần kiểm tra thêm</strong><span>Không xem suy luận ngữ nghĩa hoặc mục thiếu căn cứ là kết luận pháp lý. Kiểm tra cả phạm vi áp dụng và hiệu lực.</span></div>
+    </aside>
     <footer>PoCS · Kết quả hỗ trợ đối chiếu, cần kiểm tra căn cứ và hiệu lực trước khi sử dụng.<span>DOCX là luồng đã kiểm thử · PDF phụ thuộc bộ chuyển đổi</span></footer>
   </main>
 </body>

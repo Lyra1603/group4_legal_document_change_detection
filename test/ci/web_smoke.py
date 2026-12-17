@@ -59,6 +59,11 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     canvas = path.locator('.graph-overview-canvas')
     begin = monotonic()
     page.goto(base)
+    graph_tab = page.get_by_role('tab', name='Tra cứu đồ thị')
+    review_tab = page.get_by_role('tab', name='Rà soát văn bản')
+    expect(review_tab).to_have_attribute('aria-selected', 'true')
+    graph_tab.press('Enter')
+    expect(graph_tab).to_have_attribute('aria-selected', 'true')
     nodes, edges = len(graph['nodes']), len(graph['edges'])
     amendments = sum(edge['relation'] == 'AMENDS' for edge in graph['edges'])
     semantic_count = 2 if verify_semantic else 0
@@ -133,6 +138,8 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
         expect(evidence.locator('blockquote')).to_have_count(2)
         evidence.screenshot(path=evidence_dir / 'blds319-hai-dau.png')
 
+    review_tab.press('Space')
+    expect(review_tab).to_have_attribute('aria-selected', 'true')
     page.get_by_label('Chọn bộ dữ liệu mẫu').select_option('case_02')
     page.get_by_role('button', name='Nạp file mẫu', exact=False).click()
     page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
@@ -223,7 +230,62 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
     expect(page.locator('#report-items')).to_contain_text('Khoản 5 Điều 16', timeout=REQUEST_TIMEOUT_MS)
     expect(page.locator('#download-json')).to_be_enabled()
-    return dict(reset_verified=True, nodes=nodes, edges=edges, first_paint_ms=painted_ms,
+    documents_step = page.locator('[data-analysis-step="documents"]')
+    diff_step = page.locator('[data-analysis-step="diff"]')
+    conclusion_step = page.locator('[data-analysis-step="conclusion"]')
+    documents_step.press('ArrowRight')
+    expect(diff_step).to_be_focused()
+    diff_step.press('End')
+    expect(conclusion_step).to_be_focused()
+    conclusion_step.press('ArrowRight')
+    expect(documents_step).to_be_focused()
+    # Exercise native keyboard activation and verify focus moves into each panel.
+    for name, key, heading in (
+        ('documents', 'Enter', '#upload-title'),
+        ('conclusion', 'Space', '#analysis-conclusion-title'),
+        ('diff', 'Enter', '#results-title'),
+    ):
+        step = page.locator(f'[data-analysis-step="{name}"]')
+        step.press(key)
+        expect(step).to_have_attribute('aria-current', 'step')
+        expect(page.locator(heading)).to_be_focused()
+    # The workbench hides presentation rows, not their canonical report data.
+    workbench = page.locator('.reviewer-workbench')
+    search = workbench.get_by_role('searchbox')
+    status = workbench.get_by_role('status')
+    initial_status = status.inner_text()
+    search.fill('dieu')
+    expect(status).to_have_text(re.compile(r'[1-9]\d*/\d+'))
+    search.fill('zz_poCS_no_such_provision')
+    expect(status).to_have_text(re.compile(r'0/\d+'))
+    expect(workbench.locator('.reviewer-workbench-empty')).to_be_visible()
+    workbench.get_by_role('button', name='Xóa bộ lọc').press('Enter')
+    expect(search).to_be_focused()
+    expect(search).to_have_value('')
+    expect(status).to_have_text(initial_status)
+    expect(workbench.locator('.reviewer-workbench-empty')).to_be_hidden()
+
+    graph_tab.press('Enter')
+    expect(graph_tab).to_have_attribute('aria-selected', 'true')
+    expect(path).to_be_visible()
+    review_tab.press('Space')
+    expect(page.locator('#results')).to_be_visible()
+    expect(page.locator('#report-items')).to_contain_text('Khoản 5 Điều 16')
+    page.screenshot(path=evidence_dir / 'pocs-desktop-diff.png', full_page=True)
+
+    page.set_viewport_size({'width': 390, 'height': 844})
+    page.wait_for_function(
+        'document.documentElement.scrollWidth <= innerWidth && document.body.scrollWidth <= innerWidth'
+    )
+    page.screenshot(path=evidence_dir / 'pocs-mobile-diff.png', full_page=True)
+    page.locator('[data-analysis-step="documents"]').press('Enter')
+    expect(page.locator('#upload-title')).to_be_focused()
+    page.wait_for_function(
+        'document.documentElement.scrollWidth <= innerWidth && document.body.scrollWidth <= innerWidth'
+    )
+    page.screenshot(path=evidence_dir / 'pocs-mobile-documents.png', full_page=True)
+    return dict(reset_verified=True, keyboard_navigation_verified=True, workbench_verified=True, mobile_width=390,
+                nodes=nodes, edges=edges, first_paint_ms=painted_ms,
                 sample_s='case_02', verified_source='dataset:56666 · block:22',
                 multi_target_s='01_2017_NĐ-CP', retained_target='43/2014/NĐ-CP',
                 missing_v1_targets=['44/2014/NĐ-CP','47/2014/NĐ-CP'],
