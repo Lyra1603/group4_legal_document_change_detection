@@ -269,6 +269,43 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
     box.append(query,action,output);parent.append(box);
   }
 
+  function attributeControls(parent, selected) {
+    const section = make('details');
+    section.append(make('summary', 'Thuộc tính trích từ văn bản'));
+    const content = make('div');
+    content.setAttribute('aria-live', 'polite');
+    section.append(content);
+    parent.append(section);
+    let loaded = false;
+    async function load(offset) {
+      content.replaceChildren(make('p', 'Đang kiểm tra nguồn…'));
+      try {
+        const query = new URLSearchParams({node_id:selected.id, offset});
+        const result = await request(endpoint + '/attributes?' + query);
+        if (!section.isConnected) return;
+        const items = result.items || [];
+        content.replaceChildren(make('p', result.status === 'EXTRACTED'
+          ? number.format(result.total) + ' đoạn có thuộc tính từ quy tắc hiện có.'
+          : 'Chưa thể hiển thị thuộc tính đã xác minh cho văn bản này.'));
+        for (const item of items) {
+          const location = [item.article && 'Điều ' + item.article, item.clause && 'Khoản ' + item.clause,
+            item.point && 'Điểm ' + item.point, item.source_ref].filter(Boolean).join(' · ');
+          const detail = make('details');
+          detail.append(make('summary', location), make('blockquote', item.quote));
+          for (const [field, value] of Object.entries(item.values)) {
+            if (value.status === 'FOUND') detail.append(make('p', field + ' · ' + value.value, 'meta'));
+          }
+          content.append(detail);
+        }
+        if (items.length) addPaging(content, result, load);
+        loaded = true;
+      } catch (error) {
+        if (section.isConnected) content.replaceChildren(make('p', error.message, 'message error'));
+      }
+    }
+    section.addEventListener('toggle', () => { if (section.open && !loaded) load(0); });
+  }
+
   function renderNeighborhood(data) {
     neighborhood.replaceChildren();
     const {node} = data;
@@ -282,6 +319,7 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
     current.append(make('p', status(node) + ' · ' + number.format(data.total) + ' cạnh đi/đến', 'meta'));
     current.append(make('p', [node.id, node.source?.path].filter(Boolean).join(' · '), 'meta'));
     neighborhood.append(current);
+    if (data.knowledge_results_loaded) attributeControls(neighborhood, node);
     if (retrievalEnabled) retrievalControls(data, neighborhood);
     if (!data.total) {
       neighborhood.append(drawNetwork(node, [], new Map()), make('p', 'Văn bản này chưa có cạnh theo bộ lọc đang chọn.'));
@@ -303,11 +341,11 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
       for (const edge of byNeighbor.get(other.id)) {
         const fromCurrent = edge.source_id === node.id;
         const name = labels[edge.relation] || edge.relation;
-        const relation = button(fromCurrent ? '→ ' + name : name + ' →',
+        const relation = button(edge.directed === false ? '↔ ' + name : fromCurrent ? '→ ' + name : name + ' →',
           () => showEvidence(edge, fromCurrent ? node : other, fromCurrent ? other : node), 'graph-edge');
         const style = relationStyles[edge.relation];
         if (style) relation.style.setProperty('--relation-color', style.color);
-        relation.title = (fromCurrent ? 'Cạnh đi' : 'Cạnh đến') +
+        relation.title = (edge.directed === false ? 'Quan hệ ngữ nghĩa' : fromCurrent ? 'Cạnh đi' : 'Cạnh đến') +
           (edge.scope?.length ? ' · ' + edge.scope.join(' · ') : '');
         relations.append(relation);
       }

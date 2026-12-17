@@ -37,6 +37,8 @@ class Candidate:
     effective_date: str = ''
     validity_status: str = ''
     issuing_body: str = ''
+    field_label: str = ''
+    sector: str = ''
     origin: str = 'MANIFEST'
 
     @property
@@ -203,6 +205,8 @@ def _load_civil_candidates(root, data_dir):
                 effective_date=eff_date,
                 validity_status=validity,
                 issuing_body=body,
+                field_label=(row.get('linh_vuc') or '').strip(),
+                sector=(row.get('nganh') or '').strip(),
                 origin='CIVIL_CORPUS',
             ))
     return items
@@ -362,8 +366,9 @@ def _local_issuer(value):
     return f'{body} {match["level"].casefold()} {" ".join(names)}'
 
 
-def _citation_identity(number, citations):
+def _citation_identity(number, citations, *, include_unrecognized=False):
     issuers, dates = set(), set()
+    unrecognized = False
     for text in citations:
         # A quotation can itself contain a document number being edited.
         target_text = re.sub(r'“[^”]*”|"[^"]*"', ' | ', text)
@@ -379,10 +384,61 @@ def _citation_identity(number, citations):
                 suffix = suffix[issued.end():]
             issuer_prefix = _CITED_ISSUER.match(suffix)
             if issuer_prefix:
-                issuer = _local_issuer(suffix[issuer_prefix.end():])
+                issuer_text = suffix[issuer_prefix.end():]
+                issuer = _local_issuer(issuer_text)
                 if issuer:
                     issuers.add(issuer)
+                elif re.match(r'(?:UBND|HĐND|Ủy ban nhân dân|Uỷ ban nhân dân|Hội đồng nhân dân)\b',
+                              issuer_text, re.I):
+                    unrecognized = True
+    if include_unrecognized:
+        return issuers, dates, unrecognized
     return issuers, dates
+
+
+_LEVEL_WORDS = frozenset('tỉnh thành phố huyện quận xã phường thị trấn'.split())
+
+
+def _pretty_issuer(issuer):
+    """Read back a normalized issuer with its place name capitalized again."""
+    words = issuer.split()
+    return ' '.join(word if index == 0 or word in _LEVEL_WORDS else word.capitalize()
+                    for index, word in enumerate(words))
+
+
+def cited_identity(number, instructions):
+    """Issuers and dates that S's own instructions state for a target's number."""
+    issuers, dates, unrecognized_issuer = _citation_identity(
+        number, (ins.get('scope_quote', ins.get('quote', '')) for ins in instructions or []),
+        include_unrecognized=True)
+    return {'issuers': issuers, 'dates': dates, 'unrecognized_issuer': unrecognized_issuer}
+
+
+def identity_conflict(number, instructions, issuing_body='', date_value=''):
+    """Say how a record contradicts the identity S states for a target, or return ''.
+
+    The V1 lookup drops a catalog entry whose issuer or date conflicts with the
+    citation; a record that is only metadata has to pass the same comparison
+    before it can stand as evidence about the target.
+    """
+    cited = cited_identity(number, instructions)
+    if cited['unrecognized_issuer']:
+        return (f'S nêu cơ quan ban hành của {number} nhưng hệ thống chưa xác minh được tên cơ quan '
+                'đó nên chưa đối chiếu được với bản ghi danh mục')
+    record_issuer = _local_issuer(issuing_body or '')
+    if _conflicts(record_issuer, cited['issuers']):
+        return (f'chỉ dẫn của S nêu cơ quan ban hành {", ".join(_pretty_issuer(i) for i in sorted(cited["issuers"]))} '
+                f'còn bản ghi danh mục ghi {issuing_body.strip()}')
+    if cited['issuers'] and issuing_body and not record_issuer:
+        return (f'chưa đọc được cơ quan ban hành trong bản ghi danh mục ({issuing_body.strip()}) '
+                f'để đối chiếu với chỉ dẫn của S ({", ".join(_pretty_issuer(i) for i in sorted(cited["issuers"]))})')
+    record_date = parse_vn_date(date_value)
+    if _conflicts(record_date, cited['dates']):
+        return (f'chỉ dẫn của S nêu ngày ban hành '
+                f'{", ".join(d.strftime("%d/%m/%Y") for d in sorted(cited["dates"]))} '
+                f'còn bản ghi danh mục ghi {record_date.strftime("%d/%m/%Y")}')
+    return ''
+
 
 
 def _conflicts(value, expected):
