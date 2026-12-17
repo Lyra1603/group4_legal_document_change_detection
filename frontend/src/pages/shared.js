@@ -112,7 +112,7 @@ if(config.mode==='SHARED_CONTEXT'){
   });
   window.addEventListener('pagehide',()=>{alive=false;if(polling)clearInterval(polling);});
   const contextPanel=make('section',undefined,'workspace shared-context');contextPanel.hidden=true;
-  document.querySelector('#results').after(contextPanel);
+  document.querySelector('#results').append(contextPanel);
   let activeComparison = null;
   window.addEventListener('pocs:clear-report',()=>{
     activeComparison = null;
