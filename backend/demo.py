@@ -6,6 +6,7 @@ runner. No external model or LightRAG request is made in this deferred-model dem
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
+from backend.request_guard import LocalRequestGuard
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -14,6 +15,7 @@ from .app.demo_runner import run_demo_analysis
 
 ROOT = Path(__file__).resolve().parents[1]
 app = FastAPI(title='PoCS Local Demo', version='0.1.0-local-rules')
+app.add_middleware(LocalRequestGuard, max_body_bytes=MAX_TOTAL_BYTES + 1024 * 1024)
 app.state.analysis_runner = run_demo_analysis
 app.add_api_route('/api/compare', compare_documents, methods=['POST'])
 

@@ -56,6 +56,19 @@ Dùng bản shared, offline, và một DOCX công khai. Không dùng file `data/
 
 **Lưu trữ và riêng tư.** Nhập hồ sơ xử lý trong trình duyệt; không cần gọi provider hoặc gửi lại DOCX cho máy chủ để đọc bản lưu. Không coi ghi chú chưa xuất là đã lưu bền vững; tải hồ sơ JSON trước khi đóng/tải lại trang. Tệp lưu không mã hóa và có thể chứa tên tệp, đoạn nguồn, lý do, mã định danh và ghi chú. Mở/chia sẻ như tài liệu nội bộ, chỉ gửi bản đã kiểm nội dung cho người được phép. Bản lưu không chứa bản DOCX gốc và không phải bản sao phiên backend; ghi chú có thể sửa, không phải dấu kiểm chứng có chữ ký. Nạp DOCX để **tạo** lượt là luồng riêng, có thể gửi đoạn nguồn tới provider nếu quản trị bật chế độ live.
 
+
+### Toàn vẹn tệp, bản nháp và hết hạn
+
+- Xuất hồ sơ mới dạng v2, có mã SHA-256 của báo cáo và ghi chú. Mở lại để kiểm mã; nếu nội dung không khớp thì dùng bản xuất gốc. Mã này phát hiện thay đổi, **không xác thực tác giả, cơ quan phát hành hay hiệu lực**. Hồ sơ cũ vẫn đọc được và được đánh dấu chưa có mã.
+- Thử đổi giữa hai lượt có ghi chú chưa tải và kiểm tra cả hai còn trong mục khôi phục. Khi chạm giới hạn, tải một bản đã giữ hoặc hồ sơ đang rà trước khi đổi tiếp. Không bật lưu tự động tài liệu vào bộ nhớ lưu trữ của trình duyệt.
+- Khi server báo lượt hết hạn, vẫn có thể tải báo cáo đang xem. Bấm **Tạo lượt mới từ tệp S** để chỉ tìm lại đích; kiểm tra V1 rồi chủ động đối chiếu lại. Không nhập báo cáo cũ như một phiên có quyền cập nhật trên server.
+- Chạy trên loopback. Bản này không phải một cổng upload công khai. Nếu PDF là bản quét hoặc mã hóa, hiển thị hướng dẫn dùng bản có lớp chữ/DOCX đáng tin; không khẳng định đã OCR hay đã xác minh trích dẫn theo trang PDF gốc.
+
+### Kiểm tra PDF có lớp chữ (tùy chọn)
+
+Cài vào môi trường PoCS riêng bằng `python -m pip install -r requirements-pdf.txt`. Không cần cài bộ này nếu chỉ quay DOCX. Chạy `python -m unittest test.demo_suite.test_pdf_preflight` để kiểm tra giới hạn tải và thông báo lỗi.
+
+Kiểm chứng cục bộ qua API với cặp PDF thật `data/raw/case_06`: trả PARTIAL, có 8 mục Text Diff và cảnh báo `PDF_SOURCE_MAPPING_UNVERIFIED`. Ca `case_04` bị chặn ở bước kiểm tra lớp chữ. Đây là kiểm tra dữ liệu cụ thể, không chứng minh xử lý được mọi PDF; ưu tiên DOCX cho video.
 ## Rubric các tình huống khó
 
 | Tình huống có nguồn trong repo | PASS cần nhìn thấy | Không kết luận quá mức |

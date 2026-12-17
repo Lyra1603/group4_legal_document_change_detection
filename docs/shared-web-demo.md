@@ -55,9 +55,9 @@ python -m backend.civil_semantic_cli --verify-cases --output-dir runtime/lightra
 python -m backend.shared_demo --provider-env-file deploy/lightrag/.env.groq-jina --host 127.0.0.1 --port 8002 --runtime-dir runtime/lightrag/demo-run --document-graph-file runtime/lightrag/demo-graph/document-graph.json --semantic-graph-cases runtime/lightrag/demo-semantic/cases.json
 ~~~
 
-Có thể đặt `$env:LEGAL_DEADLINE_SECONDS='480'` trước khi khởi động để chạy ca nhiều đích có đủ thời gian chờ. Mặc định là 300 giây mỗi đích. Kiểm tra model trong cấu hình local. Bản thử dùng openai/gpt-oss-20b **qua Groq**, cùng embedding Jina đã cấu hình. Dùng host 0.0.0.0 thay cho 127.0.0.1 khi quản trị chủ động mở truy cập LAN.
+Có thể đặt `$env:LEGAL_DEADLINE_SECONDS='480'` trước khi khởi động để chạy ca nhiều đích có đủ thời gian chờ. Mặc định là 300 giây mỗi đích. Kiểm tra model trong cấu hình local. Bản thử dùng openai/gpt-oss-20b **qua Groq**, cùng embedding Jina đã cấu hình. Giữ cấu hình loopback; bản demo chưa có tài khoản và phân quyền nhiều người.
 
-Máy chủ mở `http://127.0.0.1:8002`. Thành viên cùng LAN mở `http://<IP-máy-chủ>:8002`; nếu firewall chặn thì quản trị cho phép đúng cổng trên mạng của nhóm. Không tự public lên Internet. Chạy đúng **một process/worker**, không dùng reload hoặc nhiều worker vì lock, nguồn và kết quả demo được giữ trong process này. Chỉ tiến trình chủ cần Docker và provider credentials.
+Máy chủ mở `http://127.0.0.1:8002`. Mở trên chính máy chủ. Không bind ra LAN, không đưa qua proxy để công khai API và không mở cổng tường lửa cho bản demo. Chạy đúng **một process/worker**, không dùng reload hoặc nhiều worker vì lock, nguồn và kết quả demo được giữ trong process này. Chỉ tiến trình chủ cần Docker và provider credentials.
 
 Web/API khởi động trước; LightRAG instance được tạo khi nạp kho hoặc chạy đối chiếu. Nếu image/Docker/provider thiếu, web vẫn mở và báo lỗi, không thay bằng mock. Cấu hình model chỉ được áp dụng lại sau khi khởi động lại lệnh trên.
 

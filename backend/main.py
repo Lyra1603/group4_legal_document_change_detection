@@ -22,6 +22,7 @@ import tempfile
 import uuid
 
 from fastapi import FastAPI, File, HTTPException, UploadFile, Request
+from backend.request_guard import LocalRequestGuard
 from fastapi.responses import JSONResponse
 
 from .app.pipeline import (
@@ -46,6 +47,7 @@ if not math.isfinite(DEADLINE_SECONDS) or DEADLINE_SECONDS <= 0:
     raise ValueError("LEGAL_DEADLINE_SECONDS must be finite and positive")
 
 app = FastAPI(title="Legal Document Change Detection API", version="0.2.0-foundation")
+app.add_middleware(LocalRequestGuard, max_body_bytes=MAX_TOTAL_BYTES + 1024 * 1024)
 # Assign a real synchronous runner during application composition when ready.
 # A URL alone does not implement a LightRAG client or the legal pipeline.
 app.state.analysis_runner = None

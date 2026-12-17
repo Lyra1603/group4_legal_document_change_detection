@@ -1,0 +1,4 @@
+# Optional PDF conversion for trusted text-layer documents; does not enable OCR.
+-r requirements-demo.txt
+PyMuPDF==2.2
+pdf2docx==0.5.13

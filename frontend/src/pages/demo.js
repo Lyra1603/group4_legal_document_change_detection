@@ -3,7 +3,7 @@ import {mountReviewerWorkbench} from './reviewer-workbench.js';
 
 // Small same-origin demo UI. All document text is rendered as text nodes, never HTML.
 const $ = selector => document.querySelector(selector);
-const state = {v1: [], s: [], references: [], busy: false, config: null, report: null, lookup: null};
+const state = {v1: [], s: [], references: [], busy: false, config: null, report: null, lookup: null, expired: false};
 const labels = {SUCCESS: 'Hoàn thành', PARTIAL: 'Cần kiểm tra thêm', FAILED: 'Xử lý thất bại'};
 const statusDetails = {
   SUCCESS: 'Các mục đã có thể hiển thị theo dữ liệu backend trả về.',
@@ -109,7 +109,7 @@ function renderFiles() {
       const remove = node('button', '×', 'remove'); remove.type = 'button';
       remove.setAttribute('aria-label',`Bỏ file ${file.name}`); remove.disabled = state.busy;
       remove.addEventListener('click', () => {
-        if (state.busy) return;
+        if (state.busy || !mayReplaceAnalysis()) return;
         state[role].splice(index,1);
         invalidateInputs();
         message();
@@ -145,6 +145,7 @@ function choose(role, files) {
   try {
     validateFiles(next);
     if (role === 'references' && next.references.length === state.references.length) return;
+    if (!mayReplaceAnalysis()) return;
     state[role] = next[role];
     invalidateInputs();
     message();
@@ -387,7 +388,9 @@ async function requestJson(path, options) {
   const detail = payload?.detail;
   const explanation = Array.isArray(detail) ? 'Thiếu hoặc sai file bắt buộc.'
     : typeof detail === 'string' ? detail : [detail?.code, detail?.message].filter(Boolean).join(': ');
-  throw new Error(`HTTP ${response.status}: ${explanation || 'Máy chủ chưa trả được kết quả.'}`);
+  const error = new Error(`HTTP ${response.status}: ${explanation || 'Máy chủ chưa trả được kết quả.'}`);
+  if (typeof detail?.code === 'string') error.code = detail.code;
+  throw error;
 }
 
 async function compareFiles(base, signal) {
@@ -415,7 +418,16 @@ async function runRequest(work) {
   } finally {clearTimeout(timer); setBusy(false);}
 }
 
+function mayReplaceAnalysis() {
+  return window.dispatchEvent(new Event('pocs:before-analysis-change',{cancelable:true}));
+}
+
+window.addEventListener('pocs:show-draft-recovery',()=>{
+  selectStep('documents',{focus:true});
+  message('Chưa đổi lượt vì còn ghi chú cần giữ. Mở phần hồ sơ để tải hoặc xử lý bản nháp.',true);
+});
 function clearAnalysis() {
+  state.expired = false;
   state.lookup = null;
   window.dispatchEvent(new Event('pocs:analysis-clear'));
 }
@@ -618,6 +630,14 @@ function renderTargets() {
     if (report === state.lookup) window.dispatchEvent(new CustomEvent('pocs:analysis-report',{detail:report}));
     panel.append(selectTargetAction('Xem kết luận và căn cứ',()=>selectStep('conclusion',{focus:true})));
   }
+  if (state.expired) {
+    const recovery = node('section',undefined,'report-issue warning');
+    recovery.append(node('strong','Lượt phân tích đã hết hạn'),
+      node('p','Bạn vẫn có thể đọc và tải kết quả hiện có. Để xử lý thêm, tạo lượt mới từ chính tệp S đang chọn. Lượt mới chỉ tìm đích, chưa gọi mô hình.'),
+      selectTargetAction('Tạo lượt mới từ tệp S',()=>runRequest(signal=>findTargets(signal,{autoCompare:false}))));
+    panel.append(recovery);
+    if (scoped) conclusion.prepend(node('p','Lượt đã hết hạn trên máy chủ. Đây là kết quả còn giữ trong tab; hãy tải hồ sơ nếu muốn lưu lại.','review-reason'));
+  }
   selectStep(activeStep);
   for (const target of state.lookup.targets) {
     const card = node('section',null,'result-card');
@@ -768,6 +788,10 @@ function renderTargets() {
 }
 
 async function compareTarget(target, candidate, file, signal, {restoreFocus = false} = {}) {
+  if (state.expired) {
+    message('Lượt cũ đã hết hạn. Dùng nút Tạo lượt mới từ tệp S trước khi đối chiếu tiếp.',true);
+    return;
+  }
   target.error = '';
   try {
     let base = file;
@@ -799,6 +823,7 @@ async function compareTarget(target, candidate, file, signal, {restoreFocus = fa
     target.report = await compareFiles(base,signal);
     showReport(target.report);
   } catch(error) {
+    if (error.code === 'ANALYSIS_EXPIRED') state.expired = true;
     target.error = error.name === 'AbortError' ? 'Hết thời gian chờ ở đích này.' : error.message;
   } finally {
     message();
@@ -815,17 +840,20 @@ async function compareTarget(target, candidate, file, signal, {restoreFocus = fa
   }
 }
 
-async function findTargets(signal) {
+async function findTargets(signal, {autoCompare = true} = {}) {
+  if (!mayReplaceAnalysis()) return;
   processStage('Đang đọc S và tra cứu những văn bản đích.');
   const data = new FormData();
   data.append('doc_s',state.s[0]);
   const endpoint = state.config.s_analysis_enabled ? '/api/demo/analyses' : '/api/demo/targets';
   const report = await requestJson(endpoint,{method:'POST',body:data,signal});
   clearAnalysis();
+  state.expired = false;
   state.lookup = report;
   clearReport();
   message();
   renderTargets();
+  if (!autoCompare) return;
   for (const target of state.lookup.targets) {
     if (target.status === 'AUTO_MATCH' && target.candidates.length === 1 && !signal.aborted) {
       await compareTarget(target,target.candidates[0],null,signal);
@@ -869,6 +897,7 @@ $('#load-sample').addEventListener('click',async()=>{
     const next = state.config.target_lookup_enabled ? {v1:[],s:files,references:[]}
       : {v1:[files[0]],s:[files[1]],references:[]};
     validateFiles(next);
+    if (!mayReplaceAnalysis()) return;
     Object.assign(state,next);
     invalidateInputs();
     renderFiles();
@@ -896,6 +925,7 @@ try {
     grid.prepend($('[data-role="s"]'));
     base.hidden = true;
     const toggle = selectTargetAction('Tôi có sẵn văn bản gốc (V1)',()=>{
+      if (!base.hidden && state.v1.length && !mayReplaceAnalysis()) return;
       base.hidden = !base.hidden;
       toggle.textContent = base.hidden ? 'Tôi có sẵn văn bản gốc (V1)' : 'Không dùng văn bản gốc đã tải';
       if (base.hidden && state.v1.length) {
