@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from fastapi import HTTPException
 
+from .context.version_history import version_warnings
 from .s_scope import scope_warnings
 from .schemas.report_validation import validate_report
 
@@ -35,6 +36,7 @@ class Analysis:
     lookup: dict
     effects: list
     scope_check: dict | None = None
+    version_check: dict | None = None
     analysis_id: str = field(default_factory=lambda: uuid4().hex)
     touched: float = field(default_factory=monotonic)
     lock: Lock = field(default_factory=Lock)
@@ -137,11 +139,13 @@ class Analysis:
             'targets': targets, 'unresolved_amendments': unresolved,
             'effect_info': self.effects,
             'scope_check': self.scope_check,
+            'version_check': self.version_check,
             'indirect_impacts': impacts,
             'status': 'PARTIAL' if useful else 'FAILED',
             'warnings': [{'code': code, 'message': message} for code, message in [
                 *indirect_warnings,
                 *scope_warnings(self.scope_check),
+                *version_warnings(self.version_check),
                 *[(code, 'Chưa nhận diện được chỉ dẫn thuộc mẫu hỗ trợ.') for code in self.lookup['issues']],
             ]],
             'errors': errors,

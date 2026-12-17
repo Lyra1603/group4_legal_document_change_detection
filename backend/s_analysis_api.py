@@ -13,12 +13,15 @@ from .app.document_processing.effect_extractor import extract_effect_info
 from .app.document_processing.target_lookup import base_document_numbers, discover_targets, file_digest
 from .app.pipeline import PipelineInputError, run_comparison
 from .app.s_analysis import Analysis, AnalysisStore, snapshot_id, source_binding
-from .app.s_scope import check_scope, civil_metadata
 from .main import DEADLINE_SECONDS, MAX_REFERENCE_FILES, _comparison_lock, _save_upload
+from .app.context.version_history import check_versions, describe_v1
+from .app.s_scope import check_scope, civil_metadata
 
 
-def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_graph=None, decorate_lookup=None, *, scope_root=None):
+def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_graph=None, decorate_lookup=None):
     store = AnalysisStore()
+    scope_root = getattr(app.state, 'scope_root', Path(__file__).resolve().parents[1])
+    version_history = getattr(app.state, 'version_history', lambda: None)
 
     @app.post('/api/demo/analyses')
     def start_analysis(response: Response, doc_s: Annotated[UploadFile, File()]):
@@ -31,10 +34,14 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
                 lookup = decorate_lookup(lookup)
             binding = source_binding(parsed.document, file_digest(parsed.document.path))
             _, numbers = base_document_numbers(parsed.tree['source_blocks'])
-            root = scope_root if scope_root is not None else Path(__file__).resolve().parents[1]
-            scope = check_scope(numbers[0] if len(numbers) == 1 else None, lookup, entries, civil_metadata(root))
+            scope = check_scope(numbers[0] if len(numbers) == 1 else None, lookup, entries, civil_metadata(scope_root))
+            effects = extract_effect_info(parsed)
+            versions = check_versions(version_history(), lookup,
+                                      lookup['amendment_document']['document_date'],
+                                      numbers[0] if len(numbers) == 1 else None,
+                                      binding['content_sha256'], effects)
             return store.add(Analysis(binding, snapshot_id(entries), len(entries), lookup,
-                                      extract_effect_info(parsed), scope_check=scope))
+                                      effects, scope_check=scope, version_check=versions))
 
         return inspect_upload(doc_s, 's', 'AMENDMENT', inspect)
 
@@ -69,6 +76,9 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
                             'message': 'Lần đối chiếu mới chưa có kết quả dùng được. Báo cáo trước vẫn được giữ.',
                         }
                     else:
+                        candidate = next((row for row in target['candidates'] if row['id'] == candidate_id), None)
+                        selection['corpus_copy'] = describe_v1(
+                            version_history(), candidate, bindings['v1']['content_sha256'], target)
                         analysis.save_comparison(target_id, report, bindings, selection,
                                                  get_context(report["comparison_id"]) if get_context else None)
                         if get_graph is not None:
