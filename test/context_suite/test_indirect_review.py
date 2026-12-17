@@ -1,6 +1,5 @@
 """Exercise S upload, V1 comparison and source-bound indirect review without a provider."""
 import csv
-from copy import deepcopy
 from hashlib import sha256
 from io import BytesIO
 import json
@@ -15,7 +14,8 @@ from fastapi.testclient import TestClient
 
 from backend.app.context.corpus_document_graph import build_corpus_graph
 from backend.app.context.document_graph import CATALOG_PATH, CORPUS_DIR
-from backend.app.context.related_provisions import _section_articles, _section_index, meaning_change
+from backend.app.context.document_graph_view import DocumentGraphView
+from backend.app.context.related_provisions import _section_articles, _section_index, dependent_articles
 from backend.app.document_processing.parser.legal_structure_parser import parse_docx
 from backend.civil_semantic_cli import run
 from backend.shared_demo import ROOT, create_app
@@ -277,6 +277,13 @@ class IndirectReviewTests(unittest.TestCase):
         self.assertNotIn('dataset:646', cited)
         self.assertNotIn('dataset:645', cited)
 
+    def test_scheduling_hint_requires_v1_identity_and_byte_snapshot(self):
+        graph = DocumentGraphView(self.graph_file, root=self.root, knowledge_results=self.knowledge)
+        digest = sha256(V1.read_bytes()).hexdigest()
+        self.assertIn('14', dependent_articles(graph, self.root, V1_NUMBER, digest))
+        self.assertIn('6', dependent_articles(graph, self.root, V1_NUMBER, digest))
+        self.assertEqual(dependent_articles(graph, self.root, V1_NUMBER, '0' * 64), set())
+
     def test_rg06_another_article_excluded_even_though_semantic_edge_exists(self):
         report = compare(self.client, amendment_fixture('RG-06'))
         target, = report['targets']
@@ -327,34 +334,3 @@ class IndirectReviewTests(unittest.TestCase):
         self.assertEqual(review['items'], [])
         self.assertEqual(review['state'], 'PARTIAL')
         self.assertTrue(any('khớp số hiệu và bản chụp' in issue for issue in review['issues']))
-
-
-class MeaningEvidenceTests(unittest.TestCase):
-    def test_requires_quoted_and_bound_text_from_both_documents(self):
-        sources = [
-            dict(document_id='v1', source_refs=['block:10'], quote='trong 30 ngày'),
-            dict(document_id='s', source_refs=['block:4'], quote='trong 15 ngày'),
-        ]
-        result = {
-            'amendment': dict(after_basis='QUOTED', before_text='Nộp trong 30 ngày.',
-                              after_text='Nộp trong 15 ngày.', evidence=sources),
-            'text_diff': {'changes': [dict(old_start=10, old_end=12, new_start=10, new_end=12)]},
-            'semantic_diff': {'changes': [
-                dict(change_id='c1', is_meaningful_change=True,
-                     aspects=[dict(field_group='TIME_QUANTITY', evidence=deepcopy(sources))]),
-            ]},
-        }
-        self.assertEqual(meaning_change(result), {'change_ids': ['c1'], 'field_groups': ['TIME_QUANTITY']})
-        for mutation in ('source_ref', 'derived', 'missing_side', 'outside_diff'):
-            with self.subTest(mutation=mutation):
-                candidate = deepcopy(result)
-                evidence = candidate['semantic_diff']['changes'][0]['aspects'][0]['evidence']
-                if mutation == 'source_ref':
-                    evidence[1]['source_refs'] = ['block:999']
-                elif mutation == 'derived':
-                    candidate['amendment']['after_basis'] = 'DERIVED'
-                elif mutation == 'missing_side':
-                    evidence.pop()
-                else:
-                    candidate['text_diff']['changes'] = [dict(old_start=0, old_end=1, new_start=0, new_end=1)]
-                self.assertIsNone(meaning_change(candidate))

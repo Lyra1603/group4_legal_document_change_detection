@@ -4,6 +4,7 @@ The model decision is deferred. Semantic/scoring remain conservative null/review
 LightRAG is off, explicitly reported, rather than simulated as successful.
 """
 import os
+import re
 from copy import deepcopy
 from .document_processing.effect_extractor import extract_effect_info
 from .document_processing.target_lookup import verify_comparison_base
@@ -53,7 +54,22 @@ def classify_demo_results(results):
     return 'SUCCESS'
 
 
+_ARTICLE_OF_LOCATOR = re.compile(r'^Điều\s+(\d+[a-zđ]?)\b', re.I)
+
+
+def prioritize_articles(items, priority_articles):
+    if not priority_articles:
+        return items
+
+    def priority(item):
+        match = _ARTICLE_OF_LOCATOR.match(item.get('target_locator') or '')
+        return not (match and match[1].casefold() in priority_articles)
+
+    return sorted(items, key=priority)
+
+
 def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, context_sink=None, graph_sink=None, pack_context_blocks=False,
+                      priority_articles=(),
                       before_long_batch=None, context_provider=None,
                       verified_base_number=None, base_catalog=None, expected_base_number=None):
     base = next(document for document in parsed if document.document.role == 'BASE')
@@ -172,7 +188,7 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
     max_chars = int(os.getenv('POCS_DEMO_MAX_UNIT_CHARS', '12000'))
     if max_chars < 1:
         raise ValueError('POCS_DEMO_MAX_UNIT_CHARS must be positive')
-    for item in items:
+    for item in prioritize_articles(items, priority_articles):
         check_deadline(deadline)
         if item['applicability'] != 'APPLIES' or not _known_sides(item):
             results.append({'amendment': item, 'text_diff': None, 'semantic_diff': None, 'scoring': None})
@@ -210,6 +226,9 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
     if graph_sink is not None and indexed:
         graph_sink(SourceRegistry([chunk for key, chunk in registry.chunks.items() if key in indexed],
                                   list(registry.documents.values())))
+    if priority_articles:
+        order = {item['amendment_id']: index for index, item in enumerate(items)}
+        results.sort(key=lambda row: order[row['amendment']['amendment_id']])
     status = classify_demo_results(results)
     if status == 'FAILED':
         warnings.append(issue('analysis', 'NO_USABLE_ANALYSIS',

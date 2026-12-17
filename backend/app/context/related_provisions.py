@@ -558,3 +558,46 @@ def analyze_related_provisions(graph, root, number, report, bindings, instructio
             ))
     return dict(state='PARTIAL' if issues else 'COMPLETE', items=items, references=references,
                 issues=list(dict.fromkeys(issues)), snapshot_id=snapshot)
+
+
+def dependent_articles(graph, root, number, digest):
+    """Articles of V1 that some corpus document is known to lean on.
+
+    A scheduling hint only: the model budget for one target is small, so the
+    operations that already have a candidate related provision are analysed
+    first. Nothing here decides an impact, so the citing documents are read
+    from the edge evidence rather than re-verified against their snapshot.
+    """
+    matches = [node for node in graph.nodes.values()
+               if node.get('number') == number and (node.get('version') or {}).get('snapshot_sha256') == digest]
+    if len(matches) != 1:
+        return set()
+    base_id = matches[0]['id']
+    articles = set()
+    sections = []
+    for edge in graph.incident.get(base_id, ()):
+        if edge['relation'] == 'CITES' and edge['target_id'] == base_id:
+            for evidence in edge['evidence']:
+                parsed = _citation_span(evidence['quote'], number)
+                if parsed:
+                    articles.add(parsed[0][0])
+                    continue
+                found, _ = _citation_section(evidence['quote'], number)
+                if found:
+                    sections.extend(found[0])
+        elif edge['relation'] == 'SEMANTIC' and edge.get('status') == 'SUPPORTED':
+            for evidence in edge['evidence']:
+                if evidence.get('document_id') == base_id and evidence.get('article'):
+                    articles.add(str(evidence['article']).casefold())
+    if sections:
+        try:
+            node = graph.nodes[base_id]
+            path = (root / node['source']['path']).resolve()
+            if (path.is_relative_to((root / CORPUS_DIR).resolve())
+                    and sha256(path.read_bytes()).hexdigest() == digest):
+                index = _section_index(parse_docx(path, document_id=base_id))
+                for section in sections:
+                    articles.update(label.casefold() for label in (_section_articles(index, section) or ()))
+        except (OSError, KeyError, TypeError, ValueError, ParseError, BadZipFile):
+            return articles
+    return articles
