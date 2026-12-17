@@ -22,6 +22,7 @@ from . import demo
 from .app.context.version_history import VersionHistory
 from .s_analysis_api import add_analysis_routes
 from .main import DEADLINE_SECONDS, _save_upload
+from .app.change_analysis.semantic_provider import SemanticModel
 from .app.pipeline import PipelineInputError, parse_documents
 from .app.document_processing.document_number import normalize_document_number
 from .app.document_processing.target_lookup import CIVIL_CATALOG_REL, base_identity, discover_targets, load_catalog
@@ -85,13 +86,19 @@ def _inspect_upload(upload, document_id, role, inspect):
 
 
 def create_app(*, settings=None, runtime=None, service=None, document_graph_path=None, semantic_graph_cases=None, knowledge_results=None,
-               indexed_corpus=None, snapshot_root=None, indexed_catalog=None, corpus_reader=None):
+               indexed_corpus=None, snapshot_root=None, indexed_catalog=None, corpus_reader=None, impact_model=None):
     snapshot_root = Path(snapshot_root or ROOT)
     snapshot_catalog = Path(indexed_catalog or snapshot_root / CATALOG_PATH)
     binding_verifier = BindingVerifier()
     service = service or SharedContextService(ROOT, runtime or ROOT / 'runtime/lightrag/shared',
         read_provider_env(os.getenv('POCS_PROVIDER_ENV_FILE')) if settings is None else settings)
     semantic_mode = getattr(getattr(service, 'semantic_model', None), 'mode', 'LOCAL_BASELINE')
+
+    if impact_model is None:
+        env = getattr(service, 'settings', settings) or {}
+        impact_settings = {key.replace('POCS_INDIRECT_', 'HCI_SEMANTIC_', 1): value
+                           for key, value in env.items() if key.startswith('POCS_INDIRECT_')}
+        impact_model = SemanticModel.from_settings(impact_settings)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -268,7 +275,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
             return None
 
     add_analysis_routes(app, catalog, _inspect_upload, service.context, graph_for_impact, decorate_lookup,
-                        snapshot_root=snapshot_root)
+                        snapshot_root=snapshot_root, impact_model=impact_model)
 
     def integration_status():
         graph = require_document_graph()
