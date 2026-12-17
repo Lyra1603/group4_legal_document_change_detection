@@ -97,6 +97,17 @@ class SemanticDiffResult(TypedDict):
     changes: list[SemanticChange]
     needs_review: bool
     review_reason: str
+    coverage: NotRequired['SemanticCoverage']
+
+
+class SemanticCoveragePoint(TypedDict):
+    point_index: int
+    text_diff_indices: list[int]
+
+
+class SemanticCoverage(TypedDict):
+    points: list[SemanticCoveragePoint]
+    unexplained_indices: list[int]
 
 class LegacyScoringResult(TypedDict):
     category: str

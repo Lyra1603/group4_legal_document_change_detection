@@ -11,7 +11,12 @@
   <main>
     <div class="intro"><p class="eyebrow">LEGAL DOCUMENT CHANGE DETECTION</p><h1>Hiểu thay đổi.<br><span>Kiểm tra từng căn cứ.</span></h1><p>Chọn văn bản gốc V1 và văn bản sửa đổi S để đối chiếu nội dung,<br class="wide"> đọc bằng chứng và nhận biết những phần cần kiểm tra thêm.</p></div>
     <aside class="scope"><strong>Đang chạy bằng quy tắc cục bộ</strong><span>Chưa bật LightRAG hoặc model. Demo tạo thay đổi chữ từ file thật; ngữ nghĩa và mức tác động chưa đủ căn cứ sẽ được giữ là chưa xác định.</span></aside>
-    <section class="workspace" aria-labelledby="upload-title">
+    <nav class="analysis-steps" aria-label="Các bước phân tích">
+      <button type="button" class="secondary" data-analysis-step="documents" aria-current="step">1. Tài liệu</button>
+      <button type="button" class="secondary" data-analysis-step="diff" disabled>2. Trước – sau</button>
+      <button type="button" class="secondary" data-analysis-step="conclusion" disabled>3. Kết luận</button>
+    </nav>
+    <section id="analysis-documents" class="workspace" aria-labelledby="upload-title">
       <div class="section-head"><div><p class="eyebrow">01 / TÀI LIỆU</p><h2 id="upload-title">Chuẩn bị đối chiếu</h2></div><span class="small-label">V1 + S · không phải hai phiên bản V1–V2</span></div>
       <form id="compare-form">
         <div class="upload-grid">
@@ -28,6 +33,10 @@
     <section id="results" class="workspace" aria-labelledby="results-title" hidden>
       <div class="section-head"><div><p class="eyebrow">02 / KẾT QUẢ</p><h2 id="results-title">Báo cáo đối chiếu</h2></div><button id="download-json" type="button" class="secondary">Tải báo cáo JSON ↓</button></div>
       <div id="report-meta"></div><div id="report-summary" class="summary-grid"></div><div id="report-issues"></div><div id="report-items"></div>
+    </section>
+    <section id="analysis-conclusion" class="workspace" aria-labelledby="analysis-conclusion-title" hidden>
+      <h2 id="analysis-conclusion-title">Kết luận và căn cứ</h2>
+      <div id="analysis-conclusion-content"></div>
     </section>
     <footer>PoCS · Kết quả hỗ trợ đối chiếu, cần kiểm tra căn cứ và hiệu lực trước khi sử dụng.<span>DOCX là luồng đã kiểm thử · PDF phụ thuộc bộ chuyển đổi</span></footer>
   </main>
