@@ -116,13 +116,13 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
     def health():
         return dict(api='ok', mode='SHARED_CONTEXT', provider_configured=service.configured,
                     corpus_state='ATTACHED' if indexed_corpus is not None else service.status()['state'],
-                    semantic_mode='LOCAL_BASELINE')
+                    semantic_mode=service.semantic_model.mode)
 
     @app.get('/api/demo/config')
     def config():
         return {**demo.demo_config(), 'mode': 'SHARED_CONTEXT', 'lightrag_enabled': True,
-                'provider_configured': service.configured, 'model_selected': False,
-                'semantic_mode': 'LOCAL_BASELINE', 'server_key_required_in_browser': False,
+                'provider_configured': service.configured, 'model_selected': service.semantic_model.mode == 'LLM_LIVE',
+                'semantic_mode': service.semantic_model.mode, 'server_key_required_in_browser': False,
                 'target_lookup_enabled': True, 's_analysis_enabled': True,
                 'indexed_docx_enabled': indexed_corpus is not None or corpus_reader is not None,
                 'graph_retrieval_enabled': corpus_reader is not None}

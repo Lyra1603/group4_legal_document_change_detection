@@ -159,6 +159,7 @@ function renderItem(result, warnings, identities, index) {
   card.append(node('blockquote',item.instruction.quote,'instruction'), node('p',sourceLabel(item.instruction,identities),'source'));
   if (item.needs_review) card.append(node('p',reviewReason(item.review_reason),'review-reason'));
   const local = warnings.filter(w=>w.amendment_id === item.amendment_id);
+  const modelResult = local.find(w=>['LLM_LIVE_RESULT','LLM_MOCK_RESULT'].includes(w.code));
   if (result.text_diff === null) {
     if (local.length) for (const warning of local) addIssue(card,warning);
     else addIssue(card,{message:item.review_reason || 'Chưa xử lý được chỉ dẫn này.',code:'NOT_ANALYZED'});
@@ -170,6 +171,16 @@ function renderItem(result, warnings, identities, index) {
     card.append(diff);
     const analysis = node('div',undefined,'analysis-grid');
     const semantic = node('div'); semantic.append(node('h4','Phân tích ý nghĩa'));
+    if (modelResult) semantic.append(node('span', modelResult.code === 'LLM_MOCK_RESULT' ? 'LLM mock' : 'LLM thật', 'badge warning'));
+    const coverage = result.semantic_diff?.coverage;
+    if (coverage) {
+      const total = result.text_diff.changes.length;
+      semantic.append(node('p', `LLM giải thích ${total - coverage.unexplained_indices.length}/${total} vùng thay đổi.`));
+      for (const index of coverage.unexplained_indices) {
+        const region = result.text_diff.changes[index];
+        semantic.append(node('p', `Vùng ${index + 1} cần review · Trước: ${region.old_text || '—'} · Sau: ${region.new_text || '—'}`, 'review-reason'));
+      }
+    }
     const changes = result.semantic_diff?.changes || [];
     const scores = new Map((result.scoring || []).filter(entry => entry.change_id).map(entry => [entry.change_id,entry]));
     if (!changes.length) semantic.append(node('p','Chưa có kết luận ngữ nghĩa để hiển thị.'));
@@ -177,18 +188,20 @@ function renderItem(result, warnings, identities, index) {
       const changeBox = node('div',undefined,'semantic-change');
       const meaningLabel = change.is_meaningful_change === null
         ? 'Chưa biết: thiếu căn cứ'
-        : change.is_meaningful_change ? 'Có đổi nghĩa' : 'Không đổi nghĩa';
+        : (modelResult ? 'Đề xuất: ' : '') + (change.is_meaningful_change ? 'Có đổi nghĩa' : 'Không đổi nghĩa');
       changeBox.append(node('div',`${change.change_id || 'Thay đổi chưa định danh'} · ${meaningLabel}`,
         `badge ${change.is_meaningful_change === false ? '' : 'warning'}`));
       changeBox.append(node('p',change.diff_details || 'Chưa có diễn giải tổng thể.'));
       renderReview(changeBox,change.needs_review,change.review_reason);
       renderEvidenceDetails(changeBox,'Bằng chứng nhận định',change.evidence,identities);
-      for (const aspect of change.aspects || []) {
+      for (const [index, aspect] of (change.aspects || []).entries()) {
         const aspectBox = node('div',undefined,'semantic-aspect');
         aspectBox.append(node('strong',aspect.aspect_id || 'Khía cạnh chưa định danh'));
         aspectBox.append(node('p',aspect.field_group ? groups[aspect.field_group] || aspect.field_group : 'Chưa xác định nhóm tác động'));
         aspectBox.append(node('p',`Trước: ${valueLabel(aspect.old_value)} · Sau: ${valueLabel(aspect.new_value)}`));
         aspectBox.append(node('p',aspect.interpretation || 'Chưa có diễn giải.'));
+        const mapped = coverage?.points[index]?.text_diff_indices;
+        if (mapped?.length) aspectBox.append(node('p', `Vùng Text Diff ${mapped.map(i=>i+1).join(', ')}`, 'source'));
         renderReview(aspectBox,aspect.needs_review,aspect.review_reason);
         renderEvidenceDetails(aspectBox,'Bằng chứng khía cạnh',aspect.evidence,identities);
         aspectBox.append(node('p',`Trích cũ: ${valueLabel(aspect.old_quote)} · Trích mới: ${valueLabel(aspect.new_quote)}`,'source'));
