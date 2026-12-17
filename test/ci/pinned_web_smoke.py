@@ -85,6 +85,7 @@ def main():
       if enabled:expect(candidate).to_have_attribute('data-index-snapshot-match','true')
       candidate.get_by_role('button',name='Dùng phiên bản này',exact=True).click()
       expect(page.get_by_role('heading',name='Báo cáo đối chiếu',exact=True)).to_be_visible(timeout=180000)
+      page.get_by_role('button',name='1. Tài liệu',exact=True).click()
       context=card.locator('details.target-context');context.locator('summary').first.click()
       if enabled:
        expect(context.get_by_text('Trạng thái truy xuất: PARTIAL',exact=True)).to_be_visible()
@@ -102,6 +103,7 @@ def main():
       else:
        expect(context.get_by_text('Chưa truy xuất được ngữ cảnh. Báo cáo trước–sau vẫn có thể xem.',exact=True)).to_be_visible()
       context.screenshot(path=OUT/('enabled.png' if enabled else 'disabled.png'))
+      page.get_by_role('button',name='3. Kết luận',exact=True).click()
       with page.expect_download() as download:
        page.get_by_role('button',name='Tải báo cáo cấp S (JSON)',exact=True).click()
       report=json.loads(download.value.path().read_text(encoding='utf-8'))

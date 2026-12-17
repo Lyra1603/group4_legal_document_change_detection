@@ -53,7 +53,7 @@ const config=await request('/api/demo/config');
 if(config.mode==='SHARED_CONTEXT'){
   mountDocumentGraph(make, request, {retrievalEnabled: config.graph_retrieval_enabled});
   document.querySelector('.version').textContent='Demo máy chủ chung';
-  const scope=document.querySelector('.scope');scope.replaceChildren(make('strong','LightRAG do máy chủ quản lý'),make('span','Không nhập API key trên trình duyệt. Có thể nộp S trước để tìm V1; truy xuất chưa tự xác nhận hiệu lực. Semantic/Scorer hiện là baseline quy tắc cục bộ.'));
+  const scope=document.querySelector('.scope');scope.replaceChildren(make('strong','LightRAG do máy chủ quản lý'),make('span',`Không nhập API key trên trình duyệt. Có thể nộp S trước để tìm V1; truy xuất chưa tự xác nhận hiệu lực. ${config.semantic_mode === 'LLM_LIVE' ? 'Semantic dùng mô hình do máy chủ cấu hình.' : config.semantic_mode === 'LLM_MOCK' ? 'Semantic dùng chế độ mô phỏng.' : 'Semantic dùng quy tắc cục bộ.'}`));
   const panel=make('section',undefined,'workspace shared-context');
   const indexed = config.indexed_docx_enabled;
   const corpusTitle = indexed ? 'Truy xuất LightRAG trên kho DOCX đã nạp' : 'Truy xuất LightRAG trên metadata mẫu';
@@ -112,7 +112,7 @@ if(config.mode==='SHARED_CONTEXT'){
   });
   window.addEventListener('pagehide',()=>{alive=false;if(polling)clearInterval(polling);});
   const contextPanel=make('section',undefined,'workspace shared-context');contextPanel.hidden=true;
-  document.querySelector('#results').after(contextPanel);
+  document.querySelector('#results').append(contextPanel);
   let activeComparison = null;
   window.addEventListener('pocs:clear-report',()=>{
     activeComparison = null;

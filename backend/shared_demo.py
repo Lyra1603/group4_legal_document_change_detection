@@ -19,8 +19,10 @@ from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel, Field
 
 from . import demo
+from .app.context.version_history import VersionHistory
 from .s_analysis_api import add_analysis_routes
 from .main import DEADLINE_SECONDS, _save_upload
+from .app.change_analysis.semantic_provider import SemanticModel
 from .app.pipeline import PipelineInputError, parse_documents
 from .app.document_processing.document_number import normalize_document_number
 from .app.document_processing.target_lookup import CIVIL_CATALOG_REL, base_identity, discover_targets, load_catalog
@@ -84,12 +86,19 @@ def _inspect_upload(upload, document_id, role, inspect):
 
 
 def create_app(*, settings=None, runtime=None, service=None, document_graph_path=None, semantic_graph_cases=None, knowledge_results=None,
-               indexed_corpus=None, snapshot_root=None, indexed_catalog=None, corpus_reader=None):
+               indexed_corpus=None, snapshot_root=None, indexed_catalog=None, corpus_reader=None, impact_model=None):
     snapshot_root = Path(snapshot_root or ROOT)
     snapshot_catalog = Path(indexed_catalog or snapshot_root / CATALOG_PATH)
     binding_verifier = BindingVerifier()
     service = service or SharedContextService(ROOT, runtime or ROOT / 'runtime/lightrag/shared',
         read_provider_env(os.getenv('POCS_PROVIDER_ENV_FILE')) if settings is None else settings)
+    semantic_mode = getattr(getattr(service, 'semantic_model', None), 'mode', 'LOCAL_BASELINE')
+
+    if impact_model is None:
+        env = getattr(service, 'settings', settings) or {}
+        impact_settings = {key.replace('POCS_INDIRECT_', 'HCI_SEMANTIC_', 1): value
+                           for key, value in env.items() if key.startswith('POCS_INDIRECT_')}
+        impact_model = SemanticModel.from_settings(impact_settings)
 
     @asynccontextmanager
     async def lifespan(app):
@@ -107,6 +116,13 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
     app.router.routes.extend(r for r in demo.app.router.routes
         if getattr(r, 'path', '') not in ('/', '/health', '/api/demo/config', '/openapi.json', '/docs', '/docs/oauth2-redirect', '/redoc'))
 
+    def document_version_history():
+        graph = graph_for_impact()
+        return VersionHistory(graph.nodes, graph.edges) if graph is not None else None
+
+    app.state.scope_root = snapshot_root
+    app.state.version_history = document_version_history
+
     @app.get('/')
     def index():
         html = (ROOT / 'frontend/public/index.html').read_text(encoding='utf-8')
@@ -116,13 +132,13 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
     def health():
         return dict(api='ok', mode='SHARED_CONTEXT', provider_configured=service.configured,
                     corpus_state='ATTACHED' if indexed_corpus is not None else service.status()['state'],
-                    semantic_mode='LOCAL_BASELINE')
+                    semantic_mode=semantic_mode)
 
     @app.get('/api/demo/config')
     def config():
         return {**demo.demo_config(), 'mode': 'SHARED_CONTEXT', 'lightrag_enabled': True,
-                'provider_configured': service.configured, 'model_selected': False,
-                'semantic_mode': 'LOCAL_BASELINE', 'server_key_required_in_browser': False,
+                'provider_configured': service.configured, 'model_selected': semantic_mode == 'LLM_LIVE',
+                'semantic_mode': semantic_mode, 'server_key_required_in_browser': False,
                 'target_lookup_enabled': True, 's_analysis_enabled': True,
                 'indexed_docx_enabled': indexed_corpus is not None or corpus_reader is not None,
                 'graph_retrieval_enabled': corpus_reader is not None}
@@ -259,7 +275,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
             return None
 
     add_analysis_routes(app, catalog, _inspect_upload, service.context, graph_for_impact, decorate_lookup,
-                        snapshot_root=snapshot_root)
+                        snapshot_root=snapshot_root, impact_model=impact_model)
 
     def integration_status():
         graph = require_document_graph()
@@ -298,6 +314,20 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
     @app.get('/api/demo/document-graph/overview')
     def document_graph_overview():
         return require_document_graph().overview
+
+    @app.get('/api/demo/document-graph/attributes')
+    def document_graph_attributes(
+        node_id: Annotated[str, Query(min_length=1, max_length=240)],
+        offset: Annotated[int, Query(ge=0)] = 0,
+        limit: Annotated[int, Query(ge=1, le=40)] = 12,
+    ):
+        graph = require_document_graph()
+        if node_id not in graph.nodes:
+            raise HTTPException(404, detail=dict(code='DOCUMENT_GRAPH_NODE_NOT_FOUND',
+                                                 message='Văn bản không có trong đồ thị.'))
+        if graph.knowledge is None:
+            return dict(status='NOT_LOADED', items=[], total=0)
+        return graph.knowledge.attributes(node_id, offset, limit)
 
     @app.get('/api/demo/document-graph')
     def browse_document_graph(
