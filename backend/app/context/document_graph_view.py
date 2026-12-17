@@ -159,7 +159,7 @@ class DocumentGraphView:
                             full_text_counts=dict(node_statuses),
                             direct_edge_count=len(self.edges) - semantic_edges,
                             semantic_edge_count=semantic_edges, semantic_review=self.semantic_review,
-                            semantic_data_status=semantic_status)
+                            semantic_data_status=semantic_status, knowledge_results_loaded=self.knowledge is not None)
         self.default_id = ('dataset:56666' if 'dataset:56666' in self.nodes
                            else next(iter(self.incident), next(iter(self.nodes), None)))
         self.index = [

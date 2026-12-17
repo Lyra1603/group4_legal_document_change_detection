@@ -66,3 +66,8 @@ body:has(.document-graph.graph-expanded) {overflow:hidden}
 .document-graph.graph-expanded {position:fixed;inset:0;z-index:10;background:#fff;overflow:auto;margin:0;border-radius:0}
 .document-graph.graph-expanded .graph-overview-canvas {height:max(440px,calc(100dvh - 285px))}
 @media(max-width:640px){.graph-minimap{width:108px;height:76px}}
+
+
+.analysis-steps { display: flex; flex-wrap: wrap; gap: .65rem; margin: 1rem 0; }
+.analysis-steps [aria-current="step"] { border-color: currentColor; font-weight: 700; }
+.analysis-steps button:disabled { opacity: .55; }

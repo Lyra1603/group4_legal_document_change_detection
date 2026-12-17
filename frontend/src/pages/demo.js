@@ -33,8 +33,40 @@ function setBusy(busy) {
   $('#processing').hidden = !busy;
   $('#compare-form').setAttribute('aria-busy', String(busy));
 }
+let activeStep = 'documents';
+const stepButtons = [...document.querySelectorAll('[data-analysis-step]')];
+
+function selectStep(step) {
+  const available = {
+    documents: true,
+    diff: Boolean(state.report),
+    conclusion: Boolean(state.lookup?.analysis_id),
+  };
+  activeStep = available[step] ? step : 'documents';
+  $('#analysis-documents').hidden = activeStep !== 'documents';
+  $('#results').hidden = activeStep !== 'diff';
+  $('#analysis-conclusion').hidden = activeStep !== 'conclusion';
+  for (const button of stepButtons) {
+    const name = button.dataset.analysisStep;
+    button.disabled = !available[name];
+    if (name === activeStep) button.setAttribute('aria-current','step');
+    else button.removeAttribute('aria-current');
+  }
+}
+
+for (const button of stepButtons) {
+  button.addEventListener('click', () => {
+    selectStep(button.dataset.analysisStep);
+    const heading = {
+      documents: '#upload-title', diff: '#results-title', conclusion: '#analysis-conclusion-title',
+    }[activeStep];
+    $(heading).tabIndex = -1;
+    $(heading).focus();
+  });
+}
+
 function clearReport() {
-  state.report = null; $('#results').hidden = true;
+  state.report = null; selectStep('documents');
 }
 function size(bytes) {return `${(bytes / 1024).toFixed(1)} KB`;}
 function renderFiles() {
@@ -159,6 +191,7 @@ function renderItem(result, warnings, identities, index) {
   card.append(node('blockquote',item.instruction.quote,'instruction'), node('p',sourceLabel(item.instruction,identities),'source'));
   if (item.needs_review) card.append(node('p',reviewReason(item.review_reason),'review-reason'));
   const local = warnings.filter(w=>w.amendment_id === item.amendment_id);
+  const modelResult = local.find(w=>['LLM_LIVE_RESULT','LLM_MOCK_RESULT'].includes(w.code));
   if (result.text_diff === null) {
     if (local.length) for (const warning of local) addIssue(card,warning);
     else addIssue(card,{message:item.review_reason || 'Chưa xử lý được chỉ dẫn này.',code:'NOT_ANALYZED'});
@@ -170,6 +203,16 @@ function renderItem(result, warnings, identities, index) {
     card.append(diff);
     const analysis = node('div',undefined,'analysis-grid');
     const semantic = node('div'); semantic.append(node('h4','Phân tích ý nghĩa'));
+    if (modelResult) semantic.append(node('span', modelResult.code === 'LLM_MOCK_RESULT' ? 'LLM mock' : 'LLM thật', 'badge warning'));
+    const coverage = result.semantic_diff?.coverage;
+    if (coverage) {
+      const total = result.text_diff.changes.length;
+      semantic.append(node('p', `LLM giải thích ${total - coverage.unexplained_indices.length}/${total} vùng thay đổi.`));
+      for (const index of coverage.unexplained_indices) {
+        const region = result.text_diff.changes[index];
+        semantic.append(node('p', `Vùng ${index + 1} cần review · Trước: ${region.old_text || '—'} · Sau: ${region.new_text || '—'}`, 'review-reason'));
+      }
+    }
     const changes = result.semantic_diff?.changes || [];
     const scores = new Map((result.scoring || []).filter(entry => entry.change_id).map(entry => [entry.change_id,entry]));
     if (!changes.length) semantic.append(node('p','Chưa có kết luận ngữ nghĩa để hiển thị.'));
@@ -177,18 +220,20 @@ function renderItem(result, warnings, identities, index) {
       const changeBox = node('div',undefined,'semantic-change');
       const meaningLabel = change.is_meaningful_change === null
         ? 'Chưa biết: thiếu căn cứ'
-        : change.is_meaningful_change ? 'Có đổi nghĩa' : 'Không đổi nghĩa';
+        : (modelResult ? 'Đề xuất: ' : '') + (change.is_meaningful_change ? 'Có đổi nghĩa' : 'Không đổi nghĩa');
       changeBox.append(node('div',`${change.change_id || 'Thay đổi chưa định danh'} · ${meaningLabel}`,
         `badge ${change.is_meaningful_change === false ? '' : 'warning'}`));
       changeBox.append(node('p',change.diff_details || 'Chưa có diễn giải tổng thể.'));
       renderReview(changeBox,change.needs_review,change.review_reason);
       renderEvidenceDetails(changeBox,'Bằng chứng nhận định',change.evidence,identities);
-      for (const aspect of change.aspects || []) {
+      for (const [index, aspect] of (change.aspects || []).entries()) {
         const aspectBox = node('div',undefined,'semantic-aspect');
         aspectBox.append(node('strong',aspect.aspect_id || 'Khía cạnh chưa định danh'));
         aspectBox.append(node('p',aspect.field_group ? groups[aspect.field_group] || aspect.field_group : 'Chưa xác định nhóm tác động'));
         aspectBox.append(node('p',`Trước: ${valueLabel(aspect.old_value)} · Sau: ${valueLabel(aspect.new_value)}`));
         aspectBox.append(node('p',aspect.interpretation || 'Chưa có diễn giải.'));
+        const mapped = coverage?.points[index]?.text_diff_indices;
+        if (mapped?.length) aspectBox.append(node('p', `Vùng Text Diff ${mapped.map(i=>i+1).join(', ')}`, 'source'));
         renderReview(aspectBox,aspect.needs_review,aspect.review_reason);
         renderEvidenceDetails(aspectBox,'Bằng chứng khía cạnh',aspect.evidence,identities);
         aspectBox.append(node('p',`Trích cũ: ${valueLabel(aspect.old_quote)} · Trích mới: ${valueLabel(aspect.new_quote)}`,'source'));
@@ -266,7 +311,7 @@ function renderReport(report) {
   const items = $('#report-items'); items.replaceChildren();
   if (!results.length) addIssue(items,{message:'Chưa tạo được mục phân tích. Hãy xem lỗi/cảnh báo phía trên; kết quả này không có nghĩa là văn bản không thay đổi.'});
   results.forEach((result,index)=>items.append(renderItem(result,report.warnings || [],identities,index)));
-  $('#results').hidden = false;
+  selectStep('diff');
   $('#results').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
@@ -314,6 +359,7 @@ async function runRequest(work) {
 
 function resetLookup() {
   state.lookup = null;
+  selectStep('documents');
   const panel = $('#target-lookup');
   if (panel) {panel.replaceChildren(); panel.hidden = true;}
 }
@@ -335,6 +381,76 @@ function selectTargetAction(text, action) {
   return actionButton;
 }
 
+function versionLine(report) {
+  const check = report.version_check;
+  if (!check) return node('p','Lịch sử bản trong kho: chưa dựng được chuỗi (chưa có đồ thị kho).','source');
+  if (check.status === 'NOT_RUN') return node('p','Lịch sử bản trong kho: ' + check.reason,'source');
+  const label = check.status === 'CURRENT_AT_S'
+    ? 'Lịch sử bản trong kho: chưa thấy sửa đổi nào trước mốc thời điểm.'
+    : 'Lịch sử bản trong kho: cần rà soát.';
+  return node('p', label + ' ' + check.reason,
+    check.status === 'CURRENT_AT_S' ? 'source' : 'review-reason');
+}
+
+function appendVersionDetails(parent, report) {
+  const check = report.version_check;
+  if (!check || !check.targets?.length) return;
+  const statusText = {
+    CURRENT_AT_S: 'Chưa thấy sửa đổi trước mốc',
+    AMENDED_BEFORE_S: 'Đã bị sửa đổi, bổ sung trước mốc',
+    REPEALED_BEFORE_S: 'Đã bị bãi bỏ trước mốc',
+    NEEDS_REVIEW: 'Cần rà soát'
+  };
+  const details = node('details');
+  details.append(node('summary','Lịch sử bản trong kho theo từng đích (' + check.targets.length + ')'));
+  if (check.subject_note) details.append(node('p',check.subject_note,'review-reason'));
+  if (check.amendment_date) {
+    details.append(node('p','Mốc thời điểm: ' + check.amendment_date + ' · ' + check.amendment_date_label,'source'));
+    details.append(node('p','Ngày ban hành của S: ' + (check.amendment_document_date || 'chưa đọc được')
+      + ' · Ngày S có hiệu lực: ' + (check.amendment_effective_date || 'chưa đọc được'),'source'));
+    if (check.amendment_date_note) details.append(node('p',check.amendment_date_note,'source'));
+    const basis = check.amendment_date_evidence;
+    if (basis?.quote) {
+      details.append(node('p','Căn cứ mốc · ' + (basis.source_refs || []).join(', '),'source'),
+        node('blockquote',basis.quote));
+    }
+  }
+  if (check.amendment_identified === false) {
+    details.append(node('p','Chưa đọc được số hiệu của S nên chưa loại trừ được chính S khỏi chuỗi.','review-reason'));
+  }
+  for (const limit of check.limits || []) details.append(node('p',limit,'source'));
+  for (const row of check.targets) {
+    details.append(node('p',(statusText[row.status] || row.status) + ' · ' + row.document_number,
+      row.status === 'CURRENT_AT_S' ? 'source' : 'review-reason'));
+    details.append(node('p',row.reason,'source'));
+    if (row.effective_date) details.append(node('p','Bản trong kho có hiệu lực từ ' + row.effective_date,'source'));
+    appendAmendmentRows(details, 'Có hiệu lực trước mốc', row.amendments_before);
+    appendAmendmentRows(details, 'Có hiệu lực đúng mốc', row.amendments_same_day);
+    appendAmendmentRows(details, 'Có hiệu lực sau mốc', row.amendments_after);
+    appendAmendmentRows(details, 'Chưa đọc được ngày có hiệu lực', row.amendments_undated);
+  }
+  parent.append(details);
+}
+
+function appendAmendmentRows(parent, title, rows) {
+  if (!rows?.length) return;
+  const group = node('details');
+  group.append(node('summary',title + ' (' + rows.length + ')'));
+  for (const row of rows) {
+    group.append(node('p',[row.effective_date || 'chưa rõ ngày', row.document_number, row.relation_label]
+      .filter(Boolean).join(' · ')));
+    if (row.title) group.append(node('p',row.title,'source'));
+    for (const instruction of row.instructions || []) {
+      const where = instruction.scope?.length ? ' · ' + instruction.scope.join(', ') : '';
+      group.append(node('p',instruction.relation_label + where + ' · '
+        + (instruction.evidence?.source_refs || []).join(', '),'source'));
+      if (instruction.evidence?.quote) group.append(node('blockquote',instruction.evidence.quote));
+    }
+  }
+  parent.append(group);
+}
+
+
 function renderAnalysisSummary(panel, report) {
   const summary = node('section',null,'result-card');
   summary.append(node('h3','Báo cáo tổng hợp văn bản S'),
@@ -345,6 +461,17 @@ function renderAnalysisSummary(panel, report) {
     node('p',report.coverage.indirect_analysis === 'NOT_RUN'
       ? 'Tác động gián tiếp: chưa phân tích.'
       : 'Tác động gián tiếp: đã rà trong phạm vi cạnh và điều khoản có căn cứ.','review-reason'));
+  summary.append(versionLine(report));
+  appendVersionDetails(summary, report);
+  if (report.scope_check) {
+    const scope = node('details');
+    scope.append(node('summary','Phạm vi dân sự'), node('p',report.scope_check.reason));
+    for (const entry of [...report.scope_check.targets, ...report.scope_check.unresolved]) {
+      scope.append(node('p',entry.reason), node('p',entry.instruction_refs.join(', '),'source'));
+      if (entry.instruction_quote) scope.append(node('blockquote',entry.instruction_quote));
+    }
+    summary.append(scope);
+  }
   for (const warning of report.warnings.filter(item => item.code === 'INDIRECT_ANALYSIS_SCOPE')) {
     summary.append(node('p',warning.message,'review-reason'));
   }
@@ -409,7 +536,13 @@ function renderTargets() {
   panel.replaceChildren(node('h3','Văn bản đích tìm được từ S'));
   panel.hidden = false;
   const scoped = Boolean(state.lookup.analysis_id);
-  if (scoped) renderAnalysisSummary(panel,state.lookup);
+  const conclusion = $('#analysis-conclusion-content');
+  conclusion.replaceChildren();
+  if (scoped) {
+    renderAnalysisSummary(conclusion,state.lookup);
+    panel.append(selectTargetAction('Xem kết luận và căn cứ',()=>selectStep('conclusion')));
+  }
+  selectStep(activeStep);
   for (const target of state.lookup.targets) {
     const card = node('section',null,'result-card');
     card.append(node('h4',target.document_number));
