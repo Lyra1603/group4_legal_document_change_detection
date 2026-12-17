@@ -283,6 +283,50 @@ def _usable_change(result):
     return bool(item['applicability'] == 'APPLIES' and diff and diff['changes'])
 
 
+def meaning_change(result):
+    """Return direct semantic findings grounded in the V1 and S of this operation."""
+    amendment = result['amendment']
+    if amendment.get('after_basis') != 'QUOTED':
+        return None
+    before, after = amendment.get('before_text'), amendment.get('after_text')
+    if not before or not after:
+        return None
+    original = amendment.get('evidence', [])
+    regions = (result.get('text_diff') or {}).get('changes', [])
+    if not regions:
+        return None
+    changes = {}
+    for change in (result.get('semantic_diff') or {}).get('changes', []):
+        if change['is_meaningful_change'] is not True or not change['aspects']:
+            continue
+        if all(_grounded_aspect(aspect, before, after, original, regions) for aspect in change['aspects']):
+            changes[change['change_id']] = [aspect['field_group'] for aspect in change['aspects']]
+    if not changes:
+        return None
+    return dict(change_ids=list(changes),
+                field_groups=list(dict.fromkeys(group for groups in changes.values() for group in groups if group)))
+
+
+def _grounded_aspect(aspect, before, after, original, regions):
+    touched = False
+    for document_id, side, unit in (('v1', 'old', before), ('s', 'new', after)):
+        spans = []
+        for evidence in aspect['evidence']:
+            quote = evidence['quote']
+            start = unit.find(quote)
+            if (evidence['document_id'] != document_id or not quote.strip()
+                    or start < 0 or unit.find(quote, start + 1) >= 0):
+                continue
+            if any(source['document_id'] == document_id and quote in source['quote']
+                   and set(evidence['source_refs']) <= set(source['source_refs']) for source in original):
+                spans.append((start, start + len(quote)))
+        if not spans:
+            return False
+        touched |= any(max(start, change[side + '_start']) < min(end, change[side + '_end'])
+                       for start, end in spans for change in regions)
+    return touched
+
+
 def analyze_related_provisions(graph, root, number, report, bindings, instructions):
     """Verify which provisions use a changed V1 clause or a changed semantic premise."""
     if graph.summary.get('snapshot_status') != 'MATCHED':
@@ -473,12 +517,19 @@ def analyze_related_provisions(graph, root, number, report, bindings, instructio
                               f'phần này gồm Điều {", ".join(section_articles)}, trong đó có đơn vị vừa thay đổi. '
                               'Dẫn chiếu dừng ở mức chương hoặc mục, chưa chỉ tới điều khoản, nên chưa kết '
                               'luận được tác động; cần người rà soát mở quy định liên quan.')
+                    if meaning := meaning_change(result):
+                        impact_status = 'POTENTIALLY_AFFECTED'
+                        impact_basis = 'CITATION_SECTION_MEANING_CHANGED'
+                        assessment_fields = {'limits': ['CITATION_SECTION_SCOPE'], 'meaning_change': meaning}
+                        reason += (' Báo cáo trực tiếp ghi nhận thay đổi ý nghĩa có nguồn ở cả V1 và S. '
+                                   'Đây là tín hiệu để ưu tiên rà quy định dẫn chiếu ở B.')
             identity = (item['amendment_id'], edge['id'], tuple(related['source_refs']),
                         related['start'], section)
             if identity in seen:
                 continue
             seen.add(identity)
             impact_basis = ('REFERENCE_ONLY' if reference_only else
+                            impact_basis if impact_basis == 'CITATION_SECTION_MEANING_CHANGED' else
                             'RULE_VERIFIED' if impact_status != 'NOT_ASSESSED' else impact_basis)
             impact_id = f'{number}:{item["amendment_id"]}:{edge["id"]}:{related["start"]}'
             if section:
@@ -507,3 +558,46 @@ def analyze_related_provisions(graph, root, number, report, bindings, instructio
             ))
     return dict(state='PARTIAL' if issues else 'COMPLETE', items=items, references=references,
                 issues=list(dict.fromkeys(issues)), snapshot_id=snapshot)
+
+
+def dependent_articles(graph, root, number, digest):
+    """Articles of V1 that some corpus document is known to lean on.
+
+    A scheduling hint only: the model budget for one target is small, so the
+    operations that already have a candidate related provision are analysed
+    first. Nothing here decides an impact, so the citing documents are read
+    from the edge evidence rather than re-verified against their snapshot.
+    """
+    matches = [node for node in graph.nodes.values()
+               if node.get('number') == number and (node.get('version') or {}).get('snapshot_sha256') == digest]
+    if len(matches) != 1:
+        return set()
+    base_id = matches[0]['id']
+    articles = set()
+    sections = []
+    for edge in graph.incident.get(base_id, ()):
+        if edge['relation'] == 'CITES' and edge['target_id'] == base_id:
+            for evidence in edge['evidence']:
+                parsed = _citation_span(evidence['quote'], number)
+                if parsed:
+                    articles.add(parsed[0][0])
+                    continue
+                found, _ = _citation_section(evidence['quote'], number)
+                if found:
+                    sections.extend(found[0])
+        elif edge['relation'] == 'SEMANTIC' and edge.get('status') == 'SUPPORTED':
+            for evidence in edge['evidence']:
+                if evidence.get('document_id') == base_id and evidence.get('article'):
+                    articles.add(str(evidence['article']).casefold())
+    if sections:
+        try:
+            node = graph.nodes[base_id]
+            path = (root / node['source']['path']).resolve()
+            if (path.is_relative_to((root / CORPUS_DIR).resolve())
+                    and sha256(path.read_bytes()).hexdigest() == digest):
+                index = _section_index(parse_docx(path, document_id=base_id))
+                for section in sections:
+                    articles.update(label.casefold() for label in (_section_articles(index, section) or ()))
+        except (OSError, KeyError, TypeError, ValueError, ParseError, BadZipFile):
+            return articles
+    return articles

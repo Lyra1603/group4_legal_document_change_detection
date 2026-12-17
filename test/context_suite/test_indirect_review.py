@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from urllib.parse import quote
 from zipfile import ZipFile, ZipInfo
 
@@ -15,7 +16,8 @@ from backend.app.change_analysis.indirect_explanation import rule_source_windows
 from backend.app.change_analysis.semantic_provider import SemanticModel
 from backend.app.context.corpus_document_graph import build_corpus_graph
 from backend.app.context.document_graph import CATALOG_PATH, CORPUS_DIR
-from backend.app.context.related_provisions import _section_articles, _section_index
+from backend.app.context.document_graph_view import DocumentGraphView
+from backend.app.context.related_provisions import _section_articles, _section_index, dependent_articles
 from backend.app.document_processing.parser.legal_structure_parser import parse_docx
 from backend.civil_semantic_cli import run
 from backend.shared_demo import ROOT, create_app
@@ -199,6 +201,18 @@ class IndirectReviewTests(unittest.TestCase):
         self.assertIn('chưa chỉ tới điều khoản', item['reason'])
         self.assertEqual(item['dependency']['article'], '14')
 
+    def test_supported_meaning_change_prioritizes_section_citation_but_keeps_review(self):
+        signal = {'change_ids': ['change-14'], 'field_groups': ['PROCEDURE_AUTHORITY']}
+        with patch('backend.app.context.related_provisions.meaning_change', return_value=signal):
+            report = self.amend_article_14()
+        item = next(row for row in report['targets'][0]['related_review']['items']
+                    if row['related_provision']['document_id'] == 'dataset:645')
+        self.assertEqual(item['meaning_change'], signal)
+        self.assertEqual(item['impact_basis'], 'CITATION_SECTION_MEANING_CHANGED')
+        self.assertEqual(item['impact_status'], 'POTENTIALLY_AFFECTED')
+        self.assertEqual(item['review_status'], 'NEEDS_REVIEW')
+        self.assertEqual(item['limits'], ['CITATION_SECTION_SCOPE'])
+
     def test_a_citation_naming_two_chapters_resolves_both_not_only_the_last(self):
         """Chương II và Chương IV must reach a change in Chương II, not only in Chương IV."""
         report = self.amend_article_14()
@@ -264,6 +278,13 @@ class IndirectReviewTests(unittest.TestCase):
         cited = {item['related_provision']['document_id'] for item in report['targets'][0]['related_review']['items']}
         self.assertNotIn('dataset:646', cited)
         self.assertNotIn('dataset:645', cited)
+
+    def test_scheduling_hint_requires_v1_identity_and_byte_snapshot(self):
+        graph = DocumentGraphView(self.graph_file, root=self.root, knowledge_results=self.knowledge)
+        digest = sha256(V1.read_bytes()).hexdigest()
+        self.assertIn('14', dependent_articles(graph, self.root, V1_NUMBER, digest))
+        self.assertIn('6', dependent_articles(graph, self.root, V1_NUMBER, digest))
+        self.assertEqual(dependent_articles(graph, self.root, V1_NUMBER, '0' * 64), set())
 
     def test_rg06_another_article_excluded_even_though_semantic_edge_exists(self):
         report = compare(self.client, amendment_fixture('RG-06'))

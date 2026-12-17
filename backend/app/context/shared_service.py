@@ -20,6 +20,7 @@ from .owned_server import OwnedLightRAG
 from .provider_settings import provider_environment
 from .lightrag_client import RetrievalError
 from .case_runner import audit_extracted_graph
+from .corpus_snapshot import file_hash
 from .metadata_corpus import load_metadata
 
 
@@ -69,6 +70,7 @@ def graph_view(graph, registry):
 class SharedContextService:
     def __init__(self, root, runtime, settings, *, server_factory=OwnedLightRAG):
         self.root, self.runtime = Path(root), Path(runtime)
+        self.article_priority = None
         self.settings = dict(settings)
         self.semantic_model = SemanticModel.from_settings(self.settings)
         self.server_factory = server_factory
@@ -176,6 +178,14 @@ class SharedContextService:
             return deepcopy(self.comparisons.get(comparison_id))
 
     def compare(self, parsed, comparison_id, deadline, *, catalog=None, expected_base_number=None):
+        priority = ()
+        if (self.article_priority is not None and expected_base_number
+                and getattr(getattr(self, 'semantic_model', None), 'mode', None) == 'LLM_LIVE'):
+            try:
+                base = next(doc.document for doc in parsed if doc.document.role == 'BASE')
+                priority = self.article_priority(expected_base_number, file_hash(base.path))
+            except (OSError, KeyError, TypeError, ValueError):
+                pass
         server = client = None
         artifact = dict(state='FAILED', issues=[], items=[], graph=None,
                         index_scope='CITED_AMENDMENT_BLOCKS_AND_UPLOADED_REFERENCES', retrieval_attempted=False)
@@ -209,6 +219,7 @@ class SharedContextService:
 
             catalog = catalog if catalog is not None else lambda: load_catalog(self.root)
             outcome = run_demo_analysis(parsed, comparison_id, deadline,
+                priority_articles=priority,
                 context_client=client, context_sink=capture, graph_sink=finish_graph,
                 pack_context_blocks=mixed,
                 base_catalog=catalog, expected_base_number=expected_base_number, semantic_model=self.semantic_model)

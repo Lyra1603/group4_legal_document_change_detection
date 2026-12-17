@@ -32,6 +32,7 @@ from .app.context.corpus_snapshot import BindingVerifier, capture_binding, requi
 from .app.context.document_graph import CATALOG_PATH, CORPUS_DIR
 from .app.context.corpus_document_graph import GRAPH_FILENAME, RUN_DIRECTORY
 from .app.context.document_graph_view import DocumentGraphView
+from .app.context.related_provisions import dependent_articles
 from .app.context.owned_server import read_provider_env
 from .app.context.shared_service import SharedContextService
 from .app.context.lightrag_client import MAX_QUERY_CHARS, RetrievalError
@@ -109,6 +110,12 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
 
     app = FastAPI(title='pocs Shared Context Demo', lifespan=lifespan)
     app.state.context_service = service
+    if isinstance(service, SharedContextService):
+        def article_priority(number, digest):
+            graph = graph_for_impact()
+            return dependent_articles(graph, snapshot_root, number, digest) if graph is not None else ()
+
+        service.article_priority = article_priority
     app.state.analysis_runner = lambda parsed, comparison_id, deadline, **kwargs: service.compare(
         parsed, comparison_id, deadline, **({"catalog": lambda: catalog().values()} | kwargs))
     # Reuse upload/validation and sample/static routes. Shared health/config/index
