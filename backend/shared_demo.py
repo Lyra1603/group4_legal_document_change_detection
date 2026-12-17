@@ -258,7 +258,8 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         except HTTPException:
             return None
 
-    add_analysis_routes(app, catalog, _inspect_upload, service.context, graph_for_impact, decorate_lookup)
+    add_analysis_routes(app, catalog, _inspect_upload, service.context, graph_for_impact, decorate_lookup,
+                        snapshot_root=snapshot_root)
 
     def integration_status():
         graph = require_document_graph()

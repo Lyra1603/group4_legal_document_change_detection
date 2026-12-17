@@ -416,6 +416,31 @@ function renderTargets() {
     }
     if (target.error) card.append(node('p',target.error.message || target.error,'report-issue error'));
     sourceInstructions(card,target.instructions);
+    if (target.related_review) {
+      const related = target.related_review;
+      const section = node('details');
+      section.append(node('summary','Quan hệ cần rà theo điều khoản'));
+      for (const warning of related.issues || []) section.append(node('p',warning,'review-reason'));
+      for (const item of [...related.items, ...(related.references || [])]) {
+        const provision = item.related_provision;
+        const entry = node('details');
+        const locus = [provision.article && 'Điều ' + provision.article,
+          provision.clause && 'Khoản ' + provision.clause, provision.point && 'Điểm ' + provision.point]
+          .filter(Boolean).join(' · ');
+        entry.append(node('summary',[provision.document_number, locus].filter(Boolean).join(' · ')),
+          node('p',item.reason),node('p','Giữ để rà soát. Kiểm tra nguồn trước khi dùng nhận định.'));
+        for (const [label, evidence] of [['Chỉ dẫn S',item.instruction], ['Quy định V1',item.changed_provision], ['Quy định liên quan',provision]]) {
+          if (!evidence?.quote) continue;
+          entry.append(node('h5',label),node('p',sourceLabel(evidence, {}),'source'),
+            node('blockquote',evidence.quote));
+        }
+        section.append(entry);
+      }
+      if (!related.items.length && !related.references?.length) {
+        section.append(node('p','Chưa thấy quan hệ cần rà trong phạm vi phát hiện được.'));
+      }
+      card.append(section);
+    }
     if (target.report) card.append(selectTargetAction('Xem báo cáo đích này',()=>showReport(target.report,{withContext:!scoped})));
     if (target.report) {
       const retrieval = target.retrieval;

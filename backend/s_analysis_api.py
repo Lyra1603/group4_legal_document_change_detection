@@ -9,6 +9,7 @@ from uuid import uuid4
 from fastapi import File, Form, HTTPException, Response, UploadFile
 
 from .app.context.indirect_impact import analyze_indirect
+from .app.context.related_provisions import analyze_related_provisions
 from .app.document_processing.effect_extractor import extract_effect_info
 from .app.document_processing.target_lookup import discover_targets, file_digest
 from .app.pipeline import PipelineInputError, run_comparison
@@ -16,7 +17,7 @@ from .app.s_analysis import Analysis, AnalysisStore, snapshot_id, source_binding
 from .main import DEADLINE_SECONDS, MAX_REFERENCE_FILES, _comparison_lock, _save_upload
 
 
-def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_graph=None, decorate_lookup=None):
+def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_graph=None, decorate_lookup=None, *, snapshot_root=None):
     store = AnalysisStore()
 
     @app.post('/api/demo/analyses')
@@ -68,7 +69,18 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
                         analysis.save_comparison(target_id, report, bindings, selection,
                                                  get_context(report["comparison_id"]) if get_context else None)
                         if get_graph is not None:
-                            analysis.indirect[target_id] = analyze_indirect(get_graph(), target_id, report, bindings)
+                            graph = get_graph()
+                            analysis.indirect[target_id] = analyze_indirect(graph, target_id, report, bindings)
+                            if graph is not None:
+                                grouped = {}
+                                for instruction in target['instructions']:
+                                    grouped.setdefault(tuple(instruction['source_refs']), []).append(instruction)
+                                instructions = {key: values[0] for key, values in grouped.items()
+                                                if all(row == values[0] for row in values)}
+                                analysis.related_reviews[target_id] = analyze_related_provisions(
+                                    graph, snapshot_root, target_id, report, bindings, instructions)
+                            else:
+                                analysis.related_reviews.pop(target_id, None)
                 except PipelineInputError as exc:
                     analysis.attempt_errors[target_id] = {'code': exc.code, 'message': str(exc)}
                 except HTTPException as exc:

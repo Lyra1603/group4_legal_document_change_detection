@@ -39,6 +39,7 @@ class Analysis:
     comparisons: dict = field(default_factory=dict)
     attempt_errors: dict = field(default_factory=dict)
     indirect: dict = field(default_factory=dict)
+    related_reviews: dict = field(default_factory=dict)
 
     def target(self, target_id):
         for target in self.lookup['targets']:
@@ -63,6 +64,8 @@ class Analysis:
             target = {**found, 'target_id': key, 'lookup_status': found['status'],
                       'report': None, 'source_bindings': {}, 'version_id': None,
                       'selection': None, 'error': self.attempt_errors.get(key)}
+            if key in self.related_reviews:
+                target['related_review'] = self.related_reviews[key]
             if target['error']:
                 errors.append({'target_id': key, **target['error']})
             completed = self.comparisons.get(key)
