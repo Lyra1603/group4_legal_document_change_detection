@@ -9,6 +9,7 @@ from uuid import uuid4
 from fastapi import File, Form, HTTPException, Response, UploadFile
 
 from .app.context.indirect_impact import analyze_indirect
+from .app.context.version_history import check_versions, describe_v1
 from .app.document_processing.effect_extractor import extract_effect_info
 from .app.document_processing.target_lookup import base_document_numbers, discover_targets, file_digest
 from .app.pipeline import PipelineInputError, run_comparison
@@ -17,7 +18,7 @@ from .app.s_scope import check_scope, civil_metadata
 from .main import DEADLINE_SECONDS, MAX_REFERENCE_FILES, _comparison_lock, _save_upload
 
 
-def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_graph=None, decorate_lookup=None, *, scope_root=None):
+def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_graph=None, decorate_lookup=None, *, scope_root=None, version_history=None):
     store = AnalysisStore()
 
     @app.post('/api/demo/analyses')
@@ -33,8 +34,13 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
             _, numbers = base_document_numbers(parsed.tree['source_blocks'])
             root = scope_root if scope_root is not None else Path(__file__).resolve().parents[1]
             scope = check_scope(numbers[0] if len(numbers) == 1 else None, lookup, entries, civil_metadata(root))
+            effects = extract_effect_info(parsed)
+            versions = check_versions(version_history() if version_history else None, lookup,
+                                      lookup['amendment_document']['document_date'],
+                                      numbers[0] if len(numbers) == 1 else None,
+                                      binding['content_sha256'], effects)
             return store.add(Analysis(binding, snapshot_id(entries), len(entries), lookup,
-                                      extract_effect_info(parsed), scope_check=scope))
+                                      effects, scope_check=scope, version_check=versions))
 
         return inspect_upload(doc_s, 's', 'AMENDMENT', inspect)
 
@@ -59,7 +65,8 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
                 target = analysis.target(target_id)
                 try:
                     report, bindings, selection = compare_target(
-                        analysis, target, doc_v1, doc_s, references, candidate_id, catalog, app.state.analysis_runner)
+                        analysis, target, doc_v1, doc_s, references, candidate_id, catalog, app.state.analysis_runner,
+                        version_history=version_history)
                     if report['errors']:
                         problem = report['errors'][0]
                         analysis.attempt_errors[target_id] = {'code': problem['code'], 'message': problem['message']}
@@ -83,7 +90,7 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
                 upload.file.close()
 
 
-def compare_target(analysis, target, base, amendment, references, candidate_id, catalog, runner):
+def compare_target(analysis, target, base, amendment, references, candidate_id, catalog, runner, *, version_history=None):
     if len(references) > MAX_REFERENCE_FILES:
         raise PipelineInputError('TOO_MANY_REFERENCES', 'Quá số file tham chiếu cho phép.')
     if not _comparison_lock.acquire(blocking=False):
@@ -114,6 +121,8 @@ def compare_target(analysis, target, base, amendment, references, candidate_id, 
                            'V1 do người dùng bổ sung. Đã kiểm tra số hiệu và ghi checksum bản chụp. '
                            'Chưa xác minh đây là phiên bản lịch sử trước ngày sửa đổi.'),
                 'historical_version_verified': False,
+                'corpus_copy': describe_v1(version_history() if version_history else None,
+                                           candidate, digests['v1'], target),
             }
 
             def analyze(parsed, comparison_id, inner_deadline):

@@ -19,6 +19,7 @@ from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel, Field
 
 from . import demo
+from .app.context.version_history import VersionHistory
 from .s_analysis_api import add_analysis_routes
 from .main import DEADLINE_SECONDS, _save_upload
 from .app.pipeline import PipelineInputError, parse_documents
@@ -254,8 +255,12 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         except HTTPException:
             return None
 
+    def document_version_history():
+        graph = graph_for_impact()
+        return VersionHistory(graph.nodes, graph.edges) if graph is not None else None
+
     add_analysis_routes(app, catalog, _inspect_upload, service.context, graph_for_impact, decorate_lookup,
-                        scope_root=snapshot_root)
+                        scope_root=snapshot_root, version_history=document_version_history)
 
     def integration_status():
         graph = require_document_graph()
