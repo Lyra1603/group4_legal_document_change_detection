@@ -359,6 +359,20 @@ function renderAnalysisSummary(panel, report) {
     }
     summary.append(entry);
   }
+  if (report.related_conclusion) {
+    const conclusion = report.related_conclusion;
+    const details = node('details');
+    details.append(node('summary','Tổng hợp quan hệ cần rà'),
+      node('p',`Chế độ ${conclusion.mode}. ${conclusion.review_count} nhận định còn cần đối chiếu.`,'source'));
+    for (const statement of conclusion.statements) {
+      details.append(node('p',statement.text));
+      for (const source of statement.evidence) {
+        details.append(node('p',source.document_id + ' · ' + source.source_ref,'source'),
+          node('blockquote',source.quote));
+      }
+    }
+    summary.append(details);
+  }
   if (report.unresolved_amendments.length) {
     const pending = node('details');
     pending.append(node('summary',report.unresolved_amendments.length + ' mục chưa xử lý'));
@@ -433,6 +447,11 @@ function renderTargets() {
           if (!evidence?.quote) continue;
           entry.append(node('h5',label),node('p',sourceLabel(evidence, {}),'source'),
             node('blockquote',evidence.quote));
+        }
+        if (item.explanation) {
+          entry.append(node('p','Giải thích: ' + item.explanation.mode + ' · ' +
+            (item.explanation.issue || item.explanation.state),'source'));
+          for (const point of item.explanation.points) entry.append(node('p',point.text));
         }
         section.append(entry);
       }

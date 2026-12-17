@@ -40,6 +40,7 @@ class Analysis:
     attempt_errors: dict = field(default_factory=dict)
     indirect: dict = field(default_factory=dict)
     related_reviews: dict = field(default_factory=dict)
+    related_conclusion: dict | None = None
 
     def target(self, target_id):
         for target in self.lookup['targets']:
@@ -138,6 +139,7 @@ class Analysis:
             'targets': targets, 'unresolved_amendments': unresolved,
             'effect_info': self.effects,
             'indirect_impacts': impacts,
+            **({'related_conclusion': self.related_conclusion} if self.related_conclusion is not None else {}),
             'status': 'PARTIAL' if useful else 'FAILED',
             'warnings': [{'code': code, 'message': message} for code, message in [
                 *indirect_warnings,
