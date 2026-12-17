@@ -94,6 +94,37 @@ class CivilSemanticGraphTests(unittest.TestCase):
 
 
 class CivilSemanticCliTests(unittest.TestCase):
+    def test_api_reopens_attributes_against_the_verified_snapshot(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+
+        from fastapi.testclient import TestClient
+        from backend.app.context.document_graph import CATALOG_PATH, CORPUS_DIR
+        from backend.civil_semantic_cli import run
+        from backend.shared_demo import create_app
+        from test.ci.snapshot_pilot import prepare
+
+        with TemporaryDirectory() as temporary:
+            pilot = Path(temporary) / 'pilot'
+            prepare(pilot)
+            root = pilot / 'sample-repo'
+            results = pilot / 'knowledge'
+            run(root / CORPUS_DIR, root / CATALOG_PATH, results)
+            app = create_app(settings={}, runtime=pilot / 'runtime', snapshot_root=root,
+                             document_graph_path=pilot / 'document-graph.json', knowledge_results=results)
+            with TestClient(app) as client:
+                endpoint = '/api/demo/document-graph/attributes'
+                response = client.get(endpoint, params={'node_id': 'dataset:159372', 'limit': 2})
+                self.assertEqual(response.status_code, 200, response.text)
+                payload = response.json()
+                self.assertEqual(payload['status'], 'EXTRACTED')
+                self.assertEqual(len(payload['items']), 2)
+                self.assertGreater(payload['total'], 2)
+                self.assertTrue(all(row['document_id'] == 'dataset:159372'
+                                    and row['source_ref'].startswith('block:') and row['quote']
+                                    for row in payload['items']))
+                self.assertEqual(client.get(endpoint, params={'node_id': 'missing'}).status_code, 404)
+
     def test_long_path_is_scanned_and_unstructured_candidates_stay_review_only(self):
         from tempfile import TemporaryDirectory
         from pathlib import Path

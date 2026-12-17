@@ -125,8 +125,10 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     page.get_by_role('button', name='Nạp file mẫu', exact=False).click()
     page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
     expect(page.get_by_role('heading', name='Báo cáo đối chiếu')).to_be_visible(timeout=REQUEST_TIMEOUT_MS)
+    page.get_by_role('button', name='3. Kết luận', exact=True).click()
     expect(page.get_by_role('heading', name='Báo cáo tổng hợp văn bản S')).to_be_visible()
-    expect(page.locator('#target-lookup')).to_contain_text('1/1 đích có kết quả so sánh')
+    expect(page.locator('#analysis-conclusion')).to_contain_text('1/1 đích có kết quả so sánh')
+    page.get_by_role('button', name='2. Trước – sau', exact=True).click()
     expect(page.locator('#report-items')).to_contain_text('Khoản 5 Điều 16')
     expect(page.locator('#report-items')).to_contain_text('V1 · Nội dung trước sửa đổi')
     expect(page.locator('#report-items')).to_contain_text('Phân tích ý nghĩa')
@@ -139,6 +141,7 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
         has_text='bằng chứng nguồn').click()
     page.locator('#results').screenshot(path=evidence_dir / 'tuananh-s-case02-report.png')
 
+    page.get_by_role('button', name='1. Tài liệu', exact=True).click()
     amendment_152 = Path(__file__).resolve().parents[2] / 'data/legal-dataset-study/data/lightrag/152_2024_NĐ-CP-171896.docx'
     page.locator('#s-file').set_input_files(amendment_152)
     page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
@@ -181,8 +184,9 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     expect(candidate).to_contain_text('Đã có báo cáo', timeout=REQUEST_TIMEOUT_MS)
     expect(missing).to_contain_text('Kho chưa có V1 cho đích này. Hãy bổ sung file nếu có.',
                                     timeout=REQUEST_TIMEOUT_MS)
+    page.get_by_role('button', name='3. Kết luận', exact=True).click()
     with page.expect_download() as export:
-        targets.get_by_role('button', name='Tải báo cáo cấp S (JSON)').click()
+        page.get_by_role('button', name='Tải báo cáo cấp S (JSON)').click()
     analysis = json.loads(export.value.path().read_text(encoding='utf-8'))
     assert analysis['coverage']['targets_with_diff'] >= 1
     assert analysis['coverage']['indirect_analysis'] == 'NOT_RUN'
@@ -202,12 +206,13 @@ def main():
     parser.add_argument('--output-dir', type=Path, required=True)
     parser.add_argument('--semantic-cases', type=Path)
     parser.add_argument('--port', type=int, default=0)
+    parser.add_argument('--channel', help='Use msedge to run with Microsoft Edge')
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     graph = json.loads(args.graph_file.read_text(encoding='utf-8'))
     with web_server(args.graph_file, args.output_dir / 'runtime', semantic_cases=args.semantic_cases,
                     port=args.port) as base, sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
+        browser = playwright.chromium.launch(channel=args.channel)
         context = browser.new_context()
         context.tracing.start(screenshots=True, snapshots=True)
         page = context.new_page()

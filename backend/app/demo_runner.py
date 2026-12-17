@@ -1,8 +1,4 @@
-"""Executable local demo runner. No fixture answers, mock model or implicit RAG.
-
-The model decision is deferred. Semantic/scoring remain conservative null/review;
-LightRAG is off, explicitly reported, rather than simulated as successful.
-"""
+"""Executable comparison with local rules and optional source-checked LLM analysis."""
 import os
 import re
 from copy import deepcopy
@@ -12,6 +8,7 @@ from .pipeline import AnalysisOutcome, check_deadline, issue
 from .document_processing.document_adapter import adapt_documents
 from .document_processing.amendment_linker import link_amendments
 from .change_analysis.text_diff import compute_text_diff
+from .change_analysis.llm_semantic import SemanticRun
 from .change_analysis.semantic_diff import detect_semantic_changes
 from .change_analysis.scorer import score_changes
 from .context.context_builder import ContextBuild, _failure, build_context, prepare_index
@@ -71,7 +68,7 @@ def prioritize_articles(items, priority_articles):
 def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, context_sink=None, graph_sink=None, pack_context_blocks=False,
                       priority_articles=(),
                       before_long_batch=None, context_provider=None,
-                      verified_base_number=None, base_catalog=None, expected_base_number=None):
+                      verified_base_number=None, base_catalog=None, expected_base_number=None, semantic_model=None):
     base = next(document for document in parsed if document.document.role == 'BASE')
     amendment = next(document for document in parsed if document.document.role == 'AMENDMENT')
     base_number = verify_comparison_base(base, amendment, base_catalog,
@@ -90,7 +87,8 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
                                if w['code'] == 'CONTEXT_NOT_CONFIRMED'}
     if context_client is None and context_provider is None:
         warnings.append(issue('context', 'LIGHTRAG_DISABLED', 'LightRAG chưa bật; đang dùng nguồn cục bộ, không giả lập retrieval.'))
-    warnings.append(issue('semantic', 'LOCAL_BASELINE_ONLY', 'Demo dùng các quy tắc ngữ nghĩa có phạm vi hẹp; xem căn cứ và trạng thái của từng nhận định.'))
+    if semantic_model is None or semantic_model.mode == 'LOCAL_BASELINE':
+        warnings.append(issue('semantic', 'LOCAL_BASELINE_ONLY', 'Demo quy tắc cục bộ; model chưa bật, ngữ cảnh và mức tác động có thể cần review.'))
     if context_client is None and context_provider is None and any(p.document.role == 'REFERENCE' for p in parsed):
         warnings.append(issue('context', 'REFERENCES_NOT_ANALYZED', 'Đã đọc tài liệu tham chiếu nhưng chưa truy xuất/đối chiếu đầy đủ; không tự xác nhận đủ ngữ cảnh.'))
     # Version labels here mean uploaded content identity only, not legal effect.
@@ -185,12 +183,14 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
             'Chỉ truy xuất chỉ mục đoạn nguồn đã ghim; chưa xác nhận đủ ngữ cảnh toàn văn.'))
 
     results = []
+    model_run = SemanticRun(semantic_model, deadline)
     max_chars = int(os.getenv('POCS_DEMO_MAX_UNIT_CHARS', '12000'))
     if max_chars < 1:
         raise ValueError('POCS_DEMO_MAX_UNIT_CHARS must be positive')
     for item in prioritize_articles(items, priority_articles):
         check_deadline(deadline)
         if item['applicability'] != 'APPLIES' or not _known_sides(item):
+            model_run.analyze(item, None, boundary.documents, None, warnings)
             results.append({'amendment': item, 'text_diff': None, 'semantic_diff': None, 'scoring': None})
             continue
         if item['operation'] in {'ADD','REPEAL'}:
@@ -199,12 +199,15 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
             else:
                 diff=None
                 warnings.append(issue('text_diff','DEMO_UNIT_TOO_LONG','Đơn vị vượt giới hạn demo; giữ thao tác chưa tính diff.'))
-            results.append({'amendment':item,'text_diff':diff,'semantic_diff':None,'scoring':None})
+            semantic = model_run.analyze(item, diff, boundary.documents, None, warnings)
+            results.append({'amendment': item, 'text_diff': diff, 'semantic_diff': semantic,
+                            'scoring': score_changes(semantic) if semantic is not None else None})
             continue
         if max(len(item['before_text']), len(item['after_text'])) > max_chars:
             warnings.append({'stage': 'text_diff', 'code': 'DEMO_UNIT_TOO_LONG',
                              'message': 'Đơn vị sửa đổi vượt giới hạn độ dài của demo; chưa tính diff để tránh xử lý kéo dài.',
                              'amendment_id': item['amendment_id']})
+            model_run.analyze(item, None, boundary.documents, None, warnings)
             results.append({'amendment': item, 'text_diff': None, 'semantic_diff': None, 'scoring': None})
             continue
         context, text, semantic = run_semantic_stage(item,
@@ -216,6 +219,7 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
                     item['amendment_id'] in context_only_review_ids
                     and enriched['review_reason'] == item['review_reason'])))
         validate_amendment(context.amendment, boundary.documents, boundary.clauses)
+        semantic = model_run.analyze(context.amendment, text, boundary.documents, semantic, warnings)
         score = score_changes(semantic)
         result = {'amendment': context.amendment, 'text_diff': text, 'semantic_diff': semantic, 'scoring': score}
         validate_sources(result, boundary.documents)

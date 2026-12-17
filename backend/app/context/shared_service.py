@@ -12,6 +12,7 @@ import time
 import uuid
 
 from ..demo_runner import run_demo_analysis
+from ..change_analysis.semantic_provider import SemanticModel
 from ..document_processing.target_lookup import load_catalog
 from ..pipeline import issue
 from .groq_relay import GroqBudget, GroqRelay
@@ -71,6 +72,7 @@ class SharedContextService:
         self.root, self.runtime = Path(root), Path(runtime)
         self.article_priority = None
         self.settings = dict(settings)
+        self.semantic_model = SemanticModel.from_settings(self.settings)
         self.server_factory = server_factory
         self.gate, self.state_lock = Lock(), Lock()
         self.executor = ThreadPoolExecutor(max_workers=1, thread_name_prefix='pocs-corpus')
@@ -220,7 +222,7 @@ class SharedContextService:
                 priority_articles=priority,
                 context_client=client, context_sink=capture, graph_sink=finish_graph,
                 pack_context_blocks=mixed,
-                base_catalog=catalog, expected_base_number=expected_base_number)
+                base_catalog=catalog, expected_base_number=expected_base_number, semantic_model=self.semantic_model)
             attempted_ids = {item['amendment_id'] for item in artifact['items']}
             if client is not None:
                 for result in outcome.results:

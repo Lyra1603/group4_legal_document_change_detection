@@ -12,6 +12,8 @@ from zipfile import ZipFile, ZipInfo
 
 from fastapi.testclient import TestClient
 
+from backend.app.change_analysis.indirect_explanation import rule_source_windows
+from backend.app.change_analysis.semantic_provider import SemanticModel
 from backend.app.context.corpus_document_graph import build_corpus_graph
 from backend.app.context.document_graph import CATALOG_PATH, CORPUS_DIR
 from backend.app.context.document_graph_view import DocumentGraphView
@@ -334,3 +336,42 @@ class IndirectReviewTests(unittest.TestCase):
         self.assertEqual(review['items'], [])
         self.assertEqual(review['state'], 'PARTIAL')
         self.assertTrue(any('khớp số hiệu và bản chụp' in issue for issue in review['issues']))
+
+    def test_mock_explains_only_the_source_bound_rule_and_keeps_review_open(self):
+        app = create_app(settings={}, runtime=self.output / 'runtime', document_graph_path=self.graph_file,
+                         snapshot_root=self.root, knowledge_results=self.knowledge,
+                         impact_model=SemanticModel(mode='LLM_MOCK'))
+        with TestClient(app) as client:
+            report = compare(client, amendment_fixture('RG-07'))
+        reviewed = report['targets'][0]['related_review']['items']
+        semantic = next(item for item in reviewed if item['relation_type'] == 'SEMANTIC')
+        citation = next(item for item in reviewed if item['relation_type'] == 'CITES')
+        self.assertEqual(semantic['review_status'], 'NEEDS_REVIEW')
+        self.assertEqual(semantic['verification']['status'], semantic['impact_status'])
+        self.assertEqual(semantic['explanation']['state'], 'EXPLAINED')
+        self.assertEqual(citation['verification']['state'], 'NEEDS_REVIEW')
+        conclusion = report['related_conclusion']
+        self.assertEqual((conclusion['state'], conclusion['mode']), ('SUMMARIZED', 'LLM_MOCK'))
+        statement, = conclusion['statements']
+        self.assertEqual(statement['amendment_id'], semantic['amendment_id'])
+        self.assertEqual(statement['evidence_ids'], [source['id'] for source in statement['evidence']])
+        self.assertEqual({source['document_id'] for source in statement['evidence']}, {'s', 'v1', B_ID})
+
+    def test_section_signal_uses_the_citation_and_the_changed_unit_as_source_windows(self):
+        before, after = 'Thời hạn 30 ngày.', 'Thời hạn 15 ngày.'
+        instruction = dict(document_id='s', source_refs=['block:1'], quote='Sửa khoản 1 Điều 14.')
+        amendment = dict(instruction=instruction, before_text=before, after_text=after,
+                         target_locator='Điều 14 / khoản 1', evidence=[
+                             dict(document_id='v1', source_refs=['block:2'], quote=before),
+                             dict(document_id='s', source_refs=['block:4'], quote=after),
+                         ])
+        citation = 'theo quy định tại Mục 1 Chương II'
+        impact = dict(impact_basis='CITATION_SECTION_MEANING_CHANGED', related_provision=dict(
+            document_id=B_ID, article='23', source_ref='block:10', quote=citation,
+            source_text='Thực hiện ' + citation + '.', version_sha256='c' * 64))
+        blocks = {'v1': {'block:2': before}, 's': {'block:1': instruction['quote'], 'block:4': after}}
+        bindings = {'v1': {'content_sha256': 'a' * 64}, 's': {'content_sha256': 'b' * 64}}
+        sources = rule_source_windows(impact, amendment, blocks, bindings, {})
+        self.assertEqual([source.purpose for source in sources],
+                         ['S_INSTRUCTION', 'V1_BEFORE', 'S_AFTER', 'B_USAGE'])
+        self.assertEqual(sources[-1].quote, citation)
