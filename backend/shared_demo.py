@@ -108,6 +108,13 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
     app.router.routes.extend(r for r in demo.app.router.routes
         if getattr(r, 'path', '') not in ('/', '/health', '/api/demo/config', '/openapi.json', '/docs', '/docs/oauth2-redirect', '/redoc'))
 
+    def document_version_history():
+        graph = graph_for_impact()
+        return VersionHistory(graph.nodes, graph.edges) if graph is not None else None
+
+    app.state.scope_root = snapshot_root
+    app.state.version_history = document_version_history
+
     @app.get('/')
     def index():
         html = (ROOT / 'frontend/public/index.html').read_text(encoding='utf-8')
@@ -255,12 +262,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         except HTTPException:
             return None
 
-    def document_version_history():
-        graph = graph_for_impact()
-        return VersionHistory(graph.nodes, graph.edges) if graph is not None else None
-
-    add_analysis_routes(app, catalog, _inspect_upload, service.context, graph_for_impact, decorate_lookup,
-                        scope_root=snapshot_root, version_history=document_version_history)
+    add_analysis_routes(app, catalog, _inspect_upload, service.context, graph_for_impact, decorate_lookup)
 
     def integration_status():
         graph = require_document_graph()
