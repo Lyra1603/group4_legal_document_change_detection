@@ -33,8 +33,40 @@ function setBusy(busy) {
   $('#processing').hidden = !busy;
   $('#compare-form').setAttribute('aria-busy', String(busy));
 }
+let activeStep = 'documents';
+const stepButtons = [...document.querySelectorAll('[data-analysis-step]')];
+
+function selectStep(step) {
+  const available = {
+    documents: true,
+    diff: Boolean(state.report),
+    conclusion: Boolean(state.lookup?.analysis_id),
+  };
+  activeStep = available[step] ? step : 'documents';
+  $('#analysis-documents').hidden = activeStep !== 'documents';
+  $('#results').hidden = activeStep !== 'diff';
+  $('#analysis-conclusion').hidden = activeStep !== 'conclusion';
+  for (const button of stepButtons) {
+    const name = button.dataset.analysisStep;
+    button.disabled = !available[name];
+    if (name === activeStep) button.setAttribute('aria-current','step');
+    else button.removeAttribute('aria-current');
+  }
+}
+
+for (const button of stepButtons) {
+  button.addEventListener('click', () => {
+    selectStep(button.dataset.analysisStep);
+    const heading = {
+      documents: '#upload-title', diff: '#results-title', conclusion: '#analysis-conclusion-title',
+    }[activeStep];
+    $(heading).tabIndex = -1;
+    $(heading).focus();
+  });
+}
+
 function clearReport() {
-  state.report = null; $('#results').hidden = true;
+  state.report = null; selectStep('documents');
 }
 function size(bytes) {return `${(bytes / 1024).toFixed(1)} KB`;}
 function renderFiles() {
@@ -266,7 +298,7 @@ function renderReport(report) {
   const items = $('#report-items'); items.replaceChildren();
   if (!results.length) addIssue(items,{message:'Chưa tạo được mục phân tích. Hãy xem lỗi/cảnh báo phía trên; kết quả này không có nghĩa là văn bản không thay đổi.'});
   results.forEach((result,index)=>items.append(renderItem(result,report.warnings || [],identities,index)));
-  $('#results').hidden = false;
+  selectStep('diff');
   $('#results').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
@@ -314,6 +346,7 @@ async function runRequest(work) {
 
 function resetLookup() {
   state.lookup = null;
+  selectStep('documents');
   const panel = $('#target-lookup');
   if (panel) {panel.replaceChildren(); panel.hidden = true;}
 }
@@ -395,7 +428,13 @@ function renderTargets() {
   panel.replaceChildren(node('h3','Văn bản đích tìm được từ S'));
   panel.hidden = false;
   const scoped = Boolean(state.lookup.analysis_id);
-  if (scoped) renderAnalysisSummary(panel,state.lookup);
+  const conclusion = $('#analysis-conclusion-content');
+  conclusion.replaceChildren();
+  if (scoped) {
+    renderAnalysisSummary(conclusion,state.lookup);
+    panel.append(selectTargetAction('Xem kết luận và căn cứ',()=>selectStep('conclusion')));
+  }
+  selectStep(activeStep);
   for (const target of state.lookup.targets) {
     const card = node('section',null,'result-card');
     card.append(node('h4',target.document_number));
