@@ -298,6 +298,20 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
     def document_graph_overview():
         return require_document_graph().overview
 
+    @app.get('/api/demo/document-graph/attributes')
+    def document_graph_attributes(
+        node_id: Annotated[str, Query(min_length=1, max_length=240)],
+        offset: Annotated[int, Query(ge=0)] = 0,
+        limit: Annotated[int, Query(ge=1, le=40)] = 12,
+    ):
+        graph = require_document_graph()
+        if node_id not in graph.nodes:
+            raise HTTPException(404, detail=dict(code='DOCUMENT_GRAPH_NODE_NOT_FOUND',
+                                                 message='Văn bản không có trong đồ thị.'))
+        if graph.knowledge is None:
+            return dict(status='NOT_LOADED', items=[], total=0)
+        return graph.knowledge.attributes(node_id, offset, limit)
+
     @app.get('/api/demo/document-graph')
     def browse_document_graph(
         q: Annotated[str | None, Query(max_length=240)] = None,
