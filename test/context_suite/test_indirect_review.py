@@ -15,6 +15,7 @@ from backend.app.change_analysis.indirect_explanation import rule_source_windows
 from backend.app.change_analysis.semantic_provider import SemanticModel
 from backend.app.context.corpus_document_graph import build_corpus_graph
 from backend.app.context.document_graph import CATALOG_PATH, CORPUS_DIR
+from backend.app.context.related_provisions import _section_articles, _section_index
 from backend.app.document_processing.parser.legal_structure_parser import parse_docx
 from backend.civil_semantic_cli import run
 from backend.shared_demo import ROOT, create_app
@@ -107,15 +108,32 @@ class IndirectReviewTests(unittest.TestCase):
             reader = csv.DictReader(stream)
             fields = reader.fieldnames
             template = next(reader)
-        for number, locator in [('641/2026/NĐ-CP', 'điểm a khoản 1 Điều 6'),
-                                ('642/2026/NĐ-CP', 'điểm b khoản 1 Điều 6'),
-                                ('643/2026/NĐ-CP', 'Điều 6'),
-                                ('644/2026/NĐ-CP', 'khoản 2 Điều 6')]:
+        sentences = [
+            *((number, f'1. Việc xác định mốc thực hiện theo quy định tại {locator} '
+                       f'Nghị định số {V1_NUMBER}.')
+              for number, locator in [('641/2026/NĐ-CP', 'điểm a khoản 1 Điều 6'),
+                                      ('642/2026/NĐ-CP', 'điểm b khoản 1 Điều 6'),
+                                      ('643/2026/NĐ-CP', 'Điều 6'),
+                                      ('644/2026/NĐ-CP', 'khoản 2 Điều 6'),
+                                      ('645/2026/NĐ-CP', 'Mục 1 Chương II'),
+                                      ('646/2026/NĐ-CP', 'Chương V'),
+                                      ('647/2026/NĐ-CP', 'Chương II và Chương III'),
+                                      ('648/2026/NĐ-CP', 'Chương II và các quy định khác'),
+                                      ('651/2026/NĐ-CP', 'Mục 1 Chương II và Chương II'),
+                                      ('652/2026/NĐ-CP', 'Chương 99')]),
+            # A negation sitting right before the comma that introduces the citation.
+            ('649/2026/NĐ-CP', f'1. Không thực hiện, theo quy định tại Chương II '
+                               f'Nghị định số {V1_NUMBER}.'),
+            # A negation two clauses back, the shape the real corpus citation has.
+            ('650/2026/NĐ-CP', f'1. Nếu không thuộc trường hợp từ chối tiếp nhận thì cơ quan '
+                               f'đăng ký, tài sản thực hiện các công việc theo hướng dẫn tại '
+                               f'Mục 1 Chương II Nghị định số {V1_NUMBER}.'),
+        ]
+        for number, sentence in sentences:
             identifier = number.split('/')[0]
             local_path = Path(CORPUS_DIR) / f'test-{identifier}.docx'
             (cls.root / local_path).write_bytes(deterministic_docx(
-                f'Số: {number}', 'Điều 1. Trình tự',
-                f'1. Việc xác định mốc thực hiện theo quy định tại {locator} Nghị định số {V1_NUMBER}.'))
+                f'Số: {number}', 'Điều 1. Trình tự', sentence))
             row = dict(template, id=identifier, so_ky_hieu=number, title='Văn bản dẫn chiếu giả lập',
                        download_status='success', download_path=local_path.as_posix())
             with path.open('a', encoding='utf-8', newline='') as stream:
@@ -154,6 +172,98 @@ class IndirectReviewTests(unittest.TestCase):
         self.assertEqual(related['version_sha256'], RG07['related_document']['version_sha256'])
         self.assertIn(RG07['related_document']['quote'], related['quote'])
         self.assertTrue(semantic['context_evidence'])
+
+    def amend_article_14(self):
+        """Amend khoản 1 Điều 14 of V1, an article Chương II holds."""
+        block, = [row['text'] for row in parse_docx(V1)['source_blocks']
+                  if row['source_ref'] == 'block:154']
+        after = block.replace('bằng bản giấy', 'bằng bản giấy hoặc bản điện tử', 1)
+        self.assertNotEqual(after, block)
+        return compare(self.client, deterministic_docx(
+            'Số: 18/2026/NĐ-CP', 'NGHỊ ĐỊNH', AMENDMENT_HEADING,
+            '3. Sửa đổi, bổ sung khoản 1 Điều 14 như sau:', '“' + after + '”.'))
+
+    def test_a_chapter_citation_is_reported_for_review_with_the_articles_it_holds(self):
+        """A citation that stops at Mục or Chương is shown, with the articles it covers."""
+        report = self.amend_article_14()
+        item = next(row for row in report['targets'][0]['related_review']['items']
+                    if row['related_provision']['document_id'] == 'dataset:645')
+        self.assertEqual((item['relation_type'], item['citation_scope']), ('CITES', 'SECTION'))
+        self.assertEqual(item['cited_section'], 'Mục 1 Chương 2')
+        self.assertEqual(item['target_locator'], 'Điều 14 / khoản 1')
+        self.assertEqual((item['impact_status'], item['impact_basis']),
+                         ('NOT_ASSESSED', 'NO_RULE_FOR_RELATION'))
+        self.assertEqual(item['review_status'], 'NEEDS_REVIEW')
+        self.assertIn('Mục 1 Chương 2', item['reason'])
+        self.assertIn('Điều 12, 13, 14', item['reason'])
+        self.assertIn('chưa chỉ tới điều khoản', item['reason'])
+        self.assertEqual(item['dependency']['article'], '14')
+
+    def test_a_citation_naming_two_chapters_resolves_both_not_only_the_last(self):
+        """Chương II và Chương IV must reach a change in Chương II, not only in Chương IV."""
+        report = self.amend_article_14()
+        item = next(row for row in report['targets'][0]['related_review']['items']
+                    if row['related_provision']['document_id'] == 'dataset:647')
+        self.assertEqual((item['citation_scope'], item['cited_section']), ('SECTION', 'Chương 2'))
+        self.assertIn('Điều 12, 13, 14', item['reason'])
+        self.assertEqual((item['impact_status'], item['review_status']),
+                         ('NOT_ASSESSED', 'NEEDS_REVIEW'))
+
+    def test_a_chapter_list_this_reader_cannot_take_apart_is_reported_not_narrowed(self):
+        """A citation trailing free text is left unresolved and said so, never read as one chapter."""
+        report = self.amend_article_14()
+        cited = {row['related_provision']['document_id'] for row in report['targets'][0]['related_review']['items']}
+        self.assertNotIn('dataset:648', cited)
+        limits = report['targets'][0]['related_review']['issues']
+        self.assertTrue([message for message in limits if 'chưa phân giải được đầy đủ' in message], limits)
+
+    def test_overlapping_section_citations_have_distinct_ids(self):
+        report = self.amend_article_14()
+        rows = [row for row in report['targets'][0]['related_review']['items']
+                if row['related_provision']['document_id'] == 'dataset:651']
+        self.assertEqual([row['cited_section'] for row in rows], ['Mục 1 Chương 2', 'Chương 2'])
+        self.assertEqual(len({row['id'] for row in rows}), 2)
+        self.assertTrue(all(row['review_status'] == 'NEEDS_REVIEW' for row in rows))
+
+    def test_missing_chapter_in_v1_has_a_coverage_warning(self):
+        report = self.amend_article_14()
+        self.assertEqual(report['targets'][0]['related_review']['state'], 'PARTIAL')
+        self.assertNotIn('dataset:652', {row['related_provision']['document_id']
+                                         for row in report['targets'][0]['related_review']['items']})
+        limits = report['targets'][0]['related_review']['issues']
+        self.assertTrue(any('Chương 99' in message and '652/2026/NĐ-CP' in message for message in limits), limits)
+        self.assertFalse(any('646/2026/NĐ-CP' in message for message in limits), limits)
+
+    def test_a_negation_just_before_the_comma_is_kept_uncertain_and_a_distant_one_is_not(self):
+        """The comma alone cannot settle the negation, so the adjacent case stays unresolved."""
+        report = self.amend_article_14()
+        cited = {row['related_provision']['document_id'] for row in report['targets'][0]['related_review']['items']}
+        self.assertNotIn('dataset:649', cited)
+        self.assertIn('dataset:650', cited)
+        limits = report['targets'][0]['related_review']['issues']
+        self.assertTrue([message for message in limits if 'phủ định' in message], limits)
+
+    def test_a_chapter_heading_inside_a_quotation_does_not_move_the_articles_after_it(self):
+        """A heading quoted inside a provision belongs to that provision, not to the structure."""
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        path = Path(folder.name) / 'quoted-heading.docx'
+        path.write_bytes(deterministic_docx(
+            'Số: 700/2026/NĐ-CP', 'Chương I', 'QUY ĐỊNH CHUNG', 'Điều 1. Phạm vi',
+            '1. Trích dẫn nguyên văn như sau:', '“Quy định được dẫn lại', 'Chương II',
+            'Điều 50. Quy định dẫn lại”.', 'Điều 2. Giải thích', 'Chương II', 'TRÌNH TỰ',
+            'Điều 3. Trình tự'))
+        index = _section_index(parse_docx(path))
+        self.assertEqual(index.articles, {(1, None): ['1', '2'], (2, None): ['3']})
+        self.assertEqual(index.ambiguous, frozenset())
+        self.assertEqual(_section_articles(index, (1, None)), ['1', '2'])
+
+    def test_a_chapter_citation_outside_the_changed_article_is_not_reported(self):
+        """Chương V holds Điều 56 to 58, so a change in Điều 6 must not reach it."""
+        report = compare(self.client, amendment_fixture('RG-07'))
+        cited = {item['related_provision']['document_id'] for item in report['targets'][0]['related_review']['items']}
+        self.assertNotIn('dataset:646', cited)
+        self.assertNotIn('dataset:645', cited)
 
     def test_rg06_another_article_excluded_even_though_semantic_edge_exists(self):
         report = compare(self.client, amendment_fixture('RG-06'))
