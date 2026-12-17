@@ -42,6 +42,18 @@ def dot_number(value):
     return f'{value:,}'.replace(',', '.')
 
 
+
+def expect_analysis_reset(page):
+    """All selectors and displayed data must refer to the current input."""
+    expect(page.locator('[data-analysis-step="documents"]')).to_have_attribute(
+        'aria-current', 'step')
+    expect(page.locator('[data-analysis-step="diff"]')).to_be_disabled()
+    expect(page.locator('[data-analysis-step="conclusion"]')).to_be_disabled()
+    expect(page.locator('#download-json')).to_be_disabled()
+    for selector in ('#target-lookup', '#report-items', '#analysis-conclusion-content'):
+        expect(page.locator(selector)).to_be_empty()
+
+
 def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     path = page.get_by_role('region', name='Đồ thị quan hệ văn bản pháp luật')
     canvas = path.locator('.graph-overview-canvas')
@@ -143,7 +155,9 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
 
     page.get_by_role('button', name='1. Tài liệu', exact=True).click()
     amendment_152 = Path(__file__).resolve().parents[2] / 'data/legal-dataset-study/data/lightrag/152_2024_NĐ-CP-171896.docx'
+    expect(page.locator('#download-json')).to_be_enabled()
     page.locator('#s-file').set_input_files(amendment_152)
+    expect_analysis_reset(page)
     page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
     card_62 = page.locator('#target-lookup .result-card').filter(
         has=page.get_by_role('heading', name='62/2015/NĐ-CP', exact=True))
@@ -193,7 +207,23 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     assert any(item['reason'] == 'MISSING_V1' for item in analysis['unresolved_amendments'])
     assert all(t['source_bindings']['s']['content_sha256'] == analysis['amendment_document']['content_sha256']
                for t in analysis['targets'] if t['report'])
-    return dict(nodes=nodes, edges=edges, first_paint_ms=painted_ms,
+    with page.expect_download() as html_export:
+        page.get_by_role('button', name='Tải báo cáo HTML', exact=True).click()
+    assert html_export.value.suggested_filename.endswith('.html')
+    html = html_export.value.path().read_text(encoding='utf-8')
+    assert analysis['amendment_document']['content_sha256'] in html
+    assert '43/2014/NĐ-CP' in html and '44/2014/NĐ-CP' in html
+    # Remove S after a real exported result, then run from a clean state again.
+    page.locator('[data-analysis-step="documents"]').click()
+    page.locator('#s-list button').click()
+    expect(page.locator('#s-list button')).to_have_count(0)
+    expect_analysis_reset(page)
+    page.get_by_label('Chọn bộ dữ liệu mẫu').select_option('case_02')
+    page.get_by_role('button', name='Nạp file mẫu', exact=False).click()
+    page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
+    expect(page.locator('#report-items')).to_contain_text('Khoản 5 Điều 16', timeout=REQUEST_TIMEOUT_MS)
+    expect(page.locator('#download-json')).to_be_enabled()
+    return dict(reset_verified=True, nodes=nodes, edges=edges, first_paint_ms=painted_ms,
                 sample_s='case_02', verified_source='dataset:56666 · block:22',
                 multi_target_s='01_2017_NĐ-CP', retained_target='43/2014/NĐ-CP',
                 missing_v1_targets=['44/2014/NĐ-CP','47/2014/NĐ-CP'],

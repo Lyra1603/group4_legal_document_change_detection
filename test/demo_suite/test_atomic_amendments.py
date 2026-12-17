@@ -89,4 +89,47 @@ class AtomicAmendmentTests(unittest.TestCase):
         self.assertTrue(report['results'])
         self.assertTrue(all(result['text_diff'] is None for result in report['results']))
 
+    def test_implicit_new_article_list_preserves_quoted_payload(self):
+        report = self.compare(base_docx('Điều 12. Cũ', 'Nội dung cũ.'),
+            'Bổ sung các Điều 12a, 12b và 12đ như sau:',
+            '“Điều 12 a. Mới', '1. Nội dung a.', 'Điều 12b. Mới',
+            '1. Nội dung b.', 'Điều 12đ. Mới', '1. Nội dung đ.”')
+        results = report['results']
+        self.assertEqual(len(results), 3)
+        for row, label, payload in zip(results, ('12a', '12b', '12đ'), (
+                'Điều 12 a. Mới\n1. Nội dung a.', 'Điều 12b. Mới\n1. Nội dung b.', 'Điều 12đ. Mới\n1. Nội dung đ.')):
+            item = row['amendment']
+            self.assertEqual(item['target_locator'], f'Điều {label} (sau Điều 12)')
+            self.assertEqual((item['operation'], item['after_basis']), ('ADD', 'QUOTED'))
+            self.assertEqual(item['after_text'], payload)
+            self.assertTrue(any(e['document_id'] == 's' and e['quote'] == payload for e in item['evidence']))
+            self.assertTrue(any(e['document_id'] == 'v1' and 'Điều 12.' in e['quote'] for e in item['evidence']))
+            self.assertIsNone(item['before_text'])
+            self.assertEqual(item['target_unit_ids'], [])
+            self.assertTrue(item['needs_review'])
+            self.assertIsNotNone(row['text_diff'])
+
+    def test_implicit_article_failures_show_no_diff_or_payload(self):
+        for base, command, payload, code in [
+            (('Điều 11. Cũ', 'Cũ.'), 'Bổ sung Điều 12a như sau:', ('“Điều 12a. Mới.”',), 'ADD_ANCHOR_NOT_UNIQUE'),
+            (('Điều 12. Cũ', 'Cũ.', 'Điều 12. Trùng', 'Trùng.'), 'Bổ sung Điều 12a như sau:',
+             ('“Điều 12a. Mới.”',), 'ADD_ANCHOR_NOT_UNIQUE'),
+            (('Điều 12. Cũ', 'Cũ.', 'Điều 12a. Đã có'), 'Bổ sung Điều 12a như sau:',
+             ('“Điều 12a. Mới.”',), 'ADD_TARGET_EXISTS'),
+            (('Điều 12. Cũ', 'Cũ.'), 'Bổ sung các Điều 12a, 12b như sau:',
+             ('“Điều 12b. Mới', 'Điều 12a. Mới.”'), 'QUOTED_TARGET_MISMATCH'),
+            (('Điều 12. Cũ', 'Cũ.'), 'Bổ sung Điều 12a như sau:',
+             ('“Điều 12a. Mới', 'Điều 13. Ngoài phạm vi.”'), 'QUOTED_TARGET_MISMATCH'),
+            (('Điều 12. Cũ', 'Cũ.'), 'Bổ sung Điều 12a như sau:',
+             ('“Điều 12a. Chưa đóng',), 'UNSUPPORTED_INSTRUCTION'),
+        ]:
+            with self.subTest(code=code, base=base):
+                report = self.compare(base_docx(*base), command, *payload)
+                row, = report['results']
+                self.assertIsNone(row['text_diff'])
+                self.assertIsNone(row['amendment']['after_text'])
+                self.assertTrue(row['amendment']['needs_review'])
+                self.assertIn(code, {warning['code'] for warning in report['warnings']})
+
+
 if __name__=='__main__':unittest.main()

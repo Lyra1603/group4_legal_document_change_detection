@@ -168,6 +168,9 @@ jobs:
           node-version: "24"
       - if: steps.scope.outputs.run == 'true'
         run: python -m pip install -r requirements-demo.txt
+      - name: Verify standalone review brief
+        if: steps.scope.outputs.run == 'true'
+        run: node test/ci/review-brief.test.mjs
       - name: Rebuild the full DOCX corpus
         if: steps.scope.outputs.run == 'true'
         run: python -m backend.document_graph_cli --mode corpus --output-dir "$RUNNER_TEMP/corpus-check"

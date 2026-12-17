@@ -1,3 +1,5 @@
+import {downloadReviewBrief} from './review-brief.js';
+
 // Small same-origin demo UI. All document text is rendered as text nodes, never HTML.
 const $ = selector => document.querySelector(selector);
 const state = {v1: [], s: [], references: [], busy: false, config: null, report: null, lookup: null};
@@ -29,7 +31,8 @@ function setBusy(busy) {
   const lookupOnly = state.config?.target_lookup_enabled && !state.v1.length;
   $('#submit-button').disabled = busy || !state.config || !state.s.length || (!lookupOnly && !state.v1.length);
   $('#submit-button').textContent = lookupOnly ? 'Tìm văn bản gốc' : 'Bắt đầu đối chiếu';
-  document.querySelectorAll('#target-lookup [data-lookup-action]').forEach(el => {el.disabled = busy;});
+  document.querySelectorAll('[data-lookup-action]').forEach(el => {el.disabled = busy;});
+  $('#download-json').disabled = busy || !state.report;
   $('#processing').hidden = !busy;
   $('#compare-form').setAttribute('aria-busy', String(busy));
 }
@@ -66,7 +69,13 @@ for (const button of stepButtons) {
 }
 
 function clearReport() {
-  state.report = null; selectStep('documents');
+  state.report = null;
+  for (const id of ['report-meta', 'report-summary', 'report-issues', 'report-items']) {
+    document.getElementById(id).replaceChildren();
+  }
+  $('#download-json').disabled = true;
+  selectStep('documents');
+  window.dispatchEvent(new Event('pocs:clear-report'));
 }
 function size(bytes) {return `${(bytes / 1024).toFixed(1)} KB`;}
 function renderFiles() {
@@ -77,8 +86,10 @@ function renderFiles() {
       const remove = node('button', '×', 'remove'); remove.type = 'button';
       remove.setAttribute('aria-label',`Bỏ file ${file.name}`); remove.disabled = state.busy;
       remove.addEventListener('click', () => {
+        if (state.busy) return;
         state[role].splice(index,1);
-        if (role !== 'references') resetLookup();
+        invalidateInputs();
+        message();
         renderFiles();
       });
       row.append(remove); list.append(row);
@@ -110,9 +121,10 @@ function choose(role, files) {
   }
   try {
     validateFiles(next);
+    if (role === 'references' && next.references.length === state.references.length) return;
     state[role] = next[role];
-    if (role !== 'references') resetLookup();
-    message(state.report ? 'Đầu vào đã đổi; báo cáo bên dưới thuộc lượt trước.' : '');
+    invalidateInputs();
+    message();
     renderFiles();
   }
   catch (error) {message(error.message, true);}
@@ -311,6 +323,7 @@ function renderReport(report) {
   const items = $('#report-items'); items.replaceChildren();
   if (!results.length) addIssue(items,{message:'Chưa tạo được mục phân tích. Hãy xem lỗi/cảnh báo phía trên; kết quả này không có nghĩa là văn bản không thay đổi.'});
   results.forEach((result,index)=>items.append(renderItem(result,report.warnings || [],identities,index)));
+  $('#download-json').disabled = state.busy;
   selectStep('diff');
   $('#results').scrollIntoView({behavior:'smooth',block:'start'});
 }
@@ -357,9 +370,10 @@ async function runRequest(work) {
   } finally {clearTimeout(timer); setBusy(false);}
 }
 
-function resetLookup() {
+function invalidateInputs() {
   state.lookup = null;
-  selectStep('documents');
+  $('#analysis-conclusion-content').replaceChildren();
+  clearReport();
   const panel = $('#target-lookup');
   if (panel) {panel.replaceChildren(); panel.hidden = true;}
 }
@@ -377,7 +391,8 @@ function selectTargetAction(text, action) {
   const actionButton = node('button',text,'secondary');
   actionButton.type = 'button';
   actionButton.dataset.lookupAction = '';
-  actionButton.addEventListener('click',action);
+  actionButton.disabled = state.busy;
+  actionButton.addEventListener('click', () => {if (!state.busy) action();});
   return actionButton;
 }
 
@@ -521,12 +536,16 @@ function renderAnalysisSummary(panel, report) {
     summary.append(effects);
   }
   summary.append(selectTargetAction('Tải báo cáo cấp S (JSON)',()=>{
+    if (state.lookup !== report) return;
     const url = URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
     const link = node('a');
     link.href = url;
     link.download = 'bao-cao-s-' + report.analysis_id + '.json';
     link.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }));
+  summary.append(selectTargetAction('Tải báo cáo HTML',()=>{
+    if (state.lookup === report) downloadReviewBrief(report);
   }));
   panel.append(summary);
 }
@@ -712,6 +731,7 @@ async function compareTarget(target, candidate, file, signal) {
   } catch(error) {
     target.error = error.name === 'AbortError' ? 'Hết thời gian chờ ở đích này.' : error.message;
   } finally {
+    message();
     renderTargets();
   }
 }
@@ -722,7 +742,6 @@ async function findTargets(signal) {
   const endpoint = state.config.s_analysis_enabled ? '/api/demo/analyses' : '/api/demo/targets';
   state.lookup = await requestJson(endpoint,{method:'POST',body:data,signal});
   clearReport();
-  window.dispatchEvent(new Event('pocs:clear-report'));
   message();
   renderTargets();
   for (const target of state.lookup.targets) {
@@ -759,14 +778,15 @@ $('#load-sample').addEventListener('click',async()=>{
     const next = state.config.target_lookup_enabled ? {v1:[],s:files,references:[]}
       : {v1:[files[0]],s:[files[1]],references:[]};
     validateFiles(next);
-    resetLookup();
-    Object.assign(state,next); renderFiles();
+    Object.assign(state,next);
+    invalidateInputs();
+    renderFiles();
     message(state.config.target_lookup_enabled ? 'Đã nạp S mẫu. Bấm Tìm văn bản gốc để tiếp tục.'
       : 'Đã nạp V1 và S từ data/raw. Đây là tài liệu trong repo; chưa xác minh hiệu lực hiện tại.');
   } catch(error) {message(error.message,true);} finally {setBusy(false);}
 });
 $('#download-json').addEventListener('click',()=>{
-  if (!state.report) return;
+  if (state.busy || !state.report) return;
   const url = URL.createObjectURL(new Blob([JSON.stringify(state.report,null,2)],{type:'application/json;charset=utf-8'}));
   const anchor = node('a'); anchor.href = url; anchor.download = `pocs-${state.report.comparison_id}.json`;
   document.body.append(anchor); anchor.click(); anchor.remove();
@@ -787,7 +807,12 @@ try {
     const toggle = selectTargetAction('Tôi có sẵn V1',()=>{
       base.hidden = !base.hidden;
       toggle.textContent = base.hidden ? 'Tôi có sẵn V1' : 'Bỏ chọn V1 thủ công';
-      if (base.hidden) {state.v1 = []; resetLookup(); renderFiles();}
+      if (base.hidden && state.v1.length) {
+        state.v1 = [];
+        invalidateInputs();
+        message();
+        renderFiles();
+      }
     });
     grid.after(toggle);
     const panel = node('section');
