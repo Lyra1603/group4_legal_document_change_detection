@@ -1,11 +1,13 @@
 """Exercise S upload, V1 comparison and source-bound indirect review without a provider."""
 import csv
+from copy import deepcopy
 from hashlib import sha256
 from io import BytesIO
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from urllib.parse import quote
 from zipfile import ZipFile, ZipInfo
 
@@ -13,7 +15,7 @@ from fastapi.testclient import TestClient
 
 from backend.app.context.corpus_document_graph import build_corpus_graph
 from backend.app.context.document_graph import CATALOG_PATH, CORPUS_DIR
-from backend.app.context.related_provisions import _section_articles, _section_index
+from backend.app.context.related_provisions import _section_articles, _section_index, meaning_change
 from backend.app.document_processing.parser.legal_structure_parser import parse_docx
 from backend.civil_semantic_cli import run
 from backend.shared_demo import ROOT, create_app
@@ -197,6 +199,18 @@ class IndirectReviewTests(unittest.TestCase):
         self.assertIn('chưa chỉ tới điều khoản', item['reason'])
         self.assertEqual(item['dependency']['article'], '14')
 
+    def test_supported_meaning_change_prioritizes_section_citation_but_keeps_review(self):
+        signal = {'change_ids': ['change-14'], 'field_groups': ['PROCEDURE_AUTHORITY']}
+        with patch('backend.app.context.related_provisions.meaning_change', return_value=signal):
+            report = self.amend_article_14()
+        item = next(row for row in report['targets'][0]['related_review']['items']
+                    if row['related_provision']['document_id'] == 'dataset:645')
+        self.assertEqual(item['meaning_change'], signal)
+        self.assertEqual(item['impact_basis'], 'CITATION_SECTION_MEANING_CHANGED')
+        self.assertEqual(item['impact_status'], 'POTENTIALLY_AFFECTED')
+        self.assertEqual(item['review_status'], 'NEEDS_REVIEW')
+        self.assertEqual(item['limits'], ['CITATION_SECTION_SCOPE'])
+
     def test_a_citation_naming_two_chapters_resolves_both_not_only_the_last(self):
         """Chương II và Chương IV must reach a change in Chương II, not only in Chương IV."""
         report = self.amend_article_14()
@@ -313,3 +327,34 @@ class IndirectReviewTests(unittest.TestCase):
         self.assertEqual(review['items'], [])
         self.assertEqual(review['state'], 'PARTIAL')
         self.assertTrue(any('khớp số hiệu và bản chụp' in issue for issue in review['issues']))
+
+
+class MeaningEvidenceTests(unittest.TestCase):
+    def test_requires_quoted_and_bound_text_from_both_documents(self):
+        sources = [
+            dict(document_id='v1', source_refs=['block:10'], quote='trong 30 ngày'),
+            dict(document_id='s', source_refs=['block:4'], quote='trong 15 ngày'),
+        ]
+        result = {
+            'amendment': dict(after_basis='QUOTED', before_text='Nộp trong 30 ngày.',
+                              after_text='Nộp trong 15 ngày.', evidence=sources),
+            'text_diff': {'changes': [dict(old_start=10, old_end=12, new_start=10, new_end=12)]},
+            'semantic_diff': {'changes': [
+                dict(change_id='c1', is_meaningful_change=True,
+                     aspects=[dict(field_group='TIME_QUANTITY', evidence=deepcopy(sources))]),
+            ]},
+        }
+        self.assertEqual(meaning_change(result), {'change_ids': ['c1'], 'field_groups': ['TIME_QUANTITY']})
+        for mutation in ('source_ref', 'derived', 'missing_side', 'outside_diff'):
+            with self.subTest(mutation=mutation):
+                candidate = deepcopy(result)
+                evidence = candidate['semantic_diff']['changes'][0]['aspects'][0]['evidence']
+                if mutation == 'source_ref':
+                    evidence[1]['source_refs'] = ['block:999']
+                elif mutation == 'derived':
+                    candidate['amendment']['after_basis'] = 'DERIVED'
+                elif mutation == 'missing_side':
+                    evidence.pop()
+                else:
+                    candidate['text_diff']['changes'] = [dict(old_start=0, old_end=1, new_start=0, new_end=1)]
+                self.assertIsNone(meaning_change(candidate))
