@@ -100,6 +100,19 @@ def validate_report(report: ComparisonReport):
             validate_text_diff(known_sides, result['text_diff'])
         semantic = result['semantic_diff']
         changes = semantic['changes'] if semantic else []
+        coverage = semantic.get('coverage') if semantic else None
+        if coverage is not None:
+            diff = result['text_diff']
+            expected = set(range(len(diff['changes']))) if diff is not None else set()
+            points = coverage['points']
+            mapped = {index for point in points for index in point['text_diff_indices']}
+            missing = coverage['unexplained_indices']
+            if (diff is None or [p['point_index'] for p in points] != list(range(len(points)))
+                    or any(not p['text_diff_indices'] for p in points)
+                    or not mapped <= expected or missing != sorted(expected - mapped)
+                    or (missing and (not semantic['needs_review']
+                                      or (points and any(c['is_meaningful_change'] is False for c in changes))))):
+                raise ValueError('Invalid semantic coverage')
         change_ids = [c['change_id'] for c in changes]
         if len(change_ids) != len(set(change_ids)):
             raise ValueError('Duplicate change_id')
