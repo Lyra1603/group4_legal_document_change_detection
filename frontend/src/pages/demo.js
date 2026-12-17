@@ -345,6 +345,15 @@ function renderAnalysisSummary(panel, report) {
     node('p',report.coverage.indirect_analysis === 'NOT_RUN'
       ? 'Tác động gián tiếp: chưa phân tích.'
       : 'Tác động gián tiếp: đã rà trong phạm vi cạnh và điều khoản có căn cứ.','review-reason'));
+  if (report.scope_check) {
+    const scope = node('details');
+    scope.append(node('summary','Phạm vi dân sự'), node('p',report.scope_check.reason));
+    for (const entry of [...report.scope_check.targets, ...report.scope_check.unresolved]) {
+      scope.append(node('p',entry.reason), node('p',entry.instruction_refs.join(', '),'source'));
+      if (entry.instruction_quote) scope.append(node('blockquote',entry.instruction_quote));
+    }
+    summary.append(scope);
+  }
   for (const warning of report.warnings.filter(item => item.code === 'INDIRECT_ANALYSIS_SCOPE')) {
     summary.append(node('p',warning.message,'review-reason'));
   }

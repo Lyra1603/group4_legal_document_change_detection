@@ -10,13 +10,14 @@ from fastapi import File, Form, HTTPException, Response, UploadFile
 
 from .app.context.indirect_impact import analyze_indirect
 from .app.document_processing.effect_extractor import extract_effect_info
-from .app.document_processing.target_lookup import discover_targets, file_digest
+from .app.document_processing.target_lookup import base_document_numbers, discover_targets, file_digest
 from .app.pipeline import PipelineInputError, run_comparison
 from .app.s_analysis import Analysis, AnalysisStore, snapshot_id, source_binding
+from .app.s_scope import check_scope, civil_metadata
 from .main import DEADLINE_SECONDS, MAX_REFERENCE_FILES, _comparison_lock, _save_upload
 
 
-def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_graph=None, decorate_lookup=None):
+def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_graph=None, decorate_lookup=None, *, scope_root=None):
     store = AnalysisStore()
 
     @app.post('/api/demo/analyses')
@@ -29,8 +30,11 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
             if decorate_lookup is not None:
                 lookup = decorate_lookup(lookup)
             binding = source_binding(parsed.document, file_digest(parsed.document.path))
+            _, numbers = base_document_numbers(parsed.tree['source_blocks'])
+            root = scope_root if scope_root is not None else Path(__file__).resolve().parents[1]
+            scope = check_scope(numbers[0] if len(numbers) == 1 else None, lookup, entries, civil_metadata(root))
             return store.add(Analysis(binding, snapshot_id(entries), len(entries), lookup,
-                                      extract_effect_info(parsed)))
+                                      extract_effect_info(parsed), scope_check=scope))
 
         return inspect_upload(doc_s, 's', 'AMENDMENT', inspect)
 
