@@ -1,0 +1,1131 @@
+{
+  "catalog_sha256": "d66f3042d779b4907035ad0cf04f171b5ac2c6618df21b1510f59fd9f5e8bcee",
+  "global_summary": {
+    "corpus_docx": 3694,
+    "input_docx": 3689,
+    "read_docx": 3689,
+    "nodes": 5544,
+    "node_status": {
+      "AVAILABLE": 3689,
+      "MISSING_FULL_TEXT": 1855
+    },
+    "isolated_nodes": 511,
+    "edges": 15492,
+    "ambiguous_catalog_numbers": 562,
+    "edges_by_type": {
+      "AMENDS": 288,
+      "SUPPLEMENTS": 294,
+      "REPEALS": 249,
+      "CITES": 6398,
+      "BASIS": 8263
+    },
+    "review_by_reason": {
+      "TARGET_OUTSIDE_CATALOG": 8145,
+      "RELATION_OR_TARGET_UNRESOLVED": 17005,
+      "UNCLOSED_QUOTATION": 145,
+      "COMPOUND_ACTION": 1682,
+      "COLLECTIVE_AMENDMENT_HEADING": 377,
+      "AMBIGUOUS_DOCUMENT_NUMBER": 653,
+      "TARGET_WITHOUT_READABLE_DOCX": 159
+    },
+    "file_issues_by_reason": {
+      "NO_SUCCESS_RECORD": 5,
+      "UNNORMALIZED_DOCUMENT_NUMBER": 25
+    },
+    "parser_warnings_by_code": {
+      "STRAIGHT_QUOTE": 1038,
+      "NO_ARTICLES": 618,
+      "TABLE_NOT_PARSED": 842,
+      "DUPLICATE_ARTICLE": 481,
+      "ORPHAN_LABEL": 12377,
+      "DUPLICATE_CLAUSE": 1799,
+      "DUPLICATE_POINT": 316,
+      "INFERRED_QUOTATION": 70,
+      "UNCLOSED_QUOTATION": 53
+    }
+  },
+  "target_status_by_relation": {
+    "AMENDS": {
+      "AVAILABLE": 201,
+      "MISSING_FULL_TEXT": 87
+    },
+    "SUPPLEMENTS": {
+      "AVAILABLE": 198,
+      "MISSING_FULL_TEXT": 96
+    },
+    "REPEALS": {
+      "AVAILABLE": 153,
+      "MISSING_FULL_TEXT": 96
+    },
+    "CITES": {
+      "MISSING_FULL_TEXT": 2872,
+      "AVAILABLE": 3526
+    },
+    "BASIS": {
+      "MISSING_FULL_TEXT": 5153,
+      "AVAILABLE": 3110
+    }
+  },
+  "integrity": {
+    "docx_read": 3689,
+    "nodes": 5544,
+    "edges": 15492,
+    "quotes": 16054,
+    "removed_docx": 0,
+    "file_issues": {
+      "NO_SUCCESS_RECORD": 5,
+      "UNNORMALIZED_DOCUMENT_NUMBER": 25
+    }
+  },
+  "documents": {
+    "dataset:119683": {
+      "number": "01/2017/NĐ-CP",
+      "path": "data/legal-dataset-study/data/lightrag/01_2017_NĐ-CP-119683.docx",
+      "version_sha256": "ff6d1cff64c67b260ce504a084a592fe7ce0824967b17bb4aed6568b2a36ebb0",
+      "title": "Nghị định số 01/2017/NĐ-CP Sửa đổi, bổ sung một số nghị định quy định chi tiết thi hành Luật đất đai",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:12113": {
+      "number": "04/2009/TT-BKHCN",
+      "path": "data/legal-dataset-study/data/lightrag/04_2009_TT-BKHCN-12113.docx",
+      "version_sha256": "dfc017fb9d18ae2001ceea55296170eef7ac22c3a1cd213dc151d6ee3ec620ae",
+      "title": "Thông tư số 04/2009/TT-BKHCN Sửa đổi, bổ sung Thông tư số 01/2008/TT-BKHCN ngày 25/02/2008 hướng dẫn việc cấp, thu hồi Thẻ giám định viên sở hữu công nghiệp và Giấy chứng nhận tổ chức đủ điều kiện hoạt động giám định sở hữu công nghiệp",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:124613": {
+      "number": "98/2017/NĐ-CP",
+      "path": null,
+      "version_sha256": null,
+      "title": "Nghị định số 98/2017/NĐ-CP Quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Công Thương",
+      "full_text_status": "MISSING_FULL_TEXT"
+    },
+    "dataset:134869": {
+      "number": "02/2019/TT-BCT",
+      "path": "data/legal-dataset-study/data/lightrag/02_2019_TT-BCT-134869.docx",
+      "version_sha256": "cd4b88bfadcea8340200cf11cb7307fd81dc5050d4c2c83864235458fe04de8f",
+      "title": "Thông tư số 02/2019/TT-BCT quy định thực hiện phát triển dự án điện gió và Hợp đồng mua bán điện mẫu cho các dự án điện gió",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:14011": {
+      "number": "01/2007/TT-BKHCN",
+      "path": "data/legal-dataset-study/data/lightrag/01_2007_TT-BKHCN-14011.docx",
+      "version_sha256": "9f84e34f7fa8e863a204b0c126603a18573a581658d6c5f83c25e1676df76e38",
+      "title": "Thông tư số 01/2007/TT-BKHCN Hướng dẫn thi hành Nghị định số 103/2006/NĐ-CP ngày 22/09/2006 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Sở hữu trí tuệ về sở hữu công nghiệp",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:141415": {
+      "number": "01/2020/TT-BTP",
+      "path": "data/legal-dataset-study/data/lightrag/01_2020_TT-BTP-141415.docx",
+      "version_sha256": "4f3feeab719f26647d23d298f6f39966f46a1b5ce3d62f6f07260a092d29ee6d",
+      "title": "Thông tư số 01/2020/TT-BTP Quy định chi tiết và hướng dẫn thi hành một số điều của Nghị định số 23/2015/NĐ-CP ngày 16 tháng 02 năm 2015 của Chính phủ về cấp bản sao từ sổ gốc, chứng thực bản sao từ bản chính, chứng thực chữ ký và chứng thực hợp đồng, giao dịch",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:15220": {
+      "number": "105/2006/NĐ-CP",
+      "path": "data/legal-dataset-study/data/lightrag/105_2006_NĐ-CP-15220.docx",
+      "version_sha256": "010fbd73fcf6db5fc3d909c254c80ef87e4690427dbd5a5e2ef079ae1ec68cb9",
+      "title": "Nghị định số 105/2006/NĐ-CP Quy định chi tiết và hướng dẫn thi hành một số điều của Luật Sở hữu trí tuệ về bảo vệ quyền sở hữu trí tuệ và quản lý nhà nước về sở hữu trí tuệ",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:15221": {
+      "number": "103/2006/NĐ-CP",
+      "path": "data/legal-dataset-study/data/lightrag/103_2006_NĐ-CP-15221.docx",
+      "version_sha256": "5a31eb12a81a6c283a6f7e389e0df9d46c1e1f9cdb2bd8e499a2e050f14294b0",
+      "title": "Nghị định số 103/2006/NĐ-CP Quy định chi tiết và hướng dẫn thi hành một số điều của Luật Sở hữu trí tuệ về sở hữu công nghiệp",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:160066": {
+      "number": "01/2023/TT-BCT",
+      "path": "data/legal-dataset-study/data/lightrag/01_2023_TT-BCT-160066.docx",
+      "version_sha256": "2d79dc1093f4b961c294dc9c8d7918e429dd37db80112d6f7df277419dd06187",
+      "title": "Thông tư số 01/2023/TT-BCT bãi bỏ một số quy định tại Thông tư số 02/2019/TT-BCT ngày 15 tháng 01 năm 2019 của Bộ trưởng Bộ Công Thương quy định thực hiện phát triển dự án điện gió và Hợp đồng mua bán điện mẫu cho các dự án điện gió và Thông tư số 18/2020/TT-BCT ngày 17 tháng 7 năm 2020 của Bộ trưởng Bộ Công Thương quy định về phát triển dự án và hợp đồng mua bán điện mẫu áp dụng cho các dự án điện mặt trời.",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:160068": {
+      "number": "18/2020/TT-BCT",
+      "path": "data/legal-dataset-study/data/lightrag/18_2020_TT-BCT-160068.docx",
+      "version_sha256": "39fe5ebf39ec402037dae8e7bcaeed40896122f50db4176632b4fa4514336c83",
+      "title": "Thông tư số 18/2020/TT-BCT quy định về phát triển dự án và hợp đồng mua bán điện mẫu áp dụng cho các dự án điện mặt trời",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:170641": {
+      "number": "06/2024/TT-BKHCN",
+      "path": "data/legal-dataset-study/data/lightrag/06_2024_TT-BKHCN-170641.docx",
+      "version_sha256": "9c28ee35a37539e6d0e4235d80228b31da359ed4b230b59cee9fe462dfe6f547",
+      "title": "Thông tư số 06/2024/TT-BKHCN Sửa đổi, bổ sung một số điều của Thông tư số 11/2015/TT-BKHCN ngày 26 tháng 6 năm 2015 của Bộ trưởng Bộ Khoa học và Công nghệ quy định chi tiết và hướng dẫn thi hành một số điều của Nghị định số 99/2013/NĐ-CP ngày 29 tháng 8 năm 2013 của Chính phủ quy định xử phạt vi phạm hành chính trong lĩnh vực sở hữu công nghiệp.",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:23692": {
+      "number": "17/2009/TT-BTNMT",
+      "path": "data/legal-dataset-study/data/lightrag/17_2009_TT-BTNMT-23692.docx",
+      "version_sha256": "c182f530777a105566780372cb5f47cdeef883b39a401f04239b71ced0d5e979",
+      "title": "Thông tư số 17/2009/TT-BTNMT Quy định về Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:23722": {
+      "number": "88/2009/NĐ-CP",
+      "path": "data/legal-dataset-study/data/lightrag/88_2009_NĐ-CP-23722.docx",
+      "version_sha256": "c697a0fb13948fd580884d3e78cb4b2198e86cd1ce6270d7141d7ce95895f0c2",
+      "title": "Nghị định số 88/2009/NĐ-CP Về cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:24409": {
+      "number": "01/2008/TT-BKHCN",
+      "path": "data/legal-dataset-study/data/lightrag/01_2008_TT-BKHCN-24409.docx",
+      "version_sha256": "e26e634dcb44ae0d1fa5a1f73dc2cffd98d33c714b4441e7de6655974b064504",
+      "title": "Thông tư số 01/2008/TT-BKHCN Hướng dẫn việc cấp, thu hồi Thẻ giám định viên sở hữu công nghiệp và Giấy chứng nhận tổ chức đủ điều kiện hoạt động giám định sở hữu công nghiệp",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:26170": {
+      "number": "05/2011/TT-BTP",
+      "path": "data/legal-dataset-study/data/lightrag/05_2011_TT-BTP-26170.docx",
+      "version_sha256": "619845a9b40c7517fde1ca84b41629b405f35dbbb90e745c43f44363b9413d4c",
+      "title": "Thông tư số 05/2011/TT-BTP Hướng dẫn một số vấn đề về đăng ký, cung cấp thông tin về giao dịch bảo đảm, hợp đồng, thông báo việc kê biên tài sản thi hành án theo phương thức trực tiếp, bưu điện, fax, thư điện tử tại Trung tâm Đăng ký giao dịch, tài sản của Cục Đăng ký quốc gia giao dịch bảo đảm thuộc Bộ Tư pháp",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:36138": {
+      "number": "43/2014/NĐ-CP",
+      "path": "data/legal-dataset-study/data/lightrag/43_2014_NĐ-CP-36138.docx",
+      "version_sha256": "7e7d13277501d4acc3497e4241c3be81f928e04505aa280cb3786d18719714ed",
+      "title": "Nghị định số 43/2014/NĐ-CP Quy định chi tiết thi hành một số điều của Luật Đất đai",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:40172": {
+      "number": "01/2010/QĐ-UBND",
+      "path": "data/legal-dataset-study/data/lightrag/01_2010_QĐ-UBND-40172.docx",
+      "version_sha256": "835e13d5b5521afb411e05138cd74b701eb3e4d4d4ee4c4d610a252fa8e303a7",
+      "title": "Quyết định số 01/2010/QĐ-UBND Quy định mức thu, quản lý và sử dụng phí thẩm định cấp quyền sử dụng đất trong Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất trên địa bàn tỉnh Tiền Giang",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:41624": {
+      "number": "105/2006/NĐ-CP",
+      "path": "data/legal-dataset-study/data/lightrag/105_2006_NĐ-CP-41624.docx",
+      "version_sha256": "eb8859bc567188ff58f16344780413599b3783594b7cf01f400d8ed1982f2e2a",
+      "title": "Quyết định số 105/2006/NĐ-CP Quy định chi tiết và hướng dẫn thi hành một số điều của Luật Sở hữu trí tuệ về bảo vệ quyền sở hữu trí tuệ và quản lý nhà nước về sở hữu trí tuệ",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:52553": {
+      "number": "23/2015/NĐ-CP",
+      "path": "data/legal-dataset-study/data/lightrag/23_2015_NĐ-CP-52553.docx",
+      "version_sha256": "c88411e419f295f0cee786df89186d5607ab612cd7e3102a433821035984d6a8",
+      "title": "Nghị định số 23/2015/NĐ-CP Về cấp bản sao từ sổ gốc, chứng thực bản sao từ bản chính, chứng thực chữ ký và chứng thực hợp đồng, giao dịch",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:56666": {
+      "number": "08/2014/TT-BTP",
+      "path": "data/legal-dataset-study/data/lightrag/08_2014_TT-BTP-56666.docx",
+      "version_sha256": "58d648c7707303a7ba3aad549e53fe1f7cc8ae450e098705a4f21e41515891d4",
+      "title": "Thông tư số 08/2014/TT-BTP Sửa đổi, bổ sung một số điều của Thông tư số 05/2011/TT-BTP ngày 16 tháng 02 năm 2011 của Bộ Tư pháp hướng dẫn một số vấn đề về đăng ký, cung cấp thông tin về giao dịch bảo đảm, hợp đồng, thông báo việc kê biên tài sản thi hành án theo phương thức trực tiếp, bưu điện, fax, thư điện tử tại trung tâm đăng ký giao dịch, tài sản của cục đăng ký quốc gia giao dịch bảo đảm thuộc bộ tư pháp và Thông tư số 22/2010/TT-BTP ngày 06 tháng 12 năm 2010 của Bộ Tư pháp hướng dẫn về đăng ký, cung cấp thông tin trực tuyến giao dịch bảo đảm, hợp đồng, thông báo việc kê biên tài sản thi hành án",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:63192": {
+      "number": "01/2008/QĐ-UBND",
+      "path": "data/legal-dataset-study/data/lightrag/01_2008_QĐ-UBND-63192.docx",
+      "version_sha256": "349943b9d29b8b69830502fd5f949fd78b6a95aa525f4d3c59cfe6c6cdff21c0",
+      "title": "Quyết định số 01/2008/QĐ-UBND Ban hành Quy chế quản lý nhà nước về hoạt động sở hữu công nghiệp trên địa bàn tỉnh Yên Bái",
+      "full_text_status": "AVAILABLE"
+    },
+    "dataset:7371": {
+      "number": "01/1998/TT-UBCK",
+      "path": "data/legal-dataset-study/data/lightrag/01_1998_TT-UBCK-7371.docx",
+      "version_sha256": "adb33fb232e31f284e048384485a4dbc6f18f361b8fa6fd4a8b0482d47e66230",
+      "title": "Thông tư số 01/1998/TT-UBCK hướng dẫn Nghị định số 48/1998/NĐ-CP ngày 11/7/1998 về phát hành cổ phiếu, trái phiếu ra công chứng",
+      "full_text_status": "AVAILABLE"
+    },
+    "number:48/1998/NĐ-CP": {
+      "number": "48/1998/NĐ-CP",
+      "path": null,
+      "version_sha256": null,
+      "title": null,
+      "full_text_status": "MISSING_FULL_TEXT"
+    }
+  },
+  "cases": [
+    {
+      "id": "RV-01",
+      "relation_under_test": "AMENDS",
+      "source_id": "dataset:56666",
+      "evidence": [
+        {
+          "source_ref": "block:22",
+          "start": 0,
+          "end": 34,
+          "quote": "1. Sửa đổi khoản 2 Điều 2 như sau:"
+        },
+        {
+          "source_ref": "block:21",
+          "start": 0,
+          "end": 394,
+          "quote": "Điều 1. Sửa đổi, bổ sung một số điều của Thông tư số 05/2011/TT-BTP ngày 16 tháng 02 năm 2011 của Bộ Tư pháp hướng dẫn một số vấn đề về đăng ký, cung cấp thông tin về giao dịch bảo đảm, hợp đồng, thông báo việc kê biên tài sản thi hành án theo phương thức trực tiếp, bưu điện, fax, thư điện tử tại Trung tâm Đăng ký giao dịch, tài sản của Cục Đăng ký quốc gia giao dịch bảo đảm thuộc Bộ Tư pháp"
+        }
+      ],
+      "rationale": "Sửa đổi khoản 2 Điều 2. Tiêu đề Điều 1 chỉ rõ văn bản đích.",
+      "expected": {
+        "edges": [
+          {
+            "relation": "AMENDS",
+            "target_id": "dataset:26170",
+            "scope": [
+              "khoản 2",
+              "Điều 2"
+            ],
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "SCOPED_BY_HEADING",
+            "evidence_refs": [
+              "block:22",
+              "block:21"
+            ]
+          }
+        ],
+        "review": []
+      },
+      "baseline_observed": {
+        "edges": [
+          {
+            "relation": "AMENDS",
+            "target_id": "dataset:26170",
+            "scope": [
+              "khoản 2",
+              "Điều 2"
+            ],
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "SCOPED_BY_HEADING",
+            "evidence_refs": [
+              "block:22",
+              "block:21"
+            ]
+          }
+        ],
+        "review": [],
+        "result": "MATCH"
+      }
+    },
+    {
+      "id": "RV-02",
+      "relation_under_test": "SUPPLEMENTS",
+      "source_id": "dataset:119683",
+      "evidence": [
+        {
+          "source_ref": "block:72",
+          "start": 0,
+          "end": 27,
+          "quote": "9. Bổ sung Điều 7a như sau:"
+        },
+        {
+          "source_ref": "block:11",
+          "start": 0,
+          "end": 147,
+          "quote": "Điều 2.Sửa đổi, bổ sung một số điều của Nghị định số 43/2014/NĐ-CP ngày 15 tháng 5 năm 2014 quy định chi tiết thi hành một số điều của Luật đất đai"
+        }
+      ],
+      "rationale": "Bổ sung Điều 7a vào văn bản nêu ở tiêu đề Điều 2.",
+      "expected": {
+        "edges": [
+          {
+            "relation": "SUPPLEMENTS",
+            "target_id": "dataset:36138",
+            "scope": [
+              "Điều 7a"
+            ],
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "SCOPED_BY_HEADING",
+            "evidence_refs": [
+              "block:72",
+              "block:11"
+            ]
+          }
+        ],
+        "review": []
+      },
+      "baseline_observed": {
+        "edges": [
+          {
+            "relation": "SUPPLEMENTS",
+            "target_id": "dataset:36138",
+            "scope": [
+              "Điều 7a"
+            ],
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "SCOPED_BY_HEADING",
+            "evidence_refs": [
+              "block:72",
+              "block:11"
+            ]
+          }
+        ],
+        "review": [],
+        "result": "MATCH"
+      }
+    },
+    {
+      "id": "RV-03",
+      "relation_under_test": "REPEALS",
+      "source_id": "dataset:160066",
+      "evidence": [
+        {
+          "source_ref": "block:25",
+          "start": 0,
+          "end": 33,
+          "quote": "4. Bãi bỏ điểm c khoản 1 Điều 17."
+        },
+        {
+          "source_ref": "block:21",
+          "start": 0,
+          "end": 213,
+          "quote": "Điều 1. Bãi bỏ một số quy định tại Thông tư số 02/2019/TT-BCT ngày 15 tháng 01 năm 2019 của Bộ trưởng Bộ Công Thương quy định thực hiện phát triển dự án điện gió và Hợp đồng mua bán điện mẫu cho các dự án điện gió"
+        }
+      ],
+      "rationale": "Bãi bỏ đúng điểm c khoản 1 Điều 17 của văn bản nêu ở tiêu đề Điều 1.",
+      "expected": {
+        "edges": [
+          {
+            "relation": "REPEALS",
+            "target_id": "dataset:134869",
+            "scope": [
+              "điểm c",
+              "khoản 1",
+              "Điều 17"
+            ],
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "SCOPED_BY_HEADING",
+            "evidence_refs": [
+              "block:25",
+              "block:21"
+            ]
+          }
+        ],
+        "review": []
+      },
+      "baseline_observed": {
+        "edges": [
+          {
+            "relation": "REPEALS",
+            "target_id": "dataset:134869",
+            "scope": [
+              "điểm c",
+              "khoản 1",
+              "Điều 17"
+            ],
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "SCOPED_BY_HEADING",
+            "evidence_refs": [
+              "block:25",
+              "block:21"
+            ]
+          }
+        ],
+        "review": [],
+        "result": "MATCH"
+      }
+    },
+    {
+      "id": "RV-04",
+      "relation_under_test": "CITES",
+      "source_id": "dataset:141415",
+      "evidence": [
+        {
+          "source_ref": "block:100",
+          "start": 0,
+          "end": 196,
+          "quote": "3. Thủ tục chứng thực việc sửa đổi, bổ sung, hủy bỏ hợp đồng, giao dịch được thực hiện theo quy định tại các khoản 2, 3, 4 và khoản 5 Điều 36 Nghị định số 23/2015/NĐ-CP và các khoản 1, 2 Điều này."
+        }
+      ],
+      "rationale": "Dẫn chiếu thủ tục chứng thực đến các khoản 2–5 Điều 36. Cụm “sửa đổi, bổ sung, hủy bỏ” chỉ hành vi đối với hợp đồng, giao dịch. Các khoản 1, 2 Điều này là dẫn chiếu nội bộ.",
+      "expected": {
+        "edges": [
+          {
+            "relation": "CITES",
+            "target_id": "dataset:52553",
+            "scope": [
+              "khoản 2, 3, 4",
+              "khoản 5",
+              "Điều 36"
+            ],
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "EXPLICIT_TEXT",
+            "evidence_refs": [
+              "block:100"
+            ]
+          }
+        ],
+        "review": []
+      },
+      "baseline_observed": {
+        "edges": [
+          {
+            "relation": "CITES",
+            "target_id": "dataset:52553",
+            "scope": [
+              "khoản 2, 3, 4",
+              "khoản 5",
+              "Điều 36"
+            ],
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "EXPLICIT_TEXT",
+            "evidence_refs": [
+              "block:100"
+            ]
+          }
+        ],
+        "review": [],
+        "result": "MATCH"
+      }
+    },
+    {
+      "id": "RV-05",
+      "relation_under_test": "BASIS",
+      "source_id": "dataset:63192",
+      "evidence": [
+        {
+          "source_ref": "block:8",
+          "start": 0,
+          "end": 140,
+          "quote": "Căn cứ Nghị định số 103/2006/NĐ-CP ngày 22/9/2006 của Chính phủ quy định chi tiết một số điều của Luật Sở hữu trí tuệ về sở hữu công nghiệp;"
+        }
+      ],
+      "rationale": "Nêu Nghị định 103/2006/NĐ-CP làm căn cứ. Cụm về Luật Sở hữu trí tuệ nằm trong phần mô tả nghị định.",
+      "expected": {
+        "edges": [
+          {
+            "relation": "BASIS",
+            "target_id": "dataset:15221",
+            "scope": null,
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "EXPLICIT_TEXT",
+            "evidence_refs": [
+              "block:8"
+            ]
+          }
+        ],
+        "review": []
+      },
+      "baseline_observed": {
+        "edges": [
+          {
+            "relation": "BASIS",
+            "target_id": "dataset:15221",
+            "scope": null,
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "EXPLICIT_TEXT",
+            "evidence_refs": [
+              "block:8"
+            ]
+          }
+        ],
+        "review": [],
+        "result": "MATCH"
+      }
+    },
+    {
+      "id": "RV-06",
+      "relation_under_test": "CITES",
+      "source_id": "dataset:24409",
+      "evidence": [
+        {
+          "source_ref": "block:7",
+          "start": 0,
+          "end": 139,
+          "quote": "Lĩnh vực giám định sở hữu công nghiệp quy định tại Điểm b khoản 2 Điều 39 của Nghị định số 105/2006/NĐ-CP bao gồm các chuyên ngành sau đây:"
+        }
+      ],
+      "rationale": "Dẫn chiếu trực tiếp Điểm b khoản 2 Điều 39 Nghị định 105/2006/NĐ-CP. Mục lục có hai ID cùng số hiệu, giữ ứng viên để đối chiếu định danh.",
+      "expected": {
+        "edges": [],
+        "review": [
+          {
+            "reason": "AMBIGUOUS_DOCUMENT_NUMBER",
+            "relation": "CITES",
+            "mentioned_numbers": [
+              "105/2006/NĐ-CP"
+            ],
+            "candidate_dataset_ids": [
+              "15220",
+              "41624"
+            ]
+          }
+        ]
+      },
+      "baseline_observed": {
+        "edges": [],
+        "review": [
+          {
+            "reason": "AMBIGUOUS_DOCUMENT_NUMBER",
+            "relation": "CITES",
+            "mentioned_numbers": [
+              "105/2006/NĐ-CP"
+            ],
+            "candidate_dataset_ids": [
+              "15220",
+              "41624"
+            ]
+          }
+        ],
+        "result": "MATCH"
+      }
+    },
+    {
+      "id": "RV-07",
+      "relation_under_test": "CITES",
+      "source_id": "dataset:7371",
+      "evidence": [
+        {
+          "source_ref": "block:35",
+          "start": 0,
+          "end": 222,
+          "quote": "1.Điều kiện phát hành cổ phiếu theo quy định tại Điều 6 Nghị định số48/1998/NĐ-CP ngày 11/7/1998 của Chính phủ về chứng khoán và thị trường chứngkhoán đối với tổ chức phát hành phát hành cổ phiếu lần đầu ra công chúng gồm:"
+        }
+      ],
+      "rationale": "Nguyên văn đủ căn cứ cho dẫn chiếu Điều 6. Văn bản đích nằm ngoài danh mục, giữ cạnh với đúng trạng thái thiếu toàn văn.",
+      "expected": {
+        "edges": [
+          {
+            "relation": "CITES",
+            "target_id": "number:48/1998/NĐ-CP",
+            "scope": [
+              "Điều 6"
+            ],
+            "target_full_text_status": "MISSING_FULL_TEXT",
+            "target_resolution": "OUTSIDE_CATALOG",
+            "basis": "EXPLICIT_TEXT",
+            "evidence_refs": [
+              "block:35"
+            ]
+          }
+        ],
+        "review": [
+          {
+            "reason": "TARGET_OUTSIDE_CATALOG",
+            "relation": "CITES",
+            "mentioned_numbers": [
+              "48/1998/NĐ-CP"
+            ],
+            "candidate_dataset_ids": []
+          }
+        ]
+      },
+      "baseline_observed": {
+        "edges": [
+          {
+            "relation": "CITES",
+            "target_id": "number:48/1998/NĐ-CP",
+            "scope": [
+              "Điều 6"
+            ],
+            "target_full_text_status": "MISSING_FULL_TEXT",
+            "target_resolution": "OUTSIDE_CATALOG",
+            "basis": "EXPLICIT_TEXT",
+            "evidence_refs": [
+              "block:35"
+            ]
+          }
+        ],
+        "review": [
+          {
+            "reason": "TARGET_OUTSIDE_CATALOG",
+            "relation": "CITES",
+            "mentioned_numbers": [
+              "48/1998/NĐ-CP"
+            ],
+            "candidate_dataset_ids": []
+          }
+        ],
+        "result": "MATCH"
+      }
+    },
+    {
+      "id": "RV-08",
+      "relation_under_test": "BASIS",
+      "source_id": "dataset:134869",
+      "evidence": [
+        {
+          "source_ref": "block:5",
+          "start": 0,
+          "end": 150,
+          "quote": "Căn cứ Nghị định số 98/2017/NĐ-CP ngày 18 tháng 8 năm 2017 của Chính phủ quy định chức năng, nhiệm vụ, quyền hạn và cơ cấu tổ chức của Bộ Công Thương;"
+        }
+      ],
+      "rationale": "Nguyên văn nêu Nghị định 98/2017/NĐ-CP làm căn cứ, danh mục có ID nhưng thiếu bản DOCX đọc được.",
+      "expected": {
+        "edges": [
+          {
+            "relation": "BASIS",
+            "target_id": "dataset:124613",
+            "scope": null,
+            "target_full_text_status": "MISSING_FULL_TEXT",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "EXPLICIT_TEXT",
+            "evidence_refs": [
+              "block:5"
+            ]
+          }
+        ],
+        "review": [
+          {
+            "reason": "TARGET_WITHOUT_READABLE_DOCX",
+            "relation": "BASIS",
+            "mentioned_numbers": [
+              "98/2017/NĐ-CP"
+            ],
+            "candidate_dataset_ids": [
+              "124613"
+            ]
+          }
+        ]
+      },
+      "baseline_observed": {
+        "edges": [
+          {
+            "relation": "BASIS",
+            "target_id": "dataset:124613",
+            "scope": null,
+            "target_full_text_status": "MISSING_FULL_TEXT",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "EXPLICIT_TEXT",
+            "evidence_refs": [
+              "block:5"
+            ]
+          }
+        ],
+        "review": [
+          {
+            "reason": "TARGET_WITHOUT_READABLE_DOCX",
+            "relation": "BASIS",
+            "mentioned_numbers": [
+              "98/2017/NĐ-CP"
+            ],
+            "candidate_dataset_ids": [
+              "124613"
+            ]
+          }
+        ],
+        "result": "MATCH"
+      }
+    },
+    {
+      "id": "RV-09",
+      "relation_under_test": "AMENDS/SUPPLEMENTS",
+      "source_id": "dataset:14011",
+      "evidence": [
+        {
+          "source_ref": "block:235",
+          "start": 0,
+          "end": 26,
+          "quote": "17.1. Sửa đổi, bổ sung đơn"
+        },
+        {
+          "source_ref": "block:236",
+          "start": 0,
+          "end": 255,
+          "quote": "a) Trước khi Cục Sở hữu trí tuệ ra thông báo từ chối chấp nhận đơn hợp lệ, thông báo từ chối cấp văn bằng bảo hộ hoặc quyết định cấp văn bằng bảo hộ, người nộp đơn có thể chủ động hoặc theo yêu cầu của Cục Sở hữu trí tuệ sửa đổi, bổ sung các tài liệu đơn."
+        }
+      ],
+      "rationale": "Tiêu đề về sửa đổi/bổ sung đơn. Đoạn kế tiếp nêu người nộp đơn sửa tài liệu đơn. Có đủ căn cứ loại khỏi hàng đợi sửa đổi văn bản.",
+      "expected": {
+        "edges": [],
+        "review": []
+      },
+      "baseline_observed": {
+        "edges": [],
+        "review": [
+          {
+            "reason": "COMPOUND_ACTION",
+            "relation": null,
+            "mentioned_numbers": [],
+            "candidate_dataset_ids": []
+          }
+        ],
+        "result": "GAP"
+      }
+    },
+    {
+      "id": "RV-10",
+      "relation_under_test": "CITES",
+      "source_id": "dataset:170641",
+      "evidence": [
+        {
+          "source_ref": "block:54",
+          "start": 0,
+          "end": 176,
+          "quote": "“Điều 7. Hành vi vi phạm quy định về chỉ dẫn bảo hộ quyền sở hữu công nghiệp và chuyển quyền sử dụng đối tượng sở hữu công nghiệp quy định tại Điều 6 Nghị định số 99/2013/NĐ-CP"
+        },
+        {
+          "source_ref": "block:53",
+          "start": 0,
+          "end": 35,
+          "quote": "5. Sửa đổi, bổ sung Điều 7 như sau:"
+        }
+      ],
+      "rationale": "Số hiệu Nghị định 99/2013/NĐ-CP nằm trong nội dung thay thế được mở bằng ngoặc kép. Tránh gán trực tiếp dẫn chiếu này cho Thông tư nguồn; chấp nhận cảnh báo về ranh giới trích dẫn.",
+      "expected": {
+        "edges": [],
+        "review": [
+          {
+            "reason": "UNCLOSED_QUOTATION",
+            "relation": null,
+            "mentioned_numbers": [],
+            "candidate_dataset_ids": []
+          }
+        ]
+      },
+      "baseline_observed": {
+        "edges": [],
+        "review": [
+          {
+            "reason": "UNCLOSED_QUOTATION",
+            "relation": null,
+            "mentioned_numbers": [],
+            "candidate_dataset_ids": []
+          }
+        ],
+        "result": "MATCH"
+      }
+    },
+    {
+      "id": "RV-11",
+      "relation_under_test": "AMENDS",
+      "source_id": "dataset:12113",
+      "evidence": [
+        {
+          "source_ref": "block:8",
+          "start": 0,
+          "end": 70,
+          "quote": "1. Sửa đổi điểm a khoản 2 Mục II Thông tư số 01/2008/TT-BKHCN như sau:"
+        }
+      ],
+      "rationale": "Phạm vi đầy đủ là điểm a khoản 2 Mục II. Mục II cần giữ để phân biệt với khoản 2 ở mục khác.",
+      "expected": {
+        "edges": [
+          {
+            "relation": "AMENDS",
+            "target_id": "dataset:24409",
+            "scope": [
+              "điểm a",
+              "khoản 2",
+              "Mục II"
+            ],
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "EXPLICIT_TEXT",
+            "evidence_refs": [
+              "block:8"
+            ]
+          }
+        ],
+        "review": []
+      },
+      "baseline_observed": {
+        "edges": [
+          {
+            "relation": "AMENDS",
+            "target_id": "dataset:24409",
+            "scope": [
+              "điểm a",
+              "khoản 2"
+            ],
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "EXPLICIT_TEXT",
+            "evidence_refs": [
+              "block:8"
+            ]
+          }
+        ],
+        "review": [],
+        "result": "GAP"
+      }
+    },
+    {
+      "id": "RV-12",
+      "relation_under_test": "SUPPLEMENTS",
+      "source_id": "dataset:119683",
+      "evidence": [
+        {
+          "source_ref": "block:90",
+          "start": 0,
+          "end": 59,
+          "quote": "12. Bổ sung các điểm c, d và đ vào khoản 2 Điều 15 như sau:"
+        },
+        {
+          "source_ref": "block:11",
+          "start": 0,
+          "end": 147,
+          "quote": "Điều 2.Sửa đổi, bổ sung một số điều của Nghị định số 43/2014/NĐ-CP ngày 15 tháng 5 năm 2014 quy định chi tiết thi hành một số điều của Luật đất đai"
+        }
+      ],
+      "rationale": "Cụm phạm vi gồm điểm c, d và đ thuộc khoản 2 Điều 15. “vào” là giới từ chỉ nơi bổ sung.",
+      "expected": {
+        "edges": [
+          {
+            "relation": "SUPPLEMENTS",
+            "target_id": "dataset:36138",
+            "scope": [
+              "điểm c, d và đ",
+              "khoản 2",
+              "Điều 15"
+            ],
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "SCOPED_BY_HEADING",
+            "evidence_refs": [
+              "block:90",
+              "block:11"
+            ]
+          }
+        ],
+        "review": []
+      },
+      "baseline_observed": {
+        "edges": [
+          {
+            "relation": "SUPPLEMENTS",
+            "target_id": "dataset:36138",
+            "scope": [
+              "điểm c, d và đ vào",
+              "khoản 2",
+              "Điều 15"
+            ],
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "SCOPED_BY_HEADING",
+            "evidence_refs": [
+              "block:90",
+              "block:11"
+            ]
+          }
+        ],
+        "review": [],
+        "result": "GAP"
+      }
+    },
+    {
+      "id": "RV-13",
+      "relation_under_test": "REPEALS",
+      "source_id": "dataset:119683",
+      "evidence": [
+        {
+          "source_ref": "block:239",
+          "start": 0,
+          "end": 86,
+          "quote": "35. Bãi bỏ khoản 3, chuyển khoản 4 thành khoản 3 và khoản 5 thành khoản 4 của Điều 50."
+        },
+        {
+          "source_ref": "block:11",
+          "start": 0,
+          "end": 147,
+          "quote": "Điều 2.Sửa đổi, bổ sung một số điều của Nghị định số 43/2014/NĐ-CP ngày 15 tháng 5 năm 2014 quy định chi tiết thi hành một số điều của Luật đất đai"
+        }
+      ],
+      "rationale": "Chỉ khoản 3 Điều 50 bị bãi bỏ. Khoản 4 và khoản 5 được chuyển số, phạm vi bãi bỏ chỉ lấy khoản 3 Điều 50.",
+      "expected": {
+        "edges": [
+          {
+            "relation": "REPEALS",
+            "target_id": "dataset:36138",
+            "scope": [
+              "khoản 3",
+              "Điều 50"
+            ],
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "SCOPED_BY_HEADING",
+            "evidence_refs": [
+              "block:239",
+              "block:11"
+            ]
+          }
+        ],
+        "review": []
+      },
+      "baseline_observed": {
+        "edges": [
+          {
+            "relation": "REPEALS",
+            "target_id": "dataset:36138",
+            "scope": [
+              "khoản 3",
+              "khoản 4",
+              "khoản 3",
+              "khoản 5",
+              "khoản 4",
+              "Điều 50"
+            ],
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "SCOPED_BY_HEADING",
+            "evidence_refs": [
+              "block:239",
+              "block:11"
+            ]
+          }
+        ],
+        "review": [],
+        "result": "GAP"
+      }
+    },
+    {
+      "id": "RV-14",
+      "relation_under_test": "REPEALS",
+      "source_id": "dataset:160066",
+      "evidence": [
+        {
+          "source_ref": "block:57",
+          "start": 0,
+          "end": 189,
+          "quote": "5. Bãi bỏ khoản 1 và khoản 2 Điều 2 của Phụ lục 2 Hợp đồng mua bán điện mẫu áp dụng cho Hệ thống điện mặt trời mái nhà ban hành kèm theo Thông tư số 18/2020/TT-BCT ngày 17 tháng 7 năm 2020."
+        }
+      ],
+      "rationale": "Hai khoản bị bãi bỏ thuộc Điều 2 của Phụ lục 2 Hợp đồng mua bán điện mẫu kèm theo Thông tư đích; cần lưu định danh thành phần.",
+      "expected": {
+        "edges": [
+          {
+            "relation": "REPEALS",
+            "target_id": "dataset:160068",
+            "scope": [
+              "khoản 1",
+              "khoản 2",
+              "Điều 2",
+              "Phụ lục 2"
+            ],
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "EXPLICIT_TEXT",
+            "evidence_refs": [
+              "block:57"
+            ]
+          }
+        ],
+        "review": []
+      },
+      "baseline_observed": {
+        "edges": [
+          {
+            "relation": "REPEALS",
+            "target_id": "dataset:160068",
+            "scope": [
+              "khoản 1",
+              "khoản 2",
+              "Điều 2"
+            ],
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "EXPLICIT_TEXT",
+            "evidence_refs": [
+              "block:57"
+            ]
+          }
+        ],
+        "review": [],
+        "result": "GAP"
+      }
+    },
+    {
+      "id": "RV-15",
+      "relation_under_test": "BASIS",
+      "source_id": "dataset:40172",
+      "evidence": [
+        {
+          "source_ref": "block:8",
+          "start": 0,
+          "end": 355,
+          "quote": "Căn cứ Nghị định số 88/2009/NĐ-CP ngày 19 tháng 10 năm 2009 của Chính phủ về cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất; Thông tư số 17/2009/TT-BTNMT ngày 21 tháng 10 năm 2009 của Bộ Tài nguyên và Môi trường quy định về Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất;"
+        }
+      ],
+      "rationale": "Hai căn cứ độc lập trong cùng block, phân cách bằng dấu chấm phẩy.",
+      "expected": {
+        "edges": [
+          {
+            "relation": "BASIS",
+            "target_id": "dataset:23722",
+            "scope": null,
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "EXPLICIT_TEXT",
+            "evidence_refs": [
+              "block:8"
+            ]
+          },
+          {
+            "relation": "BASIS",
+            "target_id": "dataset:23692",
+            "scope": null,
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "EXPLICIT_TEXT",
+            "evidence_refs": [
+              "block:8"
+            ]
+          }
+        ],
+        "review": []
+      },
+      "baseline_observed": {
+        "edges": [
+          {
+            "relation": "BASIS",
+            "target_id": "dataset:23722",
+            "scope": null,
+            "target_full_text_status": "AVAILABLE",
+            "target_resolution": "MATCHED_CATALOG_NUMBER",
+            "basis": "EXPLICIT_TEXT",
+            "evidence_refs": [
+              "block:8"
+            ]
+          }
+        ],
+        "review": [],
+        "result": "GAP"
+      }
+    },
+    {
+      "id": "RV-16",
+      "relation_under_test": "AMENDS/SUPPLEMENTS",
+      "source_id": "dataset:119683",
+      "evidence": [
+        {
+          "source_ref": "block:11",
+          "start": 0,
+          "end": 147,
+          "quote": "Điều 2.Sửa đổi, bổ sung một số điều của Nghị định số 43/2014/NĐ-CP ngày 15 tháng 5 năm 2014 quy định chi tiết thi hành một số điều của Luật đất đai"
+        }
+      ],
+      "rationale": "Tiêu đề xác định văn bản đích cho các chỉ dẫn con. Riêng block tiêu đề chỉ dùng làm ngữ cảnh vì chưa chỉ ra thao tác và phạm vi cụ thể.",
+      "expected": {
+        "edges": [],
+        "review": [
+          {
+            "reason": "COLLECTIVE_AMENDMENT_HEADING",
+            "relation": null,
+            "mentioned_numbers": [
+              "43/2014/NĐ-CP"
+            ],
+            "candidate_dataset_ids": []
+          }
+        ]
+      },
+      "baseline_observed": {
+        "edges": [],
+        "review": [
+          {
+            "reason": "COLLECTIVE_AMENDMENT_HEADING",
+            "relation": null,
+            "mentioned_numbers": [
+              "43/2014/NĐ-CP"
+            ],
+            "candidate_dataset_ids": []
+          }
+        ],
+        "result": "MATCH"
+      }
+    }
+  ]
+}

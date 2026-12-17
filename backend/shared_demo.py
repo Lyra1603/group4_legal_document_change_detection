@@ -84,7 +84,7 @@ def _inspect_upload(upload, document_id, role, inspect):
         upload.file.close()
 
 
-def create_app(*, settings=None, runtime=None, service=None, document_graph_path=None, semantic_graph_cases=None,
+def create_app(*, settings=None, runtime=None, service=None, document_graph_path=None, semantic_graph_cases=None, knowledge_results=None,
                indexed_corpus=None, snapshot_root=None, indexed_catalog=None, corpus_reader=None):
     snapshot_root = Path(snapshot_root or ROOT)
     snapshot_catalog = Path(indexed_catalog or snapshot_root / CATALOG_PATH)
@@ -224,11 +224,15 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
 
     @lru_cache(maxsize=1)
     def load_document_graph(revision):
-        return DocumentGraphView(graph_path, semantic_path=semantic_graph_cases, root=snapshot_root)
+        return DocumentGraphView(graph_path, semantic_path=semantic_graph_cases, root=snapshot_root,
+                                 knowledge_results=knowledge_results)
 
     def require_document_graph():
         try:
             paths = [graph_path] + ([semantic_graph_cases] if semantic_graph_cases else [])
+            if knowledge_results is not None:
+                paths.extend(knowledge_results / name for name in
+                             ('attribute-index.json', 'relations.json', 'nodes.json', 'attributes.jsonl'))
             revision = tuple((str(path), path.stat().st_size, path.stat().st_mtime_ns)
                              if path.exists() else (str(path), None, None) for path in paths)
             graph = load_document_graph(revision)
@@ -302,6 +306,20 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
     @app.get('/api/demo/document-graph/overview')
     def document_graph_overview():
         return require_document_graph().overview
+
+    @app.get('/api/demo/document-graph/attributes')
+    def document_graph_attributes(
+        node_id: Annotated[str, Query(min_length=1, max_length=240)],
+        offset: Annotated[int, Query(ge=0)] = 0,
+        limit: Annotated[int, Query(ge=1, le=40)] = 12,
+    ):
+        graph = require_document_graph()
+        if node_id not in graph.nodes:
+            raise HTTPException(404, detail=dict(code='DOCUMENT_GRAPH_NODE_NOT_FOUND',
+                                                 message='Văn bản không có trong đồ thị.'))
+        if graph.knowledge is None:
+            return dict(status='NOT_LOADED', items=[], total=0)
+        return graph.knowledge.attributes(node_id, offset, limit)
 
     @app.get('/api/demo/document-graph')
     def browse_document_graph(
@@ -416,6 +434,7 @@ def main():
     parser.add_argument('--provider-env-file', type=Path)
     parser.add_argument('--runtime-dir', type=Path, help='Local working files and rate-control diagnostics')
     parser.add_argument('--document-graph-file', type=Path)
+    parser.add_argument('--knowledge-results', type=Path, help='Directory produced by the civil semantic CLI')
     parser.add_argument('--semantic-graph-cases', type=Path, help='cases.json from the civil semantic CLI')
     parser.add_argument('--indexed-corpus-root', type=Path)
     parser.add_argument('--indexed-corpus-manifest', type=Path)
@@ -452,7 +471,7 @@ def main():
             os.environ['PATH'] = str(location) + os.pathsep + os.environ.get('PATH', '')
     import uvicorn
     uvicorn.run(create_app(settings=settings, runtime=args.runtime_dir, document_graph_path=args.document_graph_file,
-                           semantic_graph_cases=args.semantic_graph_cases, indexed_corpus=indexed_corpus,
+                           semantic_graph_cases=args.semantic_graph_cases, knowledge_results=args.knowledge_results, indexed_corpus=indexed_corpus,
                            indexed_catalog=args.indexed_corpus_catalog),
                 host=args.host, port=args.port, workers=1)
 

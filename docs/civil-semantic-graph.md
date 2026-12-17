@@ -33,3 +33,15 @@ Tìm **99/2022/NĐ-CP**, mở **Quanh một văn bản**, rồi chọn cạnh **
 Bộ lọc **Quan hệ trực tiếp** gom sửa đổi, bổ sung, bãi bỏ, dẫn chiếu và căn cứ. Khi mở bằng chứng, tên từng quan hệ vẫn được giữ. Cạnh **Quan hệ ngữ nghĩa** cho biết quy định ở đầu đích sử dụng nội dung gì từ quy định ở đầu nguồn.
 
 Web kiểm từng cạnh, đối chiếu ID, checksum và vị trí nguyên văn ở hai đầu. Một ca trùng hoàn toàn chỉ hiện một lần. Ca cùng mã nhưng khác nội dung được ghi để rà soát. Phân tích tác động dương tính qua báo cáo cấp S hiện chỉ có đáp án đối chiếu cho RG-07 bằng cạnh RG-04. Xem BLDS-319 trên đồ thị để đọc quan hệ giữa hai quy định.
+# Chạy bộ quy tắc quan hệ ngữ nghĩa
+
+Bản PoCS giữ các cạnh trực tiếp và có thể bổ sung kết quả quan hệ ngữ nghĩa từ CLI. Cạnh ngữ nghĩa hiển thị hai quy định có liên hệ và bằng chứng ở từng đầu. Quan hệ này không tự xác nhận tác động của một lần sửa đổi.
+
+```powershell
+python -m backend.civil_semantic_cli --verify-cases --output-dir runtime/lightrag/semantic-cases
+python -m backend.civil_semantic_cli --output-dir runtime/lightrag/knowledge-results
+python -m backend.document_graph_cli --mode corpus --output-dir runtime/lightrag/document-graph
+python -m backend.shared_demo --host 127.0.0.1 --port 8002 --document-graph-file runtime/lightrag/document-graph/document-graph.json --knowledge-results runtime/lightrag/knowledge-results
+```
+
+Mỗi thư mục đầu ra mới phải chưa tồn tại. CLI nạp kết quả từ kho đang dùng. Web kiểm tra dấu vết kho giống đồ thị trực tiếp, sau đó đối chiếu ID, checksum và đoạn gốc của mỗi cạnh đủ căn cứ. Giữ báo cáo review khi kho hoặc nguồn không khớp. Ca kiểm thử riêng RG-04, RG-05, RG-06 và BLDS-319 có thể chạy với lệnh đầu, còn chế độ `--knowledge-results` yêu cầu kết quả từ lệnh toàn kho.

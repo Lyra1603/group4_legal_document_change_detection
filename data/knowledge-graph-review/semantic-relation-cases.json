@@ -1,0 +1,341 @@
+[
+  {
+    "id": "SR-01",
+    "expected": "SUPPORTED",
+    "reason": "Điểm a khoản 1 Điều 6 ấn định mốc ghi, cập nhật vào Sổ địa chính đối với quyền sử dụng đất và tài sản gắn liền với đất thuộc nhánh này. Khoản 2 Điều 298 lấy thời điểm đăng ký làm mốc đối kháng khi biện pháp bảo đảm được đăng ký. Khoản 3 Điều 298 giao việc đăng ký cho pháp luật về đăng ký biện pháp bảo đảm. Quan hệ được xác nhận trong phạm vi tài sản và trường hợp đăng ký giao nhau.",
+    "source": {
+      "document_id": "dataset:159372",
+      "number": "99/2022/NĐ-CP",
+      "path": "99_2022_NĐ-CP-159372.docx",
+      "version_sha256": "c2f4d202f6caacbdaa8e09fee5359ed65817151288dd6293ffaa08f9cef43b4c",
+      "article": "6",
+      "clause": "1",
+      "point": "a",
+      "source_ref": "block:60",
+      "start": 0,
+      "end": 1114,
+      "quote": "a) Thời điểm có hiệu lực của đăng ký đối với quyền sử dụng đất, tài sản gắn liền với đất là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ địa chính; đối với tài sản gắn liền với đất quy định tại điểm a và điểm b khoản 2 Điều 25 Nghị định này là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng ký thế chấp tài sản gắn liền với đất hình thành trong tương lai; đối với tàu bay là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng bạ tàu bay Việt Nam; đối với tàu biển là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng ký tàu biển quốc gia Việt Nam; đối với động sản không phải là tàu bay, tàu biển, chứng khoán đã đăng ký tập trung hoặc đối với trường hợp quy định tại điểm đ khoản 1 Điều 44 Nghị định này là thời điểm nội dung đăng ký được cập nhật vào Cơ sở dữ liệu. Thời điểm có hiệu lực của đăng ký đối với quyền sử dụng khu vực biển, tài sản gắn liền với khu vực biển là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng ký hoặc vào Cơ sở dữ liệu theo quy định của pháp luật về khai thác, sử dụng tài nguyên biển;"
+    },
+    "target": {
+      "document_id": "dataset:95942",
+      "number": "91/2015/QH13",
+      "path": "91_2015_QH13-95942.docx",
+      "version_sha256": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+      "article": "298",
+      "clause": "2",
+      "point": null,
+      "source_ref": "block:1362",
+      "start": 0,
+      "end": 119,
+      "quote": "2. Trường hợp được đăng ký thì biện pháp bảo đảm phát sinh hiệu lực đối kháng với người thứ ba kể từ thời điểm đăng ký."
+    },
+    "context_evidence": [
+      {
+        "document_id": "dataset:95942",
+        "number": "91/2015/QH13",
+        "path": "91_2015_QH13-95942.docx",
+        "version_sha256": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+        "article": "298",
+        "clause": "3",
+        "point": null,
+        "source_ref": "block:1363",
+        "start": 0,
+        "end": 106,
+        "quote": "3. Việc đăng ký biện pháp bảo đảm được thực hiện theo quy định của pháp luật về đăng ký biện pháp bảo đảm."
+      }
+    ]
+  },
+  {
+    "id": "SR-02",
+    "expected": "REJECTED",
+    "reason": "Điểm a khoản 1 Điều 6 xác định mốc ghi, cập nhật nội dung đăng ký. Khoản 2 Điều 347 xác định hiệu lực đối kháng của cầm giữ từ khi bên cầm giữ chiếm giữ tài sản. Cạnh bị bác vì đích sử dụng sự kiện chiếm giữ.",
+    "source": {
+      "document_id": "dataset:159372",
+      "number": "99/2022/NĐ-CP",
+      "path": "99_2022_NĐ-CP-159372.docx",
+      "version_sha256": "c2f4d202f6caacbdaa8e09fee5359ed65817151288dd6293ffaa08f9cef43b4c",
+      "article": "6",
+      "clause": "1",
+      "point": "a",
+      "source_ref": "block:60",
+      "start": 0,
+      "end": 1114,
+      "quote": "a) Thời điểm có hiệu lực của đăng ký đối với quyền sử dụng đất, tài sản gắn liền với đất là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ địa chính; đối với tài sản gắn liền với đất quy định tại điểm a và điểm b khoản 2 Điều 25 Nghị định này là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng ký thế chấp tài sản gắn liền với đất hình thành trong tương lai; đối với tàu bay là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng bạ tàu bay Việt Nam; đối với tàu biển là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng ký tàu biển quốc gia Việt Nam; đối với động sản không phải là tàu bay, tàu biển, chứng khoán đã đăng ký tập trung hoặc đối với trường hợp quy định tại điểm đ khoản 1 Điều 44 Nghị định này là thời điểm nội dung đăng ký được cập nhật vào Cơ sở dữ liệu. Thời điểm có hiệu lực của đăng ký đối với quyền sử dụng khu vực biển, tài sản gắn liền với khu vực biển là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng ký hoặc vào Cơ sở dữ liệu theo quy định của pháp luật về khai thác, sử dụng tài nguyên biển;"
+    },
+    "target": {
+      "document_id": "dataset:95942",
+      "number": "91/2015/QH13",
+      "path": "91_2015_QH13-95942.docx",
+      "version_sha256": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+      "article": "347",
+      "clause": "2",
+      "point": null,
+      "source_ref": "block:1579",
+      "start": 0,
+      "end": 111,
+      "quote": "2. Cầm giữ tài sản phát sinh hiệu lực đối kháng với người thứ ba kể từ thời điểm bên cầm giữ chiếm giữ tài sản."
+    },
+    "context_evidence": []
+  },
+  {
+    "id": "SR-03",
+    "expected": "REJECTED",
+    "reason": "Điểm a khoản 1 Điều 6 xác định mốc đăng ký. Khoản 3 Điều 23 áp dụng cho trường hợp ngoài khoản 2 và lấy việc bên nhận bảo đảm nắm giữ tài sản làm mốc đối kháng của cầm cố, đặt cọc, ký cược. Điều kiện loại trừ khoản 2 giữ nhánh này tách khỏi nhánh đăng ký.",
+    "source": {
+      "document_id": "dataset:159372",
+      "number": "99/2022/NĐ-CP",
+      "path": "99_2022_NĐ-CP-159372.docx",
+      "version_sha256": "c2f4d202f6caacbdaa8e09fee5359ed65817151288dd6293ffaa08f9cef43b4c",
+      "article": "6",
+      "clause": "1",
+      "point": "a",
+      "source_ref": "block:60",
+      "start": 0,
+      "end": 1114,
+      "quote": "a) Thời điểm có hiệu lực của đăng ký đối với quyền sử dụng đất, tài sản gắn liền với đất là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ địa chính; đối với tài sản gắn liền với đất quy định tại điểm a và điểm b khoản 2 Điều 25 Nghị định này là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng ký thế chấp tài sản gắn liền với đất hình thành trong tương lai; đối với tàu bay là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng bạ tàu bay Việt Nam; đối với tàu biển là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng ký tàu biển quốc gia Việt Nam; đối với động sản không phải là tàu bay, tàu biển, chứng khoán đã đăng ký tập trung hoặc đối với trường hợp quy định tại điểm đ khoản 1 Điều 44 Nghị định này là thời điểm nội dung đăng ký được cập nhật vào Cơ sở dữ liệu. Thời điểm có hiệu lực của đăng ký đối với quyền sử dụng khu vực biển, tài sản gắn liền với khu vực biển là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng ký hoặc vào Cơ sở dữ liệu theo quy định của pháp luật về khai thác, sử dụng tài nguyên biển;"
+    },
+    "target": {
+      "document_id": "dataset:147004",
+      "number": "21/2021/NĐ-CP",
+      "path": "21_2021_NĐ-CP-147004.docx",
+      "version_sha256": "356477b491847762bbbf5079990cda3529dc303c8468f282400c0f0f8f3b9d91",
+      "article": "23",
+      "clause": "3",
+      "point": null,
+      "source_ref": "block:122",
+      "start": 0,
+      "end": 194,
+      "quote": "3. Trường hợp không thuộc khoản 2 Điều này thì hiệu lực đối kháng với người thứ ba của biện pháp cầm cố tài sản, đặt cọc, ký cược phát sinh từ thời điểm bên nhận bảo đảm nắm giữ tài sản bảo đảm."
+    },
+    "context_evidence": []
+  },
+  {
+    "id": "SR-04",
+    "expected": "NEEDS_REVIEW",
+    "reason": "Đoạn cuối khoản 2 Điều 310 lấy thời điểm đăng ký cho cầm cố bất động sản khi luật quy định bất động sản được dùng làm đối tượng cầm cố. Điểm a khoản 1 Điều 6 liệt kê mốc ghi, cập nhật cho các nhóm tài sản đăng ký. Cần xác định điều kiện luật định và nhóm tài sản thực sự giao nhau. Đoạn trước của khoản 2 dùng mốc nắm giữ cho cầm cố tài sản.",
+    "source": {
+      "document_id": "dataset:159372",
+      "number": "99/2022/NĐ-CP",
+      "path": "99_2022_NĐ-CP-159372.docx",
+      "version_sha256": "c2f4d202f6caacbdaa8e09fee5359ed65817151288dd6293ffaa08f9cef43b4c",
+      "article": "6",
+      "clause": "1",
+      "point": "a",
+      "source_ref": "block:60",
+      "start": 0,
+      "end": 1114,
+      "quote": "a) Thời điểm có hiệu lực của đăng ký đối với quyền sử dụng đất, tài sản gắn liền với đất là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ địa chính; đối với tài sản gắn liền với đất quy định tại điểm a và điểm b khoản 2 Điều 25 Nghị định này là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng ký thế chấp tài sản gắn liền với đất hình thành trong tương lai; đối với tàu bay là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng bạ tàu bay Việt Nam; đối với tàu biển là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng ký tàu biển quốc gia Việt Nam; đối với động sản không phải là tàu bay, tàu biển, chứng khoán đã đăng ký tập trung hoặc đối với trường hợp quy định tại điểm đ khoản 1 Điều 44 Nghị định này là thời điểm nội dung đăng ký được cập nhật vào Cơ sở dữ liệu. Thời điểm có hiệu lực của đăng ký đối với quyền sử dụng khu vực biển, tài sản gắn liền với khu vực biển là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng ký hoặc vào Cơ sở dữ liệu theo quy định của pháp luật về khai thác, sử dụng tài nguyên biển;"
+    },
+    "target": {
+      "document_id": "dataset:95942",
+      "number": "91/2015/QH13",
+      "path": "91_2015_QH13-95942.docx",
+      "version_sha256": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+      "article": "310",
+      "clause": "2",
+      "point": null,
+      "source_ref": "block:1416",
+      "start": 0,
+      "end": 163,
+      "quote": "Trường hợp bất động sản là đối tượng của cầm cố theo quy định của luật thì việc cầm cố bất động sản có hiệu lực đối kháng với người thứ ba kể từ thời điểm đăng ký."
+    },
+    "context_evidence": [
+      {
+        "document_id": "dataset:95942",
+        "number": "91/2015/QH13",
+        "path": "91_2015_QH13-95942.docx",
+        "version_sha256": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+        "article": "310",
+        "clause": "2",
+        "point": null,
+        "source_ref": "block:1415",
+        "start": 0,
+        "end": 112,
+        "quote": "2. Cầm cố tài sản có hiệu lực đối kháng với người thứ ba kể từ thời điểm bên nhận cầm cố nắm giữ tài sản cầm cố."
+      }
+    ]
+  },
+  {
+    "id": "SR-05",
+    "expected": "SUPPORTED",
+    "reason": "Điểm a khoản 1 Điều 6 cung cấp mốc đăng ký trong phạm vi quyền sử dụng đất. Khoản 1 Điều 297 nêu nhánh đăng ký biện pháp bảo đảm tách biệt với nhánh nắm giữ hoặc chiếm giữ. Cạnh được xác nhận cho trích đoạn nhánh đăng ký trong phạm vi giao nhau đối với quyền sử dụng đất.",
+    "source": {
+      "document_id": "dataset:159372",
+      "number": "99/2022/NĐ-CP",
+      "path": "99_2022_NĐ-CP-159372.docx",
+      "version_sha256": "c2f4d202f6caacbdaa8e09fee5359ed65817151288dd6293ffaa08f9cef43b4c",
+      "article": "6",
+      "clause": "1",
+      "point": "a",
+      "source_ref": "block:60",
+      "start": 0,
+      "end": 1114,
+      "quote": "a) Thời điểm có hiệu lực của đăng ký đối với quyền sử dụng đất, tài sản gắn liền với đất là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ địa chính; đối với tài sản gắn liền với đất quy định tại điểm a và điểm b khoản 2 Điều 25 Nghị định này là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng ký thế chấp tài sản gắn liền với đất hình thành trong tương lai; đối với tàu bay là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng bạ tàu bay Việt Nam; đối với tàu biển là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng ký tàu biển quốc gia Việt Nam; đối với động sản không phải là tàu bay, tàu biển, chứng khoán đã đăng ký tập trung hoặc đối với trường hợp quy định tại điểm đ khoản 1 Điều 44 Nghị định này là thời điểm nội dung đăng ký được cập nhật vào Cơ sở dữ liệu. Thời điểm có hiệu lực của đăng ký đối với quyền sử dụng khu vực biển, tài sản gắn liền với khu vực biển là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng ký hoặc vào Cơ sở dữ liệu theo quy định của pháp luật về khai thác, sử dụng tài nguyên biển;"
+    },
+    "target": {
+      "document_id": "dataset:95942",
+      "number": "91/2015/QH13",
+      "path": "91_2015_QH13-95942.docx",
+      "version_sha256": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+      "article": "297",
+      "clause": "1",
+      "point": null,
+      "source_ref": "block:1357",
+      "start": 0,
+      "end": 161,
+      "quote": "1. Biện pháp bảo đảm phát sinh hiệu lực đối kháng với người thứ ba từ khi đăng ký biện pháp bảo đảm hoặc bên nhận bảo đảm nắm giữ hoặc chiếm giữ tài sản bảo đảm."
+    },
+    "context_evidence": []
+  },
+  {
+    "id": "SR-06",
+    "expected": "NEEDS_REVIEW",
+    "reason": "Điểm a khoản 2 Điều 6 của Thông tư liên tịch xác định mốc ghi đăng ký thay đổi khi bổ sung quyền sử dụng đất hoặc tài sản gắn liền với đất mà các bên không ký hợp đồng thế chấp mới. Khoản 2 Điều 319 lấy thời điểm đăng ký làm mốc đối kháng của thế chấp. Cần xác định phạm vi của phần tài sản bổ sung, loại đăng ký và phiên bản văn bản áp dụng cho trường hợp đối chiếu. Điểm b cùng khoản còn quy định một số trường hợp dùng mốc đăng ký ban đầu.",
+    "source": {
+      "document_id": "dataset:111996",
+      "number": "09/2016/TTLT-BTP-BTNMT",
+      "path": "09_2016_TTLT-BTP-BTNMT-111996.docx",
+      "version_sha256": "e909735aa3dcc5808d6ad66a2f231626ad717359805c4172343b9b529196d54b",
+      "article": "6",
+      "clause": "2",
+      "point": "a",
+      "source_ref": "block:51",
+      "start": 0,
+      "end": 352,
+      "quote": "a) Trường hợp bổ sung tài sản thế chấp là quyền sử dụng đất, tài sản gắn liền với đất mà các bên không ký kết hợp đồng thế chấp mới thì thời điểm có hiệu lực của việc đăng ký được xác định là thời điểm Văn phòng đăng ký đất đai ghi nội dung đăng ký thay đổi vào Sổ địa chính hoặc Sổ đăng ký thế chấp tài sản gắn liền với đất hình thành trong tương lai;"
+    },
+    "target": {
+      "document_id": "dataset:95942",
+      "number": "91/2015/QH13",
+      "path": "91_2015_QH13-95942.docx",
+      "version_sha256": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+      "article": "319",
+      "clause": "2",
+      "point": null,
+      "source_ref": "block:1456",
+      "start": 0,
+      "end": 90,
+      "quote": "2. Thế chấp tài sản phát sinh hiệu lực đối kháng với người thứ ba kể từ thời điểm đăng ký."
+    },
+    "context_evidence": [
+      {
+        "document_id": "dataset:111996",
+        "number": "09/2016/TTLT-BTP-BTNMT",
+        "path": "09_2016_TTLT-BTP-BTNMT-111996.docx",
+        "version_sha256": "e909735aa3dcc5808d6ad66a2f231626ad717359805c4172343b9b529196d54b",
+        "article": "6",
+        "clause": "2",
+        "point": "b",
+        "source_ref": "block:52",
+        "start": 0,
+        "end": 349,
+        "quote": "b) Trường hợp đăng ký thay đổi các nội dung khác đã đăng ký không thuộc trường hợp quy định tại điểm a khoản này, yêu cầu sửa chữa sai sót do lỗi của người thực hiện đăng ký, chuyển tiếp đăng ký thế chấp quyền tài sản phát sinh từ hợp đồng mua bán nhà ở thì thời điểm có hiệu lực của việc đăng ký được xác định là thời điểm đăng ký thế chấp ban đầu."
+      }
+    ]
+  },
+  {
+    "id": "SR-07",
+    "expected": "NEEDS_REVIEW",
+    "reason": "Điểm a khoản 1 Điều 7 xác định mốc nhận hồ sơ hợp lệ đối với quyền sử dụng đất và tài sản gắn liền với đất. Khoản 1 Điều 11 lấy thời điểm đăng ký làm mốc có giá trị pháp lý với người thứ ba và dẫn chiếu chung tới pháp luật đăng ký giao dịch bảo đảm. Điểm a khoản 1 Điều 12 cho thấy phạm vi có thế chấp quyền sử dụng đất. Cả hai bản chụp viện dẫn Bộ luật Dân sự 2005 ở phần căn cứ. Cần đối chiếu phiên bản, thời gian cùng áp dụng và quy định chuyển tiếp trước khi xác nhận nguồn cung cấp mốc cho đích.",
+    "source": {
+      "document_id": "dataset:25408",
+      "number": "83/2010/NĐ-CP",
+      "path": "83_2010_NĐ-CP-25408.docx",
+      "version_sha256": "9127b28dc8fafddcd82d55c1030bd5e958a6d980a1668017763e86fdf6b41132",
+      "article": "7",
+      "clause": "1",
+      "point": "a",
+      "source_ref": "block:49",
+      "start": 0,
+      "end": 178,
+      "quote": "a) Trong trường hợp tài sản bảo đảm là quyền sử dụng đất, tài sản gắn liền với đất thì thời điểm đăng ký giao dịch bảo đảm là thời điểm cơ quan đăng ký nhận hồ sơ đăng ký hợp lệ;"
+    },
+    "target": {
+      "document_id": "dataset:14703",
+      "number": "163/2006/NĐ-CP",
+      "path": "163_2006_NĐ-CP-14703.docx",
+      "version_sha256": "5429f792cf400a0f937a3a459ec408fa74f59dcb0b1805e9f2c3753419b13514",
+      "article": "11",
+      "clause": "1",
+      "point": null,
+      "source_ref": "block:56",
+      "start": 0,
+      "end": 175,
+      "quote": "1. Giao dịch bảo đảm có giá trị pháp lý đối với người thứ ba kể từ thời điểm đăng ký. Thời điểm đăng ký được xác định theo quy định của pháp luật về đăng ký giao dịch bảo đảm."
+    },
+    "context_evidence": [
+      {
+        "document_id": "dataset:14703",
+        "number": "163/2006/NĐ-CP",
+        "path": "163_2006_NĐ-CP-14703.docx",
+        "version_sha256": "5429f792cf400a0f937a3a459ec408fa74f59dcb0b1805e9f2c3753419b13514",
+        "article": "12",
+        "clause": "1",
+        "point": "a",
+        "source_ref": "block:60",
+        "start": 0,
+        "end": 30,
+        "quote": "a) Thế chấp quyền sử dụng đất;"
+      }
+    ]
+  },
+  {
+    "id": "SR-08",
+    "expected": "NEEDS_REVIEW",
+    "reason": "Điểm a khoản 1 Điều 6 đặt mốc ghi, cập nhật theo từng nhóm tài sản. Khoản 3 Điều 331 đặt mốc đối kháng của bảo lưu quyền sở hữu tại thời điểm đăng ký. Hai trích đoạn chưa xác định tài sản nào trong giao dịch mua bán thuộc một nhóm đăng ký của nguồn. Khoản 1 và khoản 2 Điều 331 nêu ngữ cảnh mua bán và yêu cầu về hình thức, nên cần đối chiếu quy định đăng ký cho biện pháp này và nhóm tài sản tương ứng.",
+    "source": {
+      "document_id": "dataset:159372",
+      "number": "99/2022/NĐ-CP",
+      "path": "99_2022_NĐ-CP-159372.docx",
+      "version_sha256": "c2f4d202f6caacbdaa8e09fee5359ed65817151288dd6293ffaa08f9cef43b4c",
+      "article": "6",
+      "clause": "1",
+      "point": "a",
+      "source_ref": "block:60",
+      "start": 0,
+      "end": 1114,
+      "quote": "a) Thời điểm có hiệu lực của đăng ký đối với quyền sử dụng đất, tài sản gắn liền với đất là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ địa chính; đối với tài sản gắn liền với đất quy định tại điểm a và điểm b khoản 2 Điều 25 Nghị định này là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng ký thế chấp tài sản gắn liền với đất hình thành trong tương lai; đối với tàu bay là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng bạ tàu bay Việt Nam; đối với tàu biển là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng ký tàu biển quốc gia Việt Nam; đối với động sản không phải là tàu bay, tàu biển, chứng khoán đã đăng ký tập trung hoặc đối với trường hợp quy định tại điểm đ khoản 1 Điều 44 Nghị định này là thời điểm nội dung đăng ký được cập nhật vào Cơ sở dữ liệu. Thời điểm có hiệu lực của đăng ký đối với quyền sử dụng khu vực biển, tài sản gắn liền với khu vực biển là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ đăng ký hoặc vào Cơ sở dữ liệu theo quy định của pháp luật về khai thác, sử dụng tài nguyên biển;"
+    },
+    "target": {
+      "document_id": "dataset:95942",
+      "number": "91/2015/QH13",
+      "path": "91_2015_QH13-95942.docx",
+      "version_sha256": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+      "article": "331",
+      "clause": "3",
+      "point": null,
+      "source_ref": "block:1522",
+      "start": 0,
+      "end": 94,
+      "quote": "3. Bảo lưu quyền sở hữu phát sinh hiệu lực đối kháng với người thứ ba kể từ thời điểm đăng ký."
+    },
+    "context_evidence": [
+      {
+        "document_id": "dataset:95942",
+        "number": "91/2015/QH13",
+        "path": "91_2015_QH13-95942.docx",
+        "version_sha256": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+        "article": "331",
+        "clause": "1",
+        "point": null,
+        "source_ref": "block:1520",
+        "start": 0,
+        "end": 130,
+        "quote": "1. Trong hợp đồng mua bán, quyền sở hữu tài sản có thể được bên bán bảo lưu cho đến khi nghĩa vụ thanh toán được thực hiện đầy đủ."
+      },
+      {
+        "document_id": "dataset:95942",
+        "number": "91/2015/QH13",
+        "path": "91_2015_QH13-95942.docx",
+        "version_sha256": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+        "article": "331",
+        "clause": "2",
+        "point": null,
+        "source_ref": "block:1521",
+        "start": 0,
+        "end": 95,
+        "quote": "2. Bảo lưu quyền sở hữu phải được lập thành văn bản riêng hoặc được ghi trong hợp đồng mua bán."
+      }
+    ]
+  }
+]
