@@ -173,6 +173,18 @@ def run_comparison(documents: list[DocumentInput], comparison_id: str, *,
                         "parser", warning.get("code", "PARSER_WARNING"),
                         f"{item.document.document_id}: {warning.get('message', '')}",
                     ))
+                validation = item.tree.get("structure_validation") or {}
+                for finding in validation.get("issues", []):
+                    location = finding.get("location") or ""
+                    source_refs = finding.get("source_refs") or []
+                    where_parts = [part for part in (location, ", ".join(source_refs)) if part]
+                    where = f" [{' | '.join(where_parts)}]" if where_parts else ""
+                    severity = finding.get("severity", "WARNING")
+                    report["warnings"].append(issue(
+                        "structure_validation",
+                        finding.get("code", "STRUCTURE_VALIDATION_ISSUE"),
+                        f"{item.document.document_id} ({severity}){where}: {finding.get('message', '')}",
+                    ))
                 if item.source_format == "CONVERTED_DOCX":
                     report["warnings"].append(issue(
                         "document_processing", "PDF_SOURCE_MAPPING_UNVERIFIED",

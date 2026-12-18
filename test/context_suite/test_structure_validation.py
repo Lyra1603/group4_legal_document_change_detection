@@ -198,5 +198,182 @@ class StructureValidationTests(unittest.TestCase):
             self.assertEqual(count_raw_docx_blocks(docx_path), 3)
 
 
+    @staticmethod
+    def _write_minimal_docx(path, body_xml: str) -> None:
+        import zipfile
+
+        xml = (
+            '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+            f'<w:body>{body_xml}<w:sectPr/></w:body></w:document>'
+        )
+        with zipfile.ZipFile(path, "w") as zf:
+            zf.writestr("word/document.xml", xml)
+
+    @staticmethod
+    def _para_xml(text: str) -> str:
+        from xml.sax.saxutils import escape
+
+        return f"<w:p><w:r><w:t>{escape(text)}</w:t></w:r></w:p>"
+
+    def test_real_parser_quotation_block_not_flagged_as_invalid_number(self):
+        import tempfile
+        from pathlib import Path
+        from backend.app.document_processing.parser.legal_structure_parser import parse_docx
+
+        body = "".join([
+            self._para_xml("Điều 1. Sửa đổi, bổ sung một số điều"),
+            self._para_xml("1. Sửa đổi, bổ sung Điều 5 như sau:"),
+            self._para_xml("“Điều 5. Quy định được trích dẫn"),
+            self._para_xml("2. Khoản hai trong đoạn trích."),
+            self._para_xml("4. Khoản bốn trong đoạn trích.”"),
+            self._para_xml("Điều 2. Hiệu lực thi hành"),
+        ])
+        with tempfile.TemporaryDirectory() as tmp:
+            docx_path = Path(tmp) / "amendment_quote.docx"
+            self._write_minimal_docx(docx_path, body)
+            parsed = parse_docx(docx_path)
+
+            def has_quotation(nodes):
+                for node in nodes:
+                    if node.get("kind") == "QUOTATION" and node.get("quoted_structure"):
+                        return True
+                    if has_quotation(node.get("children") or []):
+                        return True
+                return False
+
+            self.assertTrue(has_quotation(parsed["articles"]))
+            report = validate_parsed_document(
+                parsed,
+                is_amendment=True,
+                expected_block_count=count_raw_docx_blocks(docx_path),
+            )
+            codes = [item["code"] for item in report["issues"]]
+            self.assertNotIn("INVALID_NUMBER", codes)
+            self.assertTrue(report["valid"])
+            self.assertEqual(report["error_count"], 0)
+            self.assertEqual(report["warning_count"], 0)
+
+    def test_suffixed_labels_detect_out_of_order_and_duplicate_via_real_parser(self):
+        import tempfile
+        from pathlib import Path
+        from backend.app.document_processing.parser.legal_structure_parser import parse_docx
+
+        cases = [
+            (["Điều 1.", "Điều 1b.", "Điều 1a.", "Điều 2."], "NUMBERING_OUT_OF_ORDER", False),
+            (["Điều 1.", "Điều 1a.", "Điều 1a.", "Điều 2."], "DUPLICATE_NUMBER", False),
+            (["Điều 1.", "Điều 1a.", "Điều 1b.", "Điều 2."], None, True),
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            for idx, (labels, expected_code, expected_valid) in enumerate(cases):
+                body = "".join(self._para_xml(f"{label} Nội dung") for label in labels)
+                docx_path = Path(tmp) / f"suffix_{idx}.docx"
+                self._write_minimal_docx(docx_path, body)
+                parsed = parse_docx(docx_path)
+                report = validate_parsed_document(
+                    parsed,
+                    is_amendment=True,
+                    expected_block_count=count_raw_docx_blocks(docx_path),
+                )
+                codes = [item["code"] for item in report["issues"]]
+                self.assertEqual(report["valid"], expected_valid, labels)
+                if expected_code:
+                    self.assertIn(expected_code, codes, labels)
+                else:
+                    self.assertEqual(codes, [], labels)
+
+    def test_point_numeric_suffix_order_and_duplicate(self):
+        def make_points(labels):
+            return {
+                "document_id": "doc-pt",
+                "filename": "pts.docx",
+                "source_blocks": [{"source_ref": "block:1", "text": "Điều 1"}],
+                "articles": [{
+                    "node_id": "n1",
+                    "kind": "ARTICLE",
+                    "label": "Điều 1.",
+                    "source_refs": ["block:1"],
+                    "children": [
+                        {"node_id": f"p{i}", "kind": "POINT", "label": f"{lbl})", "children": []}
+                        for i, lbl in enumerate(labels, start=1)
+                    ],
+                }],
+            }
+
+        ok_report = validate_parsed_document(make_points(["a", "a1", "a2", "b"]), is_amendment=True)
+        self.assertTrue(ok_report["valid"])
+
+        order_report = validate_parsed_document(make_points(["a", "a2", "a1", "b"]), is_amendment=True)
+        self.assertFalse(order_report["valid"])
+        self.assertIn("NUMBERING_OUT_OF_ORDER", [x["code"] for x in order_report["issues"]])
+
+        dup_report = validate_parsed_document(make_points(["a", "a1", "a1", "b"]), is_amendment=True)
+        self.assertFalse(dup_report["valid"])
+        self.assertIn("DUPLICATE_NUMBER", [x["code"] for x in dup_report["issues"]])
+
+    def test_real_parser_counts_sdt_content_control_without_double_counting_table(self):
+        import tempfile
+        from pathlib import Path
+        from backend.app.document_processing.parser.legal_structure_parser import parse_docx
+
+        body = "".join([
+            self._para_xml("Điều 1. Quy định chung"),
+            "<w:sdt><w:sdtContent>",
+            self._para_xml("1. Nội dung trong content control."),
+            "<w:tbl><w:tr><w:tc>",
+            self._para_xml("Ô bảng trong content control"),
+            "</w:tc></w:tr></w:tbl>",
+            "</w:sdtContent></w:sdt>",
+        ])
+        with tempfile.TemporaryDirectory() as tmp:
+            docx_path = Path(tmp) / "sdt_sample.docx"
+            self._write_minimal_docx(docx_path, body)
+            parsed = parse_docx(docx_path)
+            raw_count = count_raw_docx_blocks(docx_path)
+            self.assertEqual(raw_count, 3)
+            self.assertEqual(len(parsed["source_blocks"]), 3)
+
+            dropped = {**parsed, "source_blocks": parsed["source_blocks"][:1]}
+            report = validate_parsed_document(dropped, expected_block_count=raw_count)
+            self.assertIn("BLOCK_COUNT_MISMATCH", [x["code"] for x in report["issues"]])
+
+
+    def test_run_comparison_forwards_structure_validation_warnings_non_blocking(self):
+        import tempfile
+        from pathlib import Path
+        from backend.app.pipeline import AnalysisOutcome, DocumentInput, run_comparison
+
+        with tempfile.TemporaryDirectory() as tmp:
+            v1_path = Path(tmp) / "v1_gap.docx"
+            s_path = Path(tmp) / "s_amend.docx"
+            self._write_minimal_docx(
+                v1_path,
+                self._para_xml("Điều 1. Quy định chung") + self._para_xml("Điều 3. Hiệu lực"),
+            )
+            self._write_minimal_docx(
+                s_path,
+                self._para_xml("Điều 1. Sửa đổi, bổ sung")
+                + self._para_xml("1. Sửa đổi Điều 1 như sau:")
+                + self._para_xml("“Điều 1. Quy định mới.”"),
+            )
+            docs = [
+                DocumentInput("v1", "BASE", v1_path.name, v1_path),
+                DocumentInput("s", "AMENDMENT", s_path.name, s_path),
+            ]
+            report = run_comparison(
+                docs,
+                "sv-forward-test",
+                analysis_runner=lambda parsed, cid, deadline: AnalysisOutcome("SUCCESS"),
+            )
+
+        self.assertEqual(report["status"], "SUCCESS")
+        sv_warnings = [w for w in report["warnings"] if w["stage"] == "structure_validation"]
+        gap_warnings = [w for w in sv_warnings if w["code"] == "NUMBERING_GAP"]
+        self.assertTrue(gap_warnings, report["warnings"])
+        msg = gap_warnings[0]["message"]
+        self.assertIn("v1", msg)
+        self.assertIn("block:2", msg)
+        self.assertFalse(any(w["code"] == "INVALID_NUMBER" for w in sv_warnings))
+
+
 if __name__ == "__main__":
     unittest.main()
