@@ -23,7 +23,7 @@ import zipfile
 from xml.etree.ElementTree import ParseError
 
 from .document_processing.parser.legal_structure_parser import parse_docx
-from .document_processing.structure_validation import validate_parsed_document
+from .document_processing.structure_validation import count_raw_docx_blocks, validate_parsed_document
 
 logger = logging.getLogger(__name__)
 MISSING_COMPONENTS = (
@@ -118,7 +118,9 @@ def parse_documents(documents: list[DocumentInput], work_dir: Path,
                                      document.document_id)
         # References without articles remain usable as blocks/table context.
         tree["structure_validation"] = validate_parsed_document(
-            tree, is_amendment=(document.role == "AMENDMENT")
+            tree,
+            is_amendment=(document.role == "AMENDMENT"),
+            expected_block_count=count_raw_docx_blocks(source),
         )
         parsed.append(ParsedDocument(document, tree,
                                      "CONVERTED_DOCX" if converted else "DOCX"))

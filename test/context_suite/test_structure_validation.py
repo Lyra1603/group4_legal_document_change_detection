@@ -7,6 +7,7 @@ from backend.app.document_processing.structure_validation import (
     letter_index,
     next_point_letter,
     numeral_index,
+    count_raw_docx_blocks,
     validate_parsed_document,
 )
 
@@ -150,6 +151,51 @@ class StructureValidationTests(unittest.TestCase):
         self.assertEqual(len(issues), 1)
         self.assertEqual(issues[0].severity, "WARNING")
         self.assertEqual(issues[0].code, "NUMBERING_RESTART")
+
+
+    def test_infers_in_quote_from_segment_flag_and_quote_mark(self):
+        parsed = {
+            "document_id": "doc-q",
+            "filename": "sua_doi.docx",
+            "source_blocks": [{"source_ref": "block:1", "text": "Sửa đổi Điều 5 và Điều 12"}],
+            "articles": [
+                {
+                    "node_id": "doc-q:n1",
+                    "kind": "ARTICLE",
+                    "label": "Điều 5.",
+                    "heading": "“Nội dung trích dẫn",
+                    "segments": [],
+                    "children": [],
+                },
+                {
+                    "node_id": "doc-q:n2",
+                    "kind": "ARTICLE",
+                    "label": "Điều 12.",
+                    "heading": "Nội dung sửa đổi",
+                    "segments": [{"text": "...", "quoted": True}],
+                    "children": [],
+                },
+            ],
+        }
+        report = validate_parsed_document(parsed, is_amendment=True)
+        self.assertTrue(report["valid"])
+        self.assertEqual(report["error_count"], 0)
+        self.assertEqual(report["warning_count"], 0)
+
+    def test_count_raw_docx_blocks_reads_p_and_tbl(self):
+        import tempfile
+        import zipfile
+        from pathlib import Path
+
+        xml = (
+            '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+            '<w:body><w:p/><w:tbl/><w:p/><w:sectPr/></w:body></w:document>'
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            docx_path = Path(tmp) / "sample.docx"
+            with zipfile.ZipFile(docx_path, "w") as zf:
+                zf.writestr("word/document.xml", xml)
+            self.assertEqual(count_raw_docx_blocks(docx_path), 3)
 
 
 if __name__ == "__main__":

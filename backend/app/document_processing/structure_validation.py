@@ -7,6 +7,9 @@ plus amendment document exceptions (e.g., Dieu 15a, khoan 6b, non-contiguous quo
 from __future__ import annotations
 
 import re
+import zipfile
+from pathlib import Path
+from xml.etree import ElementTree as ET
 from dataclasses import dataclass, field
 from typing import Any, Callable, Iterable, Literal
 
@@ -246,7 +249,7 @@ def _dict_to_numbered_node(node: dict[str, Any], *, default_in_quote: bool = Fal
     label = str(node.get("label") or "")
     number = _extract_node_number(kind, label)
     location = str(node.get("node_id") or "") or None
-    in_quote = bool(node.get("in_quote", default_in_quote))
+    in_quote = _infer_in_quote(node, default_in_quote=default_in_quote)
     children = [
         _dict_to_numbered_node(child, default_in_quote=in_quote)
         for child in (node.get("children") or [])
@@ -294,3 +297,39 @@ def validate_parsed_document(
             for item in issues
         ],
     }
+
+
+_W_NS = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+
+
+def count_raw_docx_blocks(path: str | Path) -> int | None:
+    """Count raw paragraph/table blocks inside word/document.xml before parser filtering."""
+    docx_path = Path(path)
+    if not docx_path.is_file() or docx_path.suffix.lower() != ".docx":
+        return None
+    try:
+        with zipfile.ZipFile(docx_path) as archive:
+            root = ET.fromstring(archive.read("word/document.xml"))
+    except (zipfile.BadZipFile, KeyError, ET.ParseError, OSError):
+        return None
+    body = root.find(f"{_W_NS}body")
+    if body is None:
+        return 0
+    return sum(1 for child in body if child.tag in (f"{_W_NS}p", f"{_W_NS}tbl"))
+
+
+def _infer_in_quote(node: dict[str, Any], *, default_in_quote: bool = False) -> bool:
+    for key in ("in_quote", "quoted", "is_quoted"):
+        if key in node:
+            return bool(node[key])
+    if default_in_quote:
+        return True
+    segments = node.get("segments") or []
+    if any(
+        isinstance(seg, dict) and (seg.get("in_quote") or seg.get("quoted") or seg.get("is_quoted"))
+        for seg in segments
+    ):
+        return True
+    heading = str(node.get("heading") or "").lstrip()
+    label = str(node.get("label") or "").lstrip()
+    return label.startswith(("“", '"')) or heading.startswith(("“", '"'))
