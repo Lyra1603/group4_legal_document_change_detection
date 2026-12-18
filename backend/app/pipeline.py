@@ -23,6 +23,7 @@ import zipfile
 from xml.etree.ElementTree import ParseError
 
 from .document_processing.parser.legal_structure_parser import parse_docx
+from .document_processing.structure_validation import count_raw_docx_blocks, validate_parsed_document
 
 logger = logging.getLogger(__name__)
 MISSING_COMPONENTS = (
@@ -116,6 +117,22 @@ def parse_documents(documents: list[DocumentInput], work_dir: Path,
             raise PipelineInputError("NO_ARTICLES", "Khong tim thay Dieu trong V1 hoac S.",
                                      document.document_id)
         # References without articles remain usable as blocks/table context.
+        try:
+            tree["structure_validation"] = validate_parsed_document(
+                tree,
+                is_amendment=(document.role == "AMENDMENT"),
+                expected_block_count=count_raw_docx_blocks(source),
+            )
+        except TimeoutError:
+            raise
+        except Exception:
+            logger.warning("Structure validation failed for %s", document.document_id)
+            tree["structure_validation"] = {"issues": [{
+                "severity": "WARNING",
+                "code": "STRUCTURE_VALIDATION_UNAVAILABLE",
+                "message": "Chưa kiểm tra được cấu trúc DOCX. Hãy rà lại số điều và phần nội dung có thể bị thiếu.",
+            }]}
+        check_deadline(deadline)
         parsed.append(ParsedDocument(document, tree,
                                      "CONVERTED_DOCX" if converted else "DOCX"))
     return parsed
@@ -166,6 +183,18 @@ def run_comparison(documents: list[DocumentInput], comparison_id: str, *,
                     report["warnings"].append(issue(
                         "parser", warning.get("code", "PARSER_WARNING"),
                         f"{item.document.document_id}: {warning.get('message', '')}",
+                    ))
+                validation = item.tree.get("structure_validation") or {}
+                for finding in validation.get("issues", []):
+                    location = finding.get("location") or ""
+                    source_refs = finding.get("source_refs") or []
+                    where_parts = [part for part in (location, ", ".join(source_refs)) if part]
+                    where = f" [{' | '.join(where_parts)}]" if where_parts else ""
+                    severity = finding.get("severity", "WARNING")
+                    report["warnings"].append(issue(
+                        "structure_validation",
+                        finding.get("code", "STRUCTURE_VALIDATION_ISSUE"),
+                        f"{item.document.document_id} ({severity}){where}: {finding.get('message', '')}",
                     ))
                 if item.source_format == "CONVERTED_DOCX":
                     report["warnings"].append(issue(
