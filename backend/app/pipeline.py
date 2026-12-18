@@ -117,11 +117,22 @@ def parse_documents(documents: list[DocumentInput], work_dir: Path,
             raise PipelineInputError("NO_ARTICLES", "Khong tim thay Dieu trong V1 hoac S.",
                                      document.document_id)
         # References without articles remain usable as blocks/table context.
-        tree["structure_validation"] = validate_parsed_document(
-            tree,
-            is_amendment=(document.role == "AMENDMENT"),
-            expected_block_count=count_raw_docx_blocks(source),
-        )
+        try:
+            tree["structure_validation"] = validate_parsed_document(
+                tree,
+                is_amendment=(document.role == "AMENDMENT"),
+                expected_block_count=count_raw_docx_blocks(source),
+            )
+        except TimeoutError:
+            raise
+        except Exception:
+            logger.warning("Structure validation failed for %s", document.document_id)
+            tree["structure_validation"] = {"issues": [{
+                "severity": "WARNING",
+                "code": "STRUCTURE_VALIDATION_UNAVAILABLE",
+                "message": "Chưa kiểm tra được cấu trúc DOCX. Hãy rà lại số điều và phần nội dung có thể bị thiếu.",
+            }]}
+        check_deadline(deadline)
         parsed.append(ParsedDocument(document, tree,
                                      "CONVERTED_DOCX" if converted else "DOCX"))
     return parsed

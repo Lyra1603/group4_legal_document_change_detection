@@ -375,5 +375,26 @@ class StructureValidationTests(unittest.TestCase):
         self.assertFalse(any(w["code"] == "INVALID_NUMBER" for w in sv_warnings))
 
 
+    def test_validator_failure_keeps_text_diff_and_reports_warning(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        from backend.app.demo_runner import run_demo_analysis
+        from backend.app.pipeline import DocumentInput, run_comparison
+
+        folder = Path(__file__).resolve().parents[2] / "data/raw/case_02"
+        base = folder / "22_2019_TT-NHNN_v1.docx"
+        amendment = folder / "08_2020_TT-NHNN.docx"
+        docs = [DocumentInput("v1", "BASE", base.name, base),
+                DocumentInput("s", "AMENDMENT", amendment.name, amendment)]
+        with patch("backend.app.pipeline.validate_parsed_document", side_effect=ValueError("broken check")):
+            report = run_comparison(docs, "sv-fallback-test", analysis_runner=run_demo_analysis)
+
+        self.assertIn(report["status"], {"SUCCESS", "PARTIAL"})
+        self.assertTrue(any(row["text_diff"] is not None for row in report["results"]))
+        self.assertEqual([], report["errors"])
+        warnings = [w for w in report["warnings"] if w["code"] == "STRUCTURE_VALIDATION_UNAVAILABLE"]
+        self.assertEqual(["v1", "s"], [w["message"].split()[0] for w in warnings])
+
+
 if __name__ == "__main__":
     unittest.main()
