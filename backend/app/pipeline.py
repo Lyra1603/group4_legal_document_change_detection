@@ -23,6 +23,7 @@ import zipfile
 from xml.etree.ElementTree import ParseError
 
 from .document_processing.parser.legal_structure_parser import parse_docx
+from .document_processing.structure_validation import validate_parsed_document
 
 logger = logging.getLogger(__name__)
 MISSING_COMPONENTS = (
@@ -116,6 +117,9 @@ def parse_documents(documents: list[DocumentInput], work_dir: Path,
             raise PipelineInputError("NO_ARTICLES", "Khong tim thay Dieu trong V1 hoac S.",
                                      document.document_id)
         # References without articles remain usable as blocks/table context.
+        tree["structure_validation"] = validate_parsed_document(
+            tree, is_amendment=(document.role == "AMENDMENT")
+        )
         parsed.append(ParsedDocument(document, tree,
                                      "CONVERTED_DOCX" if converted else "DOCX"))
     return parsed
