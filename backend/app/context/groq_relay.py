@@ -142,6 +142,17 @@ class GroqBudget:
                         headers={"Authorization": "Bearer " + self.key},
                         timeout=min(45, limit - now, deadline() - now),
                     )
+                except (httpx.ConnectError, httpx.ConnectTimeout, httpx.ReadError,
+                        httpx.RemoteProtocolError) as exc:
+                    # At most one retry total, shared with the 429 path. Keep
+                    # charging both attempts: a reset may follow a sent request.
+                    rate_error = "GROQ_UPSTREAM_UNAVAILABLE"
+                    backoff = 1.0 + self.jitter()
+                    self._record(session, code=rate_error, transport_error=type(exc).__name__, sent=True)
+                    if attempt == 0 and self.clock() + backoff + 1 < min(limit, deadline()):
+                        self.pause_until = max(self.pause_until, self.clock() + backoff)
+                        continue
+                    return self._fail(session, rate_error, sent=True)
                 except httpx.TimeoutException:
                     return self._fail(session, "GROQ_UPSTREAM_TIMEOUT", sent=True)
                 except httpx.RequestError:
@@ -184,6 +195,12 @@ class GroqBudget:
                     if attempt == 0:
                         continue
                     return self._fail(session, rate_error)
+                if response.status_code in {502, 503, 504} and attempt == 0:
+                    rate_error = "GROQ_UPSTREAM_UNAVAILABLE"
+                    backoff = duration(response.headers.get("retry-after", "")) or (1.0 + self.jitter())
+                    if now + backoff + 1 < min(limit, deadline()):
+                        self.pause_until = max(self.pause_until, now + backoff)
+                        continue
                 if response.status_code != 200 or not isinstance(body, dict):
                     code = ("GROQ_ACCESS_DENIED" if response.status_code in {401, 402, 403}
                             else "GROQ_UPSTREAM_UNAVAILABLE" if response.status_code >= 500

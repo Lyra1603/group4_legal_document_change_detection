@@ -17,7 +17,7 @@ python -m venv .venv
 ./scripts/start-shared-demo.ps1
 ```
 
-Mở http://127.0.0.1:8002. Chạy theo [runbook nghiệm thu demo](docs/demo-acceptance.md). Cấu hình Docker, provider và corpus nằm trong [hướng dẫn máy chủ chung](docs/shared-web-demo.md). Không nhập khóa trong trình duyệt hoặc công khai máy chủ ra Internet.
+Mở http://127.0.0.1:8002. Nếu cổng đã có demo khác, chạy với `-Port 8010` (hoặc `-Port 0` để chọn cổng trống và đọc URL launcher in ra). Chạy theo [runbook nghiệm thu demo](docs/demo-acceptance.md). Cấu hình Docker, provider và corpus nằm trong [hướng dẫn máy chủ chung](docs/shared-web-demo.md). Không nhập khóa trong trình duyệt hoặc công khai máy chủ ra Internet.
 
 Để chuẩn bị cả đồ thị trực tiếp và ngữ nghĩa cho buổi demo, chạy `./scripts/start-shared-demo.ps1 -BuildGraph`. Lệnh dựng từ kho DOCX của checkout và in hai đường dẫn để dùng lại bằng `-DocumentGraphFile` và `-KnowledgeResults`. Đồ thị này mở được ở chế độ offline.
 

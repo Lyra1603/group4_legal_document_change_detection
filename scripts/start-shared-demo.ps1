@@ -1,7 +1,7 @@
 # Starts the Windows shared demo; corpus artifacts can be built explicitly.
 [CmdletBinding()]
 param(
-    [ValidateRange(1, 65535)][int] $Port = 8002,
+    [ValidateRange(0, 65535)][int] $Port = 8002,
     [string] $ProviderEnvFile,
     [string] $DocumentGraphFile,
     [string] $SemanticGraphCases,
@@ -42,7 +42,7 @@ function Confirm-DemoDependencies {
     }
 }
 
-$argv = @('-m', 'backend.shared_demo', '--host', '127.0.0.1', '--port', "$Port")
+$argv = @('-m', 'backend.shared_demo', '--host', '127.0.0.1')
 if ($ProviderEnvFile) {
     $config = Resolve-DemoPath $ProviderEnvFile Leaf '-ProviderEnvFile'
     $configRoot = Join-Path $repo 'deploy\lightrag'
@@ -71,10 +71,14 @@ if ($KnowledgeResults) {
 if (-not $CheckProviders) {
     # Catch an occupied port before creating runtime files; uvicorn still owns the bind.
     $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, $Port)
-    try { $listener.Start() }
-    catch { throw "Cannot bind 127.0.0.1:${Port}. Stop the other demo or choose -Port." }
+    try {
+        $listener.Start()
+        $Port = $listener.LocalEndpoint.Port
+    }
+    catch { throw "Cannot bind 127.0.0.1:${Port}. Choose a free -Port or use -Port 0; leave the other demo running." }
     finally { $listener.Stop() }
 
+    $argv += @('--port', "$Port")
     Confirm-DemoDependencies
     if ($ProviderEnvFile) {
         if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
@@ -103,11 +107,12 @@ if (-not $CheckProviders) {
 
 # Provider settings are read from the opted-in file only. Restore the caller's
 # environment even when the child exits unsuccessfully or Ctrl+C is pressed.
+# LEGAL_DEADLINE_SECONDS is a non-credential application setting, not a provider override.
 $saved = @{}
 Push-Location -LiteralPath $repo
 try {
     $prefix = '^(POCS_|HCI_|GROQ_|JINA_|OPENAI_|ANTHROPIC_|GEMINI_|LEGAL_|LIGHTRAG_)'
-    Get-ChildItem Env: | Where-Object { $_.Name -match $prefix } | ForEach-Object {
+    Get-ChildItem Env: | Where-Object { $_.Name -match $prefix -and $_.Name -ne 'LEGAL_DEADLINE_SECONDS' } | ForEach-Object {
         $saved[$_.Name] = $_.Value
         Remove-Item -LiteralPath "Env:$($_.Name)"
     }
