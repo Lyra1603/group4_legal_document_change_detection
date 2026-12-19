@@ -83,7 +83,8 @@ function processStage(text) {
 }
 function setBusy(busy) {
   state.busy = busy;
-  $('#compare-form').querySelectorAll('button,input,select').forEach(el => {el.disabled = busy;});
+  const formLocked = busy || !state.config;
+  $('#compare-form').querySelectorAll('button,input,select').forEach(el => {el.disabled = formLocked;});
   const lookupOnly = state.config?.target_lookup_enabled && !state.v1.length;
   $('#submit-button').disabled = busy || !state.config || !state.s.length || (!lookupOnly && !state.v1.length);
   $('#submit-button').textContent = lookupOnly ? 'Tìm văn bản gốc' : 'Bắt đầu đối chiếu';
@@ -198,7 +199,7 @@ function validateFiles(selection) {
   if (total > state.config.max_total_bytes) throw new Error('Tổng dung lượng các file vượt giới hạn cho phép.');
 }
 async function choose(role, files) {
-  if (state.busy) return;
+  if (state.busy || !state.config) return;
   const incoming = Array.from(files);
   if (!incoming.length) return;
   if (role !== 'references' && incoming.length !== 1) {message('Mỗi ô V1 hoặc S chỉ nhận một file.',true); return;}
@@ -238,7 +239,7 @@ for (const [id, role] of [['v1-file','v1'],['s-file','s'],['reference-files','re
 }
 document.querySelectorAll('.upload-slot').forEach(slot => {
   const drop = slot.querySelector('.dropzone');
-  for (const type of ['dragenter','dragover']) drop.addEventListener(type,event => {event.preventDefault(); if (!state.busy) drop.classList.add('dragover');});
+  for (const type of ['dragenter','dragover']) drop.addEventListener(type,event => {event.preventDefault(); if (!state.busy && state.config) drop.classList.add('dragover');});
   drop.addEventListener('dragleave',()=>drop.classList.remove('dragover'));
   drop.addEventListener('drop',event=>{event.preventDefault();drop.classList.remove('dragover');choose(slot.dataset.role,event.dataTransfer.files);});
 });

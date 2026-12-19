@@ -322,3 +322,6 @@ iframe.case-desk-preview,.case-desk-preview iframe{display:block;width:100%;heig
 .claim-review-toggle[data-review-state="AGREE"] { color: #167649; border-color: #167649; }
 .claim-review-toggle[data-review-state="REJECT"] { color: #ba2929; border-color: #ba2929; }
 @media (max-width: 760px) { .candidate-preview { width: 94vw; } .candidate-preview-header { flex-wrap: wrap; } .candidate-preview-actions { margin-left: auto; } }
+
+/* File pickers do not accept input until the demo API is ready. */
+.dropzone:has(input:disabled),.file-button:has(input:disabled){cursor:not-allowed;opacity:.65}

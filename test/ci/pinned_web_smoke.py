@@ -4,11 +4,12 @@ The explicit retrieval double validates UI/service wiring, not retrieval quality
 """
 from contextlib import contextmanager
 import argparse
+import asyncio
 import json
 from pathlib import Path
 import socket
 from tempfile import TemporaryDirectory
-from threading import Thread
+from threading import Event,Thread
 from time import monotonic,sleep
 
 import httpx
@@ -45,6 +46,14 @@ def web(app):
    if thread.is_alive():raise RuntimeError('CONTRACT_WEB_STOP_TIMEOUT')
 
 
+def hold_config(app, gate):
+ async def wrapped(scope, receive, send):
+  if scope['type']=='http' and scope['path']=='/api/demo/config':
+   if not await asyncio.to_thread(gate.wait, 20):
+    raise RuntimeError('CONTRACT_CONFIG_GATE_TIMEOUT')
+  await app(scope, receive, send)
+ return wrapped
+
 def main():
  global OUT
  parser=argparse.ArgumentParser(description=__doc__)
@@ -62,11 +71,25 @@ def main():
   try:
    for enabled in (True,False):
     app=make_app(sample,selection,folder/('enabled' if enabled else 'disabled'),RetrievalDouble(registry) if enabled else None, settings={'POCS_SEMANTIC_MODE':args.semantic_mode})
-    with web(app) as base:
+    config_ready=Event()
+    with web(app if enabled else hold_config(app,config_ready)) as base:
      page=browser.new_page(viewport={'width':1440,'height':1000});errors=[]
      page.on('pageerror',lambda error:errors.append(str(error)))
      try:
-      page.goto(base)
+      if not enabled:
+       # Keep config pending to exercise the same first-upload boundary on every runner.
+       try:
+        with page.expect_request('**/api/demo/config'):
+         page.goto(base,wait_until='commit')
+        expect(page.locator('#s-file')).to_be_disabled()
+        expect(page.locator('#v1-file')).to_be_disabled()
+        expect(page.locator('#reference-files')).to_be_disabled()
+        expect(page.locator('#sample-select')).to_be_disabled()
+       finally:
+        config_ready.set()
+      else:
+       page.goto(base)
+      expect(page.locator('#s-file')).to_be_enabled()
       if enabled:
        page.get_by_role('tab',name='Tra cứu đồ thị',exact=True).click()
        graph=page.get_by_role('region',name='Đồ thị quan hệ văn bản pháp luật')
@@ -82,6 +105,7 @@ def main():
        page.get_by_role('tab',name='Rà soát văn bản',exact=True).click()
       source=next((sample/CORPUS_DIR).glob('*-56666.docx'))
       page.locator('#s-file').set_input_files(source)
+      expect(page.locator('#s-list')).to_contain_text(source.name)
       page.get_by_role('button',name='Tìm văn bản gốc',exact=True).click()
       card=page.locator('#target-lookup .result-card').filter(has=page.get_by_role('heading',name='05/2011/TT-BTP',exact=True))
       candidate=card.locator('.report-issue').filter(has_text='05_2011_TT-BTP-26170.docx')
