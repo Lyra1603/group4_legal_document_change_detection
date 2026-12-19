@@ -75,7 +75,8 @@ def main():
                     expect(catalog_button).to_be_enabled()
                     expect(first).to_contain_text('Đã có báo cáo')
                     expect(page.locator('#s-list')).to_contain_text(source.name)
-                    expect(conclusion).to_contain_text('Trạng thái chưa phân tích quan hệ')
+                    expect(conclusion).to_contain_text('2/2 đích có kết quả so sánh')
+                    expect(conclusion).to_contain_text('Chưa có đồ thị cùng cạnh ngữ nghĩa đã xác minh.')
                     page.locator('[data-analysis-step="conclusion"]').click()
                     with page.expect_download() as download:
                         page.get_by_role('button', name='Tải báo cáo cấp S (JSON)').click()
