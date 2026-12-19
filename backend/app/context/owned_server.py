@@ -36,6 +36,26 @@ def read_provider_env(path=None):
     return values
 
 
+# Per-comparison index bounds: (default, lowest, highest). A larger S needs more
+# blocks; raising them costs more provider calls, so they stay explicit settings.
+INDEX_LIMITS = {'POCS_CONTEXT_MAX_CHUNKS': ((12, 30), 1, 400),
+                'POCS_CONTEXT_MAX_CHUNK_CHARS': ((2500, 5000), 500, 12000)}
+
+
+def index_limits(settings, mixed):
+    """Chunk count and size for one comparison; an invalid value is a configuration error."""
+    values = []
+    for name, (defaults, low, high) in INDEX_LIMITS.items():
+        raw = str(settings.get(name, '')).strip()
+        if not raw:
+            values.append(defaults[0] if mixed else defaults[1])
+            continue
+        if not raw.isascii() or not raw.isdecimal() or not low <= int(raw) <= high:
+            raise RetrievalError('REAL_SERVICE_CONFIGURATION_REQUIRED')
+        values.append(int(raw))
+    return tuple(values)
+
+
 def docker(args, timeout=60):
     try:
         result=subprocess.run(['docker',*args],capture_output=True,timeout=timeout,
@@ -74,6 +94,8 @@ class OwnedLightRAG:
         provider = settings.get('LEGAL_AI_PROVIDER', 'gemini')
         provider_env = provider_environment(settings)
         mixed = provider == 'groq-jina'
+        # Checked before docker run, so a bad bound never leaves a container behind.
+        max_chunks, max_chunk_chars = index_limits(settings, mixed)
         server_key=secrets.token_urlsafe(32)
         workspace='context_'+self.session_id
         self.image_id=docker(['image','inspect',IMAGE,'--format','{{.Id}}'])
@@ -98,7 +120,7 @@ class OwnedLightRAG:
             raise ValueError('Multiline environment value rejected')
         self.profile = {
             'provider': provider, 'model': env['LLM_MODEL'],
-            'embedding_provider': 'jina' if mixed else provider,
+            'embedding_provider': env['EMBEDDING_BINDING'],
             'embedding_model': env['EMBEDDING_MODEL'],
             'embedding_dim': int(env['EMBEDDING_DIM']),
         }
@@ -121,7 +143,7 @@ class OwnedLightRAG:
             raise RetrievalError('SERVER_PORT_UNVERIFIED')
         config=LightRAGConfig('http://'+address,workspace,api_key=server_key,
                               timeout=180, top_k=8, max_tokens=3000 if mixed else 6000,
-                              max_chunks=12 if mixed else 30, max_chunk_chars=2500 if mixed else 5000,
+                              max_chunks=max_chunks, max_chunk_chars=max_chunk_chars,
                               mode=settings.get('POCS_LIGHTRAG_MODE', 'naive' if mixed else 'mix'))
         self.client=LightRAGClient(config,self.comparison_id,self.directory/'leases',deadline=self.deadline)
         startup=min(self.deadline,time.monotonic()+90)

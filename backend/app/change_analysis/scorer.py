@@ -8,6 +8,7 @@ PRIORITY = ('CONSEQUENCES_SANCTIONS', 'RIGHTS_DUTIES_ACTIONS', 'SUBJECT_OBJECT',
 
 def score_changes(semantic):
     scores = []
+    incomplete = bool(semantic.get('coverage', {}).get('unexplained_indices'))
     for change in semantic['changes']:
         aspects = change['aspects']
         groups = {a['field_group'] for a in aspects}
@@ -18,7 +19,7 @@ def score_changes(semantic):
         if change['is_meaningful_change'] is False and not aspects:
             category, level = 'WORDING_ONLY', 'LOW'
             reason = 'Chỉ đổi cách diễn đạt, giữ nguyên nghĩa.'
-        elif change['is_meaningful_change'] is True and aspects and not warnings and all(
+        elif change['is_meaningful_change'] is True and aspects and not incomplete and not warnings and all(
             aspect['field_group'] == 'TIME_QUANTITY'
             and aspect['old_quote'] and aspect['new_quote']
             and deadline_values(aspect['old_quote'], aspect['new_quote']) == (
@@ -30,10 +31,13 @@ def score_changes(semantic):
             level = 'HIGH'
             reason = 'Thời hạn thay đổi và có trích dẫn đối chiếu trước và sau.'
         else:
-            reason = (f'Nhóm chính {category} lấy từ khía cạnh đã xác định. ' if category else '')
-            reason += 'Chưa đủ căn cứ chấm mức tác động theo rubric.'
+            reason = ('Cần đối chiếu các vùng còn thiếu trước khi chấm mức tác động.' if incomplete else
+                      'Chưa đủ căn cứ chấm mức tác động theo tiêu chí.')
             warnings.append(reason)
-        scores.append({'change_id': change['change_id'], 'category': category, 'significance': level,
-                       'is_critical': False if level is not None else None, 'reason': reason,
-                       'needs_review': bool(warnings), 'review_reason': ' '.join(dict.fromkeys(warnings))})
+        score = {'change_id': change['change_id'], 'category': category, 'significance': level,
+                 'is_critical': False if level is not None else None, 'reason': reason,
+                 'needs_review': bool(warnings), 'review_reason': ' '.join(dict.fromkeys(warnings))}
+        if level is not None:
+            score['basis'] = 'RUBRIC_RULE'
+        scores.append(score)
     return scores

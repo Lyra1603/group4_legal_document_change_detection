@@ -68,6 +68,9 @@ class AmendmentItem(TypedDict):
     needs_review: bool
     review_reason: str
 
+ImpactRule = Literal['LIMITED_PROCEDURE', 'SUBSTANTIAL_CHANGE', 'CORE_REVERSAL']
+
+
 class ChangeAspect(TypedDict):
     aspect_id: str
     field_group: Optional[str]
@@ -79,6 +82,9 @@ class ChangeAspect(TypedDict):
     new_quote: Optional[str]
     needs_review: bool
     review_reason: str
+    affected_party: NotRequired[Optional[str]]
+    impact_rule: NotRequired[ImpactRule]
+    impact_reason: NotRequired[str]
 
 
 class SemanticChange(TypedDict):
@@ -103,11 +109,32 @@ class SemanticDiffResult(TypedDict):
 class SemanticCoveragePoint(TypedDict):
     point_index: int
     text_diff_indices: list[int]
+    region_ids: NotRequired[list[str]]
+    wording_details: NotRequired[str]
+
+
+class SemanticRegion(TypedDict):
+    region_id: str
+    text_diff_index: int
+    old_start: int
+    old_end: int
+    old_text: str
+    new_start: int
+    new_end: int
+    new_text: str
 
 
 class SemanticCoverage(TypedDict):
     points: list[SemanticCoveragePoint]
     unexplained_indices: list[int]
+    regions: NotRequired[list[SemanticRegion]]
+    rejected_points: NotRequired[list[str]]
+    region_reviews: NotRequired[list['SemanticRegionReview']]
+
+
+class SemanticRegionReview(TypedDict):
+    index: int
+    question: str
 
 class LegacyScoringResult(TypedDict):
     category: str
@@ -129,6 +156,7 @@ class AlignedPair(TypedDict):
 
 
 class ScoringResult(TypedDict):
+    basis: NotRequired[Literal['RUBRIC_RULE']]
     change_id: str
     category: Optional[str]
     significance: Optional[Literal['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']]

@@ -49,3 +49,4 @@ Mở http://127.0.0.1:8000 và chọn V1, S, tham chiếu tùy chọn. `backend.
 ```
 
 Xem số test pass, fail, skip và expected failure riêng biệt; bộ test xanh không thay thế chạy trình duyệt trên dữ liệu và provider thật.
+- [Luồng phân tích và rà soát](docs/review-workflow.md)

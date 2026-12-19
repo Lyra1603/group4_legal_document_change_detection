@@ -22,13 +22,13 @@ def run(output, env_file, channel):
     output.mkdir(parents=True, exist_ok=True)
     for name, content in files.items():
         (output / name).write_bytes(content)
-    settings = read_provider_env(env_file) if env_file else {'HCI_SEMANTIC_MODE': 'mock'}
+    settings = read_provider_env(env_file) if env_file else {'POCS_SEMANTIC_MODE': 'mock'}
     service = SharedContextService(ROOT, output / 'runtime', settings)
     mode = service.semantic_model.mode
     if mode not in {'LLM_MOCK', 'LLM_LIVE'}:
         service.close()
         raise ValueError('Configure semantic mock or live mode before recording')
-    label = 'LLM mock' if mode == 'LLM_MOCK' else 'LLM thật'
+    label = 'LLM mô phỏng' if mode == 'LLM_MOCK' else 'Đề xuất từ LLM'
     with patch('backend.shared_demo.load_catalog', return_value=[]), web_server(
             None, output / 'runtime', port=8002, service=service) as base, sync_playwright() as playwright:
         browser = playwright.chromium.launch(channel=channel)
@@ -60,7 +60,7 @@ def run(output, env_file, channel):
                 report = comparison.value.json()
                 reports.append(report)
                 items = page.locator('#report-items')
-                expect(items).to_contain_text('Phân tích ý nghĩa', timeout=12000)
+                expect(items).to_contain_text('Kết luận và mức tác động', timeout=12000)
                 if index == 0:
                     expect(items.get_by_text(label, exact=True)).to_be_visible(timeout=8000)
                     row = next(r for r in report['targets'][0]['report']['results'] if r['text_diff'])
@@ -68,7 +68,7 @@ def run(output, env_file, channel):
                     assert semantic['changes'][0]['is_meaningful_change'] is True
                     assert semantic['changes'][0]['aspects'][0]['field_group'] == 'TIME_QUANTITY'
                     assert not semantic['coverage']['unexplained_indices']
-                    evidence = items.locator('summary').filter(has_text='Bằng chứng nhận định').first
+                    evidence = items.locator('details.item-evidence > summary').first
                     evidence.click()
                     expect(evidence.locator('..')).to_contain_text('15 ngày')
                 else:

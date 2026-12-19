@@ -67,6 +67,16 @@ def graph_view(graph, registry):
     return dict(kind='OBSERVED_LIGHTRAG_KG_NOT_LEGAL_VERDICT', nodes=nodes, edges=edges, audit=audit)
 
 
+def pack_context_blocks(settings):
+    """Join adjacent cited blocks before indexing: fewer provider calls, same quotes.
+
+    Groq/Jina always packs. Other profiles pack when POCS_CONTEXT_PACK_BLOCKS=true.
+    """
+    if settings.get('LEGAL_AI_PROVIDER') == 'groq-jina':
+        return True
+    return str(settings.get('POCS_CONTEXT_PACK_BLOCKS', '')).strip().lower() in ('1', 'true', 'yes')
+
+
 class SharedContextService:
     def __init__(self, root, runtime, settings, *, server_factory=OwnedLightRAG):
         self.root, self.runtime = Path(root), Path(runtime)
@@ -215,13 +225,11 @@ class SharedContextService:
                         artifact['graph'] = graph_view(client.graph(), registry)
                     except (RetrievalError, ValueError):
                         artifact['issues'].append('GRAPH_UNAVAILABLE_OR_UNVERIFIED')
-            mixed = self.settings.get('LEGAL_AI_PROVIDER') == 'groq-jina'
-
             catalog = catalog if catalog is not None else lambda: load_catalog(self.root)
             outcome = run_demo_analysis(parsed, comparison_id, deadline,
                 priority_articles=priority,
                 context_client=client, context_sink=capture, graph_sink=finish_graph,
-                pack_context_blocks=mixed,
+                pack_context_blocks=pack_context_blocks(self.settings),
                 base_catalog=catalog, expected_base_number=expected_base_number, semantic_model=self.semantic_model)
             attempted_ids = {item['amendment_id'] for item in artifact['items']}
             if client is not None:

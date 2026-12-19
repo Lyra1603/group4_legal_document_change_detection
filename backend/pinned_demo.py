@@ -47,18 +47,20 @@ def prepare_sample(output,root=ROOT):
  return dict(sample_dir=str(sample),selection_file=str(output/'selection.json'),index_scope='SELECTED_DOCX_BLOCKS_ONLY')
 
 
-def make_app(sample,selection,output,client=None,semantic_cases=None):
+def make_app(sample,selection,output,client=None,semantic_cases=None,*,settings=None):
  """Expose an already indexed client; caller owns its lifecycle."""
  sample=Path(sample).resolve();output=Path(output);output.mkdir(parents=True,exist_ok=True)
+ app_settings={key: value for key, value in (settings or {}).items()
+               if key.startswith(('POCS_SEMANTIC_', 'POCS_INDIRECT_'))}
  graph,_=build_corpus_graph(sample)
  graphfile=output/'document-graph.json';write(graphfile,graph)
  if client is None:
-  return create_app(settings={},snapshot_root=sample,document_graph_path=graphfile,semantic_graph_cases=semantic_cases)
+  return create_app(settings=app_settings,snapshot_root=sample,document_graph_path=graphfile,semantic_graph_cases=semantic_cases)
  _,registry=prepare_pilot(sample,selection,client.comparison_id)
  binding=capture_binding(sample/CORPUS_DIR,sample/CATALOG_PATH);require_binding(graph['corpus_binding'],binding)
  if set(client.registry_sources)!=set(registry.chunks):raise ValueError('INDEX_SOURCE_MAP_MISMATCH')
  reader=PinnedCorpusReader(sample,binding,client,registry,graph)
- return create_app(settings={},service=PinnedContextService(reader),snapshot_root=sample,
+ return create_app(settings=app_settings,service=PinnedContextService(reader,settings=app_settings),snapshot_root=sample,
   document_graph_path=graphfile,semantic_graph_cases=semantic_cases,corpus_reader=reader)
 
 
@@ -84,12 +86,12 @@ def main(argv=None):
  try:
   sample=args.sample_dir.resolve()
   selection=json.loads(args.selection_file.read_text(encoding='utf-8')) if args.selection_file else None
+  settings=read_provider_env(args.provider_env_file) if (args.provider_env_file or not args.disable_retrieval) else {}
   if args.disable_retrieval:
-   app=make_app(sample,selection,output,semantic_cases=args.semantic_cases_file)
+   app=make_app(sample,selection,output,semantic_cases=args.semantic_cases_file,settings=settings)
   else:
    binding=capture_binding(sample/CORPUS_DIR,sample/CATALOG_PATH)
    graph,registry=prepare_pilot(sample,selection,identity)
-   settings=read_provider_env(args.provider_env_file)
    if settings.get('LEGAL_AI_PROVIDER')=='groq-jina':
     relay=GroqRelay(GroqBudget(settings,output/'groq-requests.jsonl'))
    server=OwnedLightRAG(output/'server',identity,settings,budget=args.budget,groq_relay=relay)
@@ -100,10 +102,10 @@ def main(argv=None):
    require_binding(binding,capture_binding(sample/CORPUS_DIR,sample/CATALOG_PATH))
    write(output/'index-manifest.json',dict(state='READY',index_scope=graph['index_scope'],
     corpus_binding=binding,full_corpus_indexed=False,source_map=registry.manifest()))
-   app=make_app(sample,selection,output,client,args.semantic_cases_file)
+   app=make_app(sample,selection,output,client,args.semantic_cases_file,settings=settings)
   print(f'Pinned corpus demo: http://127.0.0.1:{args.port}',flush=True)
   import uvicorn
-  uvicorn.run(app,host='127.0.0.1',port=args.port,log_level='warning')
+  uvicorn.run(app,host='127.0.0.1',port=args.port,proxy_headers=False,log_level='warning')
  except RetrievalError as error:
   parser.exit(1,'Demo unavailable: '+error.code+'\n')
  except (ValueError,OSError):

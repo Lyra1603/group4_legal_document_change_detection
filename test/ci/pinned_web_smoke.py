@@ -12,6 +12,7 @@ from threading import Thread
 from time import monotonic,sleep
 
 import httpx
+from docx import Document
 from playwright.sync_api import expect,sync_playwright
 import uvicorn
 from backend.pinned_demo import prepare_sample,make_app
@@ -30,7 +31,7 @@ class RetrievalDouble:
 
 @contextmanager
 def web(app):
- server=uvicorn.Server(uvicorn.Config(app,log_level='warning'))
+ server=uvicorn.Server(uvicorn.Config(app,proxy_headers=False,log_level='warning'))
  with socket.socket() as listener:
   listener.bind(('127.0.0.1',0));listener.listen();port=listener.getsockname()[1]
   thread=Thread(target=server.run,kwargs={'sockets':[listener]},daemon=True);thread.start()
@@ -48,6 +49,7 @@ def main():
  global OUT
  parser=argparse.ArgumentParser(description=__doc__)
  parser.add_argument('--channel',default=None)
+ parser.add_argument('--semantic-mode',choices=['local','mock'],default='local')
  parser.add_argument('--output-dir',type=Path,default=OUT)
  args=parser.parse_args();OUT=args.output_dir
  OUT.mkdir(parents=True,exist_ok=True)
@@ -59,7 +61,7 @@ def main():
   browser=pw.chromium.launch(channel=args.channel,headless=True)
   try:
    for enabled in (True,False):
-    app=make_app(sample,selection,folder/('enabled' if enabled else 'disabled'),RetrievalDouble(registry) if enabled else None)
+    app=make_app(sample,selection,folder/('enabled' if enabled else 'disabled'),RetrievalDouble(registry) if enabled else None, settings={'POCS_SEMANTIC_MODE':args.semantic_mode})
     with web(app) as base:
      page=browser.new_page(viewport={'width':1440,'height':1000});errors=[]
      page.on('pageerror',lambda error:errors.append(str(error)))
@@ -85,9 +87,74 @@ def main():
       candidate=card.locator('.report-issue').filter(has_text='05_2011_TT-BTP-26170.docx')
       expect(candidate).to_have_count(1,timeout=120000)
       if enabled:expect(candidate).to_have_attribute('data-index-snapshot-match','true')
-      candidate.get_by_role('button',name='Dùng phiên bản này',exact=True).click()
+      # Step 1 is resumable even before the first V1 has been compared.
+      page.reload()
+      expect(candidate).to_have_count(1,timeout=120000)
+      expect(page.locator('[data-analysis-step="diff"]')).to_be_disabled()
+      expect(page.locator('#s-list')).to_contain_text('Đã khôi phục báo cáo')
+      page.locator('#s-file').set_input_files(source)
+      expect(page.locator('#form-message')).to_contain_text('Đã nạp lại đúng S của phiên trước')
+      expect(candidate).to_have_count(1)
+      candidate.get_by_role('button',name='Kiểm tra văn bản',exact=True).click()
+      preview=page.get_by_role('dialog')
+      expect(preview.get_by_role('button',name='Dùng phiên bản này',exact=True)).to_be_enabled(timeout=120000)
+      expect(preview.get_by_role('heading', name='05/2011/TT-BTP', exact=False)).to_be_visible()
+      expect(preview.locator('.candidate-preview-content')).to_contain_text('Điều 24. Trách nhiệm thi hành')
+      preview.get_by_role('button',name='Đóng xem văn bản').click()
+      expect(preview).to_have_count(0)
+      expect(page.locator('[data-analysis-step="diff"]')).to_be_disabled()
+      def preview_unavailable(route):
+       response=route.fetch()
+       assert response.ok
+       payload=response.json()
+       payload.update(preview_available=False,blocks=[],warnings=[],message='Không đọc được nội dung xem trước.')
+       route.fulfill(response=response,json=payload)
+      preview_route='**/api/demo/targets/candidates/*/preview'
+      page.route(preview_route,preview_unavailable)
+      candidate.get_by_role('button',name='Kiểm tra văn bản',exact=True).click()
+      expect(preview.get_by_text('Không đọc được nội dung xem trước.',exact=True)).to_be_visible()
+      expect(preview.get_by_role('button',name='Dùng phiên bản này',exact=True)).to_be_enabled(timeout=120000)
+      preview.get_by_role('button',name='Dùng phiên bản này',exact=True).click()
+      page.unroute(preview_route,preview_unavailable)
       expect(page.get_by_role('heading',name='Báo cáo đối chiếu',exact=True)).to_be_visible(timeout=180000)
-      page.get_by_role('button',name='1. Tài liệu',exact=True).click()
+      if args.semantic_mode=='mock':
+       coverage=page.get_by_role('region',name='Độ bao phủ phân tích LLM')
+       expect(coverage).to_contain_text('Phân tích LLM (mô phỏng)')
+       expect(coverage).to_contain_text('Phủ đủ vùng thay đổi:')
+      # Reload the actual page, verify that the server restores the same report
+      # and active step without another comparison POST or semantic invocation.
+      # Session storage may only contain the opaque analysis reference and UI state.
+      stored=page.evaluate("JSON.parse(sessionStorage.getItem('pocs.analysis.resume.v1'))")
+      assert stored and set(stored) <= {'analysisId', 'step', 'targetIndex', 'scroll'}, stored and list(stored)
+      assert stored.get('step') in {'documents','diff','conclusion'}
+      assert stored.get('targetIndex') is None or type(stored['targetIndex']) is int
+      assert isinstance(stored.get('scroll',0), (int, float))
+      assert len(stored['analysisId']) == 32
+      original_comparison=page.locator('#report-meta').inner_text()
+      reload_posts=[]
+      def track_post(request):
+       if request.method=='POST' and ('/api/demo/analyses' in request.url or '/api/compare' in request.url):
+        reload_posts.append(request.url)
+      page.on('request',track_post)
+      page.reload()
+      expect(page.locator('[data-analysis-step="diff"]')).to_have_attribute('aria-current','step',timeout=120000)
+      expect(page.locator('#report-meta')).to_have_text(original_comparison,use_inner_text=True)
+      expect(page.locator('#diff-target-bar .target-chip.active')).to_contain_text('05/2011/TT-BTP')
+      page.locator('[data-analysis-step="documents"]').click()
+      page.reload()
+      expect(page.locator('#target-lookup')).to_be_visible(timeout=120000)
+      expect(page.locator('[data-analysis-step="documents"]')).to_have_attribute('aria-current','step')
+      expect(card).to_contain_text('Đã có báo cáo')
+      expect(page.locator('#s-list')).to_contain_text('Đã khôi phục báo cáo')
+      expect(page.locator('#submit-button')).to_be_disabled()
+      page.locator('#s-file').set_input_files(source)
+      expect(page.locator('#form-message')).to_contain_text('Đã nạp lại đúng S của phiên trước')
+      expect(card).to_contain_text('Đã có báo cáo')
+      page.locator('[data-analysis-step="diff"]').click()
+      expect(page.locator('#report-meta')).to_have_text(original_comparison,use_inner_text=True)
+      assert not reload_posts,reload_posts
+      page.remove_listener('request',track_post)
+      page.locator('[data-analysis-step="documents"]').click()
       context=card.locator('details.target-context');context.locator('summary').first.click()
       if enabled:
        expect(context.get_by_text('Trạng thái truy xuất: PARTIAL',exact=True)).to_be_visible()
@@ -105,16 +172,72 @@ def main():
       else:
        expect(context.get_by_text('Chưa truy xuất được ngữ cảnh. Báo cáo trước–sau vẫn có thể xem.',exact=True)).to_be_visible()
       context.screenshot(path=OUT/('enabled.png' if enabled else 'disabled.png'))
-      page.get_by_role('button',name='3. Kết luận',exact=True).click()
+      page.locator('[data-analysis-step="conclusion"]').click()
+      direct=page.locator('.direct-s-conclusion')
+      expect(direct.get_by_role('heading',name='Kết luận chung về S')).to_be_visible()
+      expect(direct.get_by_text('1/2 văn bản đích',exact=False)).to_be_visible()
+      if args.semantic_mode=='mock':
+       jump=direct.locator('.jump-diff-btn').first
+       expect(jump).to_be_visible()
+       jump.click()
+       expect(page.locator('#report-items article.jump-highlight')).to_have_count(1)
+       page.locator('[data-analysis-step="conclusion"]').click()
+       decision=direct.locator('.claim-review-toggle').first
+       expect(decision).to_have_attribute('data-review-state','PENDING')
+       pending=[]
+       review_route='**/api/demo/analyses/*/review-decisions'
+       def hold_review(route):
+        pending.append(route)
+       page.route(review_route,hold_review)
+       with page.expect_request(lambda request: request.method=='PATCH' and '/review-decisions' in request.url):
+        decision.click()
+       docx_button=page.get_by_role('button',name='Tải báo cáo cấp S (DOCX)',exact=True)
+       json_button=page.get_by_role('button',name='Tải báo cáo cấp S (JSON)',exact=True)
+       expect(docx_button).to_be_disabled()
+       expect(json_button).to_be_disabled()
+       expect(decision).to_be_disabled()
+       assert len(pending)==1
+       pending[0].continue_()
+       page.unroute(review_route,hold_review)
+       expect(decision).to_have_attribute('data-review-state','AGREE')
+       expect(docx_button).to_be_enabled()
+       expect(json_button).to_be_enabled()
+       decision.click()
+       expect(decision).to_have_attribute('data-review-state','REJECT')
+       decision.click()
+       expect(decision).to_have_attribute('data-review-state','PENDING')
+       decision.click()
+       expect(decision).to_have_attribute('data-review-state','AGREE')
+       page.reload()
+       expect(page.locator('[data-analysis-step="conclusion"]')).to_have_attribute('aria-current','step',timeout=120000)
+       expect(decision).to_have_attribute('data-review-state','AGREE')
+       with page.expect_download() as docx_download:
+        page.get_by_role('button',name='Tải báo cáo cấp S (DOCX)',exact=True).click()
+       exported=Document(docx_download.value.path())
+       assert len(exported.tables)==2
+       assert any('Đồng ý' in cell.text for table in exported.tables for row in table.rows for cell in row.cells)
+       assert all(any('Ý kiến người dùng' in cell.text for row in table.rows for cell in row.cells) for table in exported.tables)
       with page.expect_download() as download:
        page.get_by_role('button',name='Tải báo cáo cấp S (JSON)',exact=True).click()
       report=json.loads(download.value.path().read_text(encoding='utf-8'))
+      assert report['direct_conclusion']['statistics']['targets_with_diff']==1
       target=next(t for t in report['targets'] if t['document_number']=='05/2011/TT-BTP')
       assert any(r['text_diff'] is not None for r in target['report']['results'])
       assert bool(target['retrieval']['retrieval_attempted'])==enabled
+      if args.semantic_mode=='mock':
+       assert any(row['semantic_diff'] and 'coverage' in row['semantic_diff'] for row in target['report']['results'])
+       assert any(w['code'].startswith('LLM_') for w in target['report']['warnings'])
       if enabled:assert target['retrieval']['relevance_status']=='NOT_ASSESSED'
       assert not errors,errors
-      outcomes.append(dict(retrieval_enabled=enabled,text_diff=True,browser_errors=errors))
+      # A stale ID must not leave the old report visible or keep retrying an expired session.
+      # The init script runs after pagehide has saved the prior active ID.
+      page.add_init_script("sessionStorage.setItem('pocs.analysis.resume.v1', JSON.stringify({analysisId:'00000000000000000000000000000000',step:'diff'}))")
+      page.reload()
+      expect(page.locator('#form-message')).to_contain_text('Phiên phân tích trước đã hết hạn',timeout=120000)
+      expect(page.locator('#target-lookup')).to_be_hidden()
+      expect(page.locator('[data-analysis-step="diff"]')).to_be_disabled()
+      assert page.evaluate("sessionStorage.getItem('pocs.analysis.resume.v1')") is None
+      outcomes.append(dict(retrieval_enabled=enabled,text_diff=True,reload_resume=True,browser_errors=errors))
      except Exception:
       page.screenshot(path=OUT/'failure.png',full_page=True)
       raise

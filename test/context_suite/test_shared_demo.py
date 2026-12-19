@@ -66,7 +66,8 @@ class SharedDemoTests(unittest.TestCase):
     def index(self):
         response=self.client.post('/api/demo/corpus/index')
         self.assertEqual(response.status_code,202,response.text)
-        self.service.executor.submit(lambda:None).result(timeout=5)
+        # The real metadata CSV can take over five seconds on a synced drive.
+        self.service.executor.submit(lambda:None).result(timeout=30)
         return self.client.get('/api/demo/corpus').json()
 
     def compare(self):

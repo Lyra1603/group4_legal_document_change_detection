@@ -8,7 +8,7 @@ import re
 import unicodedata
 
 from ..pipeline import PipelineInputError
-from .amendment_linker import DOC_CODE, analyze_target_hint, base_document_numbers, iter_directives
+from .amendment_linker import DOC_CODE, QUOTED_TEXT, analyze_target_hint, base_document_numbers, iter_directives
 from .document_number import identify_document_number, normalize_document_number
 
 # The repository's previously exercised pair. These digests identify the exact
@@ -113,28 +113,8 @@ CITATION_PREFIX_HINT = re.compile(
 )
 
 
-HEADER_STOP_LINE = re.compile(
-    r'^\s*(?:'
-    r'C\u0103n\s+c\u1ee9|X\u00e9t\s+\u0111\u1ec1\s+ngh\u1ecb|Theo\s+\u0111\u1ec1\s+ngh\u1ecb|'
-    r'\u0110i\u1ec1u\s+1\b|Ch\u01b0\u01a1ng\s+I\b|'
-    r'(?:NGH\u1eca\s+\u0110\u1ecaNH|TH\u00d4NG\s+T\u01af(?:\s+LI\u00caN\s+T\u1ecaCH)?|QUY\u1ebeT\s+\u0110\u1ecaNH|CH\u1ec8\s+TH\u1eca|LU\u1eacT|B\u1ed8\s+LU\u1eacT|PH\u00c1P\s+L\u1ec6NH|NGH\u1eca\s+QUY\u1ebeT)\s*$'
-    r')',
-    re.I,
-)
-HEADER_ISSUANCE_DATE_LINE = re.compile(
-    r'^\s*(?:(?P<place>[^,\d]{2,40}),\s*)?'
-    r'ng\u00e0y\s+(?P<day>\d{1,2})\s*(?:th\u00e1ng\s+|[/\-])\s*(?P<month>\d{1,2})\s*(?:n\u0103m\s+|[/\-])\s*(?P<year>\d{4})'
-    r'\s*[.;]?\s*$',
-    re.I,
-)
-CITATION_PREFIX_HINT = re.compile(
-    r'\b(?:s\u1ed1|ngh\u1ecb\s+\u0111\u1ecbnh|th\u00f4ng\s+t\u01b0|quy\u1ebft\s+\u0111\u1ecbnh|lu\u1eadt|ph\u00e1p\s+l\u1ec7nh|ch\u1ec9\s+th\u1ecb|c\u0103n\s+c\u1ee9|theo)\b',
-    re.I,
-)
-
-
 def extract_document_date(source_blocks):
-    """Extract issuance date strictly from the header date line of S; return '' if absent."""
+    """Extract an actual calendar date from a document's issuance header."""
     for block in source_blocks[:12]:
         text = block.get('text', '')
         for raw_line in text.splitlines():
@@ -154,8 +134,12 @@ def extract_document_date(source_blocks):
                 day = int(match.group('day'))
                 month = int(match.group('month'))
                 year = int(match.group('year'))
-                if 1 <= day <= 31 and 1 <= month <= 12 and 1900 <= year <= 2100:
-                    return f'{year:04d}-{month:02d}-{day:02d}'
+                if not 1900 <= year <= 2100:
+                    continue
+                try:
+                    return date(year, month, day).isoformat()
+                except ValueError:
+                    continue
     return ''
 
 
@@ -342,11 +326,20 @@ _LOCAL_AUTHORITY = re.compile(
     r'(?P<name>[^\W_]+(?:[ \t]+[^\W_]+){0,5})',
     re.I,
 )
-_CITED_ISSUER = re.compile(r'^\s*,?\s*(?:của|do)\s+', re.I)
+_CITED_ISSUER = re.compile(r'^\s*,?\s*(?:của|do|(?:được\s+)?ban\s+hành\s+bởi)\s+', re.I)
 _CITED_DATE = re.compile(
     r'^\s*,?\s*ngày\s+(?:\d{1,2}\s+tháng\s+\d{1,2}\s+năm\s+\d{4}|\d{1,2}/\d{1,2}/\d{4})',
     re.I,
 )
+_CENTRAL_AUTHORITY = re.compile(
+    r'^(?:bộ\s+(?:tư pháp|tài chính|nội vụ|công an|quốc phòng|công thương|y tế|'
+    r'giáo dục và đào tạo|thông tin và truyền thông|giao thông vận tải|xây dựng|'
+    r'tài nguyên và môi trường|kế hoạch và đầu tư|nông nghiệp và phát triển nông thôn)|'
+    r'ngân hàng nhà nước(?: việt nam)?|'
+    r'chính phủ|thủ tướng chính phủ|quốc hội|ủy ban thường vụ quốc hội)\b',
+    re.I,
+)
+_CENTRAL_ISSUER_TITLE = re.compile(r'^(?:bộ trưởng (?=bộ )|thống đốc (?=ngân hàng nhà nước\b))', re.I)
 
 
 def _local_issuer(value):
@@ -366,12 +359,22 @@ def _local_issuer(value):
     return f'{body} {match["level"].casefold()} {" ".join(names)}'
 
 
-def _citation_identity(number, citations, *, include_unrecognized=False):
+def _issuer(value):
+    local = _local_issuer(value)
+    if local:
+        return local
+    text = ' '.join(unicodedata.normalize('NFC', value).split())
+    # Compare officeholder titles in S with the institution named in a V1 header.
+    match = _CENTRAL_AUTHORITY.match(_CENTRAL_ISSUER_TITLE.sub('', text))
+    return match[0].casefold().removesuffix(' việt nam') if match else ''
+
+
+def _citation_identity(number, citations):
     issuers, dates = set(), set()
-    unrecognized = False
+    unrecognized_issuer = False
     for text in citations:
         # A quotation can itself contain a document number being edited.
-        target_text = re.sub(r'“[^”]*”|"[^"]*"', ' | ', text)
+        target_text = QUOTED_TEXT.sub(' | ', text)
         for code in DOC_CODE.finditer(target_text):
             if normalize_document_number(code.group()) != number:
                 continue
@@ -385,15 +388,17 @@ def _citation_identity(number, citations, *, include_unrecognized=False):
             issuer_prefix = _CITED_ISSUER.match(suffix)
             if issuer_prefix:
                 issuer_text = suffix[issuer_prefix.end():]
-                issuer = _local_issuer(issuer_text)
+                issuer = _issuer(issuer_text)
                 if issuer:
                     issuers.add(issuer)
-                elif re.match(r'(?:UBND|HĐND|Ủy ban nhân dân|Uỷ ban nhân dân|Hội đồng nhân dân)\b',
-                              issuer_text, re.I):
-                    unrecognized = True
-    if include_unrecognized:
-        return issuers, dates, unrecognized
-    return issuers, dates
+                else:
+                    unrecognized_issuer = True
+                # Some citations give the authority before the date.
+                prefix = re.match(r'^[^,;:.\d]{1,100}?(?=\s*,?\s*ngày\s+\d)', issuer_text, re.I)
+                date_after = _CITED_DATE.match(issuer_text[prefix.end():]) if prefix else None
+                if date_after and (value := parse_vn_date(date_after[0])):
+                    dates.add(value)
+    return issuers, dates, unrecognized_issuer
 
 
 _LEVEL_WORDS = frozenset('tỉnh thành phố huyện quận xã phường thị trấn'.split())
@@ -409,8 +414,7 @@ def _pretty_issuer(issuer):
 def cited_identity(number, instructions):
     """Issuers and dates that S's own instructions state for a target's number."""
     issuers, dates, unrecognized_issuer = _citation_identity(
-        number, (ins.get('scope_quote', ins.get('quote', '')) for ins in instructions or []),
-        include_unrecognized=True)
+        number, (ins.get('scope_quote', ins.get('quote', '')) for ins in instructions or []))
     return {'issuers': issuers, 'dates': dates, 'unrecognized_issuer': unrecognized_issuer}
 
 
@@ -425,7 +429,7 @@ def identity_conflict(number, instructions, issuing_body='', date_value=''):
     if cited['unrecognized_issuer']:
         return (f'S nêu cơ quan ban hành của {number} nhưng hệ thống chưa xác minh được tên cơ quan '
                 'đó nên chưa đối chiếu được với bản ghi danh mục')
-    record_issuer = _local_issuer(issuing_body or '')
+    record_issuer = _issuer(issuing_body or '')
     if _conflicts(record_issuer, cited['issuers']):
         return (f'chỉ dẫn của S nêu cơ quan ban hành {", ".join(_pretty_issuer(i) for i in sorted(cited["issuers"]))} '
                 f'còn bản ghi danh mục ghi {issuing_body.strip()}')
@@ -440,6 +444,10 @@ def identity_conflict(number, instructions, issuing_body='', date_value=''):
     return ''
 
 
+def _unverified_cited_issuer(number):
+    return (f'S nêu cơ quan ban hành của {number} nhưng hệ thống chưa xác minh được. '
+            'Cần làm rõ cơ quan ban hành trong chỉ dẫn của S trước khi đối chiếu V1.')
+
 
 def _conflicts(value, expected):
     return bool(value and expected and value not in expected)
@@ -453,7 +461,7 @@ def _header_issuer(blocks):
                 return ''
             # The authority and locality can be on successive header lines.
             segment = re.split(r'\t+|\s{3,}', line.strip(), maxsplit=1)[0]
-            issuer = _local_issuer(segment) or _local_issuer(previous + ' ' + segment)
+            issuer = _issuer(segment) or _issuer(previous + ' ' + segment)
             if issuer:
                 return issuer
             previous = segment
@@ -480,26 +488,26 @@ def verify_comparison_base(base, amendment, catalog=None, *, expected_number=Non
         return actual
 
     citations = []
-    for _, text, scope, _ in iter_directives(amendment.tree['source_blocks']):
+    for _, text, scope, _, _ in iter_directives(amendment.tree['source_blocks'], with_scope=True):
         numbers, _, _, used_scope = analyze_target_hint(text, scope)
         if numbers == [actual]:
             citations.append(scope if used_scope else text)
-    if not citations:
-        return actual
-
-    issuers, dates = _citation_identity(actual, citations)
+    issuers, dates, unrecognized_issuer = _citation_identity(actual, citations)
+    if unrecognized_issuer:
+        raise PipelineInputError('V1_ISSUER_UNVERIFIED', _unverified_cited_issuer(actual))
     if len(issuers) > 1 or len(dates) > 1:
         raise PipelineInputError('V1_IDENTITY_AMBIGUOUS',
                                  'Chỉ dẫn cùng số hiệu nêu khác cơ quan hoặc ngày ban hành. Cần xác định đích.')
     is_local = bool(re.search(r'/(?:QĐ|NQ)-(?:UBND|HĐND|UB)$', actual))
-    if not (issuers or dates or is_local):
+    s_date = parse_vn_date(extract_document_date(amendment.tree['source_blocks']))
+    if not (issuers or dates or is_local or s_date):
         return actual
 
     catalog_matches = [entry for entry in get_entries() if entry.number == actual]
     digest = file_digest(base.document.path) if catalog_matches else None
     matching_upload = [entry for entry in catalog_matches if entry.digest == digest]
     blocks = base.tree['source_blocks']
-    observed = {_header_issuer(blocks), *(_local_issuer(entry.issuing_body) for entry in matching_upload)} - {''}
+    observed = {_header_issuer(blocks), *(_issuer(entry.issuing_body) for entry in matching_upload)} - {''}
     observed_dates = {parse_vn_date(extract_document_date(blocks)),
                       *(parse_vn_date(entry.date) for entry in matching_upload)} - {None}
     if any(_conflicts(issuer, issuers) for issuer in observed):
@@ -508,17 +516,23 @@ def verify_comparison_base(base, amendment, catalog=None, *, expected_number=Non
     if any(_conflicts(issued, dates) for issued in observed_dates):
         raise PipelineInputError('V1_IDENTITY_MISMATCH',
                                  f'Ngày ban hành của V1 không khớp chỉ dẫn của S về {actual}.')
-    if issuers and not observed:
+    if s_date and any(issued > s_date for issued in observed_dates):
+        raise PipelineInputError('V1_ISSUED_AFTER_S',
+                                 f'V1 {actual} ban hành sau ngày {s_date:%d/%m/%Y} của S.')
+    if expected_number and dates and not observed_dates:
+        raise PipelineInputError('V1_IDENTITY_UNVERIFIED',
+                                 f'Chưa xác minh được ngày ban hành của V1 {actual} theo chỉ dẫn của S.')
+    if issuers and not observed and (expected_number or is_local):
         raise PipelineInputError('V1_IDENTITY_UNVERIFIED',
                                  f'Chưa xác minh được cơ quan ban hành của V1 {actual}.')
 
-    known_issuers = {_local_issuer(entry.issuing_body) for entry in catalog_matches} - {''}
+    known_issuers = {_issuer(entry.issuing_body) for entry in catalog_matches} - {''}
     if not issuers and len(known_issuers) > 1:
         # A date only disambiguates if it is known for the uploaded file and
         # the remaining catalogue candidates identify a single authority.
         applicable = [entry for entry in catalog_matches
                       if not _conflicts(parse_vn_date(entry.date), dates)]
-        possible_issuers = {_local_issuer(entry.issuing_body) for entry in applicable}
+        possible_issuers = {_issuer(entry.issuing_body) for entry in applicable}
         if (not dates or not observed_dates or len(possible_issuers) != 1
                 or '' in possible_issuers or any(not parse_vn_date(entry.date) for entry in applicable)
                 or (observed and not observed.issubset(possible_issuers))):
@@ -535,25 +549,13 @@ def discover_targets(parsed, catalog):
     s_date_iso = extract_document_date(parsed.tree['source_blocks'])
     s_date = parse_vn_date(s_date_iso)
 
-    blocks_by_text = {}
-    for b in parsed.tree['source_blocks']:
-        raw = b.get('text', '')
-        stripped = re.sub(r'^\s*\u0110i\u1ec1u\s+\d+[a-z\u0111]?\s*[.:]\s*', '', raw, flags=re.I)
-        stripped = re.sub(r'^\s*\d+\s*\.\s*', '', stripped).strip()
-        if stripped and stripped not in blocks_by_text:
-            blocks_by_text[stripped] = b
-
     groups, prior_by_target, unresolved = {}, {}, []
-    for block, text, scope, _ in iter_directives(parsed.tree['source_blocks']):
+    for block, text, scope, _, scope_block in iter_directives(parsed.tree['source_blocks'], with_scope=True):
         codes, names, prior_codes, used_scope = analyze_target_hint(text, scope)
         source = dict(document_id='s', source_refs=[block['source_ref']], quote=block['text'])
-        if used_scope and scope:
-            scope_block = blocks_by_text.get(scope)
-            if scope_block:
-                source['scope_ref'] = scope_block['source_ref']
-                source['scope_quote'] = scope_block['text']
-            else:
-                source['scope_quote'] = scope
+        if used_scope and scope_block and scope_block is not block:
+            source['scope_ref'] = scope_block['source_ref']
+            source['scope_quote'] = scope_block['text']
         if prior_codes:
             source['prior_amendment_numbers'] = prior_codes
         if len(codes) != 1:
@@ -584,18 +586,22 @@ def discover_targets(parsed, catalog):
 
     targets = []
     for number, instructions in groups.items():
-        issuers, dates = _citation_identity(
+        issuers, dates, unrecognized_issuer = _citation_identity(
             number, (ins.get('scope_quote', ins['quote']) for ins in instructions))
         matches = by_number.get(number, [])
         compatible = [
             entry for entry in matches
-            if not _conflicts(_local_issuer(entry.issuing_body), issuers)
+            if not _conflicts(_issuer(entry.issuing_body), issuers)
             and not _conflicts(parse_vn_date(entry.date), dates)
         ]
-        target = _evaluate_target(number, instructions, compatible, fixture=fixture,
+        target = _evaluate_target(number, instructions, compatible, fixture=fixture and not unrecognized_issuer,
                                   s_date=s_date, prior_amendment_numbers=prior_by_target.get(number, []))
         if matches and not compatible:
             target['selection_reason'] = f'Các bản {number} trong kho có ngày hoặc cơ quan ban hành khác chỉ dẫn của S.'
+        target['cited_issuer_status'] = ('UNVERIFIED' if unrecognized_issuer else
+                                        'RECOGNIZED' if issuers else 'NOT_STATED')
+        if unrecognized_issuer:
+            target['selection_reason'] = _unverified_cited_issuer(number)
         targets.append(target)
     return dict(
         amendment_document=dict(

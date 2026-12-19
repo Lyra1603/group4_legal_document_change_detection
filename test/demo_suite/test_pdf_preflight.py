@@ -52,6 +52,23 @@ class PdfPreflightTests(TestCase):
         self.assertEqual((error.exception.code, error.exception.document_id), ('PDF_SCAN_UNSUPPORTED', 's'))
         self.assertIn('DOCX', str(error.exception))
 
+    def test_text_pdf_with_blank_page(self):
+        self.save_pdf('text')
+        with pymupdf.open(self.path) as pdf:
+            pdf.new_page()
+            pdf.saveIncr()
+        preflight_pdf(self.path)
+
+    def test_scan_with_alphabetic_footer(self):
+        if pymupdf is None:
+            self.skipTest('optional PyMuPDF not installed')
+        with pymupdf.open() as pdf:
+            page = pdf.new_page()
+            page.insert_image(page.rect, stream=b'P6\n1 1\n255\n\x80\x80\x80')
+            page.insert_text((40, page.rect.height - 30), 'Page 1')
+            pdf.save(self.path)
+        self.assert_code('PDF_SCAN_UNSUPPORTED')
+
     def test_encrypted_pdf(self):
         self.save_pdf('encrypted')
         self.assert_code('PDF_ENCRYPTED')

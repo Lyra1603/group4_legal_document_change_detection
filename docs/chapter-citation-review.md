@@ -8,6 +8,5 @@ Khi một quy định của B dẫn chiếu tên chương hoặc mục trong V1,
 python -m unittest test.context_suite.test_indirect_review
 ```
 
-Nguồn triển khai [HCI PR #35](https://github.com/BACHCONGDUNG/legal-document-review-hitl/pull/35).
 
 Khi backend đã bật phân tích trực tiếp bằng LLM thật, các Điều có quan hệ trong kho được ưu tiên trong giới hạn lượt gọi của một đích. Gợi ý này yêu cầu đồ thị đã xác minh và đúng số hiệu, checksum của V1. Thứ tự các mục trong báo cáo vẫn theo chỉ dẫn S.

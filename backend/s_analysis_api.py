@@ -3,12 +3,15 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from time import monotonic
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import uuid4
 
 from fastapi import File, Form, HTTPException, Response, UploadFile
+from pydantic import BaseModel, Field
+from .app.direct_report_docx import build_direct_report_docx
 
 from .app.change_analysis.indirect_conclusion import conclude_indirect_impacts
+from .app.change_analysis.direct_conclusion import conclude_target, conclude_s
 from .app.change_analysis.indirect_explanation import (
     ImpactAssessment, IndirectExplanationRun, provision_locator, rule_source_windows,
 )
@@ -23,7 +26,13 @@ from .app.context.version_history import check_versions, describe_v1
 from .app.s_scope import check_scope, civil_metadata
 
 
-def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_graph=None, decorate_lookup=None, *, snapshot_root=None, impact_model=None):
+class ReviewDecision(BaseModel):
+    claim_id: str = Field(min_length=1, max_length=512)
+    comparison_id: str = Field(min_length=1, max_length=128)
+    status: Literal['PENDING', 'AGREE', 'REJECT']
+
+
+def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_graph=None, decorate_lookup=None, *, snapshot_root=None, impact_model=None, direct_model=None):
     store = AnalysisStore()
     scope_root = getattr(app.state, 'scope_root', Path(__file__).resolve().parents[1])
     version_history = getattr(app.state, 'version_history', lambda: None)
@@ -56,6 +65,22 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
         with store.access(analysis_id) as analysis:
             return analysis.report()
 
+    @app.patch('/api/demo/analyses/{analysis_id}/review-decisions')
+    def update_review_decision(analysis_id: str, decision: ReviewDecision, response: Response):
+        response.headers['Cache-Control'] = 'no-store'
+        with store.access(analysis_id) as analysis:
+            analysis.set_review_decision(decision.claim_id, decision.comparison_id, decision.status)
+            return {'review_decisions': dict(analysis.review_decisions)}
+
+    @app.get('/api/demo/analyses/{analysis_id}/report.docx')
+    def download_direct_report(analysis_id: str):
+        with store.access(analysis_id) as analysis:
+            report = analysis.report()
+        return Response(build_direct_report_docx(report),
+                        media_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                        headers={'Content-Disposition': f'attachment; filename="bao-cao-s-{analysis_id}.docx"',
+                                 'Cache-Control': 'no-store'})
+
     @app.post('/api/demo/analyses/{analysis_id}/targets/{target_id:path}')
     def compare_analysis_target(
         analysis_id: str, target_id: str, response: Response,
@@ -66,6 +91,7 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
     ):
         response.headers['Cache-Control'] = 'no-store'
         references = reference_files or []
+        deadline = monotonic() + DEADLINE_SECONDS
         try:
             with store.access(analysis_id) as analysis:
                 target = analysis.target(target_id)
@@ -87,6 +113,12 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
                             version_history(), candidate, bindings['v1']['content_sha256'], target)
                         analysis.save_comparison(target_id, report, bindings, selection,
                                                  get_context(report["comparison_id"]) if get_context else None)
+                        summary_deadline = min(deadline, monotonic() + 20)
+                        analysis.comparisons[target_id]['direct_conclusion'] = conclude_target(
+                            target_id, report, target['instructions'], direct_model, deadline=summary_deadline)
+                        analysis.direct_conclusion = conclude_s(
+                            [comparison['direct_conclusion'] for comparison in analysis.comparisons.values()
+                             if 'direct_conclusion' in comparison], direct_model, deadline=summary_deadline)
                         if get_graph is not None:
                             graph = get_graph()
                             analysis.indirect[target_id] = analyze_indirect(graph, target_id, report, bindings)
@@ -215,7 +247,8 @@ def explain_verified_impacts(result, edges, model, transport, report, bindings, 
         if amendment is not None:
             impact['instruction_id'] = instruction_id(amendment['instruction'])
         try:
-            sources = rule_source_windows(impact, amendment, source_blocks, bindings, edge)
+            sources = rule_source_windows(impact, amendment, source_blocks, bindings, edge,
+                                          row['text_diff'] if row else None)
             impact['evidence'] = [source.model_dump() for source in sources]
             if row and row['text_diff'] is not None and related:
                 assessment = ImpactAssessment(

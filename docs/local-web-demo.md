@@ -30,7 +30,8 @@ Luồng đã kiểm chứng là DOCX. PDF vẫn qua bộ chuyển đổi hiện 
 - Một lệnh thay cụm từ X bằng Y ở một Điều, tùy chọn một khoản và một điểm. Cụm cũ phải xuất hiện duy nhất; after_basis là DERIVED và không gán new_quote như nguyên văn.
 - Thay nguyên đơn vị bằng một đoạn trích dẫn đóng/mở đầy đủ sau chỉ dẫn sửa đổi. Nhãn Điều/khoản/điểm của đoạn thay thế phải khớp đích; after_basis là QUOTED.
 - Đối chiếu số hiệu từ header V1 và chỉ dẫn/heading S, hoặc tên văn bản khớp nguyên dòng header sau chuẩn hóa. Chỉ APPLIES khi có căn cứ xác minh, không chỉ vì trùng số Điều. Số hiệu đã xác định khác V1 giữ OTHER_DOCUMENT; thiếu căn cứ giữ UNRESOLVED, không mặc định V1.
-- Chỉ dẫn bổ sung/bãi bỏ, nhiều đích, đích không duy nhất, cụm từ không duy nhất, quote hỏng hoặc đánh lại số chưa được thực hiện; giữ chỉ dẫn và cảnh báo trong báo cáo.
+- Bổ sung một đơn vị mới (Điều, khoản hoặc điểm chưa có trong V1) được đối chiếu với chính sự vắng mặt của nó: `before_text` là rỗng, `after_text` là đoạn trích nguyên văn, `after_basis` là QUOTED, `target_unit_ids` rỗng. Điều kiện: đoạn trích mang đúng nhãn của đơn vị được bổ sung và không chứa đơn vị nào khác, và S phải cho biết chỗ đặt nó — nêu rõ "sau Điều/khoản/điểm X", hoặc đơn vị mới gắn vào một đơn vị có thật trong V1 (Điều 10a gắn vào Điều 10, khoản mới gắn vào Điều của nó). Thiếu chỗ đặt thì giữ chỉ dẫn với mã ADD_POSITION_UNKNOWN; `target_locator` ghi kèm chỗ đặt, ví dụ "Điều 10a (sau điều 10)".
+- Chỉ dẫn bãi bỏ nhiều đích, đích không duy nhất, cụm từ không duy nhất, quote hỏng hoặc đánh lại số chưa được thực hiện; giữ chỉ dẫn và cảnh báo trong báo cáo.
 - Khi không nhận diện được chỉ dẫn, trả INSTRUCTIONS_NOT_RECOGNIZED, không suy ra “không có thay đổi”. Đây là bộ nhận diện mẫu hẹp, chưa chứng minh bao phủ mọi cách diễn đạt pháp luật.
 
 ## Những nhánh đã đối chiếu và code tái sử dụng

@@ -4,8 +4,10 @@ import json
 from contextlib import asynccontextmanager
 from functools import lru_cache
 from hashlib import sha256
+from io import BytesIO
 import logging
 import os
+import re
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
@@ -14,7 +16,7 @@ from time import monotonic
 from typing import Annotated
 from urllib.parse import quote
 
-from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
 from backend.request_guard import LocalRequestGuard, loopback
 from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel, Field
@@ -27,6 +29,7 @@ from .app.change_analysis.semantic_provider import SemanticModel
 from .app.pipeline import PipelineInputError, parse_documents
 from .app.document_processing.document_number import normalize_document_number
 from .app.document_processing.target_lookup import CIVIL_CATALOG_REL, base_identity, discover_targets, load_catalog
+from .app.document_processing.parser.legal_structure_parser import read_docx_blocks
 from .app.config import LightRAGConfig
 from .app.context.corpus_ingest import query_indexed_corpus, discover_docx, catalog_document_ids
 from .app.context.corpus_snapshot import BindingVerifier, capture_binding, require_binding, verify_manifest_binding
@@ -36,8 +39,9 @@ from .app.context.document_graph_view import DocumentGraphView
 from .app.context.related_provisions import dependent_articles
 from .app.context.owned_server import read_provider_env
 from .app.context.shared_service import SharedContextService
+from .app.change_analysis.llm_semantic import semantic_progress
 from .app.context.lightrag_client import MAX_QUERY_CHARS, RetrievalError
-from .app.context.provider_settings import check_groq_jina
+from .app.context.provider_settings import check_custom, check_groq_jina
 
 ROOT = Path(__file__).resolve().parents[1]
 MESSAGES = {
@@ -98,7 +102,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
 
     if impact_model is None:
         env = getattr(service, 'settings', settings) or {}
-        impact_settings = {key.replace('POCS_INDIRECT_', 'HCI_SEMANTIC_', 1): value
+        impact_settings = {key.replace('POCS_INDIRECT_', 'POCS_SEMANTIC_', 1): value
                            for key, value in env.items() if key.startswith('POCS_INDIRECT_')}
         impact_model = SemanticModel.from_settings(impact_settings)
 
@@ -120,6 +124,42 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         service.article_priority = article_priority
     app.state.analysis_runner = lambda parsed, comparison_id, deadline, **kwargs: service.compare(
         parsed, comparison_id, deadline, **({"catalog": lambda: catalog().values()} | kwargs))
+
+    active_progress = {}
+    progress_lock = Lock()
+
+    @app.middleware('http')
+    async def comparison_progress(request: Request, call_next):
+        token = request.headers.get('X-POCS-Progress-ID', '')
+        is_comparison = (request.url.path == '/api/compare' or
+                         (request.url.path.startswith('/api/demo/analyses/') and '/targets/' in request.url.path))
+        if request.method != 'POST' or not is_comparison or not re.fullmatch(r'[0-9a-f]{32}', token):
+            return await call_next(request)
+        with progress_lock:
+            if token in active_progress:
+                return Response(status_code=409)
+            record = {'phase': 'PREPARING'}
+            active_progress[token] = record
+
+        def update(**counts):
+            with progress_lock:
+                if active_progress.get(token) is record:
+                    record.update(phase='SEMANTIC', **counts)
+
+        context = semantic_progress.set(update)
+        try:
+            return await call_next(request)
+        finally:
+            semantic_progress.reset(context)
+            with progress_lock:
+                active_progress.pop(token, None)
+
+    @app.get('/api/demo/semantic-progress/{token}')
+    def read_semantic_progress(token: str, response: Response):
+        response.headers['Cache-Control'] = 'no-store'
+        with progress_lock:
+            return dict(active_progress.get(token, {'phase': 'INACTIVE'}))
+
     # Reuse upload/validation and sample/static routes. Shared health/config/index
     # are explicit overrides; the old local-rules demo remains unchanged.
     app.router.routes.extend(r for r in demo.app.router.routes
@@ -148,6 +188,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         return {**demo.demo_config(), 'mode': 'SHARED_CONTEXT', 'lightrag_enabled': True,
                 'provider_configured': service.configured, 'model_selected': semantic_mode == 'LLM_LIVE',
                 'semantic_mode': semantic_mode, 'server_key_required_in_browser': False,
+                'semantic_progress_enabled': semantic_mode in ('LLM_LIVE', 'LLM_MOCK'),
                 'target_lookup_enabled': True, 's_analysis_enabled': True,
                 'indexed_docx_enabled': indexed_corpus is not None or corpus_reader is not None,
                 'graph_retrieval_enabled': corpus_reader is not None}
@@ -198,29 +239,73 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         return _inspect_upload(doc_s, 's', 'AMENDMENT',
                                lambda parsed: decorate_lookup(discover_targets(parsed, catalog().values())))
 
-    @app.get('/api/demo/targets/candidates/{candidate_id}')
-    def candidate_file(candidate_id: str):
+    allowed_catalog_roots = {(ROOT / 'data').resolve(), (snapshot_root / 'data').resolve()}
+
+    def verified_candidate(candidate_id):
         nonlocal catalog_revision
         entries = catalog()
         entry = entries.get(candidate_id)
         if entry is not None:
             try:
                 path = entry.path.resolve(strict=True)
-                payload = path.read_bytes() if path.is_relative_to((ROOT / 'data').resolve()) else None
+                payload = None
+                if any(path.is_relative_to(data_root) for data_root in allowed_catalog_roots):
+                    with path.open('rb') as src:
+                        data = src.read(demo.MAX_FILE_BYTES + 1)
+                    if len(data) <= demo.MAX_FILE_BYTES:
+                        payload = data
             except OSError:
                 payload = None
             if payload is not None and sha256(payload).hexdigest() == entry.digest:
-                media_type = ('application/pdf' if path.suffix.lower() == '.pdf'
-                              else 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
-                return Response(payload, media_type=media_type, headers={
-                    'Content-Disposition': "attachment; filename*=UTF-8''" + quote(entry.path.name, safe=''),
-                    'Cache-Control': 'no-store',
-                })
+                return entry, path, payload
             with catalog_lock:
                 if catalog_entries is entries:
                     catalog_revision = None
         raise HTTPException(404, detail=dict(code='V1_CANDIDATE_UNAVAILABLE',
                             message='Phiên bản đã chọn đã đổi hoặc không còn trong kho. Hãy tìm lại V1.'))
+
+    @app.get('/api/demo/targets/candidates/{candidate_id}')
+    def candidate_file(candidate_id: str):
+        entry, path, payload = verified_candidate(candidate_id)
+        media_type = ('application/pdf' if path.suffix.lower() == '.pdf'
+                      else 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+        return Response(payload, media_type=media_type, headers={
+            'Content-Disposition': "attachment; filename*=UTF-8''" + quote(entry.path.name, safe=''),
+            'Cache-Control': 'no-store',
+        })
+
+    @app.get('/api/demo/targets/candidates/{candidate_id}/preview')
+    def candidate_preview(candidate_id: str, response: Response):
+        response.headers['Cache-Control'] = 'no-store'
+        entry, path, payload = verified_candidate(candidate_id)
+        try:
+            if path.suffix.lower() == '.pdf':
+                import fitz
+                with fitz.open(stream=payload, filetype='pdf') as document:
+                    if document.needs_pass or document.page_count > 100:
+                        raise ValueError('PDF preview limit')
+                    blocks = [{'kind': 'PARAGRAPH', 'text': page.get_text()} for page in document]
+                warnings = []
+            else:
+                blocks, warnings = read_docx_blocks(BytesIO(payload))
+            if not any(block['text'].strip() for block in blocks):
+                raise ValueError('Empty text')
+        except Exception:
+            # The catalog identity and file digest were checked before attempting
+            # presentation. Selection still uses the normal verified file endpoint.
+            return dict(filename=entry.path.name, number=entry.number, preview_available=False,
+                        blocks=[], warnings=[], code='V1_PREVIEW_UNAVAILABLE',
+                        message='Không đọc được nội dung xem trước. Có thể chọn bản trong kho để đối chiếu nếu đã xác nhận phiên bản.')
+        preview, left = [], 80_000
+        for block in blocks[:1000]:
+            text = block['text']
+            preview.append({**block, 'text': text[:left]})
+            left -= min(left, len(text))
+            if not left:
+                break
+        return dict(filename=entry.path.name, number=entry.number, preview_available=True,
+                    blocks=preview, warnings=warnings,
+                    preview_truncated=len(preview) < len(blocks) or len(preview[-1]['text']) < len(blocks[len(preview)-1]['text']))
 
     @app.post('/api/demo/targets/verify-v1')
     def verify_v1(doc_v1: Annotated[UploadFile, File()], document_number: Annotated[str, Form()]):
@@ -284,7 +369,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
             return None
 
     add_analysis_routes(app, catalog, _inspect_upload, service.context, graph_for_impact, decorate_lookup,
-                        snapshot_root=snapshot_root, impact_model=impact_model)
+                        snapshot_root=snapshot_root, impact_model=impact_model, direct_model=getattr(service, 'semantic_model', None))
 
     def integration_status():
         graph = require_document_graph()
@@ -457,7 +542,7 @@ def main():
     parser.add_argument('--indexed-corpus-manifest', type=Path)
     parser.add_argument('--indexed-corpus-catalog', type=Path, help='CSV used to build the attached index')
     parser.add_argument('--check-providers', action='store_true',
-                        help='Run two small Groq/Jina requests without starting the web server')
+                        help='Run two small provider requests (groq-jina or custom) without starting the web server')
     args = parser.parse_args()
     if not loopback(args.host):
         parser.error('The demo can only bind to a loopback address.')
@@ -478,12 +563,13 @@ def main():
         if args.provider_env_file is None:
             parser.error('--check-providers requires --provider-env-file')
         try:
-            result = check_groq_jina(settings)
+            check = check_custom if settings.get('LEGAL_AI_PROVIDER') == 'custom' else check_groq_jina
+            result = check(settings)
         except RetrievalError as exc:
             print(json.dumps({'status': exc.code}))
             return 1
         print(json.dumps(result))
-        return int(any(probe['status'] != 'OK' for probe in result.values()))
+        return int(any(probe['status'] not in ('OK', 'NOT_CHECKED') for probe in result.values()))
     if os.name == 'nt' and not shutil.which('docker'):
         location = Path(os.getenv('LOCALAPPDATA', '')) / 'Programs/DockerDesktop/resources/bin'
         if (location / 'docker.exe').exists():
