@@ -50,10 +50,10 @@ def main():
                     panel = page.locator('#target-lookup')
                     conclusion = page.locator('#analysis-conclusion-content')
                     expect(conclusion).to_contain_text('0/2 đích có kết quả so sánh')
-                    first = panel.locator('.result-card').filter(
-                        has=page.get_by_role('heading', name='05/2011/TT-BTP', exact=True))
-                    second = panel.locator('.result-card').filter(
-                        has=page.get_by_role('heading', name='22/2010/TT-BTP', exact=True))
+                    # Compare switches to Step 2, where the Documents cards are
+                    # hidden; keep asserting their state by their stable target IDs.
+                    first = panel.locator('[data-target-id="05/2011/TT-BTP"]')
+                    second = panel.locator('[data-target-id="22/2010/TT-BTP"]')
                     page.get_by_label('Bổ sung V1 cho 05/2011/TT-BTP', exact=True).set_input_files(upload)
                     expect(first).to_contain_text('Đã có báo cáo', timeout=60000)
                     expect(conclusion).to_contain_text('1/2 đích có kết quả so sánh')
@@ -71,6 +71,7 @@ def main():
                         preview.get_by_role('button', name='Dùng phiên bản này').click()
                     assert compared.value.ok
                     expect(second).to_contain_text('Đã có báo cáo', timeout=60000)
+                    page.locator('[data-analysis-step="documents"]').click()
                     expect(catalog_button).to_be_enabled()
                     expect(first).to_contain_text('Đã có báo cáo')
                     expect(page.locator('#s-list')).to_contain_text(source.name)
