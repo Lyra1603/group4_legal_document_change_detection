@@ -9,7 +9,7 @@ import unicodedata
 
 from ..schemas.report_validation import validate_amendment
 from .document_number import normalize_document_number
-from .atomic_amendments import plan, link_plans
+from .atomic_amendments import plan, link_plans, plan_article_addition
 
 NUMBER = re.compile(r'(?:^|[\n\t])\s*Số\s*:?\s*(\d+/\d{4}/[^\s;,]+)', re.I)
 DOC_CODE = re.compile(r'\b\d{1,6}\s*/\s*\d{4}\s*/\s*[A-ZĐ][A-ZĐ0-9]*(?:\s*[-–—‑−]\s*[A-ZĐ0-9]+)*', re.I)
@@ -260,7 +260,9 @@ def link_amendments(boundary, *, verified_base_number=None):
                 validate_amendment(value,documents,boundary.clauses)
             items.extend(planned); warnings.extend(issues)
             continue
-        atomic = plan(text, quote)
+        atomic, article_issue = plan_article_addition(text, quote)
+        if atomic is None and article_issue is None:
+            atomic = plan(text, quote)
         if atomic is not None:
             applicability, document, reason = _target_document(text, scope, base_header, base_numbers)
             instruction = {'document_id':'s','source_refs':[block['source_ref']],'quote':raw}
@@ -287,6 +289,8 @@ def link_amendments(boundary, *, verified_base_number=None):
         item['operation'], supported_operation = _operation(text)
         if applicability != 'APPLIES':
             item['applicability'] = applicability
+        elif article_issue:
+            reason = article_issue
         elif not PHRASE.search(text) and len(re.findall(r'\b(?:sửa đổi|bổ sung|bãi bỏ)\s+',text,re.I)) > 1:
             item['operation'] = 'UNRESOLVED'
             reason = ('UNSUPPORTED_COMPOUND_INSTRUCTION', 'Chưa tách chắc chắn thao tác hỗn hợp và nội dung tương ứng; giữ chỉ dẫn để kiểm tra.')

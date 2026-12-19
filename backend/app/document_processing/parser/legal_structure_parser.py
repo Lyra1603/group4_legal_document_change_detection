@@ -61,10 +61,48 @@ def _text(element: ET.Element) -> str:
     return "".join(out)
 
 
+# The package may include images and embedded media; allow considerably more
+# for those parts than for the only entry we expand and parse below.
+MAX_DOCX_ENTRIES = 2048
+MAX_DOCX_ENTRY_BYTES = 64 * 1024 * 1024
+MAX_DOCX_TOTAL_EXPANDED_BYTES = 128 * 1024 * 1024
+MAX_DOCX_DOCUMENT_XML_BYTES = 16 * 1024 * 1024
+
+
+class DOCXResourceLimitError(ValueError):
+    """The document package exceeds a budget before XML parsing."""
+
+
+def _bounded_document_xml(archive: zipfile.ZipFile) -> bytes:
+    entries = archive.infolist()
+    if len(entries) > MAX_DOCX_ENTRIES:
+        raise DOCXResourceLimitError("DOCX có quá nhiều mục trong gói.")
+    total = 0
+    document = None
+    for entry in entries:
+        size = entry.file_size
+        total += size
+        if size > MAX_DOCX_ENTRY_BYTES or total > MAX_DOCX_TOTAL_EXPANDED_BYTES:
+            raise DOCXResourceLimitError("DOCX vượt giới hạn kích thước giải nén.")
+        if entry.filename == "word/document.xml":
+            if document is not None:
+                raise ValueError("DOCX có nhiều mục word/document.xml.")
+            document = entry
+    if document is None:
+        raise ValueError("DOCX không có mục word/document.xml.")
+    if document.file_size > MAX_DOCX_DOCUMENT_XML_BYTES:
+        raise DOCXResourceLimitError("DOCX có word/document.xml vượt giới hạn kích thước.")
+    with archive.open(document) as stream:
+        raw = stream.read(MAX_DOCX_DOCUMENT_XML_BYTES + 1)
+    if len(raw) > MAX_DOCX_DOCUMENT_XML_BYTES:
+        raise DOCXResourceLimitError("DOCX có word/document.xml vượt giới hạn kích thước.")
+    return raw
+
+
 def _read_docx(path: Path):
     blocks, warnings = [], []
     with zipfile.ZipFile(path) as archive:
-        body = ET.fromstring(archive.read("word/document.xml")).find("w:body", NS)
+        body = ET.fromstring(_bounded_document_xml(archive)).find("w:body", NS)
         if body is None:
             raise ValueError("DOCX không có w:body.")
         if body.find(".//w:del", NS) is not None or body.find(".//w:ins", NS) is not None:

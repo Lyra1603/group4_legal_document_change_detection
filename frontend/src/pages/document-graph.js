@@ -14,7 +14,7 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
   const totals = make('p', 'Đang tải đồ thị…', 'meta');
   totals.setAttribute('role', 'status');
   const form = make('form', undefined, 'graph-search');
-  form.hidden = true;
+  const guide = make('p', 'Tìm theo số hiệu hoặc tên để đọc danh sách quan hệ mà không cần dùng sơ đồ. Quan hệ trực tiếp có đoạn dẫn trong văn bản; quan hệ ngữ nghĩa cần đọc các đoạn đối chiếu, không tự xác nhận tác động pháp lý.', 'meta');
   const label = make('label', 'Tìm theo số hiệu hoặc tên văn bản');
   label.htmlFor = 'graph-search';
   const input = make('input');
@@ -35,7 +35,7 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
   const filters = make('div');
   const review = make('p', undefined, 'meta');
   review.hidden = true;
-  panel.append(heading, totals, switcher, filters, review, form, results, fullView, neighborhood, evidence);
+  panel.append(heading, totals, guide, form, results, switcher, filters, review, fullView, neighborhood, evidence);
   document.querySelector('[aria-labelledby="upload-title"]').before(panel);
 
   const number = new Intl.NumberFormat('vi-VN');
@@ -58,6 +58,7 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
   const fullButton = button('Toàn bộ đồ thị', () => setMode(true));
   const detailButton = button('Quanh một văn bản', () => setMode(false));
   switcher.append(fullButton, detailButton);
+  fullView.addEventListener('graph-retry', () => setMode(true));
 
   function showTotals(data) {
     const {node_count: nodes, edge_count: edges, semantic_review: issues = [],
@@ -70,7 +71,7 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
       + number.format(direct) + ' cạnh trực tiếp · ' + number.format(semantic) + ' cạnh ngữ nghĩa';
     totals.textContent += data.snapshot_status === 'MATCHED'
       ? ' · Kho và đồ thị cùng snapshot' : ' · Chưa xác minh snapshot kho và đồ thị';
-    form.hidden = !nodes;
+    if (!nodes) totals.textContent = 'Chưa có dữ liệu đồ thị trong bản chạy này.';
     review.hidden = !issues.length;
     review.textContent = issues.length ? 'Quan hệ ngữ nghĩa cần rà soát · ' + issues.join(' · ') : '';
   }
@@ -85,9 +86,9 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
     if (full) {
       const snapshot = await overview.load();
       if (fullMode && snapshot) showTotals(snapshot);
-      else if (fullMode) totals.textContent = '';
+      else if (fullMode) totals.textContent = 'Chưa tải được khung đồ thị. Bạn vẫn có thể tìm văn bản hoặc mở danh sách quan hệ.';
     } else {
-      select(id);
+      await select(id);
     }
   }
 
@@ -331,12 +332,15 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
       const neighbor = edge.source_id === node.id ? edge.target_id : edge.source_id;
       byNeighbor.get(neighbor).push(edge);
     }
-    neighborhood.append(drawNetwork(node, data.neighbors, byNeighbor));
+    const diagram = make('details');
+    diagram.open = true;
+    diagram.append(make('summary', 'Sơ đồ quanh văn bản (có thể thu gọn)'), drawNetwork(node, data.neighbors, byNeighbor));
     for (const other of data.neighbors) {
       const card = make('div', undefined, 'graph-neighbor');
       const linked = button(title(other), () => select(other.id), 'graph-node');
       linked.title = other.title || title(other);
       card.append(linked, make('span', status(other), 'meta'));
+      if (other.title && other.title !== title(other)) card.append(make('p', other.title));
       const relations = make('div', undefined, 'graph-relations');
       for (const edge of byNeighbor.get(other.id)) {
         const fromCurrent = edge.source_id === node.id;
@@ -347,6 +351,7 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
         if (style) relation.style.setProperty('--relation-color', style.color);
         relation.title = (edge.directed === false ? 'Quan hệ ngữ nghĩa' : fromCurrent ? 'Cạnh đi' : 'Cạnh đến') +
           (edge.scope?.length ? ' · ' + edge.scope.join(' · ') : '');
+        relation.setAttribute('aria-label', name + ' · ' + title(other) + ' · ' + relation.title);
         relations.append(relation);
       }
       card.append(relations);
@@ -354,6 +359,7 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
     }
     neighborhood.append(make('p', '→ Nhãn là cạnh đi · Nhãn → là cạnh đến', 'meta'), connections);
     addPaging(neighborhood, data, next => select(node.id, next));
+    neighborhood.append(diagram);
   }
 
   async function select(id, offset = 0) {
@@ -371,7 +377,8 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
     } catch (error) {
       if (run !== selectionRun) return;
       if (!id) totals.textContent = '';
-      neighborhood.replaceChildren(make('p', error.message, 'message error'));
+      neighborhood.replaceChildren(make('p', error.message, 'message error'),
+        button('Thử tải lại quan hệ', () => select(id, offset)));
     }
   }
 
@@ -392,23 +399,32 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
       for (const node of data.matches) {
         const row = make('li');
         const text = [...new Set([title(node), node.title, status(node)].filter(Boolean))].join(' · ');
-        row.append(button(text, () => {
+        row.append(button(text, async () => {
           selectionId = node.id;
-          if (fullMode) overview.focus(node.id);
+          if (fullMode) { if (!(await overview.focus(node.id)) && fullMode) setMode(false, node.id); }
           else select(node.id);
         }, 'graph-node'));
+        row.append(button('Đọc quan hệ của ' + title(node), async () => {
+          await setMode(false, node.id);
+          const current = neighborhood.querySelector('h3');
+          if (current && !fullMode && selectionId === node.id) { current.tabIndex = -1; current.focus(); }
+        }));
         list.append(row);
       }
       results.append(list);
       addPaging(results, data, next => search(query, next));
     } catch (error) {
-      if (run === searchRun) results.replaceChildren(make('p', error.message, 'message error'));
+      if (run === searchRun) results.replaceChildren(make('p', error.message, 'message error'),
+        button('Thử tìm lại', () => search(query, offset)));
     }
   }
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    search(input.value.trim());
+    const query = input.value.trim();
+    if (query) search(query);
+    else { searchRun++; results.replaceChildren(make('p', 'Nhập số hiệu hoặc tên văn bản để tìm.', 'meta')); input.focus(); }
   });
   setMode(true);
+  return panel;
 }

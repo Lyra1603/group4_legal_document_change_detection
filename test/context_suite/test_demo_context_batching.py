@@ -41,7 +41,32 @@ class BatchTests(TestCase):
         outcome = run_demo_analysis(parsed, 'batch-test', deadline, context_client=probe,
             pack_context_blocks=True, verified_base_number='05/2011/TT-BTP',
             context_sink=lambda context, *_: captured.append(context))
-        self.assertEqual(sum(item['text_diff'] is not None for item in outcome.results), 11)
+        comparable = [item['amendment'] for item in outcome.results if item['text_diff'] is not None]
+        article_adds = [item for item in comparable
+                        if item['operation'] == 'ADD' and ' (sau Điều ' in item['target_locator']]
+        self.assertCountEqual(
+            [(item['operation'], item['target_locator']) for item in comparable if item not in article_adds],
+            [('AMEND', 'Điều 2 / khoản 2'), ('AMEND', 'Điều 3 / khoản 6'),
+             ('ADD', 'Điều 3 / khoản 6a'), ('ADD', 'Điều 3 / khoản 6b'),
+             ('AMEND', 'Điều 4 / khoản 1'), ('REPEAL', 'Điều 4 / khoản 2'),
+             ('AMEND', 'Điều 5 / khoản 1'), ('AMEND', 'Điều 7 / khoản 2'),
+             ('ADD', 'Điều 9 / khoản 3'), ('AMEND', 'Điều 14 / khoản 2'),
+             ('AMEND', 'Điều 23 / khoản 2')])
+        self.assertEqual(
+            [item['target_locator'] for item in article_adds],
+            ['Điều 8a (sau Điều 8)', 'Điều 10a (sau Điều 10)',
+             *(f'Điều 12{suffix} (sau Điều 12)' for suffix in 'abcdđef'),
+             'Điều 15a (sau Điều 15)', 'Điều 17a (sau Điều 17)', 'Điều 18a (sau Điều 18)'])
+        for item in article_adds:
+            self.assertIsNone(item['before_text'])
+            self.assertEqual(item['target_unit_ids'], [])
+            self.assertEqual(item['after_basis'], 'QUOTED')
+            self.assertTrue(item['needs_review'])
+            self.assertTrue(any(e['document_id'] == 's' and e['source_refs'] and e['quote'] == item['after_text']
+                                for e in item['evidence']))
+            anchor = item['target_locator'].split(' (sau ', 1)[1][:-1]
+            self.assertTrue(any(e['document_id'] == 'v1' and e['source_refs'] and e['quote'].startswith(anchor + '.')
+                                for e in item['evidence']))
         self.assertGreater(len(probe.calls), 1)
         sent = [c for batch in probe.calls for c in batch]
         self.assertTrue(all(len(batch) <= 12 for batch in probe.calls))

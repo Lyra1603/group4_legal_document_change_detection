@@ -32,7 +32,10 @@ class BudgetTests(unittest.TestCase):
     def make_budget(self, **limits):
         def reply(request):
             self.calls.append((self.now, request))
-            return self.queue.pop(0)
+            event = self.queue.pop(0)
+            if isinstance(event, httpx.RequestError):
+                raise event
+            return event
 
         budget = GroqBudget({**SETTINGS, **limits}, self.journal,
                             transport=httpx.MockTransport(reply),
@@ -107,6 +110,32 @@ class BudgetTests(unittest.TestCase):
         self.assertEqual(error, "GROQ_DAILY_LIMIT")
         self.assertEqual(budget.daily_until, 200)
         self.assertEqual(len(self.calls), 1)
+
+    def test_network_reset_retries_once_and_counts_both_attempts(self):
+        budget = self.make_budget()
+        self.queue.extend([httpx.ReadError("synthetic reset"), httpx.Response(200, json={})])
+        self.assertEqual(budget.request(PAYLOAD, lambda: 30, "A")[0], 200)
+        self.assertEqual(self.waits, [1.1])
+        self.assertEqual(len(budget.minute), 2)
+        self.assertIn('"transport_error": "ReadError"', self.journal.read_text(encoding="utf-8"))
+
+    def test_network_retry_obeys_deadline(self):
+        budget = self.make_budget()
+        self.queue.append(httpx.ConnectError("synthetic connect failure"))
+        status, result = budget.request(PAYLOAD, lambda: 2, "A")
+        self.assertEqual(status, 400)
+        self.assertEqual(result["error"]["code"], "GROQ_UPSTREAM_UNAVAILABLE")
+        self.assertEqual(len(self.calls), 1)
+
+    def test_gateway_then_rate_limit_share_one_retry(self):
+        budget = self.make_budget()
+        self.queue.extend([httpx.Response(503, json={}, headers={"retry-after": "2"}),
+                           httpx.Response(429, json={})])
+        status, result = budget.request(PAYLOAD, lambda: 30, "A")
+        self.assertEqual(status, 400)
+        self.assertEqual(result["error"]["code"], "GROQ_UPSTREAM_RATE_LIMITED")
+        self.assertEqual(self.waits, [2])
+        self.assertEqual(len(self.calls), 2)
 
     def test_timeout_is_terminal_for_this_request(self):
         def broken(request):

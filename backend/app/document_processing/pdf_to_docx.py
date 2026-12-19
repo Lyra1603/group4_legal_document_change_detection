@@ -151,6 +151,71 @@ def format_unit(p, subdivision_title=False):
         run.italic = False
 
 
+class PdfInputError(ValueError):
+    """Stable, user-safe diagnostic; never include underlying parser text."""
+    def __init__(self, code, message):
+        super().__init__(message)
+        self.code = code
+
+
+MAX_PDF_BYTES = 20 * 1024 * 1024
+MAX_PDF_PAGES = 100
+
+
+def preflight_pdf(source):
+    """Check the original before extraction; do not silently omit scanned pages."""
+    if Path(source).stat().st_size > MAX_PDF_BYTES:
+        raise PdfInputError('PDF_TOO_LARGE', 'PDF vượt 20 MiB. Hãy chia tệp hoặc dùng DOCX gốc.')
+    try:
+        import pymupdf
+    except (ImportError, OSError) as exc:
+        raise PdfInputError('PDF_DEPENDENCY_UNAVAILABLE',
+                            'Máy chủ chưa có bộ đọc PDF. Hãy dùng DOCX gốc.') from exc
+
+    try:
+        # Open bounded bytes: malformed native documents otherwise may hold a Windows file handle.
+        with Path(source).open('rb') as stream:
+            contents = stream.read(MAX_PDF_BYTES + 1)
+        if len(contents) > MAX_PDF_BYTES:
+            raise PdfInputError('PDF_TOO_LARGE', 'PDF vượt 20 MiB. Hãy chia tệp hoặc dùng DOCX gốc.')
+        with pymupdf.open(stream=contents, filetype='pdf') as pdf:
+            if not pdf.is_pdf or pdf.is_repaired or not pdf.page_count:
+                raise PdfInputError('PDF_UNSUPPORTED', 'PDF không hợp lệ hoặc không có trang. Hãy xuất lại PDF hoặc dùng DOCX gốc.')
+            if pdf.needs_pass or pdf.is_encrypted:
+                raise PdfInputError('PDF_ENCRYPTED', 'PDF có mật khẩu. Hãy cung cấp bản đã bỏ mật khẩu hoặc DOCX gốc.')
+            if pdf.page_count > MAX_PDF_PAGES:
+                raise PdfInputError('PDF_TOO_MANY_PAGES', 'PDF vượt 100 trang. Hãy chia tệp hoặc dùng DOCX gốc.')
+            for index, page in enumerate(pdf, 1):
+                text = page.get_text()
+                if not any(ch.isalpha() for ch in text):
+                    if page.get_image_info():
+                        raise PdfInputError('PDF_SCAN_UNSUPPORTED',
+                                            f'Trang {index} là ảnh không có lớp chữ đọc được. Hãy dùng DOCX gốc hoặc PDF có lớp chữ đã đối chiếu; hệ thống không OCR.')
+                    # Do not report a blank or vector-only layout as a scan.
+                    raise PdfInputError('PDF_TEXT_UNREADABLE',
+                                        f'Trang {index} không có lớp chữ đọc được. Hãy xuất lại PDF có lớp chữ hoặc dùng DOCX gốc.')
+    except PdfInputError:
+        raise
+    except (RuntimeError, ValueError) as exc:
+        raise PdfInputError('PDF_UNSUPPORTED', 'Không đọc được cấu trúc PDF. Hãy xuất lại PDF hoặc dùng DOCX gốc.') from exc
+
+
+def convert_uploaded_pdf(source, destination, *, kind):
+    """API boundary: preflight, then convert without claiming source mapping."""
+    preflight_pdf(source)
+    try:
+        from pdf2docx import Converter  # noqa: F401 -- verify optional dependency including its imports
+    except (ImportError, OSError) as exc:
+        raise PdfInputError('PDF_DEPENDENCY_UNAVAILABLE',
+                            'Máy chủ chưa có bộ chuyển PDF sang DOCX. Hãy dùng DOCX gốc.') from exc
+    try:
+        return convert_pdf_to_docx(source, destination, kind=kind)
+    except TimeoutError:
+        raise
+    except Exception as exc:
+        raise PdfInputError('PDF_CONVERSION_UNSUPPORTED',
+                            'Không chuyển được PDF này sang DOCX đủ tin cậy. Hãy dùng DOCX gốc hoặc xuất lại PDF có lớp chữ.') from exc
+
 def inspect_pdf(path):
     import fitz
     numbered_pages = set()

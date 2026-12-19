@@ -1,6 +1,9 @@
+import {downloadReviewBrief} from './review-brief.js';
+import {mountReviewerWorkbench} from './reviewer-workbench.js';
+
 // Small same-origin demo UI. All document text is rendered as text nodes, never HTML.
 const $ = selector => document.querySelector(selector);
-const state = {v1: [], s: [], references: [], busy: false, config: null, report: null, lookup: null};
+const state = {v1: [], s: [], references: [], busy: false, config: null, report: null, lookup: null, expired: false};
 const labels = {SUCCESS: 'Hoàn thành', PARTIAL: 'Cần kiểm tra thêm', FAILED: 'Xử lý thất bại'};
 const statusDetails = {
   SUCCESS: 'Các mục đã có thể hiển thị theo dữ liệu backend trả về.',
@@ -23,20 +26,32 @@ function message(text = '', error = false) {
   const box = $('#form-message');
   box.textContent = text; box.className = `message${error ? ' error' : ''}`; box.hidden = !text;
 }
+function processStage(text) {
+  const status = $('#processing-stage');
+  if (status) status.textContent = text;
+}
 function setBusy(busy) {
   state.busy = busy;
   $('#compare-form').querySelectorAll('button,input,select').forEach(el => {el.disabled = busy;});
   const lookupOnly = state.config?.target_lookup_enabled && !state.v1.length;
   $('#submit-button').disabled = busy || !state.config || !state.s.length || (!lookupOnly && !state.v1.length);
   $('#submit-button').textContent = lookupOnly ? 'Tìm văn bản gốc' : 'Bắt đầu đối chiếu';
-  document.querySelectorAll('#target-lookup [data-lookup-action]').forEach(el => {el.disabled = busy;});
+  document.querySelectorAll('[data-lookup-action]').forEach(el => {el.disabled = busy;});
+  $('#download-json').disabled = busy || !state.report;
   $('#processing').hidden = !busy;
+  const hint = $('#flow-hint');
+  if (hint) hint.textContent = busy ? 'Vui lòng chờ trước khi đổi tài liệu.'
+    : !state.config ? 'Chờ kết nối với dịch vụ.'
+    : !state.s.length ? 'Nạp văn bản sửa đổi S hoặc chọn dữ liệu mẫu để bắt đầu.'
+    : !lookupOnly && !state.v1.length ? 'Nạp thêm văn bản gốc V1 để bắt đầu đối chiếu.'
+    : lookupOnly ? 'Tìm văn bản gốc, sau đó xác nhận hoặc bổ sung V1 cho từng đích.'
+    : 'Đối chiếu cặp V1 và S đã chọn.';
   $('#compare-form').setAttribute('aria-busy', String(busy));
 }
 let activeStep = 'documents';
 const stepButtons = [...document.querySelectorAll('[data-analysis-step]')];
 
-function selectStep(step) {
+function selectStep(step, {focus = false} = {}) {
   const available = {
     documents: true,
     diff: Boolean(state.report),
@@ -49,24 +64,41 @@ function selectStep(step) {
   for (const button of stepButtons) {
     const name = button.dataset.analysisStep;
     button.disabled = !available[name];
+    button.dataset.stepState = name === activeStep ? 'current' : available[name] ? 'available' : 'pending';
     if (name === activeStep) button.setAttribute('aria-current','step');
     else button.removeAttribute('aria-current');
+  }
+  if (focus) {
+    const heading = $({
+      documents: '#upload-title', diff: '#results-title', conclusion: '#analysis-conclusion-title',
+    }[activeStep]);
+    heading.tabIndex = -1;
+    heading.focus();
   }
 }
 
 for (const button of stepButtons) {
-  button.addEventListener('click', () => {
-    selectStep(button.dataset.analysisStep);
-    const heading = {
-      documents: '#upload-title', diff: '#results-title', conclusion: '#analysis-conclusion-title',
-    }[activeStep];
-    $(heading).tabIndex = -1;
-    $(heading).focus();
+  button.addEventListener('click', () => selectStep(button.dataset.analysisStep,{focus:true}));
+  button.addEventListener('keydown', event => {
+    const actions = {ArrowLeft: -1, ArrowRight: 1, Home: 'first', End: 'last'};
+    if (!Object.hasOwn(actions,event.key)) return;
+    event.preventDefault();
+    const enabled = stepButtons.filter(item=>!item.disabled);
+    const action = actions[event.key];
+    const index = action === 'first' ? 0 : action === 'last' ? enabled.length - 1
+      : (enabled.indexOf(button) + action + enabled.length) % enabled.length;
+    enabled[index]?.focus();
   });
 }
 
 function clearReport() {
-  state.report = null; selectStep('documents');
+  state.report = null;
+  for (const id of ['report-meta', 'report-summary', 'report-issues', 'report-items']) {
+    document.getElementById(id).replaceChildren();
+  }
+  $('#download-json').disabled = true;
+  selectStep('documents');
+  window.dispatchEvent(new Event('pocs:clear-report'));
 }
 function size(bytes) {return `${(bytes / 1024).toFixed(1)} KB`;}
 function renderFiles() {
@@ -77,8 +109,10 @@ function renderFiles() {
       const remove = node('button', '×', 'remove'); remove.type = 'button';
       remove.setAttribute('aria-label',`Bỏ file ${file.name}`); remove.disabled = state.busy;
       remove.addEventListener('click', () => {
+        if (state.busy || !mayReplaceAnalysis()) return;
         state[role].splice(index,1);
-        if (role !== 'references') resetLookup();
+        invalidateInputs();
+        message();
         renderFiles();
       });
       row.append(remove); list.append(row);
@@ -110,9 +144,11 @@ function choose(role, files) {
   }
   try {
     validateFiles(next);
+    if (role === 'references' && next.references.length === state.references.length) return;
+    if (!mayReplaceAnalysis()) return;
     state[role] = next[role];
-    if (role !== 'references') resetLookup();
-    message(state.report ? 'Đầu vào đã đổi; báo cáo bên dưới thuộc lượt trước.' : '');
+    invalidateInputs();
+    message();
     renderFiles();
   }
   catch (error) {message(error.message, true);}
@@ -260,7 +296,10 @@ function renderItem(result, warnings, identities, index) {
       renderReview(score,entry.needs_review,entry.review_reason);
     }
     if (!scores.size && !changes.length) score.append(node('p','Chưa có mức tác động để hiển thị.'));
-    analysis.append(semantic,score); card.append(analysis);
+    analysis.append(semantic);
+    if (scores.size || !changes.length) analysis.append(score);
+    else analysis.classList.add('analysis-grid--single');
+    card.append(analysis);
   }
   if (item.effect_info?.length) {
     const effects = node('details');
@@ -295,7 +334,13 @@ function renderReport(report) {
   const issues = $('#report-issues'); issues.replaceChildren();
   for (const error of report.errors || []) addIssue(issues,error,true);
   const parserWarnings = (report.warnings || []).filter(w=>!w.amendment_id && w.stage === 'parser');
-  for (const warning of report.warnings || []) if (!warning.amendment_id && warning.stage !== 'parser') addIssue(issues,warning);
+  const analysisWarnings = (report.warnings || []).filter(w=>!w.amendment_id && w.stage !== 'parser');
+  if (analysisWarnings.length) {
+    const technical = node('details',undefined,'report-processing-notes');
+    technical.append(node('summary',`${analysisWarnings.length} ghi chú về cách xử lý và giới hạn`));
+    for (const warning of analysisWarnings) addIssue(technical,warning);
+    issues.append(technical);
+  }
   if (parserWarnings.length) {
     const details = node('details');
     details.append(node('summary',`${parserWarnings.length} cảnh báo đọc tài liệu · mở để kiểm tra giới hạn nguồn`));
@@ -310,9 +355,21 @@ function renderReport(report) {
   }
   const items = $('#report-items'); items.replaceChildren();
   if (!results.length) addIssue(items,{message:'Chưa tạo được mục phân tích. Hãy xem lỗi/cảnh báo phía trên; kết quả này không có nghĩa là văn bản không thay đổi.'});
-  results.forEach((result,index)=>items.append(renderItem(result,report.warnings || [],identities,index)));
-  selectStep('diff');
-  $('#results').scrollIntoView({behavior:'smooth',block:'start'});
+  const rows = results.map((result,index) => {
+    const element = renderItem(result,report.warnings || [],identities,index);
+    items.append(element);
+    return {element, operation:result.amendment.operation, needsReview:Boolean(result.amendment.needs_review || !result.text_diff)};
+  });
+  if (rows.length) {
+    const workbench = node('div');
+    items.prepend(workbench);
+    mountReviewerWorkbench({container:workbench,rows});
+  }
+  if (state.lookup?.analysis_id) meta.append(selectTargetAction('Xem kết luận và căn cứ',()=>{
+    selectStep('conclusion',{focus:true});
+  }));
+  $('#download-json').disabled = state.busy;
+  selectStep('diff',{focus:true});
 }
 
 function showReport(report, {withContext = true} = {}) {
@@ -331,7 +388,9 @@ async function requestJson(path, options) {
   const detail = payload?.detail;
   const explanation = Array.isArray(detail) ? 'Thiếu hoặc sai file bắt buộc.'
     : typeof detail === 'string' ? detail : [detail?.code, detail?.message].filter(Boolean).join(': ');
-  throw new Error(`HTTP ${response.status}: ${explanation || 'Máy chủ chưa trả được kết quả.'}`);
+  const error = new Error(`HTTP ${response.status}: ${explanation || 'Máy chủ chưa trả được kết quả.'}`);
+  if (typeof detail?.code === 'string') error.code = detail.code;
+  throw error;
 }
 
 async function compareFiles(base, signal) {
@@ -346,6 +405,8 @@ async function compareFiles(base, signal) {
 }
 
 async function runRequest(work) {
+  if (state.busy) return;
+  processStage('Kiểm tra đầu vào.');
   message(state.report ? 'Đang xử lý lượt mới. Báo cáo bên dưới thuộc lượt trước.' : '');
   setBusy(true);
   const controller = new AbortController();
@@ -357,9 +418,24 @@ async function runRequest(work) {
   } finally {clearTimeout(timer); setBusy(false);}
 }
 
-function resetLookup() {
+function mayReplaceAnalysis() {
+  return window.dispatchEvent(new Event('pocs:before-analysis-change',{cancelable:true}));
+}
+
+window.addEventListener('pocs:show-draft-recovery',()=>{
+  selectStep('documents',{focus:true});
+  message('Chưa đổi lượt vì còn ghi chú cần giữ. Mở phần hồ sơ để tải hoặc xử lý bản nháp.',true);
+});
+function clearAnalysis() {
+  state.expired = false;
   state.lookup = null;
-  selectStep('documents');
+  window.dispatchEvent(new Event('pocs:analysis-clear'));
+}
+
+function invalidateInputs() {
+  clearAnalysis();
+  $('#analysis-conclusion-content').replaceChildren();
+  clearReport();
   const panel = $('#target-lookup');
   if (panel) {panel.replaceChildren(); panel.hidden = true;}
 }
@@ -377,7 +453,8 @@ function selectTargetAction(text, action) {
   const actionButton = node('button',text,'secondary');
   actionButton.type = 'button';
   actionButton.dataset.lookupAction = '';
-  actionButton.addEventListener('click',action);
+  actionButton.disabled = state.busy;
+  actionButton.addEventListener('click', () => {if (!state.busy) action();});
   return actionButton;
 }
 
@@ -461,6 +538,9 @@ function renderAnalysisSummary(panel, report) {
     node('p',report.coverage.indirect_analysis === 'NOT_RUN'
       ? 'Tác động gián tiếp: chưa phân tích.'
       : 'Tác động gián tiếp: đã rà trong phạm vi cạnh và điều khoản có căn cứ.','review-reason'));
+  if (report.status !== 'SUCCESS') {
+    summary.append(node('p','Đây là kết quả rà soát chưa đầy đủ. Mục chưa xử lý không có nghĩa là không thay đổi. Về Tài liệu để kiểm tra ứng viên hoặc bổ sung V1 cho từng đích.','review-reason'));
+  }
   summary.append(versionLine(report));
   appendVersionDetails(summary, report);
   if (report.scope_check) {
@@ -521,6 +601,7 @@ function renderAnalysisSummary(panel, report) {
     summary.append(effects);
   }
   summary.append(selectTargetAction('Tải báo cáo cấp S (JSON)',()=>{
+    if (state.lookup !== report) return;
     const url = URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
     const link = node('a');
     link.href = url;
@@ -528,24 +609,41 @@ function renderAnalysisSummary(panel, report) {
     link.click();
     setTimeout(()=>URL.revokeObjectURL(url),1000);
   }));
+  summary.append(selectTargetAction('Tải báo cáo HTML',()=>{
+    if (state.lookup === report) downloadReviewBrief(report);
+  }));
   panel.append(summary);
 }
 
 function renderTargets() {
   const panel = $('#target-lookup');
-  panel.replaceChildren(node('h3','Văn bản đích tìm được từ S'));
+  const title = node('h3','Văn bản đích tìm được từ S');
+  title.id = 'target-lookup-title';
+  panel.replaceChildren(title);
   panel.hidden = false;
   const scoped = Boolean(state.lookup.analysis_id);
   const conclusion = $('#analysis-conclusion-content');
   conclusion.replaceChildren();
   if (scoped) {
-    renderAnalysisSummary(conclusion,state.lookup);
-    panel.append(selectTargetAction('Xem kết luận và căn cứ',()=>selectStep('conclusion')));
+    const report = state.lookup;
+    renderAnalysisSummary(conclusion,report);
+    if (report === state.lookup) window.dispatchEvent(new CustomEvent('pocs:analysis-report',{detail:report}));
+    panel.append(selectTargetAction('Xem kết luận và căn cứ',()=>selectStep('conclusion',{focus:true})));
+  }
+  if (state.expired) {
+    const recovery = node('section',undefined,'report-issue warning');
+    recovery.append(node('strong','Lượt phân tích đã hết hạn'),
+      node('p','Bạn vẫn có thể đọc và tải kết quả hiện có. Để xử lý thêm, tạo lượt mới từ chính tệp S đang chọn. Lượt mới chỉ tìm đích, chưa gọi mô hình.'),
+      selectTargetAction('Tạo lượt mới từ tệp S',()=>runRequest(signal=>findTargets(signal,{autoCompare:false}))));
+    panel.append(recovery);
+    if (scoped) conclusion.prepend(node('p','Lượt đã hết hạn trên máy chủ. Đây là kết quả còn giữ trong tab; hãy tải hồ sơ nếu muốn lưu lại.','review-reason'));
   }
   selectStep(activeStep);
   for (const target of state.lookup.targets) {
     const card = node('section',null,'result-card');
-    card.append(node('h4',target.document_number));
+    card.dataset.targetId = target.target_id || target.document_number;
+    const targetHeading = node('h4',target.document_number);
+    card.append(targetHeading);
     const lookupStatus = target.lookup_status || target.status;
     const status = target.report ? `Đã có báo cáo · ${labels[target.report.status] || target.report.status}`
       : lookupStatus === 'AUTO_MATCH' ? 'Đã tìm thấy bản gốc của ca demo đã kiểm chứng.'
@@ -561,7 +659,15 @@ function renderTargets() {
     } else if (target.selection_reason) {
       card.append(node('p', target.selection_reason, 'source selection-reason'));
     }
-    if (target.error) card.append(node('p',target.error.message || target.error,'report-issue error'));
+    if (target.error) {
+      const issue = node('p',target.error.message || target.error,'report-issue error');
+      issue.id = 'target-retry-' + panel.children.length;
+      targetHeading.setAttribute('aria-describedby',issue.id);
+      card.append(issue,
+        node('p',target.report
+          ? 'Lượt thử chưa cập nhật báo cáo này. Bạn có thể dùng lại phiên bản đã chọn hoặc nạp V1 khác.'
+          : 'Kiểm tra kết nối và số hiệu V1, rồi thử lại ngay trên thẻ này.','review-reason'));
+    }
     sourceInstructions(card,target.instructions);
     if (target.related_review) {
       const related = target.related_review;
@@ -645,7 +751,7 @@ function renderTargets() {
       }
       row.append(node('strong',candidate.filename),
         node('p',[candidate.issuing_body,candidate.document_date,candidate.version_note,candidate.source].filter(Boolean).join(' · '),'source'),
-        selectTargetAction('Dùng phiên bản này',()=>runRequest(signal=>compareTarget(target,candidate,null,signal))));
+        selectTargetAction('Dùng phiên bản này',()=>runRequest(signal=>compareTarget(target,candidate,null,signal,{restoreFocus:true}))));
       card.append(row);
     }
     if (lookupStatus === 'NEEDS_V1' || lookupStatus === 'NEEDS_CONFIRMATION') {
@@ -653,10 +759,11 @@ function renderTargets() {
       upload.type = 'file';
       upload.accept = '.docx,.pdf';
       upload.dataset.lookupAction = '';
+      upload.disabled = state.busy;
       upload.setAttribute('aria-label',`Bổ sung V1 cho ${target.document_number}`);
       upload.addEventListener('change',()=>{
         const file = upload.files[0];
-        if (file) runRequest(signal=>compareTarget(target,null,file,signal));
+        if (file) runRequest(signal=>compareTarget(target,null,file,signal,{restoreFocus:true}));
       });
       const label = lookupStatus === 'NEEDS_V1' && !target.report
         ? `Bổ sung V1 cho ${target.document_number}`
@@ -680,16 +787,22 @@ function renderTargets() {
   setBusy(state.busy);
 }
 
-async function compareTarget(target, candidate, file, signal) {
+async function compareTarget(target, candidate, file, signal, {restoreFocus = false} = {}) {
+  if (state.expired) {
+    message('Lượt cũ đã hết hạn. Dùng nút Tạo lượt mới từ tệp S trước khi đối chiếu tiếp.',true);
+    return;
+  }
   target.error = '';
   try {
     let base = file;
     if (candidate) {
+      processStage('Đang tải V1 từ kho: ' + target.document_number);
       const response = await fetch(`/api/demo/targets/candidates/${encodeURIComponent(candidate.id)}`,{signal});
       if (!response.ok) throw new Error('Không tải được V1 đã chọn từ kho.');
       base = new File([await response.blob()],candidate.filename);
     }
     validateFiles({...state,v1:[base]});
+    processStage('Đang đối chiếu đích: ' + target.document_number);
     if (state.lookup.analysis_id) {
       const data = new FormData();
       data.append('doc_v1',base);
@@ -710,25 +823,46 @@ async function compareTarget(target, candidate, file, signal) {
     target.report = await compareFiles(base,signal);
     showReport(target.report);
   } catch(error) {
+    if (error.code === 'ANALYSIS_EXPIRED') state.expired = true;
     target.error = error.name === 'AbortError' ? 'Hết thời gian chờ ở đích này.' : error.message;
   } finally {
+    message();
     renderTargets();
+    if (restoreFocus && activeStep === 'documents') {
+      const cards = $('#target-lookup').querySelectorAll('[data-target-id]');
+      const card = [...cards].find(item=>item.dataset.targetId === (target.target_id || target.document_number));
+      const heading = card?.querySelector('h4');
+      if (heading) {
+        heading.tabIndex = -1;
+        heading.focus();
+      }
+    }
   }
 }
 
-async function findTargets(signal) {
+async function findTargets(signal, {autoCompare = true} = {}) {
+  if (!mayReplaceAnalysis()) return;
+  processStage('Đang đọc S và tra cứu những văn bản đích.');
   const data = new FormData();
   data.append('doc_s',state.s[0]);
   const endpoint = state.config.s_analysis_enabled ? '/api/demo/analyses' : '/api/demo/targets';
-  state.lookup = await requestJson(endpoint,{method:'POST',body:data,signal});
+  const report = await requestJson(endpoint,{method:'POST',body:data,signal});
+  clearAnalysis();
+  state.expired = false;
+  state.lookup = report;
   clearReport();
-  window.dispatchEvent(new Event('pocs:clear-report'));
   message();
   renderTargets();
+  if (!autoCompare) return;
   for (const target of state.lookup.targets) {
     if (target.status === 'AUTO_MATCH' && target.candidates.length === 1 && !signal.aborted) {
       await compareTarget(target,target.candidates[0],null,signal);
     }
+  }
+  if (activeStep === 'documents') {
+    const title = $('#target-lookup-title');
+    title.tabIndex = -1;
+    title.focus();
   }
 }
 
@@ -741,13 +875,17 @@ $('#compare-form').addEventListener('submit', event => {
       throw new Error(state.config.target_lookup_enabled ? 'Cần chọn S.' : 'Cần chọn đủ V1 và S.');
     }
   } catch(error) {message(error.message,true); return;}
-  if (state.v1.length) runRequest(async signal=>showReport(await compareFiles(state.v1[0],signal)));
+  if (state.v1.length) runRequest(async signal=>{
+    processStage('Đang đối chiếu văn bản V1 và S.');
+    showReport(await compareFiles(state.v1[0],signal));
+  });
   else runRequest(findTargets);
 });
 
 $('#load-sample').addEventListener('click',async()=>{
   const sample = state.config?.samples.find(s=>s.id === $('#sample-select').value);
   if (!sample || state.busy) {message('Hãy chọn một bộ dữ liệu mẫu trước.'); return;}
+  processStage('Đang tải tài liệu mẫu từ kho.');
   setBusy(true); message();
   try {
     const roles = state.config.target_lookup_enabled ? ['s'] : ['v1','s'];
@@ -759,14 +897,16 @@ $('#load-sample').addEventListener('click',async()=>{
     const next = state.config.target_lookup_enabled ? {v1:[],s:files,references:[]}
       : {v1:[files[0]],s:[files[1]],references:[]};
     validateFiles(next);
-    resetLookup();
-    Object.assign(state,next); renderFiles();
+    if (!mayReplaceAnalysis()) return;
+    Object.assign(state,next);
+    invalidateInputs();
+    renderFiles();
     message(state.config.target_lookup_enabled ? 'Đã nạp S mẫu. Bấm Tìm văn bản gốc để tiếp tục.'
       : 'Đã nạp V1 và S từ data/raw. Đây là tài liệu trong repo; chưa xác minh hiệu lực hiện tại.');
   } catch(error) {message(error.message,true);} finally {setBusy(false);}
 });
 $('#download-json').addEventListener('click',()=>{
-  if (!state.report) return;
+  if (state.busy || !state.report) return;
   const url = URL.createObjectURL(new Blob([JSON.stringify(state.report,null,2)],{type:'application/json;charset=utf-8'}));
   const anchor = node('a'); anchor.href = url; anchor.download = `pocs-${state.report.comparison_id}.json`;
   document.body.append(anchor); anchor.click(); anchor.remove();
@@ -778,16 +918,22 @@ try {
   if (!response.ok) throw new Error('Không lấy được cấu hình demo.');
   state.config = await response.json();
   if (state.config.target_lookup_enabled) {
-    $('.intro p:last-child').textContent = 'Nộp S để tìm văn bản đích. Bạn có thể chọn bản ứng viên hoặc bổ sung V1 nếu kho thiếu.';
+    $('.intro p:last-child').textContent = 'Tải văn bản sửa đổi để tìm văn bản gốc. Sau đó kiểm tra phần trước–sau và mở căn cứ cho từng thay đổi.';
     $('#upload-title').closest('.section-head').querySelector('.small-label').textContent = 'Bắt đầu bằng văn bản sửa đổi S';
     const base = $('[data-role="v1"]');
     const grid = $('.upload-grid');
     grid.prepend($('[data-role="s"]'));
     base.hidden = true;
-    const toggle = selectTargetAction('Tôi có sẵn V1',()=>{
+    const toggle = selectTargetAction('Tôi có sẵn văn bản gốc (V1)',()=>{
+      if (!base.hidden && state.v1.length && !mayReplaceAnalysis()) return;
       base.hidden = !base.hidden;
-      toggle.textContent = base.hidden ? 'Tôi có sẵn V1' : 'Bỏ chọn V1 thủ công';
-      if (base.hidden) {state.v1 = []; resetLookup(); renderFiles();}
+      toggle.textContent = base.hidden ? 'Tôi có sẵn văn bản gốc (V1)' : 'Không dùng văn bản gốc đã tải';
+      if (base.hidden && state.v1.length) {
+        state.v1 = [];
+        invalidateInputs();
+        message();
+        renderFiles();
+      }
     });
     grid.after(toggle);
     const panel = node('section');

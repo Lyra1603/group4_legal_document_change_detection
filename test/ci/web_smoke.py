@@ -42,11 +42,28 @@ def dot_number(value):
     return f'{value:,}'.replace(',', '.')
 
 
+
+def expect_analysis_reset(page):
+    """All selectors and displayed data must refer to the current input."""
+    expect(page.locator('[data-analysis-step="documents"]')).to_have_attribute(
+        'aria-current', 'step')
+    expect(page.locator('[data-analysis-step="diff"]')).to_be_disabled()
+    expect(page.locator('[data-analysis-step="conclusion"]')).to_be_disabled()
+    expect(page.locator('#download-json')).to_be_disabled()
+    for selector in ('#target-lookup', '#report-items', '#analysis-conclusion-content'):
+        expect(page.locator(selector)).to_be_empty()
+
+
 def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     path = page.get_by_role('region', name='Đồ thị quan hệ văn bản pháp luật')
     canvas = path.locator('.graph-overview-canvas')
     begin = monotonic()
     page.goto(base)
+    graph_tab = page.get_by_role('tab', name='Tra cứu đồ thị')
+    review_tab = page.get_by_role('tab', name='Rà soát văn bản')
+    expect(review_tab).to_have_attribute('aria-selected', 'true')
+    graph_tab.press('Enter')
+    expect(graph_tab).to_have_attribute('aria-selected', 'true')
     nodes, edges = len(graph['nodes']), len(graph['edges'])
     amendments = sum(edge['relation'] == 'AMENDS' for edge in graph['edges'])
     semantic_count = 2 if verify_semantic else 0
@@ -121,6 +138,8 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
         expect(evidence.locator('blockquote')).to_have_count(2)
         evidence.screenshot(path=evidence_dir / 'blds319-hai-dau.png')
 
+    review_tab.press('Space')
+    expect(review_tab).to_have_attribute('aria-selected', 'true')
     page.get_by_label('Chọn bộ dữ liệu mẫu').select_option('case_02')
     page.get_by_role('button', name='Nạp file mẫu', exact=False).click()
     page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
@@ -143,7 +162,9 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
 
     page.get_by_role('button', name='1. Tài liệu', exact=True).click()
     amendment_152 = Path(__file__).resolve().parents[2] / 'data/legal-dataset-study/data/lightrag/152_2024_NĐ-CP-171896.docx'
+    expect(page.locator('#download-json')).to_be_enabled()
     page.locator('#s-file').set_input_files(amendment_152)
+    expect_analysis_reset(page)
     page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
     card_62 = page.locator('#target-lookup .result-card').filter(
         has=page.get_by_role('heading', name='62/2015/NĐ-CP', exact=True))
@@ -178,6 +199,18 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
         'Kho chưa có V1 cho đích này. Hãy bổ sung file nếu có.')
     page.locator('#target-lookup').screenshot(path=evidence_dir / 'tuananh-s-multi-target-missing-v1.png')
 
+    # Simulate a normal expired-server response without waiting for its TTL.
+    retry_path = '**/api/demo/analyses/*/targets/*'
+    page.route(retry_path, lambda route: route.fulfill(status=404, json={
+        'detail': {'code': 'ANALYSIS_EXPIRED', 'message': 'Lượt phân tích đã hết hạn.'},
+    }), times=1)
+    candidate.get_by_role('button', name='Dùng phiên bản này').first.click()
+    recovery = targets.get_by_role('button', name='Tạo lượt mới từ tệp S', exact=True)
+    expect(recovery).to_be_visible()
+    recovery.click()
+    expect(recovery).to_have_count(0)
+    expect(candidate.get_by_role('button', name='Dùng phiên bản này').first).to_be_enabled()
+    expect(page.locator('#download-json')).to_be_disabled()
     candidate.get_by_role('button', name='Dùng phiên bản này').first.click()
     expect(page.get_by_role('heading', name='Báo cáo đối chiếu')).to_be_visible(timeout=REQUEST_TIMEOUT_MS)
     expect(page.locator('#report-items')).not_to_be_empty(timeout=REQUEST_TIMEOUT_MS)
@@ -193,7 +226,184 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     assert any(item['reason'] == 'MISSING_V1' for item in analysis['unresolved_amendments'])
     assert all(t['source_bindings']['s']['content_sha256'] == analysis['amendment_document']['content_sha256']
                for t in analysis['targets'] if t['report'])
-    return dict(nodes=nodes, edges=edges, first_paint_ms=painted_ms,
+    with page.expect_download() as html_export:
+        page.get_by_role('button', name='Tải báo cáo HTML', exact=True).click()
+    assert html_export.value.suggested_filename.endswith('.html')
+    html = html_export.value.path().read_text(encoding='utf-8')
+    assert analysis['amendment_document']['content_sha256'] in html
+    assert '43/2014/NĐ-CP' in html and '44/2014/NĐ-CP' in html
+    # Save a reviewer decision against one concrete target, not the entire analysis.
+    notes_desk = page.locator('#case-desk-review')
+    notes_desk.locator('details > summary').first.click()
+    target_notes = notes_desk.locator('.review-notes-target').filter(has_text='43/2014/NĐ-CP')
+    user_note = 'Đã kiểm tra bản gốc của riêng đích 43.'
+    target_notes.locator('select').select_option('CHECKED_SOURCE')
+    target_notes.locator('textarea').fill(user_note)
+    target_id = target_notes.get_attribute('data-target-id')
+    with page.expect_download() as case_export:
+        notes_desk.get_by_role('button', name='Tải hồ sơ rà soát', exact=True).click()
+    archive_download = case_export.value
+    archive_bytes = archive_download.path().read_bytes()
+    archive = json.loads(archive_bytes)
+    assert archive['version'] == 2 and re.fullmatch(r'[a-f0-9]{64}', archive['digest'])
+    assert archive['report'] == analysis
+    assert {'targetId': target_id, 'status': 'CHECKED_SOURCE', 'note': user_note} in archive['notes']
+
+    page.locator('[data-analysis-step="documents"]').press('Enter')
+    open_desk = page.locator('#case-desk-open')
+    open_desk.locator('details > summary').first.click()
+    archive_input = open_desk.locator('#case-archive-file')
+    offline_http_requests = []
+
+    def track_http(request):
+        if request.url.startswith(('http://', 'https://')):
+            offline_http_requests.append((request.method, request.url))
+
+    page.on('request', track_http)
+    try:
+        archive_input.set_input_files({
+            'name': 'invalid-case.json', 'mimeType': 'application/json', 'buffer': b'not JSON',
+        })
+        expect(open_desk.locator('[data-tone="error"]')).to_be_visible()
+        expect(open_desk.locator('iframe.case-desk-preview')).to_have_count(0)
+
+        archive_input.set_input_files({
+            'name': archive_download.suggested_filename, 'mimeType': 'application/json',
+            'buffer': archive_bytes,
+        })
+        expect(open_desk).to_contain_text(re.compile(r'đã lưu|ngoại tuyến', re.IGNORECASE))
+        saved_card = open_desk.locator('.case-desk-imported')
+        expect(saved_card.get_by_role('heading', name=re.compile('^Bản đã lưu'))).to_contain_text('Bản đã lưu')
+        saved_notes = saved_card.locator('.review-notes-target').filter(has_text='43/2014/NĐ-CP')
+        expect(saved_notes.locator('textarea')).to_have_value(user_note)
+        expect(saved_notes.locator('select')).to_have_value('CHECKED_SOURCE')
+        saved_card.locator('details > summary').click()
+        expect(saved_card.locator('iframe.case-desk-preview')).to_have_attribute('sandbox', '')
+        preview = open_desk.frame_locator('iframe.case-desk-preview')
+        expect(preview.locator('body')).to_contain_text(analysis['amendment_document']['content_sha256'])
+        expect(preview.locator('body')).to_contain_text('43/2014/NĐ-CP')
+        expect(saved_card.locator('[data-integrity="verified"]')).to_be_visible()
+        tampered = json.loads(archive_bytes)
+        next(entry for entry in tampered['notes'] if entry['targetId'] == target_id)['note'] = 'modified'
+        archive_input.set_input_files({
+            'name': 'modified-case.json', 'mimeType': 'application/json',
+            'buffer': json.dumps(tampered).encode('utf-8'),
+        })
+        expect(open_desk.locator('[data-tone="error"]')).to_be_visible()
+        expect(saved_notes.locator('textarea')).to_have_value(user_note)
+        assert not offline_http_requests, f'Opening a saved case used the network: {offline_http_requests}'
+    finally:
+        page.remove_listener('request', track_http)
+    page.locator('[data-analysis-step="conclusion"]').press('Enter')
+    if notes_desk.locator('details').first.get_attribute('open') is None:
+        notes_desk.locator('details > summary').first.click()
+    first_draft_note = 'Nháp chưa tải của văn bản 01/2017.'
+    target_notes.locator('textarea').fill(first_draft_note)
+    # Remove S after a real exported result, then run from a clean state again.
+    page.locator('[data-analysis-step="documents"]').click()
+    page.locator('#s-list button').click()
+    expect(page.locator('#s-list button')).to_have_count(0)
+    expect_analysis_reset(page)
+    page.get_by_label('Chọn bộ dữ liệu mẫu').select_option('case_02')
+    page.get_by_role('button', name='Nạp file mẫu', exact=False).click()
+    page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
+    expect(page.locator('#report-items')).to_contain_text('Khoản 5 Điều 16', timeout=REQUEST_TIMEOUT_MS)
+    expect(page.locator('#download-json')).to_be_enabled()
+    # The saved case remains independent of the replacement live report.
+    expect(saved_notes.locator('textarea')).to_have_value(user_note)
+    page.locator('[data-analysis-step="conclusion"]').press('Enter')
+    live_notes_details = notes_desk.locator('details').first
+    if live_notes_details.get_attribute('open') is None:
+        live_notes_details.locator('summary').first.click()
+    expect(notes_desk.locator('.review-notes-target textarea').first).to_have_value('')
+    expect(notes_desk.locator('.review-notes-target select').first).to_have_value('PENDING')
+    second_draft_note = 'Nháp riêng của văn bản ngân hàng.'
+    notes_desk.locator('.review-notes-target textarea').first.fill(second_draft_note)
+    notes_desk.locator('.review-notes-target select').first.select_option('NEEDS_FOLLOWUP')
+    with page.expect_download() as current_export:
+        page.get_by_role('button', name='Tải báo cáo cấp S (JSON)').click()
+    second_analysis = json.loads(current_export.value.path().read_text(encoding='utf-8'))
+    assert second_analysis['analysis_id'] != analysis['analysis_id']
+    page.locator('[data-analysis-step="documents"]').press('Enter')
+    page.locator('#s-file').set_input_files(amendment_152)
+    expect_analysis_reset(page)
+    drafts = open_desk.get_by_role('button', name='Tải hồ sơ chưa lưu', exact=True)
+    expect(drafts).to_have_count(2)
+    drafts_by_id = {}
+    for _ in range(2):
+        with page.expect_download() as draft_export:
+            drafts.first.click()
+        draft = json.loads(draft_export.value.path().read_bytes())
+        drafts_by_id[draft['report']['analysis_id']] = draft
+    expect(drafts).to_have_count(0)
+    assert set(drafts_by_id) == {analysis['analysis_id'], second_analysis['analysis_id']}
+    assert {'targetId': target_id, 'status': 'CHECKED_SOURCE', 'note': first_draft_note} in (
+        drafts_by_id[analysis['analysis_id']]['notes']
+    )
+    assert any(n['status'] == 'NEEDS_FOLLOWUP' and n['note'] == second_draft_note
+               for n in drafts_by_id[second_analysis['analysis_id']]['notes'])
+    expect(saved_notes.locator('textarea')).to_have_value(user_note)
+
+    page.get_by_label('Chọn bộ dữ liệu mẫu').select_option('case_02')
+    page.get_by_role('button', name='Nạp file mẫu', exact=False).click()
+    page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
+    expect(page.locator('#report-items')).to_contain_text('Khoản 5 Điều 16', timeout=REQUEST_TIMEOUT_MS)
+    documents_step = page.locator('[data-analysis-step="documents"]')
+    diff_step = page.locator('[data-analysis-step="diff"]')
+    conclusion_step = page.locator('[data-analysis-step="conclusion"]')
+    documents_step.press('ArrowRight')
+    expect(diff_step).to_be_focused()
+    diff_step.press('End')
+    expect(conclusion_step).to_be_focused()
+    conclusion_step.press('ArrowRight')
+    expect(documents_step).to_be_focused()
+    # Exercise native keyboard activation and verify focus moves into each panel.
+    for name, key, heading in (
+        ('documents', 'Enter', '#upload-title'),
+        ('conclusion', 'Space', '#analysis-conclusion-title'),
+        ('diff', 'Enter', '#results-title'),
+    ):
+        step = page.locator(f'[data-analysis-step="{name}"]')
+        step.press(key)
+        expect(step).to_have_attribute('aria-current', 'step')
+        expect(page.locator(heading)).to_be_focused()
+    # The workbench hides presentation rows, not their canonical report data.
+    workbench = page.locator('.reviewer-workbench')
+    search = workbench.get_by_role('searchbox')
+    status = workbench.get_by_role('status')
+    initial_status = status.inner_text()
+    search.fill('dieu')
+    expect(status).to_have_text(re.compile(r'[1-9]\d*/\d+'))
+    search.fill('zz_poCS_no_such_provision')
+    expect(status).to_have_text(re.compile(r'0/\d+'))
+    expect(workbench.locator('.reviewer-workbench-empty')).to_be_visible()
+    workbench.get_by_role('button', name='Xóa bộ lọc').press('Enter')
+    expect(search).to_be_focused()
+    expect(search).to_have_value('')
+    expect(status).to_have_text(initial_status)
+    expect(workbench.locator('.reviewer-workbench-empty')).to_be_hidden()
+
+    graph_tab.press('Enter')
+    expect(graph_tab).to_have_attribute('aria-selected', 'true')
+    expect(path).to_be_visible()
+    review_tab.press('Space')
+    expect(page.locator('#results')).to_be_visible()
+    expect(page.locator('#report-items')).to_contain_text('Khoản 5 Điều 16')
+    page.screenshot(path=evidence_dir / 'pocs-desktop-diff.png', full_page=True)
+
+    page.set_viewport_size({'width': 390, 'height': 844})
+    page.wait_for_function(
+        'document.documentElement.scrollWidth <= innerWidth && document.body.scrollWidth <= innerWidth'
+    )
+    page.screenshot(path=evidence_dir / 'pocs-mobile-diff.png', full_page=True)
+    page.locator('[data-analysis-step="documents"]').press('Enter')
+    expect(page.locator('#upload-title')).to_be_focused()
+    page.wait_for_function(
+        'document.documentElement.scrollWidth <= innerWidth && document.body.scrollWidth <= innerWidth'
+    )
+    page.screenshot(path=evidence_dir / 'pocs-mobile-documents.png', full_page=True)
+    return dict(reset_verified=True, case_desk_verified=True, draft_queue_verified=True, expired_recovery_verified=True, keyboard_navigation_verified=True, workbench_verified=True, mobile_width=390,
+                nodes=nodes, edges=edges, first_paint_ms=painted_ms,
                 sample_s='case_02', verified_source='dataset:56666 · block:22',
                 multi_target_s='01_2017_NĐ-CP', retained_target='43/2014/NĐ-CP',
                 missing_v1_targets=['44/2014/NĐ-CP','47/2014/NĐ-CP'],

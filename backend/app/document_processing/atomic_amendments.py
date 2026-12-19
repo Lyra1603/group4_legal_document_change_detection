@@ -9,18 +9,48 @@ LIST = rf'{LABEL}(?:\s*(?:,|và)\s*{LABEL})*'
 ARTICLE_HEADING = re.compile(r'^[ \t]*Điều\s+(\d+[a-zđ]*)\s*[.:]', re.I | re.M)
 ACTION = re.compile(r'\b(sửa đổi|bổ sung|bãi bỏ)\s+',re.I)
 
+# Accept the observed spaced suffix ("Điều 12 a.") without changing source text.
+ARTICLE_ADDITION_HEADING = re.compile(r'^[ \t]*Điều\s+(\d+)(?:[ \t]?([a-zđ]))?\s*[.:]', re.I | re.M)
+IMPLICIT_ARTICLE_ADD = re.compile(rf'Bổ sung(?:\s+các)?\s+Điều\s+({LIST})\s+như sau\s*:', re.I)
+EXPLICIT_ARTICLE_ADD = re.compile(rf'Bổ sung Điều\s+({LABEL})\s+(?:vào\s+)?sau Điều\s+({LABEL})\s*(?:như sau\s*)?:', re.I)
+
+
+def plan_article_addition(text, quote):
+    """Return (plans, issue) for the supported article-addition grammar."""
+    explicit = EXPLICIT_ARTICLE_ADD.fullmatch(text)
+    implicit = IMPLICIT_ARTICLE_ADD.fullmatch(text)
+    if not (explicit or implicit):
+        return None, None
+    if explicit:
+        new, anchor = (label.casefold() for label in explicit.groups())
+        labels, anchors = [new], [anchor]
+    else:
+        labels = [label.casefold() for label in re.findall(LABEL, implicit[1], re.I)]
+        anchors = [label[:-1] if not label[-1].isdigit() else None for label in labels]
+    if not quote:
+        return None, ('UNSUPPORTED_INSTRUCTION', 'Chưa có đoạn trích đóng/mở đầy đủ cho Điều bổ sung.')
+    value = quote[0]
+    headings = list(ARTICLE_ADDITION_HEADING.finditer(value))
+    # An additional longer-suffixed heading is still a heading and must not pass unnoticed.
+    all_starts = {m.start() for pattern in (ARTICLE_HEADING, ARTICLE_ADDITION_HEADING) for m in pattern.finditer(value)}
+    if (not headings or headings[0].start() != 0 or len(all_starts) != len(headings)
+            or len(labels) != len(set(labels))
+            or [((m[1] or '') + (m[2] or '')).casefold() for m in headings] != labels):
+        return None, ('QUOTED_TARGET_MISMATCH', 'Các nhãn Điều trong đoạn trích không khớp đúng thứ tự và phạm vi chỉ dẫn bổ sung.')
+    if any(anchor is None or label == anchor for label, anchor in zip(labels, anchors)):
+        return None, ('ADD_ANCHOR_NOT_UNIQUE', 'Chưa xác định duy nhất vị trí chèn Điều bổ sung trong V1.')
+    bounds = [heading.start() for heading in headings] + [len(value)]
+    return [('ADD', (label, None, None), (anchor, None, None),
+             value[bounds[i]:bounds[i + 1]].rstrip() if i + 1 < len(labels)
+             else value[bounds[i]:bounds[i + 1]])
+            for i, (label, anchor) in enumerate(zip(labels, anchors))], None
+
+
 def plan(text, quote):
     """Return atomic (operation, locator, anchor, payload) plans or None."""
-    insert=re.fullmatch(rf'Bổ sung Điều\s+({LABEL})\s+vào sau Điều\s+({LABEL})\s*:',text,re.I)
-    if insert:
-        new, anchor = (label.casefold() for label in insert.groups())
-        if not quote:
-            return None
-        headings = list(ARTICLE_HEADING.finditer(quote[0]))
-        if (len(headings) != 1 or headings[0].start() != 0
-                or headings[0].group(1).casefold() != new):
-            return None
-        return [('ADD', (new, None, None), (anchor, None, None), quote[0])]
+    article_plans, issue = plan_article_addition(text, quote)
+    if article_plans is not None or issue is not None:
+        return article_plans
     # Limit to one explicit article and clause-level lists. Never split quoted
     # legal prose at commas or "và"; only parse the instruction itself.
     m=re.fullmatch(rf'(.+?)\s+Điều\s+({LABEL})\s*(?:như sau\s*:|\.)?',text,re.I)

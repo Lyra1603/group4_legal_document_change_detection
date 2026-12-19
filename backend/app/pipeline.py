@@ -22,7 +22,7 @@ import tempfile
 import zipfile
 from xml.etree.ElementTree import ParseError
 
-from .document_processing.parser.legal_structure_parser import parse_docx
+from .document_processing.parser.legal_structure_parser import DOCXResourceLimitError, parse_docx
 from .document_processing.structure_validation import count_raw_docx_blocks, validate_parsed_document
 
 logger = logging.getLogger(__name__)
@@ -96,13 +96,23 @@ def parse_documents(documents: list[DocumentInput], work_dir: Path,
         try:
             if converted:
                 # Lazy import: DOCX-only parsing does not import PDF dependencies.
-                from .document_processing.pdf_to_docx import convert_pdf_to_docx
+                from .document_processing.pdf_to_docx import PdfInputError, convert_uploaded_pdf
                 destination = work_dir / f"converted_{position}.docx"
-                convert_pdf_to_docx(source, destination,
-                                    kind="base" if document.role == "BASE" else "other")
+                try:
+                    convert_uploaded_pdf(source, destination,
+                                         kind="base" if document.role == "BASE" else "other")
+                except PdfInputError as exc:
+                    raise PipelineInputError(exc.code, str(exc), document.document_id) from exc
                 source = destination
             check_deadline(deadline)
             tree = parse_docx(source, document_id=document.document_id)
+        except PipelineInputError:
+            raise
+        except DOCXResourceLimitError as exc:
+            raise PipelineInputError(
+                "DOCX_RESOURCE_LIMIT", "Tệp DOCX vượt giới hạn xử lý. Hãy dùng bản DOCX nhỏ hơn hoặc bỏ phần không cần đối chiếu.",
+                document.document_id,
+            ) from exc
         except (zipfile.BadZipFile, ParseError, ValueError) as exc:
             raise PipelineInputError(
                 "UNREADABLE_DOCUMENT", "Khong doc duoc cau truc tai lieu.",

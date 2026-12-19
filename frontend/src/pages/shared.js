@@ -49,11 +49,86 @@ function showRetrievalSources(container, graph) {
   const audit=make('details');audit.append(make('summary','Kiểm tra nguồn graph và giới hạn'),make('pre',JSON.stringify(graph.audit,null,2)));parent.append(audit);
 }
 
+function setupWorkspaces(config) {
+  const stepNav = document.querySelector('.analysis-steps');
+  if (!stepNav) return null;
+  const menu = make('div', undefined, 'workspace-modes');
+  menu.setAttribute('role', 'tablist');
+  menu.setAttribute('aria-label', 'Không gian làm việc');
+  const details = make('details', undefined, 'service-details');
+  const summary = make('summary', 'Chế độ phân tích');
+  const badge = make('span', config.provider_configured ? 'Đã cấu hình LightRAG' : 'Đối chiếu cục bộ', 'service-status');
+  badge.dataset.tone = config.provider_configured ? 'good' : 'neutral';
+  summary.append(' ', badge);
+  details.append(summary, make('p', config.provider_configured
+    ? 'LightRAG đã có cấu hình. Kiểm tra trạng thái và đoạn nguồn trong từng báo cáo để biết lượt đó có truy xuất thành công hay không.'
+    : 'Chưa cấu hình LightRAG. Bạn vẫn có thể đối chiếu văn bản; phần truy xuất bổ sung sẽ không chạy.'));
+  const semantic = {
+    LLM_LIVE: 'Phân tích ngữ nghĩa: nhà cung cấp trên máy chủ.',
+    LLM_MOCK: 'Phân tích ngữ nghĩa: mô phỏng.',
+  };
+  details.append(make('p', semantic[config.semantic_mode] || 'Phân tích ngữ nghĩa: quy tắc cục bộ.'));
+  const review = make('section', undefined, 'workspace-mode-panel workspace-mode-panel--review');
+  const graph = make('section', undefined, 'workspace-mode-panel workspace-mode-panel--graph');
+  const tabs = [
+    {id:'review', label:'Rà soát văn bản', panel:review},
+    {id:'graph', label:'Tra cứu đồ thị', panel:graph},
+  ];
+  for (const mode of tabs) {
+    mode.button = make('button', mode.label, 'workspace-mode secondary');
+    mode.button.type = 'button';
+    mode.button.id = 'workspace-tab-' + mode.id;
+    mode.panel.id = 'workspace-panel-' + mode.id;
+    mode.button.setAttribute('role', 'tab');
+    mode.button.setAttribute('aria-controls', mode.panel.id);
+    mode.panel.setAttribute('role', 'tabpanel');
+    mode.panel.setAttribute('aria-labelledby', mode.button.id);
+    mode.panel.tabIndex = 0;
+    menu.append(mode.button);
+  }
+  const service = make('div', undefined, 'service-summary');
+  service.append(details);
+  stepNav.before(menu, service, review, graph);
+  for (const element of [stepNav, document.getElementById('analysis-documents'),
+      document.getElementById('results'), document.getElementById('analysis-conclusion'),
+      document.querySelector('aside.scope')]) {
+    if (element) review.append(element);
+  }
+  let initialized = false;
+  let active = 0;
+  function show(next, focus = false) {
+    active = next;
+    for (const [i, mode] of tabs.entries()) {
+      const selected = i === active;
+      mode.panel.hidden = !selected;
+      mode.button.tabIndex = selected ? 0 : -1;
+      mode.button.setAttribute('aria-selected', String(selected));
+    }
+    if (active === 1 && !initialized) {
+      initialized = true;
+      const panel = mountDocumentGraph(make, request, {retrievalEnabled: config.graph_retrieval_enabled});
+      if (panel) graph.prepend(panel);
+    }
+    if (focus) tabs[active].button.focus();
+  }
+  tabs.forEach((mode,i) => mode.button.addEventListener('click', () => show(i, true)));
+  menu.addEventListener('keydown', event => {
+    const next = {
+      ArrowLeft:(active + tabs.length - 1) % tabs.length,
+      ArrowRight:(active + 1) % tabs.length, Home:0, End:tabs.length - 1,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    show(next, true);
+  });
+  show(0);
+  return graph;
+}
 const config=await request('/api/demo/config');
 if(config.mode==='SHARED_CONTEXT'){
-  mountDocumentGraph(make, request, {retrievalEnabled: config.graph_retrieval_enabled});
-  document.querySelector('.version').textContent='Demo máy chủ chung';
-  const scope=document.querySelector('.scope');scope.replaceChildren(make('strong','LightRAG do máy chủ quản lý'),make('span',`Không nhập API key trên trình duyệt. Có thể nộp S trước để tìm V1; truy xuất chưa tự xác nhận hiệu lực. ${config.semantic_mode === 'LLM_LIVE' ? 'Semantic dùng mô hình do máy chủ cấu hình.' : config.semantic_mode === 'LLM_MOCK' ? 'Semantic dùng chế độ mô phỏng.' : 'Semantic dùng quy tắc cục bộ.'}`));
+  const graphWorkspace = setupWorkspaces(config);
+  const version = document.querySelector('.version');
+  if (version) version.textContent='Phạm vi dân sự';
   const panel=make('section',undefined,'workspace shared-context');
   const indexed = config.indexed_docx_enabled;
   const corpusTitle = indexed ? 'Truy xuất LightRAG trên kho DOCX đã nạp' : 'Truy xuất LightRAG trên metadata mẫu';
@@ -71,7 +146,7 @@ if(config.mode==='SHARED_CONTEXT'){
   const metadata = make('details',undefined,'workspace shared-context');
   metadata.append(make('summary', corpusTitle),panel);
   start.hidden = indexed;
-  document.querySelector('footer').before(metadata);
+  if (graphWorkspace) graphWorkspace.append(metadata); else document.querySelector('footer').before(metadata);
   let polling=null,alive=true,operationError='';
   function render(data){
     status.textContent=indexed ? (data.index_scope === 'SELECTED_DOCX_BLOCKS_ONLY' ? `Chỉ mục mẫu: ${data.indexed_blocks} đoạn từ ${data.source_documents} văn bản · chưa index toàn văn` : 'Chỉ mục DOCX do quản trị cấu hình') : `Kho: ${data.state} · nguồn: ${data.source_kind} · toàn văn: chưa nạp`;
@@ -130,5 +205,5 @@ if(config.mode==='SHARED_CONTEXT'){
       const graph=make('div');contextPanel.append(graph);showRetrievalSources(graph,data.graph);
     }catch(e){if (activeComparison === comparison) contextPanel.append(make('p',e.message,'message error'));}
   });
-  await load();
+  await load().catch(e=>{error.textContent=e.message;});
 }

@@ -15,6 +15,7 @@ from typing import Annotated
 from urllib.parse import quote
 
 from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
+from backend.request_guard import LocalRequestGuard, loopback
 from fastapi.responses import HTMLResponse, Response
 from pydantic import BaseModel, Field
 
@@ -109,6 +110,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
             logging.getLogger(__name__).warning('Shared demo cleanup pending: %s', codes)
 
     app = FastAPI(title='pocs Shared Context Demo', lifespan=lifespan)
+    app.add_middleware(LocalRequestGuard, max_body_bytes=demo.MAX_TOTAL_BYTES + 1024 * 1024)
     app.state.context_service = service
     if isinstance(service, SharedContextService):
         def article_priority(number, digest):
@@ -457,6 +459,8 @@ def main():
     parser.add_argument('--check-providers', action='store_true',
                         help='Run two small Groq/Jina requests without starting the web server')
     args = parser.parse_args()
+    if not loopback(args.host):
+        parser.error('The demo can only bind to a loopback address.')
     indexed_corpus = None
     if args.indexed_corpus_root or args.indexed_corpus_manifest:
         if not (args.indexed_corpus_root and args.indexed_corpus_manifest):
@@ -488,7 +492,7 @@ def main():
     uvicorn.run(create_app(settings=settings, runtime=args.runtime_dir, document_graph_path=args.document_graph_file,
                            semantic_graph_cases=args.semantic_graph_cases, knowledge_results=args.knowledge_results, indexed_corpus=indexed_corpus,
                            indexed_catalog=args.indexed_corpus_catalog),
-                host=args.host, port=args.port, workers=1)
+                host=args.host, port=args.port, workers=1, proxy_headers=False)
 
 
 if __name__ == '__main__':

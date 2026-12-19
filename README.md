@@ -1,57 +1,51 @@
-# Group 4 — Legal Document Change Detection
+# Group 4 — Legal Document Change Detection (PoCS)
 
-Dự án POCS hướng tới nhận một văn bản sửa đổi S, tự tìm văn bản/phiên bản đích trong kho pháp luật dân sự nhóm chuẩn bị, phân tích thay đổi trực tiếp và tác động gián tiếp có bằng chứng.
+PoCS hỗ trợ rà soát văn bản sửa đổi DOCX: đọc chỉ dẫn trong S, tìm văn bản gốc V1 theo từng đích, đối chiếu nội dung và hiển thị căn cứ để người dùng kiểm tra. Báo cáo không phải văn bản hợp nhất hay kết luận pháp lý về hiệu lực hoặc tác động.
 
-**Code đang chạy khác với mục tiêu:** demo vẫn nhận V1 + S + tham chiếu, chưa bật LightRAG/model, chưa có truy xuất đích hoặc báo cáo cấp S. [Architecture](docs/architecture.md) mô tả mục tiêu; [nền chung](docs/common-baseline.md) ghi khả năng đã có sau PR #7.
+## Chọn đúng bản demo
 
-Schema Đức Anh đã merge vào main qua [PR #2](https://github.com/Lyra1603/group4_legal_document_change_detection/pull/2). ComparisonReport giữ comparison_id, base_document, amendment_document, reference_documents, status, results, warnings, errors; mỗi result là AmendmentResult. Dùng tám field_group, category và significance theo validator, không chuyển sang báo cáo phẳng.
+| Chế độ | Mục đích |
+| --- | --- |
+| **Shared PoCS, cổng 8002** | Bản để trình bày: nạp S → tìm/chọn/bổ sung V1 theo từng đích → báo cáo và bằng chứng. Mặc định chạy offline; LightRAG/provider thật phải bật riêng và nghiệm thu riêng. |
+| **DOCX fallback, cổng 8000** | Bản dự phòng chỉ đối chiếu cặp V1 + S, thêm tài liệu tham chiếu nếu có. Không dùng để chứng minh luồng tìm V1, dữ liệu đã index hay LightRAG thật. |
 
-- [Tổng quan và phân công](docs/README.md)
-- [Yêu cầu và hợp đồng dữ liệu](docs/srs.md)
-- [Kiến trúc](docs/architecture.md)
-- [Module và owner](docs/module.md)
-- [Quyết định đã chốt/còn mở](docs/decision.md)
-- [Hướng dẫn schema, API hiện tại và adapter còn thiếu](docs/schema-integration.md)
-- [Kế hoạch kiểm thử](docs/test_evaluation_plan.md)
-- [Workflow](docs/workflow.md)
-- [Nền chung: cách chạy, trạng thái và việc còn thiếu](docs/common-baseline.md)
-- [Fixture bàn giao tại 9 điểm nối](data/module_handoff_fixtures/README.md)
-- [Web demo và bằng chứng chạy DOCX](docs/local-web-demo.md)
-- [Thử nghiệm LightRAG qua HTTP](docs/lightrag-integration-report.md)
-- [Context handoff: chạy LightRAG thật riêng, nguồn và giới hạn](docs/context-handoff.md)
-- [Demo Docker: đồ thị văn bản và truy xuất LightRAG trên kho DOCX của nhóm](docs/document-graph-pilot.md)
-- [Báo cáo kiểm thử schema lịch sử](docs/schema-verification-report.md)
-
-## Chạy nền DOCX hiện tại
-
-Từ repo root, dùng Python 3.11 trở lên:
+Từ thư mục repo, dùng Python 3.11 trở lên. Trên Windows PowerShell:
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements-demo.txt
-python -m uvicorn backend.demo:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m pip install -r requirements-demo.txt
+./scripts/start-shared-demo.ps1
 ```
 
-Mở http://127.0.0.1:8000, chọn V1, S và tài liệu tham chiếu nếu có; hoặc nạp một trong ba bộ DOCX mẫu. LightRAG/model đang tắt. Có Text Diff không đồng nghĩa đã xác nhận ngữ nghĩa hoặc mức tác động; báo cáo còn thiếu căn cứ giữ `PARTIAL`, không có mục phân tích dùng được giữ `FAILED` cùng lý do. PDF chưa được kiểm chứng xuyên luồng và không là điều kiện của nền chung lần này.
+Mở http://127.0.0.1:8002. Nếu cổng đã có demo khác, chạy với `-Port 8010` (hoặc `-Port 0` để chọn cổng trống và đọc URL launcher in ra). Chạy theo [runbook nghiệm thu demo](docs/demo-acceptance.md). Cấu hình Docker, provider và corpus nằm trong [hướng dẫn máy chủ chung](docs/shared-web-demo.md). Không nhập khóa trong trình duyệt hoặc công khai máy chủ ra Internet.
 
-Kiểm tra schema từ repo root, Python 3.11 trở lên; đã chạy Python 3.12.14:
+Để chuẩn bị cả đồ thị trực tiếp và ngữ nghĩa cho buổi demo, chạy `./scripts/start-shared-demo.ps1 -BuildGraph`. Lệnh dựng từ kho DOCX của checkout và in hai đường dẫn để dùng lại bằng `-DocumentGraphFile` và `-KnowledgeResults`. Đồ thị này mở được ở chế độ offline.
 
-```bash
-python -m venv .venv
-# PowerShell: .venv\Scripts\Activate.ps1
-# Linux/macOS: source .venv/bin/activate
-python -m pip install -r requirements.txt
-python -m pip check
-python -m unittest discover -s test/schema_suite -p "test_*.py" -v
+Để chạy LightRAG thật, dùng Docker Desktop và bản sao riêng `deploy/lightrag/.env.groq-jina` từ `context-provider.env.example`. Điền Groq cho mô hình và Jina cho embedding. Git bỏ qua file này.
+
+```powershell
+./scripts/start-shared-demo.ps1 -CheckProviders -ProviderEnvFile deploy/lightrag/.env.groq-jina
+./scripts/start-shared-demo.ps1 -BuildGraph -ProviderEnvFile deploy/lightrag/.env.groq-jina
 ```
 
-requirements.txt ghim Pydantic 2.13.4 và typing_extensions 4.16.0. Lần xác nhận: 51 test, 49 đạt và 2 expected failures ghi nhận giới hạn hiện tại; không phải 51 test đều đạt. Xem [hướng dẫn tích hợp schema](docs/schema-integration.md) để chạy lại kiểm tra.
+Probe chỉ kiểm tra Groq và Jina. Nghiệm thu LightRAG bằng một lượt đối chiếu có truy xuất và mở được đoạn nguồn của chính lượt đó.
 
-`backend.demo:app` đã gắn runner thực thi DOCX → Parser → Adapter → Linker hẹp → Text Diff/Context → Semantic/Scorer giới hạn → validation → báo cáo và giao diện. Route dùng chung vẫn là POST `/api/compare`, nhận `doc_v1`, `doc_s`, `reference_files`. `backend.main:app` giữ API nền chưa gắn runner và trả HTTP 501 / ANALYSIS_NOT_CONFIGURED sau đầu vào hợp lệ. Client LightRAG HTTP đã có mã và kiểm thử mô phỏng; chưa kiểm chứng dịch vụ thật, chưa bật trong demo. `requirements.txt` chỉ đủ schema; chạy demo cần `requirements-demo.txt`. Cách chạy trên là điểm khởi động chung hiện tại, không tự đổi module main.
+Nếu cần **fallback 8000**:
 
-Phân công: Dũng dữ liệu/docs và Pipeline/API; Thọ xử lý tài liệu; Ngọc Anh Text Diff; Dũng + Đức Anh + Ngọc Anh phụ trách Semantic Diff và Scorer; Tuấn Anh phụ trách UI và xử lý lỗi trả về; Đức Anh schema/context và điều phối đánh giá; Dũng + Đức Anh AI Adapter và gọi/tích hợp LightRAG.
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn backend.demo:app --host 127.0.0.1 --port 8000
+```
 
-### Demo máy chủ chung
+Mở http://127.0.0.1:8000 và chọn V1, S, tham chiếu tùy chọn. `backend.main:app` không phải entrypoint của hai bản demo trên.
 
-Nhóm dùng một URL, không nhập khóa LightRAG trên trình duyệt. Xem [hướng dẫn chạy web chung](docs/shared-web-demo.md). Chế độ này nối Context thật khi dịch vụ sẵn sàng; Semantic vẫn là baseline và API đối chiếu vẫn nhận V1 + S.
+## Tài liệu
+
+- [Yêu cầu](docs/srs.md), [kiến trúc](docs/architecture.md), [module và phân công](docs/module.md), [quyết định](docs/decision.md), [workflow](docs/workflow.md)
+- [Hợp đồng ComparisonReport và schema](docs/schema-integration.md), [fixture bàn giao](data/module_handoff_fixtures/README.md), [kế hoạch đánh giá](docs/test_evaluation_plan.md)
+- [Web DOCX dự phòng](docs/local-web-demo.md), [LightRAG](docs/lightrag-integration-report.md), [snapshot và nguồn truy xuất](docs/pinned-corpus-demo.md)
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s test/schema_suite -p "test_*.py" -v
+```
+
+Xem số test pass, fail, skip và expected failure riêng biệt; bộ test xanh không thay thế chạy trình duyệt trên dữ liệu và provider thật.

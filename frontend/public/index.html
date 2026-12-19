@@ -4,40 +4,90 @@
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>PoCS · Đối chiếu văn bản</title>
   <link rel="stylesheet" href="/assets/styles/demo.css">
+  <link rel="stylesheet" href="/assets/styles/edition.css">
   <script type="module" src="/assets/pages/demo.js"></script>
+  <script type="module" src="/assets/pages/case-desk.js"></script>
 </head>
 <body>
-  <header class="topbar"><a class="brand" href="/" aria-label="PoCS trang chủ"><span class="brand-icon">P</span> PoCS <span class="brand-detail">LEGAL DOCUMENTS</span></a><span class="version">Bản demo cục bộ</span></header>
-  <main>
-    <div class="intro"><p class="eyebrow">LEGAL DOCUMENT CHANGE DETECTION</p><h1>Hiểu thay đổi.<br><span>Kiểm tra từng căn cứ.</span></h1><p>Chọn văn bản gốc V1 và văn bản sửa đổi S để đối chiếu nội dung,<br class="wide"> đọc bằng chứng và nhận biết những phần cần kiểm tra thêm.</p></div>
-    <aside class="scope"><strong>Đang chạy bằng quy tắc cục bộ</strong><span>Chưa bật LightRAG hoặc model. Demo tạo thay đổi chữ từ file thật; ngữ nghĩa và mức tác động chưa đủ căn cứ sẽ được giữ là chưa xác định.</span></aside>
+  <a class="skip-link" href="#main-content">Bỏ qua đến nội dung chính</a><header class="topbar">
+    <a class="brand" href="/" aria-label="PoCS trang chủ"><span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M9 6h12l4 4v16H9zM21 6v5h4M13 14h8m-8 4h8m-8 4h5M6 10v17" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="brand-name">PoCS</span><span class="brand-detail">HỒ SƠ PHÁP LÝ</span></a>
+    <span class="version">Bản trình diễn</span>
+  </header>
+  <main id="main-content">
+    <div class="intro"><div class="intro-copy">
+      <p class="eyebrow">Không gian rà soát · PoCS</p>
+      <h1>Đối chiếu văn bản <em>pháp luật</em></h1>
+      <p>Bắt đầu với văn bản sửa đổi <strong>S</strong>. Xác nhận văn bản gốc <strong>V1</strong> cần đối chiếu, rồi kiểm tra nội dung trước và sau sửa đổi.</p></div><div class="intro-art" aria-hidden="true">
+      <svg viewBox="0 0 450 265" focusable="false">
+        <defs>
+          <pattern id="folio-grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#8ab2a6" stroke-opacity=".14"/></pattern>
+          <linearGradient id="folio-paper" x2="0" y2="1"><stop stop-color="#fff8e8"/><stop offset="1" stop-color="#e9dac0"/></linearGradient>
+          <linearGradient id="folio-fade"><stop stop-color="#dfb77c" stop-opacity=".2"/><stop offset=".7" stop-color="#dfb77c"/></linearGradient>
+        </defs>
+        <rect x="25" y="16" width="404" height="224" rx="4" fill="url(#folio-grid)"/>
+        <path d="M25 40V16h24m356 0h24v24M25 216v24h24m356 0h24v-24" fill="none" stroke="#c49f6c" stroke-opacity=".72"/>
+        <circle cx="235" cy="128" r="100" fill="none" stroke="#d4aa70" stroke-opacity=".21"/>
+        <circle cx="235" cy="128" r="81" fill="none" stroke="#d4aa70" stroke-opacity=".4" stroke-dasharray="2 7"/>
+        <g transform="translate(80 41) rotate(-9 70 84)">
+          <path d="M0 0h105l27 27v147H0z" fill="#142e34" stroke="#83a99d"/>
+          <path d="M105 0v27h27" fill="none" stroke="#83a99d"/>
+          <text x="17" y="40" fill="#e3ece0" font-size="24" font-family="Georgia,serif">V1</text>
+          <path d="M18 61h76m-76 13h95m-95 13h83m-83 44h91m-91 13h67" fill="none" stroke="#71978e" stroke-width="3" stroke-linecap="round"/>
+          <rect x="16" y="97" width="94" height="21" rx="3" fill="#553e3c"/>
+          <path d="M23 108h79" stroke="#e9a697" stroke-width="2" stroke-dasharray="4 2"/>
+        </g>
+        <path d="M190 141h46l25-26h25" fill="none" stroke="url(#folio-fade)" stroke-width="2"/>
+        <circle cx="235" cy="141" r="13" fill="#112b2e" stroke="#dfb77c"/>
+        <path d="M230 141h10m-5-5v10" stroke="#edc687"/>
+        <g transform="translate(268 42) rotate(8 64 87)">
+          <path d="M0 0h101l29 27v147H0z" fill="url(#folio-paper)" stroke="#e8c18a" stroke-width="2"/>
+          <path d="M101 0v27h29" fill="#dfc79c" stroke="#b89b69"/>
+          <text x="17" y="40" fill="#153a35" font-size="25" font-family="Georgia,serif">S</text>
+          <path d="M18 61h75m-75 13h89m-89 13h78m-78 44h92m-92 13h65" fill="none" stroke="#8b8c78" stroke-width="3" stroke-linecap="round"/>
+          <rect x="15" y="97" width="98" height="21" rx="3" fill="#d2dfcd"/>
+          <path d="M23 108h82" stroke="#2d6d56" stroke-width="2"/>
+          <path d="M97 151l4 4 8-9" fill="none" stroke="#32604c" stroke-width="2"/>
+        </g>
+        <text x="39" y="259" fill="#e2c198" font-size="10" letter-spacing="2.2">TRƯỚC / SAU</text>
+        <text x="415" y="259" text-anchor="end" fill="#a9c4b7" font-size="10" letter-spacing="2.2">MINH HỌA</text>
+      </svg>
+    </div>
+    </div>
+
     <nav class="analysis-steps" aria-label="Các bước phân tích">
-      <button type="button" class="secondary" data-analysis-step="documents" aria-current="step">1. Tài liệu</button>
-      <button type="button" class="secondary" data-analysis-step="diff" disabled>2. Trước – sau</button>
-      <button type="button" class="secondary" data-analysis-step="conclusion" disabled>3. Kết luận</button>
+      <button type="button" class="secondary" data-analysis-step="documents" aria-current="step"><span class="step-index">1.</span> <span>Tài liệu</span></button>
+      <button type="button" class="secondary" data-analysis-step="diff" disabled><span class="step-index">2.</span> <span>Trước – sau</span></button>
+      <button type="button" class="secondary" data-analysis-step="conclusion" disabled><span class="step-index">3.</span> <span>Kết luận</span></button>
     </nav>
     <section id="analysis-documents" class="workspace" aria-labelledby="upload-title">
-      <div class="section-head"><div><p class="eyebrow">01 / TÀI LIỆU</p><h2 id="upload-title">Chuẩn bị đối chiếu</h2></div><span class="small-label">V1 + S · không phải hai phiên bản V1–V2</span></div>
+      <div class="section-head"><div><p class="eyebrow">01 / TÀI LIỆU</p><h2 id="upload-title">Chuẩn bị đối chiếu</h2></div><span class="small-label">S là văn bản sửa đổi; V1 là văn bản gốc.</span></div>
       <form id="compare-form">
         <div class="upload-grid">
           <div class="upload-slot" data-role="v1"><div class="slot-heading"><span class="slot-number">V1</span><h3>Văn bản gốc <span class="required">*</span></h3></div><label class="dropzone" for="v1-file"><span class="upload-icon" aria-hidden="true">↥</span><strong>Chọn văn bản gốc</strong><span>hoặc kéo thả file vào đây</span><small>DOCX hoặc PDF có lớp chữ</small><input id="v1-file" type="file" accept=".docx,.pdf" aria-label="Chọn văn bản gốc V1"></label><ul class="file-list" id="v1-list"></ul></div>
           <div class="upload-slot" data-role="s"><div class="slot-heading"><span class="slot-number">S</span><h3>Văn bản sửa đổi <span class="required">*</span></h3></div><label class="dropzone" for="s-file"><span class="upload-icon" aria-hidden="true">↥</span><strong>Chọn văn bản sửa đổi</strong><span>hoặc kéo thả file vào đây</span><small>Chứa chỉ dẫn tác động đến V1</small><input id="s-file" type="file" accept=".docx,.pdf" aria-label="Chọn văn bản sửa đổi S"></label><ul class="file-list" id="s-list"></ul></div>
         </div>
         <div class="references"><div><h3>Tài liệu tham chiếu <span class="optional">Tùy chọn</span></h3><p>Có thể chọn nhiều file. Việc cung cấp file chưa xác nhận các dẫn chiếu đã được phân tích đầy đủ.</p></div><label class="secondary file-button" for="reference-files">+ Thêm tài liệu<input id="reference-files" type="file" multiple accept=".docx,.pdf" aria-label="Thêm tài liệu tham chiếu"></label></div><ul class="file-list" id="references-list"></ul>
-        <div class="sample-row"><label for="sample-select">Dùng dữ liệu có sẵn trong repo</label><select id="sample-select" aria-label="Chọn bộ dữ liệu mẫu"><option value="">Chọn một bộ V1–S…</option></select><button id="load-sample" type="button" class="text-button">Nạp file mẫu ↗</button></div>
+        <div class="sample-row"><label for="sample-select"><strong>Thử với tài liệu mẫu</strong><span>Không cần tải lên tài liệu riêng.</span></label><select id="sample-select" aria-label="Chọn bộ dữ liệu mẫu"><option value="">Chọn một bộ V1–S…</option></select><button id="load-sample" type="button" class="text-button">Nạp file mẫu ↗</button></div>
         <div id="form-message" class="message" role="alert" hidden></div>
         <div class="form-footer"><p id="limits">Đang đọc cấu hình giới hạn file…</p><button class="primary" id="submit-button" type="submit" disabled>Bắt đầu đối chiếu <span aria-hidden="true">→</span></button></div>
-        <p id="processing" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span> Đang đọc và phân tích tài liệu. Vui lòng chờ…</p>
+        <p id="flow-hint">Chọn tài liệu hoặc nạp bộ mẫu để bắt đầu.</p>
+        <p id="processing" role="status" aria-live="polite" hidden><span class="spinner" aria-hidden="true"></span> <span id="processing-stage">Đang đọc và phân tích tài liệu. Vui lòng chờ…</span></p>
       </form>
+      <div id="case-desk-open"></div>
     </section>
     <section id="results" class="workspace" aria-labelledby="results-title" hidden>
-      <div class="section-head"><div><p class="eyebrow">02 / KẾT QUẢ</p><h2 id="results-title">Báo cáo đối chiếu</h2></div><button id="download-json" type="button" class="secondary">Tải báo cáo JSON ↓</button></div>
-      <div id="report-meta"></div><div id="report-summary" class="summary-grid"></div><div id="report-issues"></div><div id="report-items"></div>
+      <div class="section-head"><div><p class="eyebrow">02 / TRƯỚC VÀ SAU</p><h2 id="results-title">Báo cáo đối chiếu</h2></div><button id="download-json" type="button" class="secondary">Tải báo cáo JSON ↓</button></div>
+      <p class="stage-note">Kiểm tra đúng điều khoản và đúng nguồn trước khi dùng phần thay đổi trong kết luận.</p><div id="report-meta"></div><div id="report-summary" class="summary-grid"></div><div id="report-issues"></div><div id="report-items"></div>
     </section>
     <section id="analysis-conclusion" class="workspace" aria-labelledby="analysis-conclusion-title" hidden>
-      <h2 id="analysis-conclusion-title">Kết luận và căn cứ</h2>
-      <div id="analysis-conclusion-content"></div>
+      <div class="section-head"><div><p class="eyebrow">03 / RÀ SOÁT</p><h2 id="analysis-conclusion-title">Kết luận và căn cứ</h2></div></div>
+      <p class="stage-note">Phân biệt phần có trích dẫn để kiểm tra với phần chưa đủ căn cứ. Xem lại các mục cần kiểm tra trước khi chốt kết luận.</p><div id="analysis-conclusion-content"></div>
+      <div id="case-desk-review"></div>
     </section>
+    <aside class="scope" aria-label="Cách đọc kết quả"><h2>Cách đọc kết quả</h2>
+      <div><strong>Căn cứ đối chiếu</strong><span>Đọc phần trích dẫn và nguồn đi kèm để tự đối chiếu với văn bản gốc.</span></div>
+      <div><strong>Cần kiểm tra thêm</strong><span>Không xem suy luận ngữ nghĩa hoặc mục thiếu căn cứ là kết luận pháp lý. Kiểm tra cả phạm vi áp dụng và hiệu lực.</span></div>
+    </aside>
     <footer>PoCS · Kết quả hỗ trợ đối chiếu, cần kiểm tra căn cứ và hiệu lực trước khi sử dụng.<span>DOCX là luồng đã kiểm thử · PDF phụ thuộc bộ chuyển đổi</span></footer>
   </main>
 </body>

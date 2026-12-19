@@ -66,6 +66,7 @@ def main():
      try:
       page.goto(base)
       if enabled:
+       page.get_by_role('tab',name='Tra cứu đồ thị',exact=True).click()
        graph=page.get_by_role('region',name='Đồ thị quan hệ văn bản pháp luật')
        graph.get_by_label('Tìm theo số hiệu hoặc tên văn bản').fill('99/2022/NĐ-CP')
        graph.get_by_role('button',name='Tìm văn bản',exact=True).click()
@@ -76,6 +77,7 @@ def main():
        panel.get_by_role('button',name='Mở bằng chứng 99/2022/NĐ-CP',exact=True).click()
        expect(panel.get_by_text('Các đoạn là ứng viên ngữ cảnh; chưa xác nhận trả lời đúng câu hỏi hoặc chứng minh tác động pháp lý.',exact=True)).to_be_visible()
        expect(panel.get_by_text('SHA-256',exact=False)).to_be_visible()
+       page.get_by_role('tab',name='Rà soát văn bản',exact=True).click()
       source=next((sample/CORPUS_DIR).glob('*-56666.docx'))
       page.locator('#s-file').set_input_files(source)
       page.get_by_role('button',name='Tìm văn bản gốc',exact=True).click()
