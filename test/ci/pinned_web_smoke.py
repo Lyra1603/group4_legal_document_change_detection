@@ -104,6 +104,20 @@ def main():
        finally:source.write_bytes(original)
       else:
        expect(context.get_by_text('Chưa truy xuất được ngữ cảnh. Báo cáo trước–sau vẫn có thể xem.',exact=True)).to_be_visible()
+      b_panel=card.locator('.semantic-b-panel')
+      action=b_panel.get_by_role('button',name='Truy xuất V1 → B qua LightRAG',exact=True)
+      if enabled:
+       action.click()
+       expect(b_panel.get_by_text('Điểm xuất phát: 05/2011/TT-BTP',exact=False)).to_be_visible()
+       citation=b_panel.locator('details').filter(has_text='21/2021/NĐ-CP')
+       expect(citation).to_have_count(1)
+       citation.locator('summary').click()
+       citation.get_by_role('button',name='Kiểm tra lại nguồn B',exact=True).click()
+       expect(citation.get_by_text('Nguồn B đã kiểm tra',exact=False)).to_be_visible()
+       expect(b_panel.locator('details').filter(has_text='08/2014/TT-BTP')).to_have_count(0)
+      else:
+       expect(action).to_have_count(0)
+       expect(b_panel.get_by_text('Cần chạy bản demo có kho LightRAG',exact=False)).to_be_visible()
       context.screenshot(path=OUT/('enabled.png' if enabled else 'disabled.png'))
       page.get_by_role('button',name='3. Kết luận',exact=True).click()
       with page.expect_download() as download:
@@ -112,7 +126,13 @@ def main():
       target=next(t for t in report['targets'] if t['document_number']=='05/2011/TT-BTP')
       assert any(r['text_diff'] is not None for r in target['report']['results'])
       assert bool(target['retrieval']['retrieval_attempted'])==enabled
-      if enabled:assert target['retrieval']['relevance_status']=='NOT_ASSESSED'
+      if enabled:
+       assert target['retrieval']['relevance_status']=='NOT_ASSESSED'
+       search=target['semantic_b_search']
+       assert search['state']=='CANDIDATES' and search['legal_impact_confirmed'] is False
+       assert all(row['source_verified'] and row['number']!='05/2011/TT-BTP' for row in search['candidates'])
+      else:
+       assert 'semantic_b_search' not in target
       assert not errors,errors
       outcomes.append(dict(retrieval_enabled=enabled,text_diff=True,browser_errors=errors))
      except Exception:

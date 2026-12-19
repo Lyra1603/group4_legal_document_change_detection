@@ -52,3 +52,24 @@ python -m test.ci.pinned_web_smoke --channel msedge
 ```
 
 Browser contract test chạy API/UI thật với retrieval double ghi rõ trong summary. Kiểm tra bật/tắt, trước–sau, mở đúng nguồn và gỡ xác minh cũ khi snapshot đổi. Không gọi provider, không chứng minh chất lượng model. Lượt LightRAG thật trước đây được báo cáo riêng; không cộng contract test vào kết quả retrieval thật.
+
+## Tìm văn bản B từ phần V1 bị sửa
+
+Trong bản demo Pinned có LightRAG đã lập chỉ mục, đối chiếu S với V1 rồi mở lại
+**Tài liệu → đích tương ứng → Tìm văn bản B liên quan đến V1**. Bấm **Truy xuất
+V1 → B qua LightRAG**. Máy chủ lấy đoạn trước sửa đổi của một đích có Text Diff
+đã gắn nguồn, đối chiếu đúng bản V1 với chỉ mục và gửi một truy vấn ngữ nghĩa
+giới hạn. Không dùng nội dung S làm từ khóa. Không truy vấn nếu bản V1 không
+khớp chỉ mục hoặc chưa có đoạn V1 có căn cứ.
+
+Kết quả trả tối đa năm văn bản B khác V1/S, một đoạn đã kiểm nguồn cho mỗi B.
+Có thể mở trích đoạn và xác minh lại với kho. Nếu đồ thị có cạnh ngữ nghĩa đã
+kiểm nguồn cho cặp V1/B, giao diện ghi riêng điều đó. Tìm được đoạn tương
+đồng không khẳng định liên hệ pháp lý hoặc tác động. Không tìm được ứng viên
+trong chỉ mục mẫu không đồng nghĩa không có tác động. Trạng thái và ứng viên
+đi vào báo cáo S (JSON/HTML), tách khỏi kết luận gián tiếp đã có.
+
+Không chạy thao tác này khi chỉ có đồ thị offline hoặc LightRAG của cặp S/V1
+mà chưa có chỉ mục kho ghim. Kết quả tìm thành công được giữ theo đúng mã đối
+chiếu; đổi V1/đối chiếu mới sẽ bỏ kết quả cũ. Nếu snapshot đổi hoặc dịch vụ lỗi,
+giao diện báo không khả dụng và vẫn giữ Text Diff.

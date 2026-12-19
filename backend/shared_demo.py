@@ -35,6 +35,7 @@ from .app.context.corpus_document_graph import GRAPH_FILENAME, RUN_DIRECTORY
 from .app.context.document_graph_view import DocumentGraphView
 from .app.context.related_provisions import dependent_articles
 from .app.context.owned_server import read_provider_env
+from .app.context.semantic_neighbors import find_semantic_neighbors, status as semantic_b_status
 from .app.context.shared_service import SharedContextService
 from .app.context.lightrag_client import MAX_QUERY_CHARS, RetrievalError
 from .app.context.provider_settings import check_groq_jina
@@ -150,7 +151,8 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
                 'semantic_mode': semantic_mode, 'server_key_required_in_browser': False,
                 'target_lookup_enabled': True, 's_analysis_enabled': True,
                 'indexed_docx_enabled': indexed_corpus is not None or corpus_reader is not None,
-                'graph_retrieval_enabled': corpus_reader is not None}
+                'graph_retrieval_enabled': corpus_reader is not None,
+                'semantic_b_enabled': corpus_reader is not None}
 
     def failure(exc):
         return HTTPException(409 if exc.code in ('DEMO_BUSY', 'CORPUS_RESTART_REQUIRED', 'SERVER_RESERVED') else 503,
@@ -283,8 +285,23 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         except HTTPException:
             return None
 
+    def semantic_b(number, comparison):
+        try:
+            graph = require_document_graph()
+            require_binding(graph.corpus_binding, corpus_reader.binding)
+            corpus_reader.verify()
+        except (HTTPException, ValueError, RetrievalError) as exc:
+            issue = (exc.detail.get('code', 'DOCUMENT_GRAPH_INVALID') if isinstance(exc, HTTPException)
+                     else exc.code if isinstance(exc, RetrievalError) else 'CORPUS_SNAPSHOT_MISMATCH')
+            return semantic_b_status('UNAVAILABLE', issue=issue)
+        cached = comparison.get('semantic_b_search', {})
+        if cached.get('state') in ('CANDIDATES', 'NO_CANDIDATE', 'NOT_RUN'):
+            return cached
+        return find_semantic_neighbors(corpus_reader, number, comparison, graph)
+
     add_analysis_routes(app, catalog, _inspect_upload, service.context, graph_for_impact, decorate_lookup,
-                        snapshot_root=snapshot_root, impact_model=impact_model)
+                        snapshot_root=snapshot_root, impact_model=impact_model,
+                        semantic_b=semantic_b if corpus_reader is not None else None)
 
     def integration_status():
         graph = require_document_graph()

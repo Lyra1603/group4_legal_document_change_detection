@@ -528,6 +528,76 @@ function appendAmendmentRows(parent, title, rows) {
 }
 
 
+const semanticBIssues = {
+  V1_OUTSIDE_INDEX_SCOPE: 'Bản V1 này không khớp duy nhất với một văn bản trong kho đã lập chỉ mục.',
+  V1_CHANGED_SOURCE_REQUIRED: 'Chưa có đoạn trước sửa đổi có nguồn để tìm văn bản B.',
+  CORPUS_SNAPSHOT_MISMATCH: 'Dữ liệu kho đã thay đổi. Không dùng kết quả cũ để xác minh nguồn.',
+  RETRIEVAL_EMPTY_UNCONFIRMED: 'Lượt tìm chưa có kết quả truy xuất xác minh được.',
+  DEMO_BUSY: 'Kho đang xử lý lượt khác. Thử lại sau.',
+};
+
+function renderSemanticB(target, {interactive = false} = {}) {
+  const search = target.semantic_b_search;
+  const panel = node('section',undefined,'semantic-b-panel report-issue');
+  panel.tabIndex = -1;
+  panel.dataset.semanticBTarget = target.target_id;
+  panel.append(node('h4','Tìm văn bản B liên quan đến V1'),
+    node('p','LightRAG tìm đoạn tương đồng từ phần V1 bị sửa trong kho đã ghim. Đây là đầu mối rà soát, không xác nhận B liên quan pháp lý hay chịu tác động.','source'));
+  if (!search && !state.config?.semantic_b_enabled) {
+    panel.append(node('p','Cần chạy bản demo có kho LightRAG đã ghim theo snapshot.'));
+    return panel;
+  }
+  if (search?.seed) panel.append(node('p','Điểm xuất phát: ' + search.seed.number + ' · ' + search.seed.locator,'source'));
+  if (search?.issue) panel.append(node('p',semanticBIssues[search.issue] || ('Chưa truy xuất được: ' + search.issue),'review-reason'));
+  if (search?.state === 'NO_CANDIDATE') {
+    panel.append(node('p','Không tìm được B trong các đoạn đã lập chỉ mục. Không suy ra là không có tác động.'));
+  }
+  for (const b of search?.candidates || []) {
+    const row = node('details');
+    row.append(node('summary',b.number + ' · ' + b.source_refs.join(', ')),
+      node('blockquote',b.quote),node('p','Nguồn khớp bản chụp; mức độ liên quan chưa được đánh giá.','source'));
+    if (b.curated_semantic_edge) row.append(node('p','Đồ thị có cạnh ngữ nghĩa đã kiểm nguồn cho cặp V1/B này.','source'));
+    if (interactive && b.evidence_id) {
+      const check = node('button','Kiểm tra lại nguồn B','secondary');
+      check.type = 'button';
+      const result = node('p',undefined,'source');
+      result.setAttribute('role','status');
+      check.addEventListener('click',async()=>{
+        check.disabled = true;
+        result.textContent = 'Đang kiểm tra bản chụp.';
+        try {
+          const value = await requestJson('/api/demo/corpus/evidence/' + encodeURIComponent(b.evidence_id));
+          if (value.version !== b.version || value.quote !== b.quote) throw new Error('Nguồn B không còn khớp kết quả đã lưu.');
+          result.textContent = 'Nguồn B đã kiểm tra · SHA-256 ' + value.version;
+        } catch (error) {result.textContent = error.message;}
+        finally {check.disabled = false;}
+      });
+      row.append(check,result);
+    }
+    panel.append(row);
+  }
+  if (interactive && state.config?.semantic_b_enabled && (!search || search.state === 'UNAVAILABLE')) {
+    panel.append(selectTargetAction('Truy xuất V1 → B qua LightRAG',()=>runRequest(async signal=>{
+      const analysisId = state.lookup?.analysis_id;
+      const comparisonId = target.report?.comparison_id;
+      if (!analysisId || !comparisonId) return;
+      processStage('Đang tìm văn bản B từ phần V1 bị sửa.');
+      const updated = await requestJson('/api/demo/analyses/' + encodeURIComponent(analysisId) + '/semantic-b',
+        {method:'POST',signal,headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({target_id:target.target_id,comparison_id:comparisonId})});
+      const current = state.lookup?.targets.find(item=>item.target_id === target.target_id);
+      if (state.lookup?.analysis_id !== analysisId || current?.report?.comparison_id !== comparisonId) return;
+      state.lookup = updated;
+      message();
+      renderTargets();
+      const restored = [...document.querySelectorAll('#target-lookup [data-semantic-b-target]')]
+        .find(item=>item.dataset.semanticBTarget === target.target_id);
+      restored?.focus();
+    })));
+  }
+  return panel;
+}
+
 function renderAnalysisSummary(panel, report) {
   const summary = node('section',null,'result-card');
   summary.append(node('h3','Báo cáo tổng hợp văn bản S'),
@@ -579,6 +649,9 @@ function renderAnalysisSummary(panel, report) {
       }
     }
     summary.append(details);
+  }
+  for (const target of report.targets) {
+    if (target.semantic_b_search) summary.append(renderSemanticB(target));
   }
   if (report.unresolved_amendments.length) {
     const pending = node('details');
@@ -740,6 +813,7 @@ function renderTargets() {
       }
       if (retrieval?.issues?.length) section.append(node('p',retrieval.issues.join(' · '),'review-reason'));
       card.append(section);
+      if (scoped) card.append(renderSemanticB(target,{interactive:true}));
     }
     for (const candidate of target.candidates) {
       const row = node('div',null,'report-issue');

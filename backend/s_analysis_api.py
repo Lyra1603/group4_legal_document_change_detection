@@ -7,6 +7,7 @@ from typing import Annotated
 from uuid import uuid4
 
 from fastapi import File, Form, HTTPException, Response, UploadFile
+from pydantic import BaseModel, Field
 
 from .app.change_analysis.indirect_conclusion import conclude_indirect_impacts
 from .app.change_analysis.indirect_explanation import (
@@ -23,7 +24,13 @@ from .app.context.version_history import check_versions, describe_v1
 from .app.s_scope import check_scope, civil_metadata
 
 
-def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_graph=None, decorate_lookup=None, *, snapshot_root=None, impact_model=None):
+class SemanticBQuery(BaseModel):
+    target_id: str = Field(min_length=1, max_length=128)
+    comparison_id: str = Field(min_length=1, max_length=128)
+
+
+def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_graph=None, decorate_lookup=None,
+                        *, snapshot_root=None, impact_model=None, semantic_b=None):
     store = AnalysisStore()
     scope_root = getattr(app.state, 'scope_root', Path(__file__).resolve().parents[1])
     version_history = getattr(app.state, 'version_history', lambda: None)
@@ -54,6 +61,21 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
     def get_analysis(analysis_id: str, response: Response):
         response.headers['Cache-Control'] = 'no-store'
         with store.access(analysis_id) as analysis:
+            return analysis.report()
+
+    @app.post('/api/demo/analyses/{analysis_id}/semantic-b')
+    def retrieve_semantic_b(analysis_id: str, body: SemanticBQuery, response: Response):
+        response.headers['Cache-Control'] = 'no-store'
+        with store.access(analysis_id) as analysis:
+            target = analysis.target(body.target_id)
+            comparison = analysis.comparisons.get(body.target_id)
+            if comparison is None or comparison['report']['comparison_id'] != body.comparison_id:
+                raise HTTPException(409, detail=dict(code='SEMANTIC_B_COMPARISON_CHANGED',
+                    message='Báo cáo đích đã thay đổi. Hãy mở đối chiếu hiện tại rồi thử lại.'))
+            if semantic_b is None:
+                raise HTTPException(409, detail=dict(code='SEMANTIC_B_INDEX_REQUIRED',
+                    message='Cần mở bản demo có kho LightRAG được ghim theo snapshot.'))
+            comparison['semantic_b_search'] = semantic_b(target['document_number'], comparison)
             return analysis.report()
 
     @app.post('/api/demo/analyses/{analysis_id}/targets/{target_id:path}')

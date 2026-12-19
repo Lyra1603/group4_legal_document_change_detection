@@ -110,6 +110,10 @@ function renderTarget(target, index) {
     ${data ? array(data.results).filter(r => r?.amendment?.applicability !== "OTHER_DOCUMENT").map(renderChange).join('') : '<p>Đích này chưa có báo cáo đối chiếu.</p>'}
     <h3>Truy xuất LightRAG</h3><p class="hint">${label(retrieval?.state || 'NOT_RUN')}. Nguồn truy xuất không phải kết luận tác động pháp lý.</p>
     ${evidence(verified)}${issues(retrieval?.issues)}
+    ${target?.semantic_b_search ? '<h3>Văn bản B tìm từ V1</h3><p class="hint">Ứng viên từ kho đã ghim; không xác nhận tác động pháp lý.</p>'
+      + array(target.semantic_b_search.candidates).map(b=>'<p class="ref">' + display(b.number) + ' · '
+        + display(array(b.source_refs).join(', ')) + '</p><blockquote>' + display(b.quote) + '</blockquote>').join('')
+      + (target.semantic_b_search.issue ? '<p>' + display(target.semantic_b_search.issue) + '</p>' : '') : ''}
     <h3>Quan hệ cần rà theo điều khoản</h3>${reviewFindings(target?.related_review)}
     <p class="back"><a href="#top">Về mục lục ↑</a></p>
     ${issues([...array(data?.errors), ...array(data?.warnings)])}
