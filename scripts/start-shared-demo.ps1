@@ -1,4 +1,4 @@
-# Starts the Windows shared demo; never installs dependencies or builds data.
+# Starts the Windows shared demo; corpus artifacts can be built explicitly.
 [CmdletBinding()]
 param(
     [ValidateRange(1, 65535)][int] $Port = 8002,
@@ -6,6 +6,7 @@ param(
     [string] $DocumentGraphFile,
     [string] $SemanticGraphCases,
     [string] $KnowledgeResults,
+    [switch] $BuildGraph,
     [switch] $CheckProviders
 )
 
@@ -19,7 +20,10 @@ if (-not (Test-Path -LiteralPath $python -PathType Leaf)) {
 if ($CheckProviders -and -not $ProviderEnvFile) {
     throw '-CheckProviders requires -ProviderEnvFile.'
 }
-if ($CheckProviders -and ($DocumentGraphFile -or $SemanticGraphCases -or $KnowledgeResults)) {
+if ($BuildGraph -and ($DocumentGraphFile -or $SemanticGraphCases -or $KnowledgeResults)) {
+    throw '-BuildGraph builds both artifacts. Use it separately from existing graph data options.'
+}
+if ($CheckProviders -and ($BuildGraph -or $DocumentGraphFile -or $SemanticGraphCases -or $KnowledgeResults)) {
     throw 'Use -CheckProviders separately from demo data options.'
 }
 
@@ -54,7 +58,15 @@ if ($ProviderEnvFile) {
 if ($CheckProviders) { Confirm-DemoDependencies; $argv += '--check-providers' }
 if ($DocumentGraphFile) { $argv += @('--document-graph-file', (Resolve-DemoPath $DocumentGraphFile Leaf '-DocumentGraphFile')) }
 if ($SemanticGraphCases) { $argv += @('--semantic-graph-cases', (Resolve-DemoPath $SemanticGraphCases Leaf '-SemanticGraphCases')) }
-if ($KnowledgeResults) { $argv += @('--knowledge-results', (Resolve-DemoPath $KnowledgeResults Container '-KnowledgeResults')) }
+if ($KnowledgeResults) {
+    $knowledgePath = Resolve-DemoPath $KnowledgeResults Container '-KnowledgeResults'
+    foreach ($file in @('attribute-index.json', 'attributes.jsonl', 'nodes.json', 'relations.json')) {
+        if (-not (Test-Path -LiteralPath (Join-Path $knowledgePath $file) -PathType Leaf)) {
+            throw "Incomplete -KnowledgeResults folder: missing $file. Use the output of backend.civil_semantic_cli in corpus mode."
+        }
+    }
+    $argv += @('--knowledge-results', $knowledgePath)
+}
 
 if (-not $CheckProviders) {
     # Catch an occupied port before creating runtime files; uvicorn still owns the bind.
@@ -64,6 +76,15 @@ if (-not $CheckProviders) {
     finally { $listener.Stop() }
 
     Confirm-DemoDependencies
+    if ($ProviderEnvFile) {
+        if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
+            throw 'Docker CLI is missing. Start the offline demo without -ProviderEnvFile, or install Docker Desktop for LightRAG.'
+        }
+        & docker info --format '{{.ServerVersion}}' 2>$null | Out-Null
+        if ($LASTEXITCODE -ne 0) {
+            throw 'Docker Engine is unavailable to this session. Start Docker Desktop and check docker info, or omit -ProviderEnvFile to run offline.'
+        }
+    }
     $runBase = Join-Path $repo 'runtime\lightrag'
     foreach ($dir in @((Split-Path -Parent $runBase), $runBase)) {
         if (Test-Path -LiteralPath $dir) {
@@ -78,8 +99,6 @@ if (-not $CheckProviders) {
     $run = Join-Path $runBase ('shared-windows-' + [Guid]::NewGuid().ToString('N'))
     New-Item -ItemType Directory -Path $run | Out-Null
     $argv += @('--runtime-dir', $run)
-    Write-Host "Shared demo: http://127.0.0.1:$Port/  |  Ctrl+C to stop."
-    if (-not $ProviderEnvFile) { Write-Host 'Local mode: no provider file and no inherited provider configuration.' }
 }
 
 # Provider settings are read from the opted-in file only. Restore the caller's
@@ -87,10 +106,25 @@ if (-not $CheckProviders) {
 $saved = @{}
 Push-Location -LiteralPath $repo
 try {
-    $prefix = '^(POCS_|HCI_|GROQ_|JINA_|OPENAI_|ANTHROPIC_|GEMINI_|LEGAL_AI_)'
+    $prefix = '^(POCS_|HCI_|GROQ_|JINA_|OPENAI_|ANTHROPIC_|GEMINI_|LEGAL_|LIGHTRAG_)'
     Get-ChildItem Env: | Where-Object { $_.Name -match $prefix } | ForEach-Object {
         $saved[$_.Name] = $_.Value
         Remove-Item -LiteralPath "Env:$($_.Name)"
+    }
+    if ($BuildGraph) {
+        $direct = Join-Path $run 'direct-graph'
+        $knowledge = Join-Path $run 'knowledge'
+        Write-Host 'Building direct relations and semantic results from the checked-out DOCX corpus.'
+        & $python -m backend.document_graph_cli --mode corpus --output-dir $direct
+        if ($LASTEXITCODE -ne 0) { throw 'Direct graph build failed; the demo has not started.' }
+        & $python -m backend.civil_semantic_cli --output-dir $knowledge
+        if ($LASTEXITCODE -ne 0) { throw 'Semantic graph build failed; the demo has not started.' }
+        $argv += @('--document-graph-file', (Join-Path $direct 'document-graph.json'), '--knowledge-results', $knowledge)
+        Write-Host "Reuse for another launch: -DocumentGraphFile '$direct\document-graph.json' -KnowledgeResults '$knowledge'"
+    }
+    if (-not $CheckProviders) {
+        Write-Host "Starting shared demo: http://127.0.0.1:$Port/  |  Ctrl+C to stop."
+        if (-not $ProviderEnvFile) { Write-Host 'Local mode: no provider file and no inherited provider configuration.' }
     }
     & $python @argv
     if ($LASTEXITCODE -ne 0) { throw "Shared demo command failed (exit $LASTEXITCODE)." }

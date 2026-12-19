@@ -18,9 +18,12 @@ function Assert-Refused([hashtable] $Arguments, [string] $Expected) {
 Assert-Refused @{ CheckProviders = $true } 'requires -ProviderEnvFile'
 Assert-Refused @{ ProviderEnvFile = 'deploy/lightrag/.env.example' } 'must be an ignored'
 Assert-Refused @{ DocumentGraphFile = ('missing-' + [Guid]::NewGuid() + '.json') } 'invalid input'
+Assert-Refused @{ BuildGraph = $true; DocumentGraphFile = 'example.json' } 'builds both artifacts'
+Assert-Refused @{ CheckProviders = $true; ProviderEnvFile = 'demo'; BuildGraph = $true } 'separately'
+Assert-Refused @{ KnowledgeResults = 'test' } 'Incomplete -KnowledgeResults'
 $listener = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, 0)
 try {
     $listener.Start()
     Assert-Refused @{ Port = $listener.LocalEndpoint.Port } 'Cannot bind'
 } finally { $listener.Stop() }
-Write-Host 'Launcher syntax and 4 guard checks passed.'
+Write-Host 'Launcher syntax and 7 guard checks passed.'

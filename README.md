@@ -19,6 +19,17 @@ python -m venv .venv
 
 Mở http://127.0.0.1:8002. Chạy theo [runbook nghiệm thu demo](docs/demo-acceptance.md). Cấu hình Docker, provider và corpus nằm trong [hướng dẫn máy chủ chung](docs/shared-web-demo.md). Không nhập khóa trong trình duyệt hoặc công khai máy chủ ra Internet.
 
+Để chuẩn bị cả đồ thị trực tiếp và ngữ nghĩa cho buổi demo, chạy `./scripts/start-shared-demo.ps1 -BuildGraph`. Lệnh dựng từ kho DOCX của checkout và in hai đường dẫn để dùng lại bằng `-DocumentGraphFile` và `-KnowledgeResults`. Đồ thị này mở được ở chế độ offline.
+
+Để chạy LightRAG thật, dùng Docker Desktop và bản sao riêng `deploy/lightrag/.env.groq-jina` từ `context-provider.env.example`. Điền Groq cho mô hình và Jina cho embedding. Git bỏ qua file này.
+
+```powershell
+./scripts/start-shared-demo.ps1 -CheckProviders -ProviderEnvFile deploy/lightrag/.env.groq-jina
+./scripts/start-shared-demo.ps1 -BuildGraph -ProviderEnvFile deploy/lightrag/.env.groq-jina
+```
+
+Probe chỉ kiểm tra Groq và Jina. Nghiệm thu LightRAG bằng một lượt đối chiếu có truy xuất và mở được đoạn nguồn của chính lượt đó.
+
 Nếu cần **fallback 8000**:
 
 ```powershell
