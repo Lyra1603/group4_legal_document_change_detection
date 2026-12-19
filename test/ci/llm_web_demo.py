@@ -38,6 +38,7 @@ def run(output, env_file, channel):
         video = page.video
         try:
             page.goto(base)
+            expect(page.locator('#s-file')).to_be_enabled()
             expect(page.locator('.scope strong')).to_contain_text('LLM')
             page.locator('#s-file').set_input_files(output / 's-synthetic.docx')
             find = page.get_by_role('button', name='Tìm văn bản gốc', exact=True)
