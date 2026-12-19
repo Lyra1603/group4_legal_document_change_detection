@@ -841,7 +841,7 @@ async function comparisonRequest(path, options) {
     if (!stopped && !options.signal.aborted) timer = setTimeout(poll, 1000);
   };
   try {
-    const pending = requestJson(path, {...options, headers: {'X-HCI-Progress-ID': token}});
+    const pending = requestJson(path, {...options, headers: {'X-POCS-Progress-ID': token}});
     timer = setTimeout(poll, 1000);
     return await pending;
   } finally {

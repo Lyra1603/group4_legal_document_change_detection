@@ -51,7 +51,7 @@ def make_app(sample,selection,output,client=None,semantic_cases=None,*,settings=
  """Expose an already indexed client; caller owns its lifecycle."""
  sample=Path(sample).resolve();output=Path(output);output.mkdir(parents=True,exist_ok=True)
  app_settings={key: value for key, value in (settings or {}).items()
-               if key.startswith(('HCI_SEMANTIC_', 'POCS_INDIRECT_'))}
+               if key.startswith(('POCS_SEMANTIC_', 'POCS_INDIRECT_'))}
  graph,_=build_corpus_graph(sample)
  graphfile=output/'document-graph.json';write(graphfile,graph)
  if client is None:

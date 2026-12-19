@@ -28,8 +28,8 @@ BEFORE = ('1. Cơ quan phải báo cáo trong thời hạn 30 ngày.',
           '1. Cơ quan phải lập biên bản khi nhận hồ sơ.')
 AFTER = ('1. Cơ quan phải báo cáo trong thời hạn 15 ngày.',
          '1. Cơ quan chỉ lập biên bản khi hồ sơ đầy đủ.')
-LIVE = {'HCI_SEMANTIC_MODE': 'live', 'HCI_SEMANTIC_PROVIDER': 'groq',
-        'HCI_SEMANTIC_MODEL': 'test-model', 'HCI_SEMANTIC_API_KEY': 'synthetic-test-key'}
+LIVE = {'POCS_SEMANTIC_MODE': 'live', 'POCS_SEMANTIC_PROVIDER': 'groq',
+        'POCS_SEMANTIC_MODEL': 'test-model', 'POCS_SEMANTIC_API_KEY': 'synthetic-test-key'}
 
 
 FEE_BEFORE = '1. Khách hàng thường xuyên phải nộp phí.'
@@ -104,8 +104,8 @@ class SemanticTests(unittest.TestCase):
             with self.subTest(cap=cap):
                 calls.clear()
                 peak = 0
-                model = SemanticModel.from_settings({**LIVE, 'HCI_SEMANTIC_MAX_CALLS': str(cap),
-                                                     'HCI_SEMANTIC_WORKERS': '3'})
+                model = SemanticModel.from_settings({**LIVE, 'POCS_SEMANTIC_MAX_CALLS': str(cap),
+                                                     'POCS_SEMANTIC_WORKERS': '3'})
                 with patch.object(SemanticModel, 'request', side_effect=request):
                     report = self.compare(before, *commands, mode=model)
                 self.assertEqual(len(calls), cap)
@@ -136,7 +136,7 @@ class SemanticTests(unittest.TestCase):
             with ThreadPoolExecutor(max_workers=1) as executor:
                 pending = executor.submit(client.post, '/api/compare',
                                           files={'doc_v1': ('v1.docx', bases[0]), 'doc_s': ('s.docx', s)},
-                                          headers={'X-HCI-Progress-ID': token})
+                                          headers={'X-POCS-Progress-ID': token})
                 try:
                     self.assertTrue(started.wait(10))
                     progress = client.get(f'/api/demo/semantic-progress/{token}').json()
@@ -152,7 +152,7 @@ class SemanticTests(unittest.TestCase):
 
     def test_long_added_unit_uses_union_of_source_regions_and_keeps_valid_points(self):
         text = 'Điều 2a. Bổ sung nghĩa vụ ' + ' '.join(f'Người nộp hồ sơ phải lưu tài liệu số {i}.' for i in range(60))
-        model = SemanticModel.from_settings({**LIVE, 'HCI_SEMANTIC_MAX_RETRIES': '0'})
+        model = SemanticModel.from_settings({**LIVE, 'POCS_SEMANTIC_MAX_RETRIES': '0'})
 
         def reply(_prompt, payload, _deadline, **_kwargs):
             self.assertGreater(len(payload['regions']), 6)
@@ -180,7 +180,7 @@ class SemanticTests(unittest.TestCase):
 
     def test_partial_long_region_is_not_complete_and_retry_budget_is_bounded(self):
         text = 'Điều 2a. Bổ sung nghĩa vụ ' + ' '.join(f'Người nộp hồ sơ phải lưu tài liệu số {i}.' for i in range(40))
-        model = SemanticModel.from_settings({**LIVE, 'HCI_SEMANTIC_MAX_CALLS': '2', 'HCI_SEMANTIC_MAX_RETRIES': '1'})
+        model = SemanticModel.from_settings({**LIVE, 'POCS_SEMANTIC_MAX_CALLS': '2', 'POCS_SEMANTIC_MAX_RETRIES': '1'})
         attempts = []
 
         def reply(_prompt, payload, _deadline, **kwargs):
@@ -219,8 +219,8 @@ class SemanticTests(unittest.TestCase):
                   '2. Người nộp gửi hồ sơ như sau:', 'a) Gửi hồ sơ trực tiếp.', 'b) Lưu hồ sơ 05 ngày.']
         after = ['Điều 2. Quy định thử nghiệm', '1. Cơ quan phải báo cáo ngày 20 và ngày 80.',
                  before[1], 'a) Gửi hồ sơ trực tuyến.', 'b) Lưu hồ sơ 15 ngày.']
-        model = SemanticModel.from_settings({**LIVE, 'HCI_SEMANTIC_MAX_CALLS': '8',
-                                             'HCI_SEMANTIC_MAX_RETRIES': '2', 'HCI_SEMANTIC_WORKERS': '1'})
+        model = SemanticModel.from_settings({**LIVE, 'POCS_SEMANTIC_MAX_CALLS': '8',
+                                             'POCS_SEMANTIC_MAX_RETRIES': '2', 'POCS_SEMANTIC_WORKERS': '1'})
         seen = []
 
         def reply(_prompt, payload, _deadline, **_kwargs):
@@ -251,7 +251,7 @@ class SemanticTests(unittest.TestCase):
                   '2. Hồ sơ bao gồm: hợp đồng mua bán, hợp đồng thuê tài sản.']
         after = ['Điều 2. Quy định thử nghiệm', '1. Cơ quan phải báo cáo trong thời hạn 15 ngày.',
                  '2. Hồ sơ bao gồm:', 'a) Hợp đồng mua bán;', 'b) Hợp đồng thuê tài sản.']
-        model = SemanticModel.from_settings({**LIVE, 'HCI_SEMANTIC_MAX_RETRIES': '0'})
+        model = SemanticModel.from_settings({**LIVE, 'POCS_SEMANTIC_MAX_RETRIES': '0'})
 
         def reply(_prompt, payload, _deadline, **_kwargs):
             wording = any('khoản 2' in label for label in payload['scope'])
@@ -339,7 +339,7 @@ class SemanticTests(unittest.TestCase):
                 self.assertTrue(row['scoring'][0]['needs_review'])
 
     def test_invented_monetary_penalty_does_not_enter_findings_or_score(self):
-        model = SemanticModel.from_settings({**LIVE, 'HCI_SEMANTIC_MAX_RETRIES': '0'})
+        model = SemanticModel.from_settings({**LIVE, 'POCS_SEMANTIC_MAX_RETRIES': '0'})
         reply = answer('CONSEQUENCES_SANCTIONS', BEFORE[0], AFTER[0],
                        explanation='Cơ quan phát sinh khoản phạt 100 triệu đồng.',
                        affected_party='Cơ quan', impact_rule='SUBSTANTIAL_CHANGE',
@@ -370,7 +370,7 @@ class SemanticTests(unittest.TestCase):
         self.assertTrue(local['changes'][0]['is_meaningful_change'])
         question = 'Đối chiếu mốc bắt đầu thời hạn báo cáo.'
         reply = json.dumps(dict(kind='REVIEW', points=[], region_reviews=[dict(index=0, question=question)]))
-        model = SemanticModel.from_settings({**LIVE, 'HCI_SEMANTIC_MAX_RETRIES': '1'})
+        model = SemanticModel.from_settings({**LIVE, 'POCS_SEMANTIC_MAX_RETRIES': '1'})
         with patch.object(SemanticModel, 'request', side_effect=[reply, '{bad json']):
             report = self.compare([before], command, f'“{after}”', mode=model)
         row, = report['results']
@@ -386,7 +386,7 @@ class SemanticTests(unittest.TestCase):
         finding = json.loads(answer('TIME_QUANTITY', '30 ngày', '15 ngày', review_question='x' * 321))
         finding['region_reviews'] = [dict(index=0, question='x' * 321),
                                      dict(index=0, question='Rà soát thay đổi chính tả trong cụm thời hạn.')]
-        model = SemanticModel.from_settings({**LIVE, 'HCI_SEMANTIC_MAX_RETRIES': '0'})
+        model = SemanticModel.from_settings({**LIVE, 'POCS_SEMANTIC_MAX_RETRIES': '0'})
         with patch.object(SemanticModel, 'request', return_value=json.dumps(finding)):
             report = self.compare([before], 'Sửa đổi khoản 1 Điều 2 như sau:', f'“{after}”', mode=model)
         row, = report['results']
@@ -399,7 +399,7 @@ class SemanticTests(unittest.TestCase):
     def test_review_questions_require_source_citations_and_amounts(self):
         before = '1. Cơ quan phải nộp 100 triệu đồng trong thời hạn 30 ngày.'
         after = '1. Cơ quan phải nộp 100 triệu đồng trong thời hạn 15 ngày.'
-        model = SemanticModel.from_settings({**LIVE, 'HCI_SEMANTIC_MAX_RETRIES': '0'})
+        model = SemanticModel.from_settings({**LIVE, 'POCS_SEMANTIC_MAX_RETRIES': '0'})
         cases = [
             ('Kiểm tra Điều 999 về thời hạn nộp.', DEFAULT_REGION_QUESTION),
             ('Đối chiếu mức phí 200 triệu đồng.', DEFAULT_REGION_QUESTION),
@@ -423,7 +423,7 @@ class SemanticTests(unittest.TestCase):
                 self.assertEqual(aspect['review_reason'], expected)
 
     def test_mock_add_repeal_wording_and_insufficient_source(self):
-        mock = SemanticModel.from_settings({'HCI_SEMANTIC_MODE': 'mock'})
+        mock = SemanticModel.from_settings({'POCS_SEMANTIC_MODE': 'mock'})
         cases = [
             ([BEFORE[0]], ['Sửa đổi khoản 1 Điều 2 như sau:', f'“{AFTER[0]}”'], 'AMEND', True, 'LLM_MOCK_RESULT'),
             (['1. Nộp đúng thởi hạn.'], ['Sửa đổi khoản 1 Điều 2 như sau:', '“1. Nộp đúng thời hạn.”'], 'AMEND', False, 'LLM_MOCK_RESULT'),
@@ -461,7 +461,7 @@ class SemanticTests(unittest.TestCase):
                 self.assertIsNotNone(report['results'][0]['text_diff'])
                 self.assertTrue(report['results'][0]['semantic_diff']['needs_review'])
         missing = self.compare([BEFORE[0]], 'Sửa đổi khoản 1 Điều 2 như sau:', f'“{AFTER[0]}”',
-                               mode=SemanticModel.from_settings({'HCI_SEMANTIC_MODE': 'live'}))
+                               mode=SemanticModel.from_settings({'POCS_SEMANTIC_MODE': 'live'}))
         self.assertIn('LLM_CONFIG_MISSING', [w['code'] for w in missing['warnings']])
         self.assertIsNotNone(missing['results'][0]['text_diff'])
 
@@ -578,7 +578,7 @@ class SemanticTests(unittest.TestCase):
         self.assertEqual(direct['statistics']['semantic_full'], 1)
         self.assertEqual(direct['conclusion']['state'], 'SUMMARIZED')
         self.assertEqual({claim['target_id'] for claim in direct['conclusion']['statements']}, {NUMBERS[0]})
-        self.assertNotIn(LIVE['HCI_SEMANTIC_API_KEY'], reply.text)
+        self.assertNotIn(LIVE['POCS_SEMANTIC_API_KEY'], reply.text)
 
     def test_post_comparison_summaries_share_deadline_and_keep_saved_results(self):
         bases, source = source_docx()
@@ -620,7 +620,7 @@ class SemanticTests(unittest.TestCase):
 
     def test_transport_caps_and_errors_retry_only_once_and_emit_no_provider_body(self):
         model = SemanticModel.from_settings(LIVE)
-        self.assertNotIn(LIVE['HCI_SEMANTIC_API_KEY'], repr(model))
+        self.assertNotIn(LIVE['POCS_SEMANTIC_API_KEY'], repr(model))
         # A provider that reports itself unavailable gets one more try; a refusal gets none.
         for status, code, attempts in [(429, 'LLM_RATE_LIMITED', 1), (503, 'LLM_PROVIDER_ERROR', 2),
                                        (500, 'LLM_PROVIDER_ERROR', 2), (401, 'LLM_ACCESS_DENIED', 1)]:

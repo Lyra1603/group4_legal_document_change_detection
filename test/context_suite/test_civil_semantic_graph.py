@@ -301,7 +301,7 @@ class CivilSemanticCliTests(unittest.TestCase):
         self.assertEqual(nodes["unknown.docx"]["relation_reason"], "DOCUMENT_NUMBER_UNRESOLVED")
         self.assertEqual(relations["corpus_snapshot_sha256"], stats["corpus_snapshot_sha256"])
 
-    def test_pinned_HCI_cases_reopen_both_endpoints(self):
+    def test_pinned_reference_cases_reopen_both_endpoints(self):
         from pathlib import Path
         from tempfile import TemporaryDirectory
 

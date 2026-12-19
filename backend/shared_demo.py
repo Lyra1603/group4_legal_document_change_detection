@@ -102,7 +102,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
 
     if impact_model is None:
         env = getattr(service, 'settings', settings) or {}
-        impact_settings = {key.replace('POCS_INDIRECT_', 'HCI_SEMANTIC_', 1): value
+        impact_settings = {key.replace('POCS_INDIRECT_', 'POCS_SEMANTIC_', 1): value
                            for key, value in env.items() if key.startswith('POCS_INDIRECT_')}
         impact_model = SemanticModel.from_settings(impact_settings)
 
@@ -130,7 +130,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
 
     @app.middleware('http')
     async def comparison_progress(request: Request, call_next):
-        token = request.headers.get('X-HCI-Progress-ID', '')
+        token = request.headers.get('X-POCS-Progress-ID', '')
         is_comparison = (request.url.path == '/api/compare' or
                          (request.url.path.startswith('/api/demo/analyses/') and '/targets/' in request.url.path))
         if request.method != 'POST' or not is_comparison or not re.fullmatch(r'[0-9a-f]{32}', token):

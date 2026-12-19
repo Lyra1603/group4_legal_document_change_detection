@@ -35,7 +35,7 @@ Giới thiệu ngắn: “S là văn bản sửa đổi, V1 là bản gốc cầ
 
 ## Rà nhanh trải nghiệm trước demo
 
-Dùng bản sẽ trình bày và một người chưa quen giao diện. Ghi PASS/FAIL/NOT RUN kèm thao tác hoặc ảnh đã quan sát. Đây là checklist giao diện PoCS, không phải kết quả repo HCI hoặc nghiên cứu người dùng.
+Dùng bản sẽ trình bày và một người chưa quen giao diện. Ghi PASS/FAIL/NOT RUN kèm thao tác hoặc ảnh đã quan sát. Đây là checklist giao diện PoCS, ghi nhận riêng kết quả nghiên cứu người dùng nếu có.
 
 - [ ] Người thử nhìn được bước hiện tại, biết phải làm gì tiếp theo sau khi nạp S, thiếu V1 hoặc sai V1.
 - [ ] Chỉ dùng bàn phím vẫn chọn/tải được nguồn và mở báo cáo; thứ tự Tab hợp lý, focus nhìn rõ; trạng thái không chỉ phân biệt bằng màu.

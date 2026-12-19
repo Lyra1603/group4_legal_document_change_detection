@@ -693,7 +693,7 @@ class SemanticRun:
                        'LLM_SOURCE_REJECTED', 'LLM_OUTPUT_LIMIT', 'LLM_INPUT_LIMIT'}
         update_progress()
         if allowed:
-            with ThreadPoolExecutor(max_workers=workers, thread_name_prefix='hci-semantic') as executor:
+            with ThreadPoolExecutor(max_workers=workers, thread_name_prefix='pocs-semantic') as executor:
                 run_batch(allowed, executor)
                 while retries_available > 0 and monotonic() < batch_deadline:
                     recovery = []

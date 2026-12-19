@@ -10,7 +10,7 @@ from ..context.provider_settings import GROQ_URL, groq_demo_options, provider_ur
 
 
 ENDPOINTS = {'groq': GROQ_URL, 'openai': 'https://api.openai.com/v1'}
-# 'custom' is any OpenAI-compatible chat API; its address comes from HCI_SEMANTIC_BASE_URL.
+# 'custom' is any OpenAI-compatible chat API; its address comes from POCS_SEMANTIC_BASE_URL.
 CUSTOM_PROVIDER = 'custom'
 
 
@@ -48,20 +48,20 @@ class SemanticModel:
 
     @classmethod
     def from_settings(cls, settings):
-        mode = settings.get('HCI_SEMANTIC_MODE', 'local').strip().lower()
+        mode = settings.get('POCS_SEMANTIC_MODE', 'local').strip().lower()
         if mode == 'local':
             return cls()
         if mode == 'mock':
             return cls(mode='LLM_MOCK')
-        provider = settings.get('HCI_SEMANTIC_PROVIDER', '').strip().lower()
-        model = settings.get('HCI_SEMANTIC_MODEL', '').strip()
-        key = settings.get('HCI_SEMANTIC_API_KEY', '').strip()
-        base_url = (provider_url(settings.get('HCI_SEMANTIC_BASE_URL')) if provider == CUSTOM_PROVIDER
+        provider = settings.get('POCS_SEMANTIC_PROVIDER', '').strip().lower()
+        model = settings.get('POCS_SEMANTIC_MODEL', '').strip()
+        key = settings.get('POCS_SEMANTIC_API_KEY', '').strip()
+        base_url = (provider_url(settings.get('POCS_SEMANTIC_BASE_URL')) if provider == CUSTOM_PROVIDER
                     else ENDPOINTS.get(provider, ''))
         if mode != 'live' or not base_url or not model or not key:
             return cls(mode='LLM_CONFIG_MISSING')
         try:
-            bounds = [(int(settings.get(f'HCI_SEMANTIC_{name}', default)), low, high)
+            bounds = [(int(settings.get(f'POCS_SEMANTIC_{name}', default)), low, high)
                       for name, default, low, high in [('MAX_CALLS', 100, 1, 200),
                           ('INPUT_BYTES', 16000, 2500, 16000), ('OUTPUT_TOKENS', 1200, 200, 1200),
                           ('TIMEOUT_SECONDS', 60, 1, 60), ('WORKERS', 3, 1, 8), ('MAX_RETRIES', 6, 0, 30)]]

@@ -74,11 +74,13 @@ def check_fee_conclusion(page):
     with TemporaryDirectory() as runtime, patch('backend.shared_demo.load_catalog', return_value=[]), patch.object(
             SemanticModel, 'request', side_effect=[fee_review_answer(), assessed_answer]):
         # Each fixture response is for a separate comparison. Recovery has its own tests.
-        settings = {**LIVE, 'HCI_SEMANTIC_MAX_RETRIES': '0'}
+        settings = {**LIVE, 'POCS_SEMANTIC_MAX_RETRIES': '0'}
         with serve_app(create_app(settings=settings, runtime=Path(runtime))) as base:
             for assessed in (False, True):
                 page.goto(base)
+                page.get_by_role('button', name='Tôi có sẵn văn bản gốc (V1)', exact=True).click()
                 page.locator('#s-file').set_input_files(upload('s.docx', amendment))
+                expect(page.get_by_role('button', name='Tìm văn bản gốc', exact=True)).to_be_enabled()
                 page.locator('#v1-file').set_input_files(upload('v1.docx', v1))
                 page.get_by_role('button', name='Bắt đầu đối chiếu', exact=True).click()
                 card = page.locator('#report-items article.result-card')

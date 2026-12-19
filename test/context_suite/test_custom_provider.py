@@ -59,7 +59,7 @@ class CustomLightRAGProfileTests(unittest.TestCase):
                 provider_environment({**CUSTOM, **change})
 
     def test_container_gets_custom_bindings_and_configured_limits(self):
-        settings = {**CUSTOM, 'HCI_CONTEXT_MAX_CHUNKS': '120', 'HCI_CONTEXT_MAX_CHUNK_CHARS': '6000'}
+        settings = {**CUSTOM, 'POCS_CONTEXT_MAX_CHUNKS': '120', 'POCS_CONTEXT_MAX_CHUNK_CHARS': '6000'}
 
         def fake_docker(args, **_):
             if args[0] == 'run':
@@ -87,7 +87,7 @@ class CustomLightRAGProfileTests(unittest.TestCase):
         calls = []
         with (TemporaryDirectory() as temp,
               patch('backend.app.context.owned_server.docker', side_effect=lambda args, **_: calls.append(args))):
-            server = OwnedLightRAG(temp, 'c' * 32, {**CUSTOM, 'HCI_CONTEXT_MAX_CHUNKS': '5000'})
+            server = OwnedLightRAG(temp, 'c' * 32, {**CUSTOM, 'POCS_CONTEXT_MAX_CHUNKS': '5000'})
             with self.assertRaisesRegex(RetrievalError, 'REAL_SERVICE_CONFIGURATION_REQUIRED'):
                 server.start()
         self.assertEqual(calls, [])
@@ -97,12 +97,12 @@ class CustomLightRAGProfileTests(unittest.TestCase):
         self.assertEqual(index_limits({}, True), (12, 2500))
         for value in ('0', '-1', 'x', '401'):
             with self.subTest(value=value), self.assertRaises(RetrievalError):
-                index_limits({'HCI_CONTEXT_MAX_CHUNKS': value}, False)
+                index_limits({'POCS_CONTEXT_MAX_CHUNKS': value}, False)
 
     def test_packing_is_opt_in_outside_groq_jina(self):
         self.assertTrue(pack_context_blocks({'LEGAL_AI_PROVIDER': 'groq-jina'}))
         self.assertFalse(pack_context_blocks(CUSTOM))
-        self.assertTrue(pack_context_blocks({**CUSTOM, 'HCI_CONTEXT_PACK_BLOCKS': 'true'}))
+        self.assertTrue(pack_context_blocks({**CUSTOM, 'POCS_CONTEXT_PACK_BLOCKS': 'true'}))
 
     def test_probe_reports_status_without_provider_bodies(self):
         def respond(request):
@@ -123,9 +123,9 @@ class CustomLightRAGProfileTests(unittest.TestCase):
 
 
 class CustomSemanticProviderTests(unittest.TestCase):
-    LIVE = {'HCI_SEMANTIC_MODE': 'live', 'HCI_SEMANTIC_PROVIDER': 'custom',
-            'HCI_SEMANTIC_BASE_URL': 'https://chat.example.test/v1', 'HCI_SEMANTIC_MODEL': 'm',
-            'HCI_SEMANTIC_API_KEY': 'semantic-test-key'}
+    LIVE = {'POCS_SEMANTIC_MODE': 'live', 'POCS_SEMANTIC_PROVIDER': 'custom',
+            'POCS_SEMANTIC_BASE_URL': 'https://chat.example.test/v1', 'POCS_SEMANTIC_MODEL': 'm',
+            'POCS_SEMANTIC_API_KEY': 'semantic-test-key'}
 
     def test_custom_semantic_provider_calls_configured_address(self):
         model = SemanticModel.from_settings(self.LIVE)
@@ -144,12 +144,12 @@ class CustomSemanticProviderTests(unittest.TestCase):
     def test_custom_semantic_provider_needs_https_address(self):
         for base in ('', 'http://chat.example.test/v1', 'not a url'):
             with self.subTest(base=base):
-                model = SemanticModel.from_settings({**self.LIVE, 'HCI_SEMANTIC_BASE_URL': base})
+                model = SemanticModel.from_settings({**self.LIVE, 'POCS_SEMANTIC_BASE_URL': base})
                 self.assertEqual(model.mode, 'LLM_CONFIG_MISSING')
 
     def test_known_providers_ignore_base_url(self):
-        model = SemanticModel.from_settings({**self.LIVE, 'HCI_SEMANTIC_PROVIDER': 'openai',
-                                             'HCI_SEMANTIC_BASE_URL': 'https://elsewhere.example.test'})
+        model = SemanticModel.from_settings({**self.LIVE, 'POCS_SEMANTIC_PROVIDER': 'openai',
+                                             'POCS_SEMANTIC_BASE_URL': 'https://elsewhere.example.test'})
         self.assertEqual(model.base_url, 'https://api.openai.com/v1')
 
 

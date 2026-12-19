@@ -38,8 +38,8 @@ def read_provider_env(path=None):
 
 # Per-comparison index bounds: (default, lowest, highest). A larger S needs more
 # blocks; raising them costs more provider calls, so they stay explicit settings.
-INDEX_LIMITS = {'HCI_CONTEXT_MAX_CHUNKS': ((12, 30), 1, 400),
-                'HCI_CONTEXT_MAX_CHUNK_CHARS': ((2500, 5000), 500, 12000)}
+INDEX_LIMITS = {'POCS_CONTEXT_MAX_CHUNKS': ((12, 30), 1, 400),
+                'POCS_CONTEXT_MAX_CHUNK_CHARS': ((2500, 5000), 500, 12000)}
 
 
 def index_limits(settings, mixed):
@@ -144,8 +144,7 @@ class OwnedLightRAG:
         config=LightRAGConfig('http://'+address,workspace,api_key=server_key,
                               timeout=180, top_k=8, max_tokens=3000 if mixed else 6000,
                               max_chunks=max_chunks, max_chunk_chars=max_chunk_chars,
-                              mode=settings.get('POCS_LIGHTRAG_MODE',
-                                  settings.get('HCI_LIGHTRAG_MODE', 'naive' if mixed else 'mix')))
+                              mode=settings.get('POCS_LIGHTRAG_MODE', 'naive' if mixed else 'mix'))
         self.client=LightRAGClient(config,self.comparison_id,self.directory/'leases',deadline=self.deadline)
         startup=min(self.deadline,time.monotonic()+90)
         while time.monotonic()<startup:

@@ -70,11 +70,11 @@ def graph_view(graph, registry):
 def pack_context_blocks(settings):
     """Join adjacent cited blocks before indexing: fewer provider calls, same quotes.
 
-    Groq/Jina always packs. Other profiles pack when HCI_CONTEXT_PACK_BLOCKS=true.
+    Groq/Jina always packs. Other profiles pack when POCS_CONTEXT_PACK_BLOCKS=true.
     """
     if settings.get('LEGAL_AI_PROVIDER') == 'groq-jina':
         return True
-    return str(settings.get('HCI_CONTEXT_PACK_BLOCKS', '')).strip().lower() in ('1', 'true', 'yes')
+    return str(settings.get('POCS_CONTEXT_PACK_BLOCKS', '')).strip().lower() in ('1', 'true', 'yes')
 
 
 class SharedContextService:

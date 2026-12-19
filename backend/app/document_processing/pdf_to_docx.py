@@ -185,15 +185,28 @@ def preflight_pdf(source):
                 raise PdfInputError('PDF_ENCRYPTED', 'PDF có mật khẩu. Hãy cung cấp bản đã bỏ mật khẩu hoặc DOCX gốc.')
             if pdf.page_count > MAX_PDF_PAGES:
                 raise PdfInputError('PDF_TOO_MANY_PAGES', 'PDF vượt 100 trang. Hãy chia tệp hoặc dùng DOCX gốc.')
+            readable_pages = 0
             for index, page in enumerate(pdf, 1):
                 text = page.get_text()
-                if not any(ch.isalpha() for ch in text):
-                    if page.get_image_info():
-                        raise PdfInputError('PDF_SCAN_UNSUPPORTED',
-                                            f'Trang {index} là ảnh không có lớp chữ đọc được. Hãy dùng DOCX gốc hoặc PDF có lớp chữ đã đối chiếu; hệ thống không OCR.')
-                    # Do not report a blank or vector-only layout as a scan.
+                images = page.get_image_info()
+                has_letters = any(ch.isalpha() for ch in text)
+                # Ignore genuinely empty pages. A page dominated by an image
+                # and running header/footer text still has no readable body.
+                if not text.strip() and not images and not page.get_drawings():
+                    continue
+                body = page.rect + (0, page.rect.height * 0.12, 0, -page.rect.height * 0.12)
+                body_letters = any(ch.isalpha() for ch in page.get_text(clip=body))
+                image_dominated = any((pymupdf.Rect(info['bbox']) & body).get_area() >= body.get_area() * 0.8
+                                      for info in images)
+                if images and (not has_letters or (image_dominated and not body_letters)):
+                    raise PdfInputError('PDF_SCAN_UNSUPPORTED',
+                                        f'Trang {index} là ảnh không có lớp chữ đọc được. Hãy dùng DOCX gốc hoặc PDF có lớp chữ đã đối chiếu; hệ thống không OCR.')
+                if not has_letters:
                     raise PdfInputError('PDF_TEXT_UNREADABLE',
                                         f'Trang {index} không có lớp chữ đọc được. Hãy xuất lại PDF có lớp chữ hoặc dùng DOCX gốc.')
+                readable_pages += 1
+            if not readable_pages:
+                raise PdfInputError('PDF_TEXT_UNREADABLE', 'PDF không có trang chứa lớp chữ đọc được.')
     except PdfInputError:
         raise
     except (RuntimeError, ValueError) as exc:

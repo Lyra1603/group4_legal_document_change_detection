@@ -22,7 +22,7 @@ def run(output, env_file, channel):
     output.mkdir(parents=True, exist_ok=True)
     for name, content in files.items():
         (output / name).write_bytes(content)
-    settings = read_provider_env(env_file) if env_file else {'HCI_SEMANTIC_MODE': 'mock'}
+    settings = read_provider_env(env_file) if env_file else {'POCS_SEMANTIC_MODE': 'mock'}
     service = SharedContextService(ROOT, output / 'runtime', settings)
     mode = service.semantic_model.mode
     if mode not in {'LLM_MOCK', 'LLM_LIVE'}:

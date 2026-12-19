@@ -61,7 +61,7 @@ def main():
   browser=pw.chromium.launch(channel=args.channel,headless=True)
   try:
    for enabled in (True,False):
-    app=make_app(sample,selection,folder/('enabled' if enabled else 'disabled'),RetrievalDouble(registry) if enabled else None, settings={'HCI_SEMANTIC_MODE':args.semantic_mode})
+    app=make_app(sample,selection,folder/('enabled' if enabled else 'disabled'),RetrievalDouble(registry) if enabled else None, settings={'POCS_SEMANTIC_MODE':args.semantic_mode})
     with web(app) as base:
      page=browser.new_page(viewport={'width':1440,'height':1000});errors=[]
      page.on('pageerror',lambda error:errors.append(str(error)))

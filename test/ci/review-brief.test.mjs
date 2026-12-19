@@ -58,3 +58,7 @@ assert.doesNotMatch(renderReviewBrief({...data,targets:[{report:{results:[{text_
   applicability:'OTHER_DOCUMENT', after_text:'NOT_THIS_TARGET',
 }}]}}]}),/NOT_THIS_TARGET/);
 console.log('Review brief S-schema and pair fixture: OK');
+
+const semanticReport = {analysis_id:'semantic-test', targets:[{retrieval:{state:'PARTIAL', issues:['PINNED_SOURCE_SCOPE_LIMITED']}, report:{results:[{text_diff:{},amendment:{operation:'AMEND'},semantic_diff:{changes:[{change_id:'c1',is_meaningful_change:true,diff_details:'SEMANTIC_SENTINEL'}]},scoring:[{change_id:'c1',significance:'CRITICAL',reason:'SCORE_SENTINEL'}]}]}}]};
+const semanticHtml = renderReviewBrief(semanticReport);
+for (const marker of ['SEMANTIC_SENTINEL','CRITICAL','SCORE_SENTINEL','PINNED_SOURCE_SCOPE_LIMITED']) assert.ok(semanticHtml.includes(marker), marker);

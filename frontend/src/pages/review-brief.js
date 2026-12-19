@@ -23,7 +23,8 @@ function evidence(rows) {
 }
 function issues(rows) {
   const groups = new Map();
-  for (const row of array(rows)) {
+  for (const value of array(rows)) {
+    const row = typeof value === 'string' ? {code: value} : value;
     if (!row || (!row.code && !row.message)) continue;
     const code = row.code || 'Ghi chú';
     const key = JSON.stringify([code, row.message || '']);
@@ -81,6 +82,22 @@ function scopeAndVersion(report) {
     '<p>Hash nhận diện bản tệp; không xác nhận hiệu lực hay nội dung hợp nhất.</p></section>';
 }
 function direct(result) { return Boolean(result?.text_diff) && result?.amendment?.applicability !== "OTHER_DOCUMENT"; }
+function semanticResults(result) {
+  const semantic = result.semantic_diff;
+  if (!semantic) return '<p>Chưa có kết quả phân tích ngữ nghĩa.</p>';
+  const scores = array(result.scoring);
+  const coverage = semantic.coverage;
+  return '<h4>Phân tích ý nghĩa và mức tác động</h4>' +
+    (coverage ? line('Vùng chưa giải thích', array(coverage.unexplained_indices).map(i => i + 1).join(', ') || 'Không có') : '') +
+    array(semantic.changes).map(change => {
+      const score = scores.find(item => item.change_id === change.change_id);
+      return '<div class="change">' + line('Thay đổi về nghĩa', change.is_meaningful_change == null ? 'Chưa xác định' : change.is_meaningful_change ? 'Có' : 'Không') +
+        line('Giải thích', change.diff_details) + array(change.aspects).map(aspect =>
+          line('Nhóm', aspect.field_group) + line('Giải thích', aspect.interpretation) + evidence(aspect.evidence)).join('') +
+        line('Mức tác động', score?.significance ?? 'Chưa xác định') + line('Lý do', score?.reason) +
+        line('Cần rà soát', score?.review_reason || change.review_reason) + '</div>';
+    }).join('');
+}
 function renderChange(result) {
   const a = result?.amendment ?? {};
   const hasDiff = direct(result);
@@ -90,6 +107,7 @@ function renderChange(result) {
     ${a.instruction?.quote ? '<p class="hint">Chỉ dẫn trong S</p>' + evidence([a.instruction]) : ''}
     ${hasDiff ? '<div class="columns"><div><h4>Trước · V1</h4><pre>' + before + '</pre></div><div><h4>Sau · kết quả đối chiếu</h4><pre>' + display(a.after_text) + '</pre></div></div>' : '<p>Chưa có kết quả trước–sau cho mục này.</p>'}
     ${a.review_reason ? '<p class="review">' + esc(a.review_reason) + '</p>' : ''}
+    ${hasDiff ? semanticResults(result) : ""}
     <h4>Căn cứ đối chiếu trực tiếp</h4>${evidence(a.evidence)}
     </article>`;
 }
@@ -109,7 +127,7 @@ function renderTarget(target, index) {
     ${target?.error ? '<p class="review">' + display(target.error.message || target.error.code || (typeof target.error === 'string' ? target.error : 'Đích này gặp lỗi.')) + '</p>' : ''}
     ${data ? array(data.results).filter(r => r?.amendment?.applicability !== "OTHER_DOCUMENT").map(renderChange).join('') : '<p>Đích này chưa có báo cáo đối chiếu.</p>'}
     <h3>Truy xuất LightRAG</h3><p class="hint">${label(retrieval?.state || 'NOT_RUN')}. Nguồn truy xuất không phải kết luận tác động pháp lý.</p>
-    ${evidence(verified)}${issues(retrieval?.issues)}
+    ${evidence(verified)}${issues([...array(retrieval?.issues), ...array(retrieval?.items).flatMap(item => array(item?.issues))])}
     <h3>Quan hệ cần rà theo điều khoản</h3>${reviewFindings(target?.related_review)}
     <p class="back"><a href="#top">Về mục lục ↑</a></p>
     ${issues([...array(data?.errors), ...array(data?.warnings)])}
