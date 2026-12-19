@@ -5,21 +5,35 @@ import json
 import re
 from pathlib import Path
 import socket
+from tempfile import TemporaryDirectory
 from threading import Thread
 from time import monotonic, sleep
+from unittest.mock import patch
 
 from playwright.sync_api import expect, sync_playwright
 import uvicorn
 
 from backend.shared_demo import create_app
+from backend.app.change_analysis.semantic_provider import SemanticModel
+from test.context_suite.test_llm_semantic import (
+    FEE_AFTER, FEE_BEFORE, FEE_REVIEW, LIVE, NUMBERS, answer, fee_review_answer,
+)
+from test.demo_suite.test_web_demo import docx
 
 REQUEST_TIMEOUT_MS = 120000
 
 
+def web_server(graph, runtime, *, semantic_cases=None, port=0, service=None, knowledge_results=None,
+               snapshot_root=None):
+    app = create_app(settings={}, runtime=runtime, document_graph_path=graph,
+                     semantic_graph_cases=semantic_cases, service=service, knowledge_results=knowledge_results,
+                     snapshot_root=snapshot_root)
+    return serve_app(app, port)
+
+
 @contextmanager
-def web_server(graph, runtime, *, semantic_cases=None, port=0):
-    app = create_app(settings={}, runtime=runtime, document_graph_path=graph, semantic_graph_cases=semantic_cases)
-    server = uvicorn.Server(uvicorn.Config(app, log_level='warning'))
+def serve_app(app, port=0):
+    server = uvicorn.Server(uvicorn.Config(app, proxy_headers=False, log_level='warning'))
     with socket.socket() as listener:
         listener.bind(('127.0.0.1', port))
         listener.listen()
@@ -41,6 +55,55 @@ def web_server(graph, runtime, *, semantic_cases=None, port=0):
 def dot_number(value):
     return f'{value:,}'.replace(',', '.')
 
+
+def check_fee_conclusion(page):
+    number = NUMBERS[0]
+    v1 = docx(f'Số: {number}', 'Điều 2. Quy định thử nghiệm', FEE_BEFORE)
+    amendment = docx(f'Điều 1. Sửa đổi một số điều của Nghị định số {number}',
+                     'Sửa đổi khoản 1 Điều 2 như sau:', f'“{FEE_AFTER}”')
+
+    def upload(name, content):
+        return dict(name=name, mimeType='application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+                    buffer=content)
+
+    assessed_answer = answer(
+        'RIGHTS_DUTIES_ACTIONS', FEE_BEFORE, FEE_AFTER,
+        explanation='Bản mới bổ sung bên được ủy quyền vào nhóm phải nộp phí.',
+        affected_party='bên được ủy quyền', impact_rule='SUBSTANTIAL_CHANGE',
+        impact_reason='Bản cũ nêu khách hàng thường xuyên. Bản mới thêm bên được ủy quyền.')
+    with TemporaryDirectory() as runtime, patch('backend.shared_demo.load_catalog', return_value=[]), patch.object(
+            SemanticModel, 'request', side_effect=[fee_review_answer(), assessed_answer]):
+        # Each fixture response is for a separate comparison. Recovery has its own tests.
+        settings = {**LIVE, 'HCI_SEMANTIC_MAX_RETRIES': '0'}
+        with serve_app(create_app(settings=settings, runtime=Path(runtime))) as base:
+            for assessed in (False, True):
+                page.goto(base)
+                page.locator('#s-file').set_input_files(upload('s.docx', amendment))
+                page.locator('#v1-file').set_input_files(upload('v1.docx', v1))
+                page.get_by_role('button', name='Bắt đầu đối chiếu', exact=True).click()
+                card = page.locator('#report-items article.result-card')
+                conclusion = card.locator('.item-conclusion')
+                expect(conclusion.get_by_role('heading', name='Kết luận và mức tác động')).to_be_visible()
+                expect(card.locator('.diff-grid .text-content')).to_have_text([FEE_BEFORE, FEE_AFTER])
+                expect(conclusion).not_to_contain_text(FEE_BEFORE)
+                expect(conclusion).not_to_contain_text(FEE_AFTER)
+                if assessed:
+                    expect(conclusion).to_contain_text('1/1 vùng thay đổi')
+                    expect(conclusion).to_contain_text('Ai chịu tác động · bên được ủy quyền')
+                    expect(conclusion).to_contain_text('Mức tác động LLM đề xuất · Cao')
+                    expect(conclusion.locator('.score-entry')).to_contain_text('Mức tác động · Chưa xác định')
+                else:
+                    expect(conclusion).to_contain_text('0/1 vùng thay đổi')
+                    expect(conclusion).to_contain_text('Điểm cần rà soát')
+                    expect(conclusion).to_contain_text(FEE_REVIEW)
+                    expect(conclusion).to_contain_text('Mức tác động · Chưa xác định')
+                    expect(conclusion).to_contain_text('Vùng thay đổi 1')
+                    expect(conclusion.locator('.conclusion-review')).not_to_contain_text('và bên được ủy quyền')
+                    expect(conclusion.locator('.semantic-aspect, .score-entry')).to_have_count(0)
+                evidence = card.locator('details.item-evidence')
+                evidence.locator('summary').first.click()
+                expect(evidence.get_by_text(FEE_BEFORE, exact=True).first).to_be_visible()
+                expect(evidence.get_by_text(FEE_AFTER, exact=True).first).to_be_visible()
 
 
 def expect_analysis_reset(page):
@@ -150,14 +213,17 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     page.get_by_role('button', name='2. Trước – sau', exact=True).click()
     expect(page.locator('#report-items')).to_contain_text('Khoản 5 Điều 16')
     expect(page.locator('#report-items')).to_contain_text('V1 · Nội dung trước sửa đổi')
-    expect(page.locator('#report-items')).to_contain_text('Phân tích ý nghĩa')
-    expect(page.locator('#report-items')).to_contain_text('Phân loại & mức tác động')
-    expect(page.locator('#report-items')).to_contain_text('Bằng chứng nhận định')
+    expect(page.locator('#report-items')).to_contain_text('Kết luận và mức tác động')
+    expect(page.locator('#report-items')).to_contain_text('Mức tác động')
+    expect(page.locator('#report-items')).to_contain_text('Bằng chứng ·')
     expect(page.locator('#report-issues')).to_contain_text('LOCAL_BASELINE_ONLY')
-    expect(page.locator('#target-lookup label.file-button')).to_have_count(0)
-    page.locator('#report-items .semantic-change details').first.click()
-    page.locator('#report-items article.result-card > details > summary').filter(
-        has_text='bằng chứng nguồn').click()
+    page.locator('[data-analysis-step="documents"]').click()
+    sample_target = page.locator('#target-lookup .result-card').filter(
+        has=page.get_by_role('heading', name='22/2019/TT-NHNN', exact=True))
+    expect(sample_target.locator('label.file-button')).to_have_count(0)
+    page.locator('[data-analysis-step="diff"]').click()
+    page.locator('#report-items article.result-card > details.item-evidence > summary').first.click()
+    expect(page.locator('#report-items .item-evidence[open] .evidence').first).to_be_visible()
     page.locator('#results').screenshot(path=evidence_dir / 'tuananh-s-case02-report.png')
 
     page.get_by_role('button', name='1. Tài liệu', exact=True).click()
@@ -170,7 +236,7 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
         has=page.get_by_role('heading', name='62/2015/NĐ-CP', exact=True))
     expect(card_62.locator('.selection-reason')).to_contain_text('đã được sửa đổi, bổ sung', timeout=REQUEST_TIMEOUT_MS)
     expect(card_62.locator('.selection-reason')).to_contain_text('chưa hợp nhất')
-    expect(card_62.get_by_role('button', name='Dùng phiên bản này').first).to_be_visible()
+    expect(card_62.get_by_role('button', name='Kiểm tra văn bản').first).to_be_visible()
     expect(page.get_by_role('heading', name='Báo cáo đối chiếu')).to_be_hidden()
     card_62.screenshot(path=evidence_dir / 'v1-152-2024.png')
 
@@ -188,7 +254,7 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
     expect(candidate.locator('.selection-reason')).to_contain_text('43/2014/NĐ-CP')
     expect(missing.locator('.selection-reason')).to_contain_text('44/2014/NĐ-CP')
     expect(missing.locator('.selection-reason')).not_to_contain_text('43/2014/NĐ-CP')
-    expect(candidate.get_by_role('button', name='Dùng phiên bản này').first).to_be_visible(timeout=REQUEST_TIMEOUT_MS)
+    expect(candidate.get_by_role('button', name='Kiểm tra văn bản').first).to_be_visible(timeout=REQUEST_TIMEOUT_MS)
     expect(candidate.locator('label.file-button')).to_contain_text(
         'Nộp V1 khác cho 43/2014/NĐ-CP', timeout=REQUEST_TIMEOUT_MS)
     expect(missing).to_contain_text('Kho chưa có V1 cho đích này. Hãy bổ sung file nếu có.',
@@ -199,21 +265,28 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
         'Kho chưa có V1 cho đích này. Hãy bổ sung file nếu có.')
     page.locator('#target-lookup').screenshot(path=evidence_dir / 'tuananh-s-multi-target-missing-v1.png')
 
-    # Simulate a normal expired-server response without waiting for its TTL.
+    # Simulate the server session expiring while the candidate preview remains usable.
     retry_path = '**/api/demo/analyses/*/targets/*'
     page.route(retry_path, lambda route: route.fulfill(status=404, json={
         'detail': {'code': 'ANALYSIS_EXPIRED', 'message': 'Lượt phân tích đã hết hạn.'},
     }), times=1)
-    candidate.get_by_role('button', name='Dùng phiên bản này').first.click()
+    def select_preview():
+        candidate.get_by_role('button', name='Kiểm tra văn bản').first.click()
+        preview = page.get_by_role('dialog')
+        expect(preview.get_by_role('button', name='Dùng phiên bản này')).to_be_enabled(timeout=REQUEST_TIMEOUT_MS)
+        preview.get_by_role('button', name='Dùng phiên bản này').click()
+    select_preview()
     recovery = targets.get_by_role('button', name='Tạo lượt mới từ tệp S', exact=True)
     expect(recovery).to_be_visible()
     recovery.click()
     expect(recovery).to_have_count(0)
-    expect(candidate.get_by_role('button', name='Dùng phiên bản này').first).to_be_enabled()
+    expect(candidate.get_by_role('button', name='Kiểm tra văn bản').first).to_be_enabled()
     expect(page.locator('#download-json')).to_be_disabled()
-    candidate.get_by_role('button', name='Dùng phiên bản này').first.click()
+    select_preview()
     expect(page.get_by_role('heading', name='Báo cáo đối chiếu')).to_be_visible(timeout=REQUEST_TIMEOUT_MS)
     expect(page.locator('#report-items')).not_to_be_empty(timeout=REQUEST_TIMEOUT_MS)
+    check_target_scoped_report(page)
+    page.locator('[data-analysis-step="documents"]').click()
     expect(candidate).to_contain_text('Đã có báo cáo', timeout=REQUEST_TIMEOUT_MS)
     expect(missing).to_contain_text('Kho chưa có V1 cho đích này. Hãy bổ sung file nếu có.',
                                     timeout=REQUEST_TIMEOUT_MS)
@@ -410,6 +483,39 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
                 screenshots=['tuananh-s-case02-report.png','tuananh-s-multi-target-missing-v1.png'])
 
 
+def check_target_scoped_report(page):
+    """Step 2 lists the instructions of the target on screen, and counts only those.
+
+    One report carries every instruction of S, so an instruction S addresses to another
+    document would otherwise be listed here and counted as a failed comparison of this V1.
+    """
+    scope = page.evaluate("""() => {
+        const items = document.querySelector('#report-items');
+        const elsewhere = card => [...card.querySelectorAll('.badge')]
+            .some(badge => badge.textContent.includes('Văn bản khác'));
+        const listed = [...items.querySelectorAll(':scope > article.result-card')];
+        const block = items.querySelector('.other-target-block');
+        const folded = block ? [...block.querySelectorAll('article.result-card')] : [];
+        return {
+            listed: listed.length,
+            listed_elsewhere: listed.filter(elsewhere).length,
+            folded: folded.length,
+            folded_elsewhere: folded.filter(elsewhere).length,
+            summary: block ? block.querySelector('summary').textContent : '',
+            open: block ? block.open : None_,
+            stats: [...document.querySelectorAll('#report-summary .stat strong')].map(e => e.textContent),
+        };
+    }""".replace('None_', 'null'))
+    assert scope['listed_elsewhere'] == 0, scope
+    assert scope['folded'] == scope['folded_elsewhere'], scope
+    assert scope['stats'][0] == str(scope['listed']), scope
+    assert scope['stats'][3] == str(scope['folded']), scope
+    if scope['folded']:
+        assert scope['open'] is False, scope
+        assert re.fullmatch(r'\d+ chỉ dẫn thuộc văn bản đích khác · .+', scope['summary']), scope
+    return scope
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--graph-file', type=Path, required=True)
@@ -430,6 +536,7 @@ def main():
         page.on('pageerror', lambda error: page_errors.append(str(error)))
         try:
             result = check(page, base, graph, args.output_dir, verify_semantic=bool(args.semantic_cases))
+            check_fee_conclusion(page)
             if page_errors:
                 raise AssertionError(page_errors)
         except Exception:

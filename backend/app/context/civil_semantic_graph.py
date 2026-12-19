@@ -548,7 +548,7 @@ def _touched_regions(regions, span):
 _UNIT_LEVELS = (("article", "Điều"), ("clause", "khoản"), ("point", "điểm"))
 _SCOPE_UNRESOLVED_CODES = frozenset({
     "UNSUPPORTED_LOCATOR", "TARGET_NOT_UNIQUE", "UNSUPPORTED_COMPOUND_INSTRUCTION",
-    "QUOTED_TARGET_MISMATCH", "TARGET_OTHER_DOCUMENT",
+    "QUOTED_TARGET_MISMATCH", "TARGET_OTHER_DOCUMENT", "ADD_POSITION_UNKNOWN",
 })
 
 

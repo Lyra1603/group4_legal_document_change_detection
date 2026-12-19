@@ -9,6 +9,7 @@ from uuid import uuid4
 
 from fastapi import HTTPException
 
+from .change_analysis.direct_conclusion import direct_report
 from .context.version_history import version_warnings
 from .s_scope import scope_warnings
 from .schemas.report_validation import validate_report
@@ -45,6 +46,21 @@ class Analysis:
     indirect: dict = field(default_factory=dict)
     related_reviews: dict = field(default_factory=dict)
     related_conclusion: dict | None = None
+    direct_conclusion: dict | None = None
+    review_decisions: dict = field(default_factory=dict)
+
+    def set_review_decision(self, claim_id, comparison_id, status):
+        for comparison in self.comparisons.values():
+            summary = comparison.get('direct_conclusion') or {}
+            if (comparison['report']['comparison_id'] == comparison_id
+                    and any(claim['claim_id'] == claim_id for claim in summary.get('statements', []))):
+                if status == 'PENDING':
+                    self.review_decisions.pop(claim_id, None)
+                else:
+                    self.review_decisions[claim_id] = status
+                return
+        raise HTTPException(409, detail={'code': 'REVIEW_CLAIM_CHANGED',
+                                        'message': 'Nhận định đã đổi. Hãy tải lại báo cáo.'})
 
     def target(self, target_id):
         for target in self.lookup['targets']:
@@ -62,6 +78,7 @@ class Analysis:
                 'target_id': None, 'amendment_id': None, 'operation': None,
                 'instruction': entry['instruction'], 'reason': entry['reason'],
                 'detail': entry['detail_reason'], 'mentioned_numbers': entry['mentioned_numbers'],
+                'review_status': 'NEEDS_REVIEW', 'target_locator': None,
             })
         analyzed = 0
         for found in self.lookup['targets']:
@@ -104,6 +121,7 @@ class Analysis:
                         'instruction_id': identity, 'target_id': key, 'amendment_id': None,
                         'operation': None, 'instruction': instruction, 'reason': reason,
                         'detail': target['error']['message'] if target['error'] else found['selection_reason'],
+                        'review_status': 'NEEDS_REVIEW', 'target_locator': None,
                     })
                 for result in matched:
                     if result['text_diff'] is None:
@@ -114,7 +132,8 @@ class Analysis:
                             'amendment_id': item['amendment_id'], 'operation': item['operation'],
                             'instruction': instruction,
                             'reason': warning.get('code', 'DIRECT_ANALYSIS_UNAVAILABLE'),
-                            'detail': item['review_reason'],
+                            'detail': item['review_reason'], 'review_status': 'NEEDS_REVIEW',
+                            'target_locator': item['target_locator'],
                         })
             targets.append(target)
         checked = [findings for findings, _ in self.indirect.values() if findings is not None]
@@ -146,6 +165,8 @@ class Analysis:
             'version_check': self.version_check,
             'indirect_impacts': impacts,
             **({'related_conclusion': self.related_conclusion} if self.related_conclusion is not None else {}),
+            'direct_conclusion': direct_report(targets, self.direct_conclusion, unresolved),
+            'review_decisions': dict(self.review_decisions),
             'status': 'PARTIAL' if useful else 'FAILED',
             'warnings': [{'code': code, 'message': message} for code, message in [
                 *indirect_warnings,
@@ -165,6 +186,9 @@ class Analysis:
                 or any(any(bindings[doc['document_id']][key] != value for key, value in doc.items())
                        for doc in identities)):
             raise ValueError('Comparison sources do not match the S report')
+        previous = self.comparisons.get(target_id, {}).get('direct_conclusion') or {}
+        for claim in previous.get('statements', []):
+            self.review_decisions.pop(claim['claim_id'], None)
         self.comparisons[target_id] = {
             'report': report, 'source_bindings': bindings,
             'selection': selection, 'version_id': bindings['v1']['version_id'],

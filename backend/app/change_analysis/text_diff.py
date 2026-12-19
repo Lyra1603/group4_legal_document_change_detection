@@ -4,6 +4,7 @@ Same character-based SequenceMatcher logic; returns the shared TypedDict rather
 than maintaining a second set of Pydantic contracts.
 """
 from difflib import SequenceMatcher
+from itertools import zip_longest
 
 from ..schemas.contracts import AmendmentItem, TextDiffResult
 
@@ -55,3 +56,36 @@ def compute_text_diff(item: AmendmentItem) -> TextDiffResult | None:
             changes.append({'type': tag.upper(), 'old_text': before[i:j], 'new_text': after[a:b],
                             'old_start': i, 'old_end': j, 'new_start': a, 'new_end': b})
     return {'amendment_id': item['amendment_id'], 'changes': changes}
+
+
+def semantic_regions(diff, limit=280):
+    """Partition literal Text Diff ranges for semantic review without changing Text Diff.
+
+    Parts of an oversized replacement share its original index; their pairing
+    is a presentation partition, not an inferred legal alignment.
+    """
+    def split(text, start):
+        parts = []
+        offset = 0
+        while offset < len(text):
+            end = min(offset + limit, len(text))
+            if end < len(text):
+                boundary = max(text.rfind(' ', offset + limit // 2, end),
+                               text.rfind('\n', offset + limit // 2, end))
+                if boundary >= 0:
+                    end = boundary + 1
+            parts.append((start + offset, start + end, text[offset:end]))
+            offset = end
+        return parts
+
+    regions = []
+    for index, change in enumerate(diff['changes']):
+        old = split(change['old_text'], change['old_start'])
+        new = split(change['new_text'], change['new_start'])
+        for part, (left, right) in enumerate(zip_longest(old, new), 1):
+            left = left or (change['old_end'], change['old_end'], '')
+            right = right or (change['new_end'], change['new_end'], '')
+            regions.append(dict(region_id=f'r{index + 1}.{part}', text_diff_index=index,
+                                old_start=left[0], old_end=left[1], old_text=left[2],
+                                new_start=right[0], new_end=right[1], new_text=right[2]))
+    return regions

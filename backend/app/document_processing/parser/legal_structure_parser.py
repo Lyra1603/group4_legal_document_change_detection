@@ -32,6 +32,7 @@ SUFFIX = f"[{LETTERS}]"
 ARTICLE = re.compile(rf"^Điều\s+([0-9]+{SUFFIX}*)\.\s*(.*)$", re.IGNORECASE)
 CLAUSE = re.compile(rf"^([0-9]+{SUFFIX}*)\.\s+(.*)$", re.IGNORECASE)
 POINT = re.compile(rf"^([{LETTERS}][0-9]*)\)\s*(.*)$", re.IGNORECASE)
+NUMERIC_POINT = re.compile(r"^(\d+\.\d+)\.\s+(.*)$")
 SECTION = re.compile(r"^(?:Phần|Chương|Mục|Tiểu mục)\s+(?:[IVXLCDM]+|[0-9]+|thứ\s+\S+)(?:\s|[.:]|$)", re.IGNORECASE)
 ANNEX = re.compile(r"^\s*PHỤ LỤC(?:\s+[IVXLCDM0-9]+)?\s*[.:]?\s*$", re.IGNORECASE)
 SIGNATURE = re.compile(r"^(?:Nơi nhận\s*:|(?:TM\.|KT\.|TL\.|TUQ\.)\s+)", re.IGNORECASE)
@@ -99,7 +100,8 @@ def _bounded_document_xml(archive: zipfile.ZipFile) -> bytes:
     return raw
 
 
-def _read_docx(path: Path):
+def read_docx_blocks(path):
+    """Read bounded source blocks from a DOCX path or binary file object."""
     blocks, warnings = [], []
     with zipfile.ZipFile(path) as archive:
         body = ET.fromstring(_bounded_document_xml(archive)).find("w:body", NS)
@@ -131,6 +133,9 @@ def _read_docx(path: Path):
 
         read_children(body)
     return blocks, warnings
+
+
+_read_docx = read_docx_blocks  # Compatibility for prior parser users.
 
 
 def _cut_at_annex(blocks):
@@ -357,6 +362,11 @@ class _Parser:
                     self.warn("INFERRED_QUOTATION", "Nhãn tiếp diễn sau đoạn trích thiếu ngoặc mở; tách thành nội dung trích theo chỉ dẫn trước đó, cần kiểm tra ranh giới.", gathered)
                     i = j
                     continue
+            # Older documents label points as 1.1., 1.2. under khoản 1.
+            # Require the explicit prefix to match the current parent clause.
+            numeric = NUMERIC_POINT.match(t)
+            if not found and clause is not None and numeric and numeric[1].split('.')[0] == clause['label']:
+                found = ('POINT', numeric[1], numeric[2])
             if found:
                 kind, label, heading = found
                 if kind == "ARTICLE":
@@ -414,7 +424,7 @@ def parse_docx(input_path: str | Path, document_id: str | None = None) -> dict:
     if path.suffix.lower() != ".docx":
         raise ValueError("Chỉ nhận .docx; PDF cần được chuyển đổi trước.")
     document_id = document_id or "doc_" + hashlib.sha256(path.read_bytes()).hexdigest()[:16]
-    blocks, warnings = _read_docx(path)
+    blocks, warnings = read_docx_blocks(path)
     body, tail = _cut_at_annex(blocks)
     parser = _Parser(blocks, document_id)
     root, outside = parser.parse(_lines(body))

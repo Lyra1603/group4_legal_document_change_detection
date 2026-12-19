@@ -16,6 +16,9 @@ from backend.app.change_analysis.indirect_explanation import rule_source_windows
 from backend.app.change_analysis.semantic_provider import SemanticModel
 from backend.app.context.corpus_document_graph import build_corpus_graph
 from backend.app.context.document_graph import CATALOG_PATH, CORPUS_DIR
+from backend.app.demo_runner import analysis_order
+from backend.app.context.related_provisions import (
+    _LINKED_UNIT, _citation_span, _section_articles, _section_index, dependent_articles, meaning_change)
 from backend.app.context.document_graph_view import DocumentGraphView
 from backend.app.context.related_provisions import _section_articles, _section_index, dependent_articles
 from backend.app.document_processing.parser.legal_structure_parser import parse_docx
@@ -337,6 +340,45 @@ class IndirectReviewTests(unittest.TestCase):
         self.assertEqual(review['state'], 'PARTIAL')
         self.assertTrue(any('khớp số hiệu và bản chụp' in issue for issue in review['issues']))
 
+    def test_scope_inherits_from_parent_and_resets_for_siblings(self):
+        s = deterministic_docx('Số: 18/2026/NĐ-CP',
+            'Điều 11. Sửa đổi, bổ sung một số điều của Nghị định số 1/2023/NĐ-CP',
+            f'1. Sửa đổi các khoản của Nghị định số {V1_NUMBER} như sau:',
+            'a) Sửa đổi điểm a khoản 1 Điều 6 như sau:', '“a) Nội dung kiểm thử.”.',
+            '2. Sửa đổi khoản 1 Điều 9 như sau:', '“1. Nội dung kiểm thử.”.',
+            'Điều 12. Điều khoản thi hành', '1. Sửa đổi khoản 1 Điều 9 như sau:',
+            '“1. Nội dung kiểm thử.”.')
+        response = self.client.post('/api/demo/analyses', files={'doc_s': ('test.docx', s)})
+        self.assertEqual(response.status_code, 200, response.text)
+        report = response.json()
+        targets = {item['document_number']: item for item in report['targets']}
+        point, = [src for src in targets[V1_NUMBER]['instructions'] if src['quote'].startswith('a)')]
+        self.assertIn('1. Sửa đổi các khoản', point['scope_quote'])
+        self.assertTrue(any('2. Sửa đổi' in src['quote'] for src in targets['1/2023/NĐ-CP']['instructions']))
+        self.assertTrue(any(item['reason'] == 'TARGET_NUMBER_UNKNOWN' for item in report['unresolved_amendments']))
+
+    def test_ambiguous_heading_and_missing_provision_remain_reviewable(self):
+        s = deterministic_docx('Số: 18/2026/NĐ-CP',
+            f'Điều 11. Sửa đổi một số điều của Nghị định số {V1_NUMBER} và Nghị định số 1/2023/NĐ-CP',
+            '1. Sửa đổi khoản 1 Điều 9 như sau:', '“1. Nội dung kiểm thử.”.',
+            'Điều 12. Sửa đổi một số điều của Nghị định số ' + V1_NUMBER,
+            '1. Sửa đổi khoản 1 Điều 999 như sau:', '“1. Nội dung kiểm thử.”.',
+            '2. Sửa đổi điểm a và b khoản 1 Điều 6 như sau:', '“a) Nội dung kiểm thử.”.')
+        report = compare(self.client, s)
+        unresolved = {item['reason']: item for item in report['unresolved_amendments']}
+        ambiguous = unresolved['AMBIGUOUS_TARGET']
+        self.assertEqual(ambiguous['review_status'], 'NEEDS_REVIEW')
+        self.assertEqual(ambiguous['mentioned_numbers'], [V1_NUMBER, '1/2023/NĐ-CP'])
+        self.assertIn('1/2023/NĐ-CP', ambiguous['instruction']['scope_quote'])
+        missing = unresolved['TARGET_NOT_UNIQUE']
+        self.assertIn('Không tìm thấy', missing['detail'])
+        self.assertIn('999', missing['target_locator'])
+        self.assertEqual(unresolved['ATOMIC_PAYLOAD_MISSING']['target_locator'], 'Điều 6 / khoản 1 / điểm b')
+        rows = report['targets'][0]['report']['results']
+        matched = [row for row in rows if row['amendment']['target_locator'] == 'Điều 6 / khoản 1 / điểm a']
+        self.assertEqual(len(matched), 1)
+        self.assertIsNotNone(matched[0]['text_diff'])
+
     def test_mock_explains_only_the_source_bound_rule_and_keeps_review_open(self):
         app = create_app(settings={}, runtime=self.output / 'runtime', document_graph_path=self.graph_file,
                          snapshot_root=self.root, knowledge_results=self.knowledge,
@@ -375,3 +417,100 @@ class IndirectReviewTests(unittest.TestCase):
         self.assertEqual([source.purpose for source in sources],
                          ['S_INSTRUCTION', 'V1_BEFORE', 'S_AFTER', 'B_USAGE'])
         self.assertEqual(sources[-1].quote, citation)
+
+
+class MeaningChangeTests(unittest.TestCase):
+    def row(self, **semantic):
+        before, after = 'trong 30 ngày', 'trong 15 ngày'
+        return {'amendment': {'amendment_id': 's:amendment_1', 'operation': 'AMEND',
+                              'after_basis': 'QUOTED', 'target_document': 'v1',
+                              'before_text': before, 'after_text': after,
+                              'evidence': [
+                                  {'document_id': 'v1', 'source_refs': ['block:1'], 'quote': before},
+                                  {'document_id': 's', 'source_refs': ['block:2'], 'quote': after},
+                              ],
+                              'instruction': {'document_id': 's'}},
+                'text_diff': {'changes': [{'old_start': 6, 'old_end': 8, 'new_start': 6, 'new_end': 8}]},
+                'semantic_diff': {'amendment_id': 's:amendment_1', 'needs_review': False,
+                                  'changes': [], **semantic}}
+
+    def change(self, **fields):
+        return {'change_id': 's:amendment_1:change_1', 'is_meaningful_change': True,
+                'needs_review': True,
+                'aspects': [{'field_group': 'TIME_QUANTITY',
+                             'old_quote': '30 ngày', 'new_quote': '15 ngày',
+                             'evidence': [
+                                 {'document_id': 'v1', 'source_refs': ['block:1'], 'quote': 'trong 30 ngày'},
+                                 {'document_id': 's', 'source_refs': ['block:2'], 'quote': 'trong 15 ngày'},
+                             ]}],
+                **fields}
+
+    def test_a_settled_meaningful_change_is_reported_with_its_field_groups(self):
+        found = meaning_change(self.row(changes=[self.change()]))
+        self.assertEqual(found, {'change_ids': ['s:amendment_1:change_1'],
+                                 'field_groups': ['TIME_QUANTITY']})
+
+    def test_an_unknown_or_wording_only_change_carries_no_conclusion(self):
+        for changes in ([], [self.change(is_meaningful_change=None, aspects=[])],
+                        [self.change(is_meaningful_change=False, aspects=[])]):
+            with self.subTest(changes=changes):
+                self.assertIsNone(meaning_change(self.row(changes=changes)))
+
+    def test_an_aspect_without_source_evidence_carries_no_conclusion(self):
+        changes = [self.change(aspects=[{'field_group': 'TIME_QUANTITY', 'evidence': []}])]
+        self.assertIsNone(meaning_change(self.row(changes=changes)))
+
+    def test_the_standing_review_note_on_a_model_finding_is_not_a_doubt(self):
+        found = meaning_change(self.row(needs_review=True, changes=[self.change()]))
+        self.assertEqual(found['change_ids'], ['s:amendment_1:change_1'])
+
+    def test_a_single_sided_aspect_carries_no_conclusion(self):
+        change = self.change()
+        change['aspects'][0]['evidence'].pop()
+        self.assertIsNone(meaning_change(self.row(changes=[change])))
+
+    def test_a_quote_on_the_wrong_side_carries_no_conclusion(self):
+        change = self.change()
+        change['aspects'][0]['evidence'][1]['quote'] = 'trong 45 ngày'
+        self.assertIsNone(meaning_change(self.row(changes=[change])))
+
+    def test_incomplete_coverage_carries_no_conclusion(self):
+        self.assertIsNone(meaning_change(self.row(
+            changes=[self.change()], coverage={'points': [], 'unexplained_indices': [1]})))
+
+    def test_a_missing_semantic_result_carries_no_conclusion(self):
+        self.assertIsNone(meaning_change({'amendment': {}, 'semantic_diff': None}))
+
+
+class ExtendedPointLocatorTests(unittest.TestCase):
+    def test_linked_and_cited_addresses_keep_the_full_point_label(self):
+        for point in ('1.1', 'e1', 'a'):
+            with self.subTest(point=point):
+                linked = _LINKED_UNIT.fullmatch(f'Điều 6 / khoản 1 / điểm {point}')
+                self.assertEqual(linked['point'], point)
+                cited = _citation_span(
+                    f'theo điểm {point} khoản 1 Điều 6 của Nghị định số 99/2022/NĐ-CP',
+                    '99/2022/NĐ-CP')
+                self.assertIsNotNone(cited)
+                self.assertEqual(cited[0], ('6', '1', point))
+
+
+class AnalysisOrderTests(unittest.TestCase):
+    ITEMS = [{'target_locator': 'Điều 6 / khoản 1 / điểm a'},
+             {'target_locator': 'Điều 18 / khoản 2'},
+             {'target_locator': 'Điều 55 / khoản 8'}]
+
+    def test_operations_on_a_depended_article_are_analysed_first(self):
+        self.assertEqual(analysis_order(self.ITEMS, frozenset({'18'})), [1, 0, 2])
+
+    def test_report_order_is_kept_when_nothing_depends_on_the_target(self):
+        for articles in (None, frozenset(), frozenset({'99'})):
+            with self.subTest(articles=articles):
+                self.assertEqual(analysis_order(self.ITEMS, articles), [0, 1, 2])
+
+    def test_several_depended_articles_keep_their_relative_order(self):
+        self.assertEqual(analysis_order(self.ITEMS, frozenset({'18', '55'})), [1, 2, 0])
+
+
+if __name__ == '__main__':
+    unittest.main()

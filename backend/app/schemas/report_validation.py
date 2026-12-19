@@ -1,7 +1,7 @@
 """Runtime checks at module boundaries; no legal inference lives here."""
 from pydantic import TypeAdapter
 
-from backend.app.change_analysis.text_diff import validate_text_diff
+from backend.app.change_analysis.text_diff import semantic_regions, validate_text_diff
 from backend.app.schemas.contracts import AmendmentItem, ComparisonReport
 
 GROUPS = {'SUBJECT_OBJECT', 'RIGHTS_DUTIES_ACTIONS', 'CONDITIONS_EXCEPTIONS',
@@ -107,8 +107,28 @@ def validate_report(report: ComparisonReport):
             points = coverage['points']
             mapped = {index for point in points for index in point['text_diff_indices']}
             missing = coverage['unexplained_indices']
+            if 'region_reviews' in coverage:
+                reviews = coverage['region_reviews']
+                if [review['index'] for review in reviews] != missing or any(
+                    not review['question'].strip() for review in reviews
+                ):
+                    raise ValueError('Review questions must match unexplained regions')
+            regions = coverage.get('regions')
+            if regions is not None:
+                if diff is None or regions != semantic_regions(diff):
+                    raise ValueError('Semantic regions must match the original Text Diff')
+                region_indices = {r['region_id']: r['text_diff_index'] for r in regions}
+                selected = {ident for point in points for ident in point.get('region_ids', [])}
+                if (not selected <= region_indices.keys()
+                        or any(not p.get('region_ids') or len(p['region_ids']) != len(set(p['region_ids'])) for p in points)):
+                    raise ValueError('Invalid semantic region selection')
+                complete = expected - {index for ident, index in region_indices.items() if ident not in selected}
+                if mapped != complete or any(set(p['text_diff_indices']) != {
+                        region_indices[ident] for ident in p['region_ids'] if region_indices[ident] in complete}
+                        for p in points):
+                    raise ValueError('Semantic coverage must reflect the union of verified regions')
             if (diff is None or [p['point_index'] for p in points] != list(range(len(points)))
-                    or any(not p['text_diff_indices'] for p in points)
+                    or (regions is None and any(not p['text_diff_indices'] for p in points))
                     or not mapped <= expected or missing != sorted(expected - mapped)
                     or (missing and (not semantic['needs_review']
                                       or (points and any(c['is_meaningful_change'] is False for c in changes))))):
@@ -129,6 +149,10 @@ def validate_report(report: ComparisonReport):
                     raise ValueError('Aspect warning must propagate to change')
                 if not aspect['needs_review'] and not aspect['evidence']:
                     raise ValueError('Resolved aspect requires source evidence')
+                if aspect.get('impact_rule') and (
+                    not aspect.get('affected_party') or not aspect.get('impact_reason') or not aspect['needs_review']
+                ):
+                    raise ValueError('Impact proposal requires an affected party, rationale and review')
             if change['needs_review'] and not semantic['needs_review']:
                 raise ValueError('Change warning must propagate to semantic result')
             if change['is_meaningful_change'] is None and not change['needs_review']:

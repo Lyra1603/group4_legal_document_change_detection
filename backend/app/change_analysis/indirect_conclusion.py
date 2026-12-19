@@ -1,4 +1,6 @@
 """Assemble an S-level conclusion from individually verified indirect claims."""
+from time import monotonic
+
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .semantic_provider import ModelError
@@ -51,6 +53,8 @@ def conclude_indirect_impacts(impacts, model, deadline, *, transport=None):
         if model.mode != 'LLM_LIVE':
             selected = list(claims)[:8]
         else:
+            if monotonic() >= deadline:
+                raise ModelError('LLM_BUDGET_EXHAUSTED')
             # Text and document IDs are server-projected, never accepted back from the model.
             payload = [{key: claim[key] for key in ('claim_id', 'text', 'status', 'evidence_ids')}
                        for claim in claims.values()]

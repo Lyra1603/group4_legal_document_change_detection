@@ -54,15 +54,16 @@ def classify_demo_results(results):
 _ARTICLE_OF_LOCATOR = re.compile(r'^Điều\s+(\d+[a-zđ]?)\b', re.I)
 
 
-def prioritize_articles(items, priority_articles):
+def analysis_order(items, priority_articles):
+    """Stable item indexes ordered by source-grounded article priority."""
     if not priority_articles:
-        return items
+        return list(range(len(items)))
 
-    def priority(item):
-        match = _ARTICLE_OF_LOCATOR.match(item.get('target_locator') or '')
+    def priority(index):
+        match = _ARTICLE_OF_LOCATOR.match(items[index].get('target_locator') or '')
         return not (match and match[1].casefold() in priority_articles)
 
-    return sorted(items, key=priority)
+    return sorted(range(len(items)), key=priority)
 
 
 def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, context_sink=None, graph_sink=None, pack_context_blocks=False,
@@ -187,10 +188,10 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
     max_chars = int(os.getenv('POCS_DEMO_MAX_UNIT_CHARS', '12000'))
     if max_chars < 1:
         raise ValueError('POCS_DEMO_MAX_UNIT_CHARS must be positive')
-    for item in prioritize_articles(items, priority_articles):
+    for position in analysis_order(items, priority_articles):
+        item = items[position]
         check_deadline(deadline)
         if item['applicability'] != 'APPLIES' or not _known_sides(item):
-            model_run.analyze(item, None, boundary.documents, None, warnings)
             results.append({'amendment': item, 'text_diff': None, 'semantic_diff': None, 'scoring': None})
             continue
         if item['operation'] in {'ADD','REPEAL'}:
@@ -199,15 +200,12 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
             else:
                 diff=None
                 warnings.append(issue('text_diff','DEMO_UNIT_TOO_LONG','Đơn vị vượt giới hạn demo; giữ thao tác chưa tính diff.'))
-            semantic = model_run.analyze(item, diff, boundary.documents, None, warnings)
-            results.append({'amendment': item, 'text_diff': diff, 'semantic_diff': semantic,
-                            'scoring': score_changes(semantic) if semantic is not None else None})
+            results.append({'amendment': item, 'text_diff': diff, 'semantic_diff': None, 'scoring': None})
             continue
         if max(len(item['before_text']), len(item['after_text'])) > max_chars:
             warnings.append({'stage': 'text_diff', 'code': 'DEMO_UNIT_TOO_LONG',
                              'message': 'Đơn vị sửa đổi vượt giới hạn độ dài của demo; chưa tính diff để tránh xử lý kéo dài.',
                              'amendment_id': item['amendment_id']})
-            model_run.analyze(item, None, boundary.documents, None, warnings)
             results.append({'amendment': item, 'text_diff': None, 'semantic_diff': None, 'scoring': None})
             continue
         context, text, semantic = run_semantic_stage(item,
@@ -219,14 +217,17 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
                     item['amendment_id'] in context_only_review_ids
                     and enriched['review_reason'] == item['review_reason'])))
         validate_amendment(context.amendment, boundary.documents, boundary.clauses)
-        semantic = model_run.analyze(context.amendment, text, boundary.documents, semantic, warnings)
-        score = score_changes(semantic)
-        result = {'amendment': context.amendment, 'text_diff': text, 'semantic_diff': semantic, 'scoring': score}
-        validate_sources(result, boundary.documents)
+        result = {'amendment': context.amendment, 'text_diff': text, 'semantic_diff': semantic, 'scoring': None}
         if context_sink is not None:
             context_sink(context, text, registry)
         warnings.extend(context.issues)
         results.append(result)
+    # Spend model budget in priority order, then restore canonical report order.
+    model_run.analyze_rows(results, boundary.documents, warnings)
+    for row in results:
+        semantic = row['semantic_diff']
+        row['scoring'] = score_changes(semantic) if semantic is not None else None
+        validate_sources(row, boundary.documents)
     if graph_sink is not None and indexed:
         graph_sink(SourceRegistry([chunk for key, chunk in registry.chunks.items() if key in indexed],
                                   list(registry.documents.values())))

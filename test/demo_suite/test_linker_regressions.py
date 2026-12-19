@@ -179,5 +179,77 @@ class LinkerRegressionTests(unittest.TestCase):
                          ('TIME_QUANTITY', '30 ngày', '15 ngày'))
 
 
+class AddedUnitTests(unittest.TestCase):
+    """A unit S adds has no counterpart in V1, so absence is what it is compared with."""
+
+    V1 = ('Điều 10. Phí đăng ký', '1. Người yêu cầu nộp phí theo quy định.',
+          'Điều 11. Điều khoản thi hành')
+    setUp = LinkerRegressionTests.__dict__['setUp']
+    compare = LinkerRegressionTests.__dict__['compare']
+    assert_blocked = LinkerRegressionTests.__dict__['assert_blocked']
+
+    def test_a_new_article_quoted_under_its_own_label_is_compared_with_its_absence(self):
+        report = self.compare(base_docx(*self.V1), amendment_docx(
+            'Bổ sung Điều 10a sau Điều 10 như sau:',
+            '“Điều 10a. Phí cấp lại', '1. Người yêu cầu nộp phí cấp lại.”'))
+        result, = report['results']
+        item = result['amendment']
+        self.assertEqual((item['operation'], item['applicability']), ('ADD', 'APPLIES'))
+        self.assertEqual(item['target_locator'], 'Điều 10a (sau Điều 10)')
+        self.assertEqual(item['target_unit_ids'], [])
+        self.assertIsNone(item['before_text'])
+        self.assertIn('Điều 10a. Phí cấp lại', item['after_text'])
+        self.assertEqual(item['after_basis'], 'QUOTED')
+        self.assertIsNotNone(result['text_diff'])
+        # The reviewer still confirms the context; nothing here claims legal effect.
+        self.assertTrue(item['needs_review'])
+        self.assertNotIn('TARGET_NOT_UNIQUE', {warning['code'] for warning in report['warnings']})
+
+    def test_a_new_article_is_placed_by_the_article_it_extends_when_no_place_is_named(self):
+        report = self.compare(base_docx(*self.V1), amendment_docx(
+            'Bổ sung Điều 10a như sau:', '“Điều 10a. Phí cấp lại', '1. Nộp phí cấp lại.”'))
+        item = report['results'][0]['amendment']
+        # The letter suffix says the new article sits right after Điều 10 of V1.
+        self.assertEqual((item['applicability'], item['target_locator']),
+                         ('APPLIES', 'Điều 10a (sau Điều 10)'))
+        self.assertEqual(item['before_text'], None)
+
+    def test_a_new_article_with_no_place_and_no_article_to_extend_stays_for_review(self):
+        report = self.compare(base_docx(*self.V1), amendment_docx(
+            'Bổ sung Điều 40 như sau:', '“Điều 40. Phí cấp lại', '1. Nộp phí cấp lại.”'))
+        item = self.assert_blocked(report)
+        self.assertIn('ADD_ANCHOR_NOT_UNIQUE', {warning['code'] for warning in report['warnings']})
+        self.assertIn('vị trí chèn', item['review_reason'])
+
+    def test_a_named_insertion_position_must_exist_in_v1(self):
+        for number in ('10a', '40'):
+            with self.subTest(number=number):
+                report = self.compare(base_docx(*self.V1), amendment_docx(
+                    f'Bổ sung Điều {number} sau Điều 99 như sau:', f'“Điều {number}. Nội dung mới.”'))
+                self.assert_blocked(report)
+                self.assertIn('ADD_ANCHOR_NOT_UNIQUE', {warning['code'] for warning in report['warnings']})
+
+    def test_a_new_article_quoted_under_another_label_is_never_accepted(self):
+        report = self.compare(base_docx(*self.V1), amendment_docx(
+            'Bổ sung Điều 10a sau Điều 10 như sau:', '“Điều 11. Phí cấp lại', '1. Nộp phí.”'))
+        item = self.assert_blocked(report)
+        self.assertIn('QUOTED_TARGET_MISMATCH', {warning['code'] for warning in report['warnings']})
+        self.assertIn('không khớp', item['review_reason'])
+
+    def test_a_payload_holding_a_second_article_is_out_of_the_instruction_scope(self):
+        report = self.compare(base_docx(*self.V1), amendment_docx(
+            'Bổ sung Điều 10a sau Điều 10 như sau:', '“Điều 10a. Phí cấp lại', '1. Nộp phí.',
+            'Điều 10b. Điều khác', '1. Nội dung ngoài phạm vi.”'))
+        item = self.assert_blocked(report)
+        self.assertIn('QUOTED_TARGET_MISMATCH', {w['code'] for w in report['warnings']})
+        self.assertIn('phạm vi chỉ dẫn bổ sung', item['review_reason'])
+
+    def test_an_added_unit_without_any_quoted_text_is_never_invented(self):
+        report = self.compare(base_docx(*self.V1), amendment_docx('Bổ sung Điều 10a sau Điều 10.'))
+        item = self.assert_blocked(report)
+        self.assertIn('UNSUPPORTED_INSTRUCTION', {warning['code'] for warning in report['warnings']})
+        self.assertIn('chưa có đoạn trích nguyên văn', item['review_reason'])
+
+
 if __name__ == '__main__':
     unittest.main()

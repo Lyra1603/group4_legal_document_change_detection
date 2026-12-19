@@ -111,7 +111,7 @@ if (-not $CheckProviders) {
 $saved = @{}
 Push-Location -LiteralPath $repo
 try {
-    $prefix = '^(POCS_|HCI_|GROQ_|JINA_|OPENAI_|ANTHROPIC_|GEMINI_|LEGAL_|LIGHTRAG_)'
+    $prefix = '^(POCS_|HCI_|AI_|GROQ_|JINA_|OPENAI_|ANTHROPIC_|GEMINI_|LEGAL_|LIGHTRAG_)'
     Get-ChildItem Env: | Where-Object { $_.Name -match $prefix -and $_.Name -ne 'LEGAL_DEADLINE_SECONDS' } | ForEach-Object {
         $saved[$_.Name] = $_.Value
         Remove-Item -LiteralPath "Env:$($_.Name)"

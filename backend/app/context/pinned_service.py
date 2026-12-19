@@ -4,11 +4,13 @@ from copy import deepcopy
 from threading import Lock
 from hashlib import sha256
 from ..demo_runner import run_demo_analysis
+from ..change_analysis.semantic_provider import SemanticModel
 from .lightrag_client import RetrievalError
 
 class PinnedContextService:
-    def __init__(self, reader):
+    def __init__(self, reader, *, settings=None):
         self.reader=reader
+        self.semantic_model=SemanticModel.from_settings(settings or {})
         self.comparisons=OrderedDict()
         self.gate=Lock()
 
@@ -45,6 +47,7 @@ class PinnedContextService:
                     general_context=context.amendment['context']['general_context'],issues=context.issues,
                     corpus_source_bindings=bindings,omitted_documents=details.get('omitted_documents',[])))
             try:
+                kwargs.setdefault("semantic_model", self.semantic_model)
                 result=run_demo_analysis(parsed,comparison_id,deadline,context_provider=provider,
                     context_sink=capture,base_catalog=catalog,**kwargs)
                 artifact['retrieval_attempted']=provider.attempted
