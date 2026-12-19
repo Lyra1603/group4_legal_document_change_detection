@@ -1,0 +1,114 @@
+{
+  "id": "17785",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/17785",
+  "fetched_at": "2026-12-04T07:26:44.019550+00:00",
+  "http_status": 200,
+  "sha256": "edcb803ef2660ec3350a310d2bddabb463e205a68254687910101bddd2bcdf63",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "17785",
+      "docType": {
+        "id": "43323400-7d47-418e-80ef-a912a349d4e3",
+        "name": "Lệnh",
+        "code": "L-CTN",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "23/2003/L-CTN",
+      "title": "Lệnh số 23/2003/L-CTN Về việc công bố Luật Đất đai",
+      "applicationNote": null,
+      "issueDate": "2003-12-10T00:00:00",
+      "effFrom": "2003-12-28T00:00:00",
+      "effTo": null,
+      "publicDate": null,
+      "effStatus": {
+        "id": "1419f6be-4a15-44a7-97ac-ea042770a514",
+        "name": "Còn hiệu lực",
+        "code": "CHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-04-03T16:02:13",
+      "agencyName": "Chủ tịch nước",
+      "organization": {
+        "id": "0bb113a0-2e7d-11f1-b674-dbbeeb0fa338",
+        "code": "  \t VPCTN",
+        "name": "Văn phòng Chủ tịch nước",
+        "nameEn": "Văn phòng Chủ tịch nước",
+        "shortName": "  \t VPCTN",
+        "orgType": "0"
+      },
+      "isLw": true,
+      "documentContent": {
+        "id": "17785",
+        "title": null,
+        "content": "<body>\n <table class=\"MsoNormalTable\" border=\"1\" cellspacing=\"0\" cellpadding=\"0\" style=\"width: 1318.59px; border-collapse: collapse; border: none; height: 159.955px;\">\n  <tbody>\n   <tr style=\"height: 105px;\">\n    <td width=\"219\" valign=\"top\" style=\"width: 563.875px; border: none; padding: 0cm 5.4pt;\">\n     <p class=\"MsoNormal\" align=\"center\" style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b>CHỦ TỊCH NƯỚC<br>\n         _____</b></span></p></td>\n    <td width=\"386\" valign=\"top\" style=\"width: 725.943px; border: none; padding: 0cm 5.4pt;\">\n     <p class=\"MsoNormal\" align=\"center\" style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br>\n         Độc lập – Tự do – Hạnh phúc<br>\n         _____________________</b></span></p></td>\n   </tr>\n   <tr style=\"height: 55px;\">\n    <td width=\"219\" valign=\"top\" style=\"width: 563.875px; border: none; padding: 0cm 5.4pt;\">\n     <p class=\"MsoNormal\" align=\"center\" style=\"text-align: center;\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\">Số: 23/2003/L-CTN</span></p></td>\n    <td width=\"386\" valign=\"top\" style=\"width: 725.943px; border: none; padding: 0cm 5.4pt;\">\n     <p class=\"MsoNormal\" align=\"center\" style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><i>Hà Nội, ngày 10 tháng 12 năm 2003</i></span></p></td>\n   </tr>\n  </tbody>\n </table>\n <p class=\"MsoNormal\" align=\"center\" style=\"margin-bottom: 6.0pt; text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b>LỆNH</b></span></p>\n <p class=\"MsoNormal\" align=\"center\" style=\"margin-bottom: 6.0pt; text-align: center;\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\">VỀ VIỆC CÔNG BỐ LUẬT ĐẤT ĐAI</span></p>\n <p class=\"MsoNormal\" align=\"center\" style=\"margin-bottom: 6.0pt; text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b>CHỦ TỊCH NƯỚC CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b></span></p>\n <p class=\"MsoNormal\" style=\"margin-bottom: 6.0pt; text-align: justify;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><i>Căn cứ Điều 103 và Điều 106 của Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam năm 1992 đã được sửa đổi, bổ sung theo Nghị quyết số 51/2001/QH10 ngày 25/12/2001 của Quốc hội Khoá X, kỳ họp thứ 10;</i></span></p>\n <p class=\"MsoNormal\" style=\"margin-bottom: 6.0pt; text-align: justify;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><i>Căn cứ vào Điều 91 của Luật Tổ chức Quốc hội;</i></span></p>\n <p class=\"MsoNormal\" style=\"margin-bottom: 6.0pt; text-align: justify;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><i>Căn cứ vào Điều 50 của Luật Ban hành văn bản quy phạm pháp luật,</i></span></p>\n <p class=\"MsoNormal\" align=\"center\" style=\"margin-bottom: 6.0pt; text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b>NAY CÔNG BỐ:</b></span></p>\n <p class=\"MsoNormal\" style=\"margin-bottom: 6.0pt; text-align: justify;\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\">Luật Đất đai.</span></p>\n <p class=\"MsoNormal\" style=\"margin-bottom: 6.0pt; text-align: justify;\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\">Đã được Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam Khoá XI, kỳ họp thứ 4 thông qua ngày 26 tháng 11 năm 2003./.</span></p>\n <table class=\"MsoNormalTable\" border=\"1\" cellspacing=\"0\" cellpadding=\"0\" style=\"border-collapse: collapse; border: none; width: 96.7847%; height: 110px;\">\n  <tbody>\n   <tr style=\"height: 110px;\">\n    <td width=\"295\" valign=\"top\" style=\"width: 0%; border: none; padding: 0cm 5.4pt;\">\n     <p class=\"MsoNormal\" style=\"text-align: justify;\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\">&nbsp;</span></p></td>\n    <td width=\"281\" valign=\"top\" style=\"width: 0%; border: none; padding: 0cm 5.4pt;\">\n     <p class=\"MsoNormal\" align=\"center\" style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b>CHỦ TỊCH NƯỚC </b>&nbsp;<br><br><br><b>Trần Đức Lương</b></span></p></td>\n   </tr>\n  </tbody>\n </table>\n <p align=\"center\"></p>\n</body>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": null,
+      "documentContentFileDocName": null,
+      "documentIssues": [
+        {
+          "id": "564a5ae3-8ee0-42f5-aad7-85490d20d3a1",
+          "agencyId": "206bd655-1026-4f18-8204-b39980a6cd9d",
+          "agencyName": "Chủ tịch nước",
+          "agencyNameEn": "President of the Socialist Republic of Viet Nam",
+          "agencyCode": "CTN",
+          "personId": "242",
+          "personName": "Trần Đức Lương",
+          "jobTitleId": "09193239-ffec-4dcf-bb42-38d9585d0b33",
+          "jobTitleCode": "CTich",
+          "jobTitleName": "Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "d7015742-0207-4621-b6cc-0d9203d8a373",
+          "fileName": "23_2003_L-CTN_60585.doc",
+          "relatedType": "APPENDIX",
+          "fileTitle": "23_2003_L-CTN_60585.doc",
+          "fileOrder": 1
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "RV_DONE",
+      "reviewed": true,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 61,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": null,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

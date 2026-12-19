@@ -1,0 +1,514 @@
+{
+  "dataset_id": "139235",
+  "document_number": "29/2019/QĐ-UBND",
+  "parser_commit": "4e9073d6ebf3dacbf7c47cc0dcff9c570479954d",
+  "sources": {
+    "decision_docx_sha256": "f485fae27bd102758445fe2690339e5461a0d062c2c67513be3b92d3b86ef1da",
+    "regulation_docx_sha256": "ebcc2c831785f59881ac73296ffd6c33982683ada723d17a63babef6f7a5fdda",
+    "signed_pdf_sha256": "3d8c2545dd1254e5a5b089cddd671a9a74708060c3868354e33fceed41a9f1c4"
+  },
+  "restored_docx_sha256": "1338c005dfa13bd4f26d99eed39c26eb896494ec91bf2bfb30272a601b54f4d6",
+  "same_text_in_all_27_article_nodes_as_sources": true,
+  "verified_source_refs_in_merged_docx": true,
+  "direct_parser": {
+    "status": "SUCCESS",
+    "summary": {
+      "articles": 2,
+      "clauses": 0,
+      "points": 0,
+      "quotations": 0
+    },
+    "article_labels": [
+      "1",
+      "2"
+    ],
+    "warning_codes": []
+  },
+  "direct_parser_without_decision_signature": {
+    "status": "PARTIAL",
+    "summary": {
+      "articles": 27,
+      "clauses": 76,
+      "points": 18,
+      "quotations": 0
+    },
+    "article_labels": [
+      "1",
+      "2",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16",
+      "17",
+      "18",
+      "19",
+      "20",
+      "21",
+      "22",
+      "23",
+      "24",
+      "25"
+    ],
+    "warning_codes": [
+      "TABLE_NOT_PARSED",
+      "DUPLICATE_ARTICLE",
+      "DUPLICATE_ARTICLE"
+    ]
+  },
+  "per_scope_parser": {
+    "decision": {
+      "status": "SUCCESS",
+      "summary": {
+        "articles": 2,
+        "clauses": 0,
+        "points": 0,
+        "quotations": 0
+      },
+      "article_labels": [
+        "1",
+        "2"
+      ],
+      "warning_codes": [],
+      "merged_docx_block_range": [
+        1,
+        15
+      ]
+    },
+    "regulation": {
+      "status": "SUCCESS",
+      "summary": {
+        "articles": 25,
+        "clauses": 76,
+        "points": 18,
+        "quotations": 0
+      },
+      "article_labels": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25"
+      ],
+      "warning_codes": [],
+      "merged_docx_block_range": [
+        17,
+        170
+      ]
+    }
+  },
+  "articles_in_merged_docx": [
+    {
+      "scope": "decision",
+      "article": "1",
+      "scope_article_key": "139235/decision/article/1",
+      "parser_node_id": "139235:decision:n2",
+      "heading": "Ban hành kèm theo Quyết định này Quy chế khai thác, sử dụng và quản lý Cơ sở dữ liệu công chứng trên địa bàn tỉnh Bình Dương.",
+      "merged_docx_source_refs": [
+        "block:12"
+      ]
+    },
+    {
+      "scope": "decision",
+      "article": "2",
+      "scope_article_key": "139235/decision/article/2",
+      "parser_node_id": "139235:decision:n3",
+      "heading": "Chánh Văn phòng Ủy ban nhân dân tỉnh, Giám đốc Sở Tư pháp, Thủ trưởng các sở, ban, ngành, Chủ tịch Ủy ban nhân dân các huyện, thị xã, thành phố và các tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này.",
+      "merged_docx_source_refs": [
+        "block:13",
+        "block:14"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "1",
+      "scope_article_key": "139235/regulation/article/1",
+      "parser_node_id": "139235:regulation:n2",
+      "heading": "Phạm vi điều chỉnh và đối tượng áp dụng",
+      "merged_docx_source_refs": [
+        "block:27",
+        "block:28",
+        "block:29"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "2",
+      "scope_article_key": "139235/regulation/article/2",
+      "parser_node_id": "139235:regulation:n3",
+      "heading": "Giải thích từ ngữ",
+      "merged_docx_source_refs": [
+        "block:30",
+        "block:31",
+        "block:32",
+        "block:33",
+        "block:34",
+        "block:35",
+        "block:36",
+        "block:37",
+        "block:38",
+        "block:39",
+        "block:40",
+        "block:41"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "3",
+      "scope_article_key": "139235/regulation/article/3",
+      "parser_node_id": "139235:regulation:n10",
+      "heading": "Nguyên tắc cung cấp thông tin, phương thức cập nhật, chỉnh sửa, khai thác, sử dụng, quản lý Cơ sở dữ liệu công chứng",
+      "merged_docx_source_refs": [
+        "block:42",
+        "block:43",
+        "block:44",
+        "block:45",
+        "block:46",
+        "block:47"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "4",
+      "scope_article_key": "139235/regulation/article/4",
+      "parser_node_id": "139235:regulation:n16",
+      "heading": "Cấp, quản lý, sử dụng tài khoản",
+      "merged_docx_source_refs": [
+        "block:48",
+        "block:49",
+        "block:50",
+        "block:51",
+        "block:52",
+        "block:53",
+        "block:54",
+        "block:55",
+        "block:56"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "5",
+      "scope_article_key": "139235/regulation/article/5",
+      "parser_node_id": "139235:regulation:n24",
+      "heading": "Chi phí liên quan đến việc xây dựng, khai thác, sử dụng Cơ sở dữ liệu công chứng",
+      "merged_docx_source_refs": [
+        "block:57",
+        "block:58",
+        "block:59",
+        "block:60"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "6",
+      "scope_article_key": "139235/regulation/article/6",
+      "parser_node_id": "139235:regulation:n28",
+      "heading": "Sao lưu",
+      "merged_docx_source_refs": [
+        "block:61",
+        "block:62",
+        "block:63",
+        "block:64"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "7",
+      "scope_article_key": "139235/regulation/article/7",
+      "parser_node_id": "139235:regulation:n32",
+      "heading": "Những hành vi bị nghiêm cấm",
+      "merged_docx_source_refs": [
+        "block:65",
+        "block:66",
+        "block:67",
+        "block:68",
+        "block:69",
+        "block:70",
+        "block:71",
+        "block:72",
+        "block:73",
+        "block:74"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "8",
+      "scope_article_key": "139235/regulation/article/8",
+      "parser_node_id": "139235:regulation:n42",
+      "heading": "Cung cấp thông tin cho Cơ sở dữ liệu công chứng",
+      "merged_docx_source_refs": [
+        "block:77",
+        "block:78",
+        "block:79",
+        "block:80",
+        "block:81",
+        "block:82",
+        "block:83",
+        "block:84",
+        "block:85"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "9",
+      "scope_article_key": "139235/regulation/article/9",
+      "parser_node_id": "139235:regulation:n51",
+      "heading": "Khai thác, sử dụng và chia sẻ thông tin về hợp đồng, giao dịch trong Cơ sở dữ liệu công chứng",
+      "merged_docx_source_refs": [
+        "block:86",
+        "block:87",
+        "block:88",
+        "block:89",
+        "block:90",
+        "block:91",
+        "block:92",
+        "block:93",
+        "block:96"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "10",
+      "scope_article_key": "139235/regulation/article/10",
+      "parser_node_id": "139235:regulation:n57",
+      "heading": "Tiếp nhận, giải tỏa thông tin trong Cơ sở dữ liệu công chứng",
+      "merged_docx_source_refs": [
+        "block:97",
+        "block:98"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "11",
+      "scope_article_key": "139235/regulation/article/11",
+      "parser_node_id": "139235:regulation:n58",
+      "heading": "Cập nhật, giải tỏa thông tin ngăn chặn trong Cơ sở dữ liệu công chứng",
+      "merged_docx_source_refs": [
+        "block:99",
+        "block:100",
+        "block:101",
+        "block:102"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "12",
+      "scope_article_key": "139235/regulation/article/12",
+      "parser_node_id": "139235:regulation:n62",
+      "heading": "Chỉnh sửa các thông tin đã nhập vào Cơ sở dữ liệu công chứng",
+      "merged_docx_source_refs": [
+        "block:103",
+        "block:104",
+        "block:105",
+        "block:106",
+        "block:109"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "13",
+      "scope_article_key": "139235/regulation/article/13",
+      "parser_node_id": "139235:regulation:n66",
+      "heading": "Nhập thông tin về hợp đồng, giao dịch đã công chứng, thông tin ngăn chặn, giải tỏa ngăn chặn vào Cơ sở dữ liệu công chứng",
+      "merged_docx_source_refs": [
+        "block:110",
+        "block:111",
+        "block:112",
+        "block:113"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "14",
+      "scope_article_key": "139235/regulation/article/14",
+      "parser_node_id": "139235:regulation:n70",
+      "heading": "Tra cứu thông tin ngăn chặn, giải tỏa ngăn chặn và thông tin về hợp đồng, giao dịch đã công chứng trên Cơ sở dữ liệu công chứng",
+      "merged_docx_source_refs": [
+        "block:114",
+        "block:115",
+        "block:116",
+        "block:117",
+        "block:118",
+        "block:119",
+        "block:120",
+        "block:121"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "15",
+      "scope_article_key": "139235/regulation/article/15",
+      "parser_node_id": "139235:regulation:n78",
+      "heading": "Xử lý vi phạm",
+      "merged_docx_source_refs": [
+        "block:124",
+        "block:125",
+        "block:126"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "16",
+      "scope_article_key": "139235/regulation/article/16",
+      "parser_node_id": "139235:regulation:n81",
+      "heading": "Trách nhiệm của Sở Tư pháp",
+      "merged_docx_source_refs": [
+        "block:127",
+        "block:128",
+        "block:129"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "17",
+      "scope_article_key": "139235/regulation/article/17",
+      "parser_node_id": "139235:regulation:n84",
+      "heading": "Trách nhiệm của Hội Công chứng viên tỉnh Bình Dương",
+      "merged_docx_source_refs": [
+        "block:130",
+        "block:131",
+        "block:132"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "18",
+      "scope_article_key": "139235/regulation/article/18",
+      "parser_node_id": "139235:regulation:n87",
+      "heading": "Trách nhiệm của các tổ chức hành nghề công chứng (Trưởng tổ chức hành nghề công chứng, công chứng viên và nhân viên)",
+      "merged_docx_source_refs": [
+        "block:133",
+        "block:134",
+        "block:135",
+        "block:136",
+        "block:137",
+        "block:138",
+        "block:139",
+        "block:140",
+        "block:141",
+        "block:142",
+        "block:143",
+        "block:144",
+        "block:145",
+        "block:146",
+        "block:147",
+        "block:148"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "19",
+      "scope_article_key": "139235/regulation/article/19",
+      "parser_node_id": "139235:regulation:n103",
+      "heading": "Trách nhiệm của Sở Thông tin và Truyền thông",
+      "merged_docx_source_refs": [
+        "block:149",
+        "block:150",
+        "block:151"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "20",
+      "scope_article_key": "139235/regulation/article/20",
+      "parser_node_id": "139235:regulation:n106",
+      "heading": "Trách nhiệm của Sở Tài chính",
+      "merged_docx_source_refs": [
+        "block:152",
+        "block:153"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "21",
+      "scope_article_key": "139235/regulation/article/21",
+      "parser_node_id": "139235:regulation:n107",
+      "heading": "Trách nhiệm của Sở Tài nguyên và Môi trường",
+      "merged_docx_source_refs": [
+        "block:154",
+        "block:155",
+        "block:156",
+        "block:157"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "22",
+      "scope_article_key": "139235/regulation/article/22",
+      "parser_node_id": "139235:regulation:n111",
+      "heading": "Trách nhiệm của Cục Thi hành án dân sự tỉnh",
+      "merged_docx_source_refs": [
+        "block:158",
+        "block:159",
+        "block:160",
+        "block:161"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "23",
+      "scope_article_key": "139235/regulation/article/23",
+      "parser_node_id": "139235:regulation:n115",
+      "heading": "Trách nhiệm của Tòa án nhân dân tỉnh, Công an tỉnh",
+      "merged_docx_source_refs": [
+        "block:162",
+        "block:163"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "24",
+      "scope_article_key": "139235/regulation/article/24",
+      "parser_node_id": "139235:regulation:n116",
+      "heading": "Trách nhiệm của Ủy ban nhân dân cấp huyện",
+      "merged_docx_source_refs": [
+        "block:164",
+        "block:165",
+        "block:166",
+        "block:167"
+      ]
+    },
+    {
+      "scope": "regulation",
+      "article": "25",
+      "scope_article_key": "139235/regulation/article/25",
+      "parser_node_id": "139235:regulation:n120",
+      "heading": "Điều khoản thi hành",
+      "merged_docx_source_refs": [
+        "block:168",
+        "block:169"
+      ]
+    }
+  ]
+}

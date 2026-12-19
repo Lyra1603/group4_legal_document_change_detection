@@ -1,0 +1,114 @@
+{
+  "id": "6607",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/6607",
+  "fetched_at": "2026-12-04T07:26:44.193682+00:00",
+  "http_status": 200,
+  "sha256": "62f899baad78b16a9a1c71e62d6b90419080498ce19f782e71be8da02ea9ac9c",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "6607",
+      "docType": {
+        "id": "43323400-7d47-418e-80ef-a912a349d4e3",
+        "name": "Lệnh",
+        "code": "L-CTN",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "38-L/CTN",
+      "title": "Lệnh số 38-L/CTN Công bố Pháp lệnh bảo hộ quyền tác giả; Pháp lệnh bảo vệ công trình giao thông; Pháp lệnh khai thác và bảo vệ công trình khí tượng thuỷ văn",
+      "applicationNote": null,
+      "issueDate": "1994-12-10T00:00:00",
+      "effFrom": "1994-12-02T00:00:00",
+      "effTo": null,
+      "publicDate": null,
+      "effStatus": {
+        "id": "1419f6be-4a15-44a7-97ac-ea042770a514",
+        "name": "Còn hiệu lực",
+        "code": "CHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-01-10T03:27:24",
+      "agencyName": "Chủ tịch nước",
+      "organization": {
+        "id": "0bb113a0-2e7d-11f1-b674-dbbeeb0fa338",
+        "code": "  \t VPCTN",
+        "name": "Văn phòng Chủ tịch nước",
+        "nameEn": "Văn phòng Chủ tịch nước",
+        "shortName": "  \t VPCTN",
+        "orgType": "0"
+      },
+      "isLw": true,
+      "documentContent": {
+        "id": "6607",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<p align=\"center\"><strong>LỆNH</strong></p>\n<p align=\"center\"><strong>Công bố Pháp lệnh bảo hộ quyền tác giả; Pháp lệnh bảo vệ công trình giao thông; </strong></p>\n<p align=\"center\"><strong>Pháp lệnh khai thác và bảo vệ công trình khí tượng thuỷ văn</strong></p>\n<p align=\"center\"><strong>_________________________________</strong></p>\n<p align=\"center\">&nbsp;</p>\n<p align=\"center\"><strong>CHỦ TỊCH</strong></p>\n<p align=\"center\"><strong>NƯỚC CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong></p>\n<p><em>Căn cứ vào Điều 103 và Điều 106 của Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam năm 1992;</em></p>\n<p><em>Căn cứ vào Điều 78 của Luật Tổ chức Quốc hội;</em></p>\n<p>&nbsp;</p>\n<p align=\"center\"><strong>NAY CÔNG BỐ:</strong></p>\n<p>1. Pháp lệnh bảo hộ quyền tác giả đã được Uỷ ban thường vụ Quốc hội nước Cộng hoà xã hội chủ nghĩa Việt Nam khoá IX thông qua ngày 02 tháng 12 năm 1994.</p>\n<p>2. Pháp lệnh bảo vệ công trình giao thông đã được Uỷ ban thường vụ Quốc hội nước Cộng hoà xã hội chủ nghĩa Việt Nam khoá IX thông qua ngày 02 tháng 12 năm 1994.</p>\n<p>3.Pháp lệnh khai thác và bảo vệ công trình khí tượng thủy văn đã được Uỷ ban Thường vụ Quốc hội nước Cộng hoà xã hội chủ nghĩa Việt Nam khoá IX thông qua ngày 02 tháng 12 năm 1994./.</p>\n<p>&nbsp;</p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": null,
+      "documentContentFileDocName": "38.L.CTN.doc",
+      "documentIssues": [
+        {
+          "id": "e2092242-88d0-4b00-bf60-9a16ebc181a3",
+          "agencyId": "206bd655-1026-4f18-8204-b39980a6cd9d",
+          "agencyName": "Chủ tịch nước",
+          "agencyNameEn": "President of the Socialist Republic of Viet Nam",
+          "agencyCode": "CTN",
+          "personId": "495",
+          "personName": "Lê Đức Anh",
+          "jobTitleId": "ddf1368c-1720-4af8-a79e-d09e04ff6f55",
+          "jobTitleCode": "CTN",
+          "jobTitleName": "Chủ tịch nước",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "2323fe4a-3a5d-43fa-855a-f6ad625381b5",
+          "fileName": "6607_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "6607_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "OP_INPR",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 40,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": null,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

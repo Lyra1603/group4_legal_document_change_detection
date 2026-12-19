@@ -1,0 +1,114 @@
+{
+  "id": "34599",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/34599",
+  "fetched_at": "2026-12-04T07:26:43.099024+00:00",
+  "http_status": 200,
+  "sha256": "3078ec01a219fddecc112f6c153e0bd95edfd70e55c5170db01e9203032ac4ab",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "34599",
+      "docType": {
+        "id": "0a5362e8-cdca-436e-96cd-979598df3b16",
+        "name": "Quyết định",
+        "code": "QĐ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "750 QĐ/UB",
+      "title": "Quyết định số 750 QĐ/UB Cho phép hợp thức hóa quyền sử dụng đất và quyền sở hữu nhà cửa trong đô thị (Nội thành, thị xã, thị trấn và trục đường ven đô)",
+      "applicationNote": null,
+      "issueDate": "1992-06-20T00:00:00",
+      "effFrom": "1992-06-20T00:00:00",
+      "effTo": null,
+      "publicDate": null,
+      "effStatus": {
+        "id": "f55c1469-4341-4274-93ef-32b283db4dbd",
+        "name": "Hết hiệu lực toàn bộ",
+        "code": "HHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "System Account",
+      "updatedDate": "2026-05-08T19:36:59",
+      "agencyName": "UBND Thành phố Hải Phòng",
+      "organization": {
+        "id": "7b1df630-7b20-4643-ba72-bd236a33a5a0",
+        "code": "H31",
+        "name": "Hải Phòng",
+        "nameEn": "Hải Phòng",
+        "shortName": null,
+        "orgType": "1"
+      },
+      "isLw": false,
+      "documentContent": {
+        "id": "34599",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<p align=\"center\"><strong>QUYẾT ĐỊNH</strong></p>\n<p align=\"center\"><strong>Cho phép hợp thức hóa quyền sử dụng đất và quyền sở hữu nhà cửa trong đô thị</strong></p>\n<p align=\"center\"><strong>(Nội thành, thị xã, thị trấn và trục đường ven đô)</strong></p>\n<p align=\"center\"><strong>____________________</strong></p>\n<p align=\"center\"><strong>ỦY BAN NHÂN DÂN THÀNH PHỐ HẢI PHÒNG</strong></p>\n<p>Căn cứ Luật Đất đai, Pháp lệnh Sử phạt hành chính và pháp lệnh nhà ở;</p>\n<p>Căn cứ Luật Tổ chức Hội đồng nhân dân và UBND các cấp;</p>\n<p>Căn cứ vào yêu cầu quản lý qui hoạch xây dựng đô thị,</p>\n<p style=\"text-align:center;\"><strong>QUYẾT ĐỊNH:</strong></p>\n<p><strong>Điều 1</strong>. Ban hành kèm theo quyết định này bản Qui định về việc cho phép hợp thức hóa quyền sử dụng đất và quyền sở hữu nhà cửa trong đô thị phục vụ quản lý xây dựng theo qui hoạch ở Thành phố Hải phòng.</p>\n<p><strong>Điều 2</strong>. Giao trách nhiệm cho Sở xây dựng, Sở Tài chính và Ban Quản lý đất đai hướng dẫn thực hiện qui định này.</p>\n<p><strong>Điều 3</strong>. Các ông Chánh Văn phòng UBND Thành phố, Trưởng ban TCCT Thành phố, Trưởng ban quản lý đất đai; Giám đốc các Sở, ngành có liên quan, Chủ tịch UBND Quận, Huyện, thị xã, thị trấn, thực hiện quyết định này kể từ ngày kí.</p>\n<p>Mọi quyết định trước đây trái với quyết định này đều bãi bỏ ./.</p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": "VanBanGoc_750.QĐ.UB.pdf",
+      "documentContentFileDocName": "750.QĐ.UB.doc",
+      "documentIssues": [
+        {
+          "id": "7bb11a70-a193-4453-8374-bb285ff39943",
+          "agencyId": "457",
+          "agencyName": "UBND Thành phố Hải Phòng",
+          "agencyNameEn": "People's Committee of Hai Phong Province",
+          "agencyCode": "31-UBND",
+          "personId": "1280",
+          "personName": "Nguyễn Bá Dư",
+          "jobTitleId": "8a68e876-323e-4049-b068-12ba35811169",
+          "jobTitleCode": "PCT",
+          "jobTitleName": "Phó Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "7ceb71f2-8a1a-4865-935a-646f0a905f24",
+          "fileName": "34599_body_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "34599_body_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "INITIAL",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 18,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": true,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

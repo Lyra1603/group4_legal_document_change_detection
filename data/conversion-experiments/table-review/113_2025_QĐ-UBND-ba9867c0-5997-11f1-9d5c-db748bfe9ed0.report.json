@@ -1,0 +1,228 @@
+{
+  "input": "input-html/ba9867c0-5997-11f1-9d5c-db748bfe9ed0.html",
+  "output": "table-review/113_2025_QĐ-UBND-ba9867c0-5997-11f1-9d5c-db748bfe9ed0.docx",
+  "document_number": "113/2025/QĐ-UBND",
+  "document_number_evidence": [
+    {
+      "raw_value": "113/2025/QĐ-UBND",
+      "value": "113/2025/QĐ-UBND",
+      "source": "provided_metadata",
+      "status": "unchanged"
+    },
+    {
+      "raw_value": "113/2025/QĐ-UBND",
+      "value": "113/2025/QĐ-UBND",
+      "source": "document_header",
+      "status": "unchanged"
+    }
+  ],
+  "automatic_output_name": true,
+  "source_url": null,
+  "input_sha256": "b0026e5b6e295653eb116e6582c44b1692a1040cb38df64b0912e41f34c32afe",
+  "output_sha256": "3d66678be1849cfe0023aeec2942c8b4f17c3a04edd7264c7437e19f57799f79",
+  "encoding": "utf-8",
+  "status": "needs_review",
+  "whitespace_policy": "Collapse HTML source indentation outside pre/pre-wrap; preserve explicit br; trim paragraph edge spaces.",
+  "integrity_non_whitespace_exact_match": true,
+  "non_whitespace_length_before": 93072,
+  "non_whitespace_length_after": 93072,
+  "paragraph_count": 13983,
+  "table_count": 45,
+  "merged_cell_count": 933,
+  "linearized_table_count": 1,
+  "table_overlap_policy": "linearize",
+  "table_layout_verified": false,
+  "generated_list_labels": [],
+  "links": [
+    {
+      "text": "79/2015/QH13",
+      "href": "/van-ban/chi-tiet/70803"
+    },
+    {
+      "text": "21/2017/QH14",
+      "href": "/van-ban/chi-tiet/131014"
+    },
+    {
+      "text": "16/2017/QH14",
+      "href": "/van-ban/chi-tiet/126306"
+    },
+    {
+      "text": "16/2023/QH15",
+      "href": "/van-ban/chi-tiet/167565"
+    },
+    {
+      "text": "31/2024/QH15",
+      "href": "/van-ban/chi-tiet/177815"
+    },
+    {
+      "text": "18/2017/QH14",
+      "href": "/van-ban/chi-tiet/126307"
+    },
+    {
+      "text": "31/2024/QH15",
+      "href": "/van-ban/chi-tiet/177815"
+    },
+    {
+      "text": "43/2024/QH15",
+      "href": "/van-ban/chi-tiet/170509"
+    },
+    {
+      "text": "31/2018/QH14",
+      "href": "/van-ban/chi-tiet/137312"
+    },
+    {
+      "text": "32/2018/QH14",
+      "href": "/van-ban/chi-tiet/137311"
+    },
+    {
+      "text": "31/2024/QH15",
+      "href": "/van-ban/chi-tiet/177815"
+    },
+    {
+      "text": "43/2024/QH15",
+      "href": "/van-ban/chi-tiet/170509"
+    },
+    {
+      "text": "47/2024/QH15",
+      "href": "/van-ban/chi-tiet/172548"
+    },
+    {
+      "text": "58/2024/QH15",
+      "href": "/van-ban/chi-tiet/174098"
+    },
+    {
+      "text": "84/2025/QH15",
+      "href": "/van-ban/chi-tiet/178964"
+    },
+    {
+      "text": "93/2025/QH15",
+      "href": "/van-ban/chi-tiet/179265"
+    },
+    {
+      "text": "88/2024/NĐ-CP",
+      "href": "/van-ban/chi-tiet/168582"
+    },
+    {
+      "text": "",
+      "href": "/van-ban/chi-tiet/c94713d0-3196-11f1-8091-f1524216a4d2"
+    },
+    {
+      "text": "",
+      "href": "/van-ban/chi-tiet/3f8963d0-3df0-11f1-8651-add1b46f237e"
+    },
+    {
+      "text": "226/2025/NĐ-CP",
+      "href": "/van-ban/chi-tiet/181906"
+    },
+    {
+      "text": "151/2025/NĐ-CP",
+      "href": "/van-ban/chi-tiet/178259"
+    },
+    {
+      "text": "",
+      "href": "/van-ban/chi-tiet/c94713d0-3196-11f1-8091-f1524216a4d2"
+    },
+    {
+      "text": "",
+      "href": "/van-ban/chi-tiet/3f8963d0-3df0-11f1-8651-add1b46f237e"
+    },
+    {
+      "text": "226/2025/NĐ-CP",
+      "href": "/van-ban/chi-tiet/181906"
+    },
+    {
+      "text": "31/2024/QH15",
+      "href": "/van-ban/chi-tiet/177815"
+    },
+    {
+      "text": "43/2024/QH15",
+      "href": "/van-ban/chi-tiet/170509"
+    },
+    {
+      "text": "47/2024/QH15",
+      "href": "/van-ban/chi-tiet/172548"
+    },
+    {
+      "text": "58/2024/QH15",
+      "href": "/van-ban/chi-tiet/174098"
+    },
+    {
+      "text": "84/2025/QH15",
+      "href": "/van-ban/chi-tiet/178964"
+    },
+    {
+      "text": "93/2025/QH15",
+      "href": "/van-ban/chi-tiet/179265"
+    },
+    {
+      "text": "31/2024/QH15",
+      "href": "/van-ban/chi-tiet/177815"
+    },
+    {
+      "text": "31/2024/QH15",
+      "href": "/van-ban/chi-tiet/177815"
+    },
+    {
+      "text": "43/2024/QH15",
+      "href": "/van-ban/chi-tiet/170509"
+    },
+    {
+      "text": "47/2024/QH15",
+      "href": "/van-ban/chi-tiet/172548"
+    },
+    {
+      "text": "58/2024/QH15",
+      "href": "/van-ban/chi-tiet/174098"
+    },
+    {
+      "text": "84/2025/QH15",
+      "href": "/van-ban/chi-tiet/178964"
+    },
+    {
+      "text": "93/2025/QH15",
+      "href": "/van-ban/chi-tiet/179265"
+    },
+    {
+      "text": "31/2024/QH15",
+      "href": "/van-ban/chi-tiet/177815"
+    },
+    {
+      "text": "31/2024/QH15",
+      "href": "/van-ban/chi-tiet/177815"
+    },
+    {
+      "text": "26/2019/NĐ-CP",
+      "href": "/van-ban/chi-tiet/134538"
+    },
+    {
+      "text": "13/2020/NĐ-CP",
+      "href": "/van-ban/chi-tiet/140558"
+    },
+    {
+      "text": "46/2022/NĐ-CP",
+      "href": "/van-ban/chi-tiet/154637"
+    }
+  ],
+  "warnings": [
+    {
+      "code": "LINK_TARGETS_IN_REPORT",
+      "message": "Giữ chữ của liên kết trong DOCX; đích liên kết được ghi riêng ở report, không tạo liên kết bấm được."
+    },
+    {
+      "code": "TABLE_OVERLAP_LINEARIZED",
+      "message": "Bảng HTML chồng ô: chỉ giữ chữ theo thứ tự hàng/ô nguồn, không suy đoán quan hệ cột hoặc ô gộp; phải duyệt bố cục trước khi phân tích."
+    },
+    {
+      "code": "CSS_NOT_RENDERED",
+      "message": "Không thực thi CSS ngoài/class hoặc ẩn/hiện theo trình duyệt; giữ chữ trong body, cần kiểm tra bố cục/khối ẩn."
+    }
+  ],
+  "requires_visual_review": true,
+  "limitations": [
+    "Không chứng nhận toàn văn nguồn đủ/chính xác hoặc đúng phiên bản pháp lý.",
+    "Không khôi phục bố cục bản in; không tải ảnh/CSS, không OCR.",
+    "Nhãn danh sách HTML được tạo thành chữ và ghi riêng; cần duyệt trước khi dùng làm nhãn pháp lý.",
+    "So sánh bỏ qua khoảng trắng; không chứng minh ngắt đoạn hoặc khoảng cách từ đúng."
+  ],
+  "intermediate_files_retained": false
+}

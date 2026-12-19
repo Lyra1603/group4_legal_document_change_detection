@@ -1,0 +1,60 @@
+{
+  "base_commit": "7a85e0b5e2c4652bc3da0bb593854268179e43f9",
+  "generated_at": "2026-12-04T07:26:50.843141+00:00",
+  "source_csv_hashes": {
+    "metadata.csv": "fe15ceb8f6838cc7b672a674fe8d46902a7d5d8d75889c6eec4124f934c5a3d2",
+    "ung_vien_dan_su.csv": "82d7c7b138fef3181921007a9ada6d767a2165e6e2efe6092a0f6dd308ce541d",
+    "docx_failures.csv": "f2c53a611c6d20569786411f52a45db9e7bb4c06466471c0ab83d541dc5c7905"
+  },
+  "failure_groups": {
+    "EXISTING_FILE_PROVENANCE": 5,
+    "SOURCE_HTML_UNUSABLE": 313,
+    "NUMBER_CONFLICT": 45,
+    "SNAPSHOT_CONTENT_NOT_FOUND": 22,
+    "LIST_LABEL_INTEGRITY": 12,
+    "TABLE_OVERLAP": 6,
+    "NUMBER_UNSUPPORTED": 9,
+    "SOURCE_REPLACEMENT_CHARACTER": 3,
+    "TEXT_INTEGRITY": 1
+  },
+  "short_findings": {
+    "SHORT_PROMULGATION_ORDER": 13,
+    "SHORT_RATIFICATION_ACT": 5,
+    "ATTACHMENT_NOT_SHOWN_IN_SHORT_TEXT": 10,
+    "SHORT_SUBSTANTIVE_ACT": 9
+  },
+  "official_snapshots": 43,
+  "downloaded_originals": 5,
+  "replacement_download_records": 6,
+  "corpus_registry_rows": 4093,
+  "corpus_modified": false,
+  "source_recheck": {
+    "SOURCE_READABLE": 81,
+    "SOURCE_EMPTY_OR_FRAME_ONLY": 309,
+    "NOT_IN_PINNED_CONTENT": 22,
+    "SOURCE_INVISIBLE_TEXT_ONLY": 1,
+    "SOURCE_IMAGE_WITHOUT_READABLE_TEXT": 3
+  },
+  "official_successful_responses": 42,
+  "official_failed_ids": [
+    "2305"
+  ],
+  "downloaded_original_pages": {
+    "104207": 9,
+    "116999": 3,
+    "133814": 8,
+    "152392": 7,
+    "92770": 11
+  },
+  "replacement_scan_only": 3,
+  "replacement_damaged_text": 1,
+  "replacement_readable_text": 1,
+  "validation": {
+    "input_csv_hashes_unchanged": true,
+    "failure_ids_unique_and_counted": 416,
+    "short_ids_unique_and_counted": 37,
+    "registry_ids_unique_and_counted": 4093,
+    "official_response_id_checks": 42,
+    "runtime_ingest_modified": false
+  }
+}

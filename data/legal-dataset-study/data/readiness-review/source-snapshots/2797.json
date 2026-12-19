@@ -1,0 +1,106 @@
+{
+  "id": "2797",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/2797",
+  "fetched_at": "2026-12-04T07:26:43.785831+00:00",
+  "http_status": 200,
+  "sha256": "c882822754cf95033a628cffd5214c854fa250ce3fea941f585d83766c49554d",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "2797",
+      "docType": {
+        "id": "044d941c-40de-45b9-ae84-51f5a730bfe0",
+        "name": "Nghị quyết",
+        "code": "NQ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "784/NQ-HĐNN7",
+      "title": "Nghị quyết số 784/NQ-HĐNN7 Phê chuẩn Hiệp định tương trợ tư pháp về các vấn đề dân sự, gia đình và hình sự giữa Việt Nam và Bun-ga-ri",
+      "applicationNote": null,
+      "issueDate": "1987-02-16T00:00:00",
+      "effFrom": "1987-03-03T00:00:00",
+      "effTo": null,
+      "publicDate": null,
+      "effStatus": {
+        "id": "1419f6be-4a15-44a7-97ac-ea042770a514",
+        "name": "Còn hiệu lực",
+        "code": "CHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-03-31T16:20:28",
+      "agencyName": "Hội đồng Nhà nước",
+      "organization": {
+        "id": "48d06220-2e7a-11f1-8a78-2f6cb1ad99f5",
+        "code": "TW",
+        "name": "Tài khoản trung ương",
+        "nameEn": "TW",
+        "shortName": "Trung ương",
+        "orgType": "0"
+      },
+      "isLw": false,
+      "documentContent": {
+        "id": "2797",
+        "title": null,
+        "content": "<body>\n <table class=\"MsoNormalTable\" border=\"0\" cellspacing=\"6\" style=\"width: 102.337%;\">\n  <tbody>\n   <tr>\n    <td width=\"35.1200%\" valign=\"top\" style=\"width: 34.0138%;\">\n     <p class=\"MsoNormal\" align=\"center\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px; color: #000000;\"><b>HỘI ĐỒNG NHÀ NƯỚC</b></span></p></td>\n    <td width=\"62.4200%\" valign=\"top\" style=\"width: 65.9862%;\">\n     <p class=\"MsoNormal\" align=\"center\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px; color: #000000;\"><b>CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM</b><b><br></b><b>Độc lập - Tự do - Hạnh phúc</b></span></p></td>\n   </tr>\n   <tr>\n    <td width=\"35.1200%\" valign=\"top\" style=\"width: 34.0138%;\">\n     <p class=\"MsoNormal\" align=\"center\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px; color: #000000;\">Số: 784/NQ-HĐNN7</span></p></td>\n    <td width=\"62.4200%\" valign=\"top\" style=\"width: 65.9862%;\">\n     <p class=\"MsoNormal\" align=\"right\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px; color: #000000;\"><i>Hà Nội, ngày 16 tháng 2 năm 1987</i></span></p></td>\n   </tr>\n  </tbody>\n </table>\n <p align=\"CENTER\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px; color: #000000;\"><b>QUYẾT ĐỊNH</b></span></p>\n <p align=\"CENTER\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px; color: #000000;\"><strong>Phê chuẩn Hiệp định tương trợ tư pháp về các vấn đề dân sự,&nbsp;</strong><strong>gia đình và hình sự giữa Việt Nam và Bun-ga-ri</strong>&nbsp;</span></p>\n <p align=\"CENTER\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong><span style=\"color: #000000;\">HỘI ĐỒNG NHÀ NƯỚC NƯỚC CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM </span></strong></span></p>\n <p align=\"JUSTIFY\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px; color: #000000;\"><i>Căn cứ vào Điều 100 của Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam ;</i></span></p>\n <p align=\"JUSTIFY\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px; color: #000000;\"><i>Theo đề nghị của Hội đồng bộ trưởng ; </i></span></p>\n <p align=\"CENTER\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px; color: #000000;\"><b>QUYẾT ĐỊNH : </b></span></p>\n <p><span style=\"font-family: 'times new roman', times, serif; font-size: 14px; color: #000000;\">Phê chuẩn Hiệp định tương trợ tư pháp về các vấn đề dân sự, gia đình và hình sự giữa nước Cộng hoà xã hội chủ nghĩa Việt Nam và nước Cộng hoà nhân dân Bun-ga-ri, ký tại Xô-phi-a ngày 3 tháng 10 năm 1986.</span></p>\n <table border=\"0\" cellpadding=\"0\" cellspacing=\"0\">\n  <tbody>\n   <tr>\n    <td style=\"width: 310px;\">\n     <p><span style=\"font-family: 'times new roman', times, serif; font-size: 14px; color: #000000;\">&nbsp;</span></p></td>\n    <td style=\"width: 310px;\">\n     <p align=\"center\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px; color: #000000;\"><strong>Trường Chinh</strong></span></p>\n     <p align=\"center\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px; color: #000000;\">(Đã ký)</span></p></td>\n   </tr>\n  </tbody>\n </table>\n</body>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": null,
+      "documentContentFileDocName": "784.NQ.HDNN7.doc",
+      "documentIssues": [
+        {
+          "id": "946a6c3a-a5ed-41ef-bbd7-11f8504c0551",
+          "agencyId": "451",
+          "agencyName": "Hội đồng Nhà nước",
+          "agencyNameEn": "Hoi dong Nha nuoc",
+          "agencyCode": "HĐNN",
+          "personId": "496",
+          "personName": "Trường Chinh",
+          "jobTitleId": "09193239-ffec-4dcf-bb42-38d9585d0b33",
+          "jobTitleCode": "CTich",
+          "jobTitleName": "Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "RV_DONE",
+      "reviewed": true,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 20,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": null,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

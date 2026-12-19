@@ -1,0 +1,114 @@
+{
+  "id": "17929",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/17929",
+  "fetched_at": "2026-12-04T07:26:44.720828+00:00",
+  "http_status": 200,
+  "sha256": "2a565c916a81fde5568bc1eae387ad53f4afb8352a52535a0058ac4cf805a59a",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "17929",
+      "docType": {
+        "id": "0a5362e8-cdca-436e-96cd-979598df3b16",
+        "name": "Quyết định",
+        "code": "QĐ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "182/2005/QĐ-TTg",
+      "title": "Quyết định số 182/2005/QĐ-TTg Về việc phê duyệt Hiệp định hợp tác về nuôi con nuôi giữa Cộng hoà xã hội chủ nghĩa Việt Nam và Hợp chủng quốc Hoa Kỳ",
+      "applicationNote": null,
+      "issueDate": "2005-07-19T00:00:00",
+      "effFrom": "2005-08-10T00:00:00",
+      "effTo": null,
+      "publicDate": null,
+      "effStatus": {
+        "id": "1419f6be-4a15-44a7-97ac-ea042770a514",
+        "name": "Còn hiệu lực",
+        "code": "CHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-04-02T22:12:12",
+      "agencyName": "Thủ tướng Chính phủ",
+      "organization": {
+        "id": "506a0f37-34ee-454c-b40f-1313f572f54f",
+        "code": "BTP",
+        "name": "Bộ Tư pháp",
+        "nameEn": "Bộ Tư pháp",
+        "shortName": "BTP",
+        "orgType": "0"
+      },
+      "isLw": true,
+      "documentContent": {
+        "id": "17929",
+        "title": null,
+        "content": "<html>\n <head></head>\n <body>\n  <div style=\"width: 100%; font-family: 'Times New Roman', serif; font-size: 14px; color: #000;\">\n   <div style=\"width: 100%; display: table; table-layout: fixed;\">\n    <div style=\"display: table-cell; width: 50%; text-align: center; vertical-align: top; font-weight: bold; text-transform: uppercase; line-height: 1.8;\">\n     <div>\n      <span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\">THỦ TƯỚNG CHÍNH PHỦ</span>\n     </div>\n     <div style=\"width: 150px; margin: 4px auto 0; border-bottom: 1px solid #000;\"></div>\n    </div>\n    <div style=\"display: table-cell; width: 50%; text-align: center; vertical-align: top; font-weight: bold; line-height: 1.8;\">\n     <div>\n      <span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</span>\n     </div>\n     <div>\n      <span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\">Độc lập – Tự do – Hạnh phúc</span>\n     </div>\n     <div style=\"width: 120px; margin: 4px auto 0; border-bottom: 1px solid #000;\"></div>\n    </div>\n   </div>\n   <div style=\"width: 100%; display: table; table-layout: fixed; margin-top: 16px; line-height: 1.2; margin-bottom: 16px;\">\n    <div style=\"display: table-cell; width: 50%; text-align: center; vertical-align: top;\">\n     <span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\">Số: 182/2005/QĐ-TTg</span>\n    </div>\n    <div style=\"display: table-cell; width: 50%; text-align: center; vertical-align: top; font-style: italic;\">\n     <span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\">Hà Nội, ngày 19 tháng 7 năm 2005</span>\n    </div>\n   </div>\n  </div>\n  <p align=\"center\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong>QUYẾT ĐỊNH CỦA THỦ TƯỚNG CHÍNH PHỦ</strong></span></p>\n  <p align=\"center\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><em><strong>Về việc phê duyệt Hiệp định hợp tác về nuôi con nuôi</strong></em></span></p>\n  <p align=\"center\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><em><strong>giữa Cộng hoà xã hội chủ nghĩa Việt Nam và Hợp chủng quốc Hoa Kỳ</strong></em></span></p>\n  <p align=\"center\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong>THỦ TƯỚNG CHÍNH PHỦ</strong></span></p>\n  <p><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><em>Căn cứ Luật Tổ chức Chính phủ ngày 25 tháng 12 năm 2001;</em></span></p>\n  <p><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><em>Căn cứ Pháp lệnh về ký kết và thực hiện điều ước quốc tế của Cộng hoà xã hội chủ nghĩa Việt Nam ban hành ngày 20 tháng 8 năm 1998;</em></span></p>\n  <p><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><em>Theo đề nghị của Bộ trưởng Bộ Tư pháp,</em></span></p>\n  <p align=\"center\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong>QUYẾT ĐỊNH:</strong></span></p>\n  <p id=\"2a1a5a4a-eb70-11f0-ae98-798e25d11a16\" class=\"prov-article\" style=\"font-family: 'Times New Roman' , Times, serif;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong>Điều 1. </strong>Phê duyệt Hiệp định hợp tác về nuôi con nuôi giữa Cộng hoà Xã hội chủ nghĩa Việt Nam và Hợp chủng quốc Hoa Kỳ ký ngày 21 tháng 6 năm 2005, tại Washington D.C. (Hoa Kỳ).</span></p>\n  <p id=\"2a1a5a54-eb70-11f0-a27f-e5d737494c37\" class=\"prov-article\" style=\"font-family: 'Times New Roman' , Times, serif;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong>Điều 2. </strong>Quyết định này có hiệu lực thi hành sau 15 ngày, kể từ ngày đăng Công báo.</span></p>\n  <p id=\"2a1a5a5e-eb70-11f0-979c-2f12e59752cc\" class=\"prov-article\" style=\"font-family: 'Times New Roman' , Times, serif;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong>Điều 3. </strong>Bộ Ngoại giao làm các thủ tục đối ngoại để Hiệp định có hiệu lực./.</span></p>\n  <div align=\"center\" style=\"text-align: justify;\">\n   <table class=\"MsoTableGrid\" border=\"0\" cellspacing=\"0\" cellpadding=\"0\" style=\"border-collapse: collapse; border: none; text-align: justify; width: 98.753%;\">\n    <tbody>\n     <tr style=\"mso-yfti-irow: 0; mso-yfti-firstrow: yes;\">\n      <td width=\"312\" valign=\"top\" style=\"width: 73.1756%; padding: 0in 5.4pt;\">\n       <p class=\"MsoNormal\" style=\"margin-bottom: 0in; line-height: normal;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b>&nbsp;</b></span></p></td>\n      <td width=\"312\" valign=\"top\" style=\"width: 26.8244%; padding: 0in 5.4pt;\">\n       <p class=\"MsoNormal\" align=\"center\" style=\"margin-bottom: 0in; text-align: center; line-height: normal;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b>PHÓ THỦ TƯỚNG CHÍNH PHỦ</b></span></p></td>\n     </tr>\n     <tr style=\"mso-yfti-irow: 1;\">\n      <td width=\"312\" valign=\"top\" style=\"width: 73.1756%; padding: 0in 5.4pt;\">\n       <p class=\"MsoNormal\" style=\"margin-bottom: 0in; line-height: normal;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b>&nbsp;</b></span></p></td>\n      <td width=\"312\" valign=\"top\" style=\"width: 26.8244%; padding: 0in 5.4pt;\">\n       <p class=\"MsoNormal\" align=\"center\" style=\"margin-bottom: 0in; text-align: center; line-height: normal;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b><i>(Đã ký)</i></b></span></p></td>\n     </tr>\n     <tr style=\"mso-yfti-irow: 2; mso-yfti-lastrow: yes;\">\n      <td width=\"312\" valign=\"top\" style=\"width: 73.1756%; padding: 0in 5.4pt;\">\n       <p class=\"MsoNormal\" style=\"margin-bottom: 0in; line-height: normal;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b>&nbsp;</b></span></p></td>\n      <td width=\"312\" valign=\"top\" style=\"width: 26.8244%; padding: 0in 5.4pt;\">\n       <p class=\"MsoNormal\" align=\"center\" style=\"margin-bottom: 0in; text-align: center; line-height: normal;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b>Phạm Gia Khiêm</b><b></b></span></p></td>\n     </tr>\n    </tbody>\n   </table>\n  </div>\n  <p style=\"font-family: 'Times New Roman' , Times, serif;\"></p>\n </body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": null,
+      "documentContentFileDocName": null,
+      "documentIssues": [
+        {
+          "id": "0af2c10e-d6ff-429d-ad39-7707bfbe450c",
+          "agencyId": "57",
+          "agencyName": "Thủ tướng Chính phủ",
+          "agencyNameEn": "Prime Minister",
+          "agencyCode": "TTg",
+          "personId": "195",
+          "personName": "Phạm Gia Khiêm",
+          "jobTitleId": null,
+          "jobTitleCode": "PTT",
+          "jobTitleName": "Phó Thủ tướng",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "885a3226-5933-4636-84a5-9463fd8e24d0",
+          "fileName": "17929_body_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "17929_body_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "RV_DONE",
+      "reviewed": true,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 45,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": null,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

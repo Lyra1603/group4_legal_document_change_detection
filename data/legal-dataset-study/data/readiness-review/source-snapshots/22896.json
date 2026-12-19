@@ -1,0 +1,122 @@
+{
+  "id": "22896",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/22896",
+  "fetched_at": "2026-12-04T07:26:46.055025+00:00",
+  "http_status": 200,
+  "sha256": "b6c974279c67eddf33ca18896f7816d6de6d7894ab1732d5d94be9ba7029f5e7",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "22896",
+      "docType": {
+        "id": "43323400-7d47-418e-80ef-a912a349d4e3",
+        "name": "Lệnh",
+        "code": "L-CTN",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "06/2001/L-CTN",
+      "title": "Lệnh số 06/2001/L-CTN Về việc công bố Luật sửa đổi, bổ sung một số điều của Luật Đất đai",
+      "applicationNote": null,
+      "issueDate": "2001-07-12T00:00:00",
+      "effFrom": "2001-07-12T00:00:00",
+      "effTo": null,
+      "publicDate": null,
+      "effStatus": {
+        "id": "1419f6be-4a15-44a7-97ac-ea042770a514",
+        "name": "Còn hiệu lực",
+        "code": "CHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-04-03T23:42:45",
+      "agencyName": "Chủ tịch nước",
+      "organization": {
+        "id": "0bb113a0-2e7d-11f1-b674-dbbeeb0fa338",
+        "code": "  \t VPCTN",
+        "name": "Văn phòng Chủ tịch nước",
+        "nameEn": "Văn phòng Chủ tịch nước",
+        "shortName": "  \t VPCTN",
+        "orgType": "0"
+      },
+      "isLw": true,
+      "documentContent": {
+        "id": "22896",
+        "title": null,
+        "content": "<body>\n <table class=\"MsoNormalTable\" border=\"1\" cellspacing=\"0\" cellpadding=\"0\" width=\"612\" style=\"width: 1887px; border-collapse: collapse; border: none;\">\n  <tbody>\n   <tr style=\"mso-yfti-irow: 0; mso-yfti-firstrow: yes;\">\n    <td width=\"225\" valign=\"top\" style=\"width: 852.297px; border: none; padding: 0cm 5.4pt;\">\n     <p class=\"MsoNormal\" align=\"center\" style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b><span style=\"letter-spacing: 0.1pt;\">CHỦ </span></b><b><span style=\"letter-spacing: -0.1pt;\">TỊ</span></b><b>CH<span style=\"letter-spacing: .15pt;\"> </span>N<span style=\"letter-spacing: .05pt;\">Ư</span>Ớ<span style=\"letter-spacing: .05pt;\">C</span></b><br><b>*****</b></span></p></td>\n    <td width=\"387\" valign=\"top\" style=\"width: 1005.95px; border: none; padding: 0cm 5.4pt;\">\n     <p class=\"MsoNormal\" align=\"center\" style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b><span style=\"letter-spacing: 0.1pt;\">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br>\n          Độc lập – Tự do – Hạnh phúc<br></span></b><b>*******</b></span></p></td>\n   </tr>\n   <tr style=\"mso-yfti-irow: 1; mso-yfti-lastrow: yes;\">\n    <td width=\"225\" valign=\"top\" style=\"width: 852.297px; border: none; padding: 0cm 5.4pt;\">\n     <p class=\"MsoNormal\" align=\"center\" style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><span style=\"letter-spacing: -0.1pt;\">S</span>ố:<span style=\"letter-spacing: .1pt;\"> </span>06/2001/<span style=\"letter-spacing: .15pt;\"> </span><span style=\"letter-spacing: -.1pt;\">L</span><span style=\"letter-spacing: .1pt;\">-</span>C<span style=\"letter-spacing: -.1pt;\">T</span>N</span></p></td>\n    <td width=\"387\" valign=\"top\" style=\"width: 1005.95px; border: none; padding: 0cm 5.4pt;\">\n     <p class=\"MsoNormal\" align=\"center\" style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><i><span style=\"letter-spacing: 0.05pt;\">Hà Nội, n</span></i><i>gày<span style=\"letter-spacing: .1pt;\"> </span>12<span style=\"letter-spacing: .1pt;\"> tháng 0</span>7<span style=\"letter-spacing: .1pt;\"> năm </span>2001</i></span></p></td>\n   </tr>\n  </tbody>\n </table>\n <p class=\"MsoNormal\" style=\"margin-bottom: 6.0pt;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><span style=\"letter-spacing: 0.1pt;\">&nbsp;</span></span></p>\n <p class=\"MsoNormal\" align=\"center\" style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b><span style=\"letter-spacing: -0.1pt;\">LỆ</span></b><b>NH</b></span></p>\n <p class=\"MsoNormal\" align=\"center\" style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b style=\"mso-bidi-font-weight: normal;\">Về việc công bố luật</b></span></p>\n <p class=\"MsoNormal\" align=\"center\" style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><span style=\"mso-ignore: vglayout;\"></span></span></p>\n <p class=\"MsoNormal\" align=\"center\" style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b>CHỦ<span style=\"letter-spacing: .1pt;\"> </span><span style=\"letter-spacing: -.1pt;\">TỊ</span>CH N<span style=\"letter-spacing: .05pt;\">Ư</span>ỚC<span style=\"letter-spacing: .1pt;\"> </span>CỘNG<span style=\"letter-spacing: .15pt;\"> </span>HÒA<span style=\"letter-spacing: .1pt;\"> </span>XÃ<span style=\"letter-spacing: .1pt;\"> </span>HỘI CHỦ<span style=\"letter-spacing: .1pt;\"> </span>NGH<span style=\"letter-spacing: -.1pt;\">Ĩ</span>A V<span style=\"letter-spacing: -.1pt;\">IỆ</span>T<span style=\"letter-spacing: .05pt;\"> </span>NAM</b></span></p>\n <p class=\"MsoNormal\" style=\"text-align: justify; text-indent: 1.0cm; line-height: 16.0pt; mso-line-height-rule: exactly; margin: 6.0pt 0cm 6.0pt 0cm;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><i>Căn <span style=\"letter-spacing: -1.45pt;\">&nbsp;</span><span style=\"letter-spacing: -.05pt;\">c</span>ứ<span style=\"letter-spacing: 1.5pt;\"> </span><span style=\"letter-spacing: .2pt;\">v</span>ào <span style=\"letter-spacing: -1.45pt;\">&nbsp;</span>Đi<span style=\"letter-spacing: -.05pt;\">ề</span>u <span style=\"letter-spacing: -1.45pt;\">&nbsp;</span>103 <span style=\"letter-spacing: -1.45pt;\">&nbsp;</span><span style=\"letter-spacing: -.05pt;\">v</span>à <span style=\"letter-spacing: -1.45pt;\">&nbsp;</span>Đi<span style=\"letter-spacing: -.05pt;\">ề</span>u <span style=\"letter-spacing: -1.45pt;\">&nbsp;</span>106 <span style=\"letter-spacing: -1.45pt;\">&nbsp;</span><span style=\"letter-spacing: -.05pt;\">c</span>ủa <span style=\"letter-spacing: -1.45pt;\">&nbsp;</span>Hi<span style=\"letter-spacing: -.05pt;\">ế</span>n <span style=\"letter-spacing: -1.45pt;\">&nbsp;</span>pháp <span style=\"letter-spacing: -1.45pt;\">&nbsp;</span>n<span style=\"letter-spacing: -.05pt;\">ư</span><span style=\"letter-spacing: .05pt;\">ớ</span>c <span style=\"letter-spacing: -1.5pt;\">&nbsp;</span><span style=\"letter-spacing: -.05pt;\">C</span>ộng <span style=\"letter-spacing: -1.45pt;\">&nbsp;</span>hòa <span style=\"letter-spacing: -1.45pt;\">&nbsp;</span><span style=\"letter-spacing: -.05pt;\">x</span>ã <span style=\"letter-spacing: -1.45pt;\">&nbsp;</span>hội <span style=\"letter-spacing: -1.4pt;\">&nbsp;</span><span style=\"letter-spacing: -.05pt;\">c</span>hủ <span style=\"letter-spacing: -1.45pt;\">&nbsp;</span>nghĩa <span style=\"letter-spacing: -1.45pt;\">&nbsp;</span><span style=\"letter-spacing: -.15pt;\">V</span>i<span style=\"letter-spacing: -.05pt;\">ệ</span><span style=\"letter-spacing: -.15pt;\">t</span><span style=\"letter-spacing: -.1pt;\"> N</span>am;</i></span></p>\n <p class=\"MsoNormal\" style=\"text-align: justify; text-indent: 1.0cm; line-height: 16.0pt; mso-line-height-rule: exactly; margin: 6.0pt 0cm 6.0pt 0cm;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><i>Căn<span style=\"letter-spacing: .1pt;\"> </span><span style=\"letter-spacing: -.05pt;\">c</span>ứ<span style=\"letter-spacing: .05pt;\"> </span><span style=\"letter-spacing: -.05pt;\">v</span>ào<span style=\"letter-spacing: .1pt;\"> </span>Đi<span style=\"letter-spacing: -.05pt;\">ề</span>u<span style=\"letter-spacing: .1pt;\"> </span>78<span style=\"letter-spacing: .1pt;\"> </span><span style=\"letter-spacing: -.05pt;\">c</span>ủa<span style=\"letter-spacing: .1pt;\"> </span><span style=\"letter-spacing: .05pt;\">L</span>uật<span style=\"letter-spacing: .15pt;\"> </span><span style=\"letter-spacing: .05pt;\">T</span>ổ<span style=\"letter-spacing: .1pt;\"> </span><span style=\"letter-spacing: -.05pt;\">c</span>h<span style=\"letter-spacing: -.05pt;\">ứ</span>c<span style=\"letter-spacing: .05pt;\"> </span>Quốc<span style=\"letter-spacing: .05pt;\"> </span>hội<span style=\"letter-spacing: .1pt;\">;</span></i></span></p>\n <p class=\"MsoNormal\" style=\"text-align: justify; text-indent: 1.0cm; line-height: 16.0pt; mso-line-height-rule: exactly; margin: 6.0pt 0cm 6.0pt 0cm;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><i>Căn<span style=\"letter-spacing: .1pt;\"> </span><span style=\"letter-spacing: -.05pt;\">c</span>ứ<span style=\"letter-spacing: .05pt;\"> </span><span style=\"letter-spacing: -.05pt;\">v</span>ào<span style=\"letter-spacing: .1pt;\"> </span>Đi<span style=\"letter-spacing: -.05pt;\">ề</span>u<span style=\"letter-spacing: .1pt;\"> </span>50<span style=\"letter-spacing: .1pt;\"> </span><span style=\"letter-spacing: -.05pt;\">c</span>ủa<span style=\"letter-spacing: .1pt;\"> </span><span style=\"letter-spacing: .05pt;\">L</span>uật<span style=\"letter-spacing: .15pt;\"> </span><span style=\"letter-spacing: .1pt;\">B</span>an<span style=\"letter-spacing: .1pt;\"> </span>hành<span style=\"letter-spacing: .1pt;\"> </span><span style=\"letter-spacing: -.05pt;\">c</span>ác<span style=\"letter-spacing: .05pt;\"> </span><span style=\"letter-spacing: -.05pt;\">v</span>ăn<span style=\"letter-spacing: .1pt;\"> </span>bản<span style=\"letter-spacing: .1pt;\"> </span>quy<span style=\"letter-spacing: .05pt;\"> </span>phạm<span style=\"letter-spacing: .35pt;\"> </span>pháp<span style=\"letter-spacing: .1pt;\"> </span><span style=\"letter-spacing: .05pt;\">L</span>uật,</i></span></p>\n <p class=\"MsoNormal\" align=\"center\" style=\"margin-bottom: 6.0pt; text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b>NAY<span style=\"letter-spacing: .1pt;\"> </span>CÔNG<span style=\"letter-spacing: .15pt;\"> B</span>Ố<span style=\"letter-spacing: .1pt;\">:</span></b></span></p>\n <p class=\"MsoNormal\" style=\"text-align: justify; text-indent: 1.0cm; line-height: 16.0pt; mso-line-height-rule: exactly; margin: 6.0pt 0cm 6.0pt 0cm;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><span style=\"letter-spacing: -0.35pt;\">L</span>u<span style=\"letter-spacing: .2pt;\">ậ</span>t<span style=\"letter-spacing: .15pt;\"> </span><span style=\"letter-spacing: -.1pt;\">s</span><span style=\"letter-spacing: .2pt;\">ử</span>a<span style=\"letter-spacing: .05pt;\"> </span>đ<span style=\"letter-spacing: .25pt;\">ổ</span><span style=\"letter-spacing: -.45pt;\">i</span>, <span style=\"letter-spacing: -.25pt;\">b</span>ổ<span style=\"letter-spacing: .35pt;\"> </span><span style=\"letter-spacing: -.1pt;\">s</span>u<span style=\"letter-spacing: -.25pt;\">n</span>g<span style=\"letter-spacing: .1pt;\"> </span><span style=\"letter-spacing: -.45pt;\">m</span><span style=\"letter-spacing: .25pt;\">ộ</span>t<span style=\"letter-spacing: .4pt;\"> </span><span style=\"letter-spacing: -.1pt;\">s</span>ố<span style=\"letter-spacing: .35pt;\"> </span>Đ<span style=\"letter-spacing: -.45pt;\">i</span><span style=\"letter-spacing: -.05pt;\">ề</span>u<span style=\"letter-spacing: .1pt;\"> </span><span style=\"letter-spacing: -.05pt;\">c</span>ủa<span style=\"letter-spacing: .05pt;\"> </span><span style=\"letter-spacing: -.15pt;\">L</span>u<span style=\"letter-spacing: -.05pt;\">ậ</span>t<span style=\"letter-spacing: .4pt;\"> </span>Đ<span style=\"letter-spacing: .2pt;\">ấ</span>t<span style=\"letter-spacing: .15pt;\"> </span>đ<span style=\"letter-spacing: .2pt;\">ai</span></span></p>\n <p class=\"MsoNormal\" style=\"text-align: justify; text-indent: 1.0cm; line-height: 16.0pt; mso-line-height-rule: exactly; margin: 6.0pt 0cm 6.0pt 0cm;\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\">Đã<span style=\"letter-spacing: .8pt;\"> </span>đư<span style=\"letter-spacing: -.1pt;\">ợ</span>c<span style=\"letter-spacing: .8pt;\"> </span>Qu<span style=\"letter-spacing: .25pt;\">ố</span>c<span style=\"letter-spacing: .8pt;\"> </span><span style=\"letter-spacing: -.25pt;\">h</span><span style=\"letter-spacing: .25pt;\">ộ</span>i<span style=\"letter-spacing: .4pt;\"> </span><span style=\"letter-spacing: -.25pt;\">n</span>ư<span style=\"letter-spacing: .15pt;\">ớ</span>c<span style=\"letter-spacing: .8pt;\"> </span><span style=\"letter-spacing: -.1pt;\">C</span><span style=\"letter-spacing: .25pt;\">ộ</span><span style=\"letter-spacing: -.25pt;\">n</span>g<span style=\"letter-spacing: .85pt;\"> </span><span style=\"letter-spacing: -.25pt;\">h</span><span style=\"letter-spacing: .25pt;\">ò</span>a<span style=\"letter-spacing: .8pt;\"> </span><span style=\"letter-spacing: -.25pt;\">x</span>ã<span style=\"letter-spacing: 1.05pt;\"> </span><span style=\"letter-spacing: -.25pt;\">h</span><span style=\"letter-spacing: .25pt;\">ộ</span>i<span style=\"letter-spacing: .4pt;\"> </span><span style=\"letter-spacing: -.05pt;\">c</span><span style=\"letter-spacing: -.25pt;\">h</span>ủ<span style=\"letter-spacing: .85pt;\"> </span><span style=\"letter-spacing: -.25pt;\">n</span>g<span style=\"letter-spacing: -.25pt;\">h</span><span style=\"letter-spacing: -.45pt;\">ĩ</span>a<span style=\"letter-spacing: 1.05pt;\"> </span>V<span style=\"letter-spacing: -.45pt;\">i</span><span style=\"letter-spacing: -.05pt;\">ệ</span>t<span style=\"letter-spacing: 1.1pt;\"> </span>N<span style=\"letter-spacing: -.05pt;\">a</span>m<span style=\"letter-spacing: .6pt;\"> </span><span style=\"letter-spacing: -.25pt;\">K</span><span style=\"letter-spacing: -.5pt;\">h</span><span style=\"letter-spacing: .5pt;\">ó</span>a<span style=\"letter-spacing: .8pt;\"> </span>X,<span style=\"letter-spacing: .95pt;\"> </span>kỳ<span style=\"letter-spacing: .35pt;\"> </span><span style=\"letter-spacing: -.25pt;\">h</span><span style=\"letter-spacing: .25pt;\">ọ</span>p<span style=\"letter-spacing: .85pt;\"> </span><span style=\"letter-spacing: .25pt;\">t</span><span style=\"letter-spacing: -.25pt;\">h</span>ứ<span style=\"letter-spacing: 1.05pt;\"> </span>9<span style=\"letter-spacing: .85pt;\"> </span><span style=\"letter-spacing: .25pt;\">t</span><span style=\"letter-spacing: -.25pt;\">h</span><span style=\"letter-spacing: .25pt;\">ô</span><span style=\"letter-spacing: -.25pt;\">ng </span>qua<span style=\"letter-spacing: .05pt;\"> </span><span style=\"letter-spacing: -.25pt;\">n</span>g<span style=\"letter-spacing: -.05pt;\">à</span>y<span style=\"letter-spacing: -.35pt;\"> </span>29<span style=\"letter-spacing: .1pt;\"> </span><span style=\"letter-spacing: .25pt;\">t</span><span style=\"letter-spacing: -.25pt;\">h</span><span style=\"letter-spacing: -.05pt;\">á</span><span style=\"letter-spacing: -.25pt;\">n</span>g<span style=\"letter-spacing: .1pt;\"> </span>6<span style=\"letter-spacing: .1pt;\"> </span><span style=\"letter-spacing: -.25pt;\">n</span><span style=\"letter-spacing: -.05pt;\">ă</span>m<span style=\"letter-spacing: -.35pt;\"> </span>2001<span style=\"letter-spacing: .1pt;\">.</span>/.</span></p>\n <p class=\"MsoNormal\" style=\"margin-bottom: 6.0pt;\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\">&nbsp;</span></p>\n <table class=\"MsoNormalTable\" border=\"1\" cellspacing=\"0\" cellpadding=\"0\" style=\"width: 1859.53px; border-collapse: collapse; border: none; height: 197.982px;\">\n  <tbody>\n   <tr style=\"height: 197.982px;\">\n    <td valign=\"top\" style=\"width: 862.75px; border: none; padding: 0cm 5.4pt;\">\n     <p class=\"MsoNormal\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b><span style=\"letter-spacing: 0.1pt;\">&nbsp;</span></b></span></p></td>\n    <td valign=\"top\" style=\"width: 968.031px; border: none; padding: 0cm 5.4pt;\">\n     <p class=\"MsoNormal\" align=\"center\" style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b><span style=\"letter-spacing: 0.1pt;\">CHỦ TỊCH NƯỚC CỘNG HÒA </span></b></span></p>\n     <p class=\"MsoNormal\" align=\"center\" style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b><span style=\"letter-spacing: 0.1pt;\">XÃ HỘI CHỦ NGHĨA VIỆT NAM<br><br>\n          (Đã ký)<br><br><br>\n          Trần Đức Lương</span></b></span></p></td>\n   </tr>\n  </tbody>\n </table>\n <p style=\"font-family: 'Times New Roman', Times, serif;\"></p>\n</body>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": null,
+      "documentContentFileDocName": null,
+      "documentIssues": [
+        {
+          "id": "27d071d9-9d05-4b9c-a563-a10df7454e29",
+          "agencyId": "206bd655-1026-4f18-8204-b39980a6cd9d",
+          "agencyName": "Chủ tịch nước",
+          "agencyNameEn": "President of the Socialist Republic of Viet Nam",
+          "agencyCode": "CTN",
+          "personId": "242",
+          "personName": "Trần Đức Lương",
+          "jobTitleId": "ddf1368c-1720-4af8-a79e-d09e04ff6f55",
+          "jobTitleCode": "CTN",
+          "jobTitleName": "Chủ tịch nước",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [
+        {
+          "id": "328",
+          "name": "Đất đai",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentFields": [
+        {
+          "id": "6749",
+          "name": "Xây dựng pháp luật, pháp chế",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "8b5895cb-db71-4119-90c7-654a94f9d9be",
+          "fileName": "06.2001.L.CTN.doc",
+          "relatedType": "APPENDIX",
+          "fileTitle": "",
+          "fileOrder": 1
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "RV_DONE",
+      "reviewed": true,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 51,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": null,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

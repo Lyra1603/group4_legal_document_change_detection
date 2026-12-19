@@ -1,0 +1,114 @@
+{
+  "id": "94832",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/94832",
+  "fetched_at": "2026-12-04T07:26:43.097718+00:00",
+  "http_status": 200,
+  "sha256": "953f8d566389ca64b962a9fb7a4aa93fe291c6c44c142de2563d2d5b3265c4b9",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "94832",
+      "docType": {
+        "id": "0a5362e8-cdca-436e-96cd-979598df3b16",
+        "name": "Quyết định",
+        "code": "QĐ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "334/2004/QĐ-UB",
+      "title": "QUYẾT ĐỊNH SỐ 334/2004/QĐ-UB V/V ĐỔI TÊN PHÒNG CÔNG CHỨNG THÀNH PHỐ CẦN THƠ THÀNH PHÒNG CÔNG CHỨNG SỐ 1",
+      "applicationNote": null,
+      "issueDate": "2004-12-27T00:00:00",
+      "effFrom": "2004-12-27T00:00:00",
+      "effTo": null,
+      "publicDate": null,
+      "effStatus": {
+        "id": "f55c1469-4341-4274-93ef-32b283db4dbd",
+        "name": "Hết hiệu lực toàn bộ",
+        "code": "HHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "System Account",
+      "updatedDate": "2026-05-08T19:22:01",
+      "agencyName": "UBND Thành phố Cần Thơ",
+      "organization": {
+        "id": "2645fe48-2d1d-4959-9196-de8cb15c8560",
+        "code": "H92",
+        "name": "Cần Thơ",
+        "nameEn": "Cần Thơ",
+        "shortName": null,
+        "orgType": "1"
+      },
+      "isLw": false,
+      "documentContent": {
+        "id": "94832",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<table border=\"1\" cellpadding=\"0\" cellspacing=\"0\">\n <tbody>\n  <tr>\n   <td style=\"width:223px;\">\n    <p align=\"center\"><strong>ỦY BAN NHÂN DÂN<br>\n       THÀNH PHỐ CẦN THƠ<br>\n       --------</strong></p></td>\n   <td style=\"width:367px;\">\n    <p align=\"center\"><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM<br>\n       Độc lập - Tự do - Hạnh phúc<br>\n       ---------------</strong></p></td>\n  </tr>\n  <tr>\n   <td style=\"width:223px;\">\n    <p align=\"center\">Số: 334/2004/QĐ-UB</p></td>\n   <td style=\"width:367px;\">\n    <p align=\"right\"><em>TP.Cần Thơ, ngày 27 tháng 12 năm 2004</em></p></td>\n  </tr>\n </tbody>\n</table>\n<p style=\"margin-right:-36.0pt;\">&nbsp;</p>\n<p align=\"center\" style=\"margin-right:-1.15pt;\"><strong>QUYẾT ĐỊNH</strong></p>\n<p align=\"center\">V/V ĐỔI TÊN PHÒNG CÔNG CHỨNG THÀNH PHỐ CẦN THƠ THÀNH PHÒNG CÔNG CHỨNG SỐ 1</p>\n<p align=\"center\" style=\"margin-right:-1.15pt;\"><strong>ỦY BAN NHÂN DÂN THÀNH PHỐ CẦN THƠ</strong></p>\n<p>Căn cứ Luật Tổ chức HĐND và UBND ngày 26/11/2003;</p>\n<p>Căn cứ Nghị định số 75/2000/NĐ-CP ngày 08/12/2000 của Chính phủ về công chứng, chứng thực;</p>\n<p>Theo đề nghị của Giám đốc Sở Tư pháp và Giám đốc Sở Nội vụ,</p>\n<p align=\"center\" style=\"margin-right:-1.15pt;\"><strong>QUYẾT ĐỊNH:</strong></p>\n<p style=\"margin-right:-1.15pt;\"><strong>Điều 1. </strong>Đổi tên Phòng Công chứng thành phố Cần Thơ thành Phòng Công chứng số 1. Phòng Công chứng số 1 trực thuộc Sở Tư pháp, chịu sự chỉ đạo và quản lý trực tiếp của Giám đốc Sở Tư pháp.</p>\n<p><strong>Điều 2.</strong> Chánh Văn phòng UBND thành phố, Giám đốc Sở, Thủ trưởng cơ quan, Ban, ngành thành phố, Chủ tịch UBND quận, huyện có trách nhiệm thi hành Quyết định này kể từ ngày ký./.</p>\n<p style=\"margin-right:-1.15pt;\">&nbsp;</p>\n<table border=\"1\" cellpadding=\"0\" cellspacing=\"0\">\n <tbody>\n  <tr>\n   <td style=\"width:271px;\">\n    <p>&nbsp;</p>\n    <p>&nbsp;</p></td>\n   <td style=\"width:319px;\">\n    <p align=\"center\"><strong>TM. ỦY BAN NHÂN DÂN TP. CẦN THƠ<br>\n       CHỦ TỊCH</strong><br><strong>Võ Thanh Tòng</strong></p></td>\n  </tr>\n </tbody>\n</table>\n<p style=\"margin-right:-1.15pt;\">&nbsp;</p>\n<p style=\"margin-right:-1.15pt;\">&nbsp;</p>\n<p>&nbsp;</p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": "VanBanGoc_540. QĐ 334_2004_QD-UB.pdf",
+      "documentContentFileDocName": "540. QĐ 334_2004_QD-UB.doc",
+      "documentIssues": [
+        {
+          "id": "3ba8472d-d286-4c5f-9700-02077551f85a",
+          "agencyId": "407",
+          "agencyName": "UBND Thành phố Cần Thơ",
+          "agencyNameEn": "People's Committee of Can Tho Province",
+          "agencyCode": "92-UBND",
+          "personId": "1609",
+          "personName": "Võ Thanh Tòng",
+          "jobTitleId": "09193239-ffec-4dcf-bb42-38d9585d0b33",
+          "jobTitleCode": "CTich",
+          "jobTitleName": "Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "92d3e202-3563-4a50-aaec-f08a503ff8a5",
+          "fileName": "94832_body_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "94832_body_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "INITIAL",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 21,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": true,
+      "hasAIProcessed": false,
+      "hasClauseRelation": true,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

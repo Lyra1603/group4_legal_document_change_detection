@@ -1,0 +1,122 @@
+{
+  "id": "104207",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/104207",
+  "fetched_at": "2026-12-04T07:26:44.672469+00:00",
+  "http_status": 200,
+  "sha256": "652becd6b1ed16c9e84fa2ef95d0cef3c946389494925ddaa9708b717ca15a79",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "104207",
+      "docType": {
+        "id": "0a5362e8-cdca-436e-96cd-979598df3b16",
+        "name": "Quyết định",
+        "code": "QĐ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "14/2014/QĐ-UBND",
+      "title": "Quyết định số 14/2014/QĐ-UBND ban hành Quy chế phối hợp liên ngành về giải quyết việc nuôi con nuôi có yếu tố nước ngoài trên địa bàn tỉnh Đắk Nông",
+      "applicationNote": null,
+      "issueDate": "2014-07-21T00:00:00",
+      "effFrom": "2014-07-31T00:00:00",
+      "effTo": "2020-06-20T00:00:00",
+      "publicDate": null,
+      "effStatus": {
+        "id": "f55c1469-4341-4274-93ef-32b283db4dbd",
+        "name": "Hết hiệu lực toàn bộ",
+        "code": "HHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-01-19T11:15:21",
+      "agencyName": "UBND tỉnh Đắk Nông",
+      "organization": {
+        "id": "1c0dae77-5273-4457-a4eb-2577731c3f31",
+        "code": "H68",
+        "name": "Lâm Đồng",
+        "nameEn": "Lâm Đồng",
+        "shortName": null,
+        "orgType": "1"
+      },
+      "isLw": false,
+      "documentContent": {
+        "id": "104207",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<p>Quyết định ban hành Quy chế phối hợp liên ngành về giải quyết việc nuôi con nuôi có yếu tố nước ngoài trên địa bàn tỉnh Đắk Nông</p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": "VanBanGoc_qd 14_1 (2).pdf",
+      "documentContentFileDocName": null,
+      "documentIssues": [
+        {
+          "id": "090984df-3194-4e9a-ba73-9727ba35cff0",
+          "agencyId": "536",
+          "agencyName": "UBND tỉnh Đắk Nông",
+          "agencyNameEn": "Ủy ban nhân dân tỉnh Đắk Nông",
+          "agencyCode": "ỦBNDTĐN",
+          "personId": "2354",
+          "personName": "Lê Diễn",
+          "jobTitleId": "09193239-ffec-4dcf-bb42-38d9585d0b33",
+          "jobTitleCode": "CTich",
+          "jobTitleName": "Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [
+        {
+          "id": "nganh_65",
+          "name": "Tư pháp",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "fb1b0b08-8e40-4c2b-aaf4-428c4114751d",
+          "fileName": "104207_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "104207_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "INITIAL",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 26,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": true,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

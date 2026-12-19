@@ -1,0 +1,114 @@
+{
+  "id": "92770",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/92770",
+  "fetched_at": "2026-12-04T07:26:44.980959+00:00",
+  "http_status": 200,
+  "sha256": "11715abbd5521303fbcf1863c23f24d5b8d420e6a43b4cc605101209550ac343",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "92770",
+      "docType": {
+        "id": "0a5362e8-cdca-436e-96cd-979598df3b16",
+        "name": "Quyết định",
+        "code": "QĐ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "13a/2013/QĐ-UBND",
+      "title": "Quyết định số 13a/2013/QĐ-UBND ban hành quy chế phối hợp trong quản lý nhà nước về đăng ký giao dịch bảo đảm đối với quyền sử dụng đất, tài sản gắn liền với đất trên địa bàn tỉnh Đắk Nông",
+      "applicationNote": null,
+      "issueDate": "2013-07-11T00:00:00",
+      "effFrom": "2013-07-21T00:00:00",
+      "effTo": null,
+      "publicDate": null,
+      "effStatus": {
+        "id": "f55c1469-4341-4274-93ef-32b283db4dbd",
+        "name": "Hết hiệu lực toàn bộ",
+        "code": "HHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "System Account",
+      "updatedDate": "2026-05-08T19:02:03",
+      "agencyName": "UBND tỉnh Đắk Nông",
+      "organization": {
+        "id": "1c0dae77-5273-4457-a4eb-2577731c3f31",
+        "code": "H68",
+        "name": "Lâm Đồng",
+        "nameEn": "Lâm Đồng",
+        "shortName": null,
+        "orgType": "1"
+      },
+      "isLw": false,
+      "documentContent": {
+        "id": "92770",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<p>Quyết định ban hành quy chế phối hợp trong quản lý nhà nước về đăng ký giao dịch bảo đảm đối với quyền sử dụng đất, tài sản gắn liền với đất trên địa bàn tỉnh Đắk Nông</p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": "VanBanGoc_QD_2013_13a.pdf",
+      "documentContentFileDocName": null,
+      "documentIssues": [
+        {
+          "id": "106cc265-1ec6-4fcd-955a-29058229d37d",
+          "agencyId": "536",
+          "agencyName": "UBND tỉnh Đắk Nông",
+          "agencyNameEn": "Ủy ban nhân dân tỉnh Đắk Nông",
+          "agencyCode": "ỦBNDTĐN",
+          "personId": "2354",
+          "personName": "Lê Diễn",
+          "jobTitleId": "09193239-ffec-4dcf-bb42-38d9585d0b33",
+          "jobTitleCode": "CTich",
+          "jobTitleName": "Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "e0e4e1bd-aa5a-4064-94b7-922a4fe4e1e5",
+          "fileName": "92770_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "92770_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "INITIAL",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 25,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": true,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "id": "133814",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/133814",
+  "fetched_at": "2026-12-04T07:26:44.099824+00:00",
+  "http_status": 200,
+  "sha256": "2e7914e1ee74929bd4020eac7068ab4463c872b63771aa20f0165e755d734d58",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "133814",
+      "docType": {
+        "id": "0a5362e8-cdca-436e-96cd-979598df3b16",
+        "name": "Quyết định",
+        "code": "QĐ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "03/2019/QĐ-UBND",
+      "title": "Quyết định số 03/2019/QĐ-UBND Ban hành Quy chế phối hợp quản lý nhà nước và đăng ký biện pháp bảo đảm đối với quyền sử dụng đất, tài sản gắn liền với đất trên địa bàn tỉnh Đắk Nông",
+      "applicationNote": null,
+      "issueDate": "2019-01-22T00:00:00",
+      "effFrom": "2019-02-12T00:00:00",
+      "effTo": "2024-09-05T00:00:00",
+      "publicDate": null,
+      "effStatus": {
+        "id": "f55c1469-4341-4274-93ef-32b283db4dbd",
+        "name": "Hết hiệu lực toàn bộ",
+        "code": "HHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": null,
+      "agencyName": "UBND tỉnh Đắk Nông",
+      "organization": {
+        "id": "1c0dae77-5273-4457-a4eb-2577731c3f31",
+        "code": "H68",
+        "name": "Lâm Đồng",
+        "nameEn": "Lâm Đồng",
+        "shortName": null,
+        "orgType": "1"
+      },
+      "isLw": false,
+      "documentContent": {
+        "id": "133814",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<p>Quyết định Ban hành Quy chế phối hợp quản lý nhà nước và đăng ký biện pháp bảo đảm đối với quyền sử dụng đất, tài sản gắn liền với đất trên địa bàn tỉnh Đắk Nông</p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": "VanBanGoc_Quyết định số 03.2019.QĐ-UBND của UBND tỉnh Đắk Nông.pdf",
+      "documentContentFileDocName": null,
+      "documentIssues": [
+        {
+          "id": "32607d1e-5d91-4bab-87fc-330fa812df29",
+          "agencyId": "536",
+          "agencyName": "UBND tỉnh Đắk Nông",
+          "agencyNameEn": "Ủy ban nhân dân tỉnh Đắk Nông",
+          "agencyCode": "ỦBNDTĐN",
+          "personId": "2355",
+          "personName": "Cao Huy",
+          "jobTitleId": "8a68e876-323e-4049-b068-12ba35811169",
+          "jobTitleCode": "PCT",
+          "jobTitleName": "Phó Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [
+        {
+          "id": "nganh_53",
+          "name": "Tài nguyên và Môi trường",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        },
+        {
+          "id": "nganh_65",
+          "name": "Tư pháp",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentFields": [
+        {
+          "id": "6572",
+          "name": "Đất đai",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        },
+        {
+          "id": "6694",
+          "name": "Đăng ký giao dịch bảo đảm",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "cceb0e62-bf4b-4eaf-8116-1463c6e2b987",
+          "fileName": "133814_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "133814_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "INITIAL",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 29,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": true,
+      "hasAIProcessed": false,
+      "hasClauseRelation": true,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

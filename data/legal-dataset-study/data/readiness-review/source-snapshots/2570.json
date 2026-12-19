@@ -1,0 +1,114 @@
+{
+  "id": "2570",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/2570",
+  "fetched_at": "2026-12-04T07:26:45.277495+00:00",
+  "http_status": 200,
+  "sha256": "a524dce4c8cb946269e61ed546f0edc7b3def53e6496c80452bbc6c03a19d407",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "2570",
+      "docType": {
+        "id": "044d941c-40de-45b9-ae84-51f5a730bfe0",
+        "name": "Nghị quyết",
+        "code": "NQ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "Không số",
+      "title": "Nghị quyết số Không số Về Dự thảo Luật Đất đai",
+      "applicationNote": "không còn phù hợp",
+      "issueDate": "1987-06-22T00:00:00",
+      "effFrom": "1987-06-22T00:00:00",
+      "effTo": null,
+      "publicDate": null,
+      "effStatus": {
+        "id": "f55c1469-4341-4274-93ef-32b283db4dbd",
+        "name": "Hết hiệu lực toàn bộ",
+        "code": "HHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "System Account",
+      "updatedDate": "2026-05-08T19:37:51",
+      "agencyName": "Quốc hội",
+      "organization": {
+        "id": "48d06220-2e7a-11f1-8a78-2f6cb1ad99f5",
+        "code": "TW",
+        "name": "Tài khoản trung ương",
+        "nameEn": "TW",
+        "shortName": "Trung ương",
+        "orgType": "0"
+      },
+      "isLw": true,
+      "documentContent": {
+        "id": "2570",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<p></p>\n<p></p>\n<p>\n <title></title></p>\n<p align=\"CENTER\"><b><font face=\"Times New Roman\" size=\"5\">NGHỊ QUYẾT</font></b></p>\n<p align=\"CENTER\"><b><font face=\"Times New Roman\" size=\"2\">CỦA QUỐC HỘI NƯỚC CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM NGÀY 22 THÁNG 6 NĂM 1987 VỀ DỰ THẢO LUẬT ĐẤT ĐAI</font></b></p>\n<p align=\"CENTER\"><font face=\"Times New Roman\" size=\"2\">QUỐC HỘI<br>\n   NƯỚC CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM</font></p>\n<p><font face=\"Times New Roman\"><i>Sau khi nghe báo cáo của Hội đồng Bộ trưởng và báo cáo của Uỷ ban Pháp luật của Quốc hội về dự thảo Luật đất đai;</i></font></p>\n<p><font face=\"Times New Roman\"><i>Theo đề nghị của Hội đồng Bộ trưởng và của Uỷ ban Pháp luật của Quốc hội;</i></font></p>\n<p><font face=\"Times New Roman\"><i>Căn cứ vào Điều 83 của Hiến pháp nước Cộng hòa Xã hội chủ nghĩa Việt Nam;</i></font></p>\n<p align=\"CENTER\"><b><font face=\"Times New Roman\" size=\"5\">QUYẾT NGHỊ</font></b></p>\n<p><font face=\"Times New Roman\">1- Tán thành cho công bố dự thảo Luật đất đai để nhân dân tham gia ý kiến.</font></p>\n<p><font face=\"Times New Roman\">2- Giao Hội đồng Bộ trưởng cùng Uỷ ban Pháp luật của Quốc hội nghiên cứu tiếp thụ ý kiến của các đại biểu tại kỳ họp thứ nhất, Quốc hội khoá VIII về dự thảo Luật đất đai, chỉnh lý dự thảo, trình Hội đồng Nhà nước xem xét và quyết định việc công bố và tổ chức lấy ý kiến của nhân dân.</font></p>\n<p><font face=\"Times New Roman\">Nghị quyết này đã được Quốc hội nước Cộng hòa Xã hội chủ nghĩa Việt Nam khóa VIII, kỳ họp thứ nhất, thông qua ngày 22 tháng 6 năm 1987.</font></p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": null,
+      "documentContentFileDocName": "NQ.khong so.doc",
+      "documentIssues": [
+        {
+          "id": "59697e43-ceba-410c-9796-4223ad45d267",
+          "agencyId": "55",
+          "agencyName": "Quốc hội",
+          "agencyNameEn": "National Assembly of Vietnam",
+          "agencyCode": "QH",
+          "personId": "604",
+          "personName": "Lê Quang Đạo",
+          "jobTitleId": "28da0087-8afd-420c-875c-b2369e212c3e",
+          "jobTitleCode": "CTQH",
+          "jobTitleName": "Chủ tịch Quốc hội",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "5cf4e48b-03df-42a4-b3fb-4f460253154e",
+          "fileName": "2570_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "2570_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "INITIAL",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 44,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": null,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

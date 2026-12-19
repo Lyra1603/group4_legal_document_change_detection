@@ -1,0 +1,114 @@
+{
+  "id": "113111",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/113111",
+  "fetched_at": "2026-12-04T07:26:43.810672+00:00",
+  "http_status": 200,
+  "sha256": "98aeb0a37f12f367d38358ffe5fa58db4970ed72d683e4219d5c6debb6a8e9eb",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "113111",
+      "docType": {
+        "id": "178c63a9-73ff-4fd4-9d91-18d690520090",
+        "name": "Thông tư",
+        "code": "TT",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "08/2016/TT-BVHTTDL",
+      "title": "Thông tư số 08/2016/TT-BVHTTDL Quy định các biểu mẫu trong hoạt động đăng ký quyền tác giả, quyền liên quan",
+      "applicationNote": null,
+      "issueDate": "2016-07-02T00:00:00",
+      "effFrom": "2016-08-15T00:00:00",
+      "effTo": "2023-07-15T00:00:00",
+      "publicDate": null,
+      "effStatus": {
+        "id": "f55c1469-4341-4274-93ef-32b283db4dbd",
+        "name": "Hết hiệu lực toàn bộ",
+        "code": "HHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": null,
+      "agencyName": "Bộ Văn hóa, Thể thao và Du lịch",
+      "organization": {
+        "id": "7e3b6f84-db55-4612-92c5-1731b067e431",
+        "code": "BVHTTVDL",
+        "name": "Bộ Văn hoá, Thể thao và Du lịch",
+        "nameEn": "Bộ Văn hoá, Thể thao và Du lịch",
+        "shortName": "BVHTTVDL",
+        "orgType": "0"
+      },
+      "isLw": true,
+      "documentContent": {
+        "id": "113111",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<p style=\"text-align:justify;\">Quy định các biểu mẫu trong&nbsp;hoạt động đăng ký quyền tác giả, quyền liên quan</p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": null,
+      "documentContentFileDocName": "thong tu. dang ky (1).doc",
+      "documentIssues": [
+        {
+          "id": "ef79176b-df26-43c6-a53a-bd7e9afec820",
+          "agencyId": "435",
+          "agencyName": "Bộ Văn hóa, Thể thao và Du lịch",
+          "agencyNameEn": "Minister of Culture, Sports and Tourism",
+          "agencyCode": "BVHTTDL",
+          "personId": "1228",
+          "personName": "Nguyễn Ngọc Thiện",
+          "jobTitleId": "ef69d337-1f8d-4bfc-944b-d64a7ad40102",
+          "jobTitleCode": "BTr",
+          "jobTitleName": "Bộ trưởng",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "f97cee4b-6a64-4217-879a-84685fab0bf1",
+          "fileName": "113111_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "113111_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "INITIAL",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 48,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": null,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "id": "28212",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/28212",
+  "fetched_at": "2026-12-04T07:26:43.811478+00:00",
+  "http_status": 200,
+  "sha256": "ca02f050fabea6ca61a76c6960dfd842e169d8a7a517cd8c58b2da98dec59177",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "28212",
+      "docType": {
+        "id": "0a5362e8-cdca-436e-96cd-979598df3b16",
+        "name": "Quyết định",
+        "code": "QĐ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "166/QĐ-UB",
+      "title": "Quyết định số 166/QĐ-UB Về việc chuyển giao những việc công chứng theo quy định tại Điều 20 Nghị định số 45/HĐBT ngày 27/2/1991 cho UBND huyện Bảo Thắng và UBND thị xã Cam Đường",
+      "applicationNote": "bị thay thế",
+      "issueDate": "1994-06-25T00:00:00",
+      "effFrom": "1994-06-25T00:00:00",
+      "effTo": null,
+      "publicDate": null,
+      "effStatus": {
+        "id": "f55c1469-4341-4274-93ef-32b283db4dbd",
+        "name": "Hết hiệu lực toàn bộ",
+        "code": "HHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "System Account",
+      "updatedDate": "2026-05-08T19:36:30",
+      "agencyName": "UBND Tỉnh Lào Cai",
+      "organization": {
+        "id": "fd83b096-9f6a-4084-9bbf-eb1d06db4361",
+        "code": "H15",
+        "name": "Lào Cai",
+        "nameEn": "Lào Cai",
+        "shortName": null,
+        "orgType": "1"
+      },
+      "isLw": false,
+      "documentContent": {
+        "id": "28212",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<p class=\"MsoNormal\" align=\"center\" style=\"text-align:center;text-indent:0cm;margin-top:0pt;margin-bottom:0pt;\"><span class=\"FontStyle18\"><b><span lang=\"VI\"><font face=\"Arial\" size=\"2\">QUYẾT ĐỊNH CỦA UBND TỈNH LÀO CAI</font></span></b></span></p>\n<p class=\"MsoNormal\" align=\"center\" style=\"text-align:center;text-indent:0cm;margin-top:0pt;margin-bottom:0pt;\"><span class=\"FontStyle18\"><b><span lang=\"VI\"><font face=\"Arial\" size=\"2\">Về việc chuyển giao những việc công chứng theo quy định tại Điều 20</font></span></b></span></p>\n<p class=\"MsoNormal\" align=\"center\" style=\"text-align:center;text-indent:0cm;margin-top:0pt;margin-bottom:0pt;\"><span class=\"FontStyle18\"><b><span lang=\"VI\"><font face=\"Arial\" size=\"2\"> Nghị định số 45/HĐBT </font></span></b></span><span class=\"FontStyle18\"><b><span lang=\"VI\"><font face=\"Arial\" size=\"2\">ngày 27/2/1991 cho UBND huyện </font></span></b></span></p>\n<p class=\"MsoNormal\" align=\"center\" style=\"text-align:center;text-indent:0cm;margin-top:0pt;margin-bottom:0pt;\"><span class=\"FontStyle18\"><b><span lang=\"VI\"><font face=\"Arial\" size=\"2\">Bảo Thắng </font></span></b></span><span class=\"FontStyle18\"><b><span lang=\"VI\"><font face=\"Arial\" size=\"2\">và UBND thị xã Cam Đường</font></span></b></span></p>\n<p class=\"MsoNormal\" align=\"center\" style=\"text-align:center;text-indent:0cm;margin-top:0pt;margin-bottom:0pt;\"><span class=\"FontStyle18\"><b><font face=\"Arial\" size=\"2\">______________________</font></b></span></p>\n<p class=\"MsoNormal\" align=\"center\" style=\"text-align:center;text-indent:0cm;margin:6.0pt 0cm;\"><span class=\"FontStyle18\"><b><span lang=\"VI\"><font face=\"Arial\" size=\"2\">ỦY BAN NHÂN DÂN TỈNH LÀO CAI</font></span></b></span></p>\n<p class=\"MsoNormal\" style=\"text-align:justify;text-indent:0cm;margin:6.0pt 0cm;\"><span class=\"FontStyle18\"><span lang=\"VI\"><font face=\"Arial\" size=\"2\">Căn cứ Luật </font></span><font face=\"Arial\"><font size=\"2\">T</font><span lang=\"VI\"><font size=\"2\">ổ chức </font></span><font size=\"2\">Hội đồng nhân dân </font><span lang=\"VI\"> <font size=\"2\">và </font></span><font size=\"2\">Ủy ban nhân</font></font><span lang=\"VI\"><font face=\"Arial\" size=\"2\"> ngày 30/6/1989;</font></span></span></p>\n<p class=\"MsoNormal\" style=\"text-align:justify;text-indent:0cm;margin:6.0pt 0cm;\"><span class=\"FontStyle18\"><span lang=\"VI\"><font face=\"Arial\" size=\"2\">Căn cứ Nghị định số 45/HĐBT ngày 27/2/1991 về tổ chức và hoạt động Công chứng Nhà nước;</font></span></span></p>\n<p class=\"MsoNormal\" style=\"text-align:justify;text-indent:0cm;margin:6.0pt 0cm;\"><span class=\"FontStyle18\"><span lang=\"VI\"><font face=\"Arial\" size=\"2\">Xét Tờ trình của Sở Tư pháp tỉnh Lào Cai,</font></span></span></p>\n<p class=\"MsoNormal\" align=\"center\" style=\"text-align:center;text-indent:0cm;margin:6.0pt 0cm;\"><span class=\"FontStyle18\"><b><span lang=\"VI\"><font face=\"Arial\" size=\"2\">QUYẾT ĐỊNH:</font></span></b></span></p>\n<p class=\"MsoNormal\" style=\"text-align:justify;text-indent:0cm;margin:6.0pt 0cm;\"><span class=\"FontStyle18\"><b><span lang=\"VI\"><font face=\"Arial\" size=\"2\">Điều 1.</font></span></b><span lang=\"VI\"><font face=\"Arial\" size=\"2\"> Giao cho UBND huyện Bảo thắng, UBND thị xã Cam Đường thực hiện các việc công chứng theo Nghị định số 45/HĐBT ngày 27/2/1991 về tổ chức và hoạt động công chứng, kể từ nsày 01/7/1994 gồm các nội dung:</font></span></span></p>\n<p class=\"MsoNormal\" style=\"text-align:justify;text-indent:0cm;margin:6.0pt 0cm;\"><span class=\"FontStyle18\"><span lang=\"VI\"><font face=\"Arial\" size=\"2\">- Chứng nhận hợp đồng dân sự;</font></span></span></p>\n<p class=\"MsoNormal\" style=\"text-align:justify;text-indent:0cm;margin:6.0pt 0cm;\"><span class=\"FontStyle18\"><span lang=\"VI\"><font face=\"Arial\" size=\"2\">- Chứng nhận giấy ủy quyền;</font></span></span></p>\n<p class=\"MsoNormal\" style=\"text-align:justify;text-indent:0cm;margin:6.0pt 0cm;\"><span class=\"FontStyle18\"><span lang=\"VI\"><font face=\"Arial\" size=\"2\">- Chứng nhận di chúc;</font></span></span></p>\n<p class=\"MsoNormal\" style=\"text-align:justify;text-indent:0cm;margin:6.0pt 0cm;\"><span class=\"FontStyle18\"><span lang=\"VI\"><font face=\"Arial\" size=\"2\">- Chứng nhận bản sao giấy tờ và tài liệu tiếng việt.</font></span></span></p>\n<p class=\"MsoNormal\" style=\"text-align:justify;text-indent:0cm;margin:6.0pt 0cm;\"><span class=\"FontStyle18\"><b><span lang=\"VI\"><font face=\"Arial\" size=\"2\">Điều 2.</font></span></b><font face=\"Arial\" size=\"2\"> Các</font><span lang=\"VI\"><font face=\"Arial\" size=\"2\"> ông Chánh Văn phòng UBND tỉnh, Giám đốc Sở Tư pháp, Thủ trưởng các Sở, Ban, Ngành, Chủ tịch UBND các huyện, thị xã căn cứ quyết định thi hành.</font></span></span></p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": null,
+      "documentContentFileDocName": null,
+      "documentIssues": [
+        {
+          "id": "d9a89869-7ca9-4d90-8e82-c34cf81dbba2",
+          "agencyId": "326",
+          "agencyName": "UBND Tỉnh Lào Cai",
+          "agencyNameEn": "People's Committee of Lao Cai Province",
+          "agencyCode": "15-UBND",
+          "personId": "996",
+          "personName": "Hoàng Ngọc Lâm",
+          "jobTitleId": "8a68e876-323e-4049-b068-12ba35811169",
+          "jobTitleCode": "PCT",
+          "jobTitleName": "Phó Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "5b0e9260-956c-4dc8-88d8-0c6f183bdc43",
+          "fileName": "166-94.zip",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "166-94.zip",
+          "fileOrder": null
+        },
+        {
+          "id": "cd7c5a4e-79ab-4da8-9972-d9f0da802c2c",
+          "fileName": "28212_body_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "28212_body_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "INITIAL",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 18,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": null,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

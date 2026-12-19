@@ -1,0 +1,121 @@
+{
+  "id": "28168",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/28168",
+  "fetched_at": "2026-12-04T07:26:43.843638+00:00",
+  "http_status": 200,
+  "sha256": "f7ebe42ce3f547c4f6b8b931094a251ad92dbc8435919af51f5e91ee7b15b92c",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "28168",
+      "docType": {
+        "id": "0a5362e8-cdca-436e-96cd-979598df3b16",
+        "name": "Quyết định",
+        "code": "QĐ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "312/QĐ-UB",
+      "title": "Quyết định số 312/QĐ-UB Về việc ban hành bản quy chế tạm thời về lệ phí công chứng",
+      "applicationNote": "Quyết định 127/1999/QĐ-UB công bố",
+      "issueDate": "1992-11-03T00:00:00",
+      "effFrom": "1992-11-03T00:00:00",
+      "effTo": "1999-05-27T00:00:00",
+      "publicDate": null,
+      "effStatus": {
+        "id": "f55c1469-4341-4274-93ef-32b283db4dbd",
+        "name": "Hết hiệu lực toàn bộ",
+        "code": "HHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-01-10T11:10:52",
+      "agencyName": "UBND Tỉnh Lào Cai",
+      "organization": {
+        "id": "fd83b096-9f6a-4084-9bbf-eb1d06db4361",
+        "code": "H15",
+        "name": "Lào Cai",
+        "nameEn": "Lào Cai",
+        "shortName": null,
+        "orgType": "1"
+      },
+      "isLw": false,
+      "documentContent": {
+        "id": "28168",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<p align=\"center\" class=\"MsoNormal\" style=\"text-align:center;text-indent:0cm;margin-top:0pt;margin-bottom:0pt;\"><font size=\"2\" face=\"Arial\"><b>QUYẾT ĐỊNH CỦA UBND TỈNH LÀO CAI</b></font></p>\n<p align=\"center\" class=\"MsoNormal\" style=\"text-align:center;text-indent:0cm;margin-top:0pt;margin-bottom:0pt;\"><font size=\"2\" face=\"Arial\">Về việc ban hành bản quy chế tạm thời về lệ phí công chứng</font></p>\n<p align=\"center\" class=\"MsoNormal\" style=\"text-align:center;text-indent:0cm;margin-top:0pt;margin-bottom:0pt;\"><font size=\"2\" face=\"Arial\">_________________</font></p>\n<p align=\"center\" class=\"MsoNormal\" style=\"text-align:center;text-indent:0cm;margin:6.0pt 0cm;\"><font size=\"2\" face=\"Arial\"><b>ỦY BAN NHÂN DÂN TỈNH LÀO CAI</b></font></p>\n<p class=\"MsoNormal\" style=\"text-align:justify;text-indent:0cm;margin:6.0pt 0cm;\"><font size=\"2\" face=\"Arial\">Căn cứ Luật tổ chức HĐND, UBND ban hành ngày 30/6/1989;</font></p>\n<p class=\"MsoNormal\" style=\"text-align:justify;text-indent:0cm;margin:6.0pt 0cm;\"><font size=\"2\" face=\"Arial\">Căn cứ Thông tư số 574/QLTPK ngày 10/10/1987 của Bộ Tư pháp về công tác công chứng nhà nước;</font></p>\n<p class=\"MsoNormal\" style=\"text-align:justify;text-indent:0cm;margin:6.0pt 0cm;\"><font size=\"2\" face=\"Arial\">Căn cứ Quyết định số 08/QĐ-UB ngày 13/01/1992 của UBND tỉnh Lào Cai về việc thành lập Phòng Công chứng nhà nước tỉnh Lào Cai;</font></p>\n<p class=\"MsoNormal\" style=\"text-align:justify;text-indent:0cm;margin:6.0pt 0cm;\"><font size=\"2\" face=\"Arial\">Theo đề nghị của Ông Giám đốc Sở Tư pháp và ông Giám đốc Sở Tài chính vật giá tỉnh Lào Cai,</font></p>\n<p align=\"center\" class=\"MsoNormal\" style=\"text-align:center;text-indent:0cm;margin:6.0pt 0cm;\"><font size=\"2\" face=\"Arial\"><b>QUYẾT ĐỊNH:</b></font></p>\n<p class=\"MsoNormal\" style=\"text-align:justify;text-indent:0cm;margin:6.0pt 0cm;\"><font size=\"2\" face=\"Arial\"><b>Điều 1.</b> Nay ban hành bản Quy định tạm thời về lệ phí công chứng.</font></p>\n<p class=\"MsoNormal\" style=\"text-align:justify;text-indent:0cm;margin:6.0pt 0cm;\"><font size=\"2\" face=\"Arial\"><b>Điều 2.</b> Bản quy định tạm thời về lệ phí công chứng có hiệu lực thi hành kể từ ngày ký. Các quy định trước đây của UBND tỉnh về lệ phí chứng thư trái với quyết định này đều bãi bỏ.</font></p>\n<p class=\"MsoNormal\" style=\"text-align:justify;text-indent:0cm;margin:6.0pt 0cm;\"><font size=\"2\" face=\"Arial\"><b>Điều 3.</b> Các ông Chánh văn phòng UBND tỉnh, Trưởng phòng Công chứng Nhà nước, Chủ tịch UBND các huyện, thị xã, xã, phường và Giám đốc Sở Tư pháp, Giám đốc Sở tài chính Vật giá chịu trách nhiệm thi hành quyết định này.</font></p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": null,
+      "documentContentFileDocName": null,
+      "documentIssues": [
+        {
+          "id": "fed6b706-c9e2-4e4d-8bb6-95d78faeb434",
+          "agencyId": "326",
+          "agencyName": "UBND Tỉnh Lào Cai",
+          "agencyNameEn": "People's Committee of Lao Cai Province",
+          "agencyCode": "15-UBND",
+          "personId": "998",
+          "personName": "Nguyễn Quý Đăng",
+          "jobTitleId": "09193239-ffec-4dcf-bb42-38d9585d0b33",
+          "jobTitleCode": "CTich",
+          "jobTitleName": "Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "fd21df15-93ae-484d-b835-6f5a557e8839",
+          "fileName": "28168_body_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "28168_body_content.html",
+          "fileOrder": null
+        },
+        {
+          "id": "9c5938a6-248e-4c2e-a343-b584913833ec",
+          "fileName": "QD 312.1992.zip",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "QD 312.1992.zip",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "INITIAL",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 17,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": null,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

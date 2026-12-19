@@ -1,0 +1,7 @@
+{
+  "id": "2305",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/2305",
+  "fetched_at": "2026-12-04T07:36:01.645542+00:00",
+  "http_status": "ERROR",
+  "error": "HTTPError: HTTP Error 500: Internal Server Error"
+}

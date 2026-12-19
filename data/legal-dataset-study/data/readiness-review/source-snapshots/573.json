@@ -1,0 +1,114 @@
+{
+  "id": "573",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/573",
+  "fetched_at": "2026-12-04T07:26:44.098076+00:00",
+  "http_status": 200,
+  "sha256": "dae673208e5ccf5cad4e2ecd6cab7ce248e6dd356d0b69ae55bee7952caa2ceb",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "573",
+      "docType": {
+        "id": "1e0386d2-9395-4a0f-9d04-18a9e01f0ca7",
+        "name": "Sắc lệnh",
+        "code": "LVB-SLe",
+        "parentCode": null,
+        "parentName": null
+      },
+      "docGroup": null,
+      "docNum": "169",
+      "title": "Sắc lệnh số 169 tăng lên 100 % phần thù lao mà các công chứng và hỗ giá viên phải nộp vào công quỹ",
+      "applicationNote": null,
+      "issueDate": "1946-08-27T00:00:00",
+      "effFrom": "1946-09-11T00:00:00",
+      "effTo": null,
+      "publicDate": null,
+      "effStatus": {
+        "id": "f55c1469-4341-4274-93ef-32b283db4dbd",
+        "name": "Hết hiệu lực toàn bộ",
+        "code": "HHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-01-10T03:41:02",
+      "agencyName": "Chủ tịch nước",
+      "organization": {
+        "id": "48d06220-2e7a-11f1-8a78-2f6cb1ad99f5",
+        "code": "TW",
+        "name": "Tài khoản trung ương",
+        "nameEn": "TW",
+        "shortName": "Trung ương",
+        "orgType": "0"
+      },
+      "isLw": true,
+      "documentContent": {
+        "id": "573",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<p></p>\n<p></p>\n<p>\n <title></title></p>\n<p align=\"center\"><strong>SẮC LỆNH</strong></p>\n<p align=\"center\"><strong><em>Về việc tăng lên 100% phần thù lao mà các công chứng và hỗ giá viên phải nộp vào công quỹ</em></strong></p>\n<p align=\"center\"><strong>CHỦ TỊCH CHÍNH PHỦ VIỆT NAM DÂN CHỦ CỘNG HOÀ</strong></p>\n<p><em>Chiểu Sắc lệnh ngày 16 tháng 2 năm 1921 (điều 202, 203 và 206) và những Sắc lệnh sửa đổi sau, định phần thù lao mà các công chứng và hỗ giá viên phải nộp vào công quỹ;<br>\n   Theo lời đề nghị của Bộ trưởng Bộ Tài chính và Bộ trưởng Bộ Tư pháp;<br>\n   Sau khi đã thoả hiệp với Uỷ ban Thường trực Quốc hội và Hội đồng Chính phủ,</em></p>\n<p align=\"center\"><strong>RA SẮC LỆNH: </strong></p>\n<p><strong>Điều thứ nhất. </strong>Đặc biệt trong năm 1946, phần thù lao mà các công chứng, các hỗ giá viên, các lục sự kiêm công chứng và các lục sự kiêm hỗ giá viên, phải nộp vào công quỹ, tăng lên một trăm phần trăm (100%).</p>\n<p><strong>Điều thứ hai. </strong>Sắc lệnh này thi hành cho tất cả các số tiền thù lao mà các công lại kể trên đã thu từ ngày mồng 1 tháng riêng năm 1946.</p>\n<p>Quy tắc thu nạp tiền này vào công quỹ vẫn theo thể lệ hiện hành.</p>\n<p><strong>Điều thứ ba. </strong>Bộ trưởng Bộ Tài chính và Bộ trưởng Bộ Tư pháp uỷ nhiệm thi hành Sắc lệnh này.</p>\n<p>&nbsp;</p>\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\">\n <tbody>\n  <tr>\n   <td style=\"width:310px;\">\n    <p>&nbsp;</p></td>\n   <td style=\"width:310px;\">\n    <p align=\"center\"><strong>Huỳnh Thúc Kháng</strong></p>\n    <p align=\"center\">(Đã ký)</p>\n    <p align=\"center\">&nbsp;</p></td>\n  </tr>\n </tbody>\n</table>\n<p>&nbsp;</p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": null,
+      "documentContentFileDocName": null,
+      "documentIssues": [
+        {
+          "id": "23c1aa3d-2297-49cb-b7a4-293457778fbd",
+          "agencyId": "206bd655-1026-4f18-8204-b39980a6cd9d",
+          "agencyName": "Chủ tịch nước",
+          "agencyNameEn": "President of the Socialist Republic of Viet Nam",
+          "agencyCode": "CTN",
+          "personId": "306",
+          "personName": "Huỳnh Thúc Kháng",
+          "jobTitleId": "ef69d337-1f8d-4bfc-944b-d64a7ad40102",
+          "jobTitleCode": "BTr",
+          "jobTitleName": "Bộ trưởng",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "003734ca-a911-4ca8-9552-a97fc1697aa8",
+          "fileName": "573_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "573_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "INITIAL",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 35,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": null,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

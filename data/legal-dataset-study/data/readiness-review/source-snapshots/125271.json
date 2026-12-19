@@ -1,0 +1,114 @@
+{
+  "id": "125271",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/125271",
+  "fetched_at": "2026-12-04T07:26:45.893144+00:00",
+  "http_status": 200,
+  "sha256": "c3d89f0b27ef5bed1b1ad7fed291d80405066db5b736567feefd930120576f46",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "125271",
+      "docType": {
+        "id": "0a5362e8-cdca-436e-96cd-979598df3b16",
+        "name": "Quyết định",
+        "code": "QĐ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "47/2017/qđ-ubnd",
+      "title": "Quyết định số 47/2017/qđ-ubnd Ban hành Quy định tiêu chí xét duyệt hồ sơ đề nghị thành lập Văn phòng công chứng trên địa bàn tỉnh Lai Châu",
+      "applicationNote": null,
+      "issueDate": "2017-09-12T00:00:00",
+      "effFrom": "2017-09-22T00:00:00",
+      "effTo": "2019-09-09T00:00:00",
+      "publicDate": null,
+      "effStatus": {
+        "id": "f55c1469-4341-4274-93ef-32b283db4dbd",
+        "name": "Hết hiệu lực toàn bộ",
+        "code": "HHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-01-10T10:08:37",
+      "agencyName": "UBND Tỉnh Lai Châu",
+      "organization": {
+        "id": "f58cd600-921d-11f0-b601-6be6807bc3d6",
+        "code": "H12",
+        "name": "Lai Châu",
+        "nameEn": "Lai Châu",
+        "shortName": "",
+        "orgType": "1"
+      },
+      "isLw": false,
+      "documentContent": {
+        "id": "125271",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<p align=\"center\"><strong>QUYẾT ĐỊNH</strong></p>\n<p align=\"center\"><strong>Ban hành Quy định tiêu chí xét duyệt hồ sơ đề nghị thành lập</strong></p>\n<p align=\"center\"><strong>&nbsp;Văn phòng công chứng trên địa bàn tỉnh Lai Châu</strong></p>\n<p>&nbsp;</p>\n<p align=\"center\"><strong>ỦY BAN NHÂN DÂN TỈNH LAI CHÂU</strong></p>\n<p><em>Căn cứ Luật Tổ chức chính quyền địa phương ngày 19/6/2015;</em></p>\n<p><em>Căn cứ L</em><em>uật Ban hành văn bản quy phạm pháp luật ngày 22/6/2015;</em></p>\n<p><em>Căn cứ Luật Công chứng ngày 20/6/2014;</em></p>\n<p><em>Căn cứ Nghị định số 29/2015/NĐ-CP ngày 15/3/2015 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Công chứng;</em></p>\n<p><em>Theo đề nghị của Giám đốc Sở Tư pháp.</em></p>\n<p align=\"center\"><strong>QUYẾT ĐỊNH:</strong></p>\n<p><strong>Điều 1.&nbsp;</strong>Ban hành kèm theo Quyết định này Quy định tiêu chí xét duyệt hồ sơ đề nghị thành lập Văn phòng công chứng trên địa bàn tỉnh Lai Châu.</p>\n<p><strong>Đi</strong><strong>ều 2. </strong>Quyết định này có hiệu lực kể từ&nbsp;ngày 22 tháng 9 năm 2017.</p>\n<p><strong>Điều 3.</strong> Chánh Văn phòng UBND tỉnh, Giám đốc Sở Tư pháp, Thủ trưởng các cơ quan, đơn vị có liên quan chịu trách nhiệm thi hành Quyết định này./.</p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": null,
+      "documentContentFileDocName": "47.2017.qđ-ubnd kem theo.doc",
+      "documentIssues": [
+        {
+          "id": "41841261-b734-4975-b1b2-1e8d5eb9aa64",
+          "agencyId": "606",
+          "agencyName": "UBND Tỉnh Lai Châu",
+          "agencyNameEn": "People's Committee of Lai Chau Province",
+          "agencyCode": "12-UBND",
+          "personId": "2902",
+          "personName": "Đỗ Ngọc An",
+          "jobTitleId": "09193239-ffec-4dcf-bb42-38d9585d0b33",
+          "jobTitleCode": "CTich",
+          "jobTitleName": "Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "0c53d1b7-ee2d-4de8-85d0-829c6c763c1f",
+          "fileName": "125271_body_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "125271_body_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "INITIAL",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 25,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": null,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

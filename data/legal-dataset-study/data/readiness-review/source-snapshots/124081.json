@@ -1,0 +1,114 @@
+{
+  "id": "124081",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/124081",
+  "fetched_at": "2026-12-04T07:26:44.099083+00:00",
+  "http_status": 200,
+  "sha256": "0a3df6369b5bf09108c68c85d765781dc024daae32d3f869bda0def011ace088",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "124081",
+      "docType": {
+        "id": "0a5362e8-cdca-436e-96cd-979598df3b16",
+        "name": "Quyết định",
+        "code": "QĐ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "11/2017/QĐ-UBND",
+      "title": "Quyết định số Số: 11/2017/QĐ-UBND\nBan hành Quy chế quản lý cơ sở dữ liệu công chứng tỉnh Hải Dương",
+      "applicationNote": null,
+      "issueDate": "2017-06-09T00:00:00",
+      "effFrom": "2017-06-20T00:00:00",
+      "effTo": "2019-04-01T00:00:00",
+      "publicDate": null,
+      "effStatus": {
+        "id": "f55c1469-4341-4274-93ef-32b283db4dbd",
+        "name": "Hết hiệu lực toàn bộ",
+        "code": "HHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-01-19T11:15:21",
+      "agencyName": "UBND tỉnh Hải Dương",
+      "organization": {
+        "id": "7b1df630-7b20-4643-ba72-bd236a33a5a0",
+        "code": "H31",
+        "name": "Hải Phòng",
+        "nameEn": "Hải Phòng",
+        "shortName": null,
+        "orgType": "1"
+      },
+      "isLw": false,
+      "documentContent": {
+        "id": "124081",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<p>QUYẾT ĐỊNH<br>\n  Ban hành Quy chế quản lý<br>\n  cơ sở dữ liệu công chứng tỉnh Hải Dương</p>\n<p>ỦY BAN NHÂN DÂN TỈNH HẢI DƯƠNG</p>\n<p>Căn cứ Luật Tổ chức chỉnh quyền địa phương ngày 19 tháng 6 năm 2015;</p>\n<p>Căn cứ Luật Công chứng ngày 20 tháng 6 năm 2014;</p>\n<p>Căn cứ Nghị định số 72/20Ỉ3/NĐ-CP ngày 15 tháng 7 năm 2013 của Chính phủ quản lý, cung cấp, sử dụng dịch vụ internet và thông tin trên mạng;</p>\n<p>Theo đề nghị của Giảm đốc Sở Tư pháp.QUYẾT ĐỊNH:</p>\n<p>Điều 1. Ban hành kèm theo Quyết định này Quy chế quản lý cơ sở dữ liệu công chứng tỉnh Hải Dương.</p>\n<p>Điều 2. Quyết định này có hiệu lực kể từ ngày 20 tháng 6 năm 2017.</p>\n<p>Điều 3. Chánh Vãn phòng ủy ban nhân dân tỉnh, Giám đốc Sở Tư pháp, thủ trưởng các Sở, ban, ngành; Chủ tịch ủy ban nhân dân các huyện, thành phố, thị xã; các tổ chức hành nghề công chứng trên địa bàn tỉnh và các tổ chức, cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.</p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": "VanBanGoc_11.2017. Quản lý cơ sở dữ liệu Công chứng.pdf",
+      "documentContentFileDocName": null,
+      "documentIssues": [
+        {
+          "id": "53798060-a268-42b4-9582-b72b3d71e560",
+          "agencyId": "548",
+          "agencyName": "UBND tỉnh Hải Dương",
+          "agencyNameEn": "Ủy ban nhân dân tỉnh Hải Dương",
+          "agencyCode": "ỦBNDTHD",
+          "personId": "2566",
+          "personName": "Nguyễn Dương Thái",
+          "jobTitleId": "09193239-ffec-4dcf-bb42-38d9585d0b33",
+          "jobTitleCode": "CTich",
+          "jobTitleName": "Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "1356f0b7-af69-42ba-b820-2dcde383d870",
+          "fileName": "124081_body_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "124081_body_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "INITIAL",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 32,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": true,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

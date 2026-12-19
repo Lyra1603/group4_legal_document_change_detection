@@ -1,0 +1,104 @@
+[
+  {
+    "id": "94560",
+    "name": "VanBanGoc_11.2015.QĐ.UBND.pdf",
+    "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/minio/buckets/vbpl/94560/VanBanGoc_11.2015.Q%C4%90.UBND.pdf/download",
+    "field": "documentContentFileName",
+    "status": "DOWNLOADED",
+    "path": "official-files/94560-documentContentFileName.pdf",
+    "bytes": 549388,
+    "sha256": "60eca8646fcc9bb1a810b5f8c9668337c9c7f1f69fe597d47a8ffd5f272723e0"
+  },
+  {
+    "id": "94560",
+    "name": "11.2015.QĐ.UBND.doc",
+    "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/minio/buckets/vbpl/94560/11.2015.Q%C4%90.UBND.doc/download",
+    "field": "documentContentFileDocName",
+    "status": "FAILED",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "124081",
+    "name": "VanBanGoc_11.2017. Quản lý cơ sở dữ liệu Công chứng.pdf",
+    "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/minio/buckets/vbpl/124081/VanBanGoc_11.2017.%20Qu%E1%BA%A3n%20l%C3%BD%20c%C6%A1%20s%E1%BB%9F%20d%E1%BB%AF%20li%E1%BB%87u%20C%C3%B4ng%20ch%E1%BB%A9ng.pdf/download",
+    "field": "documentContentFileName",
+    "status": "DOWNLOADED",
+    "path": "official-files/124081-documentContentFileName.pdf",
+    "bytes": 447033,
+    "sha256": "26ac7d7a4d74141602140b1bf972d307b7f68dc0134109d1eafed58a6d6dba6f"
+  },
+  {
+    "id": "139235",
+    "name": "VanBanGoc_29-2019-qd.signed.pdf",
+    "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/minio/buckets/vbpl/139235/VanBanGoc_29-2019-qd.signed.pdf/download",
+    "field": "documentContentFileName",
+    "status": "DOWNLOADED",
+    "path": "official-files/139235-documentContentFileName.pdf",
+    "bytes": 993551,
+    "sha256": "3d8c2545dd1254e5a5b089cddd671a9a74708060c3868354e33fceed41a9f1c4"
+  },
+  {
+    "id": "139235",
+    "name": "T11-26_Quy_che_khai_thac,_su_dung_va_quan_ly_CSDLCC.docx",
+    "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/minio/buckets/vbpl/139235/T11-26_Quy_che_khai_thac%2C_su_dung_va_quan_ly_CSDLCC.docx/download",
+    "field": "documentContentFileDocName",
+    "status": "DOWNLOADED",
+    "path": "official-files/139235-documentContentFileDocName.docx",
+    "bytes": 42861,
+    "sha256": "ebcc2c831785f59881ac73296ffd6c33982683ada723d17a63babef6f7a5fdda"
+  },
+  {
+    "id": "28168",
+    "name": "QD 312.1992.zip",
+    "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/minio/buckets/vbpl/28168/QD%20312.1992.zip/download",
+    "field": "related",
+    "status": "DOWNLOADED",
+    "path": "official-files/28168-related.zip",
+    "bytes": 4629,
+    "sha256": "72db9fe871e4877a0935f202079d6d9ffd21966368a42ad912af3f21062a75a1"
+  },
+  {
+    "id": "125271",
+    "name": "47.2017.qđ-ubnd kem theo.doc",
+    "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/minio/buckets/vbpl/125271/47.2017.q%C4%91-ubnd%20kem%20theo.doc/download",
+    "field": "documentContentFileDocName",
+    "status": "FAILED",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "99935",
+    "name": "VanBanGoc_53.2015.QĐ-UBND.pdf",
+    "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/minio/buckets/vbpl/99935/VanBanGoc_53.2015.Q%C4%90-UBND.pdf/download",
+    "field": "documentContentFileName",
+    "status": "DOWNLOADED",
+    "path": "official-files/99935-documentContentFileName.pdf",
+    "bytes": 154743,
+    "sha256": "c677da1d6896f95ba637ac0718a63ec3547c792eea8cbb86879265d56afa3f5d"
+  },
+  {
+    "id": "99935",
+    "name": "53.2015.QĐ_UBND.doc",
+    "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/minio/buckets/vbpl/99935/53.2015.Q%C4%90_UBND.doc/download",
+    "field": "documentContentFileDocName",
+    "status": "FAILED",
+    "error": "HTTP Error 404: Not Found"
+  },
+  {
+    "id": "34599",
+    "name": "VanBanGoc_750.QĐ.UB.pdf",
+    "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/minio/buckets/vbpl/34599/VanBanGoc_750.Q%C4%90.UB.pdf/download",
+    "field": "documentContentFileName",
+    "status": "DOWNLOADED",
+    "path": "official-files/34599-documentContentFileName.pdf",
+    "bytes": 3246900,
+    "sha256": "a5907137a67b2db92db13ce0df4f0996ca1ba140370520480c313edfb760effa"
+  },
+  {
+    "id": "34599",
+    "name": "750.QĐ.UB.doc",
+    "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/minio/buckets/vbpl/34599/750.Q%C4%90.UB.doc/download",
+    "field": "documentContentFileDocName",
+    "status": "FAILED",
+    "error": "HTTP Error 404: Not Found"
+  }
+]

@@ -1,0 +1,29 @@
+# Rà 10 văn bản nghi thiếu phần kèm theo
+
+Đối chiếu ngày 04/12/2026 trên 10 dòng `ATTACHMENT_NOT_SHOWN_IN_SHORT_TEXT` trong [short_documents_review.csv](../short_documents_review.csv).
+
+- **Cả 10 DOCX giữ đủ phần chữ có trong HTML.** So sánh toàn bộ chữ trong thân HTML với chữ trong `word/document.xml` sau khi chuẩn hóa Unicode và bỏ khoảng trắng. Cả 10 HTML từ snapshot cũng khớp từng byte với trường HTML trong bản ghi VBPL đã lưu. Các dấu vân tay SHA-256 khớp với lần rà trước. [Kết quả đối chiếu](comparisons.json)
+- **5 ca thấy phần kèm theo trong tệp chính thức**, **2 ca thấy trong bản chép công khai**, **3 ca chưa tìm thấy nội dung kèm theo**. Các nhận định này áp dụng cho nguồn đã kiểm tra của từng ID. Dữ liệu nghiên cứu được lưu riêng dưới thư mục này.
+
+## Kết quả từng ID
+
+| ID | Văn bản | Kết quả đối chiếu |
+| --- | --- | --- |
+| 94560 | 11/2015/QĐ-UBND · Hải Dương | DOCX dừng ở quyết định. PDF ký đóng dấu có Quy định mức trần thù lao công chứng và thù lao dịch thuật từ trang PDF 2, có bảng mức thu ở Điều 6–7, trang 4–5. Bản scan cần đọc lại từng hàng và cột khi khôi phục. [PDF gốc](official-files/94560-documentContentFileName.pdf) · [Hồ sơ VBPL](https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/94560) |
+| 124081 | 11/2017/QĐ-UBND · Hải Dương | DOCX dừng ở quyết định. PDF có Quy chế quản lý, khai thác và sử dụng cơ sở dữ liệu công chứng từ trang PDF 3 đến 10. Lớp chữ nhận dạng sai dấu và khoảng cách nên cần so với ảnh trang. [PDF gốc](official-files/124081-documentContentFileName.pdf) · [Hồ sơ VBPL](https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/124081) |
+| 139235 | 29/2019/QĐ-UBND · Bình Dương | DOCX trong kho chỉ có quyết định. VBPL có tệp Word riêng gồm Điều 1–25 của Quy chế khai thác, sử dụng và quản lý cơ sở dữ liệu công chứng. Phần quy chế nằm từ trang PDF 2 và kết thúc ở trang 12 của bản ký. [Word kèm theo](official-files/139235-documentContentFileDocName.docx) · [PDF ký](official-files/139235-documentContentFileName.pdf) · [Hồ sơ VBPL](https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/139235) |
+| 28168 | 312/QĐ-UB · Lào Cai | Điều 1 ban hành quy định tạm thời về lệ phí công chứng. ZIP trên VBPL có một DOC. Đọc luồng chữ của tệp DOC xác nhận tệp kết thúc sau Điều 3 và chữ ký, chưa tìm thấy quy định lệ phí kèm theo. [ZIP gốc](official-files/28168-related.zip) · [Chữ trích từ DOC](28168-doc-text.json) · [Hồ sơ VBPL](https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/28168) |
+| 99265 | 4568/QĐ-UBND · Nghệ An | Bản chép công khai có Quy định tiêu chí xét duyệt hồ sơ thành lập Văn phòng công chứng, ghi đúng quyết định, ngày ban hành và có các điều chấm điểm. Hồ sơ VBPL chưa cung cấp tệp gốc dùng được. [Bản chép](https://thuvienphapluat.vn/van-ban/Dich-vu-phap-ly/Quyet-dinh-4568-QD-UBND-tieu-chi-xet-duyet-ho-so-thanh-lap-van-phong-cong-chung-Nghe-An-2015-294880.aspx) · [Hồ sơ VBPL](https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/99265) |
+| 72816 | 45/1999/QĐ-UBND · Quảng Bình | Điều 1 nhắc thủ tục công chứng di chúc kèm theo. Mục lục Công báo ghi `45/1999/QĐ-UB`, khác hậu tố trong metadata. Chưa tìm được nội dung thủ tục hoặc bản gốc để xác minh lại số. [Mục lục Công báo](https://congbao.quangbinh.gov.vn/webpages/content/localdoc.faces%3Bjsessionid%3DDF845E30D4A3946DEB82EBD95598D183?a=1&c=0&year=1999) · [Hồ sơ VBPL](https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/72816) |
+| 125271 | 47/2017/QĐ-UBND · Lai Châu | VBPL liệt kê DOC kèm theo nhưng đường tải trả HTTP 404. Bản chép công khai có phần quy định xét duyệt Văn phòng công chứng, gồm tiêu chí và thang điểm. Danh mục tỉnh xác nhận danh tính quyết định. [Danh mục tỉnh](https://laichau.gov.vn/upload/2000066/20200204/QD_24.pdf#page=15) · [Bản chép](https://thuvienphapluat.vn/van-ban/Dich-vu-phap-ly/Quyet-dinh-47-2017-QD-UBND-xet-duyet-ho-so-de-nghi-thanh-lap-Van-phong-cong-chung-Lai-Chau-363798.aspx) · [Hồ sơ VBPL](https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/125271) |
+| 99935 | 53/2015/QĐ-UBND · Phú Yên | PDF Công báo có Quy định tiêu chí xét duyệt hồ sơ đề nghị thành lập Văn phòng công chứng từ trang PDF 2 đến Điều 20 ở trang 7. Lớp chữ có lỗi mã dấu tiếng Việt, cần đối chiếu hình trang. [PDF Công báo](official-files/99935-documentContentFileName.pdf) · [Hồ sơ VBPL](https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/99935) |
+| 34599 | 750 QĐ/UB · Hải Phòng | PDF gốc có Quy định về hợp thức hóa quyền sử dụng đất, quyền sở hữu nhà từ trang PDF 3 đến 8. Bản scan mờ, cần soát chữ và các con số khi khôi phục. [PDF gốc](official-files/34599-documentContentFileName.pdf) · [Hồ sơ VBPL](https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/34599) |
+| 4835 | 99/2000/QĐ-UB · Nghệ An | Điều 1 nhắc Quy chế hoạt động của Ban Chỉ đạo thi hành án dân sự. Chưa tìm được phần quy chế trong nguồn đã kiểm tra. [Hồ sơ VBPL](https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/4835) |
+
+## Bàn giao bước khôi phục
+
+1. Thử với **139235** ở thư mục kiểm thử. Giữ phần quyết định và ghép quy chế Word chính thức theo thứ tự trong PDF ký. Giữ cùng ID và ghi nguồn riêng cho hai phần.
+2. Đối chiếu Điều 1–25 với PDF ký và chạy Parser trên hai phần. Kiểm tra Parser phân biệt được điều của quyết định với điều cùng số trong quy chế. Dùng kết quả đó để duyệt dữ liệu trước khi đưa vào LightRAG.
+3. Xử lý 4 ca có PDF theo mức độ đọc được. Ưu tiên kiểm tra bảng của 94560. Hai bản chép chỉ hỗ trợ đối chiếu trong lúc tìm bản chính thức. Ba ca chưa thấy nội dung kèm theo giữ trạng thái chờ nguồn.
+
+[Nhật ký tải tệp chính thức](official-downloads.json) ghi URL gốc, SHA-256 và các lượt HTTP 404. Thư mục `snapshot-html` lưu HTML của cả 10 ID. Một ảnh nhỏ trong HTML của 94560 trỏ tới đường dẫn file cục bộ từ lúc tạo HTML. Phần quy định và các bảng trong PDF nằm trên các trang riêng.

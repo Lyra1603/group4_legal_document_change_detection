@@ -1,0 +1,13 @@
+{
+  "baseline_total": 18,
+  "baseline_converted": 0,
+  "default_after_converted": 12,
+  "default_after_table_rejected": 6,
+  "explicit_table_review_converted": 6,
+  "independent_full_text_matches": 18,
+  "unit_data_tests_passed": 122,
+  "corpus_replaced": false,
+  "csv_statuses_changed": false,
+  "default_table_policy": "reject",
+  "table_review_policy": "linearize requires report; column/merge semantics unverified"
+}

@@ -1,0 +1,51 @@
+{
+  "schema_version": "readiness-review-0.1",
+  "purpose": "Independent review registry; not wired to current ingest",
+  "primary_key": "id",
+  "immutable_inputs": [
+    "id",
+    "source_revision",
+    "source_sha256",
+    "docx_sha256"
+  ],
+  "review_fields": {
+    "parser_review": [
+      "NOT_REVIEWED",
+      "READY",
+      "READY_WITH_LIMITATIONS",
+      "BLOCKED"
+    ],
+    "civil_domain_review": [
+      "NOT_REVIEWED",
+      "CORE",
+      "RELATED",
+      "OUT_OF_SCOPE",
+      "AMBIGUOUS"
+    ],
+    "legal_version_review": [
+      "NOT_REVIEWED",
+      "REPORTED_ONLY",
+      "VERIFIED",
+      "CONFLICT"
+    ],
+    "corpus_release_decision": [
+      "PENDING",
+      "READY",
+      "HOLD",
+      "EXCLUDED"
+    ]
+  },
+  "requirements_for_READY": [
+    "source content completeness assessed with evidence",
+    "conversion fidelity checked",
+    "parser warnings reviewed",
+    "domain scope reviewed",
+    "reviewer and evidence recorded"
+  ],
+  "notes": [
+    "READY is not legal advice or a declaration of current legal validity",
+    "Historical and expired texts may be required as V1",
+    "Metadata-only graph nodes must remain explicitly missing full text",
+    "No auto release from download success or text length"
+  ]
+}

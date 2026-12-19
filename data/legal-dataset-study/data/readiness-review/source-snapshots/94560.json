@@ -1,0 +1,122 @@
+{
+  "id": "94560",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/94560",
+  "fetched_at": "2026-12-04T07:26:44.275037+00:00",
+  "http_status": 200,
+  "sha256": "13531cbcd0fffd7893ffa41e5d891890a3f313123a01194bf8efc315441771fd",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "94560",
+      "docType": {
+        "id": "0a5362e8-cdca-436e-96cd-979598df3b16",
+        "name": "Quyết định",
+        "code": "QĐ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "11/2015/QĐ-UBND",
+      "title": "Quyết định số 11/2015/QĐ-UBND Ban hành mức trần thù lao công chứng và thù lao dịch thuật trên địa bàn tỉnh Hải Dương",
+      "applicationNote": null,
+      "issueDate": "2015-06-26T00:00:00",
+      "effFrom": "2015-07-06T00:00:00",
+      "effTo": "2025-02-03T00:00:00",
+      "publicDate": null,
+      "effStatus": {
+        "id": "f55c1469-4341-4274-93ef-32b283db4dbd",
+        "name": "Hết hiệu lực toàn bộ",
+        "code": "HHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-01-10T10:18:07",
+      "agencyName": "UBND tỉnh Hải Dương",
+      "organization": {
+        "id": "7b1df630-7b20-4643-ba72-bd236a33a5a0",
+        "code": "H31",
+        "name": "Hải Phòng",
+        "nameEn": "Hải Phòng",
+        "shortName": null,
+        "orgType": "1"
+      },
+      "isLw": false,
+      "documentContent": {
+        "id": "94560",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<p>QUYẾT ĐỊNH</p>\n<p>Ban hành mức trần thù lao công chứng và thù lao dịch thuật</p>\n<p>trên địa bàn tỉnh Hải Dương</p>\n<p>______________________&nbsp;</p>\n<p><img height=\"12\" src=\"file:///C:/Users/Admin/AppData/Local/Temp/msohtmlclip1/01/clip_image001.gif\" width=\"616\"></p>\n<p align=\"center\">&nbsp;</p>\n<p align=\"center\"><strong>ỦY BAN NHÂN DÂN TỈNH HẢI DƯƠNG</strong></p>\n<p>Căn cứ Luật Tổ chức HĐNN và UBND ngày 26 tháng 11 năm 2003;</p>\n<p>Căn cứ Luật Công chứng ngày 20 tháng 6 năm 2014;</p>\n<p>Căn cứ Nghị định số 23/2015/NĐ-CP ngày 16 tháng 02 năm 2015 Về cấp bản sao từ sổ gốc, chứng thực bản sao từ bản chính, chứng thực chữ ký và chứng thực hợp đồng, giao dịch;</p>\n<p>Xét đề nghị của Giám đốc Sở Tư pháp tại Tờ trình số 412/TTr-STP ngày 28/5/2015.</p>\n<p align=\"center\"><strong>QUYẾT ĐỊNH:</strong></p>\n<p><strong>Điều 1.</strong> Ban hành kèm theo Quyết định này Quy định mức trần thù lao công chứng và thù lao dịch thuật trên địa bàn tỉnh Hải Dương.</p>\n<p><strong>Điều 2.</strong> Quyết định này có hiệu lực sau 10 ngày kể từ ngày ký.</p>\n<p><strong>Điều 3. </strong>Chánh Văn phòng Ủy ban nhân dân tỉnh, Giám đốc các Sở, ban, ngành; Thủ trưởng các cơ quan, đơn vị; Chủ tịch Ủy ban nhân dân các huyện, thành phố, thị xã; các tổ chức hành nghề công chứng và các tổ chức, cá nhân có liên quan căn cứ Quyết định thi hành./.&nbsp;</p>\n<p>&nbsp;</p>\n<p>&nbsp;</p>\n<p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": "VanBanGoc_11.2015.QĐ.UBND.pdf",
+      "documentContentFileDocName": "11.2015.QĐ.UBND.doc",
+      "documentIssues": [
+        {
+          "id": "4d019a0d-f714-4f50-b877-2de08b1be19b",
+          "agencyId": "548",
+          "agencyName": "UBND tỉnh Hải Dương",
+          "agencyNameEn": "Ủy ban nhân dân tỉnh Hải Dương",
+          "agencyCode": "ỦBNDTHD",
+          "personId": "363",
+          "personName": "Nguyễn Mạnh Hiển",
+          "jobTitleId": "09193239-ffec-4dcf-bb42-38d9585d0b33",
+          "jobTitleCode": "CTich",
+          "jobTitleName": "Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [
+        {
+          "id": "nganh_151",
+          "name": "Ngành Tư pháp",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "14ceb647-839e-44b0-acea-b5697774e908",
+          "fileName": "94560_body_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "94560_body_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "INITIAL",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 19,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": true,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

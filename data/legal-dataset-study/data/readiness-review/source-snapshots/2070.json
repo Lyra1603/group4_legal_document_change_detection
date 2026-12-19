@@ -1,0 +1,114 @@
+{
+  "id": "2070",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/2070",
+  "fetched_at": "2026-12-04T07:26:45.946816+00:00",
+  "http_status": 200,
+  "sha256": "427592eaf233a113461e63270b84586215ea8955837fc9a3593e071b0cba4ebc",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "2070",
+      "docType": {
+        "id": "044d941c-40de-45b9-ae84-51f5a730bfe0",
+        "name": "Nghị quyết",
+        "code": "NQ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "Không số",
+      "title": "Nghị quyết số Không số Về việc thực hiện miễn thuế nông nghiệp theo Di chúc của Chủ tịch Hồ Chí Minh",
+      "applicationNote": null,
+      "issueDate": "1990-06-30T00:00:00",
+      "effFrom": "1990-06-30T00:00:00",
+      "effTo": null,
+      "publicDate": null,
+      "effStatus": {
+        "id": "1419f6be-4a15-44a7-97ac-ea042770a514",
+        "name": "Còn hiệu lực",
+        "code": "CHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-04-09T12:32:57",
+      "agencyName": "Quốc hội",
+      "organization": {
+        "id": "48d06220-2e7a-11f1-8a78-2f6cb1ad99f5",
+        "code": "TW",
+        "name": "Tài khoản trung ương",
+        "nameEn": "TW",
+        "shortName": "Trung ương",
+        "orgType": "0"
+      },
+      "isLw": true,
+      "documentContent": {
+        "id": "2070",
+        "title": null,
+        "content": "<html>\n <head></head>\n <body>\n  <table border=\"0\" style=\"border-collapse: collapse; width: 99.802%; height: 117.781px;\">\n   <colgroup>\n    <col style=\"width: 50.3316%;\">\n    <col style=\"width: 49.6684%;\">\n   </colgroup>\n   <tbody>\n    <tr style=\"height: 117.781px;\">\n     <td style=\"text-align: center;\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\"><strong>QUỐC HỘI</strong></span><br><span style=\"text-decoration: underline;\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\"><b>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</b></span></span></td>\n     <td style=\"text-align: center;\">\n      <p style=\"font-family: 'Times New Roman', Times, serif;\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\"><b>CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM<br>\n          Độc lập - Tự do - Hạnh phúc<br><span style=\"text-decoration: underline;\">&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</span><br></b></span></p>\n      <p style=\"font-family: 'Times New Roman', Times, serif;\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\"><i>Hà Nội, ngày 30 tháng 6 năm 1990</i></span></p></td>\n    </tr>\n   </tbody>\n  </table>\n  <p align=\"CENTER\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\"><b>NGHỊ QUYẾT</b></span></p>\n  <p align=\"CENTER\" style=\"font-family: 'Times New Roman', Times, serif;\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\">VỀ VIỆC THỰC HIỆN MIỄN THUẾ NÔNG NGHIỆP THEO DI CHÚC CỦA CHỦ TỊCH HỒ&nbsp;</span></p>\n  <p align=\"CENTER\" style=\"font-family: 'Times New Roman', Times, serif;\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\">CHÍ MINH</span></p>\n  <p align=\"CENTER\" style=\"font-family: 'Times New Roman', Times, serif;\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\"><b>QUỐC HỘI&nbsp;</b><b>NƯỚC CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM</b></span></p>\n  <p><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\"><i>Căn cứ vào Điều 83 của Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam ;</i></span></p>\n  <p><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\"><i>Theo đề nghị của Chủ tịch Hội đồng Bộ trưởng và ý kiến của các đại biểu Quốc hội;&nbsp;</i></span></p>\n  <p align=\"CENTER\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\"><b>QUYẾT NGHỊ :</b> </span></p>\n  <p id=\"18d80ca0-528b-11f1-b197-d7808dce02ba\" class=\"prov-section\" style=\"font-size: 14px; text-align: left;\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\">1- Thực hiện miễn thuế nông nghiệp theo Di chúc của Chủ tịch Hồ Chí Minh trong hai năm 1990 và 1991, mỗi năm miễn 50% theo số thuế ghi thu tính theo hạng đất năm 1989.</span></p>\n  <p id=\"1e430fd0-608e-11f1-9970-c178ef29687e\" class=\"prov-section\" style=\"font-size: 14px; text-align: left;\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\">2- Giao cho Hội đồng Bộ trưởng tổ chức, hướng dẫn thực hiện việc miễn thuế này.</span></p>\n  <p class=\"prov-content\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\">Nghị quyết này đã được Quốc hội nước Cộng hoà xã hội chủ nghĩa Việt Nam khoá VIII, kỳ họp thứ 7 thông qua ngày 30 tháng 6 năm 1990.&nbsp;&nbsp;</span></p>\n  <table border=\"0\" style=\"border-collapse: collapse; width: 99.0039%; height: 93px;\">\n   <colgroup>\n    <col style=\"width: 49.9978%;\">\n    <col style=\"width: 50.0022%;\">\n   </colgroup>\n   <tbody>\n    <tr style=\"height: 92px;\">\n     <td></td>\n     <td>\n      <p class=\"MsoNormal\" align=\"center\" style=\"margin-bottom: 6pt;\"><span style=\"font-size: 14px; font-family: 'times new roman', times, serif;\"><b>Lê Quang Đạo</b></span></p>\n      <p class=\"MsoNormal\" align=\"center\" style=\"margin-bottom: 6pt; font-family: 'Times New Roman', Times, serif;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\">(Đã ký)</span></p></td>\n    </tr>\n   </tbody>\n  </table>\n  <p></p>\n </body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": null,
+      "documentContentFileDocName": "Khong_so_37889.doc",
+      "documentIssues": [
+        {
+          "id": "22249d76-4732-4794-8294-6ffed5c76c09",
+          "agencyId": "55",
+          "agencyName": "Quốc hội",
+          "agencyNameEn": "National Assembly of Vietnam",
+          "agencyCode": "QH",
+          "personId": "604",
+          "personName": "Lê Quang Đạo",
+          "jobTitleId": "28da0087-8afd-420c-875c-b2369e212c3e",
+          "jobTitleCode": "CTQH",
+          "jobTitleName": "Chủ tịch Quốc hội",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [
+        {
+          "id": "67",
+          "name": "Dân tộc",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "FPT_RV_DONE",
+      "reviewed": true,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 58,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": null,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

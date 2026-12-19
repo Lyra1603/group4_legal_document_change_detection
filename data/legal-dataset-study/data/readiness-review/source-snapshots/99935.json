@@ -1,0 +1,122 @@
+{
+  "id": "99935",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/99935",
+  "fetched_at": "2026-12-04T07:26:45.699207+00:00",
+  "http_status": 200,
+  "sha256": "98857f6107135febd25975314218ae107f237a571efa40585dc26d1f363575cb",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "99935",
+      "docType": {
+        "id": "0a5362e8-cdca-436e-96cd-979598df3b16",
+        "name": "Quyết định",
+        "code": "QĐ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "53/2015/QĐ-UBND",
+      "title": "Quyết định số 53/2015/QĐ-UBND Ban hành Quy định tiêu chí xét duyệt hồ sơ đề nghị\n thành lập Văn phòng công chứng trên địa bàn tỉnh Phú Yên",
+      "applicationNote": null,
+      "issueDate": "2015-11-20T00:00:00",
+      "effFrom": "2015-12-01T00:00:00",
+      "effTo": "2020-02-01T00:00:00",
+      "publicDate": null,
+      "effStatus": {
+        "id": "f55c1469-4341-4274-93ef-32b283db4dbd",
+        "name": "Hết hiệu lực toàn bộ",
+        "code": "HHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-01-10T10:16:26",
+      "agencyName": "UBND tỉnh Phú Yên",
+      "organization": {
+        "id": "45c31bf5-cd4e-4077-a67a-45ea19827f61",
+        "code": "H66",
+        "name": "Đắk Lắk",
+        "nameEn": "Đắk Lắk",
+        "shortName": null,
+        "orgType": "1"
+      },
+      "isLw": false,
+      "documentContent": {
+        "id": "99935",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<p align=\"center\"><strong>QUYẾT ĐỊNH</strong></p>\n<p align=\"center\"><strong>Ban hành Quy định tiêu chí xét duyệt hồ sơ đề nghị</strong></p>\n<p align=\"center\"><strong>&nbsp;thành lập Văn phòng công chứng trên địa bàn tỉnh Phú Yên</strong></p>\n<p align=\"center\"><strong>­­­­­­___________________</strong></p>\n<p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p>\n<p align=\"center\"><strong>ỦY BAN NHÂN DÂN TỈNH PHÚ YÊN</strong></p>\n<p>&nbsp;</p>\n<p>Căn cứ Luật Tổ chức HĐND và UBND ngày 26/11/2003;</p>\n<p>Căn cứ Luật Công chứng ngày 20/6/2014;</p>\n<p>Căn cứ Nghị định số 29/2015/NĐ-CP ngày 15/3/2015 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Công chứng;</p>\n<p>Theo đề nghị của Giám đốc Sở Tư pháp tại Tờ trình số 72/TTr-STP ngày 20/10/2015,</p>\n<p>&nbsp;</p>\n<p align=\"center\"><strong>QUYẾT ĐỊNH:</strong></p>\n<p>&nbsp;</p>\n<p><strong>Điều 1.</strong> Ban hành kèm theo Quyết định này Quy định tiêu chí xét duyệt hồ sơ đề nghị thành lập Văn phòng công chứng trên địa bàn tỉnh Phú Yên.</p>\n<p><strong>Điều 2.</strong> Quyết định này có hiệu lực kể từ ngày 01 tháng 12 năm 2015.</p>\n<p><strong>Điều 3.</strong> Chánh Văn phòng Ủy ban nhân dân tỉnh, Giám đốc Sở Tư pháp, Thủ trưởng các cơ quan, tổ chức và cá nhân có liên quan chịu trách nhiệm thi hành Quyết định này./.</p>\n<p>&nbsp;</p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": "VanBanGoc_53.2015.QĐ-UBND.pdf",
+      "documentContentFileDocName": "53.2015.QĐ_UBND.doc",
+      "documentIssues": [
+        {
+          "id": "d40b4c5e-56c1-440b-8cb4-11da03a015ad",
+          "agencyId": "594",
+          "agencyName": "UBND tỉnh Phú Yên",
+          "agencyNameEn": "Ủy ban nhân dân tỉnh Phú Yên",
+          "agencyCode": "ỦBNDTPY",
+          "personId": "1513",
+          "personName": "Lê Văn Trúc",
+          "jobTitleId": "8a68e876-323e-4049-b068-12ba35811169",
+          "jobTitleCode": "PCT",
+          "jobTitleName": "Phó Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [
+        {
+          "id": "nganh_65",
+          "name": "Tư pháp",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "e6905ef8-7db3-4f1d-ad2c-538f7d984642",
+          "fileName": "99935_body_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "99935_body_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "INITIAL",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 20,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": true,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

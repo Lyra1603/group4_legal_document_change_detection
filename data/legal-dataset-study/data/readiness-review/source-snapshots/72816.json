@@ -1,0 +1,122 @@
+{
+  "id": "72816",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/72816",
+  "fetched_at": "2026-12-04T07:26:45.213098+00:00",
+  "http_status": 200,
+  "sha256": "f7c48612beafca2d520e45bd141d895ac327e774c170196d43f2bc35bf640be3",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "72816",
+      "docType": {
+        "id": "0a5362e8-cdca-436e-96cd-979598df3b16",
+        "name": "Quyết định",
+        "code": "QĐ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "45/1999/QĐ-UBND",
+      "title": "Quyết định số 45/1999/QĐ-UBND Về việc ban hành Quy định về thủ tục, quy trình công chứng di chúc",
+      "applicationNote": "Căn cứ ban hành hết HL\t\nĐã được công bố hết hiệu lực",
+      "issueDate": "1999-11-19T00:00:00",
+      "effFrom": "1999-11-19T00:00:00",
+      "effTo": "2007-07-01T00:00:00",
+      "publicDate": null,
+      "effStatus": {
+        "id": "f55c1469-4341-4274-93ef-32b283db4dbd",
+        "name": "Hết hiệu lực toàn bộ",
+        "code": "HHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-01-10T11:04:59",
+      "agencyName": "UBND tỉnh Quảng Bình",
+      "organization": {
+        "id": "0074888a-fe4a-46f2-873f-4142c564b684",
+        "code": "H44",
+        "name": "Quảng Trị",
+        "nameEn": "Quảng Trị",
+        "shortName": null,
+        "orgType": "1"
+      },
+      "isLw": false,
+      "documentContent": {
+        "id": "72816",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<h2 style=\"text-align:center;\"><span style=\"font-size:12px;\">QUYẾT ĐỊNH CỦA UBND TỈNH</span></h2>\n<h4 style=\"text-align:center;\"><span style=\"font-size:12px;\">Về việc ban hành Quy định về thủ tục, quy trình công chứng di chúc</span></h4>\n<p style=\"text-align:center;\"><span style=\"font-size:12px;\">________________________</span></p>\n<p style=\"text-align:center;\"><span style=\"font-size:12px;\"><strong>ỦY BAN NHÂN DÂN TỈNH QUẢNG BÌNH</strong></span></p>\n<p><em>- Căn cứ Luật Tổ chức Hội đồng nhân dân và Uỷ ban nhân dân ngày 21 tháng 6 năm 1994;</em></p>\n<p><em>- Căn cứ Nghị định số 31/CP ngày 18 tháng 5 năm 1996 của Chính phủ và Thông tư số 1411/TT-CC ngày 03/10/1996 của Bộ Tư pháp hướng dẫn thực hiện Nghị định số 31/CP về tổ chức và hoạt động công chứng Nhà nước;</em></p>\n<p>- Theo đề nghị của Giám đốc Sở Tư pháp và kết quả của cuộc hội thảo CCHC về công chứng ngày 10/9/1999,</p>\n<h2 style=\"text-align:center;\"><span style=\"font-size:12px;\">QUYẾT ĐỊNH</span></h2>\n<p><strong>Điều 1: </strong>Nay ban hành kèm theo Quyết định này bản Quy định về thủ tục, quy trình công chứng di chúc để áp dụng thống nhất trong toàn tỉnh.</p>\n<p><strong>Điều 2: </strong>Quyết định này có hiệu lực kể từ ngày ký. Các quy định trước đây trái với Quyết định này đều bãi bỏ.</p>\n<p><strong>Điều 3: </strong>Chánh Văn phòng UBND tỉnh, Giám đốc Sở Tư pháp, Thủ trưởng các Ban ngành liên quan và Chủ tịch UBND các huyện, thị xã chịu trách nhiệm thi hành Quyết định này.</p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": null,
+      "documentContentFileDocName": null,
+      "documentIssues": [
+        {
+          "id": "b5931678-258a-47d4-b94a-525e5b32f18f",
+          "agencyId": "564",
+          "agencyName": "UBND tỉnh Quảng Bình",
+          "agencyNameEn": "Ủy ban nhân dân tỉnh Quảng Bình",
+          "agencyCode": "ỦBNDTQB",
+          "personId": "2210",
+          "personName": "Phạm Phước",
+          "jobTitleId": "09193239-ffec-4dcf-bb42-38d9585d0b33",
+          "jobTitleCode": "CTich",
+          "jobTitleName": "Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [
+        {
+          "id": "nganh_65",
+          "name": "Tư pháp",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentFields": [
+        {
+          "id": "6750",
+          "name": "Hộ tịch, quốc tịch, chứng thực",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "9b8c83c5-ca2d-463b-8f43-ff22b4d2552c",
+          "fileName": "72816_body_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "72816_body_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "INITIAL",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 20,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": null,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

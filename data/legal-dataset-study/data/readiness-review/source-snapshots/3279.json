@@ -1,0 +1,106 @@
+{
+  "id": "3279",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/3279",
+  "fetched_at": "2026-12-04T07:26:45.276522+00:00",
+  "http_status": 200,
+  "sha256": "e52c69a68e41106412de6c87c1b13078aff6f078466e6c38510a0d0d5e5a1cff",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "3279",
+      "docType": {
+        "id": "044d941c-40de-45b9-ae84-51f5a730bfe0",
+        "name": "Nghị quyết",
+        "code": "NQ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "615-NQ/HĐNN7",
+      "title": "Nghị quyết số 615-NQ/HĐNN7 Phê chuẩn Hiệp định tương trợ tư pháp và vấn đề dân sự, gia đình, lao động và hình sự giữa Việt Nam và Cu Ba",
+      "applicationNote": null,
+      "issueDate": "1985-03-26T00:00:00",
+      "effFrom": "1985-04-10T00:00:00",
+      "effTo": null,
+      "publicDate": null,
+      "effStatus": {
+        "id": "1419f6be-4a15-44a7-97ac-ea042770a514",
+        "name": "Còn hiệu lực",
+        "code": "CHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-04-04T09:01:39",
+      "agencyName": "Hội đồng Nhà nước",
+      "organization": {
+        "id": "48d06220-2e7a-11f1-8a78-2f6cb1ad99f5",
+        "code": "TW",
+        "name": "Tài khoản trung ương",
+        "nameEn": "TW",
+        "shortName": "Trung ương",
+        "orgType": "0"
+      },
+      "isLw": false,
+      "documentContent": {
+        "id": "3279",
+        "title": null,
+        "content": "<body>\n <table border=\"0\" style=\"border-collapse: collapse; width: 100%;\">\n  <colgroup>\n   <col style=\"width: 49.9619%;\">\n   <col style=\"width: 49.9619%;\">\n  </colgroup>\n  <tbody>\n   <tr>\n    <td style=\"text-align: center;\">\n     <p class=\"MsoNormal\"><b><span>HỘI ĐỒNG NHÀ NƯỚC</span></b><b><span><br></span></b><b><span>********</span></b></p></td>\n    <td style=\"text-align: center;\">\n     <p class=\"MsoNormal\"><b><span>CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM</span></b><b><span><br></span></b><b><span>Độc lập - Tự do - Hạnh phúc</span></b><b><span><br></span></b><b><span>********</span></b></p></td>\n   </tr>\n   <tr>\n    <td style=\"text-align: center;\">\n     <p class=\"MsoNormal\"><span>Số: 615NQ/HĐNN7</span></p></td>\n    <td style=\"text-align: center;\">\n     <p class=\"MsoNormal\"><i><span>Hà Nội , ngày 26 tháng 3 năm 1985</span></i></p></td>\n   </tr>\n  </tbody>\n </table>\n <p align=\"CENTER\"><span style=\"font-size: 14px;\"><b><span style=\"font-family: 'Times New Roman';\">QUYẾT ĐỊNH</span></b></span></p>\n <p class=\"MsoNormal\" align=\"center\"><span>PHÊ CHUẨN HIỆP ĐỊNH TƯƠNG TRỢ TƯ PHÁP VÀ VẤN ĐỀ DÂN SỰ, </span></p>\n <p class=\"MsoNormal\" align=\"center\" style=\"font-family: 'Times New Roman', Times, serif;\"><span>GIA ĐỊNH, LAO ĐỘNG VÀ HÌNH SỰ GIỮA NƯỚC CỘNG HÒA XÃ HỘI</span></p>\n <p class=\"MsoNormal\" align=\"center\" style=\"font-family: 'Times New Roman', Times, serif;\"><span>&nbsp;CHỦ NGHĨA VIỆT NAM VÀ NƯỚC CỘNG HÒA CU-BA</span><span></span></p>\n <p align=\"CENTER\"><strong><span style=\"font-family: Times New Roman; font-size: small;\">HỘI ĐỒNG NHÀ NƯỚC </span></strong><strong><span style=\"font-family: Times New Roman; font-size: small;\">NƯỚC CỘNG HOÀ XÃ HỘI CHỦ NGHĨA </span></strong></p>\n <p align=\"CENTER\" style=\"font-family: 'Times New Roman', Times, serif;\"><strong><span style=\"font-family: Times New Roman; font-size: small;\">VIỆT NAM</span></strong></p>\n <p align=\"JUSTIFY\"><span style=\"color: #000000;\"><i><span style=\"font-family: 'Times New Roman';\">Căn cứ vào Điều 100 của Hiến pháp nước Cộng hoà xã hội chủ nghĩa Việt Nam;</span></i></span></p>\n <p align=\"JUSTIFY\"><span style=\"color: #000000;\"><i><span style=\"font-family: 'Times New Roman';\">Theo đề nghị của Hội đồng bộ trưởng; </span></i></span></p>\n <p align=\"CENTER\"><b><span style=\"font-family: Times New Roman; font-size: small;\">QUYẾT ĐỊNH: </span></b></p>\n <p><span style=\"font-family: Times New Roman;\">Phê chuẩn Hiệp định tương trợ tư pháp về các vấn đề dân sự, gia đình, lao động và </span></p>\n <p><span style=\"font-family: Times New Roman;\">hình sự giữa nước Cộng hoà xã hội chủ nghĩa Việt Nam và nước Cộng hoà Cu-ba, ký tại La Ha-ba-na ngày 30 tháng 11 năm 1984.</span></p>\n <p><span style=\"font-family: Times New Roman;\">&nbsp;</span></p>\n <p><span style=\"font-family: Times New Roman;\">&nbsp;</span></p>\n <table border=\"0\" style=\"border-collapse: collapse; width: 100%; height: 34.7812px;\">\n  <colgroup>\n   <col style=\"width: 50%;\">\n   <col style=\"width: 50%;\">\n  </colgroup>\n  <tbody>\n   <tr style=\"height: 34.7812px;\">\n    <td></td>\n    <td>\n     <p class=\"MsoNormal\" align=\"center\"><b><span>Trường Chinh</span></b><span></span></p>\n     <p class=\"MsoNormal\" style=\"text-align: center;\"><span>(Đã ký)</span></p></td>\n   </tr>\n  </tbody>\n </table>\n <p><span style=\"font-family: Times New Roman;\">&nbsp;</span></p>\n</body>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": null,
+      "documentContentFileDocName": "615.NQ_HDNN7_36998.doc",
+      "documentIssues": [
+        {
+          "id": "6e7223ea-2e68-4fc1-921b-42dad0c06620",
+          "agencyId": "451",
+          "agencyName": "Hội đồng Nhà nước",
+          "agencyNameEn": "Hoi dong Nha nuoc",
+          "agencyCode": "HĐNN",
+          "personId": "496",
+          "personName": "Trường Chinh",
+          "jobTitleId": "09193239-ffec-4dcf-bb42-38d9585d0b33",
+          "jobTitleCode": "CTich",
+          "jobTitleName": "Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "RV_DONE",
+      "reviewed": true,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 22,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": null,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

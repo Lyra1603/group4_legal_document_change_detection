@@ -1,0 +1,106 @@
+{
+  "id": "21011",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/21011",
+  "fetched_at": "2026-12-04T07:26:43.784749+00:00",
+  "http_status": 200,
+  "sha256": "b9505b1294834772932016194cac731ca95b642725ecef7c00d3fc14d729b824",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "21011",
+      "docType": {
+        "id": "43323400-7d47-418e-80ef-a912a349d4e3",
+        "name": "Lệnh",
+        "code": "L-CTN",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "08/2003/L-CTN",
+      "title": "Lệnh số 08/2003/L-CTN Về việc công bố Pháp  lệnh Trọng tài thương mại",
+      "applicationNote": null,
+      "issueDate": "2003-03-10T00:00:00",
+      "effFrom": "2003-04-20T00:00:00",
+      "effTo": null,
+      "publicDate": null,
+      "effStatus": {
+        "id": "1419f6be-4a15-44a7-97ac-ea042770a514",
+        "name": "Còn hiệu lực",
+        "code": "CHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-03-20T15:22:46",
+      "agencyName": "Chủ tịch nước",
+      "organization": {
+        "id": "0bb113a0-2e7d-11f1-b674-dbbeeb0fa338",
+        "code": "  \t VPCTN",
+        "name": "Văn phòng Chủ tịch nước",
+        "nameEn": "Văn phòng Chủ tịch nước",
+        "shortName": "  \t VPCTN",
+        "orgType": "0"
+      },
+      "isLw": true,
+      "documentContent": {
+        "id": "21011",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<div class=\"Section1\">\n <p align=\"center\" style=\"text-align:center;\"><b><span style=\"font-size:12pt;font-family:'Times New Roman';\">LỆNH CỦA CHỦ TỊCH NƯỚC</span></b></p>\n <p align=\"center\" style=\"text-align:center;\"><b><i><span style=\"font-size:12pt;font-family:'Times New Roman';\">Về việc công bố Pháp lệnh Trọng tài thương mại</span></i></b></p>\n <br>\n <p align=\"center\" style=\"text-align:center;\"><b><span style=\"font-size:12pt;font-family:'Times New Roman';\"><span style=\"font-size:12pt;color:black;\">CHỦ TỊCH NƯỚC CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT </span><strong><span style=\"font-size:12pt;color:black;\">NAM</span></strong></span></b></p>\n <p><i><span style=\"font-size:12pt;font-family:'Times New Roman';\">Căn cứ vào Điều 103 và Điều 106 của Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam năm 1992 đã được sửa đổi, bổ sung theo Nghị quyết số 51/2001/QH10 ngày 25 tháng 12 năm 2001 của Quốc hội Khóa X, kỳ họp thứ 10;</span></i></p>\n <p><i><span style=\"font-size:12pt;font-family:'Times New Roman';\">Căn cứ vào Điều 19 của Luật Tổ chức Quốc hội,</span></i></p>\n <p><i><span style=\"font-size:12pt;font-family:'Times New Roman';\">Căn cứ vào Điều 51 của Luật Ban hành văn bản quy phạm pháp luật, </span></i></p>\n <br>\n <p align=\"center\"><b><span style=\"font-size:12pt;font-family:'Times New Roman';\">NAY CÔNG </span></b><b><span style=\"font-size:12pt;font-family:'Times New Roman';\">BỐ:</span></b></p>\n <p><span style=\"font-size:12pt;font-family:'Times New Roman';\">Pháp lệnh Trọng tài thương mại.</span></p>\n <p><span style=\"font-size:12pt;font-family:'Times New Roman';\">Đã được </span><span style=\"font-size:12pt;font-family:'Times New Roman';\">Ủ</span><span style=\"font-size:12pt;font-family:'Times New Roman';\">y ban Thường vụ Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam Khóa </span><span style=\"font-size:12pt;font-family:'Times New Roman';\">XI </span><span style=\"font-size:12pt;font-family:'Times New Roman';\">thông qua ngày 25 tháng 02 năm 2003./.</span></p>\n <p><span style=\"font-size:12pt;font-family:'Times New Roman';\">&nbsp;</span></p>\n</div>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": null,
+      "documentContentFileDocName": "08.2003.L.CTN.doc",
+      "documentIssues": [
+        {
+          "id": "ef034231-a7b0-4c63-8d37-825e9597469c",
+          "agencyId": "206bd655-1026-4f18-8204-b39980a6cd9d",
+          "agencyName": "Chủ tịch nước",
+          "agencyNameEn": "President of the Socialist Republic of Viet Nam",
+          "agencyCode": "CTN",
+          "personId": "242",
+          "personName": "Trần Đức Lương",
+          "jobTitleId": "09193239-ffec-4dcf-bb42-38d9585d0b33",
+          "jobTitleCode": "CTich",
+          "jobTitleName": "Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "RV_REJECT",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 55,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": null,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

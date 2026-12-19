@@ -1,0 +1,114 @@
+{
+  "id": "948",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/948",
+  "fetched_at": "2026-12-04T07:26:44.929117+00:00",
+  "http_status": 200,
+  "sha256": "6fa197c68a585defdc9ac5e861a19fd0fc59d0fc768b60258cce130da4b42f75",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "948",
+      "docType": {
+        "id": "044d941c-40de-45b9-ae84-51f5a730bfe0",
+        "name": "Nghị quyết",
+        "code": "NQ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "Không số",
+      "title": "Nghị quyết số Không số Về vấn đề luật hôn nhân và gia đình",
+      "applicationNote": "không còn phù hợp",
+      "issueDate": "1958-12-14T00:00:00",
+      "effFrom": "1958-12-29T00:00:00",
+      "effTo": "1960-01-01T01:00:00",
+      "publicDate": null,
+      "effStatus": {
+        "id": "f55c1469-4341-4274-93ef-32b283db4dbd",
+        "name": "Hết hiệu lực toàn bộ",
+        "code": "HHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": null,
+      "agencyName": "Quốc hội",
+      "organization": {
+        "id": "48d06220-2e7a-11f1-8a78-2f6cb1ad99f5",
+        "code": "TW",
+        "name": "Tài khoản trung ương",
+        "nameEn": "TW",
+        "shortName": "Trung ương",
+        "orgType": "0"
+      },
+      "isLw": true,
+      "documentContent": {
+        "id": "948",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<p>&nbsp;</p>\n<p>&nbsp;</p>\n<p>&nbsp;</p>\n<p>&nbsp;</p>\n<p>&nbsp;</p>\n<p>\n <title></title></p>\n<p><font face=\"Times New Roman\">&nbsp;</font></p>\n<p align=\"CENTER\"><b><font face=\"Times New Roman\" size=\"5\">NGHỊ QUYẾT</font></b></p>\n<p align=\"CENTER\"><b><font face=\"Times New Roman\" size=\"2\">NGÀY 14 THÁNG 12 NĂM 1958</font></b></p>\n<p align=\"CENTER\"><b><font face=\"Times New Roman\" size=\"2\">VỀ VẤN ĐỀ LUẬT HÔN NHÂN VÀ GIA ĐÌNH</font></b></p>\n<p><font face=\"Times New Roman\">1) Giao cho Chính phủ nghiên cứu thảo một đạo luật về hôn nhân và gia đình, để trình Quốc hội xét trong một khoá họp gần đây.</font></p>\n<p><font face=\"Times New Roman\">2) Trước khi có đạo luật hoàn chỉnh, Chính phủ nên có những biện pháp thích đáng nhằm ngăn chặn những việc không hợp lý còn tồn tại trong xã hội ta về hôn nhân và gia đình.</font></p>\n<p align=\"JUSTIFY\"><i><font color=\"#0000ff\" face=\"Times New Roman\">Nghị quyết này đã được Quốc hội nhất trí thông qua trong phiên họp ngày 14 tháng 12 năm 1958 T/M đoàn thư ký TM. Đoàn Chủ tịch</font></i></p>\n<p><font face=\"Times New Roman\">&nbsp;</font></p>\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\">\n <tbody>\n  <tr>\n   <td style=\"width:310px;\">\n    <p>&nbsp;</p></td>\n   <td style=\"width:310px;\">\n    <p align=\"center\"><strong>Hoàng Văn Hoan</strong></p>\n    <p align=\"center\">(Đã ký)</p></td>\n  </tr>\n </tbody>\n</table>\n<p><font face=\"Times New Roman\">&nbsp;</font></p>\n<p><font face=\"Times New Roman\">&nbsp;</font></p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": null,
+      "documentContentFileDocName": "Khongso.doc",
+      "documentIssues": [
+        {
+          "id": "5ecd9cde-fc1a-4dbf-898b-c90281c2860c",
+          "agencyId": "55",
+          "agencyName": "Quốc hội",
+          "agencyNameEn": "National Assembly of Vietnam",
+          "agencyCode": "QH",
+          "personId": "311",
+          "personName": "Hoàng Văn Hoan",
+          "jobTitleId": "826470b7-344d-475b-befc-4a064bce797b",
+          "jobTitleCode": "UVBTVQH",
+          "jobTitleName": "ủy viên ban thường vụ quốc hội",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "48c7f9b5-5d8d-4f71-9761-13628525f3dd",
+          "fileName": "948_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "948_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "INITIAL",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 40,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": null,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

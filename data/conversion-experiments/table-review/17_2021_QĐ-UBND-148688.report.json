@@ -1,0 +1,55 @@
+{
+  "input": "input-html/148688.html",
+  "output": "table-review/17_2021_QĐ-UBND-148688.docx",
+  "document_number": "17/2021/QĐ-UBND",
+  "document_number_evidence": [
+    {
+      "raw_value": "17/2021/QĐ-UBND",
+      "value": "17/2021/QĐ-UBND",
+      "source": "provided_metadata",
+      "status": "unchanged"
+    },
+    {
+      "raw_value": "17/2021/QĐ-UBND",
+      "value": "17/2021/QĐ-UBND",
+      "source": "document_header",
+      "status": "unchanged"
+    }
+  ],
+  "automatic_output_name": true,
+  "source_url": null,
+  "input_sha256": "431f7187af00bedbb50cfa45118a6f777016abab449ead5d0bc573eed07bb31d",
+  "output_sha256": "8e3b0f3a46c7b6965f88d4d5f2562b766316c706c0b77c7e79fc2ebec0e8a321",
+  "encoding": "utf-8",
+  "status": "needs_review",
+  "whitespace_policy": "Collapse HTML source indentation outside pre/pre-wrap; preserve explicit br; trim paragraph edge spaces.",
+  "integrity_non_whitespace_exact_match": true,
+  "non_whitespace_length_before": 3366,
+  "non_whitespace_length_after": 3366,
+  "paragraph_count": 1118,
+  "table_count": 14,
+  "merged_cell_count": 72,
+  "linearized_table_count": 1,
+  "table_overlap_policy": "linearize",
+  "table_layout_verified": false,
+  "generated_list_labels": [],
+  "links": [],
+  "warnings": [
+    {
+      "code": "TABLE_OVERLAP_LINEARIZED",
+      "message": "Bảng HTML chồng ô: chỉ giữ chữ theo thứ tự hàng/ô nguồn, không suy đoán quan hệ cột hoặc ô gộp; phải duyệt bố cục trước khi phân tích."
+    },
+    {
+      "code": "CSS_NOT_RENDERED",
+      "message": "Không thực thi CSS ngoài/class hoặc ẩn/hiện theo trình duyệt; giữ chữ trong body, cần kiểm tra bố cục/khối ẩn."
+    }
+  ],
+  "requires_visual_review": true,
+  "limitations": [
+    "Không chứng nhận toàn văn nguồn đủ/chính xác hoặc đúng phiên bản pháp lý.",
+    "Không khôi phục bố cục bản in; không tải ảnh/CSS, không OCR.",
+    "Nhãn danh sách HTML được tạo thành chữ và ghi riêng; cần duyệt trước khi dùng làm nhãn pháp lý.",
+    "So sánh bỏ qua khoảng trắng; không chứng minh ngắt đoạn hoặc khoảng cách từ đúng."
+  ],
+  "intermediate_files_retained": false
+}

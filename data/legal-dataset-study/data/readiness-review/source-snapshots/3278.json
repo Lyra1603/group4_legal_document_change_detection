@@ -1,0 +1,106 @@
+{
+  "id": "3278",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/3278",
+  "fetched_at": "2026-12-04T07:26:43.101168+00:00",
+  "http_status": 200,
+  "sha256": "420b1f115c2ef24a4eb7eaeeabe0db4c339d9cb16005e5523dbb15248c07f81c",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "3278",
+      "docType": {
+        "id": "044d941c-40de-45b9-ae84-51f5a730bfe0",
+        "name": "Nghị quyết",
+        "code": "NQ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "616-NQ/HĐNN7",
+      "title": "Nghị quyết số 616-NQ/HĐNN7 Phê chuẩn Hiệp định tương trợ tư pháp về các vấn đề dân sự, gia đình, lao động và hình sự giữa Việt Nam và Hung-ga-ri",
+      "applicationNote": null,
+      "issueDate": "1985-03-26T00:00:00",
+      "effFrom": "1985-04-10T00:00:00",
+      "effTo": null,
+      "publicDate": null,
+      "effStatus": {
+        "id": "1419f6be-4a15-44a7-97ac-ea042770a514",
+        "name": "Còn hiệu lực",
+        "code": "CHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-04-04T09:02:59",
+      "agencyName": "Hội đồng Nhà nước",
+      "organization": {
+        "id": "48d06220-2e7a-11f1-8a78-2f6cb1ad99f5",
+        "code": "TW",
+        "name": "Tài khoản trung ương",
+        "nameEn": "TW",
+        "shortName": "Trung ương",
+        "orgType": "0"
+      },
+      "isLw": false,
+      "documentContent": {
+        "id": "3278",
+        "title": null,
+        "content": "<body>\n <table border=\"0\" style=\"border-collapse: collapse; width: 100%;\">\n  <colgroup>\n   <col style=\"width: 49.9438%;\">\n   <col style=\"width: 49.9438%;\">\n  </colgroup>\n  <tbody>\n   <tr>\n    <td style=\"text-align: center;\"><span style=\"font-size: 14px;\"><b><span style=\"font-family: 'Times New Roman', serif;\">HỘI ĐỒNG NHÀ NƯỚC<br>\n         ********</span></b></span></td>\n    <td style=\"text-align: center;\"><span style=\"font-size: 14px;\"><b><span style=\"font-family: 'Times New Roman', serif;\">CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM<br>\n         Độc lập - Tự do - Hạnh phúc<br>\n         ********</span></b></span></td>\n   </tr>\n   <tr>\n    <td style=\"text-align: center;\"><span style=\"font-size: 14px;\"><span style=\"font-family: 'Times New Roman', serif;\"><span style=\"font-family: 'Times New Roman', serif;\">Số: 616-NQ/HĐNN7</span></span></span></td>\n    <td style=\"text-align: center;\"><span style=\"font-size: 14px;\"><i><span style=\"font-family: 'Times New Roman', serif;\">Hà Nội, ngày 26 tháng 3 năm 1985</span></i></span></td>\n   </tr>\n  </tbody>\n </table>\n <p class=\"MsoNormal\" align=\"center\" style=\"margin-bottom: 6.0pt; text-align: center;\"><span style=\"font-size: 14px;\"><b>NGHỊ QUYẾT</b></span></p>\n <p class=\"MsoNormal\" align=\"center\" style=\"margin-bottom: 6.0pt; text-align: center;\"><span style=\"font-size: 14px;\">&nbsp;PHÊ CHUẨN HIỆP&nbsp;ĐỊNH TƯƠNG TRỢ TƯ PHÁP VỀ CÁC VẤN&nbsp;ĐỀ&nbsp;DÂN SỰ, GIA&nbsp;ĐÌNH, LAO&nbsp;ĐỘNG VÀ HÌNH SỰ GIỮA VIỆT NAM VÀ&nbsp;HUNG-GA-RI&nbsp;</span></p>\n <p class=\"MsoNormal\" align=\"center\" style=\"margin-bottom: 6.0pt; text-align: center;\"><span style=\"font-size: 14px;\"><b>HỘI ĐỒNG NHÀ NƯỚC NƯỚC CỘNG HOÀ XÃ HỘI CHỦ NGHĨA VIỆT NAM</b></span></p>\n <p class=\"MsoNormal\" style=\"margin-bottom: 6.0pt;\"><span style=\"font-size: 14px;\"><i>Căn cứ vào Điều 100 của Hiến pháp nước cộng hoà xã hội chủ nghĩa Việt Nam;<br>\n     Theo đề nghị của Hội đồng bộ trưởng; </i></span></p>\n <p class=\"MsoNormal\" align=\"center\" style=\"margin-bottom: 6.0pt; text-align: center;\"><span style=\"font-size: 14px;\"><b>QUYẾT NGHỊ</b></span></p>\n <p class=\"MsoNormal\" style=\"margin-bottom: 6.0pt;\"><span style=\"font-size: 14.0pt; mso-bidi-font-size: 12.0pt;\"><span style=\"font-size: 14px;\">Phê chuẩn Hiệp định tương trợ tư pháp về các vấn đề dân sự, gia đình, lao động và hình sự giữa nước Cộng hoà xã hội chủ nghĩa Việt Nam và nước Cộng hoà nhân dân Hung-Ga-Ri, ký tại Bu-Đa-Pét ngày 18 tháng 1 năm 1985.</span></span></p>\n <table border=\"0\" style=\"border-collapse: collapse; width: 100%;\">\n  <colgroup>\n   <col style=\"width: 49.9438%;\">\n   <col style=\"width: 49.9438%;\">\n  </colgroup>\n  <tbody>\n   <tr>\n    <td></td>\n    <td style=\"text-align: center;\">\n     <p class=\"MsoNormal\" align=\"center\" style=\"margin-bottom: 6.0pt; text-align: center;\"><span style=\"font-size: 14px;\"><b>Trường Chinh</b></span></p><span style=\"font-size: 14px; font-family: 'Times New Roman', serif;\">(Đã ký)</span></td>\n   </tr>\n  </tbody>\n </table>\n <p><span style=\"font-family: Times New Roman;\">&nbsp;</span></p>\n</body>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": null,
+      "documentContentFileDocName": "616.NQ_HDNN7_36999.doc",
+      "documentIssues": [
+        {
+          "id": "127988a6-ec4b-43b9-88af-c67322b18489",
+          "agencyId": "451",
+          "agencyName": "Hội đồng Nhà nước",
+          "agencyNameEn": "Hoi dong Nha nuoc",
+          "agencyCode": "HĐNN",
+          "personId": "496",
+          "personName": "Trường Chinh",
+          "jobTitleId": "09193239-ffec-4dcf-bb42-38d9585d0b33",
+          "jobTitleCode": "CTich",
+          "jobTitleName": "Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "RV_DONE",
+      "reviewed": true,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 22,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": null,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

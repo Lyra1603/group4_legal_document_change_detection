@@ -1,0 +1,114 @@
+{
+  "id": "97537",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/97537",
+  "fetched_at": "2026-12-04T07:26:45.420909+00:00",
+  "http_status": 200,
+  "sha256": "47c5da28b26898800a796267b4d26399ff6fa897503bf2f4967191ce5cf2218f",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "97537",
+      "docType": {
+        "id": "43323400-7d47-418e-80ef-a912a349d4e3",
+        "name": "Lệnh",
+        "code": "L-CTN",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "29/2015/L-CTN",
+      "title": "Lệnh số 29/2015/L-CTN Về việc công bố Nghị quyết của Quốc hội",
+      "applicationNote": null,
+      "issueDate": "2015-12-08T00:00:00",
+      "effFrom": "2015-12-08T00:00:00",
+      "effTo": null,
+      "publicDate": null,
+      "effStatus": {
+        "id": "1419f6be-4a15-44a7-97ac-ea042770a514",
+        "name": "Còn hiệu lực",
+        "code": "CHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-04-01T10:25:25",
+      "agencyName": "Chủ tịch nước",
+      "organization": {
+        "id": "0bb113a0-2e7d-11f1-b674-dbbeeb0fa338",
+        "code": "  \t VPCTN",
+        "name": "Văn phòng Chủ tịch nước",
+        "nameEn": "Văn phòng Chủ tịch nước",
+        "shortName": "  \t VPCTN",
+        "orgType": "0"
+      },
+      "isLw": true,
+      "documentContent": {
+        "id": "97537",
+        "title": null,
+        "content": "<body>\n <table border=\"1\" style=\"border-collapse: collapse; width: 100%; border-width: 1px; background-color: #ffffff; border-color: #ffffff; height: 118.781px;\">\n  <colgroup>\n   <col style=\"width: 44.8407%;\">\n   <col style=\"width: 55.1593%;\">\n  </colgroup>\n  <tbody>\n   <tr style=\"height: 118.781px;\">\n    <td style=\"text-align: center; border-color: #ffffff;\">\n     <p style=\"font-family: 'Times New Roman', Times, serif;\"><strong>CHỦ TỊCH NƯỚC</strong></p>\n     <p style=\"font-family: 'Times New Roman', Times, serif;\"><br>\n       Số: 29/2015/L-CTN</p></td>\n    <td style=\"text-align: center; border-color: #ffffff;\">\n     <p style=\"font-family: 'Times New Roman', Times, serif;\"><strong>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong><br><strong>Độc lập - Tự do - Hạnh phúc</strong></p>\n     <p style=\"font-family: 'Times New Roman', Times, serif;\"><em>Hà Nội, ngày 08 tháng 12 năm 2015</em></p></td>\n   </tr>\n  </tbody>\n </table>\n <p align=\"center\"><strong>LỆNH<br></strong><strong>V</strong><strong>ề việc công bố </strong><strong>N</strong><strong>ghị quyết của </strong><strong>Q</strong><strong>uốc hội<br></strong>________</p>\n <p align=\"center\"><strong>CHỦ TỊCH<br>\n    NƯỚC CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong></p>\n <p><em>Căn cứ Điều 88 và Điều 91 của Hiến pháp nước Cộng hòa xã hội chủ nghĩa </em><em>Việt Nam;<br></em><em>Căn cứ Điều 91 của Luật tổ chức Quốc hội;<br></em><em>Căn cứ Điều 57 của Luật ban hành văn bản quy phạm pháp luật,</em></p>\n <p align=\"center\"><strong>NAY CÔNG BỐ</strong></p>\n <p><strong>Nghị quyết về thực hiện chế định Thừa phát lại<br></strong>Đã được Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam khóa XIII, kỳ họp thứ 10 thông qua ngày 26 tháng 11 năm 2015./.</p>\n <p style=\"font-family: 'Times New Roman', Times, serif; text-align: center;\"><strong>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</strong></p>\n <table border=\"1\" style=\"border-collapse: collapse; width: 100%; border-width: 1px; border-color: #ffffff;\">\n  <colgroup>\n   <col style=\"width: 50.3816%;\">\n   <col style=\"width: 49.6184%;\">\n  </colgroup>\n  <tbody>\n   <tr>\n    <td style=\"border-color: #ffffff;\"></td>\n    <td style=\"border-color: #ffffff;\">\n     <p style=\"font-family: 'Times New Roman', Times, serif; text-align: center;\"><span style=\"font-size: 14px;\"><strong><strong>CHỦ TỊCH<br>\n          NƯỚC CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong></strong></span></p>\n     <p style=\"font-family: 'Times New Roman', Times, serif; text-align: center;\"><span style=\"font-size: 14px;\"><strong>Trương Tấn Sang</strong></span></p></td>\n   </tr>\n  </tbody>\n </table>\n <p style=\"font-family: 'Times New Roman', Times, serif; text-align: center;\"></p>\n</body>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": "29.2015.L.CTN.pdf",
+      "documentContentFileDocName": null,
+      "documentIssues": [
+        {
+          "id": "19a1c46e-2686-47bf-8633-d6af0dc0a388",
+          "agencyId": "206bd655-1026-4f18-8204-b39980a6cd9d",
+          "agencyName": "Chủ tịch nước",
+          "agencyNameEn": "President of the Socialist Republic of Viet Nam",
+          "agencyCode": "CTN",
+          "personId": "1068",
+          "personName": "Trương Tấn Sang",
+          "jobTitleId": "ddf1368c-1720-4af8-a79e-d09e04ff6f55",
+          "jobTitleCode": "CTN",
+          "jobTitleName": "Chủ tịch nước",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [
+        {
+          "id": "nganh_65",
+          "name": "Tư pháp",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentFields": [
+        {
+          "id": "1f00356a-54e2-4a6b-8b02-5f7edc2dadea",
+          "name": "Thi hành án dân sự",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "FPT_RV_DONE",
+      "reviewed": true,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 94,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": true,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

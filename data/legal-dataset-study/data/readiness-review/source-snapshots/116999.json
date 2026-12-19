@@ -1,0 +1,122 @@
+{
+  "id": "116999",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/116999",
+  "fetched_at": "2026-12-04T07:26:44.778060+00:00",
+  "http_status": 200,
+  "sha256": "75311c993ce21e5e97f30b9f13add535857107c40634c50503b57002b5d62c2c",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "116999",
+      "docType": {
+        "id": "0a5362e8-cdca-436e-96cd-979598df3b16",
+        "name": "Quyết định",
+        "code": "QĐ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "70/2016/QĐ-UBND",
+      "title": "Quyết định số 70/2016/QĐ-UBND Sửa đổi bổ sung một số điều của Quy định về ký quỹ bảo đảm thực hiện dự án đầu tư trên địa bàn tỉnh Đồng Nai ban hành kèm theo Quyết định số 40/2016/QĐ-UBND ngày 22/6/2016 của UBND tỉnh",
+      "applicationNote": null,
+      "issueDate": "2016-11-24T00:00:00",
+      "effFrom": "2016-12-19T00:00:00",
+      "effTo": "2019-09-25T00:00:00",
+      "publicDate": null,
+      "effStatus": {
+        "id": "f55c1469-4341-4274-93ef-32b283db4dbd",
+        "name": "Hết hiệu lực toàn bộ",
+        "code": "HHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-01-09T09:40:42",
+      "agencyName": "UBND Tỉnh Đồng Nai",
+      "organization": {
+        "id": "a69aa605-f438-49f5-88a4-fa4fc6182a5c",
+        "code": "H75",
+        "name": "Đồng Nai",
+        "nameEn": "Đồng Nai",
+        "shortName": null,
+        "orgType": "1"
+      },
+      "isLw": false,
+      "documentContent": {
+        "id": "116999",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<p style=\"text-align:center;\"><strong>QUYẾT ĐỊNH&nbsp;<br>\n   Sửa đổi bổ sung một số điều của Quy định về ký quỹ bảo đảm thực hiện dự án đầu tư trên địa bàn tỉnh Đồng Nai ban hành kèm theo Quyết định số 40/2016/QĐ-UBND ngày 22/6/2016 của UBND tỉnh</strong></p>\n<p style=\"text-align:center;\"><strong>_________________________________</strong></p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": "VanBanGoc_70.2016.QD.UBND.pdf",
+      "documentContentFileDocName": null,
+      "documentIssues": [
+        {
+          "id": "b895d74b-dbf9-4ae1-a557-accb23f0b39b",
+          "agencyId": "538",
+          "agencyName": "UBND Tỉnh Đồng Nai",
+          "agencyNameEn": "People's Committee of Dong Nai Province",
+          "agencyCode": "75-UBND-OLD",
+          "personId": "1869",
+          "personName": "Trần Văn Vĩnh",
+          "jobTitleId": "8a68e876-323e-4049-b068-12ba35811169",
+          "jobTitleCode": "PCT",
+          "jobTitleName": "Phó Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [
+        {
+          "id": "nganh_285",
+          "name": "Kế hoạch - Đầu tư",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "fe7af8f5-4c3b-4bb2-932a-c446353d2a7c",
+          "fileName": "116999_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "116999_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "INITIAL",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 29,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": true,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

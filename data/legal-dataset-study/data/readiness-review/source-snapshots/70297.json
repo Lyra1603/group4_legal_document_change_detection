@@ -1,0 +1,106 @@
+{
+  "id": "70297",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/70297",
+  "fetched_at": "2026-12-04T07:26:44.674336+00:00",
+  "http_status": 200,
+  "sha256": "bfcdc874978fdaab8aaa826ec4be0586a3431a35f584c3d39ac7a7ea2bdcca7f",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "70297",
+      "docType": {
+        "id": "43323400-7d47-418e-80ef-a912a349d4e3",
+        "name": "Lệnh",
+        "code": "L-CTN",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "25/2014/L-CTN",
+      "title": "Lệnh số 25/2014/L-CTN Công bố Luật kinh doanh bất động sản",
+      "applicationNote": null,
+      "issueDate": "2014-12-08T00:00:00",
+      "effFrom": "2014-12-08T00:00:00",
+      "effTo": null,
+      "publicDate": null,
+      "effStatus": {
+        "id": "1419f6be-4a15-44a7-97ac-ea042770a514",
+        "name": "Còn hiệu lực",
+        "code": "CHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-03-30T14:29:53",
+      "agencyName": "Chủ tịch nước",
+      "organization": {
+        "id": "0bb113a0-2e7d-11f1-b674-dbbeeb0fa338",
+        "code": "  \t VPCTN",
+        "name": "Văn phòng Chủ tịch nước",
+        "nameEn": "Văn phòng Chủ tịch nước",
+        "shortName": "  \t VPCTN",
+        "orgType": "0"
+      },
+      "isLw": true,
+      "documentContent": {
+        "id": "70297",
+        "title": null,
+        "content": "<body>\n <table border=\"0\" style=\"width: 99.0813%; height: 90.7465px;\">\n  <tbody>\n   <tr style=\"height: 55.8681px;\">\n    <td style=\"width: 34.1438%; text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b>CHỦ TỊCH NƯỚC</b></span></td>\n    <td style=\"width: 65.8562%; text-align: center;\">\n     <div>\n      <span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b>CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</b></span>\n     </div>\n     <div>\n      <span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><b>Độc lập - Tự do - Hạnh phúc</b></span>\n     </div></td>\n   </tr>\n   <tr style=\"height: 34.8785px;\">\n    <td style=\"width: 34.1438%; text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\">Số: 25/2014/L-CTN</span></td>\n    <td style=\"width: 65.8562%; text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><i>Hà Nội, ngày 08 tháng 12 năm 2014</i></span></td>\n   </tr>\n  </tbody>\n </table>\n <p align=\"center\" style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong>LỆNH</strong></span></p>\n <p align=\"center\" style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong>Về việc công bố Luật</strong></span></p>\n <p style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\">___________</span></p>\n <p align=\"center\" style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong>CHỦ TỊCH</strong></span></p>\n <p align=\"center\" style=\"text-align: center; font-family: 'Times New Roman', Times, serif;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong>NƯỚC CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong></span></p>\n <p style=\"text-align: left;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\">Căn cứ Điều 88 và Điều 91 của Hiến pháp nước Cộng hòa xã hội chủ nghĩa Việt Nam;</span></p>\n <p style=\"text-align: left;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\">Căn cứ Điều 91 của Luật tổ chức Quốc hội;</span></p>\n <p style=\"text-align: left;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\">Căn cứ Điều 57 của Luật ban hành văn bản quy phạm pháp luật,</span></p>\n <p align=\"center\" style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong>NAY CÔNG BỐ</strong></span></p>\n <p style=\"text-align: left;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong>Luật kinh doanh bất động sản</strong></span></p>\n <p style=\"text-align: left;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\">Đã được Quốc hội nước Cộng hòa xã hội chủ nghĩa Việt Nam khóa XIII, kỳ họp thứ 8 thông qua ngày 25 tháng 11 năm 2014./.</span></p>\n <table border=\"0\" style=\"width: 97.9266%;\">\n  <colgroup>\n   <col style=\"width: 42.8265%;\">\n   <col style=\"width: 57.1735%;\">\n  </colgroup>\n  <tbody>\n   <tr>\n    <td></td>\n    <td>\n     <p style=\"text-align: center;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong>CHỦ TỊCH</strong></span></p>\n     <p style=\"text-align: center; font-family: 'Times New Roman', Times, serif;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong>NƯỚC CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</strong></span></p>\n     <p style=\"text-align: center; font-family: 'Times New Roman', Times, serif;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong>Trương Tấn Sang&nbsp;</strong></span></p></td>\n   </tr>\n  </tbody>\n </table>\n <p style=\"text-align: left; font-family: 'Times New Roman', Times, serif;\"></p>\n</body>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": "VanBanGoc_25.2014.L.CTN.pdf",
+      "documentContentFileDocName": "25.2014.L.CTN.doc",
+      "documentIssues": [
+        {
+          "id": "a9e5706d-fb4a-41d1-9841-546431409e39",
+          "agencyId": "206bd655-1026-4f18-8204-b39980a6cd9d",
+          "agencyName": "Chủ tịch nước",
+          "agencyNameEn": "President of the Socialist Republic of Viet Nam",
+          "agencyCode": "CTN",
+          "personId": "1068",
+          "personName": "Trương Tấn Sang",
+          "jobTitleId": "63ddff76-7a56-49d8-9458-6eda5e1a4df6",
+          "jobTitleCode": "TT3",
+          "jobTitleName": "Thứ trưởng",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "FPT_RV_DONE",
+      "reviewed": true,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 76,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": true,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

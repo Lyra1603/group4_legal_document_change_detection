@@ -1,0 +1,114 @@
+{
+  "id": "152392",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/152392",
+  "fetched_at": "2026-12-04T07:26:45.422659+00:00",
+  "http_status": 200,
+  "sha256": "bb94fbeac57c790e0a50f783cb9dbe32f38ac00552541fcff632812c76770913",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "152392",
+      "docType": {
+        "id": "044d941c-40de-45b9-ae84-51f5a730bfe0",
+        "name": "Nghị quyết",
+        "code": "NQ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "18/2021/NQ-HĐND",
+      "title": "Nghị quyết số 18/2021/NQ-HĐND Về việc quy định mức thu, nộp, quản lý và sử dụng phí thẩm định hồ sơ cấp Giấy chứng nhận quyền sử dụng đất; lệ phí cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà, tài sản gắn liền với đất trên địa bàn tỉnh Khánh Hòa.",
+      "applicationNote": "Nghị quyết 03/2025/NQ-HĐND ngày 15/8/2025 Về yiệc quy định mức thu, nộp, quản lý và sử dụng phí thẩm định hồ sợ cấp Giấy chứng nhận quyền sử dụng đất; lệ phí cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sán gắn liền với đất trên địa bàn tỉnh Khánh Hòa",
+      "issueDate": "2021-12-10T00:00:00",
+      "effFrom": null,
+      "effTo": "2025-08-15T00:00:00",
+      "publicDate": null,
+      "effStatus": {
+        "id": "f55c1469-4341-4274-93ef-32b283db4dbd",
+        "name": "Hết hiệu lực toàn bộ",
+        "code": "HHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": null,
+      "agencyName": "HĐND Tỉnh Khánh Hòa",
+      "organization": {
+        "id": "2a571410-91ea-11f0-8e2e-a74b01eddff5",
+        "code": "H56",
+        "name": "Khánh Hòa",
+        "nameEn": "Khánh Hòa",
+        "shortName": "",
+        "orgType": "1"
+      },
+      "isLw": false,
+      "documentContent": {
+        "id": "152392",
+        "title": null,
+        "content": "<!DOCTYPE html>\n<html>\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Document Content</title>\n    <style>\n        body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }\n        p { margin: 10px 0; }\n    </style>\n</head>\n<body>\n<p><span style=\"color:rgb(0, 0, 0);font-family:Roboto,;\">Về việc quy định mức thu, nộp, quản lý và sử dụng phí thẩm định hồ sơ cấp Giấy chứng nhận quyền sử dụng đất; lệ phí cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà, tài sản gắn liền với đất trên địa bàn tỉnh Khánh Hòa.</span></p>\n</body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": "VanBanGoc_18_2021_NQ_HĐND.signed.pdf",
+      "documentContentFileDocName": null,
+      "documentIssues": [
+        {
+          "id": "27f63b4b-87a3-48e4-a45c-04b6dfa6b479",
+          "agencyId": "553",
+          "agencyName": "HĐND Tỉnh Khánh Hòa",
+          "agencyNameEn": "People's Council of Khanh Hoa Provincial",
+          "agencyCode": "56-HĐND",
+          "personId": "3573",
+          "personName": "Trần Mạnh Dũng",
+          "jobTitleId": "8a68e876-323e-4049-b068-12ba35811169",
+          "jobTitleCode": "PCT",
+          "jobTitleName": "Phó Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [
+        {
+          "id": "145928b0-e74b-417a-9579-6f9e780a40e0",
+          "fileName": "152392_content.html",
+          "relatedType": "MARKDOWN",
+          "fileTitle": "152392_content.html",
+          "fileOrder": null
+        }
+      ],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "INITIAL",
+      "reviewed": false,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 34,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": true,
+      "hasAIProcessed": false,
+      "hasClauseRelation": true,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}

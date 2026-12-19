@@ -1,0 +1,106 @@
+{
+  "id": "4835",
+  "url": "https://vbpl-bientap-gateway.moj.gov.vn/api/qtdc/public/doc/4835",
+  "fetched_at": "2026-12-04T07:26:44.931533+00:00",
+  "http_status": 200,
+  "sha256": "66aa211c3fbdf5f154d8e3eec73a7d57e0b5aa7ce175ab3c4590f1061eea9ec0",
+  "payload": {
+    "success": true,
+    "statusCode": 200,
+    "message": "OK",
+    "messageCode": "ok",
+    "debugMessage": "",
+    "data": {
+      "id": "4835",
+      "docType": {
+        "id": "0a5362e8-cdca-436e-96cd-979598df3b16",
+        "name": "Quyết định",
+        "code": "QĐ",
+        "parentCode": "VBQPPL",
+        "parentName": null
+      },
+      "docGroup": "VBQPPL",
+      "docNum": "99/2000/QĐ-UB",
+      "title": "Quyết định số 99/2000/QĐ-UB Về việc ban hành Quy chế hoạt dộng của Ban chỉ đạo thi hành án dân sự tỉnh.",
+      "applicationNote": null,
+      "issueDate": "2000-12-08T00:00:00",
+      "effFrom": "2001-01-23T00:00:00",
+      "effTo": null,
+      "publicDate": null,
+      "effStatus": {
+        "id": "1419f6be-4a15-44a7-97ac-ea042770a514",
+        "name": "Còn hiệu lực",
+        "code": "CHL",
+        "parentCode": null,
+        "parentName": null
+      },
+      "status": "Publish",
+      "lang": "vi",
+      "defaultLanguage": "VN",
+      "updatedBy": "dungdvm_II.4",
+      "updatedDate": "2026-04-10T16:59:23",
+      "agencyName": "UBND Tỉnh Nghệ An",
+      "organization": {
+        "id": "e30e4f0e-58c8-40de-961b-ff247e6e8932",
+        "code": "H40",
+        "name": "Nghệ An",
+        "nameEn": "Nghệ An",
+        "shortName": null,
+        "orgType": "1"
+      },
+      "isLw": false,
+      "documentContent": {
+        "id": "4835",
+        "title": null,
+        "content": "<html>\n <head></head>\n <body>\n  <p align=\"CENTER\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong>QUYẾT ĐỊNH CỦA UBND TỈNH NGHỆ AN</strong></span></p>\n  <p align=\"CENTER\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><em><strong>Về việc ban hành Quy chế hoạt dộng của Ban chỉ đạo thi hành án dân sự tỉnh.</strong></em><strong>&nbsp;</strong></span></p>\n  <p align=\"CENTER\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong>UỶ BAN NHÂN DÂN TỈNH NGHỆ AN</strong></span></p>\n  <p align=\"JUSTIFY\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><em>Căn cứ Luật tổ chức HĐND và UBND (sửa đổi) ngày 21/6/1994;</em></span></p>\n  <p align=\"JUSTIFY\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><em>Xét đề nghị của ông Chánh văn phòng UBND tỉnh và Trưởng ban Chỉ đạo thi hành án dân sự tỉnh.</em>&nbsp;</span></p>\n  <p align=\"CENTER\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong>QUYẾT ĐỊNH:</strong></span></p>\n  <p id=\"152030b0-29fa-11f1-b0e2-edd389393950\" class=\"prov-article\" style=\"font-size: 14px;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong><b>Điều 1: </b></strong>Ban hành kèm theo quyết định này bản quy chế hoạt dộng của Ban chỉ đạo thi hành án dân sự tỉnh.</span></p>\n  <p id=\"1520f400-29fa-11f1-9841-f5cbc4509b0d\" class=\"prov-article\" style=\"font-size: 14px;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong><b>Điều 2</b>: </strong>Quyết định này có hiệu lực sau 15 ngày kể từ ngày ký.</span></p>\n  <p id=\"15219040-29fa-11f1-99a0-29fd863a04f3\" class=\"prov-article\" style=\"font-size: 14px;\"><span style=\"font-family: 'times new roman', times, serif; font-size: 14px;\"><strong><b>Điều 3</b>: </strong>Các ông: Chánh Văn phòng UBND tỉnh, Trưởng ban Chỉ đạo thi hành án dân sự tỉnh, Giám đốc các Sở, Thủ trưởng các ban ngành cấp tỉnh, Chủ tịch UBND các huyện, thành phố, thị xã, các thành viên Ban chỉ đạo thi hành án dân sự tỉnh chịu trách nhiệm thi hành Quyết định này.</span></p>\n </body>\n</html>"
+      },
+      "documentContentEn": null,
+      "documentContentFileName": null,
+      "documentContentFileDocName": null,
+      "documentIssues": [
+        {
+          "id": "838c7e92-9d66-461f-8324-34e0a0477164",
+          "agencyId": "804",
+          "agencyName": "UBND Tỉnh Nghệ An",
+          "agencyNameEn": null,
+          "agencyCode": "CODE16",
+          "personId": "60",
+          "personName": "Lê Doãn Hợp",
+          "jobTitleId": "09193239-ffec-4dcf-bb42-38d9585d0b33",
+          "jobTitleCode": "CTich",
+          "jobTitleName": "Chủ tịch",
+          "orderIndex": 1
+        }
+      ],
+      "documentMajors": [],
+      "documentFields": [
+        {
+          "id": "76e2c0d5-e93e-4ee9-8c72-59dae1167432",
+          "name": "Chưa phân loại",
+          "code": null,
+          "parentCode": null,
+          "parentName": null
+        }
+      ],
+      "documentRelatedList": [],
+      "provisionTree": null,
+      "references": null,
+      "isEffectAllDocument": false,
+      "isOld": true,
+      "reviewStatus": "RV_DONE",
+      "reviewed": true,
+      "isTranslationDoc": false,
+      "isConsolidatedDocument": false,
+      "isConstitutionDocument": false,
+      "isAdministrativeDocument": false,
+      "viewCount": 29,
+      "showViewCount": true,
+      "hasContent": true,
+      "hasOriginalPdf": null,
+      "hasAIProcessed": false,
+      "hasClauseRelation": null,
+      "aiResults": []
+    },
+    "total": 1
+  }
+}
