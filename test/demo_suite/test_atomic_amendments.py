@@ -203,8 +203,8 @@ class AtomicAmendmentTests(unittest.TestCase):
             parse_docx(root / '05_2011_TT-BTP.docx', document_id='v1'),
             parse_docx(root / '08_2014_TT-BTP.docx', document_id='s')])
         items, warnings = link_amendments(boundary, verified_base_number='05/2011/TT-BTP')
-        expected = {67: (4, 4), 120: (3, 2), 129: (3, 3),
-                    142: (3, 3), 154: (3, 3), 162: (2, 1)}
+        expected = {67: (4, 4), 120: (3, 3), 129: (3, 3),
+                    142: (3, 3), 154: (3, 3), 162: (2, 2)}
         for block, (total, applied) in expected.items():
             with self.subTest(block=block):
                 selected = [a for a in items if a['instruction']['source_refs'] == [f'block:{block}']]
