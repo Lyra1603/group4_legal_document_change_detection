@@ -1,5 +1,5 @@
 """Read the prebuilt corpus graph for the shared demo."""
-from collections import defaultdict
+from collections import Counter, defaultdict
 from functools import cached_property
 from hashlib import sha256
 import json
@@ -10,6 +10,7 @@ from zipfile import BadZipFile
 from .civil_semantic_graph import RULE_ID, extract_attributes
 from .document_graph import CORPUS_DIR
 from .knowledge_graph_results import KnowledgeGraphResults
+from .provision_dependency import build_provision_dependencies
 from ..document_processing.parser.legal_structure_parser import parse_docx
 
 
@@ -39,7 +40,7 @@ def semantic_endpoint(nodes, root, node_id, endpoint, role=None, *, require_role
         raise ValueError('SNAPSHOT_MISMATCH')
     corpus = (root / CORPUS_DIR).resolve()
     path = (root / node['source']['path']).resolve()
-    if not path.is_relative_to(corpus) or path.relative_to(corpus).as_posix() != endpoint['path']:
+    if not path.is_relative_to(corpus) or unicodedata.normalize('NFC', path.relative_to(corpus).as_posix()) != endpoint['path']:
         raise ValueError('SOURCE_PATH_MISMATCH')
     try:
         if sha256(path.read_bytes()).hexdigest() != digest:
@@ -121,6 +122,7 @@ class DocumentGraphView:
             self.semantic_review.extend(issues)
         self.knowledge = None
         self.rule_edges = []
+        provision_counts = {}
         semantic_status = 'PILOT' if semantic_path is not None else 'NOT_LOADED'
         if knowledge_results is not None:
             try:
@@ -139,6 +141,13 @@ class DocumentGraphView:
                 self.rule_edges = self.knowledge.rule_edges
                 self.semantic_review.extend(self.knowledge.issues)
                 semantic_status = 'REVIEW_REQUIRED' if self.knowledge.issues else 'CORPUS_RULES'
+        # This rule starts from the complete, snapshot-bound direct graph and
+        # reopens both DOCX. It does not require/provider-index a selected pilot.
+        if self.corpus_binding and graph.get('summary', {}).get('corpus_docx') is not None:
+            extra, provision_counts = build_provision_dependencies(self.edges, self.nodes, root)
+            self.edges[0:0] = extra
+            if semantic_status == 'NOT_LOADED':
+                semantic_status = 'CORPUS_DIRECT_RULES'
         self.semantic_sources = defaultdict(list)
         for edge in self.edges:
             if edge.get('case_id') in SEMANTIC_CASES:
@@ -160,6 +169,24 @@ class DocumentGraphView:
                             direct_edge_count=len(self.edges) - semantic_edges,
                             semantic_edge_count=semantic_edges, semantic_review=self.semantic_review,
                             semantic_data_status=semantic_status, knowledge_results_loaded=self.knowledge is not None)
+        if self.knowledge is not None or provision_counts:
+            inventory = {unicodedata.normalize('NFC', row['path']): row['sha256']
+                         for row in self.corpus_binding['files']}
+            documents = self.knowledge.document_status.values() if self.knowledge else ()
+            matched = {n['path'] for n in documents
+                       if n.get('version_sha256') and inventory.get(n.get('path')) == n['version_sha256']}
+            semantic = [edge for edge in self.edges if edge['relation'] == 'SEMANTIC']
+            self.summary['semantic_coverage'] = dict(
+                files_in_snapshot=len(self.corpus_binding['files']),
+                files_matched=len(matched) if self.knowledge is not None else None,
+                docs_with_verified_edge=len({edge[end] for edge in semantic
+                                             for end in ('source_id', 'target_id')}),
+                edges_by_rule=dict(Counter(edge.get('rule_id', 'PILOT') for edge in semantic)),
+                review_decisions=(self.knowledge.counts['NEEDS_REVIEW'] if self.knowledge else 0)
+                                 + provision_counts.get('review_candidates', 0),
+                rejected_decisions=self.knowledge.counts['REJECTED'] if self.knowledge else 0,
+                **provision_counts,
+            )
         self.default_id = ('dataset:56666' if 'dataset:56666' in self.nodes
                            else next(iter(self.incident), next(iter(self.nodes), None)))
         self.index = [
@@ -188,13 +215,14 @@ class DocumentGraphView:
     def selection(self, node_id, offset, limit, *, relations=None):
         node = self.nodes[node_id]
         edges = self.incident.get(node_id, [])
+        semantic_count = sum(edge['relation'] == 'SEMANTIC' for edge in edges)
         if relations is not None:
             edges = [edge for edge in edges if edge['relation'] in relations]
         page = edges[offset:offset + limit]
         neighbor_ids = dict.fromkeys(edge['target_id'] if edge['source_id'] == node_id
                                      else edge['source_id'] for edge in page)
         return dict(node=node, neighbors=[self.nodes[key] for key in neighbor_ids],
-                    edges=page, total=len(edges), offset=offset, limit=limit)
+                    edges=page, total=len(edges), semantic_count=semantic_count, offset=offset, limit=limit)
 
     def search(self, query, offset, limit):
         terms = search_key(query).split()

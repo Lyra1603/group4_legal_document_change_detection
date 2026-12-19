@@ -45,3 +45,31 @@ python -m backend.shared_demo --host 127.0.0.1 --port 8002 --document-graph-file
 ```
 
 Mỗi thư mục đầu ra mới phải chưa tồn tại. CLI nạp kết quả từ kho đang dùng. Web kiểm tra dấu vết kho giống đồ thị trực tiếp, sau đó đối chiếu ID, checksum và đoạn gốc của mỗi cạnh đủ căn cứ. Giữ báo cáo review khi kho hoặc nguồn không khớp. Ca kiểm thử riêng RG-04, RG-05, RG-06 và BLDS-319 có thể chạy với lệnh đầu, còn chế độ `--knowledge-results` yêu cầu kết quả từ lệnh toàn kho.
+
+
+## Cạnh ngữ nghĩa dẫn chiếu áp dụng trên đồ thị corpus
+
+`OPERATIVE_PROVISION_REFERENCE` bổ sung một quan hệ có hướng: quy định nguồn dùng
+cụm chỉ dẫn như “thực hiện theo” hoặc “xác định theo” đến một Điều/Khoản/Điểm
+cụ thể của văn bản khác. Không nâng cạnh dẫn chiếu chung, độ tương đồng
+LightRAG, văn bản thiếu DOCX, đích mơ hồ hoặc trích dẫn không khớp thành cạnh
+kiểm chứng. Hai đầu cạnh có đoạn nguồn, vị trí và mã SHA-256 của DOCX.
+Kết quả chỉ xác nhận quan hệ thể hiện trong bản nguồn được quét,
+không xác nhận hiệu lực thời gian hay ảnh hưởng của văn bản S.
+
+Chạy riêng đồ thị corpus và quan hệ dẫn chiếu áp dụng (không cần API key hoặc
+Docker; dùng thư mục kết quả mới):
+
+```powershell
+python -m backend.document_graph_cli --mode corpus --output-dir runtime/corpus-semantic-demo
+python -m backend.shared_demo --host 127.0.0.1 --port 8009 --document-graph-file runtime/corpus-semantic-demo/document-graph.json
+```
+
+Đổi cổng nếu 8009 đã được dùng. Mở tab **Tra cứu đồ thị** để xem tổng dẫn chiếu
+đã sàng lọc và số nút có cạnh xác minh. Chọn một cạnh **Ngữ nghĩa** để xem hai
+nguồn. Cờ `--knowledge-results` vẫn nạp thêm dữ liệu thuộc tính và quy tắc thời
+điểm đăng ký từ bản quét khớp snapshot. Bản Pinned dùng các khối được chọn;
+kết quả truy xuất tương đồng không được tự động thêm vào đồ thị này.
+
+“Chưa có cạnh” chỉ nói về các quy tắc hiện có và nguồn đã xác minh, không
+khẳng định hai văn bản không liên quan.
