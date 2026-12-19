@@ -195,11 +195,35 @@ def main():
        finally:source.write_bytes(original)
       else:
        expect(context.get_by_text('Chưa truy xuất được ngữ cảnh. Báo cáo trước–sau vẫn có thể xem.',exact=True)).to_be_visible()
-      context.screenshot(path=OUT/('enabled.png' if enabled else 'disabled.png'))
+      page.locator('[data-analysis-step="diff"]').click()
+      b_panel=page.locator('#report-items .semantic-b-panel').first
+      action=b_panel.get_by_role('button',name='Tìm văn bản liên quan',exact=True)
+      expect(action).to_be_visible()
+      with page.expect_request(lambda req: req.method=='POST' and req.url.endswith('/semantic-b')) as selected:
+       action.click()
+      assert selected.value.post_data_json['amendment_id']
+      if enabled:
+       expect(b_panel.get_by_text('Điểm xuất phát: 05/2011/TT-BTP',exact=False)).to_be_visible()
+       citation=b_panel.locator('details').filter(has_text='21/2021/NĐ-CP')
+       expect(citation).to_have_count(1)
+       citation.locator('summary').click()
+       citation.get_by_role('button',name='Kiểm tra lại nguồn B',exact=True).click()
+       expect(citation.get_by_text('Nguồn B đã kiểm tra',exact=False)).to_be_visible()
+       expect(b_panel.locator('details').filter(has_text='08/2014/TT-BTP')).to_have_count(0)
+      else:
+       expect(b_panel.get_by_text('Chưa có kho LightRAG ghim',exact=False)).to_be_visible()
+      b_panel.screenshot(path=OUT/('enabled.png' if enabled else 'disabled.png'))
       page.locator('[data-analysis-step="conclusion"]').click()
       direct=page.locator('.direct-s-conclusion')
       expect(direct.get_by_role('heading',name='Kết luận chung về S')).to_be_visible()
       expect(direct.get_by_text('1/2 văn bản đích',exact=False)).to_be_visible()
+      pending_target=page.locator('.recovery-checklist details').filter(has_text='22/2010/TT-BTP')
+      pending_target.locator('summary').click()
+      pending_target.get_by_role('button',name='Mở thẻ 22/2010/TT-BTP',exact=True).click()
+      expect(page.locator('[data-analysis-step="documents"]')).to_have_attribute('aria-current','step')
+      expect(page.locator('#target-lookup [data-target-id="22/2010/TT-BTP"] h4')).to_be_focused()
+      expect(card).to_contain_text('Đã có báo cáo')
+      page.locator('[data-analysis-step="conclusion"]').click()
       if args.semantic_mode=='mock':
        jump=direct.locator('.jump-diff-btn').first
        expect(jump).to_be_visible()
@@ -251,7 +275,13 @@ def main():
       if args.semantic_mode=='mock':
        assert any(row['semantic_diff'] and 'coverage' in row['semantic_diff'] for row in target['report']['results'])
        assert any(w['code'].startswith('LLM_') for w in target['report']['warnings'])
-      if enabled:assert target['retrieval']['relevance_status']=='NOT_ASSESSED'
+      if enabled:
+       assert target['retrieval']['relevance_status']=='NOT_ASSESSED'
+       search=target['semantic_b_search']
+       assert search['state']=='CANDIDATES' and search['legal_impact_confirmed'] is False
+       assert all(row['source_verified'] and row['number']!='05/2011/TT-BTP' for row in search['candidates'])
+      else:
+       assert target['semantic_b_search']['issue']=='SEMANTIC_B_INDEX_REQUIRED'
       assert not errors,errors
       # A stale ID must not leave the old report visible or keep retrying an expired session.
       # The init script runs after pagehide has saved the prior active ID.

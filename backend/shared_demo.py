@@ -38,6 +38,7 @@ from .app.context.corpus_document_graph import GRAPH_FILENAME, RUN_DIRECTORY
 from .app.context.document_graph_view import DocumentGraphView
 from .app.context.related_provisions import dependent_articles
 from .app.context.owned_server import read_provider_env
+from .app.context.semantic_neighbors import find_semantic_neighbors, status as semantic_b_status
 from .app.context.shared_service import SharedContextService
 from .app.change_analysis.llm_semantic import semantic_progress
 from .app.context.lightrag_client import MAX_QUERY_CHARS, RetrievalError
@@ -191,7 +192,8 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
                 'semantic_progress_enabled': semantic_mode in ('LLM_LIVE', 'LLM_MOCK'),
                 'target_lookup_enabled': True, 's_analysis_enabled': True,
                 'indexed_docx_enabled': indexed_corpus is not None or corpus_reader is not None,
-                'graph_retrieval_enabled': corpus_reader is not None}
+                'graph_retrieval_enabled': corpus_reader is not None,
+                'semantic_b_enabled': True, 'semantic_b_retrieval_enabled': corpus_reader is not None}
 
     def failure(exc):
         return HTTPException(409 if exc.code in ('DEMO_BUSY', 'CORPUS_RESTART_REQUIRED', 'SERVER_RESERVED') else 503,
@@ -368,8 +370,25 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         except HTTPException:
             return None
 
+    def semantic_b(number, comparison, amendment_id):
+        try:
+            graph = require_document_graph()
+            if corpus_reader is not None:
+                require_binding(graph.corpus_binding, corpus_reader.binding)
+                corpus_reader.verify()
+        except (HTTPException, ValueError, RetrievalError) as exc:
+            issue = (exc.detail.get('code', 'DOCUMENT_GRAPH_INVALID') if isinstance(exc, HTTPException)
+                     else exc.code if isinstance(exc, RetrievalError) else 'CORPUS_SNAPSHOT_MISMATCH')
+            return semantic_b_status('UNAVAILABLE', issue=issue, amendment_id=amendment_id)
+        cached = comparison.get('semantic_b_search', {})
+        if cached.get('amendment_id') == amendment_id and cached.get('state') in ('CANDIDATES', 'NO_CANDIDATE', 'NOT_RUN'):
+            return cached
+        return find_semantic_neighbors(corpus_reader, number, comparison, graph, amendment_id)
+
     add_analysis_routes(app, catalog, _inspect_upload, service.context, graph_for_impact, decorate_lookup,
-                        snapshot_root=snapshot_root, impact_model=impact_model, direct_model=getattr(service, 'semantic_model', None))
+                        snapshot_root=snapshot_root, impact_model=impact_model,
+                         direct_model=getattr(service, 'semantic_model', None),
+                        semantic_b=semantic_b)
 
     def integration_status():
         graph = require_document_graph()

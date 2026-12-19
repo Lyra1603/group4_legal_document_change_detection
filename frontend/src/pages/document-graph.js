@@ -13,6 +13,7 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
   panel.setAttribute('aria-labelledby', heading.id);
   const totals = make('p', 'Đang tải đồ thị…', 'meta');
   totals.setAttribute('role', 'status');
+  const coverage = make('p', undefined, 'meta graph-semantic-coverage');
   const form = make('form', undefined, 'graph-search');
   const guide = make('p', 'Tìm theo số hiệu hoặc tên để đọc danh sách quan hệ mà không cần dùng sơ đồ. Quan hệ trực tiếp có đoạn dẫn trong văn bản; quan hệ ngữ nghĩa cần đọc các đoạn đối chiếu, không tự xác nhận tác động pháp lý.', 'meta');
   const label = make('label', 'Tìm theo số hiệu hoặc tên văn bản');
@@ -35,7 +36,7 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
   const filters = make('div');
   const review = make('p', undefined, 'meta');
   review.hidden = true;
-  panel.append(heading, totals, guide, form, results, switcher, filters, review, fullView, neighborhood, evidence);
+  panel.append(heading, totals, coverage, guide, form, results, switcher, filters, review, fullView, neighborhood, evidence);
   document.querySelector('[aria-labelledby="upload-title"]').before(panel);
 
   const number = new Intl.NumberFormat('vi-VN');
@@ -72,6 +73,24 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
     totals.textContent += data.snapshot_status === 'MATCHED'
       ? ' · Kho và đồ thị cùng snapshot' : ' · Chưa xác minh snapshot kho và đồ thị';
     if (!nodes) totals.textContent = 'Chưa có dữ liệu đồ thị trong bản chạy này.';
+    const scope = data.semantic_coverage;
+    if (scope) {
+      const scanned = Number.isInteger(scope.files_matched)
+        ? number.format(scope.files_matched) + '/' + number.format(scope.files_in_snapshot) + ' DOCX khớp bản quét thuộc tính'
+        : number.format(scope.files_in_snapshot) + ' DOCX trong snapshot (chưa nạp bản quét thuộc tính)';
+      const citations = Number.isInteger(scope.direct_citations_checked)
+        ? ' · ' + number.format(scope.direct_citations_checked) + ' dẫn chiếu đã sàng lọc' : '';
+      coverage.textContent = 'Ngữ nghĩa theo quy tắc · ' + scanned + citations + ' · '
+        + number.format(scope.docs_with_verified_edge) + ' nút có cạnh kiểm chứng · '
+        + number.format(scope.review_decisions) + ' quyết định cần rà soát'
+        + ' · Không có cạnh không có nghĩa là không liên quan.';
+    } else {
+      coverage.textContent = data.semantic_data_status === 'PILOT'
+        ? 'Ngữ nghĩa: chỉ nạp các ca pilot.'
+        : data.semantic_data_status === 'REVIEW_REQUIRED'
+          ? 'Ngữ nghĩa: kết quả quét cần kiểm tra lại trước khi dùng.'
+          : 'Ngữ nghĩa: chưa nạp kết quả quét kho theo quy tắc.';
+    }
     review.hidden = !issues.length;
     review.textContent = issues.length ? 'Quan hệ ngữ nghĩa cần rà soát · ' + issues.join(' · ') : '';
   }
@@ -114,6 +133,12 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
       evidence.append(make('p', 'Đích ngoài danh mục. Số hiệu được giữ theo đoạn nguồn.', 'meta'));
     }
     const semantic = edge.relation === 'SEMANTIC';
+    if (edge.target_locator) {
+      const {article, clause, point} = edge.target_locator;
+      evidence.append(make('p', 'Đích dẫn chiếu: '
+        + [point && 'Điểm ' + point, clause && 'Khoản ' + clause, 'Điều ' + article]
+          .filter(Boolean).join(' · '), 'meta'));
+    }
     if (semantic) evidence.append(make('p', edge.case_id || edge.rule_id, 'meta'), make('p', edge.explanation),
       make('p', 'Quan hệ giữa hai quy định. Đánh giá tác động của một chỉ dẫn S cần đối chiếu trước–sau riêng.', 'meta'));
     else evidence.append(make('p', 'Nguồn ' + (source.source?.path || source.id), 'meta'));
@@ -124,6 +149,7 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
         const document = entry.document_id === source.id ? source : target;
         evidence.append(make('h4', (index < 2 ? 'Quy định · ' : 'Điều kiện liên quan · ') + title(document)),
           make('p', locator, 'meta'), make('p', entry.path, 'meta'));
+        if (entry.version_sha256) evidence.append(make('p', 'SHA-256 ' + entry.version_sha256, 'meta'));
       }
       evidence.append(make('p', entry.document_id + ' · ' + entry.source_refs.join(', '), 'meta'),
         make('blockquote', entry.quote, 'instruction'));
@@ -319,6 +345,9 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
     if (node.title && node.title !== title(node)) current.append(make('p', node.title));
     current.append(make('p', status(node) + ' · ' + number.format(data.total) + ' cạnh đi/đến', 'meta'));
     current.append(make('p', [node.id, node.source?.path].filter(Boolean).join(' · '), 'meta'));
+    if (data.semantic_coverage) current.append(make('p', data.semantic_count
+      ? number.format(data.semantic_count) + ' cạnh ngữ nghĩa đã kiểm chứng cho nút này.'
+      : 'Chưa có cạnh kiểm chứng theo các quy tắc đang nạp; không kết luận văn bản không liên quan.', 'meta'));
     neighborhood.append(current);
     if (data.knowledge_results_loaded) attributeControls(neighborhood, node);
     if (retrievalEnabled) retrievalControls(data, neighborhood);

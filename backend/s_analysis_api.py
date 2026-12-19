@@ -32,7 +32,14 @@ class ReviewDecision(BaseModel):
     status: Literal['PENDING', 'AGREE', 'REJECT']
 
 
-def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_graph=None, decorate_lookup=None, *, snapshot_root=None, impact_model=None, direct_model=None):
+class SemanticBQuery(BaseModel):
+    amendment_id: str | None = Field(default=None, min_length=1, max_length=512)
+    target_id: str = Field(min_length=1, max_length=128)
+    comparison_id: str = Field(min_length=1, max_length=128)
+
+
+def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_graph=None, decorate_lookup=None,
+                        *, snapshot_root=None, impact_model=None, direct_model=None, semantic_b=None):
     store = AnalysisStore()
     scope_root = getattr(app.state, 'scope_root', Path(__file__).resolve().parents[1])
     version_history = getattr(app.state, 'version_history', lambda: None)
@@ -80,6 +87,21 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
                         media_type='application/vnd.openxmlformats-officedocument.wordprocessingml.document',
                         headers={'Content-Disposition': f'attachment; filename="bao-cao-s-{analysis_id}.docx"',
                                  'Cache-Control': 'no-store'})
+
+    @app.post('/api/demo/analyses/{analysis_id}/semantic-b')
+    def retrieve_semantic_b(analysis_id: str, body: SemanticBQuery, response: Response):
+        response.headers['Cache-Control'] = 'no-store'
+        with store.access(analysis_id) as analysis:
+            target = analysis.target(body.target_id)
+            comparison = analysis.comparisons.get(body.target_id)
+            if comparison is None or comparison['report']['comparison_id'] != body.comparison_id:
+                raise HTTPException(409, detail=dict(code='SEMANTIC_B_COMPARISON_CHANGED',
+                    message='Báo cáo đích đã thay đổi. Hãy mở đối chiếu hiện tại rồi thử lại.'))
+            if semantic_b is None:
+                raise HTTPException(409, detail=dict(code='SEMANTIC_B_INDEX_REQUIRED',
+                    message='Cần mở bản demo có kho LightRAG được ghim theo snapshot.'))
+            comparison['semantic_b_search'] = semantic_b(target['document_number'], comparison, body.amendment_id)
+            return analysis.report()
 
     @app.post('/api/demo/analyses/{analysis_id}/targets/{target_id:path}')
     def compare_analysis_target(
