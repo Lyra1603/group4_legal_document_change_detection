@@ -376,3 +376,43 @@ Từ chối nguồn ghi `source_quality_rejected` qua cơ chế trạng thái hi
 Xem [CORPUS_READINESS.md](../CORPUS_READINESS.md) cho kiểm kê audit/hash, hàng đợi đích thiếu nguồn, so sánh đồ thị trước–sau và chuẩn bị lô DOCX chờ duyệt. Các công cụ chỉ ghi thư mục đầu ra; việc áp dụng patch vào kho chính cần bước duyệt riêng. Xem [nghiệm thu S–V1](../../acceptance/S_V1_AUDIT.md) để kiểm tra đích và V1 trên dữ liệu thực.
 
 Mốc và kiểm tra phiên bản kho/công cụ được ghi tại [DATA_VERSION.md](../DATA_VERSION.md).
+
+## Cache nguồn HF, hash HTML và catalog SQLite (DATA-A1)
+
+### 1. Tải và kiểm tra cache `content.parquet`
+
+Mặc định cache nằm tại `~/.cache/pocs/hf/<revision>/` (revision cố định `8977887f17be2defae4c5171d55562e1cde7d695`), kiểm tra SHA-256 trước khi đọc theo ID bằng `pyarrow`:
+
+```bash
+python data/legal-dataset-study/source_cache.py download
+python data/legal-dataset-study/source_cache.py verify
+python data/legal-dataset-study/source_cache.py get 15289
+```
+
+Có thể đổi vị trí cache bằng `--cache-dir <path>` hoặc ràng buộc hash bằng `--expected-sha256 <64-hex>`.
+
+### 2. Chế độ `--source stream|cache` trong `open_document.py`
+
+Mặc định vẫn là `--source stream`. Cả hai chế độ đều ghi `source_html_sha256` (64 ký tự hex) vào CSV ứng viên và `docx_failures.csv`, kể cả các lượt bị từ chối/lỗi HTML:
+
+```bash
+python data/legal-dataset-study/open_document.py --id 15289 --source cache --candidates runtime/backfill/ung_vien.csv --output-dir runtime/backfill/out
+```
+
+Không chạy ghi đè trực tiếp vào `ung_vien_dan_su.csv` hoặc kho `lightrag/` khi thử backfill; chỉ xuất vào `runtime/`.
+
+### 3. Dựng lại catalog SQLite
+
+```bash
+python data/legal-dataset-study/build_catalog.py
+```
+
+File đầu ra mặc định: `runtime/catalog/catalog.sqlite` (không commit vào Git), gồm 4 bảng: `documents`, `files`, `audits`, `cases`. Mọi ID đều giữ dạng `TEXT` để không mất số `0` đầu; script không ghi ngược vào CSV.
+
+### 4. Bàn giao cho Tuấn Anh: lọc 335 ID lỗi nguồn (DATA-A2)
+
+Lọc đúng 313 ca `empty_or_invalid_html` và 22 ca `not_found` (tách khỏi 64 `conversion_error` và 5 `skipped_unverified`):
+
+```bash
+python -c "import sqlite3; c=sqlite3.connect('runtime/catalog/catalog.sqlite'); rows=c.execute(\"SELECT id, so_ky_hieu, failure_code, failure_detail FROM documents WHERE failure_code IN ('empty_or_invalid_html', 'not_found') ORDER BY failure_code, id\").fetchall(); print(len(rows)); print(*rows[:5], sep='\n')"
+```

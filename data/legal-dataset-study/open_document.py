@@ -168,6 +168,21 @@ def _existing(row, output, files, registered):
     return None
 
 
+def _hash_html(content):
+    if str(SCRIPT_DIR) not in sys.path:
+        sys.path.insert(0, str(SCRIPT_DIR))
+    from source_cache import hash_html
+    return hash_html(content)
+
+
+def _cached_documents(ids, *, cache_dir=None, expected_sha256=None):
+    if str(SCRIPT_DIR) not in sys.path:
+        sys.path.insert(0, str(SCRIPT_DIR))
+    from source_cache import SourceCache
+    cache = SourceCache(cache_dir, revision=REVISION, expected_sha256=expected_sha256)
+    return cache.iter_contents(ids)
+
+
 def _stream_documents():
     from datasets import load_dataset
     return load_dataset(DATASET, 'content', split='data', streaming=True, revision=REVISION)
@@ -262,6 +277,7 @@ def _convert_result(result, row, dry_run):
                       reason='Dự kiến tải và chuyển DOCX theo số hiệu; thư mục đích chỉ lưu DOCX.')
     elif result['status'] == 'skipped_existing':
         try:
+            result['source_html_sha256'] = _hash_html(source.read_text(encoding='utf-8-sig'))
             audit = {}
             target = _convert_source(source, row, source.parent, audit)
             result.update(audit)
@@ -286,8 +302,10 @@ def relative_download_path(target):
     return Path(os.path.relpath(Path(target).resolve(), REPO_ROOT.resolve())).as_posix() if target else ''
 
 
+SOURCE_HTML_HASH_COLUMN = 'source_html_sha256'
 FAILURE_COLUMNS = ('id', 'so_ky_hieu', 'title', 'failure_stage', 'failure_code',
-                   'failure_detail', 'dataset_revision', 'last_attempt_at')
+                   'failure_detail', 'dataset_revision', 'last_attempt_at',
+                   SOURCE_HTML_HASH_COLUMN)
 
 
 def sync_docx_failures(candidates_path, attempt=None):
@@ -308,11 +326,16 @@ def sync_docx_failures(candidates_path, attempt=None):
         code, _, detail = row.get('download_result', '').partition(':')
         old = previous.get(row['id'], {})
         record = {key: row.get(key, '') for key in ('id', 'so_ky_hieu', 'title')}
+        html_hash = row.get(SOURCE_HTML_HASH_COLUMN, '') or old.get(SOURCE_HTML_HASH_COLUMN, '')
         record.update(failure_stage=stages.get(code, 'unknown'), failure_code=code,
                       failure_detail=detail.strip(), dataset_revision=old.get('dataset_revision', ''),
-                      last_attempt_at=old.get('last_attempt_at', ''))
+                      last_attempt_at=old.get('last_attempt_at', ''),
+                      source_html_sha256=html_hash)
         if attempt and attempt['id'] == row['id']:
-            record.update(dataset_revision=REVISION, last_attempt_at=datetime.now(timezone.utc).isoformat())
+            updates = dict(dataset_revision=REVISION, last_attempt_at=datetime.now(timezone.utc).isoformat())
+            if attempt.get(SOURCE_HTML_HASH_COLUMN):
+                updates[SOURCE_HTML_HASH_COLUMN] = attempt[SOURCE_HTML_HASH_COLUMN]
+            record.update(updates)
         failures.append(record)
     temporary = None
     try:
@@ -345,10 +368,14 @@ class CandidateProgress:
             columns.extend(c for c in DOWNLOAD_COLUMNS if c not in columns)
             if 'document_number_evidence' in result:
                 columns.extend(c for c in NUMBER_COLUMNS if c not in columns)
+            if SOURCE_HTML_HASH_COLUMN in result and SOURCE_HTML_HASH_COLUMN not in columns:
+                columns.append(SOURCE_HTML_HASH_COLUMN)
             matches = [r for r in rows if r['id'] == result['id']]
             if len(matches) != 1:
                 raise CandidateUpdateError('Candidate ID is missing or duplicated.')
             row = matches[0]
+            if SOURCE_HTML_HASH_COLUMN in result:
+                row[SOURCE_HTML_HASH_COLUMN] = result[SOURCE_HTML_HASH_COLUMN]
             if 'document_number_evidence' in result:
                 row['resolved_document_number'] = result.get('document_number') or ''
                 row['document_number_evidence'] = json.dumps(result['document_number_evidence'], ensure_ascii=False)
@@ -386,11 +413,14 @@ class CandidateProgress:
 
 def download_documents(ids=None, *, all_candidates=False, candidates_path=DEFAULT_CANDIDATES,
                        output_dir=None, limit=None, dry_run=False,
-                       manifest_path=DEFAULT_MANIFEST, manifest_root=REPO_ROOT, stream_factory=None, convert_docx=False):
+                       manifest_path=DEFAULT_MANIFEST, manifest_root=REPO_ROOT, stream_factory=None,
+                       convert_docx=False, source='stream', cache_dir=None, expected_parquet_sha256=None):
     if bool(ids) == bool(all_candidates):
         raise ValueError('Chọn --id hoặc --all-candidates, không dùng đồng thời hoặc bỏ cả hai.')
     if limit is not None and limit < 1:
         raise ValueError('--limit phải lớn hơn 0.')
+    if source not in {'stream', 'cache'}:
+        raise ValueError("--source chỉ nhận 'stream' hoặc 'cache'.")
     candidates = load_candidates(candidates_path)
     ids = [ids] if isinstance(ids, str) else ids
     requested = list(candidates) if all_candidates else list(dict.fromkeys(str(identity) for identity in ids))
@@ -428,7 +458,13 @@ def download_documents(ids=None, *, all_candidates=False, candidates_path=DEFAUL
     if pending and not dry_run:
         documents = None
         try:
-            documents = iter((stream_factory or _stream_documents)())
+            if stream_factory is not None:
+                documents = iter(stream_factory())
+            elif source == 'cache':
+                documents = iter(_cached_documents(list(pending), cache_dir=cache_dir,
+                                                   expected_sha256=expected_parquet_sha256))
+            else:
+                documents = iter(_stream_documents())
             for document in documents:
                 identity = str(document.get('id', ''))
                 if identity not in pending:
@@ -442,6 +478,7 @@ def download_documents(ids=None, *, all_candidates=False, candidates_path=DEFAUL
                         result.update(old)
                     else:
                         content = document.get('content_html') or ''
+                        result[SOURCE_HTML_HASH_COLUMN] = document.get(SOURCE_HTML_HASH_COLUMN) or _hash_html(content)
                         if convert_docx:
                             audit = {}
                             path = _save_docx(content, candidates[identity], output, audit)
@@ -484,11 +521,18 @@ def download_documents(ids=None, *, all_candidates=False, candidates_path=DEFAUL
             _convert_result(result, candidates[result['id']], dry_run)
     counts = dict(Counter(row['status'] for row in results))
     failures = {'source_quality_rejected', 'conversion_error', 'existing_invalid', 'existing_identity_conflict', 'empty_or_invalid_html', 'write_error', 'not_found', 'download_error'}
-    return {'dataset': DATASET, 'revision': REVISION, 'candidates': str(Path(candidates_path).resolve()),
-            'output_dir': str(output), 'dry_run': dry_run, 'total_candidates': len(candidates),
-            'considered': len(results), 'unexamined_due_to_limit': len(requested) - len(results),
-            'counts': counts, 'has_errors': any(row['status'] in failures for row in results),
-            'results': results, 'warnings': warnings}
+    summary = {'dataset': DATASET, 'revision': REVISION, 'source': source,
+               'candidates': str(Path(candidates_path).resolve()),
+               'output_dir': str(output), 'dry_run': dry_run, 'total_candidates': len(candidates),
+               'considered': len(results), 'unexamined_due_to_limit': len(requested) - len(results),
+               'counts': counts, 'has_errors': any(row['status'] in failures for row in results),
+               'results': results, 'warnings': warnings}
+    if source == 'cache':
+        if str(SCRIPT_DIR) not in sys.path:
+            sys.path.insert(0, str(SCRIPT_DIR))
+        from source_cache import resolve_cache_dir
+        summary['cache_dir'] = str(resolve_cache_dir(cache_dir, REVISION))
+    return summary
 
 
 def main():
@@ -507,6 +551,12 @@ def main():
     parser.add_argument('--dry-run', action='store_true', help='Lập kế hoạch offline, chưa tải/chuyển hoặc tạo file; --report cho phép lưu kế hoạch JSON.')
     parser.add_argument('--html-only', action='store_true', help='Chỉ tải HTML, bỏ bước chuyển DOCX mặc định.')
     parser.add_argument('--open', action='store_true', help='Mở đường dẫn DOCX/HTML vừa tạo qua trình duyệt hệ thống.')
+    parser.add_argument('--source', choices=('stream', 'cache'), default='stream',
+                        help='Nguồn đọc content.parquet: stream (mặc định) hoặc cache cục bộ.')
+    parser.add_argument('--cache-dir', type=Path, default=None,
+                        help='Thư mục cache HF khi dùng --source cache (mặc định ~/.cache/pocs/hf/<revision>/).')
+    parser.add_argument('--expected-parquet-sha256', default=None,
+                        help='SHA-256 kỳ vọng (64 hex) của content.parquet khi dùng --source cache.')
     parser.add_argument('--report', type=Path, help='Lưu báo cáo JSON mới; không ghi đè file báo cáo đã có.')
     args = parser.parse_args()
     if args.report and (args.report.exists() or args.report.is_symlink()):
@@ -514,7 +564,9 @@ def main():
     try:
         result = download_documents(args.ids, all_candidates=args.all_candidates, candidates_path=args.candidates,
                                     output_dir=args.output_dir, limit=args.limit, dry_run=args.dry_run,
-                                    manifest_path=args.manifest, manifest_root=args.manifest_root, convert_docx=not args.html_only)
+                                    manifest_path=args.manifest, manifest_root=args.manifest_root, convert_docx=not args.html_only,
+                                    source=args.source, cache_dir=args.cache_dir,
+                                    expected_parquet_sha256=args.expected_parquet_sha256)
         if args.report:
             args.report.parent.mkdir(parents=True, exist_ok=True)
             with args.report.open('x', encoding='utf-8') as handle:
