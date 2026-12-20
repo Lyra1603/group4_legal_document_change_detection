@@ -468,6 +468,36 @@ class SemanticTests(unittest.TestCase):
                 self.assertTrue(result['scoring'][0]['needs_review'])
                 self.assertEqual(result['scoring'][0]['significance'], 'LOW' if meaning is False else None)
 
+    def test_long_explanation_and_optional_score_keep_source_bound_finding(self):
+        report_text = 'Đề xuất thay đổi yêu cầu đối với chủ thể trong đoạn. '
+        explanation = report_text * 12
+        reply = answer('TIME_QUANTITY', '30 ngày', '15 ngày', explanation=explanation,
+                       affected_party='Cơ quan', impact_rule='SUBSTANTIAL_CHANGE', impact_reason=report_text * 9)
+        with patch.object(SemanticModel, 'request', return_value=reply):
+            report = self.compare([BEFORE[0]], 'Sửa đổi khoản 1 Điều 2 như sau:', f'“{AFTER[0]}”',
+                                  mode=SemanticModel.from_settings(LIVE))
+        row, = report['results']
+        self.assertEqual(row['semantic_diff']['coverage']['unexplained_indices'], [])
+        aspect, = row['semantic_diff']['changes'][0]['aspects']
+        self.assertIn(explanation.strip(), aspect['interpretation'])
+        self.assertNotIn('impact_rule', aspect)
+        self.assertTrue(aspect['needs_review'])
+
+    def test_listed_repeal_accepts_linked_locator_but_rejects_foreign_citation(self):
+        for citation, expected in [('khoản 2 Điều 2', 'LLM_LIVE_RESULT'),
+                                   ('khoản 99 Điều 2', 'LLM_SOURCE_REJECTED')]:
+            with self.subTest(citation=citation):
+                def reply(_prompt, payload, _deadline, **_kwargs):
+                    return json.dumps({'kind':'CONTENT', 'points':[{'group':'PROCEDURE_AUTHORITY',
+                        'region_ids':[region['region_id'] for region in payload['regions']],
+                        'explanation':f'Bãi bỏ quy định tại {citation}.'}]})
+                with patch.object(SemanticModel, 'request', side_effect=reply):
+                    report = self.compare([BEFORE[0], '2. Cơ quan tiếp nhận hồ sơ.'],
+                                          'Bãi bỏ khoản 1, 2 Điều 2.', mode=SemanticModel.from_settings(LIVE))
+                row = next(row for row in report['results'] if row['amendment']['target_locator'] == 'Điều 2 / khoản 2')
+                codes = [w['code'] for w in report['warnings'] if w.get('amendment_id') == row['amendment']['amendment_id']]
+                self.assertIn(expected, codes)
+
     def test_foreign_excerpt_invalid_json_timeout_and_missing_configuration_keep_diff(self):
         cases = [
             (answer('TIME_QUANTITY', '99 ngày', '15 ngày'), 'LLM_SOURCE_REJECTED'),
@@ -542,7 +572,7 @@ class SemanticTests(unittest.TestCase):
         documents = {ref['document_id']: {'blocks': [dict(source_ref='block:1', text=ref['quote'])]}
                      for ref in (old, new, context)}
         item = dict(amendment_id='amend:test', operation='AMEND', before_text=BEFORE[0], after_text=AFTER[0],
-                    instruction=new, review_reason='', context={'references': []})
+                    instruction=new, target_locator='Điều 2 / khoản 1', review_reason='', context={'references': []})
         text = 'Chủ thể có ít thời gian hơn để gửi hồ sơ định kỳ đã nêu.'
         result = project_answer(answer('TIME_QUANTITY', '30 ngày', '15 ngày', explanation=text, context=[0]),
                                 item, compute_text_diff(item), (old, new), documents, [context])
