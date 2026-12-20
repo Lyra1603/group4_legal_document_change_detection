@@ -8,7 +8,7 @@ import re
 from time import monotonic
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError, field_validator
 
 from ..pipeline import issue
 from ..document_processing.parser.legal_structure_parser import POINT
@@ -39,12 +39,18 @@ class Point(BaseModel):
     old: Excerpt | None = None
     new: Excerpt | None = None
     region_ids: list[str] = Field(default_factory=list, max_length=64)
-    explanation: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+    explanation: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=1000)]
     context_indices: list[Annotated[int, Field(ge=0)]] = Field(default_factory=list, max_length=4)
     affected_party: ShortText | None = None
     impact_rule: ImpactRule | None = None
     impact_reason: ShortText | None = None
     review_question: object = None
+
+    @field_validator('affected_party', 'impact_reason', mode='before')
+    @classmethod
+    def omit_overlong_optional_proposal(cls, value):
+        # A malformed optional score proposal must not erase a valid semantic finding.
+        return None if isinstance(value, str) and len(value.strip()) > 320 else value
 
 
 class RegionReview(BaseModel):
@@ -76,7 +82,11 @@ quyền, nghĩa vụ, điều kiện hoặc thời hạn. Chọn CORE_REVERSAL k
 quyền/nghĩa vụ cốt lõi và cần người rà soát xác nhận. Giải thích căn cứ trong impact_reason.
 Thiếu căn cứ thì dùng review_question để nêu cụ thể điểm và nguồn cần xem. Với vùng chưa
 giải thích được, dùng text_diff_index làm index trong region_reviews và đặt câu hỏi rà soát.
-Nếu dùng context_evidence, ghi chỉ số từ 0 của đoạn đã dùng. Có thể bỏ context_indices nếu không dùng.
+Chỉ dùng context_indices từ 0 đến số đoạn context_evidence trừ 1. Nếu danh sách rỗng, trả [].
+Không viện dẫn điều khoản ngoài locator, scope, chỉ dẫn và các đoạn nguồn đã chọn.
+Với ADD hoặc REPEAL, mô tả nội dung được thêm hoặc bỏ, tránh suy diễn quy định thay thế.
+explanation tối đa 500 ký tự; affected_party và impact_reason tối đa 320 ký tự mỗi trường.
+Nếu không đủ chỗ hoặc căn cứ, bỏ trường tùy chọn; không chép nguyên văn dài vào explanation.
 Chọn region_ids có thật trong danh sách regions. Máy chủ lấy nguyên văn và offset cả hai phía; không chép lại văn bản.
 Mỗi điểm có thể chọn nhiều vùng cùng ý nghĩa. Với REPLACE, xét cả phần trước và sau của cùng vùng.
 Các phần của một vùng dài cùng text_diff_index là các phần của một thay đổi gốc, không suy diễn rằng từng phần là thao tác thêm/xóa độc lập.
@@ -101,7 +111,9 @@ Với thay đổi cách trình bày danh sách giữ nguyên yêu cầu của đ
 và giải thích phần giữ nguyên. Việc thêm một tên gọi tắt được ghi ở nhóm định nghĩa,
 nêu rõ phạm vi tác động có căn cứ. Khi nội dung đổi, giải thích cụ thể ở điểm CONTENT.
 Chỉ dùng số khoản, điểm có trong scope hoặc nguyên văn.
-Nếu chạy bổ sung, chỉ trả nhận định cho vùng còn thiếu trong đầu vào lần này."""
+Nếu chạy bổ sung, chỉ trả nhận định cho vùng còn thiếu trong đầu vào lần này.
+Kiểm tra lại kiểu dữ liệu JSON, giới hạn độ dài, mã vùng, chỉ số ngữ cảnh và điều khoản được viện dẫn.
+Nếu không thể nêu mức tác động có căn cứ, bỏ ba trường đề xuất tác động và giữ giải thích ngữ nghĩa."""
 
 GROUP_LABELS = {
     'SUBJECT_OBJECT': 'Chủ thể hoặc đối tượng', 'RIGHTS_DUTIES_ACTIONS': 'Quyền, nghĩa vụ hoặc hành vi',
@@ -325,7 +337,9 @@ def _missing_amount(claim, refs):
 
 def _source_error(claim, refs, source_labels):
     cited_text = ' '.join([*(ref['quote'] for ref in refs), *source_labels]).casefold()
-    if not set(_CITATION.findall(claim.casefold())) <= set(_CITATION.findall(cited_text)):
+    def citations(text):
+        return {' '.join(citation.split()) for citation in _CITATION.findall(text.casefold())}
+    if not citations(claim) <= citations(cited_text):
         return 'CITATION_OUTSIDE_SELECTED_EVIDENCE'
     if _missing_amount(claim, refs[1:]):
         return 'MONETARY_AMOUNT_OUTSIDE_SELECTED_EVIDENCE'
@@ -394,7 +408,10 @@ def project_answer(answer, item, diff, sides, documents, context=(), *, allowed_
     aid = item['amendment_id']
     regions = semantic_regions(diff)
     candidates = regions if allowed_ids is None else [r for r in regions if r['region_id'] in allowed_ids]
-    labels = scoped_payload.get('scope', []) if scoped_payload else []
+    scope = scoped_payload.get('scope', []) if scoped_payload else []
+    # The linker has already resolved the target locator against the comparison.
+    # Allow its clause labels even if S uses a list such as 'khoản 1, 2, 3'.
+    labels = [item['target_locator'], *scope]
     reviews = _valid_region_reviews(decision.region_reviews, candidates, item['instruction'], sides, labels)
     if decision.kind == 'REVIEW':
         if decision.points:
@@ -412,7 +429,8 @@ def project_answer(answer, item, diff, sides, documents, context=(), *, allowed_
             try:
                 point = Point.model_validate(raw_point)
             except ValidationError as exc:
-                kinds = sorted({error['type'] for error in exc.errors(include_input=False, include_context=False, include_url=False)})
+                errors = exc.errors(include_input=False, include_context=False, include_url=False)
+                kinds = sorted({'.'.join(map(str, error['loc'])) + ':' + error['type'] for error in errors})
                 raise ModelError('LLM_INVALID_RESPONSE', 'POINT_SCHEMA:' + ','.join(kinds)) from None
             excerpts, refs, ids = _project_point(point, item, candidates, sides, context, documents, labels)
             if decision.kind == 'WORDING' and not all(excerpts):
@@ -463,7 +481,7 @@ def project_answer(answer, item, diff, sides, documents, context=(), *, allowed_
         raise ModelError(rejected[0][0], '; '.join(detail for _, detail in rejected))
     unexplained = _map_coverage(regions, mapped)
     wording = decision.kind == 'WORDING'
-    local_wording = wording and bool(labels) and _equivalent_scope(
+    local_wording = wording and bool(scope) and _equivalent_scope(
         scoped_payload['before']['quote'], scoped_payload['after']['quote'])
     equivalent = wording and not unexplained and (
         local_wording or _wording_equivalent(item['before_text'], item['after_text']))
@@ -622,6 +640,13 @@ class SemanticRun:
                 code = self._error_code(exc) if isinstance(exc, ModelError) else 'LLM_NEEDS_SOURCE'
                 outcomes[index] = self._failure(row, code, getattr(exc, 'detail', 'SOURCE_VALIDATION'))
 
+        if live:
+            # Give each amendment a primary request before allocating extra batches.
+            by_item = defaultdict(list)
+            for job in jobs:
+                by_item[job[0]].append(job)
+            jobs = [group[part] for part in range(max(map(len, by_item.values()), default=0))
+                    for group in by_item.values() if part < len(group)]
         allowed = list(enumerate(jobs if not live else jobs[:self.model.max_calls]))
         scheduled = Counter(index for _, (index, _) in allowed)
         for index, _ in jobs:
@@ -697,7 +722,10 @@ class SemanticRun:
                 run_batch(allowed, executor)
                 while retries_available > 0 and monotonic() < batch_deadline:
                     recovery = []
-                    for job_id, (index, initial_part) in allowed:
+                    # Recover completely rejected jobs before spending remaining calls on partial coverage.
+                    retry_order = sorted(allowed, key=lambda entry: any(
+                        _selected_ids(result) for result, _, _ in histories[entry[0]]))
+                    for job_id, (index, initial_part) in retry_order:
                         history = histories[job_id]
                         latest, code, diagnostic = history[-1]
                         if code not in recoverable and not (
@@ -713,6 +741,12 @@ class SemanticRun:
                             _, original = inputs[index]
                             parts = plan_batches(original, PROMPT + SCOPED_PROMPT,
                                                  self.model.input_bytes, selected_ids=missing)
+                            if code == 'LLM_OUTPUT_LIMIT' and len(missing) > 1:
+                                ordered = [r['region_id'] for r in original['regions'] if r['region_id'] in missing]
+                                middle = len(ordered) // 2
+                                parts = [part for group in (ordered[:middle], ordered[middle:])
+                                         for part in plan_batches(original, PROMPT + SCOPED_PROMPT,
+                                                                  self.model.input_bytes, selected_ids=set(group))]
                             recovery.extend((job_id, (index, part)) for part in parts)
                     recovery = recovery[:retries_available]
                     if not recovery:

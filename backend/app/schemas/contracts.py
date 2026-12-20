@@ -157,6 +157,10 @@ class AlignedPair(TypedDict):
 
 class ScoringResult(TypedDict):
     basis: NotRequired[Literal['RUBRIC_RULE']]
+    proposed_significance: NotRequired[Literal['MEDIUM', 'HIGH', 'CRITICAL']]
+    proposal_aspect_ids: NotRequired[list[str]]
+    proposal_reason: NotRequired[str]
+    proposal_scope: NotRequired[Literal['PARTIAL', 'COVERED']]
     change_id: str
     category: Optional[str]
     significance: Optional[Literal['LOW', 'MEDIUM', 'HIGH', 'CRITICAL']]

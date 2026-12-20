@@ -76,6 +76,26 @@ class SemanticTests(unittest.TestCase):
             self.assertFalse(report['errors'], report)
             return report
 
+    def test_batch_budget_prioritizes_distinct_amendments(self):
+        # Simulate two structural batches per amendment, while allowing only two calls.
+        from backend.app.change_analysis import llm_semantic
+        original = llm_semantic.plan_batches
+        calls = []
+        def duplicate_batches(*args, **kwargs):
+            parts = list(original(*args, **kwargs))
+            yield from parts
+            yield from parts
+        def request(_prompt, payload, _deadline, **_kwargs):
+            calls.append(payload['locator'])
+            return json.dumps({'kind':'REVIEW', 'points':[]})
+        model = SemanticModel.from_settings({**LIVE, 'POCS_SEMANTIC_MAX_CALLS':'2', 'POCS_SEMANTIC_MAX_RETRIES':'0', 'POCS_SEMANTIC_WORKERS':'1'})
+        with patch.object(llm_semantic, 'plan_batches', side_effect=duplicate_batches), patch.object(SemanticModel, 'request', side_effect=request):
+            report = self.compare(['1. Cơ quan phải báo cáo trong thời hạn 30 ngày.', '2. Người nộp phải nộp hồ sơ.'],
+                'Sửa đổi khoản 1 Điều 2 như sau:', '“1. Cơ quan phải báo cáo trong thời hạn 15 ngày.”',
+                'Sửa đổi khoản 2 Điều 2 như sau:', '“2. Người nộp phải nộp hồ sơ trực tuyến.”', mode=model)
+        self.assertEqual(calls, ['Điều 2 / khoản 1', 'Điều 2 / khoản 2'])
+        self.assertTrue(all(row['text_diff'] is not None for row in report['results']))
+
     def test_batch_budget_runs_more_than_eight_and_preserves_partial_results(self):
         before = [f'{n}. Cơ quan phải báo cáo trong thời hạn 30 ngày.' for n in range(1, 13)]
         commands = [part for n in range(1, 13) for part in (
@@ -336,6 +356,11 @@ class SemanticTests(unittest.TestCase):
                 self.assertEqual(aspect['affected_party'], None if party == 'Đơn vị tư vấn' else party)
                 self.assertEqual(aspect.get('impact_rule'), expected_proposal)
                 self.assertIsNone(row['scoring'][0]['significance'])
+                score = row['scoring'][0]
+                levels = {'LIMITED_PROCEDURE': 'MEDIUM', 'SUBSTANTIAL_CHANGE': 'HIGH', 'CORE_REVERSAL': 'CRITICAL'}
+                self.assertEqual(score.get('proposed_significance'), levels.get(expected_proposal))
+                if expected_proposal:
+                    self.assertEqual(score['proposal_aspect_ids'], [aspect['aspect_id']])
                 self.assertTrue(row['scoring'][0]['needs_review'])
 
     def test_invented_monetary_penalty_does_not_enter_findings_or_score(self):
@@ -443,6 +468,36 @@ class SemanticTests(unittest.TestCase):
                 self.assertTrue(result['scoring'][0]['needs_review'])
                 self.assertEqual(result['scoring'][0]['significance'], 'LOW' if meaning is False else None)
 
+    def test_long_explanation_and_optional_score_keep_source_bound_finding(self):
+        report_text = 'Đề xuất thay đổi yêu cầu đối với chủ thể trong đoạn. '
+        explanation = report_text * 12
+        reply = answer('TIME_QUANTITY', '30 ngày', '15 ngày', explanation=explanation,
+                       affected_party='Cơ quan', impact_rule='SUBSTANTIAL_CHANGE', impact_reason=report_text * 9)
+        with patch.object(SemanticModel, 'request', return_value=reply):
+            report = self.compare([BEFORE[0]], 'Sửa đổi khoản 1 Điều 2 như sau:', f'“{AFTER[0]}”',
+                                  mode=SemanticModel.from_settings(LIVE))
+        row, = report['results']
+        self.assertEqual(row['semantic_diff']['coverage']['unexplained_indices'], [])
+        aspect, = row['semantic_diff']['changes'][0]['aspects']
+        self.assertIn(explanation.strip(), aspect['interpretation'])
+        self.assertNotIn('impact_rule', aspect)
+        self.assertTrue(aspect['needs_review'])
+
+    def test_listed_repeal_accepts_linked_locator_but_rejects_foreign_citation(self):
+        for citation, expected in [('khoản 2 Điều 2', 'LLM_LIVE_RESULT'),
+                                   ('khoản 99 Điều 2', 'LLM_SOURCE_REJECTED')]:
+            with self.subTest(citation=citation):
+                def reply(_prompt, payload, _deadline, **_kwargs):
+                    return json.dumps({'kind':'CONTENT', 'points':[{'group':'PROCEDURE_AUTHORITY',
+                        'region_ids':[region['region_id'] for region in payload['regions']],
+                        'explanation':f'Bãi bỏ quy định tại {citation}.'}]})
+                with patch.object(SemanticModel, 'request', side_effect=reply):
+                    report = self.compare([BEFORE[0], '2. Cơ quan tiếp nhận hồ sơ.'],
+                                          'Bãi bỏ khoản 1, 2 Điều 2.', mode=SemanticModel.from_settings(LIVE))
+                row = next(row for row in report['results'] if row['amendment']['target_locator'] == 'Điều 2 / khoản 2')
+                codes = [w['code'] for w in report['warnings'] if w.get('amendment_id') == row['amendment']['amendment_id']]
+                self.assertIn(expected, codes)
+
     def test_foreign_excerpt_invalid_json_timeout_and_missing_configuration_keep_diff(self):
         cases = [
             (answer('TIME_QUANTITY', '99 ngày', '15 ngày'), 'LLM_SOURCE_REJECTED'),
@@ -517,7 +572,7 @@ class SemanticTests(unittest.TestCase):
         documents = {ref['document_id']: {'blocks': [dict(source_ref='block:1', text=ref['quote'])]}
                      for ref in (old, new, context)}
         item = dict(amendment_id='amend:test', operation='AMEND', before_text=BEFORE[0], after_text=AFTER[0],
-                    instruction=new, review_reason='', context={'references': []})
+                    instruction=new, target_locator='Điều 2 / khoản 1', review_reason='', context={'references': []})
         text = 'Chủ thể có ít thời gian hơn để gửi hồ sơ định kỳ đã nêu.'
         result = project_answer(answer('TIME_QUANTITY', '30 ngày', '15 ngày', explanation=text, context=[0]),
                                 item, compute_text_diff(item), (old, new), documents, [context])

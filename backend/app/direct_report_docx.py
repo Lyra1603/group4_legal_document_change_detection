@@ -88,6 +88,9 @@ def build_direct_report_docx(report):
     stats = direct['statistics']
     document.add_paragraph(f"Đã đối chiếu {stats['targets_with_diff']}/{stats['target_count']} văn bản đích, "
                            f"{stats['compared']} vị trí. Còn {stats['unresolved_instructions']} chỉ dẫn cần rà soát.")
+    if stats.get('proposed_levels'):
+        document.add_paragraph('Mức tác động LLM đề xuất theo vị trí cần rà: ' + ', '.join(
+            f'{level}: {count}' for level, count in stats['proposed_levels'].items()))
     document.add_paragraph('Bảng ghi các nhận định tiêu biểu đã hiển thị ở bước kết luận. Ý kiến của người dùng '
                            'được ghi riêng với nhận định hỗ trợ; cần xác minh phiên bản và căn cứ pháp lý.')
     summaries = {target['target_id']: target for target in direct['targets']}

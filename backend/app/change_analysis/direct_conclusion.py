@@ -35,7 +35,7 @@ def _summary(rows):
     counts = Counter(positions=len(rows), compared=0, changed=0, unchanged=0,
                      semantic_full=0, semantic_partial=0, semantic_unexplained=0,
                      rule_only=0, needs_review=0)
-    operations, groups, levels = Counter(), Counter(), Counter()
+    operations, groups, levels, proposed_levels = Counter(), Counter(), Counter(), Counter()
     for row in rows:
         item, diff = row['amendment'], row['text_diff']
         if diff is None:
@@ -64,7 +64,10 @@ def _summary(rows):
                   if score.get('basis') == 'RUBRIC_RULE' and score['significance']]
         order = ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')
         levels[max(scores, key=order.index) if scores else 'UNKNOWN'] += 1
-    return {**counts, 'operations': dict(operations), 'groups': dict(groups), 'levels': dict(levels)}
+        proposals = [score['proposed_significance'] for score in row['scoring'] or [] if score.get('proposed_significance')]
+        if proposals:
+            proposed_levels[max(proposals, key=order.index)] += 1
+    return {**counts, 'operations': dict(operations), 'groups': dict(groups), 'levels': dict(levels), **({'proposed_levels': dict(proposed_levels)} if proposed_levels else {})}
 
 
 def _claims(target_id, rows):
@@ -184,7 +187,7 @@ def conclude_s(summaries, model=None, *, deadline, transport=None):
 def direct_report(targets, conclusion, unresolved):
     summaries = [target['direct_conclusion'] for target in targets if target.get('direct_conclusion')]
     stats = Counter({key: value for key, value in _summary([]).items() if isinstance(value, int)})
-    operations, groups, levels = Counter(), Counter(), Counter()
+    operations, groups, levels, proposed_levels = Counter(), Counter(), Counter(), Counter()
     for summary in summaries:
         for key, value in summary['statistics'].items():
             if isinstance(value, int):
@@ -192,10 +195,11 @@ def direct_report(targets, conclusion, unresolved):
         operations.update(summary['statistics']['operations'])
         groups.update(summary['statistics']['groups'])
         levels.update(summary['statistics']['levels'])
+        proposed_levels.update(summary['statistics'].get('proposed_levels', {}))
     return dict(statistics={**stats, 'target_count': len(targets),
                             'targets_with_diff': sum(bool(s['statistics']['compared']) for s in summaries),
                             'unresolved_instructions': len(unresolved), 'operations': dict(operations),
-                            'groups': dict(groups), 'levels': dict(levels)},
+                            'groups': dict(groups), 'levels': dict(levels), **({'proposed_levels': dict(proposed_levels)} if proposed_levels else {})},
                 targets=summaries, conclusion=conclusion,
                 pending_targets=[dict(target_id=target['target_id'],
                                       reason=(target.get('error') or {}).get('message') or target.get('selection_reason'))

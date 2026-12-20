@@ -94,7 +94,7 @@ function semanticResults(result) {
       return '<div class="change">' + line('Thay đổi về nghĩa', change.is_meaningful_change == null ? 'Chưa xác định' : change.is_meaningful_change ? 'Có' : 'Không') +
         line('Giải thích', change.diff_details) + array(change.aspects).map(aspect =>
           line('Nhóm', aspect.field_group) + line('Giải thích', aspect.interpretation) + evidence(aspect.evidence)).join('') +
-        line('Mức tác động', score?.significance ?? 'Chưa xác định') + line('Lý do', score?.reason) +
+        line('Mức đề xuất LLM', score?.proposed_significance) + line('Phạm vi đề xuất', score?.proposal_scope) + line('Lý do đề xuất', score?.proposal_reason) + line('Mức tác động', score?.significance ?? 'Chưa xác định') + line('Lý do', score?.reason) +
         line('Cần rà soát', score?.review_reason || change.review_reason) + '</div>';
     }).join('');
 }

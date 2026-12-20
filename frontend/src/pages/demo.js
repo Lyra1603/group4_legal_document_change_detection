@@ -430,14 +430,15 @@ function renderItem(result, warnings, identities, index) {
         block.append(node('p', semanticExplanation(change.diff_details)));
       }
       const score = scores.get(change.change_id);
-      if (score && !remaining.length) {
+      if (score && (!remaining.length || score.proposed_significance)) {
         const scoreBox = node('div', undefined, 'score-entry');
         const legacyModelScore = modelResult && score.significance && score.significance !== 'LOW'
           && score.basis !== 'RUBRIC_RULE';
-        const level = legacyModelScore ? null : impactLevels[score.significance];
+        const level = legacyModelScore || remaining.length ? null : impactLevels[score.significance];
         scoreBox.append(node('strong', level ? `Mức tác động · ${level}` : unknownImpact));
         if (legacyModelScore) scoreBox.append(node('p', 'Cần đối chiếu lại để xác định mức theo tiêu chí của dự án.'));
         else if (score.reason) scoreBox.append(node('p', score.reason));
+        if (score.proposed_significance) scoreBox.append(node('p', 'Mức đề xuất tổng hợp: ' + impactLevels[score.proposed_significance] + (score.proposal_scope === 'PARTIAL' ? ' · Chỉ phần có căn cứ' : ' · Cần rà soát')));
         block.append(scoreBox);
       }
       conclusion.append(block);
@@ -1077,6 +1078,7 @@ function renderDirectSummary(container, direct, report) {
   const operationText = Object.entries(stats.operations || {}).map(([key, count]) => `${operations[key] || key}: ${count}`);
   const groupText = Object.entries(stats.groups || {}).sort((a,b) => b[1] - a[1]).map(([key, count]) => `${groups[key] || key}: ${count}`);
   const levelText = Object.entries(stats.levels || {}).map(([key, count]) => `${impactLevels[key] || 'Chưa xác định'}: ${count}`);
+  const proposalText = Object.entries(stats.proposed_levels || {}).map(([key, count]) => `${impactLevels[key] || key}: ${count}`);
   const renderStatements = (parent, result) => {
     if (!result?.statements?.length) {
       parent.append(node('p', 'Chưa có nhận định đủ nguồn để tổng hợp.', 'review-reason'));
@@ -1124,6 +1126,7 @@ function renderDirectSummary(container, direct, report) {
   if (operationText.length) details.append(node('p', 'Thao tác — ' + operationText.join(' · ')));
   if (groupText.length) details.append(node('p', 'Nhóm thay đổi (số vị trí) — ' + groupText.join(' · ')));
   if (levelText.length) details.append(node('p', 'Mức tác động theo rubric — ' + levelText.join(' · ')));
+  if (proposalText.length) details.append(node('p', 'Mức LLM đề xuất theo vị trí cần rà — ' + proposalText.join(' · ')));
   block.append(details);
   container.append(block);
 }

@@ -174,6 +174,12 @@ def validate_report(report: ComparisonReport):
                 elif score['is_critical'] != (score['significance'] == 'CRITICAL'):
                     raise ValueError('Critical flag disagrees with significance')
                 change = next(c for c in changes if c['change_id'] == score['change_id'])
+                from backend.app.change_analysis.scorer import impact_proposal
+                expected_proposal = impact_proposal(change, bool((semantic.get('coverage') or {}).get('unexplained_indices')))
+                proposal_keys = ('proposed_significance', 'proposal_aspect_ids', 'proposal_reason', 'proposal_scope')
+                actual_proposal = {key: score[key] for key in proposal_keys if key in score}
+                if actual_proposal and (actual_proposal != expected_proposal or not score['needs_review']):
+                    raise ValueError('Score proposal must match source-bound aspects and require review')
                 if change['needs_review'] and not score['needs_review']:
                     raise ValueError('Change warning must propagate to scoring')
                 if change['is_meaningful_change'] is None and score['significance'] is not None:
