@@ -73,3 +73,11 @@ kết quả truy xuất tương đồng không được tự động thêm vào 
 
 “Chưa có cạnh” chỉ nói về các quy tắc hiện có và nguồn đã xác minh, không
 khẳng định hai văn bản không liên quan.
+
+## Hai cơ sở tạo quan hệ ngữ nghĩa
+
+Cạnh văn bản giữ quan hệ dẫn chiếu và sửa đổi theo nguồn. Cạnh ngữ nghĩa có trường `semantic_basis` phân biệt phụ thuộc áp dụng một điều khoản có dẫn chiếu (`EXPLICIT_OPERATIVE_DEPENDENCY`) với quy tắc thuộc tính (`ATTRIBUTE_RULE`). Cờ `has_document_relation` cho biết hai đầu có cạnh văn bản trong đồ thị đã dựng. Bộ đếm `edges_without_document_relation` phản ánh phạm vi đồ thị hiện tại.
+
+Khi A áp dụng quy định của V1, cạnh phụ thuộc hướng A → V1. Nếu S sửa vùng giao với điều khoản được dẫn và V1 khớp snapshot, báo cáo ghi A là văn bản cần rà (`NEEDS_REVIEW`) kèm căn cứ nguồn. Đánh giá mức tác động cần kiểm tra cơ chế cụ thể và điều kiện áp dụng.
+
+Truy xuất B theo từng thao tác lưu kết quả riêng trong báo cáo. Truy vấn ưu tiên cửa sổ vùng thay đổi, dùng nội dung mới cho ADD có nguồn neo V1. Truy vấn mặc định dùng thao tác đủ điều kiện đầu tiên và ghi phạm vi. Các ứng viên tương đồng được giữ để rà, chưa tạo cạnh ngữ nghĩa tự động.

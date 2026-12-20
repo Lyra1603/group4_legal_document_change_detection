@@ -148,6 +148,12 @@ class DocumentGraphView:
             self.edges[0:0] = extra
             if semantic_status == 'NOT_LOADED':
                 semantic_status = 'CORPUS_DIRECT_RULES'
+        document_pairs = {frozenset((edge['source_id'], edge['target_id']))
+                          for edge in self.edges if edge['relation'] != 'SEMANTIC'}
+        for edge in self.edges:
+            if edge['relation'] == 'SEMANTIC':
+                edge.setdefault('semantic_basis', 'ATTRIBUTE_RULE')
+                edge['has_document_relation'] = frozenset((edge['source_id'], edge['target_id'])) in document_pairs
         self.semantic_sources = defaultdict(list)
         for edge in self.edges:
             if edge.get('case_id') in SEMANTIC_CASES:
@@ -182,6 +188,8 @@ class DocumentGraphView:
                 docs_with_verified_edge=len({edge[end] for edge in semantic
                                              for end in ('source_id', 'target_id')}),
                 edges_by_rule=dict(Counter(edge.get('rule_id', 'PILOT') for edge in semantic)),
+                edges_by_basis=dict(Counter(edge['semantic_basis'] for edge in semantic)),
+                edges_without_document_relation=sum(not edge['has_document_relation'] for edge in semantic),
                 review_decisions=(self.knowledge.counts['NEEDS_REVIEW'] if self.knowledge else 0)
                                  + provision_counts.get('review_candidates', 0),
                 rejected_decisions=self.knowledge.counts['REJECTED'] if self.knowledge else 0,

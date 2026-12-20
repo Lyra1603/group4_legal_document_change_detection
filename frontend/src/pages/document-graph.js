@@ -82,6 +82,7 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
         ? ' · ' + number.format(scope.direct_citations_checked) + ' dẫn chiếu đã sàng lọc' : '';
       coverage.textContent = 'Ngữ nghĩa theo quy tắc · ' + scanned + citations + ' · '
         + number.format(scope.docs_with_verified_edge) + ' nút có cạnh kiểm chứng · '
+        + (Number.isInteger(scope.edges_without_document_relation) ? number.format(scope.edges_without_document_relation) + ' cạnh ngữ nghĩa không có cạnh văn bản · ' : '')
         + number.format(scope.review_decisions) + ' quyết định cần rà soát'
         + ' · Không có cạnh không có nghĩa là không liên quan.';
     } else {
@@ -139,6 +140,9 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
         + [point && 'Điểm ' + point, clause && 'Khoản ' + clause, 'Điều ' + article]
           .filter(Boolean).join(' · '), 'meta'));
     }
+    if (semantic && edge.semantic_basis) evidence.append(make('p',
+      edge.semantic_basis === 'EXPLICIT_OPERATIVE_DEPENDENCY' ? 'Phụ thuộc điều khoản có dẫn chiếu' :
+        'Quan hệ theo quy tắc thuộc tính' + (edge.has_document_relation === false ? ' · Không có cạnh văn bản trong đồ thị' : ''), 'meta'));
     if (semantic) evidence.append(make('p', edge.case_id || edge.rule_id, 'meta'), make('p', edge.explanation),
       make('p', 'Quan hệ giữa hai quy định. Đánh giá tác động của một chỉ dẫn S cần đối chiếu trước–sau riêng.', 'meta'));
     else evidence.append(make('p', 'Nguồn ' + (source.source?.path || source.id), 'meta'));

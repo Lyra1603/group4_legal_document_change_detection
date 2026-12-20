@@ -131,7 +131,7 @@ function renderTarget(target, index) {
     ${target?.semantic_b_search ? '<h3>Văn bản B tìm từ V1</h3><p class="hint">Ứng viên từ kho đã ghim; không xác nhận tác động pháp lý.</p>'
       + '<h4>Cạnh đồ thị đã kiểm chứng</h4>'
       + array(target.semantic_b_search.verified_graph_edges).map(edge=>'<p>' + display(edge.number)
-        + ' · ' + display(edge.rule_id) + '</p>' + evidence(array(edge.evidence))).join('')
+        + ' · ' + display(edge.rule_id) + ' · ' + display(edge.dependency_role) + '</p>' + evidence(array(edge.evidence))).join('')
       + '<h4>Ứng viên LightRAG</h4>'
       + array(target.semantic_b_search.candidates).map(b=>'<p class="ref">' + display(b.number) + ' · '
         + display(array(b.source_refs).join(', ')) + '</p><blockquote>' + display(b.quote) + '</blockquote>').join('')
