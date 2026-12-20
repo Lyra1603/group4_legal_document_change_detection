@@ -1,0 +1,43 @@
+{
+  "revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+  "edges_by_type": {
+    "OTHER": 803409,
+    "REPLACES": 37068,
+    "AMENDS": 25225,
+    "REPEALS": 32386,
+    "GUIDES": 75233,
+    "CONSOLIDATES": 3926,
+    "SUPPLEMENTS": 12880
+  },
+  "other_labels": {
+    "Căn cứ": 667285,
+    "Dẫn chiếu": 72370,
+    "Đính chính": 209,
+    "Văn bản quy định hết hiệu lực": 50890,
+    "Văn bản hết hiệu lực": 3852,
+    "Văn bản bị hết hiệu lực 1 phần": 525,
+    "Văn bản quy định hết hiệu lực 1 phần": 6089,
+    "Văn bản căn cứ": 1306,
+    "Văn bản dẫn chiếu": 198,
+    "Văn bản liên quan khác": 301,
+    "Đình chỉ thi hành": 72,
+    "Giải thích": 98,
+    "Tạm ngưng hiệu lực": 128,
+    "Văn bản đình chỉ 1 phần": 18,
+    "Bản dịch": 54,
+    "Văn bản đình chỉ": 13,
+    "Công bố": 1
+  },
+  "missing_metadata": 43128,
+  "duplicates": 0,
+  "comparison": {
+    "key": "source_id,target_id,relation",
+    "hf": 936,
+    "regex": 228,
+    "common": 161,
+    "hf_only": 775,
+    "regex_only": 67,
+    "overlap_ratio": 0.16051844466600199,
+    "difference_ratio": 0.839481555333998
+  }
+}

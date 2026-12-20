@@ -416,3 +416,47 @@ Lọc đúng 313 ca `empty_or_invalid_html` và 22 ca `not_found` (tách khỏi 
 ```bash
 python -c "import sqlite3; c=sqlite3.connect('runtime/catalog/catalog.sqlite'); rows=c.execute(\"SELECT id, so_ky_hieu, failure_code, failure_detail FROM documents WHERE failure_code IN ('empty_or_invalid_html', 'not_found') ORDER BY failure_code, id\").fetchall(); print(len(rows)); print(*rows[:5], sep='\n')"
 ```
+
+## DATA-B1 — Quan hệ văn bản và hàng đợi tải
+
+Chạy từ gốc repo với Python 3.12 và `pyarrow==26.0.1`. Các lệnh sau dùng PowerShell.
+
+```powershell
+$s = 'data/legal-dataset-study'
+python -m pip install pyarrow==26.0.1
+python "$s/download_relationships.py" --dry-run
+python "$s/download_relationships.py"
+python "$s/build_relation_queue.py"
+python "$s/open_document.py" --candidates "$s/data/relation_queue.csv" --all-candidates --dry-run --html-only --output-dir runtime/lightrag/b1/check
+python -m unittest discover -s test/data_suite
+```
+
+Trên Windows, nếu thư mục tạm và repo khác ổ, đặt `$env:TEMP` và `$env:TMP` về một thư mục tạm có sẵn trên ổ của repo trước khi chạy test. Downloader dùng đường dẫn tương đối.
+
+Lệnh đầu chỉ in kế hoạch ngoại tuyến. Khi chạy thật, script kiểm tra SHA-256 của relationships.parquet tại revision `8977887`. Có thể dùng `--parquet` và `--graph` để đọc parquet và JSON đồ thị có sẵn của cùng kho. Nếu bỏ `--graph`, script dựng đồ thị regex trong bộ nhớ. Dùng `--output` rồi `--folder` với cùng đường dẫn để xuất riêng.
+
+- `relationships.csv` giữ ID dạng chuỗi, số hiệu, nhãn nguồn và hai cờ ứng viên. Hướng chuẩn là văn bản tác động → văn bản đích. Đảo hai đầu cho “Văn bản sửa đổi”, “Văn bản bổ sung”, “Văn bản HD, QĐ chi tiết”. Nhãn gộp “Sửa đổi, bổ sung” vào AMENDS. Các nhãn chưa đủ rõ như hết hiệu lực vào OTHER. Khử trùng theo hai ID đã định hướng và nhãn gốc.
+- `missing_relationships.csv` tách riêng cạnh thiếu metadata. Không đưa các cạnh này vào hàng đợi hoặc đối chiếu.
+- `relationships_report.json` so sánh tập bộ ba (ID nguồn, ID đích, loại) của AMENDS, SUPPLEMENTS, REPEALS giữa các ứng viên với đồ thị regex có ID hai đầu. Tỷ lệ trùng bằng giao chia hợp, tỷ lệ khác bằng hiệu đối xứng chia hợp. Đây là độ phủ giữa hai nguồn, không phải độ chính xác pháp lý.
+- `relation_queue.csv` lấy 17 cột metadata và thêm `relation_priority`, `relation_reason`. Ưu tiên 1 cho đầu thiếu DOCX của cặp ứng viên, 2 cho văn bản ngoài danh sách sửa đổi hoặc bổ sung ứng viên, 3 cho VBHN. Mỗi ID chỉ xuất hiện một lần ở mức ưu tiên cao nhất. Tên file theo số hiệu trong kho cũ chỉ là dấu hiệu có file, cần kiểm tra riêng nếu trùng số hiệu giữa các cơ quan.
+
+### Thử nghiệm 10 ID
+
+Để chạy lại với downloader mặc định cần cài `datasets` và các thư viện chuyển DOCX. Dùng thư mục thử mới cho mỗi lần chạy. Downloader cập nhật CSV truyền vào nên chỉ dùng bản sao.
+
+```powershell
+$batch = 'runtime/lightrag/b1/replay'
+New-Item -ItemType Directory -Path $batch -ErrorAction Stop
+Copy-Item "$s/data/relation_queue.csv" "$batch/sample.csv"
+python "$s/open_document.py" --candidates "$batch/sample.csv" --all-candidates --limit 10 --output-dir "$batch/docx" --report "$batch/trial.json"
+```
+
+Kết quả trên `72ad41d` với 350 ID duy nhất (41 ưu tiên 1, 172 ưu tiên 2, 137 ưu tiên 3). Trong 1.033.255 dòng nguồn có 990.127 cạnh đủ metadata và 43.128 cạnh tách riêng. Đối chiếu 936 bộ ba HF với 228 bộ ba regex có 161 bộ ba chung trên 1.003 bộ ba trong hợp (16,05%).
+
+Đã đọc 10 ID đầu theo nhóm dòng từ content.parquet cùng revision qua `stream_factory` của downloader. Cả 10 nguồn HTML đều không có chữ trong body, nên không tạo DOCX. Báo cáo chi tiết cục bộ ở `runtime/lightrag/b1/main-trial.json`. Các ID này cần nguồn dự phòng.
+
+| Trạng thái | ID |
+| --- | --- |
+| empty_or_invalid_html | 111032, 112573, 118376, 129855, 130948, 131887, 131888, 133515, 134013, 134541 |
+
+Kiểm tra DOCX toàn hàng đợi bằng cách bỏ `--html-only` trong lệnh dry-run. Có 343 ID có thể thử chuyển và 7 ID bị từ chối ở bước kiểm tra số hiệu. Downloader trả mã 1 khi có lỗi từng ID. Giữ nguyên các dòng này để rà soát nguồn.
