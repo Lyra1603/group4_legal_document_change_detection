@@ -10,6 +10,7 @@ deploy/lightrag/.env.*
 backend/.env.lightrag
 
 runtime/analyses/
+runtime/relationships/
 *.sqlite3
 *.sqlite3-journal
 *.sqlite3-wal
