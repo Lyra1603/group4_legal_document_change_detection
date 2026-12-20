@@ -1,10 +1,12 @@
 """Process-local S reports built from source discovery and validated pair reports."""
 from contextlib import contextmanager
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, fields
 from hashlib import sha256
 import json
 from threading import Lock
-from time import monotonic
+from time import monotonic, time
+import sqlite3
+from pathlib import Path
 from uuid import uuid4
 
 from fastapi import HTTPException
@@ -13,6 +15,7 @@ from .change_analysis.direct_conclusion import direct_report
 from .context.version_history import version_warnings
 from .s_scope import scope_warnings
 from .schemas.report_validation import validate_report
+from .schemas.s_report_validation import SReportValidationError, validate_s_report
 
 
 def source_binding(document, digest, source=None):
@@ -146,7 +149,7 @@ class Analysis:
             ('INDIRECT_ANALYSIS_SCOPE', key + ': ' + detail)
             for key, (_, detail) in self.indirect.items()
         ] or [('INDIRECT_ANALYSIS_NOT_RUN', 'Chưa phân tích tác động gián tiếp.')]
-        return {
+        return validate_s_report({
             'analysis_id': self.analysis_id,
             'amendment_document': self.amendment_document,
             'corpus_snapshot_id': self.catalog_snapshot_id,
@@ -178,7 +181,7 @@ class Analysis:
                 *[(code, 'Chưa nhận diện được chỉ dẫn thuộc mẫu hỗ trợ.') for code in self.lookup['issues']],
             ]],
             'errors': errors,
-        }
+        })
 
     def save_comparison(self, target_id, report, bindings, selection, retrieval=None):
         validate_report(report)
@@ -245,3 +248,86 @@ class AnalysisStore:
         finally:
             entry.touched = monotonic()
             entry.lock.release()
+
+
+class PersistentAnalysisStore:
+    """SQLite snapshots with atomic publication and revision conflict detection."""
+    VERSION = 1
+
+    def __init__(self, path):
+        self.path = Path(path)
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        self.guard = Lock()
+        self.active = set()
+        with self.connect() as db:
+            db.execute("CREATE TABLE IF NOT EXISTS analyses (id TEXT PRIMARY KEY, revision INTEGER NOT NULL, updated REAL NOT NULL, payload TEXT NOT NULL, filename TEXT NOT NULL)")
+            db.execute("CREATE TABLE IF NOT EXISTS analysis_revisions (id TEXT NOT NULL, revision INTEGER NOT NULL, payload TEXT NOT NULL, PRIMARY KEY(id, revision))")
+
+    @contextmanager
+    def connect(self):
+        db = sqlite3.connect(self.path, timeout=5)
+        try:
+            with db:
+                yield db
+        finally:
+            db.close()
+
+    def encode(self, analysis):
+        state = {f.name: getattr(analysis, f.name) for f in fields(Analysis) if f.name not in {'lock', 'touched'}}
+        return json.dumps({'schema_version': self.VERSION, 'state': state}, ensure_ascii=False, allow_nan=False, sort_keys=True)
+
+    def decode(self, payload):
+        stored = json.loads(payload)
+        if stored['schema_version'] != self.VERSION:
+            raise ValueError('Unsupported analysis storage version')
+        analysis = Analysis(**stored['state'])
+        analysis.report()
+        return analysis
+
+    def add(self, analysis):
+        try:
+            report = analysis.report()
+        except SReportValidationError as exc:
+            raise HTTPException(500, detail={'code': 'S_REPORT_INVALID', 'message': 'Báo cáo chưa qua kiểm tra dữ liệu.'}) from exc
+        with self.connect() as db:
+            db.execute('INSERT INTO analyses VALUES (?, ?, ?, ?, ?)',
+                       (analysis.analysis_id, 1, time(), self.encode(analysis), analysis.amendment_document['filename']))
+        return report
+
+    def recent(self):
+        with self.connect() as db:
+            rows = db.execute('SELECT id, filename, updated FROM analyses ORDER BY updated DESC LIMIT 30').fetchall()
+        return [dict(analysis_id=aid, filename=filename, updated_at=updated) for aid, filename, updated in rows]
+
+    @contextmanager
+    def access(self, analysis_id):
+        with self.guard:
+            if analysis_id in self.active:
+                raise HTTPException(409, detail={'code': 'ANALYSIS_BUSY', 'message': 'Lượt phân tích đang xử lý.'})
+            self.active.add(analysis_id)
+        try:
+            with self.connect() as db:
+                row = db.execute('SELECT revision, payload FROM analyses WHERE id = ?', (analysis_id,)).fetchone()
+            if row is None:
+                raise HTTPException(404, detail={'code': 'ANALYSIS_EXPIRED', 'message': 'Không tìm thấy lượt phân tích đã lưu.'})
+            revision, payload = row
+            try:
+                analysis = self.decode(payload)
+            except (ValueError, KeyError, TypeError) as exc:
+                raise HTTPException(409, detail={'code': 'ANALYSIS_STORAGE_INVALID', 'message': 'Bản lưu không khớp hợp đồng báo cáo hiện tại.'}) from exc
+            yield analysis
+            analysis.report()
+            updated = self.encode(analysis)
+            if updated != payload:
+                with self.connect() as db:
+                    changed = db.execute('UPDATE analyses SET revision = ?, updated = ?, payload = ? WHERE id = ? AND revision = ?',
+                                         (revision + 1, time(), updated, analysis_id, revision)).rowcount
+                    if changed == 1:
+                        db.execute('INSERT INTO analysis_revisions VALUES (?, ?, ?)', (analysis_id, revision, payload))
+                    else:
+                        raise HTTPException(409, detail={'code': 'ANALYSIS_CHANGED', 'message': 'Phiên đã được cập nhật. Hãy tải lại báo cáo.'})
+        except SReportValidationError as exc:
+            raise HTTPException(500, detail={'code': 'S_REPORT_INVALID', 'message': 'Báo cáo chưa qua kiểm tra dữ liệu; bản lưu trước vẫn được giữ.'}) from exc
+        finally:
+            with self.guard:
+                self.active.discard(analysis_id)

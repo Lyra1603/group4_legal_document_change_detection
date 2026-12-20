@@ -1789,10 +1789,39 @@ $('#download-json').addEventListener('click',()=>{
   setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 
-async function restoreAnalysis() {
+function mountSavedAnalyses() {
+  const panel = node('details', undefined, 'case-desk');
+  panel.append(node('summary', 'Mở phiên đã lưu trên máy chủ'));
+  const list = node('div');
+  const load = async () => {
+    list.replaceChildren(node('p', 'Đang đọc danh sách phiên…'));
+    try {
+      const response = await requestJson('/api/demo/analyses');
+      list.replaceChildren();
+      if (!response.analyses.length) list.append(node('p', 'Chưa có phiên đã lưu.'));
+      for (const saved of response.analyses) {
+        const row = node('p');
+        row.dataset.savedAnalysisId = saved.analysis_id;
+        row.append(node('span', saved.filename + ' · ' + new Date(saved.updated_at * 1000).toLocaleString('vi-VN') + ' '));
+        row.append(selectTargetAction('Mở phiên', async () => {
+          if (state.busy || !mayReplaceAnalysis()) return;
+          state.v1 = []; state.s = []; state.references = [];
+          invalidateInputs(); renderFiles();
+          await restoreAnalysis({analysisId:saved.analysis_id, step:'conclusion'});
+        }));
+        list.append(row);
+      }
+    } catch (error) { list.replaceChildren(node('p', error.message, 'message error')); }
+  };
+  panel.append(node('p', 'Báo cáo và bằng chứng được lưu trên máy này. Khi cần chạy lại, nộp S khớp mã băm.'), list);
+  panel.addEventListener('toggle', () => { if (panel.open) load(); });
+  $('#case-desk-open').append(panel);
+}
+
+async function restoreAnalysis(selected = null) {
   if (!state.config?.s_analysis_enabled) return;
   let saved;
-  try { saved = JSON.parse(sessionStorage.getItem(ANALYSIS_RESUME_KEY) || 'null'); }
+  try { saved = selected || JSON.parse(sessionStorage.getItem(ANALYSIS_RESUME_KEY) || 'null'); }
   catch { return; }
   if (!saved || !/^[0-9a-f]{32}$/.test(saved.analysisId || '')) return;
   setBusy(true);
@@ -1803,6 +1832,8 @@ async function restoreAnalysis() {
     const path = '/api/demo/analyses/' + encodeURIComponent(saved.analysisId);
     let response = await fetch(path, {cache: 'no-store', signal});
     while (response.status === 409 && Date.now() < deadline) {
+      const conflict = await response.clone().json().catch(() => ({}));
+      if (conflict.detail?.code !== 'ANALYSIS_BUSY') throw new Error(conflict.detail?.message || 'Chưa khôi phục được phiên đã lưu.');
       message('Phiên trước đang xử lý. Đang chờ kết quả từ máy chủ…');
       await new Promise(resolve => setTimeout(resolve, 2000));
       response = await fetch(path, {cache: 'no-store', signal});
@@ -1870,5 +1901,6 @@ try {
   }
   $('#limits').textContent = `Tối đa ${Math.round(state.config.max_file_bytes/1048576)} MB/file · ${state.config.max_reference_files} file tham chiếu`;
   renderFiles();
+  if (state.config.s_analysis_enabled) mountSavedAnalyses();
   await restoreAnalysis();
 } catch(error) {message('Không kết nối được API demo. Hãy chạy backend.demo:app rồi tải lại trang.',true);}
