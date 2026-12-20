@@ -24,3 +24,44 @@
 | 19/2011/NĐ-CP / 06/2025/NĐ-CP / 275/VBHN-BTP (ID 174653) | [Hồ sơ VBPL: bốn văn bản thành phần](https://vbpl.vn/TW/Pages/vbpq-thuoctinh-hopnhat.aspx?ItemID=174653) | **Loại** khỏi tập một S: ngoài cặp đề xuất, hồ sơ liệt kê cả 114/2016/NĐ-CP và 24/2019/NĐ-CP. Đây là ví dụ dữ liệu quan hệ HF có thể thiếu thành viên; kiểm tra hồ sơ chính thức trước khi gán nhãn các bộ khác. |
 
 Trình tự: xác minh đủ nguồn và đúng một S → gán nhãn từng đích → người khác đối chiếu nguồn, mâu thuẫn và phạm vi → cập nhật manifest, hash và trạng thái. Không ghi tài liệu gold vào catalog nạp LightRAG.
+
+## Đối chiếu AI độc lập: các ca kỹ thuật còn lại
+
+- **001 (44/VBHN-BQP)**: đã đối chiếu định danh với [V1 trên VBPL](https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=172310), [S trên Công báo](https://congbao.chinhphu.vn/van-ban/thong-tu-so-130-2025-tt-bqp-46678.htm) và [VBHN trên Công báo](https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-44-vbhn-bqp-469242.htm). Hai vùng `basis=S` khớp toàn bộ đoạn thay thế được dẫn trong JSON (không kể dấu ngoặc ngoài). VBHN có khác biệt nội dung; không gộp hai nguồn làm một. Chủ đề chứng nhận xe thuộc phạm vi Bộ Quốc phòng, giữ ca kỹ thuật.
+- **004 (68/VBHN-BCT)**: đã xác định [S bản ký](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/278-ndcp.signed.pdf) và [VBHN bản ký](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/68-vbhn-bct.pdf). Vùng `basis=S` ở nhãn 5 lấy đủ đoạn thay thế trong trích dẫn đã commit; phiên bản VBHN khác chữ hoa và dấu kết câu. Giữ khác biệt nguồn. Không đưa ca quản lý giá điện này vào tập chính thức chỉ vì có đủ nguồn.
+
+Các kiểm tra trên xác thực vùng trích dẫn đã ghi, không phải nghiệm thu toàn văn hoặc toàn bộ nhãn. Đây là kiểm tra của AI, không phải xác nhận của Dũng hay người duyệt khác.
+
+## Danh sách thêm sau khi lọc văn bản thành phần
+
+Các bản ghi dưới đây được đối chiếu với hồ sơ cơ quan nhà nước. “Đúng hai thành phần” chỉ là điều kiện vào hàng chờ gán nhãn.
+
+| ID VBHN | V1 + S | Nguồn và quyết định |
+| --- | --- | --- |
+| 32929 | 58/2009/NĐ-CP + 125/2013/NĐ-CP | [7820/VBHN-BTP, VBPL](https://vbpl.vn/TW/Pages/vbpq-thuoctinh-hopnhat.aspx?ItemID=32929). Ưu tiên: thủ tục thi hành án dân sự. |
+| 32774 | 32/2002/NĐ-CP + 06/2012/NĐ-CP | [8015/VBHN-BTP, toàn văn trên cổng nhà nước](https://btllang.mod.gov.vn/van-ban/vbpq-do-nha-nuoc-ban-hanh/3468-van-ban-hop-nhat-8015-vbhn-btp-hop-nhat-nghi-dinh-ve-viec-ap-dung-luat-hon-nhan-va-gia-dinh-doi-voi-cac-dan-toc-thieu-so.html). Ưu tiên: hôn nhân và gia đình; chỉ lấy các đích thuộc V1. |
+| 57035 | 12/2011/TT-BTP + 24/2014/TT-BTP | [465/VBHN-BTP, Công báo](https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-465-vbhn-btp-6876/3617.htm). Ưu tiên: biểu mẫu nuôi con nuôi; xem ghi chú thử nghiệm bên dưới. |
+| 146445 | 03/2017/TT-BTP + 08/2020/TT-BTP | [249/VBHN-BTP, Công báo](https://congbao.chinhphu.vn/tai-ve-van-ban-so-249-vbhn-btp-33151-34610). Cần chốt có tính tiêu chuẩn ngạch công chức thi hành án vào phạm vi dân sự hay không. |
+| 171730 | 82/2020/NĐ-CP + 117/2024/NĐ-CP | [6545/VBHN-BTP, VBPL](https://vbpl.vn/TW/Pages/vbpq-thuoctinh-hopnhat.aspx?ItemID=171730). Tập hỗn hợp xử phạt hành chính; chỉ lấy đích chứng minh được trong phạm vi. |
+| 116988 / 98585 | 110/2013/NĐ-CP + 67/2015/NĐ-CP | [462/VBHN-BTP, Công báo](https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-462-vbhn-btp-19216.htm). Hai ID cùng một VBHN, chỉ tính một bộ; chốt phạm vi trước khi gán nhãn. |
+| 118980 | 32/2014/TT-BCT + 06/2016/TT-BCT | [13/VBHN-BCT, VBPL](https://vbpl.vn/TW/Pages/vbpq-thuoctinh-hopnhat.aspx?ItemID=118980). Có hợp đồng mua bán điện mẫu; cần xác nhận phù hợp phạm vi benchmark. |
+| 54606 | Loại khỏi tập một S | [12/VBHN-VPQH, VBPL](https://vbpl.vn/TW/Pages/vbpq-thuoctinh-hopnhat.aspx?ItemID=54606) liệt kê sáu văn bản thành phần. |
+| 175585 | Loại khỏi tập một S | [964/VBHN-BTP, VBPL Bộ Tư pháp](https://vbpl.moj.gov.vn/botuphap/Pages/vbpq-thuoctinh-hopnhat.aspx?ItemID=175585&dvid=41) liệt kê bốn văn bản thành phần. |
+
+### Phiếu nháp cho ID 57035
+
+V1 và S có DOCX trong kho, định danh bằng ID 26528 và 48124. [Công báo của V1](https://congbao.chinhphu.vn/van-ban/thong-tu-so-12-2011-tt-btp-5149.htm) và [của S](https://congbao.chinhphu.vn/van-ban/thong-tu-so-24-2014-tt-btp-5150.htm) giúp kiểm lại. PDF VBHN tải từ liên kết Công báo, SHA-256 `3da09ec845008206c47171be82d6b8189c1f148b011e48e9e0afa1fa0c450f47`; có lớp chữ ở 9/10 trang. Điều 1 của S cho danh sách đích nháp:
+
+| Mục của S | Thao tác | Đích trong V1 |
+| --- | --- | --- |
+| 1 | AMEND | Điều 3 (bao gồm bảng mẫu; không lấy đoạn chữ thay cho toàn Điều) |
+| 2 | AMEND | Điều 4 |
+| 3 | AMEND | Điều 5 / khoản 2 |
+| 4 | AMEND | Điều 6 / khoản 3 / điểm c |
+| 5 | ADD | Điều 7 / khoản 7 |
+
+Điều 2 của S là hiệu lực của S, không phải đích sửa V1. Phiếu này chưa phải `gold.json`: cần khóa đúng phạm vi bảng nhiều trang, kiểm tra nội dung từng bên và gắn trích dẫn nguồn đủ trước khi đưa vào manifest hoặc tính điểm. Không dùng đầu ra Linker để sinh đáp án.
+
+Một lượt AI khác đối chiếu năm đích với [S trên Công báo](https://congbao.chinhphu.vn/tai-ve-van-ban-so-24-2014-tt-btp-5150-2470?format=pdf#page=1); [danh mục của Bộ Tư pháp](https://congbao.chinhphu.vn/tai-ve-van-ban-so-134-qd-btp-19032-13546#page=21) đối chiếu thêm bốn vị trí sửa. Bảng trong phần thay thế Điều 3 trải qua ba trang in 36–38 của S. Kiểm tra vị trí bằng Điều/Khoản/Điểm, không dựa vào thứ tự nhận dạng ký tự nếu PDF và bản HTML khác nhau.
+
+Đã thử dựng ba DOCX cục bộ trong `runtime/b2-official/pilot-57035/`. PDF gốc được giữ nguyên. Converter từ chối bản 10 trang do trang cuối không có lớp chữ; ảnh trang này đã được xem và chỉ chứa thông tin xuất bản Công báo. Bản dẫn xuất trang PDF 1–9 (SHA-256 `4a13371f81c07b3fdcd617ebf2f34b4b5d850349d08031e96849d188fcf02840`) chuyển được thành DOCX và parser mở được. Tìm thấy đủ số thứ tự 01–27, nhưng bảng bị chia qua nhiều khối, converter báo `needs_review` và có ảnh ở trang 2–4. Không suy ra các mã mẫu và thứ tự cột đều đúng chỉ từ số thứ tự. Vì vậy không commit DOCX dẫn xuất, không nhập kho, không đưa vào manifest và không ghi nhận ca 57035 là đã duyệt.
