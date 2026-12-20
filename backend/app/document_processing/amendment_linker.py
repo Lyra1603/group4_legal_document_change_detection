@@ -153,25 +153,41 @@ def _operation(text):
 
 def _quoted(blocks, index):
     selected = []
+    chunks = []
+    last = index
     for position in range(index + 1, min(index + 81, len(blocks))):
-        text = blocks[position]['text']
-        if not text.strip():
-            if selected:
-                selected.append(blocks[position])
+        text = blocks[position]['text'].strip()
+        if not text:
             continue
-        if not selected and not text.lstrip().startswith(('“', '"')):
+        # A new amendment command ends the replacement payload.
+        if selected and ACTION.search(_body(text)) and re.match(r'^(?:Điều\s+\d+|\d+[.)])\s*', text) and re.search(r'như sau\s*:', text):
+            break
+        if not selected and not chunks and not text.startswith(('“', '"')):
             return None
+        if chunks and not selected and not text.startswith(('“', '"')) and not re.match(r'^\d+(?:\.\d+)?[.)]\s+', text):
+            break
         selected.append(blocks[position])
         joined = '\n'.join(b['text'] for b in selected)
         if len(joined) > 30000:
             return None
-        opening = joined.lstrip()[0]
-        balanced = joined.count('“') == joined.count('”') if opening == '“' else joined.count('"') % 2 == 0
-        closing = re.search(r'[”"]\s*[.;]?\s*$', joined)
-        if balanced and closing:
-            start = joined.index(opening) + 1
-            return joined[start:closing.start()], [b['source_ref'] for b in selected], position
-    return None
+        closing = re.search(r'[”"]\s*[.;]?\s*$', text)
+        if closing:
+            value = joined.strip()
+            if value.startswith(('“', '"')):
+                value = value[1:]
+            value = re.sub(r'[”"]\s*[.;]?\s*$', '', value)
+            chunks.append(value)
+            selected = []
+            last = position
+            # Continue only for an adjacent labelled replacement block.
+            if position + 1 >= len(blocks):
+                break
+            following = blocks[position + 1]['text'].strip()
+            if not re.match(r'^[“"]?\d+(?:\.\d+)?[.)]\s+', following) or ACTION.search(_body(following)):
+                break
+    if not chunks or selected:
+        return None
+    return '\n'.join(chunks), [b['source_ref'] for b in blocks[index + 1:last + 1]], last
 
 
 def _article_replacement_without_heading(text, article, value):
@@ -509,7 +525,10 @@ def link_amendments(boundary, *, verified_base_number=None):
                         prefix = rf'^{re.escape(points[0])}\)' if points else rf'^{re.escape(clauses[0])}\.' if clauses else rf'^Điều\s+{re.escape(locators[0])}\s*[.:]'
                         labelled = re.search(prefix, value.strip(), re.I)
                         clause_led_article = (not clauses and not points
-                            and _article_replacement_without_heading(text, locators[0], value))
+                            and (_article_replacement_without_heading(text, locators[0], value)
+                                 or (re.fullmatch(r'Sửa đổi Điều\s+' + re.escape(locators[0]) + r'\s+như sau\s*:', text, re.I)
+                                     and not re.search(r'(?m)^Điều\s+\d+', value)
+                                     and not re.match(r'^\d+[.)]', value.strip()))))
                         if not labelled and not clause_led_article:
                             reason = ('QUOTED_TARGET_MISMATCH', 'Nhãn của nội dung trích dẫn không khớp đơn vị đích; chưa hỗ trợ đánh lại số.')
                         else:

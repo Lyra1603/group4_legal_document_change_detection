@@ -55,11 +55,12 @@ class BatchTests(TestCase):
              ('REPEAL', 'Điều 12 / khoản 1 / điểm 1.2'), ('AMEND', 'Điều 12 / khoản 1 / điểm 1.3'),
              ('AMEND', 'Điều 12 / khoản 2'), ('REPEAL', 'Điều 12 / khoản 3'),
              ('AMEND', 'Điều 13 / khoản 2 / điểm 2.1'), ('AMEND', 'Điều 13 / khoản 2 / điểm 2.3'),
+             ('AMEND', 'Điều 13 / khoản 4'),
              ('AMEND', 'Điều 14 / khoản 2'), ('REPEAL', 'Điều 15 / khoản 1 / điểm 1.3'),
              ('AMEND', 'Điều 15 / khoản 4'), ('ADD', 'Điều 15 / khoản 5'),
              ('AMEND', 'Điều 17 / khoản 3'), ('ADD', 'Điều 17 / khoản 4'), ('ADD', 'Điều 17 / khoản 5'),
              ('AMEND', 'Điều 18 / khoản 1'), ('REPEAL', 'Điều 18 / khoản 3 / điểm 3.1'),
-             ('AMEND', 'Điều 18 / khoản 3 / điểm 3.2'), ('AMEND', 'Điều 19 / khoản 1'),
+             ('AMEND', 'Điều 18 / khoản 3 / điểm 3.2'), ('AMEND', 'Điều 19 / khoản 1'), ('AMEND', 'Điều 19 / khoản 2'),
              ('AMEND', 'Điều 23 / khoản 2')])
         self.assertEqual(
             [item['target_locator'] for item in article_adds],

@@ -102,8 +102,10 @@ class SAnalysisTests(unittest.TestCase):
                                  entries[1].digest)
                 direct = final['direct_conclusion']
                 self.assertEqual(direct['statistics']['targets_with_diff'], 2)
-                self.assertEqual(direct['statistics']['compared'], 75)
-                self.assertEqual(direct['statistics']['operations'], {'AMEND': 32, 'ADD': 29, 'REPEAL': 14})
+                self.assertEqual(direct['statistics']['compared'], 79)
+                self.assertEqual(direct['statistics']['operations'], {'AMEND': 36, 'ADD': 29, 'REPEAL': 14})
+                self.assertEqual(len(final['unresolved_amendments']), 1)
+                self.assertEqual(final['unresolved_amendments'][0]['reason'], 'QUOTED_TARGET_MISMATCH')
                 self.assertEqual(direct['pending_targets'], [])
                 self.assertEqual(first['direct_conclusion']['pending_targets'][0]['target_id'], entries[1].number)
                 for claim in direct['conclusion']['statements']:
