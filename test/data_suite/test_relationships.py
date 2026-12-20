@@ -1,5 +1,6 @@
 """Offline B1 checks, including the actual downloader's queue reader."""
 import csv
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -51,17 +52,33 @@ class RelationshipTests(unittest.TestCase):
                         '--output', self.folder], check=True, capture_output=True)
         self.assertFalse(list(self.folder.iterdir()))
 
-    def test_real_downloader_dry_run(self):
+    def test_ambiguous_or_corrupt_file_stays_for_review(self):
+        path = self.folder/'file.docx'
+        path.write_bytes(b'original')
+        row = dict(download_path=path.name, download_status='success',
+                   docx_sha256=hashlib.sha256(path.read_bytes()).hexdigest())
+        self.assertEqual(list(queue.available({'1':row,'2':row}, self.folder, self.folder)), [])
+        path.write_bytes(b'changed')
+        self.assertEqual(list(queue.available({'1':row}, self.folder, self.folder)), [])
+
+    def test_same_number_only_verified_id_excluded_and_downloader_accepts_queue(self):
         fields = ['id','so_ky_hieu','title'] + [f'f{i}' for i in range(14)]
-        for file, ids in [('metadata.csv',['001','02','03']),('ung_vien_dan_su.csv',['02','001'])]:
-            with (self.folder/file).open('w', newline='', encoding='utf-8') as stream:
-                writer = csv.DictWriter(stream, fieldnames=fields)
-                writer.writeheader()
-                for i in ids:
-                    writer.writerow(dict(id=i,so_ky_hieu=i+'/2020/TT-BTP',title='Document '+i))
         corpus = self.folder/'lightrag'
         corpus.mkdir()
-        (corpus/'02_2020_TT-BTP.docx').touch()
+        doc = corpus/'02_2020_TT-BTP.docx'
+        doc.write_bytes(b'verified fixture')
+        for file, ids in [('metadata.csv',['001','02','03']),('ung_vien_dan_su.csv',['02','001'])]:
+            with (self.folder/file).open('w', newline='', encoding='utf-8') as stream:
+                extra = [] if file == 'metadata.csv' else ['download_status','download_path','docx_sha256']
+                writer = csv.DictWriter(stream, fieldnames=fields + extra)
+                writer.writeheader()
+                for i in ids:
+                    number = '02' if i in ('001', '02') else i
+                    row = dict(id=i,so_ky_hieu=number+'/2020/TT-BTP',title='Document '+i)
+                    if extra and i == '02':
+                        row.update(download_status='success', download_path='lightrag/'+doc.name,
+                                   docx_sha256=hashlib.sha256(doc.read_bytes()).hexdigest())
+                    writer.writerow(row)
         rel.normalize([('001','02','Sửa đổi, bổ sung'),('03','02','Hợp nhất')],
                       {'001':'S','02':'V1','03':'VBHN'}, {'001','02'}, self.graph, self.folder)
         self.assertEqual(queue.build(self.folder, self.folder, self.folder), {1:1,3:1})

@@ -39,5 +39,9 @@
     "regex_only": 67,
     "overlap_ratio": 0.16051844466600199,
     "difference_ratio": 0.839481555333998
+  },
+  "sha256": {
+    "relationships.csv": "f901de06f28132e099b8b0c4e16e954a241deabbb10179a8d86307b9753f36b6",
+    "missing_relationships.csv": "872b53800f6b0788ebfe12fc04d04f63ce70d533f6a8b1bd0421153132c6d4e4"
   }
 }

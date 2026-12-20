@@ -97,7 +97,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--parquet', type=Path)
     parser.add_argument('--graph', type=Path)
-    parser.add_argument('--output', type=Path, default=DATA)
+    parser.add_argument('--output', type=Path, default=ROOT/'runtime'/'relationships')
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
     if args.dry_run:
@@ -121,6 +121,13 @@ def main():
             with urlopen(URL, timeout=120) as response, path.open('wb') as dest:
                 shutil.copyfileobj(response, dest)
         report = normalize(parquet_rows(path), numbers, candidates, graph, args.output)
+    report['sha256'] = {}
+    for name in ('relationships.csv', 'missing_relationships.csv'):
+        with (args.output/name).open('rb') as table:
+            report['sha256'][name] = hashlib.file_digest(table, 'sha256').hexdigest()
+    (args.output/'SHA256SUMS').write_text(
+        ''.join(f'{digest}  {name}\n' for name, digest in report['sha256'].items()),
+        encoding='ascii', newline='\n')
     (args.output/'relationships_report.json').write_text(
         json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(report['edges_by_type'], report['comparison'])

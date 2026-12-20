@@ -3,20 +3,40 @@ import argparse
 from collections import Counter
 import csv
 from pathlib import Path
-import re
+import hashlib
 
 from download_relationships import DATA, ROOT, rows
 
 
 def available(catalog, corpus, root):
-    names = {p.name.casefold() for p in corpus.rglob('*.docx')}
+    """Require a unique successful catalogue mapping and matching file digest."""
+    audit = corpus.parent / 'corpus_quality_audit.csv'
+    hashes = {}
+    if audit.is_file():
+        for item in rows(audit):
+            if item['download_status'] == 'success':
+                key = item['id'], item['docx_filename']
+                hashes.setdefault(key, set()).add(item['docx_sha256'])
+    corpus = corpus.resolve()
+    paths = {}
     for identity, row in catalog.items():
-        path = Path(row.get('download_path') or '.')
-        number = re.sub(r'\s+', '', row['so_ky_hieu']).replace('–','-').replace('—','-')
-        safe = re.sub(r'[<>:"/\\|?*\x00-\x1f]', '_', number).casefold()
-        if ((path.suffix.lower() == '.docx' and (root/path).is_file())
-                or f'vbpl-{identity}.docx' in names or f'{safe}-{identity}.docx' in names
-                or (safe and f'{safe}.docx' in names)):
+        if row.get('download_status') != 'success' or not row.get('download_path'):
+            continue
+        path = (root / row['download_path']).resolve()
+        if path.is_relative_to(corpus) and path.suffix.lower() == '.docx':
+            paths[identity] = path
+    owners = Counter(paths.values())
+    for identity, path in paths.items():
+        if owners[path] != 1 or not path.is_file():
+            continue
+        expected = set(hashes.get((identity, path.name), ()))
+        if catalog[identity].get('docx_sha256'):
+            expected.add(catalog[identity]['docx_sha256'])
+        if len(expected) != 1:
+            continue
+        with path.open('rb') as stream:
+            digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+        if digest in expected:
             yield identity
 
 
@@ -65,5 +85,5 @@ def build(folder, data=DATA, root=ROOT):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--folder', type=Path, default=DATA)
+    parser.add_argument('--folder', type=Path, default=ROOT/'runtime'/'relationships')
     print(build(parser.parse_args().folder))
