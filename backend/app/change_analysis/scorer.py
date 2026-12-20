@@ -1,6 +1,24 @@
 """Classify semantic aspects and apply the supported severity rules."""
 from .semantic_diff import deadline_values
 
+PROPOSED_LEVELS = {'LIMITED_PROCEDURE': 'MEDIUM', 'SUBSTANTIAL_CHANGE': 'HIGH', 'CORE_REVERSAL': 'CRITICAL'}
+LEVEL_ORDER = ('LOW', 'MEDIUM', 'HIGH', 'CRITICAL')
+
+
+def impact_proposal(change, incomplete):
+    if change['is_meaningful_change'] is not True:
+        return {}
+    supported = [a for a in change['aspects'] if a.get('impact_rule') in PROPOSED_LEVELS
+                 and a.get('affected_party') and a.get('impact_reason') and a.get('evidence') and a.get('needs_review')]
+    if not supported:
+        return {}
+    level = max((PROPOSED_LEVELS[a['impact_rule']] for a in supported), key=LEVEL_ORDER.index)
+    highest = [a for a in supported if PROPOSED_LEVELS[a['impact_rule']] == level]
+    return dict(proposed_significance=level, proposal_aspect_ids=[a['aspect_id'] for a in highest],
+                proposal_reason=' '.join(dict.fromkeys(a['impact_reason'] for a in highest)),
+                proposal_scope='PARTIAL' if incomplete or len(supported) != len(change['aspects']) else 'COVERED')
+
+
 PRIORITY = ('CONSEQUENCES_SANCTIONS', 'RIGHTS_DUTIES_ACTIONS', 'SUBJECT_OBJECT',
             'CONDITIONS_EXCEPTIONS', 'PROCEDURE_AUTHORITY', 'TIME_QUANTITY',
             'SCOPE_EFFECT_TRANSITION', 'DEFINITIONS_REFERENCES')
@@ -39,5 +57,6 @@ def score_changes(semantic):
                  'needs_review': bool(warnings), 'review_reason': ' '.join(dict.fromkeys(warnings))}
         if level is not None:
             score['basis'] = 'RUBRIC_RULE'
+        score.update(impact_proposal(change, incomplete))
         scores.append(score)
     return scores

@@ -76,6 +76,26 @@ class SemanticTests(unittest.TestCase):
             self.assertFalse(report['errors'], report)
             return report
 
+    def test_batch_budget_prioritizes_distinct_amendments(self):
+        # Simulate two structural batches per amendment, while allowing only two calls.
+        from backend.app.change_analysis import llm_semantic
+        original = llm_semantic.plan_batches
+        calls = []
+        def duplicate_batches(*args, **kwargs):
+            parts = list(original(*args, **kwargs))
+            yield from parts
+            yield from parts
+        def request(_prompt, payload, _deadline, **_kwargs):
+            calls.append(payload['locator'])
+            return json.dumps({'kind':'REVIEW', 'points':[]})
+        model = SemanticModel.from_settings({**LIVE, 'POCS_SEMANTIC_MAX_CALLS':'2', 'POCS_SEMANTIC_MAX_RETRIES':'0', 'POCS_SEMANTIC_WORKERS':'1'})
+        with patch.object(llm_semantic, 'plan_batches', side_effect=duplicate_batches), patch.object(SemanticModel, 'request', side_effect=request):
+            report = self.compare(['1. Cơ quan phải báo cáo trong thời hạn 30 ngày.', '2. Người nộp phải nộp hồ sơ.'],
+                'Sửa đổi khoản 1 Điều 2 như sau:', '“1. Cơ quan phải báo cáo trong thời hạn 15 ngày.”',
+                'Sửa đổi khoản 2 Điều 2 như sau:', '“2. Người nộp phải nộp hồ sơ trực tuyến.”', mode=model)
+        self.assertEqual(calls, ['Điều 2 / khoản 1', 'Điều 2 / khoản 2'])
+        self.assertTrue(all(row['text_diff'] is not None for row in report['results']))
+
     def test_batch_budget_runs_more_than_eight_and_preserves_partial_results(self):
         before = [f'{n}. Cơ quan phải báo cáo trong thời hạn 30 ngày.' for n in range(1, 13)]
         commands = [part for n in range(1, 13) for part in (
@@ -336,6 +356,11 @@ class SemanticTests(unittest.TestCase):
                 self.assertEqual(aspect['affected_party'], None if party == 'Đơn vị tư vấn' else party)
                 self.assertEqual(aspect.get('impact_rule'), expected_proposal)
                 self.assertIsNone(row['scoring'][0]['significance'])
+                score = row['scoring'][0]
+                levels = {'LIMITED_PROCEDURE': 'MEDIUM', 'SUBSTANTIAL_CHANGE': 'HIGH', 'CORE_REVERSAL': 'CRITICAL'}
+                self.assertEqual(score.get('proposed_significance'), levels.get(expected_proposal))
+                if expected_proposal:
+                    self.assertEqual(score['proposal_aspect_ids'], [aspect['aspect_id']])
                 self.assertTrue(row['scoring'][0]['needs_review'])
 
     def test_invented_monetary_penalty_does_not_enter_findings_or_score(self):

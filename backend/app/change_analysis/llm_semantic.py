@@ -622,6 +622,13 @@ class SemanticRun:
                 code = self._error_code(exc) if isinstance(exc, ModelError) else 'LLM_NEEDS_SOURCE'
                 outcomes[index] = self._failure(row, code, getattr(exc, 'detail', 'SOURCE_VALIDATION'))
 
+        if live:
+            # Give each amendment a primary request before allocating extra batches.
+            by_item = defaultdict(list)
+            for job in jobs:
+                by_item[job[0]].append(job)
+            jobs = [group[part] for part in range(max(map(len, by_item.values()), default=0))
+                    for group in by_item.values() if part < len(group)]
         allowed = list(enumerate(jobs if not live else jobs[:self.model.max_calls]))
         scheduled = Counter(index for _, (index, _) in allowed)
         for index, _ in jobs:
@@ -713,6 +720,12 @@ class SemanticRun:
                             _, original = inputs[index]
                             parts = plan_batches(original, PROMPT + SCOPED_PROMPT,
                                                  self.model.input_bytes, selected_ids=missing)
+                            if code == 'LLM_OUTPUT_LIMIT' and len(missing) > 1:
+                                ordered = [r['region_id'] for r in original['regions'] if r['region_id'] in missing]
+                                middle = len(ordered) // 2
+                                parts = [part for group in (ordered[:middle], ordered[middle:])
+                                         for part in plan_batches(original, PROMPT + SCOPED_PROMPT,
+                                                                  self.model.input_bytes, selected_ids=set(group))]
                             recovery.extend((job_id, (index, part)) for part in parts)
                     recovery = recovery[:retries_available]
                     if not recovery:
