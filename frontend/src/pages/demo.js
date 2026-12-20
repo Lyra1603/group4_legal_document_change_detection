@@ -1165,7 +1165,7 @@ const semanticBIssues = {
 };
 
 function renderSemanticB(target, {interactive = false, amendmentId = null} = {}) {
-  const latest = target.semantic_b_search;
+  const latest = target.semantic_b_searches?.[amendmentId || '__default__'] || target.semantic_b_search;
   const search = latest && (amendmentId === null || latest.amendment_id === amendmentId) ? latest : null;
   const panel = node('section',undefined,'semantic-b-panel report-issue');
   panel.tabIndex = -1;
@@ -1177,6 +1177,7 @@ function renderSemanticB(target, {interactive = false, amendmentId = null} = {})
     panel.append(node('p','Cần chạy bản demo có kho LightRAG ghim để tìm ứng viên tương đồng; vẫn có thể kiểm tra cạnh đồ thị.','source'));
   }
   if (search?.seed) panel.append(node('p','Điểm xuất phát: ' + search.seed.number + ' · ' + search.seed.locator,'source'));
+  if (search?.search_scope === 'FIRST_ELIGIBLE_AMENDMENT') panel.append(node('p','Lượt tìm mặc định chỉ xét thao tác đầu tiên đủ điều kiện. Chọn từng thao tác để rà thêm.','source'));
   if (search?.issue) panel.append(node('p',semanticBIssues[search.issue] || ('Chưa truy xuất được: ' + search.issue),'review-reason'));
   if (search?.state === 'NO_CANDIDATE') {
     panel.append(node('p','Không tìm được B trong các đoạn đã lập chỉ mục. Không suy ra là không có tác động.'));
@@ -1188,6 +1189,9 @@ function renderSemanticB(target, {interactive = false, amendmentId = null} = {})
     for (const edge of edges) {
       const row = node('details');
       row.append(node('summary',edge.number + ' · ' + (edge.rule_id || 'Đồ thị')));
+      const directions = {B_DEPENDS_ON_V1:'B phụ thuộc vào V1', V1_DEPENDS_ON_B:'V1 phụ thuộc vào B', DIRECTION_NOT_ESTABLISHED:'Chưa xác định chiều phụ thuộc'};
+      if (edge.dependency_role) row.append(node('p',directions[edge.dependency_role],'source'));
+      if (edge.semantic_basis) row.append(node('p',edge.semantic_basis === 'EXPLICIT_OPERATIVE_DEPENDENCY' ? 'Phụ thuộc có dẫn chiếu' : 'Quan hệ từ quy tắc thuộc tính','source'));
       for (const e of edge.evidence) row.append(
         node('p',e.source_refs.join(', ') + ' · SHA-256 ' + e.version_sha256,'source'),
         node('blockquote',e.quote));

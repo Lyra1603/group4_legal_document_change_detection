@@ -21,20 +21,65 @@ def _trigger(text):
     return match[1].strip('. ').casefold() if match else None
 
 
+def dependency_reviews(graph, target_id, report, bindings):
+    """Review incoming operative dependencies at the affected provision.
+
+    Source A depends on target V1. An overlapping change can warrant review,
+    but its effect on A requires an independent semantic assessment.
+    """
+    number = normalize_document_number(target_id)
+    digest = bindings['v1']['content_sha256']
+    matches = [node_id for node_id, node in getattr(graph, 'nodes', {}).items()
+               if node.get('number') == number and (node.get('version') or {}).get('snapshot_sha256') == digest]
+    if len(matches) != 1:
+        return []
+    node_id = matches[0]
+    reviews = []
+    for edge in getattr(graph, 'incident', {}).get(node_id, []):
+        if edge.get('rule_id') != 'OPERATIVE_PROVISION_REFERENCE' or edge['target_id'] != node_id:
+            continue
+        dependent, cited = edge['evidence'][:2]
+        if cited.get('version_sha256') != digest:
+            continue
+        cited_location = locator(edge.get('target_locator') or cited).casefold()
+        for row in report['results']:
+            item = row['amendment']
+            if item.get('applicability') != 'APPLIES' or not (row.get('text_diff') or {}).get('changes'):
+                continue
+            changed = (item.get('target_locator') or '').split(' · ', 1)[0].casefold()
+            if not changed or not cited_location or not (changed == cited_location or
+                    changed.startswith(cited_location + ' / ') or cited_location.startswith(changed + ' / ')):
+                continue
+            evidence = [dict(role='S', **item['instruction'])]
+            evidence.extend(dict(role='V1' if e['document_id'] == 'v1' else 'S: nội dung sau', **e)
+                            for e in item.get('evidence', []) if e.get('document_id') in ('v1', 's'))
+            evidence.extend([dict(role='V1: điều khoản dẫn chiếu', **cited), dict(role='B', **dependent)])
+            reviews.append(dict(impact_id=f"{target_id}:{item['amendment_id']}:{edge['id']}",
+                target_id=target_id, amendment_id=item['amendment_id'], change_id=None,
+                edge_id=edge['id'], related_document_id=dependent['document_id'],
+                related_document_number=graph.nodes[edge['source_id']]['number'],
+                related_version_sha256=dependent['version_sha256'], related_locator=locator(dependent),
+                status='NEEDS_REVIEW', needs_review=True,
+                reason='B dẫn chiếu áp dụng quy định có phạm vi giao với phần V1 bị sửa. Cần đối chiếu nội dung thay đổi và điều kiện áp dụng của B.',
+                semantic_basis='EXPLICIT_OPERATIVE_DEPENDENCY', dependency_role='B_DEPENDS_ON_V1', evidence=evidence))
+    return reviews
+
+
 def analyze_indirect(graph, target_id, report, bindings):
     """No positive result without a matched snapshot, provision and literal replacement."""
     if graph is None:
         return None, 'Chưa có đồ thị cùng cạnh ngữ nghĩa đã xác minh.'
     number = normalize_document_number(target_id)
+    dependency = dependency_reviews(graph, target_id, report, bindings)
     candidates = graph.semantic_sources.get(number, ())
     if not candidates:
-        return None, 'Chưa có cạnh ngữ nghĩa đã xác minh cho văn bản đích này.'
+        return (dependency, 'Đã phát hiện điều khoản phụ thuộc cần rà soát.') if dependency else (None, 'Chưa có cạnh ngữ nghĩa đã xác minh cho văn bản đích này.')
     edges = [edge for edge in candidates
              if bindings['v1']['content_sha256'] == edge['evidence'][0]['version_sha256']]
     if not edges:
-        return None, 'Bản V1 đã chọn chưa khớp checksum của đầu cạnh ngữ nghĩa.'
-    impacts = []
-    reviewed = False
+        return (dependency, 'Đã phát hiện điều khoản phụ thuộc cần rà soát.') if dependency else (None, 'Bản V1 đã chọn chưa khớp checksum của đầu cạnh ngữ nghĩa.')
+    impacts = list(dependency)
+    reviewed = bool(dependency)
     missing = False
     for edge in edges:
         v1, related = edge['evidence']

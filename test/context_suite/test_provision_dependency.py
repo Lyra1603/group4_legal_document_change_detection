@@ -142,3 +142,25 @@ class ProvisionDependencyTest(unittest.TestCase):
             semantic, = [e for e in edges("dataset:a") if e["relation"] == "SEMANTIC"]
             self.assertEqual([row["quote"] for row in semantic["evidence"]], [OPERATIVE, TARGET])
             self.assertEqual([row["relation"] for row in edges("dataset:c")], ["CITES"])
+
+    def test_incoming_dependency_review_requires_changed_locator_and_snapshot(self):
+        from types import SimpleNamespace
+        from backend.app.context.indirect_impact import dependency_reviews
+        rows = self.candidates(OPERATIVE)
+        self.document("b", "12/2020/ND-CP", ["Điều 3. Tiếp nhận", TARGET])
+        edges, _ = self.build(rows)
+        graph = SimpleNamespace(nodes=self.nodes, incident={'b': edges})
+        digest = self.nodes['b']['version']['snapshot_sha256']
+        bindings = {'v1': {'content_sha256': digest}}
+        item = dict(amendment_id='a1', applicability='APPLIES', target_locator='Điều 3 / khoản 1',
+                    instruction=dict(document_id='s', source_refs=['block:1'], quote='Sửa khoản 1'), evidence=[])
+        report = {'results': [dict(amendment=item, text_diff={'changes':[{'old_text':TARGET}]})]}
+        reviews = dependency_reviews(graph, self.nodes['b']['number'], report, bindings)
+        self.assertEqual(len(reviews), 1)
+        self.assertEqual(reviews[0]['status'], 'NEEDS_REVIEW')
+        self.assertEqual(reviews[0]['related_document_id'], 'a')
+        item['target_locator'] = 'Điều 4 / khoản 1'
+        self.assertEqual(dependency_reviews(graph, self.nodes['b']['number'], report, bindings), [])
+        item['target_locator'] = 'Điều 3 / khoản 1'
+        bindings['v1']['content_sha256'] = 'different'
+        self.assertEqual(dependency_reviews(graph, self.nodes['b']['number'], report, bindings), [])

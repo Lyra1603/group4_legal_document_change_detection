@@ -97,3 +97,22 @@ class SemanticBTests(unittest.TestCase):
         absent = find_semantic_neighbors(self.reader, self.base, self.comparison, self.graph, 'other')
         self.assertEqual(absent['issue'], 'V1_CHANGED_SOURCE_REQUIRED')
         self.assertFalse(self.calls)
+
+    def test_add_and_late_change_query(self):
+        row = self.comparison['report']['results'][0]
+        a = row['amendment']
+        a.update(operation='ADD', before_text='', after_text='Quy định mới về lưu trữ hồ sơ.')
+        result = find_semantic_neighbors(self.reader, self.base, self.comparison, self.graph, 'one')
+        self.assertEqual(result['state'], 'CANDIDATES')
+        self.assertIn('lưu trữ hồ sơ', self.calls[-1][0])
+        self.assertEqual(result['search_scope'], 'SELECTED_AMENDMENT')
+        a.update(operation='AMEND', before_text='x ' * 300 + 'Thời điểm đăng ký', after_text='x ' * 300 + 'Thời điểm tiếp nhận')
+        row['text_diff']['changes'] = [dict(old_start=610, old_end=len(a['before_text']), old_text='đăng ký')]
+        find_semantic_neighbors(self.reader, self.base, self.comparison, self.graph, 'one')
+        self.assertIn('đăng ký', self.calls[-1][0])
+
+    def test_explicit_dependency_direction(self):
+        edge = self.graph.incident['V1'][0]
+        edge.update(directed=True, semantic_basis='EXPLICIT_OPERATIVE_DEPENDENCY')
+        result = find_semantic_neighbors(None, self.base, self.comparison, self.graph, 'one')
+        self.assertEqual(result['verified_graph_edges'][0]['dependency_role'], 'B_DEPENDS_ON_V1')

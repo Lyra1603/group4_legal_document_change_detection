@@ -101,6 +101,7 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
                 raise HTTPException(409, detail=dict(code='SEMANTIC_B_INDEX_REQUIRED',
                     message='Cần mở bản demo có kho LightRAG được ghim theo snapshot.'))
             comparison['semantic_b_search'] = semantic_b(target['document_number'], comparison, body.amendment_id)
+            comparison.setdefault('semantic_b_searches', {})[body.amendment_id or '__default__'] = comparison['semantic_b_search']
             return analysis.report()
 
     @app.post('/api/demo/analyses/{analysis_id}/targets/{target_id:path}')

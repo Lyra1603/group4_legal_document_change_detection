@@ -168,6 +168,8 @@ def build_provision_dependencies(direct_edges, nodes, root):
         admitted[key] = dict(id=f"semantic:operative:{identity}", source_id=source_id,
                              target_id=target_id, relation="SEMANTIC", directed=True,
                              rule_id=RULE_ID, status="SUPPORTED", impact_status="NOT_ASSESSED",
+                             semantic_basis="EXPLICIT_OPERATIVE_DEPENDENCY",
+                             dependency_direction="SOURCE_DEPENDS_ON_TARGET",
                              target_locator=dict(zip(("article", "clause", "point"), locator)),
                              evidence=[left, right],
                              explanation=f"Quy định nguồn dùng cụm «{verb} theo» để viện dẫn đúng điều khoản đích. Quan hệ này không xác nhận hiệu lực hay tác động pháp lý.")
