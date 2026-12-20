@@ -53,6 +53,8 @@ def _metadata_node(row):
                 publisher_note=row['nguon_thu_thap'] or None),
                 version=dict(snapshot_sha256=None, issued_date_reported=row['ngay_ban_hanh'] or None,
                              effective_date_reported=row['ngay_co_hieu_luc'] or None,
+                             expiry_date_reported=row.get('ngay_het_hieu_luc') or None,
+                             effect_status_reported=row.get('tinh_trang_hieu_luc') or None,
                              legal_version_verified=False))
 
 

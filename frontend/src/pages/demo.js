@@ -1167,6 +1167,24 @@ const semanticBIssues = {
   GROQ_UPSTREAM_UNAVAILABLE: 'Nhà cung cấp không phản hồi. Bản đối chiếu trước–sau vẫn được giữ.',
 };
 
+function appendImpactAssessment(row, candidate) {
+  if (candidate.assessment) {
+    const assessment = candidate.assessment;
+    const statuses = {POTENTIALLY_AFFECTED:'Có thể bị ảnh hưởng', NOT_AFFECTED:'Chưa thấy tác động',
+      CONFLICT:'Có dấu hiệu mâu thuẫn', INSUFFICIENT_EVIDENCE:'Chưa đủ căn cứ'};
+    row.append(node('strong', 'Đề xuất cần rà soát · ' + statuses[assessment.status]),
+      node('p', assessment.reason || assessment.issue));
+    if (assessment.temporal_scope) {
+      const timing = {UNKNOWN:'Chưa đủ mốc hiệu lực', OUTSIDE_REPORTED_DATES:'Ngoài khoảng hiệu lực theo danh mục',
+        WITHIN_REPORTED_DATES:'Trong khoảng thời gian đã ghi nhận'};
+      row.append(node('p', timing[assessment.temporal_scope], 'source'));
+    }
+    if (assessment.quote_change) row.append(node('blockquote', assessment.quote_change));
+    if (assessment.quote_b) row.append(node('blockquote', assessment.quote_b));
+    if (assessment.severity !== 'UNKNOWN') row.append(node('p', 'Mức đề xuất · ' + impactLevels[assessment.severity]));
+  }
+}
+
 function renderSemanticB(target, {interactive = false, amendmentId = null} = {}) {
   const latest = target.semantic_b_searches?.[amendmentId || '__default__'] || target.semantic_b_search;
   const search = latest && (amendmentId === null || latest.amendment_id === amendmentId) ? latest : null;
@@ -1177,7 +1195,19 @@ function renderSemanticB(target, {interactive = false, amendmentId = null} = {})
   panel.append(node('h4','Văn bản liên quan đến phần V1 bị sửa'),
     node('p','Cạnh có hai nguồn khác với ứng viên tương đồng LightRAG. Cả hai đều không xác nhận tác động pháp lý.','source'));
   if (!state.config?.semantic_b_retrieval_enabled) {
-    panel.append(node('p','Cần chạy bản demo có kho LightRAG ghim để tìm ứng viên tương đồng; vẫn có thể kiểm tra cạnh đồ thị.','source'));
+    panel.append(node('p','Cần gắn chỉ mục LightRAG đã kiểm tra để tìm ứng viên tương đồng; vẫn có thể kiểm tra cạnh đồ thị.','source'));
+  }
+  const history = search?.history || target.provision_histories?.[amendmentId];
+  if (history) {
+    panel.append(node('p', history.reason, 'source'));
+    if (history.text_before_s) {
+      panel.append(node('strong', 'Nội dung trước S dựng thử từ chuỗi sửa đổi, cần xác minh'),
+        node('blockquote', history.text_before_s));
+    }
+    for (const link of history.links) {
+      panel.append(node('p', link.number + ' · ' + (link.effective_date || 'Chưa rõ ngày hiệu lực')),
+        node('blockquote', link.evidence.quote));
+    }
   }
   if (search?.seed) panel.append(node('p','Điểm xuất phát: ' + search.seed.number + ' · ' + search.seed.locator,'source'));
   if (search?.search_scope === 'FIRST_ELIGIBLE_AMENDMENT') panel.append(node('p','Lượt tìm mặc định chỉ xét thao tác đầu tiên đủ điều kiện. Chọn từng thao tác để rà thêm.','source'));
@@ -1193,6 +1223,7 @@ function renderSemanticB(target, {interactive = false, amendmentId = null} = {})
       const row = node('details');
       row.append(node('summary',edge.number + ' · ' + (edge.rule_id || 'Đồ thị')));
       const directions = {B_DEPENDS_ON_V1:'B phụ thuộc vào V1', V1_DEPENDS_ON_B:'V1 phụ thuộc vào B', DIRECTION_NOT_ESTABLISHED:'Chưa xác định chiều phụ thuộc'};
+      if (edge.dependent_source) appendImpactAssessment(row, edge.dependent_source);
       if (edge.dependency_role) row.append(node('p',directions[edge.dependency_role],'source'));
       if (edge.semantic_basis) row.append(node('p',edge.semantic_basis === 'EXPLICIT_OPERATIVE_DEPENDENCY' ? 'Phụ thuộc có dẫn chiếu' : 'Quan hệ từ quy tắc thuộc tính','source'));
       for (const e of edge.evidence) row.append(
@@ -1200,12 +1231,28 @@ function renderSemanticB(target, {interactive = false, amendmentId = null} = {})
         node('blockquote',e.quote));
       panel.append(row);
     }
+    for (const path of search.second_hop_reviews || []) {
+      const row = node('details');
+      row.append(node('summary', 'Tầng 2 cần rà soát · ' + (path.number || path.document_id)),
+        node('p', 'Qua ' + path.via + ' · ' + path.edge_ids.join(' → ')));
+      for (const evidence of path.evidence) row.append(node('blockquote', evidence.quote));
+      panel.append(row);
+    }
+    if (search.incoming_references?.length) {
+      const refs = node('details');
+      refs.append(node('summary', 'Dẫn chiếu đến V1 cần kiểm tra phạm vi · ' + search.incoming_references.length));
+      for (const ref of search.incoming_references) {
+        refs.append(node('strong', ref.number || ref.document_id), node('blockquote', ref.evidence[0].quote));
+      }
+      panel.append(refs);
+    }
     panel.append(node('h5','Ứng viên LightRAG'));
   }
   for (const b of search?.candidates || []) {
     const row = node('details');
     row.append(node('summary',b.number + ' · ' + b.source_refs.join(', ')),
-      node('blockquote',b.quote),node('p','Nguồn khớp bản chụp; mức độ liên quan chưa được đánh giá.','source'));
+      node('blockquote',b.quote),node('p',b.assessment ? 'Nguồn khớp bản chụp. Cần xác minh phiên bản và hiệu lực.' : 'Nguồn khớp bản chụp; mức độ liên quan chưa được đánh giá.','source'));
+    appendImpactAssessment(row, b);
     if (interactive && b.evidence_id) {
       const check = node('button','Kiểm tra lại nguồn B','secondary');
       check.type = 'button';
