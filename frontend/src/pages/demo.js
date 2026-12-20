@@ -83,7 +83,8 @@ function processStage(text) {
 }
 function setBusy(busy) {
   state.busy = busy;
-  $('#compare-form').querySelectorAll('button,input,select').forEach(el => {el.disabled = busy;});
+  const formLocked = busy || !state.config;
+  $('#compare-form').querySelectorAll('button,input,select').forEach(el => {el.disabled = formLocked;});
   const lookupOnly = state.config?.target_lookup_enabled && !state.v1.length;
   $('#submit-button').disabled = busy || !state.config || !state.s.length || (!lookupOnly && !state.v1.length);
   $('#submit-button').textContent = lookupOnly ? 'Tìm văn bản gốc' : 'Bắt đầu đối chiếu';
@@ -198,7 +199,7 @@ function validateFiles(selection) {
   if (total > state.config.max_total_bytes) throw new Error('Tổng dung lượng các file vượt giới hạn cho phép.');
 }
 async function choose(role, files) {
-  if (state.busy) return;
+  if (state.busy || !state.config) return;
   const incoming = Array.from(files);
   if (!incoming.length) return;
   if (role !== 'references' && incoming.length !== 1) {message('Mỗi ô V1 hoặc S chỉ nhận một file.',true); return;}
@@ -238,7 +239,7 @@ for (const [id, role] of [['v1-file','v1'],['s-file','s'],['reference-files','re
 }
 document.querySelectorAll('.upload-slot').forEach(slot => {
   const drop = slot.querySelector('.dropzone');
-  for (const type of ['dragenter','dragover']) drop.addEventListener(type,event => {event.preventDefault(); if (!state.busy) drop.classList.add('dragover');});
+  for (const type of ['dragenter','dragover']) drop.addEventListener(type,event => {event.preventDefault(); if (!state.busy && state.config) drop.classList.add('dragover');});
   drop.addEventListener('dragleave',()=>drop.classList.remove('dragover'));
   drop.addEventListener('drop',event=>{event.preventDefault();drop.classList.remove('dragover');choose(slot.dataset.role,event.dataTransfer.files);});
 });
@@ -629,6 +630,12 @@ function renderReport(report, {autoSwitch = false, targetId = null} = {}) {
   else if (!inScope.length) addIssue(items,{message:'Không có chỉ dẫn nào của S áp dụng cho đích này. Các chỉ dẫn đã ghi nhận đều thuộc văn bản đích khác, xem mục thu gọn bên dưới.'});
   const rows = inScope.map(({result,index}) => {
     const element = renderItem(result,report.warnings || [],identities,index);
+    const target = state.lookup?.targets?.find(t=>t.target_id === state.activeDiffTargetId);
+    const changedV1 = result.text_diff?.changes?.length && result.amendment.before_text
+      && result.amendment.evidence?.some(e=>e.document_id === 'v1' && e.quote);
+    if (target && changedV1 && state.config?.semantic_b_enabled) {
+      element.append(renderSemanticB(target,{interactive:true,amendmentId:result.amendment.amendment_id}));
+    }
     items.append(element);
     return {element, operation:result.amendment.operation, needsReview:Boolean(result.amendment.needs_review || result.semantic_diff?.needs_review || !result.text_diff)};
   });
@@ -1146,6 +1153,132 @@ function renderSinglePairConclusion(report) {
   panel.append(card);
 }
 
+const semanticBIssues = {
+  V1_OUTSIDE_INDEX_SCOPE: 'Bản V1 này không khớp duy nhất với một văn bản trong kho đã lập chỉ mục.',
+  V1_CHANGED_SOURCE_REQUIRED: 'Chưa có đoạn trước sửa đổi có nguồn để tìm văn bản B.',
+  CORPUS_SNAPSHOT_MISMATCH: 'Dữ liệu kho đã thay đổi. Không dùng kết quả cũ để xác minh nguồn.',
+  DOCUMENT_GRAPH_NOT_BUILT: 'Chưa nạp đồ thị. Bạn vẫn xem được bản trước–sau.',
+  RETRIEVAL_EMPTY_UNCONFIRMED: 'Lượt tìm chưa có kết quả truy xuất xác minh được.',
+  DEMO_BUSY: 'Kho đang xử lý lượt khác. Thử lại sau.',
+  SEMANTIC_B_INDEX_REQUIRED: 'Chưa có kho LightRAG ghim để tìm thêm ứng viên tương đồng.',
+  GROQ_UPSTREAM_UNAVAILABLE: 'Nhà cung cấp không phản hồi. Bản đối chiếu trước–sau vẫn được giữ.',
+};
+
+function renderSemanticB(target, {interactive = false, amendmentId = null} = {}) {
+  const latest = target.semantic_b_search;
+  const search = latest && (amendmentId === null || latest.amendment_id === amendmentId) ? latest : null;
+  const panel = node('section',undefined,'semantic-b-panel report-issue');
+  panel.tabIndex = -1;
+  panel.dataset.semanticBTarget = target.target_id;
+  panel.dataset.semanticBAmendment = amendmentId || '';
+  panel.append(node('h4','Văn bản liên quan đến phần V1 bị sửa'),
+    node('p','Cạnh có hai nguồn khác với ứng viên tương đồng LightRAG. Cả hai đều không xác nhận tác động pháp lý.','source'));
+  if (!state.config?.semantic_b_retrieval_enabled) {
+    panel.append(node('p','Cần chạy bản demo có kho LightRAG ghim để tìm ứng viên tương đồng; vẫn có thể kiểm tra cạnh đồ thị.','source'));
+  }
+  if (search?.seed) panel.append(node('p','Điểm xuất phát: ' + search.seed.number + ' · ' + search.seed.locator,'source'));
+  if (search?.issue) panel.append(node('p',semanticBIssues[search.issue] || ('Chưa truy xuất được: ' + search.issue),'review-reason'));
+  if (search?.state === 'NO_CANDIDATE') {
+    panel.append(node('p','Không tìm được B trong các đoạn đã lập chỉ mục. Không suy ra là không có tác động.'));
+  }
+  if (search) {
+    panel.append(node('h5','Cạnh đồ thị đã kiểm chứng'));
+    const edges = search.verified_graph_edges || [];
+    if (!edges.length) panel.append(node('p','Chưa có cạnh đã kiểm chứng khớp đoạn V1 này.','source'));
+    for (const edge of edges) {
+      const row = node('details');
+      row.append(node('summary',edge.number + ' · ' + (edge.rule_id || 'Đồ thị')));
+      for (const e of edge.evidence) row.append(
+        node('p',e.source_refs.join(', ') + ' · SHA-256 ' + e.version_sha256,'source'),
+        node('blockquote',e.quote));
+      panel.append(row);
+    }
+    panel.append(node('h5','Ứng viên LightRAG'));
+  }
+  for (const b of search?.candidates || []) {
+    const row = node('details');
+    row.append(node('summary',b.number + ' · ' + b.source_refs.join(', ')),
+      node('blockquote',b.quote),node('p','Nguồn khớp bản chụp; mức độ liên quan chưa được đánh giá.','source'));
+    if (interactive && b.evidence_id) {
+      const check = node('button','Kiểm tra lại nguồn B','secondary');
+      check.type = 'button';
+      const result = node('p',undefined,'source');
+      result.setAttribute('role','status');
+      check.addEventListener('click',async()=>{
+        check.disabled = true;
+        result.textContent = 'Đang kiểm tra bản chụp.';
+        try {
+          const value = await requestJson('/api/demo/corpus/evidence/' + encodeURIComponent(b.evidence_id));
+          if (value.version !== b.version || value.quote !== b.quote) throw new Error('Nguồn B không còn khớp kết quả đã lưu.');
+          result.textContent = 'Nguồn B đã kiểm tra · SHA-256 ' + value.version;
+        } catch (error) {result.textContent = error.message;}
+        finally {check.disabled = false;}
+      });
+      row.append(check,result);
+    }
+    panel.append(row);
+  }
+  if (interactive && !state.expired && state.config?.semantic_b_enabled && (!search || search.state === 'UNAVAILABLE')) {
+    const label = amendmentId ? 'Tìm văn bản liên quan' : state.config.semantic_b_retrieval_enabled
+      ? 'Truy xuất V1 → B qua LightRAG' : 'Kiểm tra cạnh có nguồn trong đồ thị';
+    panel.append(selectTargetAction(label,()=>{if (!reviewActionsBlocked()) runRequest(async signal=>{
+      const analysisId = state.lookup?.analysis_id;
+      const comparisonId = target.report?.comparison_id;
+      if (!analysisId || !comparisonId) return;
+      processStage('Đang tìm văn bản B từ phần V1 bị sửa.');
+      const updated = await requestJson('/api/demo/analyses/' + encodeURIComponent(analysisId) + '/semantic-b',
+        {method:'POST',signal,headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({target_id:target.target_id,comparison_id:comparisonId,amendment_id:amendmentId})});
+      const current = state.lookup?.targets.find(item=>item.target_id === target.target_id);
+      if (state.lookup?.analysis_id !== analysisId || current?.report?.comparison_id !== comparisonId) return;
+      state.lookup = updated;
+      message();
+      renderTargets();
+      const diff = activeStep === 'diff' && state.activeDiffTargetId === target.target_id;
+      if (diff) renderReport(current.report,{targetId:target.target_id});
+      const area = diff ? '#report-items' : '#target-lookup';
+      const restored = [...document.querySelectorAll(area + ' [data-semantic-b-target]')]
+        .find(item=>item.dataset.semanticBTarget === target.target_id && item.dataset.semanticBAmendment === (amendmentId || ''));
+      restored?.focus();
+    });}));
+  }
+  return panel;
+}
+
+function renderRecovery(container, report) {
+  if (!report.unresolved_amendments.length) return;
+  const box = node('section',null,'report-issue warning recovery-checklist');
+  box.append(node('h4','Việc cần làm để hoàn tất rà soát'),
+    node('p','Xử lý riêng từng đích. Kết quả đã đối chiếu ở các đích khác vẫn được giữ.'));
+  const byTarget = new Map();
+  for (const item of report.unresolved_amendments) {
+    const id = item.target_id || '';
+    if (!byTarget.has(id)) byTarget.set(id, []);
+    byTarget.get(id).push(item);
+  }
+  for (const [id, pending] of byTarget) {
+    const target = report.targets.find(t=>t.target_id === id);
+    const row = node('details');
+    row.append(node('summary',(id || 'Chưa xác định văn bản đích') + ' · ' + pending.length + ' mục'),
+      node('p', !id ? 'Kiểm tra S có nêu đủ số hiệu và điều khoản không.'
+        : target?.report ? 'Kiểm tra chỉ dẫn S và bản V1; chỉ chạy lại đích này khi có căn cứ tốt hơn.'
+        : target?.candidates?.length ? 'Kiểm tra ứng viên rồi xác nhận V1 cho đích này.'
+        : 'Bổ sung đúng file V1 cho đích này.'));
+    for (const item of pending) {
+      row.append(node('p',[item.target_locator,item.detail || item.reason].filter(Boolean).join(' · '),'review-reason'));
+      if (item.instruction?.quote) row.append(node('blockquote',item.instruction.quote));
+    }
+    if (id) row.append(selectTargetAction('Mở thẻ ' + id,()=>{
+      selectStep('documents',{focus:true});
+      const card = [...document.querySelectorAll('#target-lookup [data-target-id]')].find(e=>e.dataset.targetId === id);
+      const heading = card?.querySelector('h4');
+      if (heading) {heading.tabIndex = -1; heading.focus(); card.scrollIntoView({block:'start'});}
+    }));
+    box.append(row);
+  }
+  container.append(box);
+}
+
 function renderAnalysisSummary(panel, report) {
   const summary = node('section',null,'result-card');
   const comparedPositions = (report.targets || []).reduce(
@@ -1168,6 +1301,7 @@ function renderAnalysisSummary(panel, report) {
   }
   if (report.direct_conclusion) renderDirectSummary(summary, report.direct_conclusion, report);
   else summary.append(node('p', `${comparedPositions} vị trí đã đối chiếu chữ.`,'meta'));
+  renderRecovery(summary, report);
   const modeText = state.config?.semantic_mode
     ? ({LLM_LIVE: 'LLM thật', LLM_MOCK: 'LLM mô phỏng (mock)', LLM_CONFIG_MISSING: 'Thiếu cấu hình LLM', LOCAL_BASELINE: 'Quy tắc cục bộ'}[state.config.semantic_mode] || state.config.semantic_mode)
     : 'Quy tắc cục bộ';
@@ -1218,16 +1352,8 @@ function renderAnalysisSummary(panel, report) {
     }
     summary.append(details);
   }
-  if (report.unresolved_amendments.length) {
-    const pending = node('details');
-    pending.append(node('summary',report.unresolved_amendments.length + ' mục chưa xử lý'));
-    for (const item of report.unresolved_amendments) {
-      const label = item.target_id ? item.target_id + ' · ' : '';
-      pending.append(node('p',label + item.detail,'review-reason'),
-        node('p',item.instruction.source_refs.join(', '),'source'),
-        node('blockquote',item.instruction.quote));
-    }
-    summary.append(pending);
+  for (const target of report.targets) {
+    if (target.semantic_b_search) summary.append(renderSemanticB(target));
   }
   if (report.effect_info.length) {
     const effects = node('details');
@@ -1463,6 +1589,7 @@ function renderTargets() {
       }
       if (retrieval?.issues?.length) section.append(node('p',retrieval.issues.join(' · '),'review-reason'));
       card.append(section);
+      if (scoped) card.append(renderSemanticB(target,{interactive:true}));
     }
     for (const candidate of target.candidates) {
       const row = node('div',null,'report-issue');
