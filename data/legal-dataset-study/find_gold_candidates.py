@@ -35,14 +35,15 @@ def triples(edges, missing, metadata):
         yield base, amendment, v
 
 
-def rank(trios, metadata, estimates):
+def rank(trios, metadata, estimates, civil_ids=frozenset()):
     result = []
     for base, amendment, v in trios:
         kind = metadata[amendment]['loai_van_ban']
         n = estimates.get(amendment)
         preferred = kind in ('Thông tư', 'Nghị định')
         priority = 0 if preferred and n is not None and 3 <= n <= 15 else 1 if preferred else 2
-        result.append((priority, [base, amendment, v,
+        scope = (base not in civil_ids, amendment not in civil_ids)
+        result.append(((*scope, priority), [base, amendment, v,
                                   *(metadata[i]['so_ky_hieu'] for i in (base, amendment, v)),
                                   kind, n, int(priority == 0)]))
     return [row for _, row in sorted(result, key=lambda pair: (pair[0], pair[1][:3]))]
@@ -94,17 +95,18 @@ def main():
             file = args.texts/f'{identity}.txt'
             if file.is_file():
                 estimates[identity] = estimate(file.read_text(encoding='utf-8-sig'))
-    ranked = rank(cases, metadata, estimates)[:args.limit]
+    catalog = {r['id']: r for r in rows(DATA/'ung_vien_dan_su.csv')}
+    ranked = rank(cases, metadata, estimates, catalog)[:args.limit]
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.open('w', encoding='utf-8-sig', newline='') as stream:
         writer = csv.writer(stream)
-        writer.writerow(FIELDS + ['id', 'title', 'so_ky_hieu'])
+        writer.writerow(FIELDS + ['id', 'title', 'so_ky_hieu', 'v1_in_civil', 's_in_civil'])
         for row in ranked:
             vbhn = metadata[row[2]]
-            writer.writerow(row + [row[2], vbhn['title'], vbhn['so_ky_hieu']])
+            writer.writerow(row + [row[2], vbhn['title'], vbhn['so_ky_hieu'],
+                                   int(row[0] in catalog), int(row[1] in catalog)])
     if args.downloads:
         from build_relation_queue import available
-        catalog = {r['id']: r for r in rows(DATA/'ung_vien_dan_su.csv')}
         present = set(available(catalog, DATA/'lightrag', ROOT))
         selected = dict.fromkeys(i for row in ranked for i in row[:3] if i not in present)
         args.downloads.parent.mkdir(parents=True, exist_ok=True)

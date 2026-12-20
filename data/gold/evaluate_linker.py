@@ -57,6 +57,10 @@ def compare_text(expected, actual, notes=()):
                 expected=left[max(0, start-30):start+60], actual=right[max(0, start-30):start+60])
 
 
+def scored_sides(operation):
+    return {'ADD': ('after',), 'REPEAL': ('before',)}.get(operation, ('before', 'after'))
+
+
 def diagnose(gold, predictions):
     """Use the S block to distinguish missed instructions from unresolved targets."""
     remaining = set(range(len(predictions)))
@@ -101,7 +105,7 @@ def diagnose(gold, predictions):
                     errors.append('UNRESOLVED_TARGET' if pred['applicability']=='UNRESOLVED'
                                   else 'WRONG_TARGET')
                 if not errors:
-                    for side in ('before', 'after'):
+                    for side in scored_sides(d['operation']):
                         key = side+'_text'
                         notes = gold.get('editorial_notes', {}).get(d['amendment_id'], []) if side=='after' else []
                         rec[side] = compare_text(d[key], pred[key], notes)
@@ -121,9 +125,13 @@ def diagnose(gold, predictions):
 def summarize(records):
     result = {}
     for op in sorted({r['operation'] for r in records}):
-        rows = [r for r in records if r['operation']==op and 'before' in r]
-        counts = {side: sum(r[side]['match'] for r in rows) for side in ('before','after')}
-        result[op] = dict(compared=len(rows), **counts, both=sum(not r['errors'] for r in rows))
+        sides = scored_sides(op)
+        rows = [r for r in records if r['operation']==op and all(s in r for s in sides)]
+        counts = {s: sum(r[s]['match'] for r in rows) if s in sides else None
+                  for s in ('before', 'after')}
+        matches = sum(not r['errors'] for r in rows)
+        result[op] = dict(compared=len(rows), **counts, unit_matches=matches,
+                          both=matches if len(sides)==2 else None)
     return result
 
 
@@ -152,7 +160,8 @@ def evaluate(gold_dir=HERE, include_drafts=False):
     for case, rows in groups.items():
         if not re.fullmatch(r'case_\d+', case):
             raise ValueError(f'Invalid case ID: {case}')
-        if not include_drafts and not all(r['review_status']=='REVIEWED' for r in rows):
+        if not include_drafts and not all(r['review_status']=='REVIEWED' and r['split']!='technical'
+                                          for r in rows):
             continue
         folder = gold_dir/case
         gold = json.loads((folder/'gold.json').read_text(encoding='utf8'))

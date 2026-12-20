@@ -19,7 +19,7 @@ try:
     from find_gold_candidates import triples, rank
 finally:
     sys.path.pop(0)
-from data.gold.evaluate_linker import compare_text, diagnose, measure, without_notes
+from data.gold.evaluate_linker import compare_text, diagnose, measure, summarize, without_notes
 
 
 class LinkerDiagnostics(unittest.TestCase):
@@ -51,6 +51,26 @@ class LinkerDiagnostics(unittest.TestCase):
         self.assertEqual({r['id']:r['errors'] for r in records}, {'x':['MISSING_TARGET'], 'y':[]})
         self.assertFalse(extras)
 
+    def test_add_and_repeal_score_only_the_changed_unit(self):
+        for op, side, other in [('ADD','after','before'), ('REPEAL','before','after')]:
+            with self.subTest(operation=op):
+                item = dict(self.item, operation=op, context={'general_context':'x'*15000})
+                item[other+'_text'] = None
+                pred = dict(self.pred, operation=op)
+                records, _ = diagnose({'directives':[item]}, [pred])
+                summary = summarize(records)[op]
+                self.assertEqual(summary['unit_matches'], 1)
+                self.assertIsNone(summary[other])
+                self.assertNotIn(other, records[0])
+                pred[side+'_text'] = 'khác'
+                records, _ = diagnose({'directives':[item]}, [pred])
+                self.assertEqual(records[0]['errors'], ['WRONG_'+side.upper()])
+
+    def test_unconfirmed_note_is_not_removed(self):
+        self.gold['pending_editorial_notes'] = {'x':[dict(offset=1,marker='5')]}
+        records, _ = diagnose(self.gold, [dict(self.pred, after_text='1 ngày')])
+        self.assertEqual(records[0]['errors'], ['WRONG_AFTER'])
+
     def test_editorial_spans_only(self):
         notes = [dict(offset=2, marker='[3]')]
         self.assertTrue(compare_text('1.[3] 30 ngày', '1. 30 ngày', notes)['match'])
@@ -63,6 +83,27 @@ class LinkerDiagnostics(unittest.TestCase):
 
 
 class GoldCases(unittest.TestCase):
+    def test_civil_base_has_priority(self):
+        meta = {i:dict(loai_van_ban='Thông tư',so_ky_hieu=i) for i in 'abcdef'}
+        ranked = rank([('a','b','c'),('d','e','f')],meta,{'b':5},{'d'})
+        self.assertEqual(ranked[0][:3], ['d','e','f'])
+
+    def test_pilot_targets_and_context(self):
+        def items(case):
+            return json.loads((GOLD/case/'gold.json').read_text(encoding='utf8'))['directives']
+        for case in ('case_002','case_003','case_004'):
+            targets = defaultdict(list)
+            for item in items(case):
+                targets[tuple(item['instruction']['source_refs'])].append(item['target_locator'])
+            self.assertTrue(any(len(group)>1 for group in targets.values()))
+            for group in targets.values():
+                self.assertEqual(len(group), len(set(group)))
+        addition = items('case_003')[0]
+        self.assertGreater(len(addition['context']['evidence'][1]['quote']), 12000)
+        self.assertTrue(addition['after_text'].startswith('1b.'))
+        self.assertLess(len(addition['after_text']), 12000)
+        self.assertNotIn('\n2.', addition['after_text'])
+
     def test_exactly_one_amendment(self):
         meta = {k:dict(loai_van_ban='Văn bản hợp nhất' if k=='v' else 'Thông tư',
                        so_ky_hieu=k) for k in ('v','01','02','03')}
@@ -130,8 +171,11 @@ class GoldCases(unittest.TestCase):
                         self.assertIn(''.join(number.split()).casefold(), ''.join(body.split()).casefold())
                 self.assertTrue(gold['directives'])
                 by_id = {d['amendment_id']:d for d in gold['directives']}
-                for key, spans in gold.get('editorial_notes', {}).items():
-                    without_notes(by_id[key]['after_text'], spans)
+                for category in ('editorial_notes', 'pending_editorial_notes'):
+                    for key, spans in gold.get(category, {}).items():
+                        without_notes(by_id[key]['after_text'], spans)
+                if records['gold']['review_status']=='REVIEWED':
+                    self.assertFalse(gold.get('pending_editorial_notes'))
                 for key, block in gold.get('instruction_blocks', {}).items():
                     self.assertIn(block, by_id[key]['instruction']['source_refs'])
                 self.assertEqual(len({d['amendment_id'] for d in gold['directives']}), len(gold['directives']))
@@ -139,8 +183,16 @@ class GoldCases(unittest.TestCase):
                     validate_amendment(item, boundary.documents, boundary.clauses)
                     self.assertRegex(item['target_locator'], r'^Điều \w+(?: / khoản \w+)?(?: / điểm [\w.]+)?$')
                     evidence = {e['document_id']:e['quote'] for e in item['evidence']}
-                    self.assertEqual(item['before_text'], evidence['v1'])
-                    self.assertEqual(item['after_text'], evidence['vbhn'])
+                    op = item['operation']
+                    self.assertEqual(item['before_text'], None if op=='ADD' else evidence['v1'])
+                    self.assertEqual(item['after_text'], None if op=='REPEAL' else evidence['vbhn'])
+                    if op=='REPEAL':
+                        self.assertEqual(item['after_basis'], 'ABSENT')
+                    if op in ('ADD','REPEAL'):
+                        context = {e['document_id']:e['quote'] for e in item['context']['evidence']}
+                        for role in ('v1','vbhn'):
+                            self.assertIn(evidence[role], context[role])
+                            self.assertTrue(context[role].startswith(item['target_locator'].split(' / ')[0]))
                     self.assertNotEqual(item['before_text'], item['after_text'])
                     self.assertEqual(item['instruction']['quote'], evidence['s'])
                     if item['after_basis']=='QUOTED':

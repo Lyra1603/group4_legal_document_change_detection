@@ -15,7 +15,7 @@ python data/gold/evaluate_linker.py
 
 Script xuất `runtime/gold-candidates.csv`. Mỗi VBHN phải có đúng hai thành viên có metadata, không có cạnh hợp nhất thiếu metadata và có quan hệ sửa đổi hoặc bổ sung một chiều từ S đến V1. Đây là bộ lọc ứng viên. Cần đối chiếu phần mở đầu của văn bản hợp nhất và kiểm tra từng chỉ thị trước khi duyệt.
 
-Có thể truyền `--texts <thư_mục>` với các tệp UTF-8 tên `<id>.txt` để ước lượng số chỉ thị. Ưu tiên Thông tư và Nghị định có 3–15 chỉ thị ước tính. Thêm `--require-sources --output runtime/gold-ready.csv` để chỉ giữ bộ có cả ba tệp và hai số hiệu trong VBHN. Cách đếm theo dòng có thể tính cả tiêu đề chỉ thị.
+Có thể truyền `--texts <thư_mục>` với các tệp UTF-8 tên `<id>.txt` để ước lượng số chỉ thị. Ưu tiên V1 thuộc ung_vien_dan_su.csv, sau đó S thuộc danh sách này. Trong từng nhóm, ưu tiên Thông tư và Nghị định có 3–15 chỉ thị ước tính. Hai cột v1_in_civil và s_in_civil chỉ báo thành viên danh sách, vẫn cần xác minh phạm vi dân sự của từng bộ. Thêm `--require-sources --output runtime/gold-ready.csv` để chỉ giữ bộ có cả ba tệp và hai số hiệu trong VBHN. Cách đếm theo dòng có thể tính cả tiêu đề chỉ thị.
 
 Các DOCX thí điểm được chuyển từ HTML của dataset th1nhng0/vietnamese-legal-documents, revision `8977887f17be2defae4c5171d55562e1cde7d695` bằng converter của repo. ID nguồn nằm trong từng gold.json. SHA-256 của content.parquet là `69c5b99c7e22bd14075ebc60e8d216e9eb35c4f1ab28bfc4c0bc38a87de45aab`.
 
@@ -23,13 +23,13 @@ Các DOCX thí điểm được chuyển từ HTML của dataset th1nhng0/vietna
 
 - Manifest dùng chính xác tiêu đề của data/manifest.csv. Mỗi pair_id có bốn dòng cho v1, s, vbhn và gold. File JSON được băm theo byte UTF-8, LF. Tên và trạng thái người duyệt phải đồng nhất trong cùng ca.
 - Mỗi phần tử directives tuân theo AmendmentItem. Chỉ thị nhiều đích dùng chung instruction, mỗi đích một target_locator. Chỉ gán nhãn đích thuộc V1 của ca.
-- Từng EvidenceRef dùng source_refs của parser. Các block trong cùng trích dẫn được nối bằng xuống dòng. instruction thuộc S. evidence chứa đủ S, V1 và VBHN. before_text và after_text trích từ V1 và VBHN. Khi thêm hoặc bãi bỏ Khoản, so sánh toàn Điều chứa Khoản đó. Giữ dấu chú thích của VBHN trong bản nháp để kiểm tra.
+- Từng EvidenceRef dùng source_refs của parser. Các block trong cùng trích dẫn được nối bằng xuống dòng. instruction thuộc S. evidence chứa đủ S, V1 và VBHN. before_text và after_text trích từ V1 và VBHN. ADD chỉ chấm after_text của đơn vị mới, before_text là null. REPEAL chỉ chấm before_text của đơn vị bị bỏ, after_text là null và after_basis là ABSENT. Với các Khoản đang xét, giữ toàn Điều ở cả hai phiên bản trong context.evidence để đối chiếu, không đưa toàn Điều vào phần chấm. Bằng chứng VBHN vẫn giữ nguyên chú thích và dòng xác nhận bãi bỏ.
 - QUOTED chỉ được ghi khi toàn bộ after_text xuất hiện nguyên văn trong instruction.quote. Với DERIVED, người duyệt cần đối chiếu việc áp dụng chỉ thị và ký hiệu chú thích của VBHN.
 - Người gán nhãn kiểm tra bản nháp, ghi tên thật vào annotator. Người khác kiểm tra nguồn, phạm vi, các đích còn thiếu và nội dung từng nhãn. Chỉ sau khi kiểm duyệt mới xử lý cờ needs_review và review_reason, cập nhật SHA-256 của gold.json, ghi reviewer và chuyển review_status sang REVIEWED. Thay đổi nhãn sau đó cần duyệt lại.
 
 ## Đánh giá
 
-Mặc định chỉ tính REVIEWED. Khi chưa có ca duyệt, báo cáo chính thức rỗng. Dùng --include-drafts cho kết quả thử. Mỗi khóa gồm mã ca, operation và target_locator. Loại OTHER_DOCUMENT, bỏ phần mô tả vị trí neo sau địa chỉ chuẩn và tính số lần xuất hiện của từng khóa. UNRESOLVED vẫn được tính theo vị trí Linker trả về. Precision hoặc recall không có mẫu số được ghi null. Báo cáo ghi missed, extra, SHA của origin/main cục bộ và HEAD.
+Mặc định chỉ tính REVIEWED ngoài tập technical. Năm ca đầu mang split=technical, được giữ riêng để kiểm thử kể cả khi đã duyệt. Khi chưa có ca duyệt, báo cáo chính thức rỗng. Dùng --include-drafts cho kết quả thử. Mỗi khóa gồm mã ca, operation và target_locator. Loại OTHER_DOCUMENT, bỏ phần mô tả vị trí neo sau địa chỉ chuẩn và tính số lần xuất hiện của từng khóa. UNRESOLVED vẫn được tính theo vị trí Linker trả về. Precision hoặc recall không có mẫu số được ghi null. Báo cáo ghi missed, extra, SHA của origin/main cục bộ và HEAD.
 
 ### Kiểm tra nội dung và phân loại lỗi
 
@@ -39,7 +39,7 @@ python -X utf8 data/gold/evaluate_linker.py --gold-dir data/gold --include-draft
 python -X utf8 data/gold/evaluate_linker.py --gold-dir data/gold --report runtime/gold-baseline.json
 ```
 
-[Báo cáo 5 ca đầu](analysis-5-cases.md) giải thích từng vị trí sai. Điểm theo thao tác và vị trí vẫn được tính như trước. Phần diagnostics ghép riêng theo block chỉ thị S, ưu tiên cặp đúng, sau đó cùng vị trí, cùng thao tác rồi các dự đoán còn lại. Mỗi đầu ra chỉ được dùng một lần. Mặc định dùng block đầu trong instruction. Nếu trích dẫn chứa cả tiêu đề chung, instruction_blocks chỉ ra block chỉ thị con. Các dự đoán dư nằm trong unmatched_predictions.
+[Báo cáo 5 ca đầu](analysis-5-cases.md) giữ nguyên kết quả lịch sử tại 481bd93, trước khi đổi phạm vi ADD/REPEAL. Điểm theo thao tác và vị trí vẫn được tính như trước. Phần diagnostics ghép riêng theo block chỉ thị S, ưu tiên cặp đúng, sau đó cùng vị trí, cùng thao tác rồi các dự đoán còn lại. Mỗi đầu ra chỉ được dùng một lần. Mặc định dùng block đầu trong instruction. Nếu trích dẫn chứa cả tiêu đề chung, instruction_blocks chỉ ra block chỉ thị con. Các dự đoán dư nằm trong unmatched_predictions.
 
 | Mã | Cách đọc |
 | --- | --- |
@@ -49,4 +49,11 @@ python -X utf8 data/gold/evaluate_linker.py --gold-dir data/gold --report runtim
 | MISSING_TARGET | Có nhận diện chỉ thị nhưng không đủ đầu ra cho từng đích |
 | WRONG_BEFORE / WRONG_AFTER | Đúng thao tác và vị trí nhưng thiếu, thừa hoặc khác nội dung |
 
-content_by_operation đếm số cặp được so, khớp trước, khớp sau và khớp cả hai. Một nhãn có thể có nhiều lỗi. Chênh lệch chuỗi là dấu hiệu cần đối chiếu nguồn, không tự động chứng minh khác nghĩa. Giữ nguyên chữ hoa, dấu câu và số pháp lý. Chuẩn hóa khoảng trắng. Chỉ bỏ dấu chú thích đã liệt kê trong editorial_notes của từng amendment_id khi so after_text. offset tính từ 0 theo ký tự Unicode trong after_text gốc, marker phải khớp tại vị trí đó. Không sửa trích dẫn gốc. Mọi thay đổi đoạn trích phải kiểm tra lại các offset và SHA-256.
+content_by_operation đếm số cặp được so. unit_matches tính số đơn vị khớp tất cả các phía cần chấm. Với ADD chỉ tính after, REPEAL chỉ tính before, AMEND cần cả hai. Trường không áp dụng là null. Một nhãn có thể có nhiều lỗi. Chênh lệch chuỗi là dấu hiệu cần đối chiếu nguồn, không tự động chứng minh khác nghĩa. Giữ nguyên chữ hoa, dấu câu và số pháp lý. Chuẩn hóa khoảng trắng. Chỉ bỏ dấu chú thích đã liệt kê trong editorial_notes của từng amendment_id khi so after_text. offset tính từ 0 theo ký tự Unicode trong after_text gốc, marker phải khớp tại vị trí đó. Không sửa trích dẫn gốc. Mọi thay đổi đoạn trích phải kiểm tra lại các offset và SHA-256.
+
+### Chờ Dũng kiểm duyệt độc lập
+
+- Đối chiếu từng chỉ thị với S, V1, VBHN và gold.json. Với case_002, case_003 và case_004, kiểm tra mỗi đích dùng một AmendmentItem riêng.
+- Case_003, kiểm tra khoản 1b Điều 4 (VBHN block 36–40) và khoản 3 của Điều 37, Điều 39 (V1 block 409–412 và 431). Phần chấm khoản 1b dài 1.665 ký tự kể cả dấu [3]. Toàn Điều sau sửa đổi dài 15.799 ký tự, chỉ dùng để tra cứu.
+- Case_005, đối chiếu bản trình bày chính thức của 47/VBHN-BTC với các nhãn 33., 54., 65., 26., 2a7., 58. và a)9. Vị trí nghi là chú thích nằm trong pending_editorial_notes và chưa bị loại khi chấm. Chỉ chuyển các dấu được xác nhận sang editorial_notes, bỏ đánh dấu nếu là chữ số pháp lý. Kiểm tra số 153/2013/TT-BTC của V1, ID 44701, với nguồn ban hành, tiêu đề và căn cứ ở Điều 1 của S. Bản HTML thiếu dòng số hiệu ở đầu, chưa dùng metadata để ép Linker xác nhận.
+- Không đổi trạng thái chỉ vì đã thống nhất hướng làm. Sau khi chốt phạm vi và nhãn, mới mở rộng tập dân sự và chạy đánh giá chính thức trên các ca đã duyệt.

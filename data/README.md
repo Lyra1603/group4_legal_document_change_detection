@@ -31,4 +31,4 @@ Trên main `35ef49380dbb72e272fd0a223d2dc14ea92d0da0`, 5 ca UNREVIEWED có 29 đ
 
 Không đưa data/gold vào nguồn nạp LightRAG. Giữ manifest của bộ gold độc lập với data/manifest.csv.
 
-Xem [phân tích lỗi theo từng ca](gold/analysis-5-cases.md) và [cách đọc kết quả trước/sau](gold/README.md#kiểm-tra-nội-dung-và-phân-loại-lỗi). Trong 4 cặp khớp thao tác và vị trí, 1 khớp nội dung trước, 0 khớp nội dung sau. Cần phân biệt sai lệch nguồn, khác đơn vị đối chiếu và đích chưa xác minh.
+[Báo cáo lỗi lịch sử](gold/analysis-5-cases.md) giữ nguyên số liệu trước khi tách đơn vị ADD/REPEAL. Theo [quy ước hiện tại](gold/README.md#kiểm-tra-nội-dung-và-phân-loại-lỗi), 1/1 đích ADD đã định vị khớp khoản mới. Trong 3 đích AMEND đã định vị, 1 khớp trước, 0 khớp sau. Chưa có đích REPEAL khớp vị trí để so nội dung. Năm ca technical chỉ dùng kiểm thử. Chưa có kết quả nghiệm thu trên tập dân sự đã duyệt.
