@@ -1,0 +1,104 @@
+"""Offline contract and source checks for DATA-B2."""
+import csv
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+import unittest
+from collections import defaultdict
+
+from backend.app.document_processing.parser.legal_structure_parser import parse_docx
+from backend.app.document_processing.document_adapter import adapt_documents
+from backend.app.schemas.report_validation import validate_amendment
+
+ROOT = Path(__file__).resolve().parents[2]
+GOLD = ROOT/'data/gold'
+sys.path.insert(0, str(ROOT/'data/legal-dataset-study'))
+try:
+    from find_gold_candidates import triples, rank
+finally:
+    sys.path.pop(0)
+from data.gold.evaluate_linker import measure
+
+
+class GoldCases(unittest.TestCase):
+    def test_exactly_one_amendment(self):
+        meta = {k:dict(loai_van_ban='Văn bản hợp nhất' if k=='v' else 'Thông tư',
+                       so_ky_hieu=k) for k in ('v','01','02','03')}
+        edges = [dict(source_id='v',target_id=k,relation='CONSOLIDATES') for k in ('01','02','03')]
+        changes = [dict(source_id='02',target_id='01',relation='AMENDS')]
+        self.assertEqual(list(triples(edges[:2]+changes, [], meta)), [('01','02','v')])
+        self.assertEqual(list(triples(edges+changes, [], meta)), [])
+        self.assertEqual(list(triples(edges[:2]+changes, edges[2:], meta)), [])
+        self.assertEqual(list(triples(edges[:2], [], meta)), [])
+        self.assertEqual(rank([('01','02','v')],meta,{'02':3})[0][-1], 1)
+
+    def test_no_duplicate_credit_or_cross_case_match(self):
+        key = ('a','ADD','Điều 1 / khoản 2')
+        result = measure([key,('b',*key[1:])],[key,key])
+        self.assertEqual(result['by_operation']['ADD']['precision'], .5)
+        self.assertEqual(result['by_operation']['ADD']['recall'], .5)
+        self.assertEqual(result['missed'][0][0], 'b')
+
+    def test_manifest_sources_and_labels(self):
+        with (ROOT/'data/manifest.csv').open(encoding='utf-8-sig', newline='') as source:
+            fields = next(csv.reader(source))
+        grouped = defaultdict(dict)
+        with (GOLD/'manifest.csv').open(encoding='utf-8-sig', newline='') as source:
+            reader = csv.DictReader(source)
+            self.assertEqual(reader.fieldnames, fields)
+            for row in reader:
+                case = row['pair_id']
+                self.assertRegex(case, r'^case_\d+$')
+                key = row['document_id']
+                self.assertNotIn(key, grouped[case])
+                grouped[case][key] = row
+                name = 'gold.json' if key=='gold' else key+'.docx'
+                path = GOLD/case/name
+                self.assertEqual(row['local_path'], path.relative_to(ROOT).as_posix())
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), row['sha256'])
+                self.assertIn(row['review_status'], ('UNREVIEWED','REVIEWED'))
+                annotator, reviewer = (row[k].strip().casefold() for k in ('annotator','reviewer'))
+                self.assertTrue(annotator)
+                if reviewer or row['review_status']=='REVIEWED':
+                    self.assertTrue(reviewer)
+                    self.assertNotEqual(annotator, reviewer)
+        self.assertTrue(grouped)
+        self.assertEqual(set(grouped), {p.name for p in GOLD.glob('case_*') if p.is_dir()})
+        seen = set()
+        for case, records in grouped.items():
+            with self.subTest(case=case):
+                self.assertEqual(set(records), {'v1','s','vbhn','gold'})
+                self.assertEqual(len({(r['annotator'],r['reviewer'],r['review_status'])
+                                      for r in records.values()}),1)
+                folder = GOLD/case
+                gold = json.loads((folder/'gold.json').read_text(encoding='utf8'))
+                self.assertEqual(gold['case_id'], case)
+                roles = ('v1','s','vbhn')
+                trio = tuple(gold['sources'][r]['id'] for r in roles)
+                self.assertEqual(len(set(trio)), 3)
+                self.assertNotIn(trio, seen)
+                seen.add(trio)
+                boundary = adapt_documents([parse_docx(folder/f'{r}.docx', document_id=r) for r in roles])
+                body = ''.join(b['text'] for b in boundary.documents['vbhn']['blocks'])
+                for role in roles:
+                    self.assertEqual(gold['sources'][role]['number'], records[role]['document_number'])
+                    self.assertTrue(records[role]['parent_files'].endswith(':'+gold['sources'][role]['id']))
+                    if role != 'vbhn':
+                        number = records[role]['document_number']
+                        self.assertIn(''.join(number.split()).casefold(), ''.join(body.split()).casefold())
+                self.assertTrue(gold['directives'])
+                self.assertEqual(len({d['amendment_id'] for d in gold['directives']}), len(gold['directives']))
+                for item in gold['directives']:
+                    validate_amendment(item, boundary.documents, boundary.clauses)
+                    self.assertRegex(item['target_locator'], r'^Điều \w+(?: / khoản \w+)?(?: / điểm [\w.]+)?$')
+                    evidence = {e['document_id']:e['quote'] for e in item['evidence']}
+                    self.assertEqual(item['before_text'], evidence['v1'])
+                    self.assertEqual(item['after_text'], evidence['vbhn'])
+                    self.assertNotEqual(item['before_text'], item['after_text'])
+                    self.assertEqual(item['instruction']['quote'], evidence['s'])
+                    if item['after_basis']=='QUOTED':
+                        self.assertIn(item['after_text'], evidence['s'])
+                    if records['gold']['review_status']=='REVIEWED':
+                        self.assertFalse(item['needs_review'])

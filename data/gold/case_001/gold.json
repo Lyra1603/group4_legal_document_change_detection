@@ -1,0 +1,134 @@
+{
+  "case_id": "case_001",
+  "revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+  "sources": {
+    "s": {
+      "id": "184084",
+      "number": "130/2025/TT-BQP"
+    },
+    "v1": {
+      "id": "172310",
+      "number": "67/2024/TT-BQP"
+    },
+    "vbhn": {
+      "id": "9c410790-6000-11f1-a8b4-133a28999cc9",
+      "number": "44/VBHN-BQP"
+    }
+  },
+  "directives": [
+    {
+      "amendment_id": "case_001:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:8",
+          "block:9",
+          "block:10"
+        ],
+        "quote": "Điều 1. Sửa đổi, bổ sung điểm a khoản 3 Điều 5 như sau:\n“a) Trong thời hạn 07 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ, Cục trưởng Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật quyết định phê duyệt hoặc công nhận hồ sơ thiết kế sản xuất, lắp ráp theo quy định tại Mẫu số 03 Phụ lục kèm theo Thông tư số 67/2024/TT-BQP ngày 14 tháng 10 năm 2024 của Bộ trưởng Bộ Quốc phòng quy định trình tự, thủ tục chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe cơ giới nhập khẩu, sản xuất, lắp ráp thuộc phạm vi quản lý của Bộ Quốc phòng. Trường hợp nội dung thẩm định phức tạp thì thời gian tối đa không vượt quá 14 ngày;\nTrường hợp hồ sơ chưa hợp lệ, trong thời hạn 03 ngày làm việc, Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật thông báo bằng văn bản đến Cơ sở sản xuất, lắp ráp hoặc đơn vị đặt hàng để bổ sung hồ sơ;”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 5 / khoản 3 / điểm a",
+      "target_unit_ids": [
+        "v1:n24"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "a) Trong thời hạn 15 ngày kể từ ngày nhận đủ hồ sơ hợp lệ, Cục trưởng Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật Quyết định phê duyệt hoặc công nhận hồ sơ thiết kế sản xuất, lắp ráp theo quy định tại Mẫu số 03 Phụ lục kèm theo Thông tư này. Trường hợp nội dung thẩm định phức tạp thì thời gian tối đa không vượt quá 30 ngày;\nTrường hợp hồ sơ chưa hợp lệ, trong thời hạn 03 ngày làm việc, Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật thông báo bằng văn bản đến Cơ sở sản xuất, lắp ráp hoặc đơn vị đặt hàng để bổ sung;",
+      "after_text": "a) Trong thời hạn 07 ngày kể từ ngày nhận đủ hồ sơ hợp lệ, Cục trưởng Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật Quyết định phê duyệt hoặc công nhận hồ sơ thiết kế sản xuất, lắp ráp theo quy định tại Mẫu số 03 Phụ lục kèm theo Thông tư này. Trường hợp nội dung thẩm định phức tạp thì thời gian tối đa không vượt quá 14 ngày;\nTrường hợp hồ sơ chưa hợp lệ, trong thời hạn 03 ngày làm việc, Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật thông báo bằng văn bản đến Cơ sở sản xuất, lắp ráp hoặc đơn vị đặt hàng để bổ sung;",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:8",
+            "block:9",
+            "block:10"
+          ],
+          "quote": "Điều 1. Sửa đổi, bổ sung điểm a khoản 3 Điều 5 như sau:\n“a) Trong thời hạn 07 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ, Cục trưởng Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật quyết định phê duyệt hoặc công nhận hồ sơ thiết kế sản xuất, lắp ráp theo quy định tại Mẫu số 03 Phụ lục kèm theo Thông tư số 67/2024/TT-BQP ngày 14 tháng 10 năm 2024 của Bộ trưởng Bộ Quốc phòng quy định trình tự, thủ tục chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe cơ giới nhập khẩu, sản xuất, lắp ráp thuộc phạm vi quản lý của Bộ Quốc phòng. Trường hợp nội dung thẩm định phức tạp thì thời gian tối đa không vượt quá 14 ngày;\nTrường hợp hồ sơ chưa hợp lệ, trong thời hạn 03 ngày làm việc, Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật thông báo bằng văn bản đến Cơ sở sản xuất, lắp ráp hoặc đơn vị đặt hàng để bổ sung hồ sơ;”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:52",
+            "block:53"
+          ],
+          "quote": "a) Trong thời hạn 15 ngày kể từ ngày nhận đủ hồ sơ hợp lệ, Cục trưởng Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật Quyết định phê duyệt hoặc công nhận hồ sơ thiết kế sản xuất, lắp ráp theo quy định tại Mẫu số 03 Phụ lục kèm theo Thông tư này. Trường hợp nội dung thẩm định phức tạp thì thời gian tối đa không vượt quá 30 ngày;\nTrường hợp hồ sơ chưa hợp lệ, trong thời hạn 03 ngày làm việc, Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật thông báo bằng văn bản đến Cơ sở sản xuất, lắp ráp hoặc đơn vị đặt hàng để bổ sung;"
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:52",
+            "block:53"
+          ],
+          "quote": "a) Trong thời hạn 07 ngày kể từ ngày nhận đủ hồ sơ hợp lệ, Cục trưởng Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật Quyết định phê duyệt hoặc công nhận hồ sơ thiết kế sản xuất, lắp ráp theo quy định tại Mẫu số 03 Phụ lục kèm theo Thông tư này. Trường hợp nội dung thẩm định phức tạp thì thời gian tối đa không vượt quá 14 ngày;\nTrường hợp hồ sơ chưa hợp lệ, trong thời hạn 03 ngày làm việc, Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật thông báo bằng văn bản đến Cơ sở sản xuất, lắp ráp hoặc đơn vị đặt hàng để bổ sung;"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": true,
+      "review_reason": "Bản nháp cần người thứ hai đối chiếu V1, S và VBHN."
+    },
+    {
+      "amendment_id": "case_001:2",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:11",
+          "block:12",
+          "block:13"
+        ],
+        "quote": "Điều 2. Sửa đổi, bổ sung điểm a khoản 3 Điều 6 như sau:\n“a) Trong thời hạn 21 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ, Cục trưởng Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật kiểm tra, cấp Giấy Chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe cơ giới nhập khẩu hoặc sản xuất, lắp ráp trong nước;\nTrường hợp hồ sơ chưa hợp lệ, trong thời hạn 03 ngày làm việc, Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật thông báo bằng văn bản đến đơn vị được Bộ Quốc phòng giao nhiệm vụ trực tiếp mua sắm hoặc cơ sở sản xuất, lắp ráp hoặc đơn đặt hàng để bổ sung hồ sơ;”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 6 / khoản 3 / điểm a",
+      "target_unit_ids": [
+        "v1:n34"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "a) Trong thời hạn 45 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ, Cục trưởng Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật kiểm tra, cấp Giấy Chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe cơ giới nhập khẩu hoặc sản xuất, lắp ráp trong nước;\nTrường hợp hồ sơ chưa hợp lệ, trong thời hạn 03 ngày làm việc, Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật thông báo bằng văn bản đến đơn vị được Bộ Quốc phòng giao nhiệm vụ trực tiếp mua sắm hoặc cơ sở sản xuất, lắp ráp hoặc đơn đặt hàng để bổ sung;",
+      "after_text": "a) Trong thời hạn 21 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ, Cục trưởng Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật kiểm tra, cấp Giấy Chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe cơ giới nhập khẩu hoặc sản xuất, lắp ráp trong nước;\nTrường hợp hồ sơ chưa hợp lệ, trong thời hạn 03 ngày làm việc, Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật thông báo bằng văn bản đến đơn vị được Bộ Quốc phòng giao nhiệm vụ trực tiếp mua sắm hoặc cơ sở sản xuất, lắp ráp hoặc đơn đặt hàng để bổ sung;",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:11",
+            "block:12",
+            "block:13"
+          ],
+          "quote": "Điều 2. Sửa đổi, bổ sung điểm a khoản 3 Điều 6 như sau:\n“a) Trong thời hạn 21 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ, Cục trưởng Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật kiểm tra, cấp Giấy Chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe cơ giới nhập khẩu hoặc sản xuất, lắp ráp trong nước;\nTrường hợp hồ sơ chưa hợp lệ, trong thời hạn 03 ngày làm việc, Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật thông báo bằng văn bản đến đơn vị được Bộ Quốc phòng giao nhiệm vụ trực tiếp mua sắm hoặc cơ sở sản xuất, lắp ráp hoặc đơn đặt hàng để bổ sung hồ sơ;”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:80",
+            "block:81"
+          ],
+          "quote": "a) Trong thời hạn 45 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ, Cục trưởng Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật kiểm tra, cấp Giấy Chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe cơ giới nhập khẩu hoặc sản xuất, lắp ráp trong nước;\nTrường hợp hồ sơ chưa hợp lệ, trong thời hạn 03 ngày làm việc, Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật thông báo bằng văn bản đến đơn vị được Bộ Quốc phòng giao nhiệm vụ trực tiếp mua sắm hoặc cơ sở sản xuất, lắp ráp hoặc đơn đặt hàng để bổ sung;"
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:80",
+            "block:81"
+          ],
+          "quote": "a) Trong thời hạn 21 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ, Cục trưởng Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật kiểm tra, cấp Giấy Chứng nhận chất lượng an toàn kỹ thuật và bảo vệ môi trường xe cơ giới nhập khẩu hoặc sản xuất, lắp ráp trong nước;\nTrường hợp hồ sơ chưa hợp lệ, trong thời hạn 03 ngày làm việc, Cục Xe máy - Vận tải/Tổng cục Hậu cần - Kỹ thuật thông báo bằng văn bản đến đơn vị được Bộ Quốc phòng giao nhiệm vụ trực tiếp mua sắm hoặc cơ sở sản xuất, lắp ráp hoặc đơn đặt hàng để bổ sung;"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": true,
+      "review_reason": "Bản nháp cần người thứ hai đối chiếu V1, S và VBHN."
+    }
+  ]
+}
