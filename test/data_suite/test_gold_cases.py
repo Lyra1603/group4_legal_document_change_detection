@@ -185,7 +185,8 @@ class GoldCases(unittest.TestCase):
                 self.assertEqual(len(set(trio)), 3)
                 self.assertNotIn(trio, seen)
                 seen.add(trio)
-                boundary = adapt_documents([parse_docx(folder/f'{r}.docx', document_id=r) for r in roles])
+                parsed = [parse_docx(folder/f'{r}.docx', document_id=r) for r in roles]
+                boundary = adapt_documents(parsed)
                 body = ''.join(b['text'] for b in boundary.documents['vbhn']['blocks'])
                 for role in roles:
                     self.assertEqual(gold['sources'][role]['number'], records[role]['document_number'])
@@ -216,7 +217,21 @@ class GoldCases(unittest.TestCase):
                         context = {e['document_id']:e['quote'] for e in item['context']['evidence']}
                         for role in ('v1','vbhn'):
                             self.assertIn(evidence[role], context[role])
-                            self.assertTrue(context[role].startswith(item['target_locator'].split(' / ')[0]))
+                            article = item['target_locator'].split(' / ')[0]
+                            if role == 'v1' and op == 'ADD' and article == item['target_locator']:
+                                # A wholly new article is absent in V1. The originals
+                                # on each side, not a nonexistent title, prove the gap.
+                                order = lambda label: (int(re.match(r'\d+', label).group()),
+                                                       re.sub(r'^\d+', '', label).casefold())
+                                added = article.split()[1]
+                                v1_labels = {node['label'] for node in parsed[0]['articles']}
+                                self.assertNotIn(added, v1_labels)
+                                heads = re.findall(r'(?im)^\s*Điều\s+(\d+\w*)\.', context[role])
+                                self.assertTrue(all(label in v1_labels for label in heads))
+                                self.assertTrue(any(order(label) < order(added) for label in heads))
+                                self.assertTrue(any(order(label) > order(added) for label in heads))
+                            else:
+                                self.assertRegex(context[role], r'^' + re.escape(article) + r'(?:\.|\s|$)')
                     self.assertNotEqual(item['before_text'], item['after_text'])
                     self.assertEqual(item['instruction']['quote'], evidence['s'])
                     if item['after_basis']=='QUOTED':

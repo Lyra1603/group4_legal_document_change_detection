@@ -88,3 +88,5 @@ p là thứ tự thẻ p trong HTML từ 1, không phải block của DOCX. Xem 
 ID trong runtime/b2-source/<id>.json sau khi chạy. Có thể có câu dẫn,
 chỉ dẫn nhắm tới văn bản khác hoặc thiếu chỉ dẫn. Không tính danh sách này
 vào nhãn, không suy diễn nội dung sau sửa khi VBHN thiếu.
+
+[Lô dân sự đầu tiên và ghi chú rà soát độc lập](batch-01-review.md).
