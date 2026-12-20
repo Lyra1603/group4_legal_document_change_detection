@@ -291,6 +291,11 @@ def main():
       expect(page.locator('#target-lookup')).to_be_hidden()
       expect(page.locator('[data-analysis-step="diff"]')).to_be_disabled()
       assert page.evaluate("sessionStorage.getItem('pocs.analysis.resume.v1')") is None
+      page.get_by_text('Mở phiên đã lưu trên máy chủ', exact=True).click()
+      saved=page.locator('[data-saved-analysis-id="' + report['analysis_id'] + '"]')
+      saved.get_by_role('button',name='Mở phiên',exact=True).click()
+      expect(page.locator('#form-message')).to_contain_text('Đã khôi phục kết quả phiên trước',timeout=120000)
+      assert page.evaluate("JSON.parse(sessionStorage.getItem('pocs.analysis.resume.v1')).analysisId") == report['analysis_id']
       outcomes.append(dict(retrieval_enabled=enabled,text_diff=True,reload_resume=True,browser_errors=errors))
      except Exception:
       page.screenshot(path=OUT/'failure.png',full_page=True)

@@ -753,3 +753,9 @@ Phân công chức năng theo LK-01 trong decision.md: Dũng tích hợp/API; Th
 ## 9. Phạm vi mở rộng
 
 Nhận xét có hai hướng: lưu phản hồi sau lượt phân tích để cải thiện dự án, và dùng nhận xét trong lượt để người dùng xem xét lại kết luận. Khi triển khai, giao diện phân biệt kết luận ban đầu, kết luận cập nhật và căn cứ thay đổi. API, định danh, cách lưu và cơ chế kết hợp nhận xét sẽ được chốt khi triển khai. Nhận xét là dữ liệu phản hồi cần review trước khi dùng cho đánh giá hoặc huấn luyện.
+
+### Lưu phiên cấp S và kiểm tra báo cáo tổng hợp
+
+- Phiên có định danh ổn định, lưu trạng thái và lịch sử cập nhật trên SQLite, có khả năng đọc lại qua API sau restart. Bản lưu chứa mã băm, đoạn nguồn và kết quả, không lưu khóa provider.
+- Trước khi phát hành bản lưu, kiểm tra hợp đồng cặp, định danh và liên kết giữa các đích, phiên bản nguồn, ánh xạ chỉ dẫn, thống kê, nhận định và nguyên nhân chưa xử lý. Khi lỗi, giữ bản đã lưu hợp lệ trước đó.
+- Có thể tiếp tục phần thiếu khi người dùng nộp lại S và V1 phù hợp với hash và danh mục. Xác minh lại bằng chứng khi nguồn hoặc phiên bản thay đổi; kết quả cũ dùng để rà soát ở phạm vi snapshot đã ghi.
