@@ -1,0 +1,1217 @@
+{
+  "cases": [
+    {
+      "case": 1,
+      "source": "dataset:97615:block:57:680:865",
+      "target": "dataset:111996:block:32:0:323",
+      "expected": [],
+      "reason": "Ví dụ về vô hiệu thỏa thuận tài sản vợ chồng không sử dụng định nghĩa đăng ký thế chấp tài sản hình thành trong tương lai. Cần loại tình tiết ví dụ khỏi quy tắc độc lập."
+    },
+    {
+      "case": 2,
+      "source": "dataset:26649:block:59:3:269",
+      "target": "dataset:118308:block:111:0:177",
+      "expected": [],
+      "reason": "Chậm nộp phí bảo lãnh không được xác định bằng thời hạn ba năm để hoàn thiện hồ sơ xin bảo lãnh Chính phủ."
+    },
+    {
+      "case": 3,
+      "source": "dataset:26011:block:299:0:351",
+      "target": "dataset:118308:block:132:0:337",
+      "expected": [],
+      "reason": "“Động sản” nằm trong “hoạt động sản xuất” ở cả hai phía. Điều kiện tài chính khi phát hành trái phiếu khác điều kiện về cổ đông của doanh nghiệp xin bảo lãnh."
+    },
+    {
+      "case": 4,
+      "source": "dataset:37502:block:63:0:401",
+      "target": "dataset:118308:block:132:0:337",
+      "expected": [],
+      "reason": "Cùng lỗi cắt cụm “hoạt động sản xuất”. Điều hành lao động và tỷ lệ sở hữu của cổ đông không cùng đối tượng."
+    },
+    {
+      "case": 5,
+      "source": "dataset:118308:block:309:0:324",
+      "target": "dataset:26649:block:88:0:311",
+      "expected": [],
+      "reason": "Phí bảo lãnh Chính phủ theo biểu phí và lãi nhận nợ bắt buộc khi Quỹ trả thay là hai đại lượng khác nhau."
+    },
+    {
+      "case": 6,
+      "source": "dataset:118308:block:340:0:190",
+      "target": "dataset:27351:block:60:0:323",
+      "expected": [],
+      "reason": "Chấm dứt thế chấp không lấy mốc đăng ký bổ sung tàu bay, tàu biển làm điều kiện trong hai đoạn này."
+    },
+    {
+      "case": 7,
+      "source": "dataset:118308:block:534:187:318",
+      "target": "dataset:37502:block:92:0:464",
+      "expected": [],
+      "reason": "Tỷ lệ vốn chủ sở hữu khi quyết toán dự án khác mức vốn pháp định kinh doanh cho thuê lại lao động."
+    },
+    {
+      "case": 8,
+      "source": "dataset:26011:block:106:0:278",
+      "target": "dataset:118308:block:67:0:317",
+      "expected": [],
+      "reason": "Thuế trên thu nhập từ lãi trái phiếu khác điều kiện tài chính tại thời điểm thẩm định bảo lãnh. “Phát sinh” bổ nghĩa cho thu nhập."
+    },
+    {
+      "case": 9,
+      "source": "dataset:26011:block:299:0:351",
+      "target": "dataset:136487:block:18:223:336",
+      "expected": [],
+      "reason": "“Hoạt động sản xuất” bị tách thành “động sản”. Tiêu chí tài chính để phát hành trái phiếu không dùng danh mục tài sản của vụ việc địa phương."
+    },
+    {
+      "case": 10,
+      "source": "dataset:37502:block:63:0:401",
+      "target": "dataset:136487:block:18:223:336",
+      "expected": [],
+      "reason": "Nhận sai “động sản” trong “hoạt động sản xuất”. Điều chuyển lao động không phụ thuộc danh mục tài sản địa phương."
+    },
+    {
+      "case": 11,
+      "source": "dataset:26011:block:299:0:351",
+      "target": "dataset:140422:block:21:165:285",
+      "expected": [],
+      "reason": "Lặp lỗi tách “động sản” trong hoạt động sản xuất. Danh mục tài sản của vụ việc không điều chỉnh báo cáo tài chính khi phát hành trái phiếu."
+    },
+    {
+      "case": 12,
+      "source": "dataset:37502:block:63:0:401",
+      "target": "dataset:140422:block:21:165:285",
+      "expected": [],
+      "reason": "Lặp lỗi tách “động sản” trong hoạt động sản xuất. Quy định điều hành lao động không dùng danh mục tài sản của vụ việc."
+    },
+    {
+      "case": 13,
+      "source": "dataset:30386:block:205:217:365",
+      "target": "dataset:141415:block:18:0:359",
+      "expected": [],
+      "reason": "Hết hạn niêm yết khác hạn xử lý chứng thực. A còn nói rõ bản sao không cần chứng thực."
+    },
+    {
+      "case": 14,
+      "source": "dataset:153773:block:22:0:356",
+      "target": "dataset:141415:block:59:0:343",
+      "expected": [],
+      "reason": "“Nếu có” là phần phụ trong định nghĩa chuyển nhượng dự án. B xét chứng thực giấy ủy quyền và loại trường hợp liên quan đến chuyển quyền sử dụng bất động sản."
+    },
+    {
+      "case": 15,
+      "source": "dataset:37334:block:40:0:210",
+      "target": "dataset:141415:block:59:0:343",
+      "expected": [],
+      "reason": "A yêu cầu chứng thực văn bản lựa chọn gửi qua bưu điện. B chỉ xét giấy ủy quyền có điều kiện riêng."
+    },
+    {
+      "case": 16,
+      "source": "dataset:146727:block:209:151:239",
+      "target": "dataset:153773:block:89:0:155",
+      "expected": [],
+      "reason": "Chấm dứt hoạt động văn phòng công chứng không phát sinh từ mốc báo cáo chuyển nhượng dự án bất động sản."
+    },
+    {
+      "case": 17,
+      "source": "dataset:26011:block:28:0:234",
+      "target": "dataset:153773:block:89:0:155",
+      "expected": [],
+      "reason": "“Đại lý chuyển nhượng” trong quản lý trái phiếu không phải chuyển nhượng dự án. “Phát sinh” chỉ vấn đề giấy chứng nhận."
+    },
+    {
+      "case": 18,
+      "source": "dataset:153921:block:59:0:456",
+      "target": "dataset:27351:block:60:0:323",
+      "expected": [],
+      "reason": "A xét tranh chấp hợp đồng ủy quyền tại thời điểm thụ lý. B xác định mốc đăng ký bổ sung tài sản. Cụm “không phát sinh” có phủ định."
+    },
+    {
+      "case": 19,
+      "source": "dataset:169188:block:411:0:594",
+      "target": "dataset:155459:block:39:0:125",
+      "expected": [],
+      "reason": "Hạn mức diện tích đất nông nghiệp không thể lấy từ phí cung cấp thông tin tính bằng đồng/trường hợp."
+    },
+    {
+      "case": 20,
+      "source": "dataset:161116:block:33:0:299",
+      "target": "dataset:26011:block:71:0:145",
+      "expected": [],
+      "reason": "“Trả chậm” là hình thức nhập khẩu. Trách nhiệm tuân thủ ngoại hối khác hậu quả vi phạm nghĩa vụ trả nợ trái phiếu."
+    },
+    {
+      "case": 21,
+      "source": "dataset:37502:block:63:0:401",
+      "target": "dataset:18128:block:1455:0:224",
+      "expected": [],
+      "reason": "Nhận sai “động sản” trong “hoạt động sản xuất”. A không dùng khái niệm ký cược mà B định nghĩa."
+    },
+    {
+      "case": 22,
+      "source": "dataset:36686:block:201:0:311",
+      "target": "dataset:182862:block:47:0:256",
+      "expected": [],
+      "reason": "Tranh chấp dân sự phát sinh từ hợp đồng thuê khác mốc định giá thu nhập bị mất. A dừng ở câu dẫn vào danh sách."
+    },
+    {
+      "case": 23,
+      "source": "dataset:18542:block:1491:3:129",
+      "target": "dataset:26011:block:176:0:99",
+      "expected": [],
+      "reason": "Nộp hồ sơ sau khi trả nợ có bảo đảm bằng quyền sử dụng đất khác nộp hồ sơ xin bảo lãnh Chính phủ khi phát hành trái phiếu."
+    },
+    {
+      "case": 24,
+      "source": "dataset:19419:block:1046:0:190",
+      "target": "dataset:26011:block:176:0:99",
+      "expected": [],
+      "reason": "Xóa đăng ký bảo lãnh bằng quyền sử dụng đất khác thẩm định để cấp bảo lãnh Chính phủ."
+    },
+    {
+      "case": 25,
+      "source": "dataset:26107:block:89:0:186",
+      "target": "dataset:26011:block:176:0:99",
+      "expected": [
+        "SD-08"
+      ],
+      "reason": "Chỉ xét trái phiếu thuộc cả hai phạm vi. B là nộp hồ sơ đề nghị thẩm định. A là phát hành thư sau khi hoàn thiện hồ sơ và có quyết định. Điều 10 khoản 1, 3 điểm c và 4 cho thấy có bước trung gian. Giữ A → B để rà chuỗi thủ tục, chưa xác nhận phụ thuộc trực tiếp giữa đúng hai đoạn."
+    },
+    {
+      "case": 26,
+      "source": "dataset:28054:block:127:208:374",
+      "target": "dataset:32984:block:40:0:272",
+      "expected": [],
+      "reason": "Công chứng tiếp hợp đồng ủy quyền khác đăng ký tập sự nghề công chứng."
+    },
+    {
+      "case": 27,
+      "source": "dataset:28054:block:19:0:309",
+      "target": "dataset:48364:block:21:0:109",
+      "expected": [],
+      "reason": "Chế tài không tham gia bồi dưỡng nghiệp vụ không sử dụng giá hiệu đính bản dịch. “Theo quy định” không ấn định mức tiền."
+    },
+    {
+      "case": 28,
+      "source": "dataset:31537140-58ab-11f1-b443-b36c00ed7382:block:441:707:874",
+      "target": "dataset:97615:block:57:680:865",
+      "expected": [],
+      "reason": "Hậu quả chậm thông báo của người nhận thế chấp trong thi hành án không dựa trên ví dụ vô hiệu thỏa thuận vợ chồng."
+    },
+    {
+      "case": 29,
+      "source": "dataset:31905:block:419:0:391",
+      "target": "dataset:32984:block:93:0:207",
+      "expected": [],
+      "reason": "“Nhận hàng” bị ghép từ “xác nhận hàng hóa” và “xác nhận hàng tuần”. Trách nhiệm kết luận vi phạm khác nhật ký tập sự."
+    },
+    {
+      "case": 30,
+      "source": "dataset:61939:block:25:0:192",
+      "target": "dataset:48364:block:21:0:109",
+      "expected": [],
+      "reason": "Bình Dương quy định trần thù lao dịch thuật. Bạc Liêu quy định giá hiệu đính bản dịch tự dịch. Khác địa bàn và loại dịch vụ."
+    },
+    {
+      "case": 31,
+      "source": "dataset:72266:block:194:0:160",
+      "target": "dataset:97615:block:57:680:865",
+      "expected": [],
+      "reason": "Giống ca 28 về chậm thông báo trong thi hành án. Việc câu chữ lặp ở hai văn bản không chứng minh phụ thuộc ví dụ tài sản vợ chồng."
+    },
+    {
+      "case": 32,
+      "source": "dataset:97615:block:57:680:865",
+      "target": "dataset:37333:block:48:0:470",
+      "expected": [],
+      "reason": "A nêu tình tiết thế chấp trong ví dụ. B định nghĩa đăng ký thế chấp nhà ở hình thành trong tương lai. Không thấy A dùng khái niệm hẹp này."
+    },
+    {
+      "case": 33,
+      "source": "dataset:27844:block:162:0:241",
+      "target": "dataset:18128:block:2592:0:384",
+      "expected": [
+        "SD-02"
+      ],
+      "reason": "A đặt nghĩa vụ lên người thừa kế. B có thể làm thay đổi tập người thừa kế khi những người có quyền thừa kế của nhau chết cùng thời điểm. Chỉ giữ SD-02 theo A → B để rà tình huống đó. Ngoại lệ thừa kế thế vị trong B không trực tiếp miễn nghĩa vụ của A, loại SD-11."
+    },
+    {
+      "case": 34,
+      "source": "dataset:37333:block:117:0:343",
+      "target": "dataset:66995:block:47:161:470",
+      "expected": [],
+      "reason": "Rút nhà ở khỏi tài sản bảo đảm trước khi bán khác phân bổ tiền sau xử lý tài sản. “Bao gồm” nói về dư nợ."
+    },
+    {
+      "case": 35,
+      "source": "dataset:37333:block:83:0:313",
+      "target": "dataset:11933:block:21:266:708",
+      "expected": [],
+      "reason": "Trả hết nợ để nhận giấy tờ khác điều chỉnh kỳ hạn vay của doanh nghiệp. Chưa có căn cứ đồng nhất khoản vay, chủ thể và tài sản."
+    },
+    {
+      "case": 36,
+      "source": "dataset:27351:block:49:0:111",
+      "target": "dataset:97615:block:57:680:865",
+      "expected": [],
+      "reason": "Quyền yêu cầu thông tin thế chấp tàu bay, tàu biển không có nghĩa vụ cung cấp đối ứng trong ví dụ Tòa án xử lý tài sản vợ chồng."
+    },
+    {
+      "case": 37,
+      "source": "dataset:64835:block:134:0:275",
+      "target": "dataset:61057:block:51:0:176",
+      "expected": [],
+      "reason": "A ở Yên Bái, B ở Bình Phước. Mốc dưới 10 năm là thời hạn khai thác để tính tỷ lệ ký quỹ, không phải hạn nộp tiền."
+    },
+    {
+      "case": 38,
+      "source": "dataset:97576:block:15:0:517",
+      "target": "dataset:48364:block:21:0:109",
+      "expected": [],
+      "reason": "Quảng Nam dẫn mức chi theo quyết định riêng. Bạc Liêu quy định giá hiệu đính khác địa bàn và nghiệp vụ."
+    },
+    {
+      "case": 39,
+      "source": "dataset:28054:block:127:208:374",
+      "target": "dataset:37333:block:30:0:131",
+      "expected": [],
+      "reason": "Công chứng tiếp hợp đồng ủy quyền và thủ tục thế chấp nhà ở hình thành trong tương lai khác loại hợp đồng. B chỉ là đoạn mô tả phạm vi."
+    },
+    {
+      "case": 40,
+      "source": "dataset:169363:block:1081:0:228",
+      "target": "dataset:47412:block:64:0:318",
+      "expected": [],
+      "reason": "Cả hai đoạn đều chứa “hoạt động sản xuất”. Chấm dứt phương án sử dụng đất quốc phòng và chia tài sản vợ chồng không có chung sự kiện."
+    },
+    {
+      "case": 41,
+      "source": "dataset:14934:block:115:0:264",
+      "target": "dataset:151626:block:34:3:339",
+      "expected": [],
+      "reason": "Lãi giao họ chậm không dùng cách tính thu lợi bất chính khi xét xử cho vay lãi nặng. Mốc ngày trong CSV chưa đủ để kết luận hai quy định đồng thời áp dụng."
+    },
+    {
+      "case": 42,
+      "source": "dataset:26011:block:71:0:145",
+      "target": "dataset:118308:block:170:0:285",
+      "expected": [],
+      "reason": "Ngoại lệ không thẩm định lại phương án tài chính không miễn nghĩa vụ bố trí nguồn vốn trả nợ trái phiếu."
+    },
+    {
+      "case": 43,
+      "source": "dataset:97615:block:57:680:865",
+      "target": "dataset:37333:block:237:0:187",
+      "expected": [],
+      "reason": "“Trên địa bàn” giới hạn thông tin tiến độ dự án nhà ở. Không xác định phạm vi vô hiệu thỏa thuận tài sản vợ chồng trong ví dụ."
+    },
+    {
+      "case": 44,
+      "source": "dataset:95942:block:1357:0:161",
+      "target": "dataset:159372:block:60:0:165",
+      "expected": [
+        "SD-09"
+      ],
+      "reason": "Chỉ nhánh đăng ký bảo đảm bằng quyền sử dụng đất"
+    },
+    {
+      "case": 45,
+      "source": "dataset:95942:block:1362:3:119",
+      "target": "dataset:159372:block:60:0:165",
+      "expected": [
+        "SD-09"
+      ],
+      "reason": "Chỉ nhánh đăng ký bảo đảm bằng quyền sử dụng đất"
+    },
+    {
+      "case": 46,
+      "source": "dataset:95942:block:1456:0:90",
+      "target": "dataset:159372:block:60:0:165",
+      "expected": [
+        "SD-09"
+      ],
+      "reason": "Chỉ nhánh đăng ký bảo đảm bằng quyền sử dụng đất"
+    },
+    {
+      "case": 47,
+      "source": "dataset:147004:block:121:3:348",
+      "target": "dataset:159372:block:60:0:165",
+      "expected": [
+        "SD-09"
+      ],
+      "reason": "Chỉ nhánh đăng ký bảo đảm bằng quyền sử dụng đất"
+    },
+    {
+      "case": 48,
+      "source": "dataset:151626:block:17:0:176",
+      "target": "dataset:95942:block:2065:0:174",
+      "expected": [
+        "SD-07"
+      ],
+      "reason": "Sử dụng mức lãi suất cao nhất của BLDS"
+    },
+    {
+      "case": 49,
+      "source": "dataset:151626:block:34:3:339",
+      "target": "dataset:95942:block:2065:0:174",
+      "expected": [
+        "SD-07"
+      ],
+      "reason": "Sử dụng mức lãi suất cao nhất của BLDS"
+    }
+  ],
+  "sources": {
+    "dataset:26011:block:28:0:234": {
+      "document_id": "dataset:26011",
+      "source_ref": "block:28",
+      "start": 0,
+      "end": 234,
+      "article": "2",
+      "clause": "7",
+      "point": "d",
+      "quote": "d) Đại lý chuyển nhượng: là tổ chức được lựa chọn để duy trì các báo cáo về người sở hữu trái phiếu, hủy và phát hành giấy chứng nhận, và xử lý các vấn đề phát sinh liên quan đến việc giấy chứng nhận bị mất, bị hư hỏng hoặc bị mất cắp",
+      "version": "bbcc5b52326fff76e6c01ef6a0640c62ac2c80f0f2d8fd44f638c9b2beb2109a",
+      "issuer": "Chính phủ"
+    },
+    "dataset:26011:block:71:0:145": {
+      "document_id": "dataset:26011",
+      "source_ref": "block:71",
+      "start": 0,
+      "end": 145,
+      "article": "5",
+      "clause": "3",
+      "point": null,
+      "quote": "3. Chủ thể phát hành trái phiếu phải đảm bảo quản lý, sử dụng vốn trái phiếu đúng mục đích, hiệu quả và bố trí nguồn vốn trả nợ đầy đủ, đúng hạn.",
+      "version": "bbcc5b52326fff76e6c01ef6a0640c62ac2c80f0f2d8fd44f638c9b2beb2109a",
+      "issuer": "Chính phủ"
+    },
+    "dataset:26011:block:106:0:278": {
+      "document_id": "dataset:26011",
+      "source_ref": "block:106",
+      "start": 0,
+      "end": 278,
+      "article": "8",
+      "clause": "2",
+      "point": null,
+      "quote": "Chủ sở hữu trái phiếu thực hiện nghĩa vụ nộp thuế thu nhập doanh nghiệp hoặc thuế thu nhập cá nhân đối với các khoản thu nhập phát sinh từ lãi trái phiếu Chính phủ, trái phiếu được Chính phủ bảo lãnh, trái phiếu chính quyền địa phương theo quy định của pháp luật thuế hiện hành.",
+      "version": "bbcc5b52326fff76e6c01ef6a0640c62ac2c80f0f2d8fd44f638c9b2beb2109a",
+      "issuer": "Chính phủ"
+    },
+    "dataset:26011:block:176:0:99": {
+      "document_id": "dataset:26011",
+      "source_ref": "block:176",
+      "start": 0,
+      "end": 99,
+      "article": "18",
+      "clause": "1",
+      "point": null,
+      "quote": "1. Chủ thể phát hành trái phiếu gửi Bộ Tài chính hồ sơ đề nghị cấp bảo lãnh Chính phủ để thẩm định.",
+      "version": "bbcc5b52326fff76e6c01ef6a0640c62ac2c80f0f2d8fd44f638c9b2beb2109a",
+      "issuer": "Chính phủ"
+    },
+    "dataset:26011:block:299:0:351": {
+      "document_id": "dataset:26011",
+      "source_ref": "block:299",
+      "start": 0,
+      "end": 351,
+      "article": "40",
+      "clause": "4",
+      "point": null,
+      "quote": "4. Có báo cáo tài chính của ba (03) năm liên tiếp liền kề trước năm phát hành trái phiếu đã được kiểm toán bởi Kiểm toán Nhà nước hoặc tổ chức kiểm toán độc lập được phép hoạt động hợp pháp tại Việt Nam, trong đó kết quả hoạt động sản xuất kinh doanh không bị lỗ trong ba (03) năm liền kề gần nhất, không có lỗ lũy kế và không có các khoản nợ quá hạn.",
+      "version": "bbcc5b52326fff76e6c01ef6a0640c62ac2c80f0f2d8fd44f638c9b2beb2109a",
+      "issuer": "Chính phủ"
+    },
+    "dataset:27844:block:162:0:241": {
+      "document_id": "dataset:27844",
+      "source_ref": "block:162",
+      "start": 0,
+      "end": 241,
+      "article": "26",
+      "clause": null,
+      "point": null,
+      "quote": "Trường hợp Tòa án có trách nhiệm bồi thường đã ban hành quyết định hoàn trả mà người có trách nhiệm hoàn trả bị chết, thì những người thừa kế di sản của người có trách nhiệm hoàn trả phải thực hiện nghĩa vụ của người có trách nhiệm hoàn trả.",
+      "version": "363d8645c40e019c07e4ff670ff6a835de68fc2c217d1954d6a8515a9990efe3",
+      "issuer": "Tòa án nhân dân tối cao, Viện trưởng Viện kiểm sát nhân dân tối cao, Bộ Tư pháp"
+    },
+    "dataset:37502:block:63:0:401": {
+      "document_id": "dataset:37502",
+      "source_ref": "block:63",
+      "start": 0,
+      "end": 401,
+      "article": "9",
+      "clause": "3",
+      "point": null,
+      "quote": "3. Đối với trường hợp doanh nghiệp hoạt động sản xuất kinh doanh theo hình thức cung ứng dịch vụ, mà người lao động đã được doanh nghiệp tuyển dụng, sau đó được điều chuyển đến doanh nghiệp của người sử dụng lao động khác để thực hiện một công việc và không chịu sự điều hành, quản lý của người sử dụng lao động này một cách trực tiếp hoặc gián tiếp như phải tuân thủ các quy định về: nội quy lao động",
+      "version": "2e8b3bb7434349312a73343d6d20126142461c7bda92b856ecfd3bb4109e344e",
+      "issuer": "Bộ Lao động - Thương binh và Xã hội"
+    },
+    "dataset:37502:block:92:0:464": {
+      "document_id": "dataset:37502",
+      "source_ref": "block:92",
+      "start": 0,
+      "end": 464,
+      "article": "15",
+      "clause": "2",
+      "point": null,
+      "quote": "2. Đối với doanh nghiệp đang hoạt động có nhu cầu bổ sung ngành nghề kinh doanh cho thuê lại lao động, thì hồ sơ xác nhận vốn pháp định phải có văn bản xác nhận của tổ chức kiểm toán độc lập về mức vốn hiện có thuộc sở hữu của doanh nghiệp đó được ghi trong báo cáo tài chính của doanh nghiệp tại thời điểm gần nhất (năm đăng ký hoặc năm trước liền kề năm đăng ký), đảm bảo lớn hơn hoặc bằng mức vốn pháp định theo quy định tại Nghị định 55/2013/NĐ-CP (2 tỷ đồng).",
+      "version": "2e8b3bb7434349312a73343d6d20126142461c7bda92b856ecfd3bb4109e344e",
+      "issuer": "Bộ Lao động - Thương binh và Xã hội"
+    },
+    "dataset:32984:block:40:0:272": {
+      "document_id": "dataset:32984",
+      "source_ref": "block:40",
+      "start": 0,
+      "end": 272,
+      "article": "5",
+      "clause": "2",
+      "point": null,
+      "quote": "2. Trong thời hạn năm ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ, Sở Tư pháp ra quyết định về việc đăng ký tập sự hành nghề công chứng và ghi tên người đăng ký tập sự vào Danh sách người tập sự hành nghề công chứng (sau đây gọi là Danh sách người tập sự) của Sở Tư pháp",
+      "version": "b50ea754bb3a55f41ad0d083bb566a8b36654d3469170929910b91ef7bf55243",
+      "issuer": "Bộ Tư pháp"
+    },
+    "dataset:32984:block:93:0:207": {
+      "document_id": "dataset:32984",
+      "source_ref": "block:93",
+      "start": 0,
+      "end": 207,
+      "article": "12",
+      "clause": "2",
+      "point": null,
+      "quote": "2. Nhật ký tập sự hành nghề công chứng (Mẫu TP-TSCC-04) phải có xác nhận hàng tuần của công chứng viên hướng dẫn tập sự và xác nhận của tổ chức hành nghề công chứng nhận tập sự khi kết thúc quá trình tập sự.",
+      "version": "b50ea754bb3a55f41ad0d083bb566a8b36654d3469170929910b91ef7bf55243",
+      "issuer": "Bộ Tư pháp"
+    },
+    "dataset:37333:block:30:0:131": {
+      "document_id": "dataset:37333",
+      "source_ref": "block:30",
+      "start": 0,
+      "end": 131,
+      "article": "1",
+      "clause": "1",
+      "point": null,
+      "quote": "1. Thông tư này hướng dẫn thủ tục thế chấp nhà ở hình thành trong tương lai (bao gồm thủ tục thế chấp, công chứng hợp đồng thế chấp",
+      "version": "b50b0948c389a779d13dc40a08cf68426ae6c61f7b96387cef648f93637e6061",
+      "issuer": "Ngân hàng Nhà nước Việt Nam, Bộ Xây dựng, Bộ Tư pháp, Bộ Tài nguyên và Môi trường"
+    },
+    "dataset:37333:block:48:0:470": {
+      "document_id": "dataset:37333",
+      "source_ref": "block:48",
+      "start": 0,
+      "end": 470,
+      "article": "3",
+      "clause": "5",
+      "point": null,
+      "quote": "5. Đăng ký thế chấp nhà ở hình thành trong tương lai là việc cơ quan có thẩm quyền đăng ký thế chấp nhà ở hình thành trong tương lai ghi nhận các thông tin về thế chấp nhà ở hình thành trong tương lai vào sổ đăng ký thế chấp nhà ở hình thành trong tương lai, xác nhận đã đăng ký thế chấp nhà ở hình thành trong tương lai vào đơn yêu cầu đăng ký thế chấp, bao gồm: đăng ký lần đầu, đăng ký thay đổi, đăng ký văn bản thông báo xử lý tài sản thế chấp, xóa đăng ký thế chấp.",
+      "version": "b50b0948c389a779d13dc40a08cf68426ae6c61f7b96387cef648f93637e6061",
+      "issuer": "Ngân hàng Nhà nước Việt Nam, Bộ Xây dựng, Bộ Tư pháp, Bộ Tài nguyên và Môi trường"
+    },
+    "dataset:37333:block:83:0:313": {
+      "document_id": "dataset:37333",
+      "source_ref": "block:83",
+      "start": 0,
+      "end": 313,
+      "article": "8",
+      "clause": "1",
+      "point": "b",
+      "quote": "b) Được nhận lại giấy tờ trong hồ sơ thế chấp quy định tại Điều 7 của Thông tư này và Giấy chứng nhận (nếu có) ngay sau khi thực hiện đầy đủ nghĩa vụ trả nợ cho bên nhận thế chấp hoặc trường hợp bên thế chấp thay thế bằng biện pháp bảo đảm khác hoặc thay thế tài sản bảo đảm khác khi được bên nhận thế chấp đồng ý",
+      "version": "b50b0948c389a779d13dc40a08cf68426ae6c61f7b96387cef648f93637e6061",
+      "issuer": "Ngân hàng Nhà nước Việt Nam, Bộ Xây dựng, Bộ Tư pháp, Bộ Tài nguyên và Môi trường"
+    },
+    "dataset:37333:block:117:0:343": {
+      "document_id": "dataset:37333",
+      "source_ref": "block:117",
+      "start": 0,
+      "end": 343,
+      "article": "10",
+      "clause": "2",
+      "point": "b",
+      "quote": "b) Trường hợp doanh nghiệp kinh doanh bất động sản đã thế chấp dự án để bảo đảm thực hiện nghĩa vụ dân sự khác thì trước khi ký kết hợp đồng mua bán nhà ở, doanh nghiệp kinh doanh phải thực hiện đăng ký thay đổi nội dung đã đăng ký để rút bớt tài sản bảo đảm là nhà ở hình thành trong tương lai bán cho bên thế chấp theo quy định của pháp luật",
+      "version": "b50b0948c389a779d13dc40a08cf68426ae6c61f7b96387cef648f93637e6061",
+      "issuer": "Ngân hàng Nhà nước Việt Nam, Bộ Xây dựng, Bộ Tư pháp, Bộ Tài nguyên và Môi trường"
+    },
+    "dataset:37333:block:237:0:187": {
+      "document_id": "dataset:37333",
+      "source_ref": "block:237",
+      "start": 0,
+      "end": 187,
+      "article": "31",
+      "clause": "2",
+      "point": null,
+      "quote": "2. Cung cấp thông tin theo đề nghị của bên nhận thế chấp về tiến độ các dự án đầu tư xây dựng nhà ở trên địa bàn, các dự án đã có thông báo bán nhà ở theo quy định của pháp luật về nhà ở.",
+      "version": "b50b0948c389a779d13dc40a08cf68426ae6c61f7b96387cef648f93637e6061",
+      "issuer": "Ngân hàng Nhà nước Việt Nam, Bộ Xây dựng, Bộ Tư pháp, Bộ Tài nguyên và Môi trường"
+    },
+    "dataset:37334:block:40:0:210": {
+      "document_id": "dataset:37334",
+      "source_ref": "block:40",
+      "start": 0,
+      "end": 210,
+      "article": "8",
+      "clause": "4",
+      "point": null,
+      "quote": "Nếu đương sự gửi văn bản lựa chọn hình thức giải quyết đối với quyết định cá biệt qua đường bưu điện, thì đương sự phải ký vào văn bản này và có chứng thực của cơ quan có thẩm quyền theo quy định của pháp luật.",
+      "version": "d16b0647dc5068ee281ea594512d0474b86cfa7ab768c91bbea35ec34b46b703",
+      "issuer": "Tòa án nhân dân tối cao, Viện trưởng Viện kiểm sát nhân dân tối cao, Bộ Tư pháp"
+    },
+    "dataset:97615:block:57:680:865": {
+      "document_id": "dataset:97615",
+      "source_ref": "block:57",
+      "start": 680,
+      "end": 865,
+      "article": "5",
+      "clause": "3",
+      "point": null,
+      "quote": "Trường hợp này Tòa án phải xác định thỏa thuận xác lập chế độ tài sản của vợ chồng anh A bị vô hiệu vì vi phạm nghiêm trọng quyền của ngân hàng C đối với tài sản đã được anh A thế chấp.",
+      "version": "48617b75d17734b4948cb9107922796e2cd1a80d317519d743fc3aaa807068b1",
+      "issuer": "Tòa án nhân dân tối cao, Viện trưởng Viện kiểm sát nhân dân tối cao, Bộ Tư pháp"
+    },
+    "dataset:141415:block:18:0:359": {
+      "document_id": "dataset:141415",
+      "source_ref": "block:18",
+      "start": 0,
+      "end": 359,
+      "article": "2",
+      "clause": "1",
+      "point": null,
+      "quote": "1. Đối với những việc chứng thực tiếp nhận sau 15 giờ mà cơ quan thực hiện chứng thực không thể giải quyết và trả kết quả ngay trong ngày hoặc phải kéo dài thời hạn giải quyết theo quy định tại các điều 21, 33 và 37 Nghị định số 23/2015/NĐ-CP ngày 16 tháng 02 năm 2015 của Chính phủ về cấp bản sao từ sổ gốc, chứng thực bản sao từ bản chính, chứng thực chữ ký",
+      "version": "4f3feeab719f26647d23d298f6f39966f46a1b5ce3d62f6f07260a092d29ee6d",
+      "issuer": "Bộ Tư pháp"
+    },
+    "dataset:141415:block:59:0:343": {
+      "document_id": "dataset:141415",
+      "source_ref": "block:59",
+      "start": 0,
+      "end": 343,
+      "article": "14",
+      "clause": "1",
+      "point": null,
+      "quote": "1. Việc ủy quyền theo quy định tại điểm d khoản 4 Điều 24 Nghị định số 23/2015/NĐ-CP thỏa mãn đầy đủ các điều kiện như không có thù lao, không có nghĩa vụ bồi thường của bên được ủy quyền và không liên quan đến việc chuyển quyền sở hữu tài sản, quyền sử dụng bất động sản thì được thực hiện dưới hình thức chứng thực chữ ký trên giấy ủy quyền.",
+      "version": "4f3feeab719f26647d23d298f6f39966f46a1b5ce3d62f6f07260a092d29ee6d",
+      "issuer": "Bộ Tư pháp"
+    },
+    "dataset:151626:block:17:0:176": {
+      "document_id": "dataset:151626",
+      "source_ref": "block:17",
+      "start": 0,
+      "end": 176,
+      "article": "2",
+      "clause": "1",
+      "point": null,
+      "quote": "1. \"Cho vay lãi nặng\" là trường hợp bên cho vay cho bên vay vay tiền với mức lãi suất gấp 05 lần trở lên mức lãi suất cao nhất quy định tại khoản 1 Điều 468 của Bộ luật Dân sự.",
+      "version": "02958be7e5725bad85e7b58a1725cda4a1ea2bebd9fb27cd8eae62cae3774bc6",
+      "issuer": "Tòa án nhân dân tối cao"
+    },
+    "dataset:151626:block:34:3:339": {
+      "document_id": "dataset:151626",
+      "source_ref": "block:34",
+      "start": 3,
+      "end": 339,
+      "article": "6",
+      "clause": "1",
+      "point": null,
+      "quote": "Trường hợp cho vay lãi nặng đã hết thời hạn vay theo thỏa thuận thì số tiền thu lợi bất chính để xác định trách nhiệm hình sự bao gồm tiền lãi và các khoản thu trái pháp luật khác mà người vay phải trả cho người cho vay sau khi trừ đi số tiền lãi tương ứng với mức lãi suất cao nhất theo quy định của Bộ luật Dân sự trong cả kỳ hạn vay.",
+      "version": "02958be7e5725bad85e7b58a1725cda4a1ea2bebd9fb27cd8eae62cae3774bc6",
+      "issuer": "Tòa án nhân dân tối cao"
+    },
+    "dataset:146727:block:209:151:239": {
+      "document_id": "dataset:146727",
+      "source_ref": "block:209",
+      "start": 151,
+      "end": 239,
+      "article": "27",
+      "clause": "2",
+      "point": "b",
+      "quote": "việc hợp nhất, sáp nhập, chuyển nhượng, chấm dứt hoạt động Văn phòng công chứng (nếu có)",
+      "version": "dbd7fe64685c5c3faec4b6ea6b6a2d16ce89e99ba030c16f7d5223d9195a8497",
+      "issuer": "Bộ Tư pháp"
+    },
+    "dataset:61057:block:51:0:176": {
+      "document_id": "dataset:61057",
+      "source_ref": "block:51",
+      "start": 0,
+      "end": 176,
+      "article": "6",
+      "clause": "4",
+      "point": "a",
+      "quote": "- Đối với dự án có thời hạn khai thác theo giấy phép khai thác khoáng sản được cấp (Tg) dưới 10 năm thì mức ký quỹ lần đầu bằng 25% (hai mươi lăm phần trăm) số tiền phải ký quỹ",
+      "version": "6a701f2b3b4b290407e78a5f2003e43531a441b3d17f0e4e7ce323f2cdca03da",
+      "issuer": "UBND tỉnh Bình Phước"
+    },
+    "dataset:27351:block:49:0:111": {
+      "document_id": "dataset:27351",
+      "source_ref": "block:49",
+      "start": 0,
+      "end": 111,
+      "article": "6",
+      "clause": "3",
+      "point": null,
+      "quote": "3. Cá nhân, tổ chức có quyền yêu cầu cung cấp thông tin về cầm cố tàu bay, thế chấp tàu bay, thế chấp tàu biển.",
+      "version": "ea81fd6ff2a2bf17aeb19b02283b9e8b8384690cd129afe7aeebe2bc526e1fa4",
+      "issuer": "Bộ Tư pháp, Bộ Giao thông vận tải"
+    },
+    "dataset:27351:block:60:0:323": {
+      "document_id": "dataset:27351",
+      "source_ref": "block:60",
+      "start": 0,
+      "end": 323,
+      "article": "8",
+      "clause": "1",
+      "point": "b",
+      "quote": "b) Trong trường hợp đăng ký thay đổi do bổ sung tài sản bảo đảm là tàu bay, tàu biển thì thời điểm đăng ký cầm cố tàu bay, thế chấp tàu bay, thế chấp tàu biển được xác định là thời điểm nội dung đơn yêu cầu đăng ký thay đổi đó được ghi vào Sổ Đăng bạ tàu bay Việt Nam hoặc Sổ Đăng ký tàu biển quốc gia Việt Nam tại khu vực.",
+      "version": "ea81fd6ff2a2bf17aeb19b02283b9e8b8384690cd129afe7aeebe2bc526e1fa4",
+      "issuer": "Bộ Tư pháp, Bộ Giao thông vận tải"
+    },
+    "dataset:153773:block:22:0:356": {
+      "document_id": "dataset:153773",
+      "source_ref": "block:22",
+      "start": 0,
+      "end": 356,
+      "article": "3",
+      "clause": "4",
+      "point": null,
+      "quote": "4. Chuyển nhượng toàn bộ dự án bất động sản là việc chủ đầu tư chuyển giao toàn bộ dự án bất động sản và các quyền, nghĩa vụ, lợi ích hợp pháp của chủ đầu tư, các bên có liên quan (nếu có) đối với dự án đó cho bên nhận chuyển nhượng thông qua hợp đồng được lập bằng văn bản theo quy định của Nghị định này và được cơ quan Nhà nước có thẩm quyền chấp thuận.",
+      "version": "cdfea0f17398488c34482dda04a146c92282968456c771d7cd584953a83b98ae",
+      "issuer": "Chính phủ"
+    },
+    "dataset:153773:block:89:0:155": {
+      "document_id": "dataset:153773",
+      "source_ref": "block:89",
+      "start": 0,
+      "end": 155,
+      "article": "10",
+      "clause": "1",
+      "point": "d",
+      "quote": "d) Báo cáo quá trình thực hiện dự án bất động sản tính đến thời điểm chuyển nhượng theo mẫu quy định tại Mẫu số 12 Phụ lục ban hành kèm theo Nghị định này.",
+      "version": "cdfea0f17398488c34482dda04a146c92282968456c771d7cd584953a83b98ae",
+      "issuer": "Chính phủ"
+    },
+    "dataset:36686:block:201:0:311": {
+      "document_id": "dataset:36686",
+      "source_ref": "block:201",
+      "start": 0,
+      "end": 311,
+      "article": "23",
+      "clause": "3",
+      "point": null,
+      "quote": "3. Đối với tranh chấp dân sự phát sinh từ giao dịch dân sự (hợp đồng vay tài sản, hợp đồng gửi giữ tài sản, thuê tài sản, thuê khoán tài sản, hợp đồng gia công, hợp đồng vận chuyển, hợp đồng chuyển quyền sử dụng đất, hợp đồng thuê quyền sử dụng đất, hợp đồng thuê lại quyền sử dụng đất), thì giải quyết như sau:",
+      "version": "6ae1499f1e0bd74dbf9cd5280e5087f0d17f586cceb5a0aaaf379a6edd8b0ea0",
+      "issuer": "Hội đồng thẩm phán TAND tối cao"
+    },
+    "dataset:153921:block:59:0:456": {
+      "document_id": "dataset:153921",
+      "source_ref": "block:59",
+      "start": 0,
+      "end": 456,
+      "article": "6",
+      "clause": "4",
+      "point": null,
+      "quote": "4. Khi giải quyết tranh chấp về xử lý nợ xấu, tài sản bảo đảm của khoản nợ xấu, nếu hợp đồng ủy quyền được xác lập trước ngày 01 tháng 01 năm 2017 giữa tổ chức, cá nhân chưa hoặc đang được thực hiện mà có nội dung, hình thức phù hợp với quy định của Bộ luật Dân sự năm 2015 và tại thời điểm Tòa án thụ lý vụ án không phát sinh tranh chấp về hợp đồng ủy quyền đó thì Tòa án công nhận hiệu lực của hợp đồng ủy quyền mà không yêu cầu các bên phải xác lập lại.",
+      "version": "3226dab8af85604916f7e84c37d792e18ce8578ee021540184583359dc2744da",
+      "issuer": "Tòa án nhân dân tối cao"
+    },
+    "dataset:136487:block:18:223:336": {
+      "document_id": "dataset:136487",
+      "source_ref": "block:18",
+      "start": 223,
+      "end": 336,
+      "article": "1",
+      "clause": "1",
+      "point": null,
+      "quote": "tài sản của các vụ việc xử lý tại quy định này bao gồm cả bất động sản hoặc di tích lịch sử - văn hóa và động sản",
+      "version": "d5965f1ef5d876e443deecb4d7a747ad6ebdaf9cdfaf9a18c3ddd7dd5f7e7ec3",
+      "issuer": "HĐND Tỉnh Tây Ninh"
+    },
+    "dataset:28054:block:19:0:309": {
+      "document_id": "dataset:28054",
+      "source_ref": "block:19",
+      "start": 0,
+      "end": 309,
+      "article": "3",
+      "clause": "2",
+      "point": null,
+      "quote": "2. Công chứng viên đang hành nghề công chứng mà không tham gia lớp bồi dưỡng nghiệp vụ công chứng hàng năm thì tùy theo mức độ vi phạm mà bị xử lý kỷ luật, xử  lý vi phạm hành chính hoặc các biện pháp xử lý khác theo quy định của pháp luật hoặc theo Điều lệ của tổ chức xã hội nghề nghiệp của công chứng viên.",
+      "version": "06229e619dd8316921498b73c14053eb3f736e293f678f11bac7ae19fc0ecb35",
+      "issuer": "Chính phủ"
+    },
+    "dataset:28054:block:127:208:374": {
+      "document_id": "dataset:28054",
+      "source_ref": "block:127",
+      "start": 208,
+      "end": 374,
+      "article": "18",
+      "clause": "2",
+      "point": null,
+      "quote": "bên được ủy quyền yêu cầu tổ chức hành nghề công chứng nơi họ cư trú công chứng tiếp vào bản gốc hợp đồng ủy quyền này, hoàn tất thủ tục công chứng hợp đồng ủy quyền.",
+      "version": "06229e619dd8316921498b73c14053eb3f736e293f678f11bac7ae19fc0ecb35",
+      "issuer": "Chính phủ"
+    },
+    "dataset:61939:block:25:0:192": {
+      "document_id": "dataset:61939",
+      "source_ref": "block:25",
+      "start": 0,
+      "end": 192,
+      "article": "1",
+      "clause": "3",
+      "point": "b",
+      "quote": "b) Mức thù lao dịch thuật cụ thể do người yêu cầu dịch và người dịch tự thỏa thuận nhưng không vượt quá mức trần thù lao dịch giấy tờ, văn bản được áp dụng tại các tổ chức hành nghề công chứng",
+      "version": "8d92fc75797cf3e1f4415cd16f3f06c9f3ab66db9379b7502cedf51a4c2e0ad3",
+      "issuer": "UBND tỉnh Bình Dương"
+    },
+    "dataset:97576:block:15:0:517": {
+      "document_id": "dataset:97576",
+      "source_ref": "block:15",
+      "start": 0,
+      "end": 517,
+      "article": "1",
+      "clause": "3",
+      "point": null,
+      "quote": "- Đối với việc dịch giấy tờ, văn bản từ tiếng Việt sang tiếng nước ngoài hoặc từ tiếng nước ngoài sang tiếng Việt (do đội ngũ cộng tác viên dịch thuật của Tổ chức hành nghề công chứng và của Phòng Tư pháp cấp huyện thực hiện): Áp dụng theo mức quy định tại Điểm c, Khoản 1, Mục I, Điều 1 Quyết định số 13/2011/QĐ-UBND ngày 28/6/2011 của UBND tỉnh Quảng Nam quy định về chế độ chi tiêu đón tiếp khách nước ngoài, chi tổ chức các hội nghị, hội thảo quốc tế và chi tiêu tiếp khách trong nước trên địa bàn tỉnh Quảng Nam.",
+      "version": "49ab54c014f11c2b3a7041b131ce5cd8445e418e962bd62872916e264e08ee07",
+      "issuer": "UBND tỉnh Quảng Nam"
+    },
+    "dataset:118308:block:67:0:317": {
+      "document_id": "dataset:118308",
+      "source_ref": "block:67",
+      "start": 0,
+      "end": 317,
+      "article": "9",
+      "clause": "1",
+      "point": "a",
+      "quote": "- Doanh nghiệp thực hiện chương trình, dự án đầu tư phải có tình hình tài chính lành mạnh, không có lỗ lũy kế (trừ các khoản lỗ do chính sách của Nhà nước), đảm bảo hệ số nợ trên vốn chủ sở hữu không vượt quá 03 lần theo báo cáo tài chính đã được kiểm toán năm gần nhất với thời điểm thẩm định cấp bảo lãnh chính phủ.",
+      "version": "1ddb9ab816c6bec8b0cb46e898a7f70d95c155130a632dd06c5a4c747d59cc45",
+      "issuer": "Chính phủ"
+    },
+    "dataset:118308:block:111:0:177": {
+      "document_id": "dataset:118308",
+      "source_ref": "block:111",
+      "start": 0,
+      "end": 177,
+      "article": "12",
+      "clause": "3",
+      "point": null,
+      "quote": "3. Trong vòng 03 năm kể từ ngày được phê duyệt chủ trương cấp bảo lãnh chính phủ, đối tượng được phê duyệt có trách nhiệm hoàn thiện hồ sơ đề nghị cấp bảo lãnh gửi Bộ Tài chính.",
+      "version": "1ddb9ab816c6bec8b0cb46e898a7f70d95c155130a632dd06c5a4c747d59cc45",
+      "issuer": "Chính phủ"
+    },
+    "dataset:118308:block:132:0:337": {
+      "document_id": "dataset:118308",
+      "source_ref": "block:132",
+      "start": 0,
+      "end": 337,
+      "article": "13",
+      "clause": "6",
+      "point": "b",
+      "quote": "b) Công ty mẹ của doanh nghiệp đề nghị cấp bảo lãnh hoặc của các cổ đông, thành viên góp vốn (không bao gồm cổ đông, thành viên góp vốn là cá nhân) có tỷ lệ sở hữu tối thiểu 5% vốn chủ sở hữu của doanh nghiệp trong trường hợp doanh nghiệp mới thành lập (chưa đủ 03 năm hoạt động) hoặc chưa có doanh thu từ hoạt động sản xuất, kinh doanh.",
+      "version": "1ddb9ab816c6bec8b0cb46e898a7f70d95c155130a632dd06c5a4c747d59cc45",
+      "issuer": "Chính phủ"
+    },
+    "dataset:118308:block:170:0:285": {
+      "document_id": "dataset:118308",
+      "source_ref": "block:170",
+      "start": 0,
+      "end": 285,
+      "article": "16",
+      "clause": "1",
+      "point": "d",
+      "quote": "d) Đánh giá phương án tài chính của chương trình, dự án sử dụng vốn vay và khả năng trả nợ của doanh nghiệp, trừ trường hợp được cấp có thẩm quyền cho phép không thẩm định lại phương án tài chính và sử dụng kết quả thẩm định của chương trình, dự án đã được cấp có thẩm quyền phê duyệt.",
+      "version": "1ddb9ab816c6bec8b0cb46e898a7f70d95c155130a632dd06c5a4c747d59cc45",
+      "issuer": "Chính phủ"
+    },
+    "dataset:118308:block:309:0:324": {
+      "document_id": "dataset:118308",
+      "source_ref": "block:309",
+      "start": 0,
+      "end": 324,
+      "article": "29",
+      "clause": "4",
+      "point": null,
+      "quote": "4. Áp dụng mức phí tối thiểu của mục hệ số trả nợ bình quân 05 năm đầu của dự án và mức phí tương ứng với hệ số năng lực tài chính của doanh nghiệp trong Biểu phí bảo lãnh chính phủ để xác định mức phí bảo lãnh đối với trường hợp không thẩm định lại phương án tài chính quy định tại điểm d khoản 1 Điều 16 của Nghị định này.",
+      "version": "1ddb9ab816c6bec8b0cb46e898a7f70d95c155130a632dd06c5a4c747d59cc45",
+      "issuer": "Chính phủ"
+    },
+    "dataset:118308:block:340:0:190": {
+      "document_id": "dataset:118308",
+      "source_ref": "block:340",
+      "start": 0,
+      "end": 190,
+      "article": "35",
+      "clause": "1",
+      "point": null,
+      "quote": "1. Việc hủy bỏ và chấm dứt thế chấp tài sản bảo đảm cho nghĩa vụ thanh toán các khoản vay, khoản phát hành trái phiếu được Chính phủ bảo lãnh thực hiện theo quy định của pháp luật hiện hành.",
+      "version": "1ddb9ab816c6bec8b0cb46e898a7f70d95c155130a632dd06c5a4c747d59cc45",
+      "issuer": "Chính phủ"
+    },
+    "dataset:118308:block:534:187:318": {
+      "document_id": "dataset:118308",
+      "source_ref": "block:534",
+      "start": 187,
+      "end": 318,
+      "article": "56",
+      "clause": "5",
+      "point": null,
+      "quote": "khi quyết toán công trình hoàn thành dự án phải đảm bảo đủ vốn chủ sở hữu theo tỷ lệ đã đăng ký khi nộp hồ sơ đề nghị cấp bảo lãnh.",
+      "version": "1ddb9ab816c6bec8b0cb46e898a7f70d95c155130a632dd06c5a4c747d59cc45",
+      "issuer": "Chính phủ"
+    },
+    "dataset:140422:block:21:165:285": {
+      "document_id": "dataset:140422",
+      "source_ref": "block:21",
+      "start": 165,
+      "end": 285,
+      "article": "2",
+      "clause": "1",
+      "point": "a",
+      "quote": "tài sản của các vụ việc xử lý quy định tại khoản này bao gồm cả bất động sản hoặc di tích lịch sử - văn hóa và động sản.",
+      "version": "6679a059d05ecf282cea9c7edc1caa6a90a925bb4c844c7c6066974decdc5d34",
+      "issuer": "HĐND Thành phố Cần Thơ"
+    },
+    "dataset:182862:block:47:0:256": {
+      "document_id": "dataset:182862",
+      "source_ref": "block:47",
+      "start": 0,
+      "end": 256,
+      "article": "6",
+      "clause": "1",
+      "point": "b",
+      "quote": "- Đối với hợp đồng cho thuê tài sản là hợp đồng thuê hoạt động thì thu nhập thực tế bị mất được xác định theo mức giá thuê của tài sản cùng loại hoặc tài sản có cùng tiêu chuẩn kỹ thuật, tính năng, tác dụng và chất lượng tại thời điểm giải quyết bồi thường",
+      "version": "bd02c9eff3dfa804c810bc630e4c224b6b7682e21bd5ad7fc76fd108894430a4",
+      "issuer": "Viện trưởng Viện kiểm sát nhân dân tối cao, Tòa án nhân dân tối cao, Bộ Công an, Bộ Tư pháp, Bộ Quốc phòng, Bộ Nông nghiệp và Phát triển nông thôn, Bộ Tài chính"
+    },
+    "dataset:66995:block:47:161:470": {
+      "document_id": "dataset:66995",
+      "source_ref": "block:47",
+      "start": 161,
+      "end": 470,
+      "article": "7",
+      "clause": "2",
+      "point": "b",
+      "quote": "Số tiền thu được từ việc xử lý tài sản bảo đảm sau khi trừ các chi phí liên quan đến quá trình xử lý tài sản bảo đảm, sẽ được thanh toán cho dư nợ của khách hàng tại bên cho vay (phần dư nợ bị từ chối bao gồm cả gốc và lãi tương ứng), phần còn lại sẽ được thanh toán cho dư nợ của khách hàng tại bên bảo lãnh.",
+      "version": "7e22cda7539aa12c41d61abe8a893a9a65bdeeb2c94dfc62d54d9a5b2dc31ea5",
+      "issuer": "Ngân hàng Nhà nước Việt Nam"
+    },
+    "dataset:155459:block:39:0:125": {
+      "document_id": "dataset:155459",
+      "source_ref": "block:39",
+      "start": 0,
+      "end": 125,
+      "article": "1",
+      "clause": "3",
+      "point": null,
+      "quote": "Mức thu phí cung cấp thông tin về giao dịch bảo đảm bằng quyền sử dụng đất, tài sản gắn liền với đất: 30.000 đồng/trường hợp.",
+      "version": "28237e3238c2f7b4e2a09fa631edc1664a1b7d69a8934db6613d737b9660384f",
+      "issuer": "HĐND Tỉnh An Giang"
+    },
+    "dataset:26649:block:59:3:269": {
+      "document_id": "dataset:26649",
+      "source_ref": "block:59",
+      "start": 3,
+      "end": 269,
+      "article": "11",
+      "clause": "2",
+      "point": null,
+      "quote": "Trong trường hợp Bên được bảo lãnh chậm thanh toán phí bảo lãnh cho Bên bảo lãnh, mức phí bảo lãnh chậm trả được tính bằng tổng số phí đến kỳ trả cộng với khoản lãi được tính bằng 150% lãi suất cho vay thực hiện dự án tính trên số phí chậm trả và thời gian chậm trả.",
+      "version": "a44beb1fb400b6a4615e13a7645d08ee42d21ad99241eb4c0650e046e222e811",
+      "issuer": "Bộ Khoa học và Công nghệ"
+    },
+    "dataset:26649:block:88:0:311": {
+      "document_id": "dataset:26649",
+      "source_ref": "block:88",
+      "start": 0,
+      "end": 311,
+      "article": "15",
+      "clause": "2",
+      "point": "c",
+      "quote": "c) Sau khi nhận được văn bản chấp thuận trả nợ thay của Quỹ PTKHCNQG, Bên bảo lãnh yêu cầu Bên được bảo lãnh nhận nợ bắt buộc đối với số tiền Bên bảo lãnh trả nợ thay khi thực hiện nghĩa vụ bảo lãnh với lãi suất bằng 150% lãi suất cho vay trong hạn của ngân hàng thương mại (Bên bảo lãnh) tại thời điểm nhận nợ.",
+      "version": "a44beb1fb400b6a4615e13a7645d08ee42d21ad99241eb4c0650e046e222e811",
+      "issuer": "Bộ Khoa học và Công nghệ"
+    },
+    "dataset:161116:block:33:0:299": {
+      "document_id": "dataset:161116",
+      "source_ref": "block:33",
+      "start": 0,
+      "end": 299,
+      "article": "5",
+      "clause": "2",
+      "point": null,
+      "quote": "2. Bên đi vay nước ngoài dưới hình thức nhập khẩu hàng hóa trả chậm chịu trách nhiệm tuân thủ quy định hướng dẫn về quản lý ngoại hối đối với việc vay, trả nợ nước ngoài của doanh nghiệp, các quy định của pháp luật về thương mại, quản lý ngoại thương và các quy định khác của pháp luật có liên quan.",
+      "version": "1ef6740a556e8fa489afa51aad7796536cbdc0730e74aa0bd6d3643540e05a78",
+      "issuer": "Ngân hàng Nhà nước Việt Nam"
+    },
+    "dataset:111996:block:32:0:323": {
+      "document_id": "dataset:111996",
+      "source_ref": "block:32",
+      "start": 0,
+      "end": 323,
+      "article": "3",
+      "clause": "3",
+      "point": null,
+      "quote": "3. Đăng ký thế chấp tài sản gắn liền với đất hình thành trong tương lai là việc cơ quan có thẩm quyền đăng ký ghi nhận các thông tin về thế chấp tài sản gắn liền với đất hình thành trong tương lai vào Sổ địa chính hoặc Sổ đăng ký thế chấp tài sản gắn liền với đất hình thành trong tương lai và Đơn yêu cầu đăng ký thế chấp.",
+      "version": "e909735aa3dcc5808d6ad66a2f231626ad717359805c4172343b9b529196d54b",
+      "issuer": "Bộ Tư pháp, Bộ Tài nguyên và Môi trường"
+    },
+    "dataset:169188:block:411:0:594": {
+      "document_id": "dataset:169188",
+      "source_ref": "block:411",
+      "start": 0,
+      "end": 594,
+      "article": "25",
+      "clause": "5",
+      "point": null,
+      "quote": "5. Hộ gia đình, cá nhân đang sử dụng đất ổn định vào mục đích thuộc nhóm đất nông nghiệp có nguồn gốc lấn đất, chiếm đất, nay được Ủy ban nhân dân cấp xã nơi có đất xác nhận không có tranh chấp thì được cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu tài sản gắn liền với đất theo hình thức Nhà nước giao đất không thu tiền sử dụng đất đối với diện tích đất đang sử dụng nhưng không vượt quá hạn mức giao đất nông nghiệp do Ủy ban nhân dân cấp tỉnh quy định theo quy định tại khoản 4 Điều 139 Luật Đất đai, nếu vượt hạn mức thì diện tích vượt hạn mức phải chuyển sang thuê đất của Nhà nước.",
+      "version": "2f051367e3af9047e3fd5d8cc24cd982fdd3a923f2100dd792e3756f224eb07b",
+      "issuer": "Chính phủ"
+    },
+    "dataset:169363:block:1081:0:228": {
+      "document_id": "dataset:169363",
+      "source_ref": "block:1081",
+      "start": 0,
+      "end": 228,
+      "article": "83",
+      "clause": "2",
+      "point": null,
+      "quote": "2. Quyết định hoặc quy định việc phân cấp cho Thủ trưởng các đơn vị trực thuộc Bộ Quốc phòng, Bộ Công an phê duyệt hoặc chấm dứt phương án sử dụng đất quốc phòng, an ninh kết hợp với hoạt động lao động sản xuất, xây dựng kinh tế",
+      "version": "87dddf7535da49005ed2e63c842d220be9fb609da96307b28a09e4568b043371",
+      "issuer": "Chính phủ"
+    },
+    "dataset:47412:block:64:0:318": {
+      "document_id": "dataset:47412",
+      "source_ref": "block:64",
+      "start": 0,
+      "end": 318,
+      "article": "14",
+      "clause": "3",
+      "point": null,
+      "quote": "3. Từ thời điểm việc chia tài sản chung của vợ chồng có hiệu lực, nếu tài sản có được từ việc khai thác tài sản riêng của vợ, chồng mà không xác định được đó là thu nhập do lao động, hoạt động sản xuất, kinh doanh của vợ, chồng hay là hoa lợi, lợi tức phát sinh từ tài sản riêng đó thì thuộc sở hữu chung của vợ chồng.",
+      "version": "6b248e23f2a18f813df4fe1fa98559d60d5df2d37dfbbd7503d9c2d5025273c6",
+      "issuer": "Chính phủ"
+    },
+    "dataset:11933:block:21:266:708": {
+      "document_id": "dataset:11933",
+      "source_ref": "block:21",
+      "start": 266,
+      "end": 708,
+      "article": "3",
+      "clause": "3",
+      "point": null,
+      "quote": "Trường hợp doanh nghiệp gặp khó khăn tạm thời trong sản xuất kinh doanh và có văn bản đề nghị ngân hàng thương mại điều chỉnh kỳ hạn trả nợ, gia hạn nợ thì các ngân hàng thương mại căn cứ điều kiện thực tế, căn cứ quy định pháp luật hiện hành thực hiện việc điều chỉnh kỳ hạn trả nợ, gia hạn nợ cho doanh nghiệp, nhưng phải đảm bảo an toàn hiệu quả vốn vay và phù hợp với thời hạn bảo lãnh của Ngân hàng Phát triển Việt Nam đối với khoản vay.",
+      "version": "12f9a89d9b1c33688f52aec951311494e17b36fa592bc8d2f44d1b8f7b598ca9",
+      "issuer": "Ngân hàng Nhà nước Việt Nam"
+    },
+    "dataset:19419:block:1046:0:190": {
+      "document_id": "dataset:19419",
+      "source_ref": "block:1046",
+      "start": 0,
+      "end": 190,
+      "article": "130",
+      "clause": "2",
+      "point": "a",
+      "quote": "a) Sau khi hoàn thành nghĩa vụ trả nợ, người đã thế chấp, đã được bảo lãnh bằng quyền sử dụng đất gửi đơn xin xoá đăng ký thế chấp, xoá đăng ký bảo lãnh đến nơi đã đăng ký thế chấp, bảo lãnh",
+      "version": "5b4d6e32538a13a4cd6de27b6c9ca3373547c39695374da62b9073fbbbaef494",
+      "issuer": "Quốc hội"
+    },
+    "dataset:14934:block:115:0:264": {
+      "document_id": "dataset:14934",
+      "source_ref": "block:115",
+      "start": 0,
+      "end": 264,
+      "article": "29",
+      "clause": null,
+      "point": null,
+      "quote": "Chủ họ phải trả lãi đối với các phần họ giao chậm theo mức lãi do các bên thoả thuận, nếu không có thoả thuận hoặc không thoả thuận được thì áp dụng mức lãi suất cơ bản do Ngân hàng Nhà nước công bố tương ứng với thời gian giao chậm tại thời điểm giao các phần họ.",
+      "version": "1111cadfe531f61736cfcbdd52829eea0a95f8d72485b215c538a073c0c99a21",
+      "issuer": "Chính phủ"
+    },
+    "dataset:31537140-58ab-11f1-b443-b36c00ed7382:block:441:707:874": {
+      "document_id": "dataset:31537140-58ab-11f1-b443-b36c00ed7382",
+      "source_ref": "block:441",
+      "start": 707,
+      "end": 874,
+      "article": "55",
+      "clause": "3",
+      "point": null,
+      "quote": "Trường hợp người nhận cầm cố, thế chấp không thông báo hoặc chậm thông báo mà gây thiệt hại cho người được thi hành án thì phải bồi thường theo quy định của pháp luật.",
+      "version": "f83710f3959d6d4269646c826d37b4a3bf3ffadc4baec72c7403fcdb92e36ac9",
+      "issuer": "Chính phủ"
+    },
+    "dataset:26107:block:89:0:186": {
+      "document_id": "dataset:26107",
+      "source_ref": "block:89",
+      "start": 0,
+      "end": 186,
+      "article": "10",
+      "clause": "5",
+      "point": "a",
+      "quote": "a) Phát hành thư bảo lãnh: sau khi hoàn tất toàn bộ hồ sơ cấp bảo lãnh, trên cơ sở Quyết định của Thủ tướng Chính phủ phê duyệt việc cấp bảo lãnh, Bộ Tài chính sẽ phát hành thư bảo lãnh.",
+      "version": "d75538264cb369649df10c721f84f8a7134ae8989cd4b60026939801876b809c",
+      "issuer": "Chính phủ"
+    },
+    "dataset:18542:block:1491:3:129": {
+      "document_id": "dataset:18542",
+      "source_ref": "block:1491",
+      "start": 3,
+      "end": 129,
+      "article": "154",
+      "clause": "1",
+      "point": null,
+      "quote": "Sau khi hoàn thành xong nghĩa vụ trả nợ, bên đã thế chấp, bên đã bảo lãnh bằng quyền sử dụng đất nộp một (01) bộ hồ sơ gồm có:",
+      "version": "3fe19a55d9979e25a1c2de3d3b734e773be658f700354ebfd4f195aca9286f6d",
+      "issuer": "Chính phủ"
+    },
+    "dataset:147004:block:121:3:348": {
+      "document_id": "dataset:147004",
+      "source_ref": "block:121",
+      "start": 3,
+      "end": 348,
+      "article": "23",
+      "clause": "2",
+      "point": null,
+      "quote": "Trường hợp biện pháp bảo đảm phải đăng ký theo quy định của Bộ luật Dân sự, luật khác liên quan hoặc được đăng ký theo thỏa thuận hoặc được đăng ký theo yêu cầu của bên nhận bảo đảm thì thời điểm đăng ký tại cơ quan có thẩm quyền theo quy định của pháp luật liên quan là thời điểm biện pháp bảo đảm phát sinh hiệu lực đối kháng với người thứ ba.",
+      "version": "356477b491847762bbbf5079990cda3529dc303c8468f282400c0f0f8f3b9d91",
+      "issuer": "Chính phủ"
+    },
+    "dataset:30386:block:205:217:365": {
+      "document_id": "dataset:30386",
+      "source_ref": "block:205",
+      "start": 217,
+      "end": 365,
+      "article": "28",
+      "clause": "3",
+      "point": null,
+      "quote": "Hết thời hạn niêm yết, Ủy ban nhân dân cấp xã có công văn, kèm theo bản sao 01 bộ hồ sơ (bản sao không cần chứng thực) gửi Sở Tư pháp để xin ý kiến.",
+      "version": "f64302e80444cd94d462fd74f3ec525e02467622cce9ea97e8b37f5c3ead6c78",
+      "issuer": "Chính phủ"
+    },
+    "dataset:18128:block:1455:0:224": {
+      "document_id": "dataset:18128",
+      "source_ref": "block:1455",
+      "start": 0,
+      "end": 224,
+      "article": "359",
+      "clause": "1",
+      "point": null,
+      "quote": "1. Ký cược là việc bên thuê tài sản là động sản giao cho bên cho thuê một khoản tiền hoặc kim khí quí, đá quí hoặc vật có giá trị khác (sau đây gọi là tài sản ký cược) trong một thời hạn để bảo đảm việc trả lại tài sản thuê.",
+      "version": "10f347b3ab9b7d3cba8004ff0a0fb6102c141d4bfa358cbfb7a3161b9f2796a8",
+      "issuer": "Quốc hội"
+    },
+    "dataset:18128:block:2592:0:384": {
+      "document_id": "dataset:18128",
+      "source_ref": "block:2592",
+      "start": 0,
+      "end": 384,
+      "article": "641",
+      "clause": null,
+      "point": null,
+      "quote": "Trong trường hợp những người có quyền thừa kế di sản của nhau đều chết cùng thời điểm hoặc được coi là chết cùng thời điểm do không thể xác định được người nào chết trước (sau đây gọi là chết cùng thời điểm) thì họ không được thừa kế di sản của nhau và di sản của mỗi người do người thừa kế của người đó hưởng, trừ trường hợp thừa kế thế vị theo quy định tại Điều 677 của Bộ luật này.",
+      "version": "10f347b3ab9b7d3cba8004ff0a0fb6102c141d4bfa358cbfb7a3161b9f2796a8",
+      "issuer": "Quốc hội"
+    },
+    "dataset:64835:block:134:0:275": {
+      "document_id": "dataset:64835",
+      "source_ref": "block:134",
+      "start": 0,
+      "end": 275,
+      "article": "19",
+      "clause": null,
+      "point": null,
+      "quote": "Tổ chức, cá nhân khai thác khoảng sản không hoặc chậm thực hiện việc ký quỹ hoặc không thực hiện đúng việc cải tạo, phục hồi môi trường theo Dự án cải tạo, phục hồi môi trường đã được phê duyệt sẽ bị xử lý theo các hình thức quy định tại Điều 19 Quyết định số 71/2008/QĐ-TTg.",
+      "version": "368a5fd9d3c6306001b17c4b3efa537d27573e60374feeb8ba0c67abb055224d",
+      "issuer": "UBND tỉnh Yên Bái"
+    },
+    "dataset:72266:block:194:0:160": {
+      "document_id": "dataset:72266",
+      "source_ref": "block:194",
+      "start": 0,
+      "end": 160,
+      "article": "24",
+      "clause": "3",
+      "point": null,
+      "quote": "Nếu người nhận cầm cố, thế chấp không thông báo hoặc chậm thông báo mà gây thiệt hại cho người được thi hành án thì phải bồi thường theo quy định của pháp luật.",
+      "version": "f2d4aa5c7a20bd298e47eccf545363a20b36e460e53a4ca28a973e6f3c725131",
+      "issuer": "Chính phủ"
+    },
+    "dataset:48364:block:21:0:109": {
+      "document_id": "dataset:48364",
+      "source_ref": "block:21",
+      "start": 0,
+      "end": 109,
+      "article": "1",
+      "clause": "1",
+      "point": null,
+      "quote": "- Hiệu đính bản dịch do người yêu cầu công chứng tự dịch, mức giá thu bằng 50% số tiền của bản dịch tương ứng",
+      "version": "0e2fb1a846d4c5b9af3a35b35a7ab5a36547b377b8ab1623ffdfa70bd7e4aea0",
+      "issuer": "UBND tỉnh Bạc Liêu"
+    },
+    "dataset:95942:block:1357:0:161": {
+      "document_id": "dataset:95942",
+      "source_ref": "block:1357",
+      "start": 0,
+      "end": 161,
+      "article": "297",
+      "clause": "1",
+      "point": null,
+      "quote": "1. Biện pháp bảo đảm phát sinh hiệu lực đối kháng với người thứ ba từ khi đăng ký biện pháp bảo đảm hoặc bên nhận bảo đảm nắm giữ hoặc chiếm giữ tài sản bảo đảm.",
+      "version": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+      "issuer": "Quốc hội"
+    },
+    "dataset:95942:block:1362:3:119": {
+      "document_id": "dataset:95942",
+      "source_ref": "block:1362",
+      "start": 3,
+      "end": 119,
+      "article": "298",
+      "clause": "2",
+      "point": null,
+      "quote": "Trường hợp được đăng ký thì biện pháp bảo đảm phát sinh hiệu lực đối kháng với người thứ ba kể từ thời điểm đăng ký.",
+      "version": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+      "issuer": "Quốc hội"
+    },
+    "dataset:95942:block:1456:0:90": {
+      "document_id": "dataset:95942",
+      "source_ref": "block:1456",
+      "start": 0,
+      "end": 90,
+      "article": "319",
+      "clause": "2",
+      "point": null,
+      "quote": "2. Thế chấp tài sản phát sinh hiệu lực đối kháng với người thứ ba kể từ thời điểm đăng ký.",
+      "version": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+      "issuer": "Quốc hội"
+    },
+    "dataset:95942:block:2065:0:174": {
+      "document_id": "dataset:95942",
+      "source_ref": "block:2065",
+      "start": 0,
+      "end": 174,
+      "article": "468",
+      "clause": "1",
+      "point": null,
+      "quote": "Trường hợp các bên có thỏa thuận về lãi suất thì lãi suất theo thỏa thuận không được vượt quá 20%/năm của khoản tiền vay, trừ trường hợp luật khác có liên quan quy định khác.",
+      "version": "d1f1e0ac5c9beeb483b639f822f8fb246ea10c6031308c9c85d34eba9d603784",
+      "issuer": "Quốc hội"
+    },
+    "dataset:31905:block:419:0:391": {
+      "document_id": "dataset:31905",
+      "source_ref": "block:419",
+      "start": 0,
+      "end": 391,
+      "article": "26",
+      "clause": "4",
+      "point": null,
+      "quote": "4. Người có thẩm quyền xử lý vi phạm có thể dựa trên văn bản cam kết xác nhận hàng hóa, dịch vụ giả mạo nhãn hiệu, chỉ dẫn địa lý của chủ thể quyền sở hữu công nghiệp, văn bản ý kiến chuyên môn của cơ quan nhà nước về sở hữu công nghiệp, văn bản kết luận giám định để xác định hành vi vi phạm nhưng phải chịu trách nhiệm pháp lý đối với kết luận vi phạm và quyết định xử lý vi phạm của mình.",
+      "version": "82cda11dd11c5ff19d57de9db92b945d05d899657b47872cce2775acebfc36e3",
+      "issuer": "Chính phủ"
+    },
+    "dataset:159372:block:60:0:165": {
+      "document_id": "dataset:159372",
+      "source_ref": "block:60",
+      "start": 0,
+      "end": 165,
+      "article": "6",
+      "clause": "1",
+      "point": "a",
+      "quote": "a) Thời điểm có hiệu lực của đăng ký đối với quyền sử dụng đất, tài sản gắn liền với đất là thời điểm cơ quan đăng ký ghi, cập nhật nội dung đăng ký vào Sổ địa chính",
+      "version": "c2f4d202f6caacbdaa8e09fee5359ed65817151288dd6293ffaa08f9cef43b4c",
+      "issuer": "Chính phủ"
+    }
+  }
+}

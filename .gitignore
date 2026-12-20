@@ -4,12 +4,11 @@ __pycache__/
 
 .vscode/
 .venv/
-runtime/lightrag/
+runtime/
 deploy/lightrag/.env.*
 !deploy/lightrag/.env.example
 backend/.env.lightrag
 
-runtime/analyses/
 *.sqlite3
 *.sqlite3-journal
 *.sqlite3-wal
