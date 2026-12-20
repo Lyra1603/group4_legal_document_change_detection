@@ -10,7 +10,7 @@ Từ gốc repo, dùng Python 3.12 và requirements-demo.txt. Tải artifact DAT
 python data/legal-dataset-study/find_gold_candidates.py
 python -m unittest discover -s test/data_suite
 python data/gold/evaluate_linker.py --include-drafts --output runtime/lightrag/b2/preview.json
-python data/gold/evaluate_linker.py
+python data/gold/evaluate_linker.py --check-readiness
 ```
 
 Script xuất `runtime/gold-candidates.csv`. Mỗi VBHN phải có đúng hai thành viên có metadata, không có cạnh hợp nhất thiếu metadata và có quan hệ sửa đổi hoặc bổ sung một chiều từ S đến V1. Đây là bộ lọc ứng viên. Cần đối chiếu phần mở đầu của văn bản hợp nhất và kiểm tra từng chỉ thị trước khi duyệt.
@@ -29,13 +29,14 @@ Các DOCX thí điểm được chuyển từ HTML của dataset th1nhng0/vietna
 
 ## Đánh giá
 
-Mặc định chỉ tính REVIEWED ngoài tập technical. Năm ca đầu mang split=technical, được giữ riêng để kiểm thử kể cả khi đã duyệt. Khi chưa có ca duyệt, báo cáo chính thức rỗng. Dùng --include-drafts cho kết quả thử. Mỗi khóa gồm mã ca, operation và target_locator. Loại OTHER_DOCUMENT, bỏ phần mô tả vị trí neo sau địa chỉ chuẩn và tính số lần xuất hiện của từng khóa. UNRESOLVED vẫn được tính theo vị trí Linker trả về. Precision hoặc recall không có mẫu số được ghi null. Báo cáo ghi missed, extra, SHA của origin/main cục bộ và HEAD.
+Mặc định chỉ tính ca REVIEWED ngoài tập technical và chỉ xuất báo cáo chính thức khi có ít nhất 30 ca hợp lệ. Năm ca đầu mang split=technical, được giữ riêng để kiểm thử kể cả khi đã duyệt. `--check-readiness` không chạy Linker; lệnh in số ca đủ điều kiện, tách riêng ca kỹ thuật và ca lỗi, trả mã 2 khi chưa đủ điều kiện. Kiểm tra bốn dòng manifest mỗi ca, người duyệt khác người gán nhãn, SHA-256, bằng chứng khớp DOCX, bộ ba nguồn không trùng và không còn nhãn hay ghi chú chưa xử lý. Đây là kiểm tra kỹ thuật, không thay thế người duyệt độc lập. Dùng `--include-drafts` cho kết quả thử. Mỗi khóa gồm mã ca, operation và target_locator. Loại OTHER_DOCUMENT, bỏ phần mô tả vị trí neo sau địa chỉ chuẩn và tính số lần xuất hiện của từng khóa. UNRESOLVED vẫn được tính theo vị trí Linker trả về. Precision hoặc recall không có mẫu số được ghi null. Báo cáo ghi missed, extra, SHA của origin/main cục bộ và HEAD.
 
 ### Kiểm tra nội dung và phân loại lỗi
 
 ```bash
 python -B -m unittest discover -s test/data_suite -v
 python -X utf8 data/gold/evaluate_linker.py --gold-dir data/gold --include-drafts --report runtime/gold-preview.json
+python -X utf8 data/gold/evaluate_linker.py --gold-dir data/gold --check-readiness
 python -X utf8 data/gold/evaluate_linker.py --gold-dir data/gold --report runtime/gold-baseline.json
 ```
 
@@ -68,6 +69,8 @@ Giữ nguyên after_text và bằng chứng VBHN. Trường after_review ở c�
 Các ca vẫn là technical, UNREVIEWED. Báo cáo analysis-5-cases.md là kết quả lịch sử ở 481bd93.
 
 ## Rà nguồn dân sự trước khi gán nhãn
+
+Xem [bàn giao rà nguồn và kiểm duyệt độc lập](source-review-handoff.md) để tiếp tục lấy nguồn và xác nhận từng ca.
 
 Sau khi tạo runtime/gold-candidates.csv theo hướng dẫn trên, chạy
 `python data/gold/screen_candidates.py PATH_TO_CONTENT_PARQUET` với bản đã ghim.

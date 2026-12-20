@@ -5,6 +5,7 @@ Xem [quy ước gán nhãn, nguồn và kiểm duyệt](gold/README.md). Dùng P
 ```bash
 python -B -m unittest discover -s test/data_suite -v
 python data/legal-dataset-study/find_gold_candidates.py --output runtime/gold-candidates.csv
+python -X utf8 data/gold/evaluate_linker.py --gold-dir data/gold --check-readiness
 python -X utf8 data/gold/evaluate_linker.py --gold-dir data/gold --report runtime/gold-baseline.json
 ```
 
@@ -31,4 +32,4 @@ Trên main `35ef49380dbb72e272fd0a223d2dc14ea92d0da0`, 5 ca UNREVIEWED có 29 đ
 
 Không đưa data/gold vào nguồn nạp LightRAG. Giữ manifest của bộ gold độc lập với data/manifest.csv.
 
-[Báo cáo lỗi lịch sử](gold/analysis-5-cases.md) giữ nguyên số liệu trước khi tách đơn vị ADD/REPEAL. Theo [quy ước hiện tại](gold/README.md#kiểm-tra-nội-dung-và-phân-loại-lỗi), 1/1 đích ADD đã định vị khớp khoản mới. Trong 3 đích AMEND đã định vị, 1 khớp trước, 0 khớp sau. Chưa có đích REPEAL khớp vị trí để so nội dung. Năm ca technical chỉ dùng kiểm thử. Chưa có kết quả nghiệm thu trên tập dân sự đã duyệt.
+[Báo cáo lỗi lịch sử](gold/analysis-5-cases.md) giữ nguyên số liệu trước khi tách đơn vị ADD/REPEAL. Theo [quy ước hiện tại](gold/README.md#kiểm-tra-nội-dung-và-phân-loại-lỗi), 1/1 đích ADD đã định vị khớp khoản mới. Trong 3 đích AMEND đã định vị, 1 khớp trước, 0 khớp sau. Chưa có đích REPEAL khớp vị trí để so nội dung. Các số trên là kết quả lịch sử, không phải điểm hiện tại. Năm ca technical chỉ dùng kiểm thử. Báo cáo chính thức chỉ được xuất khi có ít nhất 30 ca REVIEWED hợp lệ ngoài tập technical.
