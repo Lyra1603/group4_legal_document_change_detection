@@ -19,7 +19,47 @@ try:
     from find_gold_candidates import triples, rank
 finally:
     sys.path.pop(0)
-from data.gold.evaluate_linker import measure
+from data.gold.evaluate_linker import compare_text, diagnose, measure, without_notes
+
+
+class LinkerDiagnostics(unittest.TestCase):
+    def setUp(self):
+        self.item = dict(amendment_id='x', operation='AMEND', target_locator='Điều 1',
+                         instruction={'source_refs':['block:1']}, before_text='30 ngày',
+                         after_text='15 ngày', applicability='APPLIES', review_reason='')
+        self.gold = {'directives':[self.item]}
+        self.pred = dict(self.item, locator='Điều 1')
+
+    def test_failure_types(self):
+        for changes, errors in [
+            ({}, []),
+            ({'operation':'ADD'}, ['WRONG_OPERATION']),
+            ({'locator':'Điều 2'}, ['WRONG_TARGET']),
+            ({'before_text':None}, ['WRONG_BEFORE']),
+            ({'after_text':'16 ngày'}, ['WRONG_AFTER']),
+            ({'before_text':'', 'after_text':None}, ['WRONG_BEFORE','WRONG_AFTER']),
+            ({'instruction':{'source_refs':['block:8']}}, ['MISSED_INSTRUCTION']),
+        ]:
+            with self.subTest(changes=changes):
+                records, _ = diagnose(self.gold, [dict(self.pred, **changes)])
+                self.assertEqual(records[0]['errors'], errors)
+
+    def test_reserve_exact_match_and_count_unexpanded_target(self):
+        second = dict(self.item, amendment_id='y', target_locator='Điều 2')
+        self.gold['directives'].append(second)
+        records, extras = diagnose(self.gold, [dict(self.pred, locator='Điều 2')])
+        self.assertEqual({r['id']:r['errors'] for r in records}, {'x':['MISSING_TARGET'], 'y':[]})
+        self.assertFalse(extras)
+
+    def test_editorial_spans_only(self):
+        notes = [dict(offset=2, marker='[3]')]
+        self.assertTrue(compare_text('1.[3] 30 ngày', '1. 30 ngày', notes)['match'])
+        self.assertFalse(compare_text('1.[3] 30 ngày', '1. 3 ngày', notes)['match'])
+        self.assertFalse(compare_text('1.[3] 30 ngày', '1. 30 ngày')['match'])
+        self.assertTrue(compare_text('54. Thu', '5. Thu', [dict(offset=1,marker='4')])['match'])
+        self.assertFalse(compare_text('54. Thu', '5. Thu')['match'])
+        with self.assertRaises(ValueError):
+            without_notes('1.[4] 30 ngày', notes)
 
 
 class GoldCases(unittest.TestCase):
@@ -89,6 +129,11 @@ class GoldCases(unittest.TestCase):
                         number = records[role]['document_number']
                         self.assertIn(''.join(number.split()).casefold(), ''.join(body.split()).casefold())
                 self.assertTrue(gold['directives'])
+                by_id = {d['amendment_id']:d for d in gold['directives']}
+                for key, spans in gold.get('editorial_notes', {}).items():
+                    without_notes(by_id[key]['after_text'], spans)
+                for key, block in gold.get('instruction_blocks', {}).items():
+                    self.assertIn(block, by_id[key]['instruction']['source_refs'])
                 self.assertEqual(len({d['amendment_id'] for d in gold['directives']}), len(gold['directives']))
                 for item in gold['directives']:
                     validate_amendment(item, boundary.documents, boundary.clauses)

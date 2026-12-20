@@ -433,5 +433,57 @@
       "needs_review": true,
       "review_reason": "Bản nháp cần người thứ hai đối chiếu V1, S và VBHN."
     }
-  ]
+  ],
+  "editorial_notes": {
+    "case_005:1": [
+      {
+        "offset": 1,
+        "marker": "3"
+      }
+    ],
+    "case_005:2": [
+      {
+        "offset": 1,
+        "marker": "4"
+      }
+    ],
+    "case_005:3": [
+      {
+        "offset": 1,
+        "marker": "5"
+      }
+    ],
+    "case_005:4": [
+      {
+        "offset": 1,
+        "marker": "6"
+      }
+    ],
+    "case_005:5": [
+      {
+        "offset": 843,
+        "marker": "6"
+      },
+      {
+        "offset": 1371,
+        "marker": "7"
+      },
+      {
+        "offset": 3946,
+        "marker": "8"
+      }
+    ],
+    "case_005:6": [
+      {
+        "offset": 1,
+        "marker": "8"
+      }
+    ],
+    "case_005:7": [
+      {
+        "offset": 2,
+        "marker": "9"
+      }
+    ]
+  }
 }

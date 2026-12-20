@@ -1,4 +1,4 @@
-"""Score unmodified Amendment Linker by operation and exact legal locator."""
+"""Measure locator matches and diagnose source-aligned content differences."""
 import argparse
 from collections import Counter, defaultdict
 import csv
@@ -22,8 +22,109 @@ def predictions(folder):
     for item in items:
         if item['applicability'] == 'OTHER_DOCUMENT':
             continue
-        locator = item['target_locator'].split(' (')[0].split(' ·')[0]
-        yield item['operation'], locator
+        locator = item['target_locator']
+        if locator.startswith('Điều '):
+            locator = locator.split(' (')[0].split(' ·')[0]
+        yield dict(item, locator=locator)
+
+
+def normalize(text):
+    return None if text is None else ' '.join(text.split())
+
+
+def without_notes(text, notes):
+    """Strip only explicitly annotated VBHN spans, never generic numbers."""
+    end = len(text)
+    for note in sorted(notes, key=lambda n: n['offset'], reverse=True):
+        pos, marker = note['offset'], note['marker']
+        if not marker or pos < 0 or pos + len(marker) > end or not text.startswith(marker, pos):
+            raise ValueError(f'Invalid editorial annotation at {pos}')
+        text = text[:pos] + text[pos+len(marker):]
+        end = pos
+    return text
+
+
+def compare_text(expected, actual, notes=()):
+    clean = without_notes(expected, notes) if notes else expected
+    left, right = normalize(clean), normalize(actual)
+    if left == right or normalize(expected) == right:
+        return {'match': True, 'notes_ignored': len(notes)}
+    if right is None or left is None:
+        return {'match': False, 'reason': 'MISSING' if right is None else 'UNEXPECTED'}
+    start = next((i for i, (a, b) in enumerate(zip(left, right)) if a != b),
+                 min(len(left), len(right)))
+    return dict(match=False, reason='DIFFERENT', offset=start,
+                expected=left[max(0, start-30):start+60], actual=right[max(0, start-30):start+60])
+
+
+def diagnose(gold, predictions):
+    """Use the S block to distinguish missed instructions from unresolved targets."""
+    remaining = set(range(len(predictions)))
+    records = []
+    groups = defaultdict(list)
+    for d in gold['directives']:
+        block = gold.get('instruction_blocks', {}).get(d['amendment_id'],
+                                                        d['instruction']['source_refs'][0])
+        if block not in d['instruction']['source_refs']:
+            raise ValueError('Instruction anchor outside source evidence')
+        groups[block].append(d)
+    for block, directives in groups.items():
+        hits = [i for i in sorted(remaining) if block in predictions[i]['instruction']['source_refs']]
+        # Reserve exact pairs first. One unresolved output cannot earn several matches.
+        pending = list(directives)
+        for mode in ('pair', 'locator', 'operation', 'any'):
+            for d in pending.copy():
+                choices = []
+                for i in hits:
+                    if i not in remaining:
+                        continue
+                    pred = predictions[i]
+                    op = pred['operation'] == d['operation']
+                    loc = pred['locator'] == d['target_locator']
+                    if not {'pair': op and loc, 'locator': loc, 'operation': op, 'any': True}[mode]:
+                        continue
+                    choices.append(i)
+                if not choices:
+                    continue
+                idx = choices[0]
+                remaining.remove(idx)
+                pending.remove(d)
+                pred = predictions[idx]
+                errors = []
+                rec = dict(id=d['amendment_id'], block=block, operation=d['operation'],
+                           locator=d['target_locator'], prediction=pred['amendment_id'],
+                           predicted_operation=pred['operation'], predicted_locator=pred['locator'],
+                           applicability=pred['applicability'], reason=pred['review_reason'], errors=errors)
+                if pred['operation'] != d['operation']:
+                    errors.append('WRONG_OPERATION')
+                if pred['locator'] != d['target_locator']:
+                    errors.append('UNRESOLVED_TARGET' if pred['applicability']=='UNRESOLVED'
+                                  else 'WRONG_TARGET')
+                if not errors:
+                    for side in ('before', 'after'):
+                        key = side+'_text'
+                        notes = gold.get('editorial_notes', {}).get(d['amendment_id'], []) if side=='after' else []
+                        rec[side] = compare_text(d[key], pred[key], notes)
+                        if not rec[side]['match']:
+                            errors.append('WRONG_'+side.upper())
+                records.append(rec)
+        for d in pending:
+            records.append(dict(id=d['amendment_id'], block=block, operation=d['operation'],
+                                locator=d['target_locator'],
+                                errors=['MISSING_TARGET' if hits else 'MISSED_INSTRUCTION']))
+    extras = [dict(id=predictions[i]['amendment_id'], blocks=predictions[i]['instruction']['source_refs'],
+                   operation=predictions[i]['operation'], locator=predictions[i]['locator'],
+                   reason=predictions[i]['review_reason']) for i in sorted(remaining)]
+    return records, extras
+
+
+def summarize(records):
+    result = {}
+    for op in sorted({r['operation'] for r in records}):
+        rows = [r for r in records if r['operation']==op and 'before' in r]
+        counts = {side: sum(r[side]['match'] for r in rows) for side in ('before','after')}
+        result[op] = dict(compared=len(rows), **counts, both=sum(not r['errors'] for r in rows))
+    return result
 
 
 def measure(expected, actual):
@@ -43,6 +144,7 @@ def measure(expected, actual):
 def evaluate(gold_dir=HERE, include_drafts=False):
     sha = lambda ref: subprocess.check_output(['git','rev-parse',ref], cwd=ROOT, text=True).strip()
     expected, actual, cases = [], [], []
+    diagnostics, unmatched = [], []
     groups = defaultdict(list)
     with (gold_dir/'manifest.csv').open(encoding='utf-8-sig', newline='') as stream:
         for row in csv.DictReader(stream):
@@ -57,9 +159,18 @@ def evaluate(gold_dir=HERE, include_drafts=False):
         cases.append(case)
         for item in gold['directives']:
             expected.append((case, item['operation'], item['target_locator']))
-        actual.extend((case, *p) for p in predictions(folder))
+        found = list(predictions(folder))
+        actual.extend((case, p['operation'], p['locator']) for p in found)
+        records, extras = diagnose(gold, found)
+        diagnostics.extend(dict(case=case, **r) for r in records)
+        unmatched.extend(dict(case=case, **r) for r in extras)
+    counts = Counter(e for r in diagnostics for e in r['errors'])
+    categories = ('MISSED_INSTRUCTION', 'WRONG_OPERATION', 'WRONG_TARGET', 'UNRESOLVED_TARGET',
+                  'MISSING_TARGET', 'WRONG_BEFORE', 'WRONG_AFTER')
     return dict(main_sha=sha('origin/main'), evaluated_sha=sha('HEAD'), include_drafts=include_drafts,
-                cases=cases, **measure(expected, actual))
+                cases=cases, **measure(expected, actual), content_by_operation=summarize(diagnostics),
+                error_counts={key: counts[key] for key in categories},
+                diagnostics=diagnostics, unmatched_predictions=unmatched)
 
 
 if __name__ == '__main__':

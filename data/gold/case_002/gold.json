@@ -709,5 +709,87 @@
       "needs_review": true,
       "review_reason": "Bản nháp cần người thứ hai đối chiếu V1, S và VBHN."
     }
-  ]
+  ],
+  "instruction_blocks": {
+    "case_002:1": "block:10",
+    "case_002:2": "block:14"
+  },
+  "editorial_notes": {
+    "case_002:1": [
+      {
+        "offset": 2,
+        "marker": "[3]"
+      }
+    ],
+    "case_002:2": [
+      {
+        "offset": 2,
+        "marker": "[6]"
+      }
+    ],
+    "case_002:3": [
+      {
+        "offset": 63,
+        "marker": "[7]"
+      }
+    ],
+    "case_002:4": [
+      {
+        "offset": 25,
+        "marker": "[12]"
+      }
+    ],
+    "case_002:5": [
+      {
+        "offset": 348,
+        "marker": "[2]"
+      }
+    ],
+    "case_002:6": [
+      {
+        "offset": 60,
+        "marker": "[4]"
+      }
+    ],
+    "case_002:7": [
+      {
+        "offset": 46,
+        "marker": "[5]"
+      }
+    ],
+    "case_002:8": [
+      {
+        "offset": 66,
+        "marker": "[8]"
+      }
+    ],
+    "case_002:9": [
+      {
+        "offset": 44,
+        "marker": "[10]"
+      }
+    ],
+    "case_002:10": [
+      {
+        "offset": 70,
+        "marker": "[11]"
+      }
+    ],
+    "case_002:11": [
+      {
+        "offset": 24,
+        "marker": "[9]"
+      }
+    ],
+    "case_002:12": [
+      {
+        "offset": 27,
+        "marker": "[13]"
+      },
+      {
+        "offset": 484,
+        "marker": "[14]"
+      }
+    ]
+  }
 }

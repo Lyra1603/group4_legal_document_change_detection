@@ -30,3 +30,23 @@ Các DOCX thí điểm được chuyển từ HTML của dataset th1nhng0/vietna
 ## Đánh giá
 
 Mặc định chỉ tính REVIEWED. Khi chưa có ca duyệt, báo cáo chính thức rỗng. Dùng --include-drafts cho kết quả thử. Mỗi khóa gồm mã ca, operation và target_locator. Loại OTHER_DOCUMENT, bỏ phần mô tả vị trí neo sau địa chỉ chuẩn và tính số lần xuất hiện của từng khóa. UNRESOLVED vẫn được tính theo vị trí Linker trả về. Precision hoặc recall không có mẫu số được ghi null. Báo cáo ghi missed, extra, SHA của origin/main cục bộ và HEAD.
+
+### Kiểm tra nội dung và phân loại lỗi
+
+```bash
+python -B -m unittest discover -s test/data_suite -v
+python -X utf8 data/gold/evaluate_linker.py --gold-dir data/gold --include-drafts --report runtime/gold-preview.json
+python -X utf8 data/gold/evaluate_linker.py --gold-dir data/gold --report runtime/gold-baseline.json
+```
+
+[Báo cáo 5 ca đầu](analysis-5-cases.md) giải thích từng vị trí sai. Điểm theo thao tác và vị trí vẫn được tính như trước. Phần diagnostics ghép riêng theo block chỉ thị S, ưu tiên cặp đúng, sau đó cùng vị trí, cùng thao tác rồi các dự đoán còn lại. Mỗi đầu ra chỉ được dùng một lần. Mặc định dùng block đầu trong instruction. Nếu trích dẫn chứa cả tiêu đề chung, instruction_blocks chỉ ra block chỉ thị con. Các dự đoán dư nằm trong unmatched_predictions.
+
+| Mã | Cách đọc |
+| --- | --- |
+| MISSED_INSTRUCTION | Không có đầu ra cùng block chỉ thị S trong phạm vi V1 |
+| WRONG_OPERATION | Khác thao tác |
+| WRONG_TARGET / UNRESOLVED_TARGET | Trỏ sai vị trí / chưa phân giải được vị trí |
+| MISSING_TARGET | Có nhận diện chỉ thị nhưng không đủ đầu ra cho từng đích |
+| WRONG_BEFORE / WRONG_AFTER | Đúng thao tác và vị trí nhưng thiếu, thừa hoặc khác nội dung |
+
+content_by_operation đếm số cặp được so, khớp trước, khớp sau và khớp cả hai. Một nhãn có thể có nhiều lỗi. Chênh lệch chuỗi là dấu hiệu cần đối chiếu nguồn, không tự động chứng minh khác nghĩa. Giữ nguyên chữ hoa, dấu câu và số pháp lý. Chuẩn hóa khoảng trắng. Chỉ bỏ dấu chú thích đã liệt kê trong editorial_notes của từng amendment_id khi so after_text. offset tính từ 0 theo ký tự Unicode trong after_text gốc, marker phải khớp tại vị trí đó. Không sửa trích dẫn gốc. Mọi thay đổi đoạn trích phải kiểm tra lại các offset và SHA-256.
