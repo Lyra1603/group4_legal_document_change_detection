@@ -1,0 +1,53 @@
+{
+  "status": "MISSING_SOURCE",
+  "missing": [
+    "vbhn"
+  ],
+  "metadata": {
+    "v1_id": "12675",
+    "s_id": "32874",
+    "vbhn_id": "111436",
+    "v1_number": "103/2008/NĐ-CP",
+    "s_number": "214/2013/NĐ-CP",
+    "vbhn_number": "25/VBHN-BTC",
+    "s_type": "Nghị định",
+    "directive_estimate": "",
+    "preferred": "0",
+    "id": "111436",
+    "title": "Văn bản hợp nhất số 25/VBHN-BTC Về bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới",
+    "so_ky_hieu": "25/VBHN-BTC",
+    "v1_in_civil": "1",
+    "s_in_civil": "1"
+  },
+  "article_candidates": [],
+  "possible_instructions": [
+    {
+      "p": 3,
+      "text": "Sửa đổi, bổ sung một số điều của Nghị định số 103/2008/NĐ-CP "
+    },
+    {
+      "p": 8,
+      "text": "Căn cứ Luật Kinh doanh bảo hiểm ngày 09 tháng 12 năm 2000 và Luật sửa đổi, bổ sung một số điều của Luật Kinh doanh bảo hiểm ngày 24 tháng 11 năm 2010;"
+    },
+    {
+      "p": 10,
+      "text": "Chính phủ ban hành Nghị định sửa đổi, bổ sung một số điều của Nghị định số 103/2008/NĐ-CP ngày 16 tháng 9 năm 2008 của Chính phủ về bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới,"
+    },
+    {
+      "p": 11,
+      "text": "Điều 1. Sửa đổi, bổ sung một số điều của Nghị định số 103/2008/NĐ-CP ngày 16 tháng 9 năm 2008 của Chính phủ về bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới như sau:"
+    },
+    {
+      "p": 12,
+      "text": "1. Sửa đổi Khoản 2 Điều 4 như sau:"
+    },
+    {
+      "p": 14,
+      "text": "2. Sửa đổi Khoản 9 Điều 20 như sau:"
+    },
+    {
+      "p": 16,
+      "text": "3. Sửa đổi Khoản 5 Điều 21 như sau:"
+    }
+  ]
+}

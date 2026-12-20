@@ -1,0 +1,25 @@
+{
+  "status": "MISSING_SOURCE",
+  "missing": [
+    "s",
+    "vbhn"
+  ],
+  "metadata": {
+    "v1_id": "47435",
+    "s_id": "97046",
+    "vbhn_id": "106601",
+    "v1_number": "56/2014/TT-BCT",
+    "s_number": "51/2015/TT-BCT",
+    "vbhn_number": "01/VBHN-BCT",
+    "s_type": "Thông tư",
+    "directive_estimate": "",
+    "preferred": "0",
+    "id": "106601",
+    "title": "Văn bản hợp nhất số 01/VBHN-BCT Quy định phương pháp xác định giá phát điện, trình tự kiểm tra hợp đồng mua bán điện",
+    "so_ky_hieu": "01/VBHN-BCT",
+    "v1_in_civil": "1",
+    "s_in_civil": "1"
+  },
+  "article_candidates": [],
+  "possible_instructions": []
+}

@@ -66,3 +66,22 @@ Giữ nguyên after_text và bằng chứng VBHN. Trường after_review ở c�
 - Case_003 giữ nguyên cách chấm từng khoản. Case_005 đối chiếu [Công báo 971+972](https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-47-vbhn-btc-14494.htm). Chú thích 3–9 ở trang PDF 4, 4, 5, 5, 6, 7, 12 theo thứ tự. Chỉ xóa ký hiệu đúng offset khi so sánh. [Bản ghi 44701](https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=44701) xác nhận số 153/2013/TT-BTC, không truyền số hiệu để ép kết quả Linker.
 
 Các ca vẫn là technical, UNREVIEWED. Báo cáo analysis-5-cases.md là kết quả lịch sử ở 481bd93.
+
+## Rà nguồn dân sự trước khi gán nhãn
+
+Sau khi tạo runtime/gold-candidates.csv theo hướng dẫn trên, chạy
+`python data/gold/screen_candidates.py PATH_TO_CONTENT_PARQUET` với bản đã ghim.
+Cần pyarrow và lxml. Chạy lại từ danh sách đầy đủ, không dùng --limit.
+
+Trong 926 bộ, 45 bộ có V1 trong danh sách ứng viên dân sự, 30 bộ có cả S trong danh sách.
+Xem screening/inventory.csv theo ID và số hiệu. Các cột kết thúc bằng _p đếm
+đoạn HTML p chứa chữ hoặc số. Có 44/45 V1, 43/45 S và 0/45 VBHN có đoạn
+như vậy. Đây là số bộ, có văn bản dùng chung. Thành viên danh sách chưa xác
+nhận phạm vi nghiệp vụ. Cần lấy bản hợp nhất từ nguồn khác và đối chiếu cả
+số hiệu, cơ quan, ngày cùng các văn bản thành phần trước khi lập đáp án.
+
+screening/<vbhn_id>.json lưu các câu có từ khóa trong S để rà thủ công.
+p là thứ tự thẻ p trong HTML từ 1, không phải block của DOCX. Xem đoạn theo
+ID trong runtime/b2-source/<id>.json sau khi chạy. Có thể có câu dẫn,
+chỉ dẫn nhắm tới văn bản khác hoặc thiếu chỉ dẫn. Không tính danh sách này
+vào nhãn, không suy diễn nội dung sau sửa khi VBHN thiếu.
