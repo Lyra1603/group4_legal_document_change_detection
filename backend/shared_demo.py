@@ -93,7 +93,7 @@ def _inspect_upload(upload, document_id, role, inspect):
 
 
 def create_app(*, settings=None, runtime=None, service=None, document_graph_path=None, semantic_graph_cases=None, knowledge_results=None,
-               indexed_corpus=None, snapshot_root=None, indexed_catalog=None, corpus_reader=None, impact_model=None):
+               indexed_corpus=None, snapshot_root=None, indexed_catalog=None, corpus_reader=None, impact_model=None, analysis_store_path=None):
     snapshot_root = Path(snapshot_root or ROOT)
     snapshot_catalog = Path(indexed_catalog or snapshot_root / CATALOG_PATH)
     binding_verifier = BindingVerifier()
@@ -388,7 +388,8 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
     add_analysis_routes(app, catalog, _inspect_upload, service.context, graph_for_impact, decorate_lookup,
                         snapshot_root=snapshot_root, impact_model=impact_model,
                          direct_model=getattr(service, 'semantic_model', None),
-                        semantic_b=semantic_b)
+                        semantic_b=semantic_b,
+                        analysis_store_path=analysis_store_path or (Path(runtime) if runtime else snapshot_root / "runtime/analyses") / "analysis.sqlite3")
 
     def integration_status():
         graph = require_document_graph()
@@ -553,6 +554,7 @@ def main():
     parser.add_argument('--host', default='127.0.0.1')
     parser.add_argument('--port', type=int, default=8000)
     parser.add_argument('--provider-env-file', type=Path)
+    parser.add_argument('--analysis-store', type=Path, default=ROOT / 'runtime/analyses/analysis.sqlite3')
     parser.add_argument('--runtime-dir', type=Path, help='Local working files and rate-control diagnostics')
     parser.add_argument('--document-graph-file', type=Path)
     parser.add_argument('--knowledge-results', type=Path, help='Directory produced by the civil semantic CLI')
@@ -596,7 +598,7 @@ def main():
     import uvicorn
     uvicorn.run(create_app(settings=settings, runtime=args.runtime_dir, document_graph_path=args.document_graph_file,
                            semantic_graph_cases=args.semantic_graph_cases, knowledge_results=args.knowledge_results, indexed_corpus=indexed_corpus,
-                           indexed_catalog=args.indexed_corpus_catalog),
+                           indexed_catalog=args.indexed_corpus_catalog, analysis_store_path=args.analysis_store),
                 host=args.host, port=args.port, workers=1, proxy_headers=False)
 
 

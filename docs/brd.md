@@ -302,7 +302,7 @@ Kết quả cần hiển thị nội dung cũ/mới cạnh nhau hoặc theo các
 
 Tóm tắt báo cáo phải nhất quán với kết quả chi tiết. Không dùng tổng số Điều thay đổi thay thế cho tổng số thay đổi nội dung quy định mà không ghi rõ đơn vị đếm.
 
-Phiên bản đầu không bắt buộc xuất báo cáo thành PDF/DOCX, quản lý tài khoản, lưu lịch sử hoặc cung cấp chức năng cộng tác.
+Phiên bản đầu không bắt buộc xuất báo cáo thành PDF/DOCX, quản lý tài khoản hoặc cung cấp chức năng cộng tác.
 
 Người dùng có thể yêu cầu thử lại sau lỗi dịch vụ. Hệ thống dùng lại dữ liệu trung gian còn hợp lệ nếu còn lưu, hoặc tạo lượt phân tích mới với nguồn cần thiết nếu đã cleanup. Hủy chủ động trước khi có kết quả theo E6 tiếp tục là đề xuất; đưa vào bản đầu cần đặc tả hành vi dừng bước tiếp theo, tác vụ còn chạy và cleanup.
 
@@ -409,3 +409,7 @@ Các tài liệu kỹ thuật cần được cập nhật theo phạm vi nghiệ
 | Architecture | Thiết kế luồng agent dùng LightRAG và kho tri thức để truy xuất, dùng LLM cùng bộ quy tắc lĩnh vực dân sự để phân tích. Cách tìm và kiểm chứng quan hệ gián tiếp cần được hoàn thiện qua nghiên cứu và thử nghiệm. |
 | README | Phạm vi và trạng thái triển khai thực tế. |
 | Hướng dẫn gán nhãn và kế hoạch đánh giá | Đáp án tham chiếu và cách đo chất lượng truy xuất, thay đổi trực tiếp và tác động gián tiếp. |
+
+### Lưu phiên rà soát
+
+Phiên bản hiện tại lưu báo cáo đa đích, bằng chứng và quyết định rà soát qua các lần khởi động ứng dụng trên máy chủ local. Người dùng chọn phiên đã lưu để đọc lại và bổ sung nguồn; hệ thống xác minh mã băm trước khi chạy lại. Giữ kết quả có căn cứ khi lượt thay thế thất bại. Kết thúc phiên trên UI bỏ trạng thái hiển thị; bản lưu máy chủ tiếp tục phục vụ xem lại.
