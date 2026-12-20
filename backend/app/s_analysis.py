@@ -100,8 +100,11 @@ class Analysis:
                 report = target['report']
                 target['status'] = report['status']
                 analyzed += any(result['text_diff'] is not None for result in report['results'])
-                warnings = {issue['amendment_id']: issue for issue in report['warnings']
-                            if issue['amendment_id']}
+                warnings = {}
+                for issue in report['warnings']:
+                    aid = issue.get('amendment_id')
+                    if aid and (aid not in warnings or issue.get('stage') == 'linker'):
+                        warnings[aid] = issue
                 for result in report['results']:
                     item = result['amendment']
                     identity = instruction_id(item['instruction'])
