@@ -116,6 +116,49 @@ class SAnalysisTests(unittest.TestCase):
                 self.assertEqual(client.get(url).json(), final)
                 self.assertFalse(any(entry['target_id'] == entries[1].number for entry in final['errors']))
                 self.assertEqual(client.get('/api/demo/analyses/unknown').status_code, 404)
+            # Reopen the same SQLite database in a fresh application instance.
+            with TestClient(create_app(settings={}, runtime=Path(runtime))) as restarted:
+                self.assertEqual(restarted.get(url).json(), final)
+                recent = restarted.get('/api/demo/analyses').json()['analyses']
+                self.assertIn(final['analysis_id'], [entry['analysis_id'] for entry in recent])
+                self.assertEqual(restarted.get(url + '/report.docx').status_code, 200)
+                wrong = restarted.post(url + '/targets/' + quote(entries[1].number, safe=''),
+                                       data={'candidate_id': entries[1].id},
+                                       files={'doc_s': file(source), 'doc_v1': file(paths[0])}).json()
+                self.assertEqual(wrong['targets'][0]['report'], final['targets'][0]['report'])
+                self.assertEqual(wrong['targets'][1]['report'], final['targets'][1]['report'])
+            import sqlite3
+            from contextlib import closing
+            with closing(sqlite3.connect(Path(runtime) / 'analysis.sqlite3')) as db:
+                self.assertGreaterEqual(db.execute('SELECT count(*) FROM analysis_revisions').fetchone()[0], 2)
+            from backend.app.s_analysis import PersistentAnalysisStore
+            from fastapi import HTTPException
+            left = PersistentAnalysisStore(Path(runtime) / 'analysis.sqlite3')
+            right = PersistentAnalysisStore(Path(runtime) / 'analysis.sqlite3')
+            aid = final['analysis_id']
+            with self.assertRaises(HTTPException) as conflict:
+                with left.access(aid) as old:
+                    old.attempt_errors[entries[0].number] = {'code': 'OLD', 'message': 'Old update'}
+                    with right.access(aid) as new:
+                        new.attempt_errors[entries[0].number] = {'code': 'NEW', 'message': 'New update'}
+            self.assertEqual(conflict.exception.detail['code'], 'ANALYSIS_CHANGED')
+            with right.access(aid) as saved:
+                self.assertEqual(saved.attempt_errors[entries[0].number]['code'], 'NEW')
+            from copy import deepcopy
+            from backend.app.schemas.s_report_validation import validate_s_report
+            for corrupt in ('count', 'hash', 'mapping', 'unresolved'):
+                invalid = deepcopy(final)
+                if corrupt == 'count':
+                    invalid['coverage']['targets_with_diff'] = 99
+                elif corrupt == 'hash':
+                    invalid['targets'][0]['source_bindings']['s']['content_sha256'] = '0' * 64
+                elif corrupt == 'mapping':
+                    invalid['targets'][0]['instruction_results'] = {'s:invalid': ['bogus']}
+                else:
+                    invalid['unresolved_amendments'][0]['amendment_id'] = 'missing'
+                with self.subTest(corrupt=corrupt), self.assertRaises(ValueError):
+                    validate_s_report(invalid)
+
 
 
     def test_pdf_preview_without_optional_reader_keeps_verified_candidate_available(self):

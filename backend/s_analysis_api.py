@@ -20,7 +20,7 @@ from .app.context.related_provisions import analyze_related_provisions
 from .app.document_processing.effect_extractor import extract_effect_info
 from .app.document_processing.target_lookup import base_document_numbers, discover_targets, file_digest
 from .app.pipeline import PipelineInputError, run_comparison
-from .app.s_analysis import Analysis, AnalysisStore, instruction_id, snapshot_id, source_binding
+from .app.s_analysis import Analysis, AnalysisStore, PersistentAnalysisStore, instruction_id, snapshot_id, source_binding
 from .main import DEADLINE_SECONDS, MAX_REFERENCE_FILES, _comparison_lock, _save_upload
 from .app.context.version_history import check_versions, describe_v1
 from .app.s_scope import check_scope, civil_metadata
@@ -39,8 +39,8 @@ class SemanticBQuery(BaseModel):
 
 
 def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_graph=None, decorate_lookup=None,
-                        *, snapshot_root=None, impact_model=None, direct_model=None, semantic_b=None):
-    store = AnalysisStore()
+                        *, snapshot_root=None, impact_model=None, direct_model=None, semantic_b=None, analysis_store_path=None):
+    store = PersistentAnalysisStore(analysis_store_path) if analysis_store_path is not None else AnalysisStore()
     scope_root = getattr(app.state, 'scope_root', Path(__file__).resolve().parents[1])
     version_history = getattr(app.state, 'version_history', lambda: None)
 
@@ -65,6 +65,11 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
                                       effects, scope_check=scope, version_check=versions))
 
         return inspect_upload(doc_s, 's', 'AMENDMENT', inspect)
+
+    @app.get('/api/demo/analyses')
+    def recent_analyses(response: Response):
+        response.headers['Cache-Control'] = 'no-store'
+        return {'analyses': store.recent() if analysis_store_path is not None else []}
 
     @app.get('/api/demo/analyses/{analysis_id}')
     def get_analysis(analysis_id: str, response: Response):

@@ -8,3 +8,9 @@ runtime/lightrag/
 deploy/lightrag/.env.*
 !deploy/lightrag/.env.example
 backend/.env.lightrag
+
+runtime/analyses/
+*.sqlite3
+*.sqlite3-journal
+*.sqlite3-wal
+*.sqlite3-shm
