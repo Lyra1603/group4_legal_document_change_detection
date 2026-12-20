@@ -104,11 +104,27 @@ def diagnose(gold, predictions):
                 if pred['locator'] != d['target_locator']:
                     errors.append('UNRESOLVED_TARGET' if pred['applicability']=='UNRESOLVED'
                                   else 'WRONG_TARGET')
+                review = gold.get('after_review', {}).get(d['amendment_id'])
+                if review:
+                    rec['after_review'] = review
                 if not errors:
                     for side in scored_sides(d['operation']):
                         key = side+'_text'
                         notes = gold.get('editorial_notes', {}).get(d['amendment_id'], []) if side=='after' else []
-                        rec[side] = compare_text(d[key], pred[key], notes)
+                        expected = d[key]
+                        if side == 'after' and review:
+                            if review['basis'] == 'CONFLICT':
+                                continue
+                            if review['basis'] != 'S':
+                                raise ValueError('Unknown comparison basis')
+                            quote = d['instruction']['quote']
+                            start, end = review['start'], review['end']
+                            if not 0 <= start < end <= len(quote):
+                                raise ValueError('Invalid instruction span')
+                            expected = quote[start:end]
+                            notes = ()
+                            rec['vbhn_comparison'] = compare_text(d[key], pred[key])
+                        rec[side] = compare_text(expected, pred[key], notes)
                         if not rec[side]['match']:
                             errors.append('WRONG_'+side.upper())
                 records.append(rec)
@@ -127,10 +143,12 @@ def summarize(records):
     for op in sorted({r['operation'] for r in records}):
         sides = scored_sides(op)
         rows = [r for r in records if r['operation']==op and all(s in r for s in sides)]
-        counts = {s: sum(r[s]['match'] for r in rows) if s in sides else None
+        eligible = [r for r in records if r['operation'] == op]
+        denominators = {s: sum(s in r for r in eligible) for s in sides}
+        counts = {s: sum(r[s]['match'] for r in eligible if s in r) if s in sides else None
                   for s in ('before', 'after')}
         matches = sum(not r['errors'] for r in rows)
-        result[op] = dict(compared=len(rows), **counts, unit_matches=matches,
+        result[op] = dict(compared=len(rows), denominators=denominators, **counts, unit_matches=matches,
                           both=matches if len(sides)==2 else None)
     return result
 

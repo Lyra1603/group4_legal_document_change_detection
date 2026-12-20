@@ -55,5 +55,14 @@ content_by_operation đếm số cặp được so. unit_matches tính số đơ
 
 - Đối chiếu từng chỉ thị với S, V1, VBHN và gold.json. Với case_002, case_003 và case_004, kiểm tra mỗi đích dùng một AmendmentItem riêng.
 - Case_003, kiểm tra khoản 1b Điều 4 (VBHN block 36–40) và khoản 3 của Điều 37, Điều 39 (V1 block 409–412 và 431). Phần chấm khoản 1b dài 1.665 ký tự kể cả dấu [3]. Toàn Điều sau sửa đổi dài 15.799 ký tự, chỉ dùng để tra cứu.
-- Case_005, đối chiếu bản trình bày chính thức của 47/VBHN-BTC với các nhãn 33., 54., 65., 26., 2a7., 58. và a)9. Vị trí nghi là chú thích nằm trong pending_editorial_notes và chưa bị loại khi chấm. Chỉ chuyển các dấu được xác nhận sang editorial_notes, bỏ đánh dấu nếu là chữ số pháp lý. Kiểm tra số 153/2013/TT-BTC của V1, ID 44701, với nguồn ban hành, tiêu đề và căn cứ ở Điều 1 của S. Bản HTML thiếu dòng số hiệu ở đầu, chưa dùng metadata để ép Linker xác nhận.
 - Không đổi trạng thái chỉ vì đã thống nhất hướng làm. Sau khi chốt phạm vi và nhãn, mới mở rộng tập dân sự và chạy đánh giá chính thức trên các ca đã duyệt.
+
+### Đối chiếu S với VBHN sau review kỹ thuật
+
+Giữ nguyên after_text và bằng chứng VBHN. Trường after_review ở cấp ca chỉ điều khiển chấm điểm, không thay đổi AmendmentItem.
+
+- Với case_001 (nhãn 1, 2) và case_004 (nhãn 5), basis=S chọn nguyên văn trong instruction.quote theo [start,end). Chấm theo S và báo riêng vbhn_comparison. Không bỏ dấu câu hay đổi hoa thường.
+- Với case_002 (nhãn 5, 8), basis=CONFLICT giữ lý do khác nguồn. Vẫn chấm thao tác, địa chỉ và before_text khi ghép được. Không tính after_text và điểm cả đơn vị. denominators cho biết mẫu số từng phía. Cần giải quyết trước khi dùng làm đáp án chính thức.
+- Case_003 giữ nguyên cách chấm từng khoản. Case_005 đối chiếu [Công báo 971+972](https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-47-vbhn-btc-14494.htm). Chú thích 3–9 ở trang PDF 4, 4, 5, 5, 6, 7, 12 theo thứ tự. Chỉ xóa ký hiệu đúng offset khi so sánh. [Bản ghi 44701](https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=44701) xác nhận số 153/2013/TT-BTC, không truyền số hiệu để ép kết quả Linker.
+
+Các ca vẫn là technical, UNREVIEWED. Báo cáo analysis-5-cases.md là kết quả lịch sử ở 481bd93.

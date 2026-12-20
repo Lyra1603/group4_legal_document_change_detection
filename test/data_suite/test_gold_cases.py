@@ -30,6 +30,30 @@ class LinkerDiagnostics(unittest.TestCase):
         self.gold = {'directives':[self.item]}
         self.pred = dict(self.item, locator='Điều 1')
 
+    def test_conflict_keeps_before_without_scoring_after(self):
+        self.gold['after_review'] = {'x': {'basis': 'CONFLICT'}}
+        records, _ = diagnose(self.gold, [dict(self.pred, after_text='khác')])
+        self.assertNotIn('after', records[0])
+        result = summarize(records)['AMEND']
+        self.assertEqual(result['denominators'], {'before': 1, 'after': 0})
+        self.assertEqual((result['before'], result['unit_matches']), (1, 0))
+
+    def test_instruction_and_consolidated_comparisons_are_distinct(self):
+        self.item['instruction']['quote'] = '“10 ngày”'
+        self.gold['after_review'] = {'x': {'basis': 'S', 'start': 1, 'end': 8}}
+        records, _ = diagnose(self.gold, [dict(self.pred, after_text='10 ngày')])
+        self.assertTrue(records[0]['after']['match'])
+        self.assertFalse(records[0]['vbhn_comparison']['match'])
+        self.assertEqual(self.item['after_text'], '15 ngày')
+
+    def test_reviewed_source_spans(self):
+        for case in ('case_001', 'case_004'):
+            gold = json.loads((GOLD/case/'gold.json').read_bytes())
+            for key, rule in gold['after_review'].items():
+                item = next(d for d in gold['directives'] if d['amendment_id'] == key)
+                q = item['instruction']['quote']
+                self.assertEqual(q[rule['start']:rule['end']], q.split('“', 1)[1].rsplit('”', 1)[0])
+
     def test_failure_types(self):
         for changes, errors in [
             ({}, []),

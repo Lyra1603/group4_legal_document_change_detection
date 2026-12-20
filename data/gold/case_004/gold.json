@@ -316,5 +316,13 @@
       "needs_review": true,
       "review_reason": "Bản nháp cần người thứ hai đối chiếu V1, S và VBHN."
     }
-  ]
+  ],
+  "after_review": {
+    "case_004:5": {
+      "reason": "VBHN khác chữ hoa và dấu kết thúc Điều 7.",
+      "basis": "S",
+      "start": 37,
+      "end": 2137
+    }
+  }
 }

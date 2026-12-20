@@ -791,5 +791,15 @@
         "marker": "[14]"
       }
     ]
+  },
+  "after_review": {
+    "case_002:5": {
+      "reason": "S yêu cầu bỏ theo pháp luật về hội, V1 ghi và pháp luật về hội.",
+      "basis": "CONFLICT"
+    },
+    "case_002:8": {
+      "reason": "S ghi thành viên câu lạc bộ, VBHN chỉ ghi thành viên.",
+      "basis": "CONFLICT"
+    }
   }
 }

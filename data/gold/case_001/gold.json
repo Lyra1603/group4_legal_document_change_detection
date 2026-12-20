@@ -130,5 +130,19 @@
       "needs_review": true,
       "review_reason": "Bản nháp cần người thứ hai đối chiếu V1, S và VBHN."
     }
-  ]
+  ],
+  "after_review": {
+    "case_001:1": {
+      "reason": "VBHN rút dẫn chiếu và thiếu chữ hồ sơ.",
+      "basis": "S",
+      "start": 57,
+      "end": 825
+    },
+    "case_001:2": {
+      "reason": "VBHN thiếu chữ hồ sơ.",
+      "basis": "S",
+      "start": 57,
+      "end": 573
+    }
+  }
 }

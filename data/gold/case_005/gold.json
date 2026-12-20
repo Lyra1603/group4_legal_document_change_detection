@@ -454,7 +454,7 @@
       "review_reason": "Bản nháp cần người thứ hai đối chiếu V1, S và VBHN."
     }
   ],
-  "pending_editorial_notes": {
+  "editorial_notes": {
     "case_005:1": [
       {
         "offset": 1,
@@ -497,5 +497,18 @@
         "marker": "7"
       }
     ]
+  },
+  "note_source": {
+    "url": "https://congbao.chinhphu.vn/van-ban/van-ban-hop-nhat-so-47-vbhn-btc-14494.htm",
+    "pdf_pages_by_marker": {
+      "3": 4,
+      "4": 4,
+      "5": 5,
+      "6": 5,
+      "7": 6,
+      "8": 7,
+      "9": 12
+    },
+    "v1_record": "https://vbpl.vn/TW/Pages/vbpq-toanvan.aspx?ItemID=44701"
   }
 }
