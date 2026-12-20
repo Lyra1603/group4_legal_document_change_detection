@@ -1,6 +1,6 @@
 {
   "format": "pocs-civil-data-version-v1",
-  "version": "civil-data-2026.12.14",
+  "version": "civil-data-2026.12.20",
   "dataset": "th1nhng0/vietnamese-legal-documents",
   "dataset_revision": "8977887f17be2defae4c5171d55562e1cde7d695",
   "scope": [
@@ -46,10 +46,12 @@
       "data/legal-dataset-study/audit_corpus_quality.py": "dda6bff5334694469c8d8d2ee1430f97170b6b03fe4896020cf7970e7880f455",
       "data/legal-dataset-study/audit_corpus_readiness.py": "9ab726a38ae55eb7966b06da36f92f426a5b48697a0eb4038681ac8bf03f9634",
       "data/legal-dataset-study/audit_document_numbers.py": "025801c2909401a0de2874f62ade3e8849a69a3c03e270f329778d9eb6a2e25c",
-      "data/legal-dataset-study/civil_metadata_rules.py": "35484383617a98b955f24fa1b28545aa4c1cdf910f28a3c578d7a770eced5ed4",
+      "data/legal-dataset-study/build_catalog.py": "93fd5984630ac08ff4255d1437068d4c12a550c9a9dc1c1a888fe947bdf66a6f",
+      "data/legal-dataset-study/civil_metadata_rules.py": "189a6ff12cadd1542b70397fe6056a30f731a243f5b023c015ee65d492f66541",
       "data/legal-dataset-study/download_metadata.py": "721d6518b15519b77c118d9f25907fa488836718c21d64e4374973a2378465bc",
-      "data/legal-dataset-study/open_document.py": "c70598970be86ae4f71b92ccd0e9ea28a843149ec600969408359259972eabe7",
+      "data/legal-dataset-study/open_document.py": "1127e4d4afc82d6b2c2c10490e3e5568ce73b953c31b7649a1e129cf91de7a1d",
       "data/legal-dataset-study/rename_docx_with_ids.py": "7a7d965866948e68f25f9bbd38867d88d75abe63e1277ffffe65a28819fdecb1",
+      "data/legal-dataset-study/source_cache.py": "dea8f67285358d6f1ded0e27b5b9029bc1aabcd72e630ac50284f24b4917d80b",
       "data/legal-dataset-study/source_quality.py": "25a39aee4426078342ad66e4d03f813d46715c8a52e2dab6f5dfcb34065ff06e",
       "data/legal-dataset-study/stage_corpus_batch.py": "93bfeb413b9d3dd80e09c7c495843a1df62498d2816f385757c4f04e58530f83",
       "data/legal-dataset-study/verify_data_version.py": "d9996394b1a9c356c840dcfc0775421367229ba30679afc80f5f785491aa5607"
