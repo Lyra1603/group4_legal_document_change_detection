@@ -500,3 +500,17 @@ python -B -m unittest discover -s test/data_suite -v
 
 - `fallback_sources.csv` ghi 50 ID đã chạy thử cùng số hiệu, mã lỗi nguồn gốc, nhà cung cấp (`vbpl` hoặc `congbao`), URL trang/tệp, đường dẫn tương đối và SHA-256 của PDF/DOCX, thời điểm tải UTC, converter, mã kết quả/lý do và `review_status`.
 - Kết quả lô 50 ID (`runtime/fallback-batch-02/`): **31/50 ID** tạo DOCX đọc được (tối thiểu 3.659 ký tự/tệp, gồm 12 bản từ VBPL và 19 bản từ Công báo) và cả **31/31** đạt `READY_FOR_SOURCE_REVIEW` khi đóng lô qua `stage_corpus_batch.py`; **19/50 ID** còn lại giữ nguyên trạng thái `NEEDS_SOURCE` kèm lý do cụ thể (`5 pdf_scan_unsupported`, `4 pdf_text_unreadable`, `4 pdf_conversion_failed` bao gồm chặn PDF scan chỉ có con dấu chữ ký số, `2 pdf_too_many_pages`, `2 not_a_pdf`, `2 no_official_pdf`). PDF, DOCX và lô chờ duyệt chỉ nằm trong `runtime/`, chưa nhập vào kho chính.
+
+## Git LFS cho kho DOCX
+
+Các DOCX trong `data/legal-dataset-study/data/lightrag/` được lưu bằng Git LFS; các file dữ liệu khác không thuộc phạm vi LFS. Cài Git LFS trước khi clone:
+
+```powershell
+git lfs install
+git clone https://github.com/Lyra1603/group4_legal_document_change_detection.git
+Set-Location .\group4_legal_document_change_detection
+git lfs pull
+python -X utf8 data/legal-dataset-study/verify_data_version.py
+```
+
+Kết quả cần là `MATCHED`. Nếu file DOCX chỉ chứa dòng `version https://git-lfs.github.com/spec/v1`, clone chưa tải nội dung LFS; cài Git LFS rồi chạy `git lfs pull`. CI cũng phải checkout với `lfs: true` ở các job đọc corpus. Không dùng `git lfs migrate` hoặc viết lại lịch sử Git.

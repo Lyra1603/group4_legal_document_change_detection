@@ -13,3 +13,6 @@ data/acceptance/evidence/** -text linguist-generated whitespace=cr-at-eol
 
 # Snapshot evidence must retain exact bytes for manifest hashes.
 data/conversion-experiments/list-label-recovery/input-html/*.html -text -whitespace
+
+# Keep the large civil corpus in Git LFS while preserving exact DOCX bytes.
+data/legal-dataset-study/data/lightrag/*.docx filter=lfs diff=lfs merge=lfs -text
