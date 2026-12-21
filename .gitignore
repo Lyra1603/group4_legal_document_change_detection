@@ -11,6 +11,8 @@ backend/.env.lightrag
 
 runtime/analyses/
 runtime/relationships/
+runtime/catalog/
+runtime/fallback-*/
 *.sqlite3
 *.sqlite3-journal
 *.sqlite3-wal
