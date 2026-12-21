@@ -1,6 +1,6 @@
 {
   "format": "pocs-civil-data-version-v1",
-  "version": "civil-data-2026.12.20-r2",
+  "version": "civil-data-2026.12.20-r3",
   "dataset": "th1nhng0/vietnamese-legal-documents",
   "dataset_revision": "8977887f17be2defae4c5171d55562e1cde7d695",
   "scope": [
@@ -36,7 +36,7 @@
       "backend/app/context/corpus_document_graph.py": "1554e72e34d0e002b16008de4ea5b520ef39771420f2b6e3df177e510274a2e8",
       "backend/app/context/corpus_frontier.py": "e4d78804a537b39dfdb4f523037f977fadd0b591b9a7d82758071e3ccfed9f9b",
       "backend/app/context/corpus_ingest.py": "b737e8729f5d6b86d5a050b20e771feac56efb7e62901735eff3b0eb179866ca",
-      "backend/app/context/corpus_snapshot.py": "a0bd97c9bf2911eef4ed58ba141e5dbe5b581b0529b4e0a0a5a893f36b19fd44",
+      "backend/app/context/corpus_snapshot.py": "59bac7ac14a735130a8c6d591b84dc8360679e66919455d3c681708b75e3e1fa",
       "backend/app/context/document_graph.py": "2eb0f8e8bcefd5f8272ee43e24d151fb78d136accde0a1ab373a2e8c7f33c8eb",
       "backend/app/document_processing/html_to_docx.py": "7db4f24ff5d9f406a48114272052d080d15509a03df4562558002de281035728",
       "backend/corpus_cli.py": "587f036f386d942eaf440563a51311e6e794169f7960dd30cc4dd42fd27d353d",
