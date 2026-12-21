@@ -12,7 +12,9 @@ from tempfile import TemporaryDirectory
 import audit_document_completeness as audit
 
 root = audit.ROOT
-out = root/'runtime/recovery-62'
+out = root/'runtime/corpus-recovery'
+if not out.exists() and (root/'runtime/recovery-62').is_dir():
+    out = root/'runtime/recovery-62'
 sys.path.insert(0, str(root))
 
 from backend.app.document_processing.html_content import html_identity_text, parse_html_content
@@ -36,7 +38,7 @@ def equivalent(a, b):
     return bool(a and b and key(a) == key(b))
 
 
-def attachment(text, source, linked):
+def attachment(text, source, linked, own_number="", title=""):
     heading = re.compile(r'(?im)^[ \t]*(?:phụ lục|biểu mẫu|mẫu số|quy chế|quy định|danh mục)'
                          r'(?:[ \t]+(?:[ivx\d]+[a-z]?|số\s*\d+))?[ .:\t]*$')
     if heading.search(text):
@@ -46,9 +48,26 @@ def attachment(text, source, linked):
     if linked:
         return 'ATT03'
     flat = ' '.join(text.lower().split())
-    refs = re.findall(r'kèm (?:theo|với) (?=(.{0,75}))', flat)
-    if refs and all(re.match(r'(?:quyết định|thông tư|nghị định|nghị quyết|quyêt định) số\s*\d', x)
-                    for x in refs):
+    # A numbered act can be the current act. Never infer physical presence from a reference.
+    ref = re.compile(r'kèm (?:theo|với) (?:quyết định|thông tư(?: liên tịch)?|nghị định|'
+                     r'nghị quyết|quyêt định|văn bản|chỉ thị|luật) (?:số\s*:?\s*)?'
+                     r'(này\b|\d+(?:[a-zđ])?(?:\s*[/\-]\s*[a-zđ0-9]+)+)(?![\w/-])')
+    matches = list(ref.finditer(flat))
+    normalize = lambda v: re.sub(r'\s+', '', v.casefold()).removeprefix('số:')
+    own = normalize(own_number)
+    if own and any(normalize(m[1]) == own for m in matches):
+        return 'ATT08'
+    if own and any(m[1] == 'này' and flat[:m.start()].endswith('ban hành ') for m in matches):
+        return 'ATT09'
+    if any(m[1] == 'này' for m in matches):
+        return 'ATT05'
+    # Ignore incidental requests to attach application forms. Preserve ambiguous annexes.
+    triggers = list(re.finditer(r'(?:ban hành|phụ lục) (kèm (?:theo|với))\b', flat))
+    if own and matches and triggers and all(t.start(1) in {m.start() for m in matches} for t in triggers):
+        amendment = re.compile(r'\b(?:sửa đổi|bổ sung|sửa quy|bãi bỏ|thay thế|đính chính)\b')
+        if amendment.search(title.casefold()) or any(
+                amendment.search(flat[max(0, m.start()-240):m.start()]) for m in matches):
+            return 'ATT07'
         return 'ATT04'
     if re.search(r'(?:không|không phải) (?:gửi|nộp|đính)?\s*kèm theo', flat) and flat.count('kèm theo') == 1:
         return 'ATT06'
@@ -146,7 +165,7 @@ def inspect_html(key, row, record, action):
         if 'CHECK_ATTACHMENT' in record['reasons']:
             linked = any(re.search(r'\.(?:docx?|pdf|xlsx?|zip)(?:[?#]|$)', link, re.I)
                          for link in body.xpath('.//a/@href'))
-            result['attachment'] = attachment(text, source, linked)
+            result['attachment'] = attachment(text, source, linked, row["so_ky_hieu"], row["title"])
     else:
         result['comparison'] = 'HAS_TEXT'
     if result['comparison'] == 'DIFF' and body.xpath('.//li'):

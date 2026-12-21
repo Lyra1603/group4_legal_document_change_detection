@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import zipfile
+import subprocess
 from collections import Counter
 from difflib import SequenceMatcher
 from io import BytesIO
@@ -109,10 +110,16 @@ def check(path, row, previous):
     try:
         raw = path.read_bytes()
     except PermissionError:
-        digest = previous.get('docx_sha256', '')
-        if not re.fullmatch('[a-f0-9]{64}', digest):
-            raise
-        raw = (ROOT/'.git/lfs/objects'/digest[:2]/digest[2:4]/digest).read_bytes()
+        # The index identifies the current staged revision, not the locked working copy.
+        pointer = subprocess.run(
+            ['git', 'show', ':' + path.relative_to(ROOT).as_posix()],
+            cwd=ROOT, capture_output=True, check=False)
+        match = re.search(rb'(?m)^oid sha256:([a-f0-9]{64})\r?$', pointer.stdout)
+        if pointer.returncode or not pointer.stdout.startswith(b'version https://git-lfs.github.com/spec/v1') or not match:
+            raise PermissionError('No LFS pointer in index') from None
+        digest = match[1].decode('ascii')
+        git_dir = subprocess.check_output(['git','rev-parse','--git-common-dir'], cwd=ROOT, text=True).strip()
+        raw = (ROOT/git_dir/'lfs/objects'/digest[:2]/digest[2:4]/digest).read_bytes()
         if hashlib.sha256(raw).hexdigest() != digest:
             raise ValueError('invalid LFS copy')
         locked = True
@@ -157,7 +164,7 @@ def run():
         except (OSError, ValueError, KeyError, zipfile.BadZipFile, etree.XMLSyntaxError, RuntimeError) as error:
             report = dict(status='REVIEW', reasons=type(error).__name__, source='UNREADABLE')
         old = short.get(identity, {})
-        confirmed = bool(old.get('conclusion') == 'SOURCE_INCOMPLETE' and report.get('old_hash_match')
+        confirmed = bool(old.get('conclusion') == 'SOURCE_INCOMPLETE' and report.get('source') == 'LOCAL' and report.get('old_hash_match')
                          and old.get('source_sha256') and old['source_sha256'] == prior[identity]['source_sha256'])
         if confirmed:
             report['status'] = 'HOLD'
@@ -213,6 +220,11 @@ def run():
                    missing_success=sum(k not in counts and r['download_status']=='success' for k,r in candidates.items()))
     (OUT/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf8')
     print(summary)
+    if '--check' in __import__('sys').argv:
+        expected = json.loads(Path(__file__).with_name('completeness-baseline.json').read_text(encoding='utf8'))
+        for field, value in expected.items():
+            if value != summary[field]:
+                raise SystemExit(f'Completeness changed: {field}, expected {value}, got {summary[field]}')
 
 
 if __name__ == '__main__':

@@ -22,7 +22,10 @@ def inventory(root):
  records=[]
  # Sort normalized strings: Path ordering differs on Windows and Linux.
  for path in sorted((root/CORPUS).glob('*.docx'),key=lambda p:p.relative_to(root).as_posix()):
-  records.append([path.relative_to(root).as_posix(),sha256(path.read_bytes()).hexdigest()])
+  data=path.read_bytes()
+  if data.startswith(b'version https://git-lfs.github.com/spec/v1'):
+   raise ValueError(f'{path.name}: Git LFS pointer. Run git lfs pull before verifying DOCX.')
+  records.append([path.relative_to(root).as_posix(),sha256(data).hexdigest()])
  encoded=json.dumps(records,ensure_ascii=False,separators=(',',':')).encode('utf-8')
  return dict(count=len(records),sha256=sha256(encoded).hexdigest())
 

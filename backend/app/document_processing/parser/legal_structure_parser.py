@@ -423,6 +423,9 @@ def parse_docx(input_path: str | Path, document_id: str | None = None) -> dict:
     path = Path(input_path)
     if path.suffix.lower() != ".docx":
         raise ValueError("Chỉ nhận .docx; PDF cần được chuyển đổi trước.")
+    with path.open("rb") as stream:
+        if stream.read(64).startswith(b"version https://git-lfs.github.com/spec/v1"):
+            raise ValueError(f"{path.name} là con trỏ Git LFS. Hãy chạy git lfs pull để tải DOCX.")
     document_id = document_id or "doc_" + hashlib.sha256(path.read_bytes()).hexdigest()[:16]
     blocks, warnings = read_docx_blocks(path)
     body, tail = _cut_at_annex(blocks)

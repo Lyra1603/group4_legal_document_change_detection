@@ -1,6 +1,6 @@
 # Kiểm tra độ đầy đủ và phục hồi bản đọc
 
-Đợt thử trên `civil-data-2026.12.20-r2`. Hai công cụ này chỉ ghi dưới
+Đợt thử trên `civil-data-2026.12.20-r3`. Hai công cụ này chỉ ghi dưới
 `runtime/`. Danh mục, trạng thái tải, DOCX gốc và chỉ mục LightRAG vẫn giữ nguyên.
 Kết quả sàng lọc không xác nhận giá trị pháp lý, phiên bản hay hiệu lực.
 
@@ -23,8 +23,8 @@ Chỉ so sánh với lần chạy này nếu phiên bản khớp. Trước khi d
 cache content.parquet bằng `python -X utf8 data/legal-dataset-study/source_cache.py download` nếu chưa có. Snapshot
 `th1nhng0/vietnamese-legal-documents` tại `8977887f17be2defae4c5171d55562e1cde7d695`.
 `--html` đọc theo lô từ cache. Chỉ `--fetch` gọi VBPL và Công báo, có thể chạy lâu.
-Một JSON cho từng ID trong runtime/recovery-62 cho phép tiếp tục khi ngắt.
-Khi đổi snapshot hoặc muốn tải lại, lưu riêng thư mục runtime/recovery-62 cũ
+Một JSON cho từng ID trong runtime/corpus-recovery cho phép tiếp tục khi ngắt.
+Khi đổi snapshot hoặc muốn tải lại, lưu riêng thư mục runtime/corpus-recovery cũ
 rồi chạy lại từ đầu trong thư mục trống. Không chạy hai lượt cùng ID một lúc.
 
 ## Đọc kết quả
@@ -35,7 +35,7 @@ rồi chạy lại từ đầu trong thư mục trống. Không chạy hai lư�
   Công cụ không tự loại tệp khỏi đồ thị đang chạy. Dung lượng không quyết định.
 - `runtime/completeness/recovery_queue.csv` gồm các bản thiếu đã xác nhận và
   các ID tải thất bại. Năm ID đã có DOCX nằm trong cả nhóm REVIEW và hàng đợi.
-- `runtime/recovery-62/recovery.csv` hợp nhất theo ID. Xem `original_sha256`,
+- `runtime/corpus-recovery/recovery.csv` hợp nhất theo ID. Xem `original_sha256`,
   `html_sha256`, `pdf_sha256` và `candidate_sha256` riêng. MATCH so chữ theo thứ tự
   sau khi bỏ khoảng trắng và ký tự cách vô hình. LIST_REPLAY_MATCH so lại sau
   khi dựng các dấu đầu dòng, số thứ tự từ HTML. TEXT_MATCH không xác nhận
@@ -66,6 +66,26 @@ Mã dưới đây là dấu hiệu để phân công rà soát, không phải qu
 | ATT04 | Các cụm kèm theo được nhận diện trỏ tới văn bản ghi số cụ thể |
 | ATT05 | Chưa tìm thấy bằng chứng đủ để xác định vị trí phụ lục |
 | ATT06 | Có thể báo nhầm do câu phủ định |
+| ATT07 | Có dấu hiệu sửa đổi, bãi bỏ hoặc thay thế quy định kèm văn bản ghi số khác |
+| ATT08 | Số văn bản đi cùng cụm kèm theo khớp chính số hiệu đang xét |
+| ATT09 | Nêu ban hành kèm theo văn bản “này”, cần tìm nội dung đi kèm |
+
+ATT08 và ATT09 xác định dấu hiệu thuộc văn bản đang đọc, chưa xác nhận
+DOCX chứa đủ phụ lục. ATT04 và ATT07 chỉ gợi ý chuyển sang rà dẫn chiếu.
+Mọi dòng vẫn giữ REVIEW. Bước sàng lọc đầu tiên giữ CHECK_ATTACHMENT để
+không mất dấu ca cần phân loại khi chưa có snapshot.
+
+Nếu đã có runtime/recovery-62 và chưa có runtime/corpus-recovery, công cụ
+tiếp tục dùng thư mục cũ để giữ nguyên đường dẫn trong bằng chứng PDF.
+
+Khi tệp bị khóa (LOCAL_LOCKED), bản dự phòng dùng OID của con trỏ trong
+Git index và được kiểm hash. LFS_COPY chỉ đại diện cho bản staged. Không
+thể xác nhận nội dung chưa lưu hoặc thay đổi trong working tree. Mở khóa
+và chạy lại trước khi duyệt. AUDIT_STALE so với hash lần rà trước.
+
+CI chạy audit_document_completeness.py --check và so tổng số, trạng thái,
+lý do, loại nguồn và số bản success bị thiếu với completeness-baseline.json.
+Không so hàng đợi phụ thuộc runtime cục bộ. Khi thay kho, cần rà lại baseline.
 
 Với ARTICLE_GAP, kiểm tra câu sửa đổi và trích dẫn trước khi kết luận mất điều.
 Đối chiếu HTML giống DOCX vẫn có thể bỏ sót nội dung đã thiếu ngay trong nguồn.
@@ -83,7 +103,7 @@ Các SHA-256 ứng viên mô tả tệp của lượt chạy này, không yêu c
 | 31 bản PDF cần khôi phục | 31 khớp hash PDF cũ, 24 PASS và 7 REVIEW sau chuyển đổi |
 | 5 ID chưa xác minh | 5 TEXT_MATCH, chưa đổi trạng thái tải |
 | 64 lỗi chuyển đổi HTML | 10 HEADER_VARIANT, 6 TABLE_LINEARIZED, 1 STRICT. Còn 38 xung đột, 5 số không hợp lệ, 3 lỗi mã hóa, 1 nguồn bị từ chối |
-| 586 REVIEW | 479 cảnh báo phụ lục gồm 70 ATT04 và 409 ATT05. Còn 107 bản có cảnh báo khác mà không bị gắn cờ phụ lục |
+| 586 REVIEW | 479 cảnh báo gồm 33 ATT04, 32 ATT05, 68 ATT07, 2 ATT08 và 344 ATT09. Còn 107 bản có cảnh báo khác mà không bị gắn cờ phụ lục |
 | 285 ca thiếu nguồn | 48 bản thử từ PDF, trong đó 31 PASS và 17 REVIEW |
 | 19 lỗi PDF cũ | Đã thử lại cả 19, chưa tạo thêm DOCX |
 
