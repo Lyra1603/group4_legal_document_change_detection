@@ -472,6 +472,35 @@ Ca riêng 105007 (Thông tư 04/2016/TT-BCT) đã tải HTML từ content.parque
 
 Kiểm tra DOCX toàn hàng đợi bằng cách bỏ `--html-only` trong lệnh dry-run. Có 344 ID có thể thử chuyển và 7 ID bị từ chối ở bước kiểm tra số hiệu. Downloader trả mã 1 khi có lỗi từng ID. Giữ nguyên các dòng này để rà soát nguồn.
 
+## DATA-A2a — Khôi phục nguồn PDF dự phòng
+
+`../fetch_official_source.py` đọc danh sách **335 ID lỗi nguồn** (`313 empty_or_invalid_html` và `22 not_found`) từ `runtime/catalog/catalog.sqlite` (DATA-A1) hoặc từ `ung_vien_dan_su.csv` + `docx_failures.csv`. Công cụ loại trừ 64 ca `conversion_error`, 5 ca `skipped_unverified` và toàn bộ các bản đã tải thành công; không sửa CSV ứng viên và không ghi vào kho `data/lightrag/`.
+
+### Khảo sát 5 ID trên VBPL và Công báo
+
+| ID | Số hiệu | Lỗi nguồn A1 | Kết quả khảo sát VBPL (`ItemID`) & Công báo |
+| --- | --- | --- | --- |
+| `111436` | `25/VBHN-BTC` | `empty_or_invalid_html` | VBPL có PDF gốc `25-VBHN-BTC_25-VBHN-BTC.pdf` đủ lớp chữ 20/20 trang. Trên Công báo có bản `25/VBHN-BTC` năm 2022 về hóa đơn/chứng từ khác nội dung, nên bước ghép Công báo bắt buộc đối chiếu ngày ban hành hoặc độ khớp tiêu đề/trích yếu. |
+| `111032` | `58/2016/NĐ-CP` | `empty_or_invalid_html` | PDF trên VBPL không trích xuất được lớp chữ (0/9 trang); Công báo (`id_van_ban=20017`, ngày `01/07/2016`) có PDF lớp chữ đầy đủ 25/25 trang, chuyển được sang DOCX. |
+| `145918` | `08/2020/TT-BTP` | `empty_or_invalid_html` | PDF trên VBPL là bản quét (`PDF_SCAN_UNSUPPORTED`); Công báo (`id_van_ban=32938`, ngày `28/12/2020`) có PDF lớp chữ 8/8 trang, chuyển được sang DOCX. |
+| `146533` | `290/VBHN-BTP` | `empty_or_invalid_html` | VBPL có 22/23 trang lớp chữ, Công báo có 61/62 trang lớp chữ (trang cuối là bìa/thông tin xuất bản không có lớp chữ); bị chặn tại `preflight_pdf` (`PDF_TEXT_UNREADABLE`), giữ nguyên PDF để rà thủ công, không tự cắt trang hay OCR. |
+| `183621` | `62/2025/QĐ-UBND` | `not_found` | Hồ sơ VBPL địa phương không đính kèm PDF và không đăng trên Công báo trung ương; ghi nhận `no_official_pdf`. |
+
+### Chạy thử 50 ID và đóng lô chờ duyệt
+
+Từ thư mục gốc repo (môi trường đã cài `requirements-pdf.txt` và `lxml`):
+
+```powershell
+python data/legal-dataset-study/build_catalog.py
+python data/legal-dataset-study/fetch_official_source.py --dry-run --limit 50
+python data/legal-dataset-study/fetch_official_source.py --limit 50 --min-interval 0.5 --output-dir runtime/fallback-batch-02 --fallback-csv data/legal-dataset-study/data/fallback_sources.csv
+python data/legal-dataset-study/stage_corpus_batch.py --stage runtime/fallback-batch-02/docx --candidates runtime/fallback-batch-02/batch_candidates.csv --output-dir runtime/fallback-batch-02/staged-review
+python -B -m unittest discover -s test/data_suite -v
+```
+
+- `fallback_sources.csv` ghi 50 ID đã chạy thử cùng số hiệu, mã lỗi nguồn gốc, nhà cung cấp (`vbpl` hoặc `congbao`), URL trang/tệp, đường dẫn tương đối và SHA-256 của PDF/DOCX, thời điểm tải UTC, converter, mã kết quả/lý do và `review_status`.
+- Kết quả lô 50 ID (`runtime/fallback-batch-02/`): **31/50 ID** tạo DOCX đọc được (tối thiểu 3.659 ký tự/tệp, gồm 12 bản từ VBPL và 19 bản từ Công báo) và cả **31/31** đạt `READY_FOR_SOURCE_REVIEW` khi đóng lô qua `stage_corpus_batch.py`; **19/50 ID** còn lại giữ nguyên trạng thái `NEEDS_SOURCE` kèm lý do cụ thể (`5 pdf_scan_unsupported`, `4 pdf_text_unreadable`, `4 pdf_conversion_failed` bao gồm chặn PDF scan chỉ có con dấu chữ ký số, `2 pdf_too_many_pages`, `2 not_a_pdf`, `2 no_official_pdf`). PDF, DOCX và lô chờ duyệt chỉ nằm trong `runtime/`, chưa nhập vào kho chính.
+
 ## Git LFS cho kho DOCX
 
 Các DOCX trong `data/legal-dataset-study/data/lightrag/` được lưu bằng Git LFS; các file dữ liệu khác không thuộc phạm vi LFS. Cài Git LFS trước khi clone:

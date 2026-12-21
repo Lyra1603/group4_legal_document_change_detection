@@ -49,6 +49,18 @@ PATTERNS = {
         r"[^,;.!?\n]+"
     ),
 }
+# Literal cues retain offsets and are candidate attributes, not legal conclusions.
+PATTERNS.update({
+    "rights": r"(?:có quyền|được quyền)\s+[^;.!?\n]+",
+    "obligations": r"(?:có nghĩa vụ|có trách nhiệm|phải)\s+[^;.!?\n]+",
+    "prohibitions": r"(?:nghiêm cấm|bị cấm|không được)\s+[^;.!?\n]+",
+    "definitions": r"(?:được hiểu là|được định nghĩa là|sau đây gọi là)\s+(?!(?:nội dung\s+)?(?:sau đây|như sau)\b)[^\s;.!?\n][^;.!?\n]*",
+    "procedures": r"(?:trình tự|thủ tục|hồ sơ gồm|nộp hồ sơ)\b[^;.!?\n]*",
+    "authority": r"(?:cơ quan có thẩm quyền|thẩm quyền thuộc về|có thẩm quyền)\b[^;.!?\n]*",
+    "quantitative_constraints": r"\d+(?:[.,]\d+)*\s*(?:%|đồng\b|triệu đồng\b|tỷ đồng\b)",
+    "legal_consequences": r"(?:bị hủy bỏ|phải bồi thường|bị vô hiệu|phải hoàn trả)\b[^;.!?\n]*",
+    "legal_events": r"(?:kể từ khi|kể từ ngày|từ thời điểm|sau khi)\s+[^,;.!?\n]+",
+})
 PATTERNS = {name: re.compile(r"\b" + pattern, re.IGNORECASE) for name, pattern in PATTERNS.items()}
 # Roles require a proposition about the event and its consequence in the same source span.
 _THIRD_PARTY_EFFECT = r"hiệu lực đối kháng với người thứ ba"
@@ -299,6 +311,12 @@ def extract_block(text, offset=0):
         attrs["activity"] = _value(text, procedure.start(1), procedure.end(1), offset)
         attrs["right_or_duty"] = _span(procedure, offset, text)
         attrs["object"] = _span(PATTERNS["object"].search(visible, procedure.start(1), procedure.end(1)), offset, text)
+    # Negations and exemptions must not become affirmative duties or rights.
+    for field in ('rights', 'obligations'):
+        span = attrs[field]
+        if span.get('value') and re.search(r'\b(?:không|chưa|miễn)\s+$',
+                                            text[:span['start'] - offset], re.I):
+            attrs[field] = _span(None)
     return attrs
 
 

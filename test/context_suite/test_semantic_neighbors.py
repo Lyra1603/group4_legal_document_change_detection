@@ -48,6 +48,25 @@ class SemanticBTests(unittest.TestCase):
         self.calls.append((query, node_id, deadline))
         return {'evidence': self.rows}
 
+    def test_manifest_query_requires_matching_snapshot_and_document_hash(self):
+        self.graph.corpus_binding = {'snapshot_id': 'bound'}
+        self.graph.nodes['B']['version'] = {'snapshot_sha256': 'b'}
+        evidence = {k: v for k, v in self.rows[3].items() if k not in ('number', 'evidence_id')}
+        response = dict(corpus_snapshot_id='bound', snapshot_id='index', evidence=[evidence])
+
+        def search():
+            return find_semantic_neighbors(None, self.base, self.comparison, self.graph,
+                                           corpus_query=lambda query, deadline: response)
+
+        result = search()
+        self.assertEqual(result['state'], 'CANDIDATES')
+        self.assertEqual(result['candidates'][0]['number'], self.graph.nodes['B']['number'])
+        self.assertFalse(result['legal_impact_confirmed'])
+        evidence['version'] = 'stale'
+        self.assertEqual(search()['state'], 'NO_CANDIDATE')
+        response['corpus_snapshot_id'] = 'stale'
+        self.assertEqual(search()['issue'], 'CORPUS_SNAPSHOT_MISMATCH')
+
     def test_b_does_not_replace_report_evidence_or_trigger_legal_conclusion(self):
         original = deepcopy(self.comparison)
         result = find_semantic_neighbors(self.reader, self.base, self.comparison, self.graph)

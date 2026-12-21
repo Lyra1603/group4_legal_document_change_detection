@@ -1,5 +1,22 @@
 # Demo web dùng chung cho nhóm
 
+## Chạy tích hợp từ gốc repo
+
+Dùng môi trường đã cài requirements-demo.txt. Lệnh dưới đây dựng đồ thị vào thư mục riêng
+theo snapshot, hoặc dùng lại kết quả khớp CSV và DOCX. Web đọc deploy/lightrag/.env.llm
+nếu có. Cấu hình POCS_SEMANTIC_* và POCS_INDIRECT_* điều khiển hai lượt phân tích.
+Có thể chọn file khác qua --provider-env-file.
+
+~~~powershell
+python -m backend.integrated_demo --port 8002
+~~~
+
+- Thêm `--check-only` để kiểm tra đồ thị mà không mở web, hoặc `--graph <đường-dẫn-json>` để dùng đồ thị đã dựng.
+- Thêm `--build-knowledge` để trích thuộc tính toàn kho lần đầu và dùng lại trong cùng snapshot. Với dữ liệu đã xuất, dùng `--knowledge-results <thư-mục>`.
+- Để truy xuất ứng viên B qua server, thiết lập workspace, endpoint và khóa theo [hướng dẫn nạp kho](corpus-ingest.md). Giữ server hoạt động và truyền `--manifest runtime/lightrag/pocs-corpus/manifest.json`. Thêm `--ingest` để chủ động nạp hoặc tiếp tục nạp kho qua provider. Khi snapshot đổi, tạo workspace và manifest riêng. Kiểm tra local đối chiếu file và workspace. Truy vấn thật mới kiểm tra kết nối cùng các lô trên server.
+- Trên báo cáo của đích đã chọn, mở **Tìm văn bản liên quan** tại từng thao tác. Cạnh đồ thị, dẫn chiếu ngược, đường đi tầng hai cần rà và ứng viên truy xuất được trình bày riêng. Mỗi lượt xét tối đa năm ứng viên truy xuất. LLM gián tiếp chỉ đề xuất tác động khi có trích dẫn ở cả vùng thay đổi và B. Cần rà soát phạm vi và hiệu lực trước khi sử dụng kết quả.
+- Lịch sử dựa trên các cạnh đọc được và ngày hiệu lực trong kho. Khi chọn thao tác, hệ thống có thể dựng thử chuỗi thay thế nguyên đơn vị cùng vị trí, có ngày rõ ràng và nguồn khớp. Nội dung này nằm trong phần rà soát. Phép đối chiếu trực tiếp vẫn dùng bản người dùng chọn. Các sửa cụm từ, bãi bỏ, thiếu ngày và xung đột cần kiểm tra riêng.
+
 ## Phạm vi hiện tại
 
 Một máy chủ chạy web/API. Thành viên mở cùng URL; không cần clone repo, Docker hoặc nhập khóa LightRAG hoặc khóa API nhà cung cấp để dùng demo. Backend tự sinh khóa server riêng và không trả khóa cho trình duyệt. LightRAG chỉ được publish trên loopback của máy chủ, không mở Web UI quản trị trực tiếp ra LAN.

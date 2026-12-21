@@ -1,0 +1,240 @@
+[
+  {
+    "case": 1,
+    "rule": "SD-01",
+    "source": {
+      "id": "dataset:101040:block:29:0:206",
+      "quote": "a) Trường hợp người yêu cầu công chứng đề nghị xác minh, giám định hoặc thực hiện công chứng ngoài trụ sở của tổ chức hành nghề công chứng thì người yêu cầu công chứng phải trả chi phí để thực hiện việc đó.",
+      "version": "07839af16d0cbded819ed53a48f119c91c04c67e148dc7557c1bdf2efdf18fcf",
+      "issuer": "UBND Tỉnh Thanh Hóa"
+    },
+    "basis": {
+      "id": "dataset:6d8458a0-5cfc-11f1-9924-4364420da40d:block:59:0:241",
+      "quote": "1. Đánh máy và in giấy tờ, văn bản là việc tổ chức hành nghề công chứng thực hiện nhập dữ liệu đã có sẵn vào máy tính, do người yêu cầu công chứng cung cấp, chỉnh sửa thể thức và in giấy tờ, văn bản theo yêu cầu của người yêu cầu công chứng.",
+      "version": "e7b9f1d755444142540e78db986b1f3a3a7d9a2b275e48fcda33b2e967c9f5dc",
+      "issuer": "UBND Tỉnh Tây Ninh"
+    },
+    "note": "Chi phí xác minh, giám định, công chứng ngoài trụ sở khác dịch vụ đánh máy và in."
+  },
+  {
+    "case": 2,
+    "rule": "SD-01",
+    "source": {
+      "id": "dataset:101040:block:30:0:128",
+      "quote": "b) Chi phí do người yêu cầu công chứng và tổ chức hành nghề công chứng thỏa thuận nhưng phải niêm yết rõ nguyên tắc tính chi phí",
+      "version": "07839af16d0cbded819ed53a48f119c91c04c67e148dc7557c1bdf2efdf18fcf",
+      "issuer": "UBND Tỉnh Thanh Hóa"
+    },
+    "basis": {
+      "id": "dataset:6d8458a0-5cfc-11f1-9924-4364420da40d:block:59:0:241",
+      "quote": "1. Đánh máy và in giấy tờ, văn bản là việc tổ chức hành nghề công chứng thực hiện nhập dữ liệu đã có sẵn vào máy tính, do người yêu cầu công chứng cung cấp, chỉnh sửa thể thức và in giấy tờ, văn bản theo yêu cầu của người yêu cầu công chứng.",
+      "version": "e7b9f1d755444142540e78db986b1f3a3a7d9a2b275e48fcda33b2e967c9f5dc",
+      "issuer": "UBND Tỉnh Tây Ninh"
+    },
+    "note": "Niêm yết nguyên tắc tính chi phí không phụ thuộc định nghĩa dịch vụ đánh máy, in ở địa phương khác."
+  },
+  {
+    "case": 3,
+    "rule": "SD-12",
+    "source": {
+      "id": "dataset:124249:block:31:0:137",
+      "quote": "+ Trong trường hợp Giấy chứng nhận cấp cho hộ gia đình, cá nhân chỉ có quyền sử dụng đất (không có nhà và tài sản khác gắn liền với đất):",
+      "version": "21b292ba397f339e0c26e66054c75aa790556300562e59c8380a85e26c0e9472",
+      "issuer": "HĐND tỉnh Ninh Thuận"
+    },
+    "basis": {
+      "id": "dataset:122026:block:43:0:283",
+      "quote": "3. Căn cứ Danh mục loài cây trồng thuộc các loại cây lâu năm được chứng nhận quyền sở hữu trên địa bàn, cơ quan có thẩm quyền cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất theo quy định của pháp luật về đất đai cho chủ sở hữu cây lâu năm.",
+      "version": "16a8b4c1cc10667715a6f7e3527baf59e7523b277569396ae054b74abcfb02c7",
+      "issuer": "Bộ Nông nghiệp và Phát triển nông thôn"
+    },
+    "note": "Hộ, cá nhân chỉ có quyền sử dụng đất, loại trừ tài sản gắn liền với đất. B nói đến chứng nhận sở hữu cây lâu năm."
+  },
+  {
+    "case": 4,
+    "rule": "SD-12",
+    "source": {
+      "id": "dataset:124249:block:41:0:124",
+      "quote": "- Trong trường hợp Giấy chứng nhận cấp cho tổ chức chỉ có quyền sử dụng đất (không có nhà và tài sản khác gắn liền với đất):",
+      "version": "21b292ba397f339e0c26e66054c75aa790556300562e59c8380a85e26c0e9472",
+      "issuer": "HĐND tỉnh Ninh Thuận"
+    },
+    "basis": {
+      "id": "dataset:122026:block:43:0:283",
+      "quote": "3. Căn cứ Danh mục loài cây trồng thuộc các loại cây lâu năm được chứng nhận quyền sở hữu trên địa bàn, cơ quan có thẩm quyền cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất theo quy định của pháp luật về đất đai cho chủ sở hữu cây lâu năm.",
+      "version": "16a8b4c1cc10667715a6f7e3527baf59e7523b277569396ae054b74abcfb02c7",
+      "issuer": "Bộ Nông nghiệp và Phát triển nông thôn"
+    },
+    "note": "Tổ chức chỉ có quyền sử dụng đất. B nói đến chủ sở hữu cây lâu năm, không đặt phạm vi thu phí này."
+  },
+  {
+    "case": 5,
+    "rule": "SD-09",
+    "source": {
+      "id": "dataset:134444:block:34:0:319",
+      "quote": "Quyết định này có hiệu lực kể từ ngày 01 tháng 01 năm 2019 và bãi bỏ Quyết định 1833/QĐ-UBND ngày 14 tháng 8 năm 2017 của Ủy ban nhân dân tỉnh Bến Tre ban hành Bộ đơn giá đăng ký đất đai, tài sản gắn liền với đất, cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất dạng đơn lẻ./.",
+      "version": "3cac8991cc38e07d7f31f3d7b309faadca5bd580666503cc1bacd64c3a7e819c",
+      "issuer": "UBND tỉnh Bến Tre"
+    },
+    "basis": {
+      "id": "dataset:72652:block:14:0:279",
+      "quote": "Hệ số điều chỉnh giá đất ở tại thời điểm cấp giấy chứng nhận quyền sử dụng đất so với giá đất quy định của UBND tỉnh ban hành ngày 01/01 hàng năm để làm cơ sở thu tiền sử dụng đất đối với diện tích vượt hạn mức sử dụng đất ở của hộ gia đình, cá nhân được tính bằng 1 (hệ số một).",
+      "version": "a49bb3a26b7c289091b3184da8bcb45a0510ef63e9d9d461bab12096e7da47e0",
+      "issuer": "UBND Tỉnh Lai Châu"
+    },
+    "note": "Ngày quyết định của Bến Tre có hiệu lực khác mốc tính hệ số giá đất tại Lai Châu."
+  },
+  {
+    "case": 6,
+    "rule": "SD-09",
+    "source": {
+      "id": "dataset:147337:block:53:0:388",
+      "quote": "Quyết định này có hiệu lực kể từ ngày 20 tháng 4 năm 2021, thay thế Quyết định số 14/2019/QĐ-UBND ngày 18 tháng 3 năm 2019 của Ủy ban nhân dân tỉnh về việc ban hành mức giá dịch vụ đo đạc lập bản đồ địa chính, đăng ký đất đai, tài sản gắn liền với đất, lập hồ địa chính, cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà và tài sản gắn liền với đất trên địa bàn tỉnh Thừa Thiên Huế.",
+      "version": "7f7798a712a4448362c92cea413df2a1e5f46408155ea709698843e742ef0f92",
+      "issuer": "UBND tỉnh Thừa Thiên Huế"
+    },
+    "basis": {
+      "id": "dataset:72652:block:14:0:279",
+      "quote": "Hệ số điều chỉnh giá đất ở tại thời điểm cấp giấy chứng nhận quyền sử dụng đất so với giá đất quy định của UBND tỉnh ban hành ngày 01/01 hàng năm để làm cơ sở thu tiền sử dụng đất đối với diện tích vượt hạn mức sử dụng đất ở của hộ gia đình, cá nhân được tính bằng 1 (hệ số một).",
+      "version": "a49bb3a26b7c289091b3184da8bcb45a0510ef63e9d9d461bab12096e7da47e0",
+      "issuer": "UBND Tỉnh Lai Châu"
+    },
+    "note": "Ngày văn bản Thừa Thiên Huế có hiệu lực không dùng thời điểm cấp giấy chứng nhận tại Lai Châu."
+  },
+  {
+    "case": 7,
+    "rule": "SD-12",
+    "source": {
+      "id": "dataset:155460:block:28:0:294",
+      "quote": "Tòa án nhân dân, Viện kiểm sát nhân dân, cơ quan điều tra, cơ quan thi hành án dân sự, cơ quan nhà nước có thẩm quyền khác có quyền yêu cầu cơ quan đăng ký biện pháp bảo đảm cung cấp thông tin về biện pháp bảo đảm để phục vụ hoạt động chuyên môn thuộc phạm vi lĩnh vực quản lý của cơ quan mình.",
+      "version": "ea9bdfeec0619bf0cfb533fd0048bfa1fbcf8b21b0bc40763ab23c9e0639c018",
+      "issuer": "HĐND Tỉnh An Giang"
+    },
+    "basis": {
+      "id": "dataset:122026:block:54:0:161",
+      "quote": "c) Ủy ban nhân dân huyện, quận, thị xã, thành phố thuộc tỉnh tuyên truyền, phổ biến việc đăng ký, chứng nhận quyền sở hữu cây lâu năm trên địa bàn theo quy định.",
+      "version": "16a8b4c1cc10667715a6f7e3527baf59e7523b277569396ae054b74abcfb02c7",
+      "issuer": "Bộ Nông nghiệp và Phát triển nông thôn"
+    },
+    "note": "Yêu cầu thông tin biện pháp bảo đảm khác nhiệm vụ tuyên truyền về cây lâu năm."
+  },
+  {
+    "case": 8,
+    "rule": "SD-01",
+    "source": {
+      "id": "dataset:73346:block:14:0:132",
+      "quote": "2. Cá nhân, tổ chức phải trả thù lao công chứng khi yêu cầu tổ chức hành nghề công chứng thực hiện việc soạn thảo hợp đồng giao dịch",
+      "version": "a9a88b88cc5535068c2f27f1e0f22eeee92dbc7e2a4ca4f9ec3da005de66440f",
+      "issuer": "UBND Tỉnh An Giang"
+    },
+    "basis": {
+      "id": "dataset:6d8458a0-5cfc-11f1-9924-4364420da40d:block:59:0:241",
+      "quote": "1. Đánh máy và in giấy tờ, văn bản là việc tổ chức hành nghề công chứng thực hiện nhập dữ liệu đã có sẵn vào máy tính, do người yêu cầu công chứng cung cấp, chỉnh sửa thể thức và in giấy tờ, văn bản theo yêu cầu của người yêu cầu công chứng.",
+      "version": "e7b9f1d755444142540e78db986b1f3a3a7d9a2b275e48fcda33b2e967c9f5dc",
+      "issuer": "UBND Tỉnh Tây Ninh"
+    },
+    "note": "Soạn thảo hợp đồng khác nhập và in nội dung có sẵn."
+  },
+  {
+    "case": 9,
+    "rule": "SD-01",
+    "source": {
+      "id": "dataset:73346:block:18:98:175",
+      "quote": "thực hiện nghĩa vụ tài chính đối với Nhà nước về khoản thu thù lao công chứng",
+      "version": "a9a88b88cc5535068c2f27f1e0f22eeee92dbc7e2a4ca4f9ec3da005de66440f",
+      "issuer": "UBND Tỉnh An Giang"
+    },
+    "basis": {
+      "id": "dataset:6d8458a0-5cfc-11f1-9924-4364420da40d:block:59:0:241",
+      "quote": "1. Đánh máy và in giấy tờ, văn bản là việc tổ chức hành nghề công chứng thực hiện nhập dữ liệu đã có sẵn vào máy tính, do người yêu cầu công chứng cung cấp, chỉnh sửa thể thức và in giấy tờ, văn bản theo yêu cầu của người yêu cầu công chứng.",
+      "version": "e7b9f1d755444142540e78db986b1f3a3a7d9a2b275e48fcda33b2e967c9f5dc",
+      "issuer": "UBND Tỉnh Tây Ninh"
+    },
+    "note": "Nghĩa vụ tài chính đối với khoản thu không sử dụng định nghĩa đánh máy ở tỉnh khác."
+  },
+  {
+    "case": 10,
+    "rule": "SD-01",
+    "source": {
+      "id": "dataset:73346:block:19:0:106",
+      "quote": "2. Tổ chức hành nghề công chứng phải xác định cụ thể mức thù lao công chứng, báo cáo Sở Tư pháp để quản lý",
+      "version": "a9a88b88cc5535068c2f27f1e0f22eeee92dbc7e2a4ca4f9ec3da005de66440f",
+      "issuer": "UBND Tỉnh An Giang"
+    },
+    "basis": {
+      "id": "dataset:6d8458a0-5cfc-11f1-9924-4364420da40d:block:59:0:241",
+      "quote": "1. Đánh máy và in giấy tờ, văn bản là việc tổ chức hành nghề công chứng thực hiện nhập dữ liệu đã có sẵn vào máy tính, do người yêu cầu công chứng cung cấp, chỉnh sửa thể thức và in giấy tờ, văn bản theo yêu cầu của người yêu cầu công chứng.",
+      "version": "e7b9f1d755444142540e78db986b1f3a3a7d9a2b275e48fcda33b2e967c9f5dc",
+      "issuer": "UBND Tỉnh Tây Ninh"
+    },
+    "note": "Xác định, báo cáo mức thù lao khác định nghĩa dịch vụ đánh máy, in."
+  },
+  {
+    "case": 11,
+    "rule": "SD-01",
+    "source": {
+      "id": "dataset:73346:block:20:0:127",
+      "quote": "3. Tổ chức hành nghề công chứng phải thu thù lao theo đúng mức thù lao đã được niêm yết, nếu vi phạm sẽ bị xử lý theo quy định.",
+      "version": "a9a88b88cc5535068c2f27f1e0f22eeee92dbc7e2a4ca4f9ec3da005de66440f",
+      "issuer": "UBND Tỉnh An Giang"
+    },
+    "basis": {
+      "id": "dataset:6d8458a0-5cfc-11f1-9924-4364420da40d:block:59:0:241",
+      "quote": "1. Đánh máy và in giấy tờ, văn bản là việc tổ chức hành nghề công chứng thực hiện nhập dữ liệu đã có sẵn vào máy tính, do người yêu cầu công chứng cung cấp, chỉnh sửa thể thức và in giấy tờ, văn bản theo yêu cầu của người yêu cầu công chứng.",
+      "version": "e7b9f1d755444142540e78db986b1f3a3a7d9a2b275e48fcda33b2e967c9f5dc",
+      "issuer": "UBND Tỉnh Tây Ninh"
+    },
+    "note": "Thu đúng mức niêm yết không dựa vào định nghĩa dịch vụ đánh máy, in ở tỉnh khác."
+  },
+  {
+    "case": 12,
+    "rule": "SD-01",
+    "source": {
+      "id": "dataset:73346:block:25:0:296",
+      "quote": "2. Cục thuế tỉnh có trách nhiệm phối hợp với Sở Tư pháp kiểm tra, đôn đốc việc thực hiện nghĩa vụ tài chính đối với Nhà nước về khoản thu thù lao công chứng, việc lập hóa đơn tài chính cho đối tượng nộp thù lao công chứng theo quy định của Bộ Tài chính về phát hành, quản lý, sử dụng ấn chỉ thuế.",
+      "version": "a9a88b88cc5535068c2f27f1e0f22eeee92dbc7e2a4ca4f9ec3da005de66440f",
+      "issuer": "UBND Tỉnh An Giang"
+    },
+    "basis": {
+      "id": "dataset:6d8458a0-5cfc-11f1-9924-4364420da40d:block:59:0:241",
+      "quote": "1. Đánh máy và in giấy tờ, văn bản là việc tổ chức hành nghề công chứng thực hiện nhập dữ liệu đã có sẵn vào máy tính, do người yêu cầu công chứng cung cấp, chỉnh sửa thể thức và in giấy tờ, văn bản theo yêu cầu của người yêu cầu công chứng.",
+      "version": "e7b9f1d755444142540e78db986b1f3a3a7d9a2b275e48fcda33b2e967c9f5dc",
+      "issuer": "UBND Tỉnh Tây Ninh"
+    },
+    "note": "Kiểm tra nghĩa vụ thuế, hóa đơn không dùng định nghĩa dịch vụ đánh máy, in."
+  },
+  {
+    "case": 13,
+    "rule": "SD-01",
+    "source": {
+      "id": "dataset:76796:block:21:0:192",
+      "quote": "1. Đối với các huyện không có Phòng Công chứng, thì các bên tham gia giao kết hợp đồng, giao dịch được lựa chọn công chứng tại các Phòng Công chứng, hoặc chứng thực của Uỷ ban nhân dân cấp xã.",
+      "version": "82ab31b3dd8dd57582a508a0d64867d708ec56eb58595f341e07af52d41e23c2",
+      "issuer": "UBND Tỉnh Sơn La"
+    },
+    "basis": {
+      "id": "dataset:6d8458a0-5cfc-11f1-9924-4364420da40d:block:59:0:241",
+      "quote": "1. Đánh máy và in giấy tờ, văn bản là việc tổ chức hành nghề công chứng thực hiện nhập dữ liệu đã có sẵn vào máy tính, do người yêu cầu công chứng cung cấp, chỉnh sửa thể thức và in giấy tờ, văn bản theo yêu cầu của người yêu cầu công chứng.",
+      "version": "e7b9f1d755444142540e78db986b1f3a3a7d9a2b275e48fcda33b2e967c9f5dc",
+      "issuer": "UBND Tỉnh Tây Ninh"
+    },
+    "note": "Lựa chọn cơ quan công chứng hoặc chứng thực khác dịch vụ đánh máy."
+  },
+  {
+    "case": 14,
+    "rule": "SD-12",
+    "source": {
+      "id": "dataset:8590d110-5ff6-11f1-a133-7bf9be45262b:block:15:0:172",
+      "quote": "Nghị quyết này áp dụng đối với các đơn vị, tổ chức, cá nhân có đơn đăng ký bảo hộ tài sản trí tuệ ở trong và ngoài nước đối với sáng chế, kiểu dáng công nghiệp và nhãn hiệu",
+      "version": "3de80e7a13dd783ef40d1c1409e2e946e7290cf9a41271dd9db2a0460f618f6d",
+      "issuer": "HĐND Tỉnh Tuyên Quang"
+    },
+    "basis": {
+      "id": "dataset:122026:block:54:0:161",
+      "quote": "c) Ủy ban nhân dân huyện, quận, thị xã, thành phố thuộc tỉnh tuyên truyền, phổ biến việc đăng ký, chứng nhận quyền sở hữu cây lâu năm trên địa bàn theo quy định.",
+      "version": "16a8b4c1cc10667715a6f7e3527baf59e7523b277569396ae054b74abcfb02c7",
+      "issuer": "Bộ Nông nghiệp và Phát triển nông thôn"
+    },
+    "note": "Đăng ký bảo hộ sở hữu trí tuệ khác tuyên truyền đăng ký quyền sở hữu cây lâu năm."
+  }
+]

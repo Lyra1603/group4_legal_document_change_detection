@@ -75,6 +75,29 @@ def validate_s_report(report):
         for search in [target.get('semantic_b_search'), *target.get('semantic_b_searches', {}).values()]:
             if search and search.get('comparison_id') is not None:
                 require(search['comparison_id'] == pair['comparison_id'], 'Stale semantic search')
+                sources = [edge['dependent_source'] for edge in search.get('verified_graph_edges', [])
+                           if edge.get('dependent_source')]
+                for candidate in [*sources, *search.get('candidates', [])]:
+                    proposal = candidate.get('assessment')
+                    if not proposal:
+                        continue
+                    require(proposal.get('needs_review') is True and not search.get('legal_impact_confirmed'),
+                            'A retrieved candidate requires review')
+                    if proposal.get('quote_b') or proposal.get('quote_change'):
+                        origin = results[tid].get((search.get('seed') or {}).get('amendment_id'))
+                        require(origin is not None and origin.get('text_diff'), 'Impact source is missing')
+                        require(bool(proposal.get('quote_b')) and proposal['quote_b'] in candidate['quote'],
+                                'B citation is missing')
+                        from backend.app.change_analysis.candidate_impact import assessment_change, overlaps_change
+                        history = search.get('history') or {}
+                        basis, diff = assessment_change(origin, history)
+                        require(bool(diff) and (not history.get('links') or
+                                proposal.get('before_basis') == 'PROVISIONAL'), 'Invalid impact version')
+                        require(any(overlaps_change(basis['amendment'][side + '_text'] or '',
+                                                    proposal.get('quote_change') or '', key,
+                                                    diff['changes'])
+                                    for side, key in [('before', 'old'), ('after', 'new')]),
+                                'Impact citation is outside the change')
     coverage = report['coverage']
     require(coverage['target_count'] == len(targets) and coverage['targets_with_diff'] == compared_targets, 'S coverage counts disagree')
     for entry in report['unresolved_amendments']:
