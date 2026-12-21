@@ -7,20 +7,23 @@ CLI mặc định bật DOCX. Kiểm tra trùng chưa xác nhận nội dung thu
 """
 from __future__ import annotations
 
+from pathlib import Path
+import sys
 import argparse
 from collections import Counter
 import csv
 from datetime import datetime, timezone
-import hashlib
 import io
 import json
 import os
 import tempfile
-from pathlib import Path
 import re
-import sys
 import webbrowser
 import zipfile
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import csv_reader, indexed_csv, parse_dataset_id, sha256_bytes
 
 DATASET = 'th1nhng0/vietnamese-legal-documents'
 REVISION = '8977887f17be2defae4c5171d55562e1cde7d695'
@@ -41,8 +44,7 @@ def validate_html(content):
 
 
 def load_candidates(path):
-    with Path(path).open(encoding='utf-8-sig', newline='') as handle:
-        reader = csv.DictReader(handle)
+    with csv_reader(Path(path)) as reader:
         if not reader.fieldnames or not {'id', 'title', 'so_ky_hieu'} <= set(reader.fieldnames):
             raise ValueError('CSV ứng viên phải có id, title và so_ky_hieu.')
         rows = {}
@@ -75,8 +77,7 @@ def _manifest_records(manifest_path, manifest_root, output):
     records = {}
     if manifest_path is None or not Path(manifest_path).is_file():
         return records
-    with Path(manifest_path).open(encoding='utf-8-sig', newline='') as handle:
-        reader = csv.DictReader(handle)
+    with csv_reader(Path(manifest_path)) as reader:
         if not reader.fieldnames or not {'document_id', 'local_path', 'parent_files'} <= set(reader.fieldnames):
             raise ValueError('Manifest phải có document_id, local_path và parent_files.')
         for row in reader:
@@ -114,7 +115,7 @@ def _check_existing_file(path, expected_hash=None):
             raise ValueError('Không có chữ ký định dạng PDF.')
     except (ValueError, UnicodeError, zipfile.BadZipFile) as error:
         return 'existing_invalid', f'File đã có nhưng không đọc được nội dung: {error}'
-    if expected_hash and hashlib.sha256(raw).hexdigest() != expected_hash:
+    if expected_hash and sha256_bytes(raw) != expected_hash:
         return 'existing_invalid', 'File đã có nhưng hash không khớp nguồn đã ghi.'
     return ('skipped_existing', 'Đã có file khớp bản ghi nguồn và hash.') if expected_hash else (
         'skipped_unverified', 'Đã có file; chưa có đủ bằng chứng cùng dataset/revision. Không tải đè.')
@@ -155,7 +156,7 @@ def _existing(row, output, files, registered):
         pass  # Invalid numbers remain conversion errors, not a failed batch plan.
     if safe:
         possible_names += [safe + extension for extension in ('.docx', '.pdf', '.html', '.htm')]
-    possible_names += [name for name in files if name.endswith('-' + identity.casefold() + '.docx')]
+    possible_names += [name for name in files if parse_dataset_id(name, (identity.casefold(),)) == identity.casefold()]
     for name in dict.fromkeys(possible_names):
         for path in sorted(files.get(name.casefold(), [])):
             status, reason = _check_existing_file(path)
@@ -195,7 +196,7 @@ def _save(content, row, output):
               'id': row['id'], 'so_ky_hieu': row.get('so_ky_hieu', ''), 'title': row.get('title', ''),
               'downloaded_at': datetime.now(timezone.utc).isoformat(),
               'source_url': f'https://huggingface.co/datasets/{DATASET}/resolve/{REVISION}/data/content.parquet',
-              'sha256': hashlib.sha256(raw).hexdigest(), 'validation': validation}
+              'sha256': sha256_bytes(raw), 'validation': validation}
     output.mkdir(parents=True, exist_ok=True)
     path = output / f'vbpl-{row["id"]}.html'
     sidecar = path.with_suffix('.source.json')
@@ -213,7 +214,6 @@ def _save(content, row, output):
     return path
 
 
-
 class SourceQualityError(ValueError):
     pass
 
@@ -225,7 +225,7 @@ class DocxConversionError(ValueError):
 def _docx_filename(row):
     if str(REPO_ROOT) not in sys.path:
         sys.path.insert(0, str(REPO_ROOT))
-    from backend.app.document_processing.document_number import dataset_docx_filename
+    from backend.app.corpus.naming import dataset_docx_filename
     return dataset_docx_filename(row.get('resolved_document_number') or row.get('so_ky_hieu', ''), row['id'])
 
 
@@ -288,8 +288,6 @@ def _convert_result(result, row, dry_run):
             result.update(status='conversion_error', reason=f'{type(error).__name__}: {error}')
 
 
-
-
 DOWNLOAD_COLUMNS = ('download_status', 'download_result', 'download_path')
 NUMBER_COLUMNS = ('resolved_document_number', 'document_number_evidence', 'docx_sha256')
 
@@ -313,8 +311,7 @@ def sync_docx_failures(candidates_path, attempt=None):
     path = Path(candidates_path).with_name('docx_failures.csv')
     previous = {}
     if path.exists():
-        with path.open(encoding='utf-8-sig', newline='') as handle:
-            previous = {row['id']: row for row in csv.DictReader(handle)}
+        previous = indexed_csv(path)
     stages = {'not_found': 'source_lookup', 'download_error': 'source_download',
               'empty_or_invalid_html': 'html_validation', 'conversion_error': 'docx_conversion',
               'source_quality_rejected': 'source_quality', 'write_error': 'file_write', 'skipped_unverified': 'existing_file_check',

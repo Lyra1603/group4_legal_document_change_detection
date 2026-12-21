@@ -1,19 +1,22 @@
 """Read-only corpus quality audit. Only the separate report CSV is written."""
+from pathlib import Path
+import sys
 import argparse
 import csv
-import hashlib
 import json
 import re
-import sys
 import tempfile
 import zipfile
 from collections import Counter
-from pathlib import Path
 from lxml import etree
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import compact, docx_text, parse_dataset_id, read_csv, sha256_bytes, sha256_file
 
 ROOT = Path(__file__).resolve().parents[2]
 STUDY = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT))
+from backend.app.corpus.naming import source_html_id
 from backend.app.document_processing.html_content import parse_html_content, html_identity_text
 
 FIELDS = ('id','title','docx_filename','docx_bytes','docx_sha256','docx_chars','docx_paragraphs',
@@ -23,22 +26,6 @@ FIELDS = ('id','title','docx_filename','docx_bytes','docx_sha256','docx_chars','
 ARTICLE = re.compile(r'(?im)(?:^|\n)\s*Điều\s+\d+[a-zđ]?(?:\s*[.:]|\s*\n)')
 ENDING = re.compile(r'(?:Nơi\s+nhận|TM\.|KT\.|CHỦ\s+TỊCH|BỘ\s+TRƯỞNG|hiệu\s+lực)', re.I)
 
-def read_csv(path):
-    with path.open(encoding='utf-8-sig', newline='') as handle:
-        return list(csv.DictReader(handle))
-
-def docx_text(path):
-    with zipfile.ZipFile(path) as archive:
-        tree = etree.fromstring(archive.read('word/document.xml'))
-    parts = []
-    for paragraph in tree.xpath('//*[local-name()="p"]'):
-        line = ''.join(paragraph.xpath('.//*[local-name()="t"]/text()')).strip()
-        if line:
-            parts.append(line)
-    return '\n'.join(parts), len(parts)
-
-def compact(value):
-    return re.sub(r'\s+', ' ', value).strip()
 
 def compare(source, target):
     """Measure retained word order; whitespace and layout changes are ignored."""
@@ -64,7 +51,7 @@ def run(args):
     for directory in args.html_dir:
         if directory.is_dir():
             for file in directory.glob('vbpl-*.html'):
-                source_files[file.stem[5:]] = file
+                source_files[source_html_id(file)] = file
     if args.dataset_source:
         from datasets import load_dataset
         needed = set(candidates)
@@ -78,14 +65,14 @@ def run(args):
         print(json.dumps({'dataset_source_records':source_count},ensure_ascii=False),flush=True)
     output = []
     for file in sorted(args.docx_dir.glob('*.docx')):
-        identity = next((key for key in candidates if file.name.endswith('-'+key+'.docx')), None)
+        identity = parse_dataset_id(file.name, candidates)
         if identity is None:
             # Filenames are expected to end in ID; never guess an owner from number alone.
             continue
         candidate = candidates[identity]
         record = dict.fromkeys(FIELDS,'')
         record.update(id=identity,title=candidate.get('title',''),docx_filename=file.name,
-                      docx_bytes=file.stat().st_size,docx_sha256=hashlib.sha256(file.read_bytes()).hexdigest(),
+                      docx_bytes=file.stat().st_size,docx_sha256=sha256_file(file),
                       download_status=candidate.get('download_status',''),dataset_revision='8977887f17be2defae4c5171d55562e1cde7d695',review_note=old.get(identity,{}).get('review_note',''))
         flags=[]
         try:
@@ -98,7 +85,7 @@ def run(args):
         source = source_files.get(identity)
         if source:
             data=source.read_bytes() if isinstance(source,Path) else source.encode('utf-8')
-            record['source_sha256']=hashlib.sha256(data).hexdigest()
+            record['source_sha256']=sha256_bytes(data)
             try:
                 _,body,_,_=parse_html_content(data.decode('utf-8-sig'))
                 html_text=html_identity_text(body)

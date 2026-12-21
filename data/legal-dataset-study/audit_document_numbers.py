@@ -1,26 +1,26 @@
 """Offline, read-only source audit; only the audit CSV is written."""
+from pathlib import Path
+import sys
 import argparse
 import csv
-import hashlib
 import json
 from collections import Counter
 from datetime import datetime, timezone
-from pathlib import Path
 import re
-import sys
 import tempfile
 
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import read_csv as read_rows, sha256_bytes
+
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT))
 from backend.app.document_processing.document_number import identify_document_number, is_missing_document_number, normalize_document_number
+from backend.app.corpus.naming import source_html_id
 from backend.app.document_processing.html_content import parse_html_content, html_identity_text
 
 FIELDS = ['id', 'title', 'metadata_number', 'html_number', 'check_status', 'html_evidence', 'html_filename', 'html_sha256', 'checked_at', 'verified_number', 'verification_source', 'review_note']
 MANUAL = ['verified_number', 'verification_source', 'review_note']
 
-def read_rows(path):
-    with path.open(encoding='utf-8-sig', newline='') as stream:
-        return list(csv.DictReader(stream))
 
 def run(args):
     metadata = {row['id']: row for row in read_rows(args.metadata)}
@@ -28,9 +28,9 @@ def run(args):
     previous = {row['id']: row for row in read_rows(args.output)} if args.output.exists() else {}
     files = {}
     for path in args.html_dir.glob('vbpl-*.html'):
-        match = re.fullmatch(r'vbpl-(\d+)\.html', path.name)
-        if match and match[1] in candidates:
-            files[match[1]] = path
+        identity = source_html_id(path)
+        if identity and identity.isdecimal() and identity in candidates:
+            files[identity] = path
     ids = sorted(candidates if args.all_candidates else files, key=int)
     if not ids:
         raise ValueError('No candidate HTML files found; output was not changed.')
@@ -49,7 +49,7 @@ def run(args):
             row['check_status'] = 'HTML_NOT_AVAILABLE'
         else:
             data = path.read_bytes()
-            row.update(html_filename=path.name, html_sha256=hashlib.sha256(data).hexdigest())
+            row.update(html_filename=path.name, html_sha256=sha256_bytes(data))
             try:
                 _, body, _, _ = parse_html_content(data.decode('utf-8-sig'))
                 number, evidence = identify_document_number(html_identity_text(body))

@@ -1,19 +1,20 @@
 """Prepare a reviewable DOCX batch without modifying the live corpus."""
-import argparse
-import csv
-from hashlib import sha256
-import json
 from pathlib import Path
 import sys
+import argparse
+import csv
+import json
 from zipfile import BadZipFile, ZipFile
 
 from lxml import etree
 
-from audit_corpus_quality import docx_text, read_csv
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import docx_text, parse_dataset_id, read_csv, sha256_bytes, sha256_file
+from backend.app.corpus.naming import matching_docx
 
 ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
 from backend.app.document_processing.document_number import normalize_document_number
 
 CATALOG = Path("data/legal-dataset-study/data/ung_vien_dan_su.csv")
@@ -64,7 +65,7 @@ def build(stage, root, source):
         current = catalog.get(identity)
         known = metadata.get(identity)
         number = row.get("so_ky_hieu", "")
-        matches = [path for path in files if path.name.endswith(f"-{identity}.docx")]
+        matches = [path for path in files if parse_dataset_id(path.name, (identity,)) == identity]
         record = dict(id=identity, number=number, status="REVIEW", detail="")
         if not known or not number or number != known["so_ky_hieu"]:
             record.update(detail="ID_OR_METADATA_NUMBER_MISMATCH")
@@ -76,7 +77,7 @@ def build(stage, root, source):
             path, = matches
             try:
                 payload = path.read_bytes()
-                digest = sha256(payload).hexdigest()
+                digest = sha256_bytes(payload)
                 with ZipFile(path) as package:
                     package.getinfo("word/document.xml")
                 body, _ = docx_text(path)
@@ -91,8 +92,8 @@ def build(stage, root, source):
                     or not row.get("document_number_evidence")):
                 record.update(detail="TEXT_HASH_OR_IDENTITY_NOT_VERIFIED")
             else:
-                installed = sorted((root / CORPUS).glob(f"*-{identity}.docx"))
-                if len(installed) == 1 and sha256(installed[0].read_bytes()).hexdigest() == digest:
+                installed = matching_docx(root / CORPUS, identity)
+                if len(installed) == 1 and sha256_file(installed[0]) == digest:
                     conflict = catalog_conflict(current, installed[0].relative_to(root), number, digest)
                     if conflict:
                         record.update(detail=conflict)

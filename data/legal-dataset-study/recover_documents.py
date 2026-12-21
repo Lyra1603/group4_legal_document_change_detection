@@ -1,33 +1,26 @@
 """Staged recovery. Never writes to the corpus, metadata or download ledger."""
+from pathlib import Path
+import sys
 import argparse
 import csv
-import hashlib
 import json
 import re
-import sys
 from collections import Counter
-from pathlib import Path
 from tempfile import TemporaryDirectory
 
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
 import audit_document_completeness as audit
+from common import compact, indexed_csv as read_csv, sha256_bytes as digest
 
 root = audit.ROOT
 out = root/'runtime/corpus-recovery'
 if not out.exists() and (root/'runtime/recovery-62').is_dir():
     out = root/'runtime/recovery-62'
-sys.path.insert(0, str(root))
 
 from backend.app.document_processing.html_content import html_identity_text, parse_html_content
 from backend.app.document_processing.document_number import identify_document_number
 from backend.app.document_processing.html_to_docx import convert_html_to_docx
-
-
-def digest(data):
-    return hashlib.sha256(data).hexdigest()
-
-
-def compact(text):
-    return re.sub(r'[\s\u200b\ufeff]+', '', text)
 
 
 def equivalent(a, b):
@@ -43,7 +36,7 @@ def attachment(text, source, linked, own_number="", title=""):
                          r'(?:[ \t]+(?:[ivx\d]+[a-z]?|số\s*\d+))?[ .:\t]*$')
     if heading.search(text):
         return 'ATT01'
-    if heading.search(source) and compact(source) != compact(text):
+    if heading.search(source) and compact(source, remove=True) != compact(text, remove=True):
         return 'ATT02'
     if linked:
         return 'ATT03'
@@ -104,10 +97,10 @@ def convert(path, row, header, current, result):
                 return 'CONVERSION_REVIEW'
         data = target.read_bytes()
         text, tables, issue = audit.extract(data)
-        if issue or not compact(text):
+        if issue or not compact(text, remove=True):
             return 'INTEGRITY'
         if current is not None:
-            return 'TEXT_MATCH' if compact(text) == compact(current) else 'TEXT_DIFF'
+            return 'TEXT_MATCH' if compact(text, remove=True) == compact(current, remove=True) else 'TEXT_DIFF'
         dest = out/'converted'/row['id']
         dest.mkdir(parents=True, exist_ok=True)
         for p in Path(temp).iterdir():
@@ -115,8 +108,6 @@ def convert(path, row, header, current, result):
                 (dest/p.name).write_bytes(p.read_bytes())
         result.update(candidate_sha256=digest(data), candidate_screen=audit.screen(text, row, tables)['status'])
         return mode
-
-
 
 
 def stage_html(ids):
@@ -161,7 +152,7 @@ def inspect_html(key, row, record, action):
         return result
     source = html_identity_text(body)
     if text is not None:
-        result['comparison'] = 'MATCH' if compact(text) == compact(source) else 'DIFF'
+        result['comparison'] = 'MATCH' if compact(text, remove=True) == compact(source, remove=True) else 'DIFF'
         if 'CHECK_ATTACHMENT' in record['reasons']:
             linked = any(re.search(r'\.(?:docx?|pdf|xlsx?|zip)(?:[?#]|$)', link, re.I)
                          for link in body.xpath('.//a/@href'))
@@ -174,11 +165,6 @@ def inspect_html(key, row, record, action):
     if action in ('VERIFY_ID','CHECK_CONVERSION'):
         result['conversion'] = convert(path, row, source, text, result)
     return result
-
-
-def read_csv(path):
-    with path.open(encoding='utf-8-sig', newline='') as stream:
-        return {r['id']:r for r in csv.DictReader(stream)}
 
 
 def save_csv(path, rows):

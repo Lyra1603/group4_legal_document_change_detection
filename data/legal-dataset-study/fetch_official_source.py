@@ -7,27 +7,31 @@ Khong ghi de DOCX, khong sua kho chinh lightrag/, khong sua CSV ung vien va khon
 """
 from __future__ import annotations
 
+from pathlib import Path
+import sys
 import argparse
 from collections import Counter
 import csv
 from datetime import date, datetime, timezone
-import hashlib
 import html as html_lib
 import json
 import os
-from pathlib import Path
 import re
 import sqlite3
 import ssl
-import sys
 import time
 from typing import Callable
 import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
-import xml.etree.ElementTree as ET
 import zipfile
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import (docx_text as _docx_text, optional_csv as _read_csv_rows,
+                    sha256_file as _sha256_file, sha256_bytes as _sha256_bytes)
+from backend.app.corpus.naming import dataset_docx_filename, matching_docx
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
@@ -35,7 +39,6 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from backend.app.document_processing.document_number import (
-    dataset_docx_filename,
     is_missing_document_number,
     normalize_document_number,
 )
@@ -47,19 +50,6 @@ from backend.app.document_processing.pdf_to_docx import (
     preflight_pdf,
 )
 
-
-def _docx_text(path: Path) -> tuple[str, int]:
-    with zipfile.ZipFile(path) as archive:
-        xml_bytes = archive.read("word/document.xml")
-    root = ET.fromstring(xml_bytes)
-    paragraphs: list[str] = []
-    for elem in root.iter():
-        if elem.tag.rsplit("}", 1)[-1] == "p":
-            texts = [child.text for child in elem.iter() if child.tag.rsplit("}", 1)[-1] == "t" and child.text]
-            line = "".join(texts).strip()
-            if line:
-                paragraphs.append(line)
-    return "\n".join(paragraphs), len(paragraphs)
 
 DATASET = "th1nhng0/vietnamese-legal-documents"
 REVISION = "8977887f17be2defae4c5171d55562e1cde7d695"
@@ -180,34 +170,6 @@ def make_default_opener(ctx: ssl.SSLContext | None = None) -> Callable[[urllib.r
         raise RuntimeError("unreachable")
 
     return _open
-
-
-def _read_csv_rows(path: Path) -> list[dict[str, str]]:
-    if not path.is_file():
-        return []
-    with path.open(encoding="utf-8-sig", newline="") as handle:
-        reader = csv.DictReader(handle)
-        if not reader.fieldnames:
-            return []
-        return [
-            {str(k): ("" if v is None else str(v)) for k, v in row.items() if k is not None}
-            for row in reader
-        ]
-
-
-def _sha256_bytes(data: bytes) -> str:
-    return hashlib.sha256(data).hexdigest()
-
-
-def _sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        while True:
-            chunk = handle.read(1024 * 1024)
-            if not chunk:
-                break
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def _rel_posix(path: Path, root: Path = REPO_ROOT) -> str:
@@ -663,7 +625,7 @@ def _download_and_convert_pdf(
     last_failure: dict[str, str] | None = None
 
     # Refuse overwriting if live corpus already has a file for this ID.
-    installed = sorted(corpus_dir.glob(f"*-{doc_id}.docx")) if corpus_dir.is_dir() else []
+    installed = matching_docx(corpus_dir, doc_id) if corpus_dir.is_dir() else []
     if installed:
         return {
             "result_status": "skipped_existing_corpus",
@@ -682,7 +644,7 @@ def _download_and_convert_pdf(
             "review_status": "SKIPPED_EXISTING",
         }
 
-    existing_staged = sorted(docx_dir.glob(f"*-{doc_id}.docx")) if docx_dir.is_dir() else []
+    existing_staged = matching_docx(docx_dir, doc_id) if docx_dir.is_dir() else []
     if existing_staged:
         return {
             "result_status": "skipped_existing_output",

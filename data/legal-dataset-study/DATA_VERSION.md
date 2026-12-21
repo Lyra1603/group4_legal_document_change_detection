@@ -1,6 +1,8 @@
 # Phiên bản dữ liệu dân sự
 
-Mốc `civil-data-2026.12.20-r3` được ghi tại DATA_VERSION.json. Phiên bản này gồm nội dung/tên 3.694 DOCX trong kho, 11 CSV nguồn và 22 tệp công cụ của luồng tải, chuyển đổi, audit, hàng đợi, nhập kho chờ duyệt, đồ thị và index. Số liệu danh mục: 4.093 ID, 3.689 success, 404 failed. Không đồng nhất trạng thái success với đã duyệt pháp lý.
+Mốc `civil-data-2026.12.20-r4` được ghi tại DATA_VERSION.json. Phiên bản này gồm nội dung/tên 3.694 DOCX trong kho, 11 CSV nguồn và 29 tệp công cụ của luồng tải, chuyển đổi, audit, hàng đợi, nhập kho chờ duyệt, đồ thị và index. Số liệu danh mục: 4.093 ID, 3.689 success, 404 failed. Không đồng nhất trạng thái success với đã duyệt pháp lý.
+
+Bản r4 cập nhật hash sau khi tách quy ước tên, dùng chung I/O và chuyển công cụ đổi tên sang archive. Bổ sung các module kiểm kê, phục hồi và quan hệ vào danh sách kiểm tra. Giữ nguyên DOCX và CSV.
 
 Bản r3 chỉ cập nhật hash verify_data_version.py để nhận diện con trỏ Git LFS. DOCX và CSV nguồn giữ nguyên.
 
@@ -28,5 +30,5 @@ Tham khảo [quy trình kiểm kê và bổ sung kho](CORPUS_READINESS.md), [ngh
 
 ## Cập nhật `civil-data-2026.12.20` (DATA-A1)
 - Kế thừa từ `civil-data-2026.12.14`: giữ nguyên 3.694 DOCX, 11 CSV nguồn và số liệu danh mục (4.093 ID, 3.689 success, 404 failed).
-- Bổ sung `source_cache.py` và `build_catalog.py` vào `tool_files` (tổng 22 tệp công cụ).
+- Bổ sung `source_cache.py` và `build_catalog.py` vào `tool_files` (tổng 29 tệp công cụ).
 - Cập nhật hash `open_document.py` (`--source stream|cache`, ghi `source_html_sha256`) và `civil_metadata_rules.py` (thêm `source_html_sha256` vào `tracking_columns`).
