@@ -260,7 +260,7 @@ class CorpusEvidenceRegistry:
 
 
 def query_indexed_corpus(root, manifest_path, config, query, *, catalog=None, expected_binding=None,
-                         repo_root=None, deadline=None):
+                         repo_root=None, deadline=None, query_cache=None):
     """Verify the workspace and query its ready tracks without reindexing."""
     if not manifest_path.is_file():
         raise RetrievalError("CORPUS_MANIFEST_NOT_READY")
@@ -303,7 +303,16 @@ def query_indexed_corpus(root, manifest_path, config, query, *, catalog=None, ex
                        for source in track["sources"]}
             if client.ledger.stem != manifest.get("endpoint_hash") or not registry.sources or indexed != set(registry.sources):
                 raise RetrievalError("RESUME_LEDGER_MANIFEST_MISMATCH")
-            evidence = [registry.evidence(chunk) for chunk in client.query(query)["chunks"]]
+            # App-local cache, under the manifest lock. Always revalidate the ledger,
+            # snapshot and every returned source, even for a repeated query.
+            chunks = None
+            if query_cache is not None:
+                key = (snapshot, manifest["endpoint_hash"], config.workspace,
+                       (expected_binding or {}).get("snapshot_id"), hashlib.sha256(query.encode()).digest())
+                chunks = query_cache.get(key)
+            if chunks is None:
+                chunks = client.query(query)["chunks"]
+            evidence = [registry.evidence(chunk) for chunk in chunks]
             if not evidence:
                 raise RetrievalError("RETRIEVAL_EMPTY")
             if catalog is not None:
@@ -311,6 +320,11 @@ def query_indexed_corpus(root, manifest_path, config, query, *, catalog=None, ex
                     require_binding(binding, capture_binding(root, catalog))
                 except (OSError, ValueError):
                     raise RetrievalError("CORPUS_SNAPSHOT_MISMATCH") from None
+            if query_cache is not None:
+                query_cache[key] = chunks
+                query_cache.move_to_end(key)
+                if len(query_cache) > 64:
+                    query_cache.popitem(last=False)
             return dict(evidence=evidence, source_kind="INDEXED_DOCX", snapshot_id=snapshot,
                         corpus_snapshot_id=binding['snapshot_id'] if catalog is not None else None,
                         graph=None, legal_impact_confirmed=False)

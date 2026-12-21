@@ -235,10 +235,19 @@ def _target_history(history, target, amendment_date, amendment_number=None,
                      ' Cùng mốc thời điểm còn có ' + ', '.join(row['document_number'] for row in same_day)
                      + (', trong đó có thể có chính S vì S chưa đọc được số hiệu.' if not identified
                         else '.'))
+    expiry = _date((node.get('version') or {}).get('expiry_date_reported'))
+    base['expiry_date'] = _iso(expiry)
+    if expiry and _iso(expiry) <= amendment_date:
+        return {**base, 'status': 'NEEDS_REVIEW',
+                'reason': f'Danh mục ghi ngày hết hiệu lực {expiry:%d/%m/%Y} trước hoặc trùng mốc S. '
+                          'Cần kiểm tra phạm vi hết hiệu lực và quy định chuyển tiếp.'}
     if own is None:
         return {**base, 'status': 'NEEDS_REVIEW',
                 'reason': f'Kho chưa ghi ngày có hiệu lực của {number} nên chưa đặt được mốc đầu '
                           'của chuỗi phiên bản.'}
+    if _iso(own) == amendment_date:
+        return {**base, 'status': 'NEEDS_REVIEW',
+                'reason': 'V1 và S cùng ngày có hiệu lực, cần xác minh thứ tự áp dụng.'}
     if _iso(own) > amendment_date:
         return {**base, 'status': 'NEEDS_REVIEW',
                 'reason': f'{number} có hiệu lực từ {own:%d/%m/%Y}, sau ngày của S, nên cần rà soát '
@@ -353,3 +362,83 @@ def version_warnings(check):
     if not check or check['status'] in ('NOT_RUN', 'CURRENT_AT_S'):
         return []
     return [('S_VERSION_NEEDS_REVIEW', check['reason'])]
+
+
+def provision_history(check, number, selection, locator):
+    """Restrict document history to potentially overlapping instructions."""
+    copy = selection.get('corpus_copy') or {}
+    target = next((t for t in (check or {}).get('targets', [])
+                   if t['document_number'] == number and t.get('document_id') == copy.get('document_id')), None)
+    if not target or not copy.get('document_id') or copy.get('status') != 'MATCHES_CORPUS_COPY':
+        return dict(state='UNKNOWN', reason='Chưa gắn đúng bản chụp V1 với lịch sử.', links=[])
+    labels = {part.split()[0]: part.split()[1] for part in locator.casefold().split(' / ')
+              if len(part.split()) >= 2}
+    links = []
+    for group in ('amendments_before', 'amendments_same_day', 'amendments_undated'):
+        for entry in target.get(group, []):
+            for instruction in entry['instructions']:
+                scope = instruction['scope']
+                # Only a disjoint, unambiguous article can safely eliminate a link.
+                articles = [s.casefold() for s in scope if s.casefold().startswith('điều ')]
+                if (len(articles) == 1 and re.fullmatch(r'điều \d+[a-zđ]?', articles[0])
+                        and 'điều' in labels and articles[0] != 'điều ' + labels['điều']):
+                    continue
+                links.append(dict(group=group, number=entry['document_number'], document_id=entry['document_id'],
+                                  effective_date=entry['effective_date'], **instruction))
+    clear = (not links and target['status'] == 'CURRENT_AT_S'
+             and check.get('amendment_date_basis') == 'S_EFFECTIVE_DATE')
+    return dict(state='NO_PRIOR_CHANGE_FOUND' if clear else 'NEEDS_REVIEW',
+                as_of=check.get('amendment_effective_date'), reason=target['reason'], links=links)
+
+
+def reconstruct_provision(history, graph, root, comparison, seed):
+    """Replay only exact, dated whole-unit replacements on a matched source."""
+    from hashlib import sha256
+    from zipfile import BadZipFile
+    from xml.etree.ElementTree import ParseError
+    from .document_graph import CORPUS_DIR
+    from ..document_processing.document_adapter import adapt_documents
+    from ..document_processing.amendment_linker import link_amendments
+    from ..document_processing.parser.legal_structure_parser import parse_docx
+
+    if not history['links'] or graph is None:
+        return
+    history['reconstruction'] = 'NEEDS_REVIEW'
+    dates = [link['effective_date'] for link in history['links']]
+    if (any(link['group'] != 'amendments_before' for link in history['links'])
+            or not all(dates) or len(set(dates)) != len(dates)):
+        return
+
+    def read(identity, role):
+        node = graph.nodes[identity]
+        path = (root / node['source']['path']).resolve(strict=True)
+        if not path.is_relative_to((root / CORPUS_DIR).resolve()):
+            raise ValueError('Outside snapshot')
+        if sha256(path.read_bytes()).hexdigest() != node['version']['snapshot_sha256']:
+            raise ValueError('Stale source')
+        return parse_docx(path, document_id=role)
+
+    try:
+        base_id = comparison['selection']['corpus_copy']['document_id']
+        base = read(base_id, 'v1')
+        if graph.nodes[base_id]['version']['snapshot_sha256'] != comparison['source_bindings']['v1']['content_sha256']:
+            return
+        steps = []
+        for link in history['links']:
+            source = read(link['document_id'], 's')
+            items, _ = link_amendments(adapt_documents([base, source]), verified_base_number=seed['number'])
+            matches = [item for item in items if item['target_locator'] == seed['locator']
+                       and item['instruction']['source_refs'] == link['evidence']['source_refs']
+                       and item['instruction']['quote'] == link['evidence']['quote']]
+            if len(matches) != 1:
+                return
+            item = matches[0]
+            if (item['operation'] != 'AMEND' or item['after_basis'] != 'QUOTED'
+                    or item['applicability'] != 'APPLIES' or not item['after_text']):
+                return
+            steps.append(dict(document_id=link['document_id'], effective_date=link['effective_date'],
+                              text=item['after_text'], evidence=[e for e in item['evidence']
+                                                                if e['document_id'] == 's']))
+        history.update(reconstruction='PROVISIONAL', steps=steps, text_before_s=steps[-1]['text'])
+    except (KeyError, TypeError, ValueError, OSError, ParseError, BadZipFile):
+        return
