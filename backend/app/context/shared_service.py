@@ -248,9 +248,8 @@ class SharedContextService:
         # versions, target numbers or changed reference files. The client checks
         # acknowledged track IDs and exact source IDs again before querying.
         tab = session.get()
+        # Progress and index reuse must not change the input segmentation.
         packing = pack_context_blocks(self.settings)
-        if tab and self.settings.get('LEGAL_AI_PROVIDER') == 'custom' and 'POCS_CONTEXT_PACK_BLOCKS' not in self.settings:
-            packing = True
 
         def open_index():
             nonlocal server, client, key

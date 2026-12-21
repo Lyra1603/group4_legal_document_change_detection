@@ -18,7 +18,7 @@ from backend.app.context.shared_service import SharedContextService, graph_view
 from backend.app.context.metadata_corpus import load_metadata
 from backend.app.schemas.report_validation import validate_report
 from test.context_suite.support import ContractServer
-from test.demo_suite.test_web_demo import base_docx, amendment_docx
+from test.demo_suite.test_web_demo import base_docx, amendment_docx, docx
 
 SETTINGS = dict(LEGAL_AI_PROVIDER='gemini', GEMINI_API_KEY='provider-secret-not-for-browser',
                 GEMINI_MODEL='contract-model', GEMINI_EMBEDDING_MODEL='contract-embedding', GEMINI_EMBEDDING_DIM='3072')
@@ -149,6 +149,46 @@ class SharedDemoTests(unittest.TestCase):
         self.assertFalse(DoubleOwnedServer.instances[-1].finished)
         self.service._expire(DoubleOwnedServer.instances[-1], expiry)
         self.assertTrue(DoubleOwnedServer.instances[-1].finished)
+
+    def test_custom_progress_reuses_same_unpacked_evidence_as_legacy_request(self):
+        from uuid import uuid4
+
+        self.service.settings.update(
+            LEGAL_AI_PROVIDER='custom', AI_LLM_BASE_URL='https://contract.invalid/v1',
+            AI_LLM_API_KEY='test-only', AI_LLM_MODEL='contract-model',
+            AI_EMBEDDING_MODEL='contract-embedding', AI_EMBEDDING_DIM='2048',
+        )
+        files = [
+            ('doc_v1', ('v1.docx', base_docx('Điều 2. Thời hạn', 'Phải báo cáo trong 30 ngày.'))),
+            ('doc_s', ('s.docx', amendment_docx('Thay cụm từ “30 ngày” bằng “15 ngày” tại Điều 2.'))),
+            ('reference_files', ('ref.docx', docx('Điều 1. Phạm vi',
+                                                 'Mốc nộp báo cáo.', 'Mốc xử lý báo cáo.'))),
+        ]
+
+        def compare(headers):
+            response = self.client.post('/api/compare', headers=headers, files=files)
+            self.assertEqual(response.status_code, 200, response.text)
+            report = response.json()
+            validate_report(report)
+            return report, self.service.context(report['comparison_id'])
+
+        tab = uuid4().hex
+        legacy, legacy_context = compare({})
+        cold, cold_context = compare({'X-POCS-Session': tab, 'X-POCS-Progress-ID': uuid4().hex})
+        warm, warm_context = compare({'X-POCS-Session': tab, 'X-POCS-Progress-ID': uuid4().hex})
+        for report, context in ((cold, cold_context), (warm, warm_context)):
+            self.assertEqual(report['status'], legacy['status'])
+            self.assertEqual([row['text_diff'] for row in report['results']],
+                             [row['text_diff'] for row in legacy['results']])
+            self.assertEqual(context['state'], legacy_context['state'])
+            self.assertEqual(context['items'], legacy_context['items'])
+        self.assertEqual(cold_context['graph'], legacy_context['graph'])
+        self.assertEqual(warm_context['graph'], cold_context['graph'])
+        self.assertEqual(len(DoubleOwnedServer.instances), 2)
+        cached = DoubleOwnedServer.instances[-1].backend
+        self.assertEqual(cached.calls.count(('POST', '/documents/texts')), 1)
+        self.assertEqual(cached.calls.count(('POST', '/query/data')), 2)
+        self.assertTrue(warm_context['index_reused'])
 
     def test_browsers_need_no_server_key_and_receive_no_secrets(self):
         for path in ('/','/health','/api/demo/config','/api/demo/corpus'):
