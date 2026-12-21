@@ -2,7 +2,11 @@
 
 Mốc `civil-data-2026.12.20-r3` được ghi tại DATA_VERSION.json. Phiên bản này gồm nội dung/tên 3.694 DOCX trong kho, 11 CSV nguồn và 22 tệp công cụ của luồng tải, chuyển đổi, audit, hàng đợi, nhập kho chờ duyệt, đồ thị và index. Số liệu danh mục: 4.093 ID, 3.689 success, 404 failed. Không đồng nhất trạng thái success với đã duyệt pháp lý.
 
-Bản r3 cập nhật SHA-256 của `backend/app/context/corpus_snapshot.py` sau khi tối ưu tra cứu V1 và dùng lại mã băm của DOCX chưa thay đổi. Nội dung 3.694 DOCX và 11 CSV nguồn giữ nguyên.
+Bản r3 cập nhật SHA-256 của hai công cụ:
+- `backend/app/context/corpus_snapshot.py` sau khi tối ưu tra cứu V1 và dùng lại mã băm của DOCX chưa thay đổi.
+- `data/legal-dataset-study/verify_data_version.py` sau khi bổ sung nhận diện con trỏ Git LFS.
+
+Nội dung 3.694 DOCX và 11 CSV nguồn giữ nguyên.
 
 Bản r2 cập nhật SHA-256 của `backend/app/context/corpus_ingest.py` sau khi thêm cache truy vấn B có kiểm tra nguồn.
 

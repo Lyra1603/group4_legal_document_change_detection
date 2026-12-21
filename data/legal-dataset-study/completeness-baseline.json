@@ -1,0 +1,26 @@
+{
+  "total": 3694,
+  "by_status": {
+    "HOLD": 6,
+    "PASS": 3102,
+    "REVIEW": 586
+  },
+  "by_reason": {
+    "TITLE_OR_SUMMARY_ONLY": 6,
+    "SOURCE_INCOMPLETE": 6,
+    "SHORT_PROMULGATION_ORDER": 15,
+    "CHECK_ATTACHMENT": 479,
+    "CHECK_BODY": 18,
+    "WEAK_BODY": 3,
+    "NO_BLOCKING_SIGNAL": 3092,
+    "ARTICLE_GAP": 72,
+    "UNVERIFIED_FILE_ID": 5,
+    "CHECK_START": 21,
+    "ABRUPT_END": 3,
+    "LOW_STRUCTURE": 1
+  },
+  "sources": {
+    "LOCAL": 3694
+  },
+  "missing_success": 0
+}
