@@ -14,12 +14,12 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 
 
-def predictions(folder):
+def predictions(folder, *, verified_base_number=None):
     from backend.app.document_processing.parser.legal_structure_parser import parse_docx
     from backend.app.document_processing.document_adapter import adapt_documents
     from backend.app.document_processing.amendment_linker import link_amendments
     docs = [parse_docx(folder/f'{role}.docx', document_id=role) for role in ('v1', 's')]
-    items, _ = link_amendments(adapt_documents(docs))
+    items, _ = link_amendments(adapt_documents(docs), verified_base_number=verified_base_number)
     for item in items:
         if item['applicability'] == 'OTHER_DOCUMENT':
             continue
@@ -305,14 +305,18 @@ def readiness(gold_dir=HERE, groups=None):
                 unreviewed_nontechnical_cases=unreviewed, invalid_cases=invalid)
 
 
-def evaluate(gold_dir=HERE, include_drafts=False):
+def evaluate(gold_dir=HERE, include_drafts=False, *, reviewed_preview=False):
+    if include_drafts and reviewed_preview:
+        raise ValueError("Choose one preview mode")
     gold_dir = Path(gold_dir)
     sha = lambda ref: subprocess.check_output(['git','rev-parse',ref], cwd=ROOT, text=True).strip()
     expected, actual, cases = [], [], []
     diagnostics, unmatched = [], []
     groups = load_groups(gold_dir)
     gate = readiness(gold_dir, groups) if not include_drafts else None
-    if gate is not None and not gate['ready']:
+    if reviewed_preview and (gate['invalid_cases'] or not gate['reviewed_case_ids']):
+        raise ValueError("Reviewed preview needs valid reviewed cases and no invalid cases")
+    if gate is not None and not reviewed_preview and not gate['ready']:
         raise ValueError(f"Official baseline blocked: {gate['reviewed_cases']}/{MIN_REVIEWED_CASES} "
                          "valid reviewed cases. Run --check-readiness for details or --include-drafts for preview.")
     eligible = groups.keys() if include_drafts else gate['reviewed_case_ids']
@@ -322,7 +326,14 @@ def evaluate(gold_dir=HERE, include_drafts=False):
         cases.append(case)
         for item in gold['directives']:
             expected.append((case, item['operation'], item['target_locator']))
-        found = list(predictions(folder))
+        # Mirror the demo after V1 confirmation. Never use the expected target
+        # or the operation to filter predictions, including unresolved ones.
+        number = None
+        if not include_drafts:
+            number = next(r['document_number'] for r in groups[case] if r['document_id'] == 'v1')
+            if not number.strip():
+                raise ValueError(f'Missing reviewed V1 number for {case}')
+        found = list(predictions(folder, verified_base_number=number))
         actual.extend((case, p['operation'], p['locator']) for p in found)
         records, extras = diagnose(gold, found)
         diagnostics.extend(dict(case=case, **r) for r in records)
@@ -331,6 +342,10 @@ def evaluate(gold_dir=HERE, include_drafts=False):
     categories = ('MISSED_INSTRUCTION', 'WRONG_OPERATION', 'WRONG_TARGET', 'UNRESOLVED_TARGET',
                   'MISSING_TARGET', 'WRONG_BEFORE', 'WRONG_AFTER')
     return dict(main_sha=sha('origin/main'), evaluated_sha=sha('HEAD'), include_drafts=include_drafts,
+                official=not (include_drafts or reviewed_preview),
+                base_number_source=None if include_drafts else "reviewed_v1_manifest",
+                mode='all_drafts_preview' if include_drafts else (
+                    'reviewed_preview' if reviewed_preview else 'official'),
                 cases=cases, **measure(expected, actual), content_by_operation=summarize(diagnostics),
                 error_counts={key: counts[key] for key in categories},
                 diagnostics=diagnostics, unmatched_predictions=unmatched)
@@ -340,12 +355,15 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--include-drafts', action='store_true', help='Diagnostic preview; not an official baseline')
+    mode.add_argument('--reviewed-preview', action='store_true',
+                      help='Preview validated reviewed cases only, never an official baseline')
     mode.add_argument('--check-readiness', action='store_true', help='Check review/integrity without scoring')
     parser.add_argument('--gold-dir', type=Path, default=HERE)
     parser.add_argument('--report', '--output', dest='output', type=Path)
     args = parser.parse_args()
     try:
-        result = readiness(args.gold_dir) if args.check_readiness else evaluate(args.gold_dir, args.include_drafts)
+        result = readiness(args.gold_dir) if args.check_readiness else evaluate(
+            args.gold_dir, args.include_drafts, reviewed_preview=args.reviewed_preview)
     except (ValueError, KeyError, OSError) as exc:
         parser.exit(2, str(exc) + '\n')
     if args.check_readiness:

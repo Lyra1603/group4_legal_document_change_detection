@@ -1,6 +1,6 @@
 # DATA-B2 — Bộ đối chiếu V1, S và VBHN
 
-Năm ca đầu là bản nháp để thống nhất cách gán nhãn. Chưa ca nào được kiểm duyệt độc lập. Không đưa thư mục này vào chỉ mục LightRAG hoặc manifest chung.
+Năm ca đầu là bản nháp để thống nhất cách gán nhãn. Hai ca dân sự 006 và 007 được đối chiếu độc lập bằng AI, chưa được chuyên gia pháp lý thẩm định. Ca 008 còn hai khác biệt giữa S và VBHN. Không đưa thư mục này vào chỉ mục LightRAG hoặc manifest chung.
 
 ## Chọn nguồn
 
@@ -9,6 +9,7 @@ Từ gốc repo, dùng Python 3.12 và requirements-demo.txt. Tải artifact DAT
 ```powershell
 python data/legal-dataset-study/find_gold_candidates.py
 python -m unittest discover -s test/data_suite
+python data/gold/evaluate_linker.py --reviewed-preview --output runtime/lightrag/b2/reviewed-preview.json
 python data/gold/evaluate_linker.py --include-drafts --output runtime/lightrag/b2/preview.json
 python data/gold/evaluate_linker.py --check-readiness
 ```
@@ -28,6 +29,12 @@ Các DOCX thí điểm được chuyển từ HTML của dataset th1nhng0/vietna
 - Người gán nhãn kiểm tra bản nháp, ghi tên thật vào annotator. Người khác kiểm tra nguồn, phạm vi, các đích còn thiếu và nội dung từng nhãn. Chỉ sau khi kiểm duyệt mới xử lý cờ needs_review và review_reason, cập nhật SHA-256 của gold.json, ghi reviewer và chuyển review_status sang REVIEWED. Thay đổi nhãn sau đó cần duyệt lại.
 
 ## Đánh giá
+
+Với tập đã kiểm tra, đầu vào gồm S, V1 và số hiệu V1 đã xác nhận trong manifest, tương ứng bước sau chọn V1 trên web. Linker không nhận nhãn, vị trí đích hoặc nội dung VBHN. Chế độ thử tất cả bản nháp giữ cách gọi cũ, không truyền số hiệu đã xác nhận. Không dùng các kết quả này để đo khả năng tự tìm V1.
+
+Trên lô 01, chế độ `--reviewed-preview` khớp 5/5 khóa AMEND. Còn một ADD ở Điều 7 thay vì khoản 7 Điều 7 (007), một REPEAL chưa phân giải thuộc chỉ dẫn nhắc đến 77/2001/NĐ-CP (006) và hai lỗi nội dung trước sửa. Khớp khóa không đồng nghĩa khớp toàn văn. Giữ các lỗi này trong báo cáo để kiểm tra Linker.
+
+Dùng `--reviewed-preview` để chạy riêng các ca đã đối chiếu, có kiểm tra SHA-256, nguồn và nhãn. Kết quả có `official: false`. Lệnh dừng nếu chưa có ca đạt hoặc có hồ sơ duyệt không hợp lệ. Chế độ `--include-drafts` dùng để tìm lỗi trên tất cả các ca, gồm cả nhóm kỹ thuật. Không so sánh hai tập này như cùng một thước đo.
 
 Mặc định chỉ tính ca REVIEWED ngoài tập technical và chỉ xuất báo cáo chính thức khi có ít nhất 30 ca hợp lệ. Năm ca đầu mang split=technical, được giữ riêng để kiểm thử kể cả khi đã duyệt. `--check-readiness` không chạy Linker; lệnh in số ca đủ điều kiện, tách riêng ca kỹ thuật và ca lỗi, trả mã 2 khi chưa đủ điều kiện. Kiểm tra bốn dòng manifest mỗi ca, người duyệt khác người gán nhãn, SHA-256, bằng chứng khớp DOCX, bộ ba nguồn không trùng và không còn nhãn hay ghi chú chưa xử lý. Đây là kiểm tra kỹ thuật, không thay thế người duyệt độc lập. Dùng `--include-drafts` cho kết quả thử. Mỗi khóa gồm mã ca, operation và target_locator. Loại OTHER_DOCUMENT, bỏ phần mô tả vị trí neo sau địa chỉ chuẩn và tính số lần xuất hiện của từng khóa. UNRESOLVED vẫn được tính theo vị trí Linker trả về. Precision hoặc recall không có mẫu số được ghi null. Báo cáo ghi missed, extra, SHA của origin/main cục bộ và HEAD.
 
@@ -52,7 +59,7 @@ python -X utf8 data/gold/evaluate_linker.py --gold-dir data/gold --report runtim
 
 content_by_operation đếm số cặp được so. unit_matches tính số đơn vị khớp tất cả các phía cần chấm. Với ADD chỉ tính after, REPEAL chỉ tính before, AMEND cần cả hai. Trường không áp dụng là null. Một nhãn có thể có nhiều lỗi. Chênh lệch chuỗi là dấu hiệu cần đối chiếu nguồn, không tự động chứng minh khác nghĩa. Giữ nguyên chữ hoa, dấu câu và số pháp lý. Chuẩn hóa khoảng trắng. Chỉ bỏ dấu chú thích đã liệt kê trong editorial_notes của từng amendment_id khi so after_text. offset tính từ 0 theo ký tự Unicode trong after_text gốc, marker phải khớp tại vị trí đó. Không sửa trích dẫn gốc. Mọi thay đổi đoạn trích phải kiểm tra lại các offset và SHA-256.
 
-### Chờ Dũng kiểm duyệt độc lập
+### Rà soát năm ca kỹ thuật
 
 - Đối chiếu từng chỉ thị với S, V1, VBHN và gold.json. Với case_002, case_003 và case_004, kiểm tra mỗi đích dùng một AmendmentItem riêng.
 - Case_003, kiểm tra khoản 1b Điều 4 (VBHN block 36–40) và khoản 3 của Điều 37, Điều 39 (V1 block 409–412 và 431). Phần chấm khoản 1b dài 1.665 ký tự kể cả dấu [3]. Toàn Điều sau sửa đổi dài 15.799 ký tự, chỉ dùng để tra cứu.

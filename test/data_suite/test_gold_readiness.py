@@ -92,3 +92,24 @@ class GoldReadinessTests(TestCase):
             for row in rows:
                 row['reviewer'] = ' FIXTURE ANNOTATOR '
             self.assertIn('independent reviewer', gate.readiness(gold_dir, groups)['invalid_cases'][example])
+
+    def test_reviewed_preview_is_separate_from_official_baseline(self):
+        with patch.object(gate, 'predictions', return_value=[]) as predict, patch.object(
+                gate.subprocess, 'check_output', return_value='test'):
+            report = gate.evaluate(reviewed_preview=True)
+        self.assertEqual(set(report['cases']), set(gate.readiness()['reviewed_case_ids']))
+        groups = gate.load_groups(gate.HERE)
+        for case in report['cases']:
+            number = next(r['document_number'] for r in groups[case] if r['document_id'] == 'v1')
+            predict.assert_any_call(gate.HERE/case, verified_base_number=number)
+        self.assertFalse(report['official'])
+        self.assertEqual(report['mode'], 'reviewed_preview')
+        with self.assertRaises(ValueError):
+            gate.evaluate(include_drafts=True, reviewed_preview=True)
+
+    def test_reviewed_preview_rejects_missing_or_invalid_cases(self):
+        for ids, errors in [([], {}), (['case_006'], {'case_007': 'bad hash'})]:
+            with patch.object(gate, 'readiness', return_value={
+                    'reviewed_case_ids': ids, 'invalid_cases': errors}):
+                with self.assertRaisesRegex(ValueError, 'valid reviewed cases'):
+                    gate.evaluate(reviewed_preview=True)
