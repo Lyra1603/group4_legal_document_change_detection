@@ -1,0 +1,843 @@
+{
+  "as_of": "2013-01-01",
+  "review": "AI_ONLY",
+  "documents": {
+    "A": {
+      "id": "dataset:25699",
+      "number": "52/2010/QH12",
+      "version": "df1dce34da5037b2a528911ff7dc1ba4eb658b4c6a8ecccdebe8deb9c01c75e6",
+      "effective_from": "01/01/2011",
+      "effective_to": null,
+      "path": "52_2010_QH12-25699.docx"
+    },
+    "B": {
+      "id": "dataset:26222",
+      "number": "19/2011/NĐ-CP",
+      "version": "c0ea326a3d9da9e6c042fc9efa3a5c13ffe2f426a67ac708546f956580147f04",
+      "effective_from": "08/05/2011",
+      "effective_to": null,
+      "path": "19_2011_NĐ-CP-26222.docx"
+    },
+    "C": {
+      "id": "dataset:6117",
+      "number": "22/2000/QH10",
+      "version": "e646aad707320fde388ed5a50b66a97cf956ac2173a3e6160920c8b3281f6c3e",
+      "effective_from": "01/01/2001",
+      "effective_to": "01/01/2015",
+      "path": "22_2000_QH10-6117.docx"
+    },
+    "D": {
+      "id": "dataset:23101",
+      "number": "70/2001/NĐ-CP",
+      "version": "242a63fe7177af716a4a759daab10f555df84fa5b35715982c6fa80971411341",
+      "effective_from": "18/10/2001",
+      "effective_to": "15/02/2015",
+      "path": "70_2001_NĐ-CP-23101.docx"
+    },
+    "E": {
+      "id": "dataset:22572",
+      "number": "32/2002/NĐ-CP",
+      "version": "9484f14f762f148c97e0616e92f6ea7a45b8e3f811d59abacca3e66dc1f86c60",
+      "effective_from": "11/04/2002",
+      "effective_to": "15/02/2015",
+      "path": "32_2002_NĐ-CP-22572.docx"
+    },
+    "F": {
+      "id": "dataset:27758",
+      "number": "146/2012/TTLT-BTC-BTP",
+      "version": "cd7c92ae44517d14cf77bf44de2bd69b6a446fea7435c0509349b47e5183f753",
+      "effective_from": "25/10/2012",
+      "effective_to": null,
+      "path": "146_2012_TTLT-BTC-BTP-27758.docx"
+    }
+  },
+  "paragraphs": {
+    "B59": {
+      "paragraph": 59,
+      "heading": "Điều 10. Thủ tục đăng ký việc nuôi con nuôi",
+      "quote": "2. Trường hợp con nuôi là trẻ em bị bỏ rơi mà phần khai về cha mẹ trong Giấy khai sinh và Sổ đăng ký khai sinh đang lưu giữ tại Ủy ban nhân dân cấp xã còn để trống, thì căn cứ vào Giấy chứng nhận nuôi con nuôi, công chức tư pháp – hộ tịch ghi bổ sung các thông tin của cha mẹ nuôi vào phần khai về cha mẹ trong Giấy khai sinh và Sổ đăng ký khai sinh của con nuôi; tại cột ghi chú trong Sổ đăng ký khai sinh phải ghi rõ là cha mẹ nuôi."
+    },
+    "A23": {
+      "paragraph": 23,
+      "heading": "Điều 3. Giải thích từ ngữ",
+      "quote": "7. Trẻ em bị bỏ rơi là trẻ em không xác định được cha mẹ đẻ."
+    },
+    "E33": {
+      "paragraph": 33,
+      "heading": "Điều 7. Việc kết hôn giữa những người cùng dòng máu về trực hệ và giữa những người trong dòng họ với nhau",
+      "quote": "Nghiêm cấm tập quán kết hôn giữa những người có cùng dòng máu về trực hệ hoặc có liên quan dòng họ trong phạm vi ba đời."
+    },
+    "C53": {
+      "paragraph": 53,
+      "heading": "Điều 8. Giải thích từ ngữ",
+      "quote": "12. Những người cùng dòng máu về trực hệ là cha, mẹ đối với con; ông, bà đối với cháu nội và cháu ngoại;"
+    },
+    "C54": {
+      "paragraph": 54,
+      "heading": "Điều 8. Giải thích từ ngữ",
+      "quote": "13. Những người có họ trong phạm vi ba đời là những người cùng một gốc sinh ra: cha mẹ là đời thứ nhất; anh chị em cùng cha mẹ, cùng cha khác mẹ, cùng mẹ khác cha là đời thứ hai; anh chị em con chú con bác, con cô con cậu, con dì là đời thứ ba;"
+    },
+    "A22": {
+      "paragraph": 22,
+      "heading": "Điều 3. Giải thích từ ngữ",
+      "quote": "6. Trẻ em mồ côi là trẻ em mà cả cha mẹ đẻ đã chết hoặc một trong hai người đã chết và người kia không xác định được."
+    },
+    "C45": {
+      "paragraph": 45,
+      "heading": "Điều 8. Giải thích từ ngữ",
+      "quote": "4. Tảo hôn là việc lấy vợ, lấy chồng khi một bên hoặc cả hai bên chưa đủ tuổi kết hôn theo quy định của pháp luật;"
+    },
+    "D107": {
+      "paragraph": 107,
+      "heading": "Điều 20. Buộc thực hiện nghĩa vụ cấp dưỡng",
+      "quote": "1. Trong trường hợp người có nghĩa vụ cấp dưỡng theo quy định của Luật Hôn nhân và gia đình mà không tự nguyện thực hiện nghĩa vụ cấp dưỡng, thì theo yêu cầu của các cơ quan, tổ chức, cá nhân quy định tại Điều 55 của Luật Hôn nhân và gia đình, Toà án ra quyết định buộc người có nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó. Thời điểm thực hiện nghĩa vụ cấp dưỡng do người có nghĩa vụ cấp dưỡng và người được cấp dưỡng thoả thuận; nếu không thoả thuận được thì thời điểm đó được tính từ ngày ghi trong bản án, quyết định của Toà án."
+    },
+    "C229": {
+      "paragraph": 229,
+      "heading": "Điều 55. Người có quyền yêu cầu thực hiện nghĩa vụ cấp dưỡng",
+      "quote": "1. Người được cấp dưỡng hoặc người giám hộ của người đó theo quy định của pháp luật về tố tụng dân sự có quyền tự mình yêu cầu Tòa án hoặc đề nghị Viện kiểm sát yêu cầu Tòa án buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó."
+    },
+    "C230": {
+      "paragraph": 230,
+      "heading": "Điều 55. Người có quyền yêu cầu thực hiện nghĩa vụ cấp dưỡng",
+      "quote": "2. Viện kiểm sát theo quy định của pháp luật về tố tụng dân sự có quyền yêu cầu Tòa án buộc người không tự nguyện thực hiện nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó."
+    },
+    "B16": {
+      "paragraph": 16,
+      "heading": "Điều 2. Thẩm quyền đăng ký việc nuôi con nuôi",
+      "quote": "2. Đối với việc nuôi con nuôi nước ngoài, thì Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương (sau đây gọi là Ủy ban nhân dân cấp tỉnh), nơi thường trú của người được nhận làm con nuôi quyết định cho người đó làm con nuôi; trường hợp trẻ em ở cơ sở nuôi dưỡng được nhận làm con nuôi, thì Ủy ban nhân dân cấp tỉnh, nơi có trụ sở của cơ sở nuôi dưỡng trẻ em quyết định cho trẻ em đó làm con nuôi."
+    },
+    "A53": {
+      "paragraph": 53,
+      "heading": "Điều 9. Thẩm quyền đăng ký nuôi con nuôi",
+      "quote": "2. Ủy ban nhân dân tỉnh, thành phố trực thuộc trung ương (sau đây gọi chung là Ủy ban nhân dân cấp tỉnh) nơi thường trú của người được giới thiệu làm con nuôi quyết định việc nuôi con nuôi có yếu tố nước ngoài; Sở Tư pháp tỉnh, thành phố trực thuộc trung ương đăng ký việc nuôi con nuôi có yếu tố nước ngoài."
+    },
+    "A52": {
+      "paragraph": 52,
+      "heading": "Điều 9. Thẩm quyền đăng ký nuôi con nuôi",
+      "quote": "1. Ủy ban nhân dân xã, phường, thị trấn (sau đây gọi chung là Ủy ban nhân dân cấp xã) nơi thường trú của người được giới thiệu làm con nuôi hoặc của người nhận con nuôi đăng ký việc nuôi con nuôi trong nước."
+    },
+    "C139": {
+      "paragraph": 139,
+      "heading": "Điều 31. Quyền thừa kế tài sản giữa vợ chồng",
+      "quote": "1. Vợ, chồng có quyền thừa kế tài sản của nhau theo quy định của pháp luật về thừa kế."
+    },
+    "D27": {
+      "paragraph": 27,
+      "heading": "Điều 5. Đăng ký tài sản thuộc sở hữu chung của vợ chồng",
+      "quote": "1. Các tài sản thuộc sở hữu chung của vợ chồng khi đăng ký quyền sở hữu phải ghi tên của cả vợ và chồng theo quy định tại khoản 2 Điều 27 của Luật Hôn nhân và gia đình bao gồm: nhà ở, quyền sử dụng đất và những tài sản khác mà pháp luật quy định phải đăng ký quyền sở hữu."
+    },
+    "C124": {
+      "paragraph": 124,
+      "heading": "Điều 27. Tài sản chung của vợ chồng",
+      "quote": "1. Tài sản chung của vợ chồng gồm tài sản do vợ, chồng tạo ra, thu nhập do lao động, hoạt động sản xuất, kinh doanh và những thu nhập hợp pháp khác của vợ chồng trong thời kỳ hôn nhân; tài sản mà vợ chồng được thừa kế chung hoặc được tặng cho chung và những tài sản khác mà vợ chồng thỏa thuận là tài sản chung."
+    },
+    "D124": {
+      "paragraph": 124,
+      "heading": "Điều 23. Quyền sử dụng đất là tài sản riêng của vợ, chồng",
+      "quote": "Khi ly hôn, quyền sử dụng đất mà mỗi bên có được trước khi kết hôn do được chuyển nhượng, chuyển đổi, thừa kế, nhận thế chấp hoặc quyền sử dụng đất mà mỗi bên được nhà nước giao, được cho thuê trước khi kết hôn vẫn là tài sản riêng của mỗi bên; quyền sử dụng đất của bên nào vẫn thuộc về bên đó, trừ trường hợp có thoả thuận khác."
+    },
+    "C144": {
+      "paragraph": 144,
+      "heading": "Điều 32. Tài sản riêng của vợ, chồng",
+      "quote": "Tài sản riêng của vợ, chồng gồm tài sản mà mỗi người có trước khi kết hôn; tài sản được thừa kế riêng, được tặng cho riêng trong thời kỳ hôn nhân; tài sản được chia riêng cho vợ, chồng theo quy định tại khoản 1 Điều 29 và Điều 30 của Luật này; đồ dùng, tư trang cá nhân."
+    },
+    "D47": {
+      "paragraph": 47,
+      "heading": "Điều 8. Hậu quả chia tài sản chung của vợ, chồng trong thời kỳ hôn nhân",
+      "quote": "1. Hoa lợi, lợi tức phát sinh từ tài sản đã được chia thì thuộc sở hữu riêng của mỗi người, trừ trường hợp vợ chồng có thoả thuận khác."
+    },
+    "C137": {
+      "paragraph": 137,
+      "heading": "Điều 30. Hậu quả chia tài sản chung của vợ chồng",
+      "quote": "Trong trường hợp chia tài sản chung của vợ chồng thì hoa lợi, lợi tức phát sinh từ tài sản đã được chia thuộc sở hữu riêng của mỗi người; phần tài sản còn lại không chia vẫn thuộc sở hữu chung của vợ chồng."
+    },
+    "C125": {
+      "paragraph": 125,
+      "heading": "Điều 27. Tài sản chung của vợ chồng",
+      "quote": "Quyền sử dụng đất mà vợ chồng có được sau khi kết hôn là tài sản chung của vợ chồng. Quyền sử dụng đất mà vợ hoặc chồng có được trước khi kết hôn, được thừa kế riêng chỉ là tài sản chung khi vợ chồng có thỏa thuận."
+    },
+    "E24": {
+      "paragraph": 24,
+      "heading": "Điều 4. Tuổi kết hôn",
+      "quote": "Nam từ hai mươi tuổi trở lên, nữ từ mười tám tuổi trở lên mới được kết hôn để bảo đảm sự phát triển giống nòi, bảo đảm cho các bên nam, nữ có đủ điều kiện về sức khoẻ và khả năng chăm lo cuộc sống gia đình. Uỷ ban nhân dân xã, phường, thị trấn (sau đây gọi là Uỷ ban nhân dân cấp xã), Mặt trận Tổ quốc cùng cấp và các tổ chức thành viên, các Già làng, Trưởng bản và các vị chức sắc tôn giáo thực hiện tuyên truyền vận động người dân xoá bỏ phong tục, tập quán kết hôn trước tuổi quy định của Luật Hôn nhân và Gia đình năm 2000 (tảo hôn)."
+    },
+    "C63": {
+      "paragraph": 63,
+      "heading": "Điều 9. Điều kiện kết hôn",
+      "quote": "1. Nam từ hai mươi tuổi trở lên, nữ từ mười tám tuổi trở lên;"
+    },
+    "C141": {
+      "paragraph": 141,
+      "heading": "Điều 31. Quyền thừa kế tài sản giữa vợ chồng",
+      "quote": "3. Trong trường hợp yêu cầu chia di sản thừa kế mà việc chia di sản ảnh hưởng nghiêm trọng đến đời sống của bên vợ hoặc chồng còn sống và gia đình thì bên còn sống có quyền yêu cầu Tòa án xác định phần di sản mà những người thừa kế được hưởng nhưng chưa cho chia di sản trong một thời hạn nhất định; nếu hết thời hạn do Tòa án xác định hoặc bên còn sống đã kết hôn với người khác thì những người thừa kế khác có quyền yêu cầu Tòa án cho chia di sản thừa kế."
+    },
+    "D73": {
+      "paragraph": 73,
+      "heading": "Điều 12. Hạn chế quyền yêu cầu chia di sản thừa kế của vợ, chồng khi một bên chết",
+      "quote": "Việc chia di sản ảnh hưởng nghiêm trọng đến đời sống của bên còn sống và gia đình là trường hợp nếu chia di sản thì bên còn sống và gia đình không thể duy trì cuộc sống bình thường do không có chỗ ở, mất tư liệu sản xuất duy nhất để tạo thu nhập hoặc vì các lý do chính đáng khác."
+    },
+    "B71": {
+      "paragraph": 71,
+      "heading": "Điều 13. Hồ sơ của người nhận con nuôi",
+      "quote": "1. Bản sao giấy chứng nhận kết hôn của cha dượng hoặc mẹ kế với mẹ đẻ hoặc cha đẻ của người được nhận làm con nuôi."
+    },
+    "A162": {
+      "paragraph": 162,
+      "heading": "Điều 28. Các trường hợp nuôi con nuôi có yếu tố nước ngoài",
+      "quote": "a) Là cha dượng, mẹ kế của người được nhận làm con nuôi;"
+    },
+    "A163": {
+      "paragraph": 163,
+      "heading": "Điều 28. Các trường hợp nuôi con nuôi có yếu tố nước ngoài",
+      "quote": "b) Là cô, cậu, dì, chú, bác ruột của người được nhận làm con nuôi;"
+    },
+    "C64": {
+      "paragraph": 64,
+      "heading": "Điều 9. Điều kiện kết hôn",
+      "quote": "2. Việc kết hôn do nam và nữ tự nguyện quyết định, không bên nào được ép buộc, lừa dối bên nào; không ai được cưỡng ép hoặc cản trở;"
+    },
+    "D108": {
+      "paragraph": 108,
+      "heading": "Điều 20. Buộc thực hiện nghĩa vụ cấp dưỡng",
+      "quote": "2. Trong trường hợp người có nghĩa vụ cấp dưỡng theo quyết định của Toà án không tự nguyện thực hiện nghĩa vụ của mình, thì người được cấp dưỡng hoặc người giám hộ của người đó có quyền yêu cầu cơ quan thi hành án buộc người có nghĩa vụ cấp dưỡng phải thực hiện nghĩa vụ đó. Thời điểm thực hiện nghĩa vụ cấp dưỡng được tính từ ngày ghi trong bản án, quyết định của Toà án."
+    },
+    "C236": {
+      "paragraph": 236,
+      "heading": "Điều 56. Nghĩa vụ cấp dưỡng của cha, mẹ đối với con khi ly hôn",
+      "quote": "Khi ly hôn, cha hoặc mẹ không trực tiếp nuôi con chưa thành niên hoặc con đã thành niên bị tàn tật, mất năng lực hành vi dân sự, không có khả năng lao động và không có tài sản để tự nuôi mình có nghĩa vụ cấp dưỡng nuôi con."
+    },
+    "C239": {
+      "paragraph": 239,
+      "heading": "Điều 57. Nghĩa vụ cấp dưỡng của con đối với cha mẹ",
+      "quote": "Con đã thành niên không sống chung với cha mẹ có nghĩa vụ cấp dưỡng cho cha mẹ không có khả năng lao động và không có tài sản để tự nuôi mình."
+    },
+    "C244": {
+      "paragraph": 244,
+      "heading": "Điều 59. Nghĩa vụ cấp dưỡng giữa ông bà nội, ông bà ngoại  và cháu",
+      "quote": "1.  Ông bà nội, ông bà ngoại không sống chung với cháu có nghĩa vụ cấp dưỡng cho cháu trong trường hợp cháu chưa thành niên hoặc cháu đã thành niên không có khả năng lao động, không có tài sản để tự nuôi mình và không có người cấp dưỡng theo quy định tại Điều 58 của Luật này."
+    },
+    "C205": {
+      "paragraph": 205,
+      "heading": "Điều 47. Nghĩa vụ và quyền của ông bà nội, ông bà ngoại và cháu",
+      "quote": "2. Cháu có bổn phận kính trọng, chăm sóc, phụng dưỡng ông bà nội, ông bà ngoại."
+    },
+    "C130": {
+      "paragraph": 130,
+      "heading": "Điều 28. Chiếm hữu, sử dụng, định đoạt tài sản chung",
+      "quote": "1. Vợ, chồng có quyền và nghĩa vụ ngang nhau trong việc chiếm hữu, sử dụng, định đoạt tài sản chung."
+    },
+    "B45": {
+      "paragraph": 45,
+      "heading": "Điều 8. Trách nhiệm lấy ý kiến của những người liên quan về việc nuôi con nuôi",
+      "quote": "1. Việc lấy ý kiến của những người liên quan về việc nuôi con nuôi được thực hiện theo quy định tại Điều 20 của Luật Nuôi con nuôi và do công chức tư pháp – hộ tịch của Ủy ban nhân dân cấp xã, nơi thường trú của người được nhận làm con nuôi trực tiếp thực hiện."
+    },
+    "A119": {
+      "paragraph": 119,
+      "heading": "Điều 20. Kiểm tra hồ sơ, lấy ý kiến của những người liên quan",
+      "quote": "Ủy ban nhân dân cấp xã nơi nhận hồ sơ có trách nhiệm kiểm tra hồ sơ; trong thời hạn 10 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ, tiến hành xong việc lập ý kiến của những người quy định tại Điều 21 của Luật này."
+    },
+    "B84": {
+      "paragraph": 84,
+      "heading": "Điều 15. Kiểm tra hồ sơ và lấy ý kiến của những người liên quan về việc cho trẻ em làm con nuôi ở nước ngoài",
+      "quote": "1. Sở Tư pháp kiểm tra hồ sơ và cử cán bộ trực tiếp lấy ý kiến của những người liên quan về việc cho trẻ em làm con nuôi ở nước ngoài theo quy định tại khoản 1 Điều 33 của Luật Nuôi con nuôi."
+    },
+    "A195": {
+      "paragraph": 195,
+      "heading": "Điều 33. Trách nhiệm kiểm tra, xác minh hồ sơ và xác nhận trẻ em có đủ điều kiện được cho làm con nuôi",
+      "quote": "1. Sở Tư pháp có trách nhiệm kiểm tra hồ sơ, tiến hành lấy ý kiến của những người quy định tại Điều 21 của Luật này trong thời hạn 20 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ. Việc lấy ý kiến phải lập thành văn bản và có chữ ký hoặc điểm chỉ của người được lấy ý kiến."
+    },
+    "D72": {
+      "paragraph": 72,
+      "heading": "Điều 12. Hạn chế quyền yêu cầu chia di sản thừa kế của vợ, chồng khi một bên chết",
+      "quote": "1. Thời hạn chưa cho chia di sản thừa kế theo quy định tại khoản 3 Điều 31 của Luật Hôn nhân và gia đình không quá 3 năm."
+    },
+    "F35": {
+      "paragraph": 35,
+      "heading": "Điều 2. Nguồn kinh phí từ thu lệ phí, thu từ chi phí giải quyết nuôi con nuôi nước ngoài được để lại",
+      "quote": "c) Đối với lệ phí đăng ký nuôi con nuôi nước ngoài: Cục con nuôi Bộ Tư pháp được để lại sử dụng 50% lệ phí đăng ký nuôi con nuôi nước ngoài, chuyển cho Sở Tư pháp 50% lệ phí đăng ký nuôi con nuôi nước ngoài."
+    },
+    "B248": {
+      "paragraph": 248,
+      "heading": "Điều 44. Chế độ sử dụng lệ phí đăng ký nuôi con nuôi",
+      "quote": "2. Cục Con nuôi được sử dụng 50% mức lệ phí đăng ký nuôi con nuôi nước ngoài quy định tại khoản 2 Điều 40 của Nghị định này để chi cho các nội dung sau đây:"
+    },
+    "F30": {
+      "paragraph": 30,
+      "heading": "Điều 2. Nguồn kinh phí từ thu lệ phí, thu từ chi phí giải quyết nuôi con nuôi nước ngoài được để lại",
+      "quote": "70% số thu chi phí giải quyết nuôi con nuôi nước ngoài để nuôi dưỡng, chăm sóc, giáo dục trẻ em và cải thiện các điều kiện cơ sở vật chất, trang thiết bị phục vụ nhu cầu, lợi ích của trẻ em;"
+    },
+    "B288": {
+      "paragraph": 288,
+      "heading": "Điều 49. Chế độ sử dụng chi phí giải quyết nuôi con nuôi nước ngoài",
+      "quote": "a) 70% mức chi phí quy định tại khoản 1 Điều 47 của Nghị định này được sử dụng vào việc nuôi dưỡng, chăm sóc, giáo dục trẻ em và cải thiện các điều kiện về cơ sở vật chất, trang thiết bị phục vụ nhu cầu, lợi ích của trẻ em;"
+    },
+    "F31": {
+      "paragraph": 31,
+      "heading": "Điều 2. Nguồn kinh phí từ thu lệ phí, thu từ chi phí giải quyết nuôi con nuôi nước ngoài được để lại",
+      "quote": "15% số thu chi phí giải quyết nuôi con nuôi nước ngoài để bổ sung quỹ lương và nâng cao năng lực cho nhân viên cơ sở nuôi dưỡng."
+    },
+    "B289": {
+      "paragraph": 289,
+      "heading": "Điều 49. Chế độ sử dụng chi phí giải quyết nuôi con nuôi nước ngoài",
+      "quote": "b) 15% mức chi phí quy định tại khoản 1 Điều 47 của Nghị định này được bổ sung quỹ lương và nâng cao năng lực cho nhân viên của cơ sở nuôi dưỡng;"
+    },
+    "B230": {
+      "paragraph": 230,
+      "heading": "Điều 40. Mức thu lệ phí đăng ký nuôi con nuôi",
+      "quote": "1. Lệ phí đăng ký nuôi con nuôi trong nước là bốn trăm nghìn đồng (400.000 đồng)/trường hợp."
+    },
+    "B57": {
+      "paragraph": 57,
+      "heading": "Điều 10. Thủ tục đăng ký việc nuôi con nuôi",
+      "quote": "Thủ tục đăng ký việc nuôi con nuôi được thực hiện theo quy định tại Điều 22 của Luật Nuôi con nuôi và quy định cụ thể sau đây:"
+    },
+    "A127": {
+      "paragraph": 127,
+      "heading": "Điều 22. Đăng ký việc nuôi con nuôi",
+      "quote": "1. Khi xét thấy người nhận con nuôi và người được giới thiệu làm con nuôi có đủ điều kiện theo quy định của Luật này thì Ủy ban nhân dân cấp xã tổ chức đăng ký nuôi con nuôi, trao Giấy chứng nhận nuôi con nuôi cho cha mẹ nuôi, cha mẹ đẻ hoặc người giám hộ hoặc đại diện cơ sở nuôi dưỡng, tổ chức giao nhận con nuôi và ghi vào sổ hộ tịch trong thời hạn 20 ngày, kể từ ngày có ý kiến đồng ý của những người quy định tại Điều 21 của Luật này."
+    },
+    "B53": {
+      "paragraph": 53,
+      "heading": "Điều 9. Yêu cầu về kiểm tra hồ sơ và lấy ý kiến của những người liên quan",
+      "quote": "2. Khi lấy ý kiến của những người liên quan theo quy định tại Điều 20 và Điều 21 của Luật Nuôi con nuôi, công chức tư pháp – hộ tịch phải tư vấn để trẻ em tiếp tục được chăm sóc, nuôi dưỡng, giáo dục phù hợp với điều kiện và khả năng thực tế của gia đình."
+    },
+    "A120": {
+      "paragraph": 120,
+      "heading": "Điều 20. Kiểm tra hồ sơ, lấy ý kiến của những người liên quan",
+      "quote": "Việc lấy ý kiến phải lập thành văn bản và có chữ ký hoặc điểm chỉ của người được lấy ý kiến."
+    },
+    "B58": {
+      "paragraph": 58,
+      "heading": "Điều 10. Thủ tục đăng ký việc nuôi con nuôi",
+      "quote": "1. Việc đăng ký nuôi con nuôi được tiến hành tại trụ sở Ủy ban nhân dân cấp xã. Khi đăng ký nuôi con nuôi, cha mẹ nuôi, cha mẹ đẻ, người giám hộ hoặc đại diện cơ sở nuôi dưỡng và người được nhận làm con nuôi phải có mặt. Công chức tư pháp – hộ tịch ghi vào Sổ đăng ký nuôi con nuôi và trao Giấy chứng nhận nuôi con nuôi cho các bên."
+    },
+    "A218": {
+      "paragraph": 218,
+      "heading": "Điều 37. Quyết định cho trẻ em làm con nuôi nước ngoài và việc tổ chức giao nhận con nuôi",
+      "quote": "3. Sở Tư pháp đăng ký việc nuôi con nuôi theo quy định của pháp luật về đăng ký hộ tịch và tổ chức lễ giao nhận con nuôi tại trụ sở Sở Tư pháp, với sự có mặt của đại diện Sở Tư pháp, trẻ em được nhận làm con nuôi, cha mẹ nuôi, đại diện cơ sở nuôi dưỡng đối với trẻ em được xin nhận làm con nuôi từ cơ sở nuôi dưỡng hoặc cha mẹ đẻ, người giám hộ của trẻ em đối với trẻ em được xin nhận làm con nuôi từ gia đình."
+    },
+    "A129": {
+      "paragraph": 129,
+      "heading": "Điều 22. Đăng ký việc nuôi con nuôi",
+      "quote": "3. Giấy chứng nhận nuôi con nuôi được gửi Ủy ban nhân dân cấp xã nơi thường trú của người nhận con nuôi hoặc của người được nhận làm con nuôi."
+    },
+    "D42": {
+      "paragraph": 42,
+      "heading": "Điều 7. Thời điểm có hiệu lực của việc chia tài sản chung",
+      "quote": "1. Trong trường hợp văn bản thoả thuận chia tài sản chung của vợ chồng không xác định rõ thời điểm có hiệu lực của việc chia tài sản, thì hiệu lực được tính từ ngày, tháng, năm lập văn bản."
+    },
+    "D45": {
+      "paragraph": 45,
+      "heading": "Điều 7. Thời điểm có hiệu lực của việc chia tài sản chung",
+      "quote": "4. Trong trường hợp Toà án cho chia tài sản chung theo quy định tại khoản 3 Điều 6 của Nghị định này, thì việc chia tài sản chung của vợ chồng có hiệu lực kể từ ngày quyết định cho chia tài sản chung của Toà án có hiệu lực pháp luật."
+    },
+    "D43": {
+      "paragraph": 43,
+      "heading": "Điều 7. Thời điểm có hiệu lực của việc chia tài sản chung",
+      "quote": "2. Trong trường hợp văn bản thoả thuận chia tài sản chung của vợ chồng được công chứng hoặc chứng thực theo yêu cầu của vợ chồng, thì hiệu lực được tính từ ngày xác định trong văn bản thoả thuận; nếu văn bản không xác định ngày có hiệu lực đó, thì hiệu lực được tính từ ngày văn bản đó được công chứng, chứng thực."
+    },
+    "D59": {
+      "paragraph": 59,
+      "heading": "Điều 10. Thời điểm có hiệu lực của việc khôi phục chế độ tài sản chung",
+      "quote": "1. Trong trường hợp văn bản thoả thuận khôi phục chế độ tài sản chung của vợ chồng không xác định rõ thời điểm có hiệu lực của việc khôi phục chế độ tài sản chung, thì hiệu lực được tính từ ngày, tháng, năm lập văn bản."
+    },
+    "D18": {
+      "paragraph": 18,
+      "heading": "Điều 3. Tuổi kết hôn",
+      "quote": "Nam đang ở tuổi hai mươi, nữ đang ở tuổi mười tám thì đủ điều kiện về tuổi kết hôn theo quy định tại khoản 1 Điều 9 của Luật Hôn nhân và gia đình."
+    },
+    "D63": {
+      "paragraph": 63,
+      "heading": "Điều 11. Việc chia tài sản chung bị vô hiệu",
+      "quote": "Theo yêu cầu của những người có quyền, lợi ích liên quan thì việc chia tài sản chung của vợ chồng nhằm trốn tránh thực hiện các nghĩa vụ về tài sản sau đây bị Toà án tuyên bố là vô hiệu:"
+    },
+    "C135": {
+      "paragraph": 135,
+      "heading": "Điều 29. Chia tài sản chung trong thời kỳ hôn nhân",
+      "quote": "2. Việc chia tài sản chung của vợ chồng nhằm trốn tránh thực hiện nghĩa vụ về tài sản không được pháp luật công nhận."
+    },
+    "C216": {
+      "paragraph": 216,
+      "heading": "Điều 50. Nghĩa vụ cấp dưỡng",
+      "quote": "Nghĩa vụ cấp dưỡng không thể thay thế bằng nghĩa vụ khác và không thể chuyển giao cho người khác."
+    },
+    "A61": {
+      "paragraph": 61,
+      "heading": "Điều 12. Lệ phí đăng ký nuôi con nuôi, chi phí giải quyết nuôi con nuôi nước ngoài",
+      "quote": "1. Người nhận con nuôi phải nộp lệ phí đăng ký nuôi con nuôi."
+    },
+    "B242": {
+      "paragraph": 242,
+      "heading": "Điều 43. Đối tượng được miễn, giảm lệ phí đăng ký nuôi con nuôi",
+      "quote": "1. Miễn lệ phí đăng ký nuôi con nuôi trong nước đối với trường hợp cha dượng hoặc mẹ kế nhận con riêng của vợ hoặc chồng làm con nuôi; cô, cậu, dì, chú, bác ruột nhận cháu làm con nuôi; nhận trẻ em quy định tại khoản 1 Điều 3 của Nghị định này làm con nuôi và việc nuôi con nuôi ở vùng sâu, vùng xa."
+    },
+    "B245": {
+      "paragraph": 245,
+      "heading": "Điều 43. Đối tượng được miễn, giảm lệ phí đăng ký nuôi con nuôi",
+      "quote": "3. Miễn lệ phí đăng ký nuôi con nuôi đối với trường hợp đăng ký nuôi con nuôi thực tế theo quy định tại Điều 23, đăng ký lại việc nuôi con nuôi theo quy định tại Điều 29, công nhận và ghi chú việc nuôi con nuôi đã đăng ký ở nước ngoài theo quy định tại Điều 30 của Nghị định này."
+    },
+    "A62": {
+      "paragraph": 62,
+      "heading": "Điều 12. Lệ phí đăng ký nuôi con nuôi, chi phí giải quyết nuôi con nuôi nước ngoài",
+      "quote": "2. Ngoài lệ phí đăng ký nuôi con nuôi quy định tại khoản 1 Điều này, người nước ngoài không thường trú ở Việt Nam nhận con nuôi ở Việt Nam phải trả một khoản tiền để bù đắp một phần chi phí giải quyết nuôi con nuôi nước ngoài, bao gồm chi phí nuôi dưỡng, chăm sóc, giáo dục trẻ em từ khi được giới thiệu làm con nuôi đến khi hoàn thành thủ tục giao nhận con nuôi, xác minh nguồn gốc của người được giới thiệu làm con nuôi, giao nhận con nuôi và thù lao hợp lý cho nhân viên của cơ sở nuôi dưỡng."
+    },
+    "B285": {
+      "paragraph": 285,
+      "heading": "Điều 48. Đối tượng nộp, miễn nộp chi phí giải quyết nuôi con nuôi nước ngoài",
+      "quote": "2. Người nước ngoài không thường trú tại Việt Nam nhận trẻ em quy định tại khoản 1 Điều 3 của Nghị định này làm con nuôi được miễn nộp chi phí giải quyết nuôi con nuôi nước ngoài."
+    },
+    "C78": {
+      "paragraph": 78,
+      "heading": "Điều 11. Đăng ký kết hôn",
+      "quote": "2. Chính phủ quy định việc đăng ký kết hôn ở vùng sâu, vùng xa."
+    },
+    "E12": {
+      "paragraph": 12,
+      "heading": "Điều 1. Đối tượng và phạm vi điều chỉnh",
+      "quote": "Nghị định này quy định việc áp dụng Luật Hôn nhân và Gia đình năm 2000 đối với công dân thuộc các dân tộc thiểu số đang sinh sống ở vùng sâu, vùng xa; quy định việc áp dụng các phong tục, tập quán về hôn nhân và gia đình của các dân tộc thiểu số đang sinh sống ở vùng sâu, vùng xa."
+    },
+    "B234": {
+      "paragraph": 234,
+      "heading": "Điều 41. Thẩm quyền thu lệ phí đăng ký nuôi con nuôi",
+      "quote": "1. Ủy ban nhân dân cấp xã thu lệ phí đăng ký nuôi con nuôi trong nước."
+    },
+    "A20": {
+      "paragraph": 20,
+      "heading": "Điều 3. Giải thích từ ngữ",
+      "quote": "4. Nuôi con nuôi trong nước là việc nuôi con nuôi giữa công dân Việt Nam với nhau thường trú ở Việt Nam."
+    },
+    "B235": {
+      "paragraph": 235,
+      "heading": "Điều 41. Thẩm quyền thu lệ phí đăng ký nuôi con nuôi",
+      "quote": "2. Cục Con nuôi thu lệ phí đăng ký nuôi con nuôi nước ngoài."
+    },
+    "A21": {
+      "paragraph": 21,
+      "heading": "Điều 3. Giải thích từ ngữ",
+      "quote": "5. Nuôi con nuôi có yếu tố nước ngoài là việc nuôi con nuôi giữa công dân Việt Nam với người nước ngoài, giữa người nước ngoài với nhau thường trú ở Việt Nam, giữa công dân Việt Nam với nhau mà một bên định cư ở nước ngoài."
+    }
+  },
+  "cases": [
+    {
+      "rule": "SD-01",
+      "source": "B59",
+      "basis": "A23",
+      "positive": true,
+      "note": "Khái niệm trẻ bị bỏ rơi quyết định xử lý phần cha mẹ để trống."
+    },
+    {
+      "rule": "SD-01",
+      "source": "E33",
+      "basis": "C53",
+      "positive": true,
+      "note": "Giới hạn cấm kết hôn phụ thuộc định nghĩa trực hệ."
+    },
+    {
+      "rule": "SD-01",
+      "source": "E33",
+      "basis": "C54",
+      "positive": true,
+      "note": "Xác định họ hàng trong ba đời để áp dụng điều cấm."
+    },
+    {
+      "rule": "SD-01",
+      "source": "B59",
+      "basis": "A22",
+      "positive": false,
+      "note": "Mồ côi khác với không xác định được cha mẹ."
+    },
+    {
+      "rule": "SD-01",
+      "source": "E33",
+      "basis": "C45",
+      "positive": false,
+      "note": "Tảo hôn do tuổi khác cấm theo huyết thống."
+    },
+    {
+      "rule": "SD-02",
+      "source": "D107",
+      "basis": "C229",
+      "positive": true,
+      "note": "Xác định người có quyền yêu cầu tòa án buộc cấp dưỡng."
+    },
+    {
+      "rule": "SD-02",
+      "source": "D107",
+      "basis": "C230",
+      "positive": true,
+      "note": "Tư cách yêu cầu của viện kiểm sát trong thủ tục buộc cấp dưỡng."
+    },
+    {
+      "rule": "SD-02",
+      "source": "B16",
+      "basis": "A53",
+      "positive": true,
+      "note": "Thẩm quyền quyết định của cấp tỉnh trong nuôi con nuôi nước ngoài."
+    },
+    {
+      "rule": "SD-02",
+      "source": "B16",
+      "basis": "A52",
+      "positive": false,
+      "note": "Thẩm quyền cấp xã trong nước khác quyết định cấp tỉnh."
+    },
+    {
+      "rule": "SD-02",
+      "source": "D107",
+      "basis": "C139",
+      "positive": false,
+      "note": "Tư cách thừa kế không xác định quyền yêu cầu cấp dưỡng."
+    },
+    {
+      "rule": "SD-03",
+      "source": "D27",
+      "basis": "C124",
+      "positive": true,
+      "note": "Xác định tài sản chung phải ghi hai tên khi đăng ký."
+    },
+    {
+      "rule": "SD-03",
+      "source": "D124",
+      "basis": "C144",
+      "positive": true,
+      "note": "Xác định quyền sử dụng đất có trước hôn nhân là tài sản riêng."
+    },
+    {
+      "rule": "SD-03",
+      "source": "D47",
+      "basis": "C137",
+      "positive": true,
+      "note": "Hoa lợi thuộc phần đã chia của khối tài sản chung."
+    },
+    {
+      "rule": "SD-03",
+      "source": "D124",
+      "basis": "C125",
+      "positive": false,
+      "note": "Quyền có sau hôn nhân khác tài sản có trước."
+    },
+    {
+      "rule": "SD-03",
+      "source": "D27",
+      "basis": "C144",
+      "positive": false,
+      "note": "Đăng ký tài sản chung khác danh mục tài sản riêng."
+    },
+    {
+      "rule": "SD-04",
+      "source": "E24",
+      "basis": "C63",
+      "positive": true,
+      "note": "Điều kiện về tuổi kết hôn."
+    },
+    {
+      "rule": "SD-04",
+      "source": "C141",
+      "basis": "D73",
+      "positive": true,
+      "note": "Tiêu chí ảnh hưởng nghiêm trọng khi xin hoãn chia di sản."
+    },
+    {
+      "rule": "SD-04",
+      "source": "B71",
+      "basis": "A162",
+      "positive": true,
+      "note": "Giấy kết hôn chứng minh điều kiện nhận đích danh của cha dượng hoặc mẹ kế."
+    },
+    {
+      "rule": "SD-04",
+      "source": "B71",
+      "basis": "A163",
+      "positive": false,
+      "note": "Chứng cứ cha dượng không chứng minh cô dì ruột."
+    },
+    {
+      "rule": "SD-04",
+      "source": "E24",
+      "basis": "C64",
+      "positive": false,
+      "note": "Sự tự nguyện không xác lập ngưỡng tuổi."
+    },
+    {
+      "rule": "SD-05",
+      "source": "D108",
+      "basis": "C236",
+      "positive": true,
+      "note": "Yêu cầu thi hành cấp dưỡng con sau ly hôn khi đã có quyết định."
+    },
+    {
+      "rule": "SD-05",
+      "source": "D108",
+      "basis": "C239",
+      "positive": true,
+      "note": "Yêu cầu thi hành cấp dưỡng cha mẹ khi đã có quyết định."
+    },
+    {
+      "rule": "SD-05",
+      "source": "D108",
+      "basis": "C244",
+      "positive": true,
+      "note": "Yêu cầu thi hành nghĩa vụ ông bà cấp dưỡng cháu khi có quyết định."
+    },
+    {
+      "rule": "SD-05",
+      "source": "D108",
+      "basis": "C205",
+      "positive": false,
+      "note": "Bổn phận kính trọng không xác định khoản cấp dưỡng bị cưỡng chế."
+    },
+    {
+      "rule": "SD-05",
+      "source": "D108",
+      "basis": "C130",
+      "positive": false,
+      "note": "Quyền quản lý tài sản chung không xác định nghĩa vụ cấp dưỡng."
+    },
+    {
+      "rule": "SD-06",
+      "source": "B45",
+      "basis": "A119",
+      "positive": true,
+      "note": "Thời hạn lấy ý kiến trong nước."
+    },
+    {
+      "rule": "SD-06",
+      "source": "B84",
+      "basis": "A195",
+      "positive": true,
+      "note": "Thời hạn lấy ý kiến ở Sở Tư pháp cho trường hợp nước ngoài."
+    },
+    {
+      "rule": "SD-06",
+      "source": "C141",
+      "basis": "D72",
+      "positive": true,
+      "note": "Giới hạn thời gian hoãn chia di sản."
+    },
+    {
+      "rule": "SD-06",
+      "source": "B45",
+      "basis": "A195",
+      "positive": false,
+      "note": "Không dùng thời hạn của Sở cho cấp xã."
+    },
+    {
+      "rule": "SD-06",
+      "source": "B84",
+      "basis": "A119",
+      "positive": false,
+      "note": "Không dùng thời hạn cấp xã cho Sở."
+    },
+    {
+      "rule": "SD-07",
+      "source": "F35",
+      "basis": "B248",
+      "positive": true,
+      "note": "Tỷ lệ lệ phí nước ngoài Cục Con nuôi được giữ lại."
+    },
+    {
+      "rule": "SD-07",
+      "source": "F30",
+      "basis": "B288",
+      "positive": true,
+      "note": "Tỷ lệ chi phí dành cho nuôi dưỡng và cơ sở vật chất."
+    },
+    {
+      "rule": "SD-07",
+      "source": "F31",
+      "basis": "B289",
+      "positive": true,
+      "note": "Tỷ lệ chi phí dành cho quỹ lương và năng lực nhân viên."
+    },
+    {
+      "rule": "SD-07",
+      "source": "F30",
+      "basis": "B289",
+      "positive": false,
+      "note": "Mục chi chăm sóc khác quỹ lương."
+    },
+    {
+      "rule": "SD-07",
+      "source": "F35",
+      "basis": "B230",
+      "positive": false,
+      "note": "Mức thu trong nước không chi phối phân bổ lệ phí nước ngoài."
+    },
+    {
+      "rule": "SD-08",
+      "source": "B57",
+      "basis": "A127",
+      "positive": true,
+      "note": "Quy trình đăng ký và trao chứng nhận khi đủ điều kiện."
+    },
+    {
+      "rule": "SD-08",
+      "source": "B53",
+      "basis": "A120",
+      "positive": true,
+      "note": "Hình thức lập ý kiến bằng văn bản khi lấy ý kiến."
+    },
+    {
+      "rule": "SD-08",
+      "source": "B58",
+      "basis": "A127",
+      "positive": true,
+      "note": "Tổ chức đăng ký tại xã và trao giấy chứng nhận."
+    },
+    {
+      "rule": "SD-08",
+      "source": "B58",
+      "basis": "A218",
+      "positive": false,
+      "note": "Lễ giao nhận ở Sở khác đăng ký trong nước."
+    },
+    {
+      "rule": "SD-08",
+      "source": "B53",
+      "basis": "A129",
+      "positive": false,
+      "note": "Lấy ý kiến khác gửi giấy chứng nhận sau đăng ký."
+    },
+    {
+      "rule": "SD-09",
+      "source": "C137",
+      "basis": "D42",
+      "positive": true,
+      "note": "Mốc chia phát sinh hiệu lực khi thỏa thuận không ghi ngày hiệu lực."
+    },
+    {
+      "rule": "SD-09",
+      "source": "C137",
+      "basis": "D45",
+      "positive": true,
+      "note": "Mốc có hiệu lực của việc chia theo quyết định tòa."
+    },
+    {
+      "rule": "SD-09",
+      "source": "C137",
+      "basis": "D43",
+      "positive": true,
+      "note": "Mốc có hiệu lực của văn bản chia được công chứng có ghi thời điểm."
+    },
+    {
+      "rule": "SD-09",
+      "source": "C137",
+      "basis": "D59",
+      "positive": false,
+      "note": "Thời điểm khôi phục không xác định thời điểm chia ban đầu."
+    },
+    {
+      "rule": "SD-09",
+      "source": "C137",
+      "basis": "D18",
+      "positive": false,
+      "note": "Tuổi kết hôn không xác định ngày chia tài sản."
+    },
+    {
+      "rule": "SD-10",
+      "source": "D63",
+      "basis": "C135",
+      "positive": true,
+      "note": "Hậu quả vô hiệu khi chia tài sản nhằm trốn nghĩa vụ."
+    },
+    {
+      "rule": "SD-10",
+      "source": "D107",
+      "basis": "C236",
+      "positive": true,
+      "note": "Buộc cấp dưỡng khi cha mẹ không tự nguyện cấp dưỡng cho con."
+    },
+    {
+      "rule": "SD-10",
+      "source": "D107",
+      "basis": "C239",
+      "positive": true,
+      "note": "Buộc cấp dưỡng khi con không tự nguyện cấp dưỡng cha mẹ."
+    },
+    {
+      "rule": "SD-10",
+      "source": "D63",
+      "basis": "C130",
+      "positive": false,
+      "note": "Bình đẳng về tài sản không phải căn cứ trốn nghĩa vụ."
+    },
+    {
+      "rule": "SD-10",
+      "source": "D107",
+      "basis": "C216",
+      "positive": false,
+      "note": "Không chuyển giao nghĩa vụ khác với căn cứ buộc thực hiện do không tự nguyện."
+    },
+    {
+      "rule": "SD-11",
+      "source": "A61",
+      "basis": "B242",
+      "positive": true,
+      "note": "Miễn lệ phí nhận con nuôi trong nước theo trường hợp."
+    },
+    {
+      "rule": "SD-11",
+      "source": "A61",
+      "basis": "B245",
+      "positive": true,
+      "note": "Miễn lệ phí đăng ký nuôi con nuôi thực tế."
+    },
+    {
+      "rule": "SD-11",
+      "source": "A62",
+      "basis": "B285",
+      "positive": true,
+      "note": "Miễn chi phí giải quyết nhận con nuôi nước ngoài."
+    },
+    {
+      "rule": "SD-11",
+      "source": "A61",
+      "basis": "B285",
+      "positive": false,
+      "note": "Miễn chi phí giải quyết không đồng nghĩa miễn lệ phí đăng ký."
+    },
+    {
+      "rule": "SD-11",
+      "source": "A62",
+      "basis": "B242",
+      "positive": false,
+      "note": "Miễn lệ phí trong nước khác miễn chi phí nước ngoài."
+    },
+    {
+      "rule": "SD-12",
+      "source": "C78",
+      "basis": "E12",
+      "positive": true,
+      "note": "Khoanh phạm vi đăng ký kết hôn ở vùng sâu vùng xa theo nghị định chuyên biệt."
+    },
+    {
+      "rule": "SD-12",
+      "source": "B234",
+      "basis": "A20",
+      "positive": true,
+      "note": "Phạm vi nuôi con nuôi trong nước quyết định áp dụng quy tắc thu tại xã."
+    },
+    {
+      "rule": "SD-12",
+      "source": "B235",
+      "basis": "A21",
+      "positive": true,
+      "note": "Giới hạn nhánh nước ngoài khi xác định cơ quan thu."
+    },
+    {
+      "rule": "SD-12",
+      "source": "B234",
+      "basis": "A21",
+      "positive": false,
+      "note": "Nhánh nước ngoài không phải phạm vi thu trong nước."
+    },
+    {
+      "rule": "SD-12",
+      "source": "B235",
+      "basis": "A20",
+      "positive": false,
+      "note": "Nhánh trong nước không phải phạm vi thu của Cục."
+    }
+  ]
+}
