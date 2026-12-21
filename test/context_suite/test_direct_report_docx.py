@@ -7,6 +7,28 @@ from backend.app.change_analysis.llm_semantic import GROUP_LABELS
 
 
 class DirectReportDocxTests(unittest.TestCase):
+    def test_direct_sources_survive_empty_retrieval_and_summary(self):
+        source = dict(document_id='s', source_refs=['block:17'],
+                      quote='Mức 30% áp dụng từ ngày 01/10/2023.')
+        row = dict(text_diff={'changes': []}, amendment={
+            'applicability': 'APPLIES', 'target_locator': 'Điều 16 / khoản 5',
+            'instruction': source, 'evidence': [source],
+            'context': {'evidence': [dict(document_id='ref', source_refs=['block:1'],
+                                          quote='Chỉ là ngữ cảnh bổ sung')]},
+        })
+        report = dict(amendment_document={'filename': 'S.docx'}, targets=[
+            {'target_id': 'V1', 'report': {'results': [row]}, 'retrieval': {'items': []}},
+        ], direct_conclusion={'targets': [], 'statistics': {
+            'targets_with_diff': 1, 'target_count': 1, 'compared': 1, 'unresolved_instructions': 0,
+        }})
+        document = Document(BytesIO(build_direct_report_docx(report)))
+        paragraphs = [p.text for p in document.paragraphs]
+        self.assertIn('Nguồn đối chiếu trực tiếp', paragraphs)
+        self.assertIn('Điều 16 / khoản 5', paragraphs)
+        self.assertIn('s · block:17', paragraphs)
+        self.assertEqual(paragraphs.count(source['quote']), 1)
+        self.assertNotIn('Chỉ là ngữ cảnh bổ sung', paragraphs)
+
     def test_grouped_subrows_and_review_decisions(self):
         statements = [
             dict(claim_id='a', group='RIGHTS_DUTIES_ACTIONS', operation='ADD', locator='Điều 1',

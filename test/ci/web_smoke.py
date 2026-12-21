@@ -103,9 +103,9 @@ def check_fee_conclusion(page):
                     expect(conclusion.locator('.conclusion-review')).not_to_contain_text('và bên được ủy quyền')
                     expect(conclusion.locator('.semantic-aspect, .score-entry')).to_have_count(0)
                 evidence = card.locator('details.item-evidence')
-                evidence.locator('summary').first.click()
-                expect(evidence.get_by_text(FEE_BEFORE, exact=True).first).to_be_visible()
-                expect(evidence.get_by_text(FEE_AFTER, exact=True).first).to_be_visible()
+                pinned = evidence.locator('.direct-change-sources')
+                expect(pinned.get_by_text(FEE_BEFORE, exact=True).first).to_be_visible()
+                expect(pinned.get_by_text(FEE_AFTER, exact=True).first).to_be_visible()
 
 
 def expect_analysis_reset(page):
@@ -234,8 +234,7 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
         has=page.get_by_role('heading', name='22/2019/TT-NHNN', exact=True))
     expect(sample_target.locator('label.file-button')).to_have_count(0)
     page.locator('[data-analysis-step="diff"]').click()
-    page.locator('#report-items article.result-card > details.item-evidence > summary').first.click()
-    expect(page.locator('#report-items .item-evidence[open] .evidence').first).to_be_visible()
+    expect(page.locator('#report-items .item-evidence[open] .direct-change-sources .evidence').first).to_be_visible()
     page.locator('#results').screenshot(path=evidence_dir / 'tuananh-s-case02-report.png')
 
     page.get_by_role('button', name='1. Tài liệu', exact=True).click()

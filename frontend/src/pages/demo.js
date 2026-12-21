@@ -1,4 +1,4 @@
-import {downloadReviewBrief} from './review-brief.js';
+import {directChangeSources, downloadReviewBrief, evidenceKey} from './review-brief.js';
 import {mountReviewerWorkbench} from './reviewer-workbench.js';
 
 // Small same-origin demo UI. All document text is rendered as text nodes, never HTML.
@@ -451,14 +451,24 @@ function renderItem(result, warnings, identities, index) {
   }
   card.append(conclusion);
 
-  // The report retains the full source, diagnostic codes and review reasons.
-  // Show one expandable evidence area, with each exact source quoted once.
-  const all = [item.instruction, ...(item.evidence || []), ...(item.context?.evidence || []),
+  // Display the direct source beside the diff even if retrieval is unavailable.
+  const direct = directChangeSources(item);
+  const pinned = new Set(direct.map(evidenceKey));
+  const supporting = [...(item.context?.evidence || []),
     ...changes.flatMap(change => [...(change.evidence || []), ...(change.aspects || []).flatMap(aspect => aspect.evidence || [])]),
     ...(item.effect_info || []).flatMap(effect => effect.evidence || [])].filter(Boolean);
-  const unique = [...new Map(all.map(e => [JSON.stringify([e.document_id, e.source_refs, e.quote]), e])).values()];
+  const extra = [...new Map(supporting.filter(e => !pinned.has(evidenceKey(e)))
+    .map(e => [evidenceKey(e), e])).values()];
   const details = node('details', undefined, 'item-evidence');
-  details.append(node('summary', `Bằng chứng · ${unique.length} nguồn`));
+  details.open = result.text_diff !== null && direct.length > 0;
+  details.append(node('summary', `Bằng chứng · ${direct.length} nguồn trực tiếp, ${extra.length} bổ sung`));
+  const primary = node('section', undefined, 'direct-change-sources');
+  primary.append(node('h4', 'Nguồn đối chiếu trực tiếp'),
+    node('p', 'Chỉ dẫn trong S và đoạn nguồn đối chiếu, không phụ thuộc vào truy xuất LightRAG.', 'source'));
+  if (!direct.length) primary.append(node('p', 'Chưa có đoạn nguồn trực tiếp để hiển thị.', 'review-reason'));
+  direct.forEach(evidence => renderEvidence(primary, evidence, identities));
+  details.append(primary);
+  renderEvidenceDetails(details, 'Nguồn bổ sung và phân tích', extra, identities);
   if (needsReview) {
     const reasons = new Set([item.review_reason, semantic?.review_reason,
       ...(result.scoring || []).map(score => score.review_reason)].filter(Boolean));
@@ -469,8 +479,7 @@ function renderItem(result, warnings, identities, index) {
       details.append(review);
     }
   }
-  unique.forEach(evidence => renderEvidence(details, evidence, identities));
-  card.append(details);
+  card.insertBefore(details, conclusion);
   return card;
 }
 
