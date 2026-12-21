@@ -3,6 +3,7 @@ import {mountReviewerWorkbench} from './reviewer-workbench.js';
 
 // Small same-origin demo UI. All document text is rendered as text nodes, never HTML.
 const $ = selector => document.querySelector(selector);
+const loadedSamples = new WeakSet();
 const STEPS = ['documents', 'diff', 'conclusion'];
 const ANALYSIS_RESUME_KEY = 'pocs.analysis.resume.v1';
 const state = {
@@ -1763,7 +1764,20 @@ async function compareTarget(target, candidate, file, signal, {restoreFocus = fa
   }
 }
 
-async function findTargets(signal, {autoCompare = true} = {}) {
+function showLookupTiming(started) {
+  const title = $('#target-lookup-title');
+  const elapsed = node('p', '', 'meta');
+  elapsed.id = 'lookup-elapsed';
+  title.after(elapsed);
+  // Allow a frame for the candidate cards to paint. Do not hold up comparison.
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (!elapsed.isConnected) return;
+    const ms = Math.round(performance.now() - started);
+    elapsed.textContent = 'Thời gian tìm văn bản gốc trên trình duyệt · ' + ms.toLocaleString('vi-VN') + ' ms';
+  }));
+}
+
+async function findTargets(signal, {autoCompare = false, started = performance.now()} = {}) {
   if (!mayReplaceAnalysis()) return;
   processStage('Đang đọc S và tra cứu những văn bản đích.');
   const data = new FormData();
@@ -1776,10 +1790,12 @@ async function findTargets(signal, {autoCompare = true} = {}) {
   clearReport();
   message();
   renderTargets();
-  if (!autoCompare) return;
-  for (const target of state.lookup.targets) {
-    if (target.status === 'AUTO_MATCH' && target.candidates.length === 1 && !signal.aborted) {
-      await compareTarget(target,target.candidates[0],null,signal);
+  showLookupTiming(started);
+  if (autoCompare) {
+    for (const target of state.lookup.targets) {
+      if (target.status === 'AUTO_MATCH' && target.candidates.length === 1 && !signal.aborted) {
+        await compareTarget(target,target.candidates[0],null,signal);
+      }
     }
   }
   if (activeStep === 'documents') {
@@ -1790,6 +1806,7 @@ async function findTargets(signal, {autoCompare = true} = {}) {
 }
 
 $('#compare-form').addEventListener('submit', event => {
+  const started = performance.now();
   event.preventDefault();
   if (state.busy) return;
   try {
@@ -1802,7 +1819,8 @@ $('#compare-form').addEventListener('submit', event => {
     processStage('Đang đối chiếu văn bản V1 và S.');
     showReport(await compareFiles(state.v1[0],signal));
   });
-  else runRequest(findTargets);
+  // Only the built-in demo may chain comparison after an exact fixture match.
+  else runRequest(signal => findTargets(signal, {started, autoCompare: loadedSamples.has(state.s[0])}));
 });
 
 $('#load-sample').addEventListener('click',async()=>{
@@ -1822,6 +1840,7 @@ $('#load-sample').addEventListener('click',async()=>{
     validateFiles(next);
     if (!mayReplaceAnalysis()) return;
     Object.assign(state,next);
+    loadedSamples.add(state.s[0]);
     invalidateInputs();
     renderFiles();
     message(state.config.target_lookup_enabled ? 'Đã nạp S mẫu. Bấm Tìm văn bản gốc để tiếp tục.'

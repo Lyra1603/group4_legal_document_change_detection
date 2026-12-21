@@ -4,7 +4,11 @@ Mốc `civil-data-2026.12.20-r4` được ghi tại DATA_VERSION.json. Phiên b�
 
 Bản r4 cập nhật hash sau khi tách quy ước tên, dùng chung I/O và chuyển công cụ đổi tên sang archive. Bổ sung các module kiểm kê, phục hồi và quan hệ vào danh sách kiểm tra. Giữ nguyên DOCX và CSV.
 
-Bản r3 chỉ cập nhật hash verify_data_version.py để nhận diện con trỏ Git LFS. DOCX và CSV nguồn giữ nguyên.
+Bản r3 cập nhật SHA-256 của hai công cụ:
+- `backend/app/context/corpus_snapshot.py` sau khi tối ưu tra cứu V1 và dùng lại mã băm của DOCX chưa thay đổi.
+- `data/legal-dataset-study/verify_data_version.py` sau khi bổ sung nhận diện con trỏ Git LFS.
+
+Nội dung 3.694 DOCX và 11 CSV nguồn giữ nguyên.
 
 Bản r2 cập nhật SHA-256 của `backend/app/context/corpus_ingest.py` sau khi thêm cache truy vấn B có kiểm tra nguồn.
 

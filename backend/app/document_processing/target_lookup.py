@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from datetime import date
 from hashlib import sha256
 from pathlib import Path
+from stat import FILE_ATTRIBUTE_REPARSE_POINT, S_ISREG
 import re
 import unicodedata
 
@@ -143,11 +144,13 @@ def extract_document_date(source_blocks):
     return ''
 
 
-def _load_civil_candidates(root, data_dir):
+def _load_civil_candidates(root, data_dir, digest_reader):
     csv_path = root / CIVIL_CATALOG_REL
     if not csv_path.is_file():
         return []
     items = []
+    directory = csv_path.parent / 'lightrag'
+    resolved = directory.resolve()
     with csv_path.open(encoding='utf-8-sig', newline='') as stream:
         for row in csv.DictReader(stream):
             if (row.get('download_status') or '').strip() != 'success':
@@ -155,8 +158,24 @@ def _load_civil_candidates(root, data_dir):
             rel_path = (row.get('download_path') or '').strip()
             if not rel_path:
                 continue
-            path = (root / rel_path).resolve()
-            if not path.is_relative_to(data_dir) or path.suffix.lower() != '.docx' or not path.is_file():
+            path = root / rel_path
+            # Most rows share the same parent. Resolve it once, but still check
+            # every leaf, including symlinks and Windows reparse points.
+            if path.parent == directory:
+                path = resolved / path.name
+                try:
+                    info = path.lstat()
+                except FileNotFoundError:
+                    continue
+                if not S_ISREG(info.st_mode) or getattr(info, 'st_file_attributes', 0) & FILE_ATTRIBUTE_REPARSE_POINT:
+                    path = path.resolve()
+                    if not path.is_file():
+                        continue
+            else:
+                path = path.resolve()
+                if not path.is_file():
+                    continue
+            if not path.is_relative_to(data_dir) or path.suffix.lower() != '.docx':
                 continue
             try:
                 number = normalize_document_number(row.get('so_ky_hieu', ''))
@@ -175,7 +194,7 @@ def _load_civil_candidates(root, data_dir):
                 note_parts.append(f'hiệu lực {eff_date}')
             note_parts.append('bản gốc từ dữ liệu VBPL (không phải bản hợp nhất)')
             try:
-                digest = file_digest(path)
+                digest = digest_reader(path)
             except FileNotFoundError:
                 continue
             items.append(Candidate(
@@ -196,7 +215,7 @@ def _load_civil_candidates(root, data_dir):
     return items
 
 
-def load_catalog(root, *, include_civil_corpus=True):
+def load_catalog(root, *, include_civil_corpus=True, digest_reader=None):
     data = (root / 'data').resolve()
     demo_base = (data / 'raw/case_02/22_2019_TT-NHNN_v1.docx').resolve()
     candidates = [
@@ -226,7 +245,7 @@ def load_catalog(root, *, include_civil_corpus=True):
         if candidate.matches_file():
             deduped.setdefault(candidate.id, candidate)
     if include_civil_corpus:
-        for candidate in _load_civil_candidates(root, data):
+        for candidate in _load_civil_candidates(root, data, digest_reader or file_digest):
             deduped.setdefault(candidate.id, candidate)
     return list(deduped.values())
 
@@ -541,10 +560,16 @@ def verify_comparison_base(base, amendment, catalog=None, *, expected_number=Non
     return actual
 
 
-def discover_targets(parsed, catalog):
+def index_candidates(catalog):
     by_number = {}
     for entry in catalog:
         by_number.setdefault(entry.number, []).append(entry)
+    return by_number
+
+
+def discover_targets(parsed, catalog, *, by_number=None):
+    if by_number is None:
+        by_number = index_candidates(catalog)
     fixture = file_digest(parsed.document.path) == DEMO_AMENDMENT
     s_date_iso = extract_document_date(parsed.tree['source_blocks'])
     s_date = parse_vn_date(s_date_iso)

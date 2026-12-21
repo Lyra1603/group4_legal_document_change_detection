@@ -13,12 +13,15 @@ from docx import Document
 from fastapi.testclient import TestClient
 
 from backend.app.config import LightRAGConfig
-from backend.app.context.corpus_snapshot import capture_binding, require_binding, verify_manifest_binding
+from backend.app.context.corpus_snapshot import (
+    BindingVerifier, capture_binding, file_hash, require_binding, verify_manifest_binding,
+)
 from backend.app.context.corpus_document_graph import build_corpus_graph
 from backend.app.context.document_graph import CATALOG_PATH, CORPUS_DIR
 from backend.app.context.corpus_ingest import run_corpus_ingest, query_indexed_corpus
 from backend.app.context.lightrag_client import LightRAGClient, RetrievalError
 from backend.shared_demo import create_app
+from backend.app.s_analysis import snapshot_id
 from test.context_suite.support import ContractServer
 
 
@@ -77,6 +80,85 @@ class SnapshotTests(unittest.TestCase):
             response = client.get('/api/demo/document-graph/overview')
             self.assertEqual(response.status_code, 503)
             self.assertEqual(response.json()['detail']['code'], 'CORPUS_SNAPSHOT_MISMATCH')
+
+    def test_s_lookup_uses_direct_history_and_rechecks_files_on_every_request(self):
+        path, graph = self.graph()
+        app_args = dict(settings={}, runtime=self.root / 'runtime', snapshot_root=self.root,
+                        document_graph_path=path, knowledge_results=self.root / 'not-needed')
+        with patch('backend.shared_demo.ROOT', self.root), \
+                patch('backend.shared_demo.DocumentGraphView', side_effect=AssertionError('semantic graph')), \
+                patch('backend.s_analysis_api.snapshot_id', wraps=snapshot_id) as digest:
+            app = create_app(**app_args)
+            with TestClient(app) as client:
+                def submit():
+                    response = client.post('/api/demo/analyses',
+                        files={'doc_s': ('s.docx', self.docx.read_bytes())})
+                    self.assertEqual(response.status_code, 200, response.text[:300])
+                    for stage in ('parse', 'catalog', 'lookup', 'versions', 'store'):
+                        self.assertIn(stage + ';dur=', response.headers['Server-Timing'])
+                    return response.json()
+
+                first = submit()
+                self.assertIsNotNone(first['version_check'])
+                again = submit()
+                self.assertNotEqual(again['analysis_id'], first['analysis_id'])
+                self.assertEqual(first['version_check'], again['version_check'])
+                self.assertEqual(digest.call_count, 1)
+                original = self.docx.read_bytes()
+                self.docx.write_bytes(original + b'changed')
+                self.assertIsNone(app.state.version_history())
+                self.docx.write_bytes(original)
+                self.assertIsNotNone(app.state.version_history())
+                self.catalog.write_text(self.catalog.read_text(encoding='utf-8').replace(
+                    'Thử nghiệm', 'Tên văn bản thay đổi'), encoding='utf-8')
+                changed = submit()
+                self.assertIsNone(changed['version_check'])
+                self.assertNotEqual(first['corpus_snapshot_id'], changed['corpus_snapshot_id'])
+                self.assertEqual(digest.call_count, 2)
+                path, _ = self.graph()
+                self.assertIsNotNone(app.state.version_history())
+
+    def test_digest_restart_reuses_only_unchanged_local_docx(self):
+        cache = self.root / 'runtime' / 'v1.cache'
+        first = BindingVerifier()
+        original = first.current(self.corpus, self.catalog)
+        first.save(self.corpus, cache)
+        second = BindingVerifier()
+        second.restore(self.corpus, cache)
+        with patch('backend.app.context.corpus_snapshot.file_hash', wraps=file_hash) as read:
+            self.assertEqual(second.current(self.corpus, self.catalog), original)
+            read.assert_called_once_with(self.catalog.resolve())
+            self.docx.write_bytes(self.docx.read_bytes() + b'changed')
+            self.assertNotEqual(second.current(self.corpus, self.catalog), original)
+            read.assert_called_with(self.docx.resolve())
+        copy = self.root.parent / 'elsewhere'
+        shutil.copytree(self.corpus, copy)
+        moved = BindingVerifier()
+        moved.restore(copy, cache)
+        self.assertEqual(moved.current(copy, self.catalog), capture_binding(copy, self.catalog))
+        cache.write_bytes(b'broken cache')
+        third = BindingVerifier()
+        third.restore(self.corpus, cache)
+        self.assertEqual(third.digest(self.docx), file_hash(self.docx))
+
+    def test_background_warmup_and_first_upload_share_one_index(self):
+        from backend.app.document_processing.target_lookup import index_candidates
+        cache = self.root / 'runtime' / 'lookup.cache'
+        path, _ = self.graph()
+        args = dict(settings={}, runtime=self.root / 'runtime', document_graph_path=path,
+                    snapshot_root=self.root, lookup_cache_path=cache)
+        with patch('backend.shared_demo.ROOT', self.root), patch(
+                'backend.s_analysis_api.index_candidates', wraps=index_candidates) as build:
+            with TestClient(create_app(**args)) as client:
+                response = client.post('/api/demo/analyses', files={'doc_s': ('s.docx', self.docx.read_bytes())})
+                self.assertEqual(response.status_code, 200)
+                self.assertIsNotNone(response.json()['version_check'])
+            self.assertEqual(build.call_count, 1)
+            self.assertTrue(cache.is_file())
+            self.assertNotIn(b's.docx', cache.read_bytes())
+            with TestClient(create_app(**args)):
+                pass
+            self.assertEqual(build.call_count, 2)
 
     def test_legacy_graph_is_browsable_but_not_claimed_matched(self):
         path, graph = self.graph()

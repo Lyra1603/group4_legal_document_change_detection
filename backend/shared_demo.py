@@ -1,5 +1,6 @@
 """Team demo: one backend owns credentials; browsers never call LightRAG directly."""
 import argparse
+import asyncio
 from collections import OrderedDict
 import json
 from contextlib import asynccontextmanager
@@ -94,7 +95,8 @@ def _inspect_upload(upload, document_id, role, inspect):
 
 
 def create_app(*, settings=None, runtime=None, service=None, document_graph_path=None, semantic_graph_cases=None, knowledge_results=None,
-               indexed_corpus=None, snapshot_root=None, indexed_catalog=None, corpus_reader=None, impact_model=None, analysis_store_path=None):
+               indexed_corpus=None, snapshot_root=None, indexed_catalog=None, corpus_reader=None, impact_model=None, analysis_store_path=None,
+               lookup_cache_path=None):
     snapshot_root = Path(snapshot_root or ROOT)
     snapshot_catalog = Path(indexed_catalog or snapshot_root / CATALOG_PATH)
     binding_verifier = BindingVerifier()
@@ -108,12 +110,33 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
                            for key, value in env.items() if key.startswith('POCS_INDIRECT_')}
         impact_model = SemanticModel.from_settings(impact_settings)
 
+    def preload():
+        started = monotonic()
+        logger = logging.getLogger('uvicorn.error')
+        directory = ROOT / CORPUS_DIR
+        try:
+            binding_verifier.restore(directory, lookup_cache_path)
+            warm_lookup()
+        except Exception:
+            logger.exception('V1 lookup preload failed. Lookup will retry on demand.')
+            return
+        logger.info('V1 lookup ready in %.2f s', monotonic() - started)
+        try:
+            binding_verifier.save(directory, lookup_cache_path)
+        except OSError:
+            logger.warning('V1 lookup cache could not be saved. Using memory only.')
+
     @asynccontextmanager
     async def lifespan(app):
-        yield
-        codes = service.close()
-        if codes:
-            logging.getLogger(__name__).warning('Shared demo cleanup pending: %s', codes)
+        task = asyncio.create_task(asyncio.to_thread(preload)) if lookup_cache_path is not None else None
+        try:
+            yield
+        finally:
+            if task is not None:
+                await task
+            codes = service.close()
+            if codes:
+                logging.getLogger(__name__).warning('Shared demo cleanup pending: %s', codes)
 
     app = FastAPI(title='pocs Shared Context Demo', lifespan=lifespan)
     app.add_middleware(LocalRequestGuard, max_body_bytes=demo.MAX_TOTAL_BYTES + 1024 * 1024)
@@ -167,9 +190,40 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
     app.router.routes.extend(r for r in demo.app.router.routes
         if getattr(r, 'path', '') not in ('/', '/health', '/api/demo/config', '/openapi.json', '/docs', '/docs/oauth2-redirect', '/redoc'))
 
+    graph_path = document_graph_path or ROOT / RUN_DIRECTORY / GRAPH_FILENAME
+    history_lock = Lock()
+
+    @lru_cache(maxsize=1)
+    def load_history(revision):
+        # VersionHistory uses only direct amendment edges. Opening the semantic
+        # view here would reparse DOCX evidence unrelated to the uploaded S.
+        data = json.loads(graph_path.read_text(encoding='utf-8'))
+        binding = data.get('corpus_binding')
+        if binding is None:
+            return None, None
+        nodes = {node['id']: node for node in data['nodes']}
+        for edge in data['edges']:
+            if edge['relation'] != 'SEMANTIC' and (
+                    edge['source_id'] not in nodes or edge['target_id'] not in nodes):
+                raise ValueError('Graph edge has an unknown endpoint')
+        return binding, VersionHistory(nodes, data['edges'])
+
+    def graph_revision():
+        info = graph_path.stat()
+        return info.st_size, info.st_mtime_ns, info.st_ctime_ns, info.st_ino
+
     def document_version_history():
-        graph = graph_for_impact()
-        return VersionHistory(graph.nodes, graph.edges) if graph is not None else None
+        try:
+            with history_lock:
+                revision = graph_revision()
+                binding, history = load_history(revision)
+            if binding is None:
+                return None
+            require_binding(binding, binding_verifier.current(snapshot_root / CORPUS_DIR, snapshot_catalog))
+            return history if graph_revision() == revision else None
+        except (OSError, TypeError, KeyError, ValueError, AttributeError):
+            # Same fallback as graph_for_impact: never use unverified history.
+            return None
 
     app.state.scope_root = snapshot_root
     app.state.version_history = document_version_history
@@ -220,7 +274,14 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         with catalog_lock:
             current = revision()
             if catalog_revision != current:
-                entries = {item.id: item for item in load_catalog(ROOT)}
+                try:
+                    items = load_catalog(ROOT, digest_reader=binding_verifier.digest)
+                except ValueError as exc:
+                    if str(exc) != 'CORPUS_CHANGED_DURING_READ':
+                        raise
+                    raise HTTPException(503, detail=dict(code='V1_CATALOG_CHANGED',
+                                        message='Kho DOCX đang cập nhật. Hãy tìm lại văn bản gốc.')) from None
+                entries = {item.id: item for item in items}
                 if current != revision():
                     raise HTTPException(503, detail=dict(code='V1_CATALOG_CHANGED',
                                         message='Danh mục V1 đang cập nhật. Hãy tìm lại văn bản gốc.'))
@@ -324,8 +385,6 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
             raise HTTPException(422, detail=dict(code='V1_IDENTITY_MISMATCH', message=message))
         return dict(document_number=actual)
 
-    graph_path = document_graph_path or ROOT / RUN_DIRECTORY / GRAPH_FILENAME
-
     @lru_cache(maxsize=1)
     def load_document_graph(revision):
         return DocumentGraphView(graph_path, semantic_path=semantic_graph_cases, root=snapshot_root,
@@ -397,7 +456,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
             return cached
         return find_semantic_neighbors(corpus_reader, number, comparison, graph, amendment_id)
 
-    add_analysis_routes(app, catalog, _inspect_upload, service.context, graph_for_impact, decorate_lookup,
+    warm_lookup = add_analysis_routes(app, catalog, _inspect_upload, service.context, graph_for_impact, decorate_lookup,
                         snapshot_root=snapshot_root, impact_model=impact_model,
                          direct_model=getattr(service, 'semantic_model', None),
                         semantic_b=semantic_b,
@@ -558,7 +617,8 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
     return app
 
 
-app = create_app()
+LOOKUP_CACHE = ROOT / "runtime" / "v1-docx-digests.cache"
+app = create_app(lookup_cache_path=LOOKUP_CACHE)
 
 
 def main():
@@ -608,7 +668,7 @@ def main():
         if (location / 'docker.exe').exists():
             os.environ['PATH'] = str(location) + os.pathsep + os.environ.get('PATH', '')
     import uvicorn
-    uvicorn.run(create_app(settings=settings, runtime=args.runtime_dir, document_graph_path=args.document_graph_file,
+    uvicorn.run(create_app(settings=settings, runtime=args.runtime_dir, lookup_cache_path=LOOKUP_CACHE, document_graph_path=args.document_graph_file,
                            semantic_graph_cases=args.semantic_graph_cases, knowledge_results=args.knowledge_results, indexed_corpus=indexed_corpus,
                            indexed_catalog=args.indexed_corpus_catalog, analysis_store_path=args.analysis_store),
                 host=args.host, port=args.port, workers=1, proxy_headers=False)

@@ -88,13 +88,33 @@ Web/API khởi động trước; LightRAG instance được tạo khi nạp kho 
 
 PDF phụ thuộc bộ chuyển đổi; DOCX là đường chạy đã kiểm thử. Bước tìm V1 đối chiếu số hiệu chính xác với các bản BASE có file và checksum hợp lệ trong danh mục. Tìm số hiệu không gọi Groq/Jina. Hệ thống chưa tìm ngoài kho, chưa suy ra lịch sử hiệu lực và chưa tự chọn bản mới nhất.
 
+### Đo thời gian tìm văn bản gốc
+
+Khi tự tải S, bấm **Tìm văn bản gốc** để xem danh sách ứng viên. Bấm **Dùng phiên bản này** khi muốn đối chiếu. Nếu dùng **Nạp file mẫu** với ca Ngân hàng đã kiểm chứng, demo vẫn tự đối chiếu sau khi tìm thấy V1 duy nhất khớp checksum.
+
+Khi khởi động bằng `scripts/start-shared-demo.ps1` hoặc `python -m backend.shared_demo`, máy chủ chuẩn bị danh mục, chỉ mục theo số hiệu và lịch sử phiên bản ở luồng nền. Web có thể mở trong lúc chuẩn bị. Nếu tìm ngay lúc đó, yêu cầu đầu có thể phải đợi phần việc còn lại. Dòng `V1 lookup ready in … s` trong Terminal báo thời gian chuẩn bị, kể cả khi không gắn đồ thị. Thao tác này không gọi nhà cung cấp AI.
+
+Ứng dụng lưu dấu nhận diện tệp và SHA-256 của các DOCX trong thư mục gốc của kho vào `runtime/v1-docx-digests.cache` để dùng lại khi bật máy chủ lần sau. Bộ nhớ đệm này không chứa nội dung văn bản hoặc tệp S do người dùng nộp. Khi chọn V1, máy chủ vẫn kiểm tra lại nội dung tệp trước khi trả về. Nếu muốn đo lại từ đầu, dừng máy chủ và đổi tên riêng tệp cache này. Giữ nguyên thư mục chứa các phiên phân tích đã lưu.
+
+Để đo trên trình duyệt, tự chọn file S và bấm **Tìm văn bản gốc**. Số mili giây dưới tiêu đề **Văn bản đích tìm được từ S** ước tính thời gian từ khi gửi biểu mẫu đến sau một khung hình hiển thị kết quả. Giữ tab ở phía trước khi đo. So sánh cùng một DOCX, cùng cấu hình và cùng thời điểm sau khi bật máy chủ. Ghi riêng lần đầu, lần khởi động lại và các lần tìm lặp.
+
+Trong Chrome, mở F12 → Network → chọn yêu cầu POST `/api/demo/analyses` → Timing. Xem các số đo Server Timing theo mili giây.
+
+- `parse` đo bước lưu và đọc S, gồm cả chuyển đổi nếu dùng PDF.
+- `catalog` đo bước lấy danh mục và tính mã kiểm tra. Mã được dùng lại khi danh sách ứng viên giữ nguyên.
+- `lookup` đo bước tìm đích, xác định phạm vi và trích thông tin hiệu lực.
+- `versions` đo bước kiểm tra kho và tra lịch sử sửa đổi từ đồ thị trực tiếp. Máy chủ vẫn kiểm tra trạng thái tệp mỗi lượt. Việc tải đồ thị ngữ nghĩa được tách khỏi bước tìm V1.
+- `store` đo bước lập và lưu báo cáo.
+
+Các số đo này không gồm thời gian truyền tệp từ trình duyệt, chờ xử lý trước khi vào hàm API hay hiển thị kết quả. Yêu cầu `/targets/…` sau khi chọn V1 là bước đối chiếu riêng.
+
 ## Vòng đời và đồng thời
 
 - Một lock giới hạn một thao tác provider tại một thời điểm (index/query/đối chiếu). Lượt khác nhận DEMO_BUSY; không tự nạp trùng hoặc xếp hàng ẩn.
 - Kho metadata dùng instance riêng, giữ tới khi tắt web. Sau lỗi index, không tự replay hoặc thay kho đang lỗi; quản trị kiểm tra cấu hình và khởi động lại web để có instance sạch.
 - Mỗi đối chiếu dùng instance/ledger khác; cleanup chỉ tài nguyên được gắn nhãn sở hữu của chính lượt đó. Không dùng cleanup comparison để xóa kho metadata.
 - Khi tắt bằng Ctrl+C, chờ thao tác đang chạy và cleanup đúng instance kho metadata. Dữ liệu runtime và khóa tạm bị Git bỏ qua. Nếu mất điện/kill process, quản trị kiểm tra các container mang nhãn `pocs.context.session`; không chạy purge toàn Docker.
-- Giữ tối đa 10 context gần nhất trong bộ nhớ dùng chung của nhóm; restart xóa cache. Đây là demo chung, chưa có tài khoản/phân quyền cá nhân, lịch sử bền vững hoặc hủy tác vụ.
+- Giữ tối đa 10 context gần nhất trong bộ nhớ dùng chung của nhóm; restart xóa bộ nhớ đệm context. Đây là demo chung, chưa có tài khoản/phân quyền cá nhân, lịch sử bền vững hoặc hủy tác vụ.
 
 ## API phụ trợ (trình duyệt không gửi khóa upstream)
 
@@ -147,7 +167,7 @@ python -m backend.corpus_snapshot_cli --graph runtime/lightrag/demo-graph/docume
 
 `GRAPH_ONLY` nghĩa là CSV/DOCX/đồ thị khớp, chưa kiểm tra chỉ mục. `MATCHED` khi cả manifest READY có cùng binding và ánh xạ ID/hash đúng với các file success; đây chỉ là kiểm tra cục bộ, chưa phải kiểm tra sức khỏe dịch vụ hoặc chất lượng retrieval. `INDEX_NOT_READY` nghĩa là snapshot khớp nhưng manifest chưa READY. Lệnh trả mã lỗi khác 0 khi thiếu binding, nguồn lệch hoặc chỉ mục chưa sẵn sàng.
 
-Demo có `GET /api/demo/integration` để xem trạng thái này. Khi gắn chỉ mục, có thể truyền `--indexed-corpus-catalog` nếu CSV không ở vị trí mặc định. API query kiểm tra binding, danh sách ID và hash trước khi gọi LightRAG; kiểm tra ledger/workspace và nguyên văn nguồn hiện có vẫn được giữ. API đồ thị kiểm tra lại danh sách file và thông tin thay đổi mỗi yêu cầu; hash file không đổi được cache trong tiến trình theo size/mtime/ctime/inode. File thay đổi được hash lại trước khi dùng đồ thị. Lượt kiểm tra đầu tiên có thể chậm hơn do đọc hash toàn kho. Kiểm tra offline/build/ingest luôn đọc hash mới, không dùng cache này. Cơ chế cache giả định filesystem cục bộ bình thường, không chống sửa file có chủ ý rồi giữ nguyên mọi thuộc tính stat. Đồ thị cũ thiếu binding chỉ được xem với trạng thái UNVERIFIED và không được dùng cho phân tích tác động gián tiếp. Các lượt đối chiếu dùng chỉ mục riêng theo nguồn nộp vào vẫn giữ phạm vi riêng, chưa tự trở thành chỉ mục toàn kho.
+Demo có `GET /api/demo/integration` để xem trạng thái này. Khi gắn chỉ mục, có thể truyền `--indexed-corpus-catalog` nếu CSV không ở vị trí mặc định. API query kiểm tra binding, danh sách ID và hash trước khi gọi LightRAG; kiểm tra ledger/workspace và nguyên văn nguồn hiện có vẫn được giữ. API đồ thị kiểm tra lại danh sách file và thông tin thay đổi mỗi yêu cầu; máy chủ kiểm tra size/mtime/ctime/inode và thiết bị trước khi dùng lại mã băm đã lưu. File thay đổi được hash lại trước khi dùng đồ thị. Lượt kiểm tra đầu tiên có thể chậm hơn do đọc hash toàn kho. Kiểm tra offline/build/ingest luôn đọc hash mới, không dùng cache này. Cơ chế cache giả định filesystem cục bộ bình thường, không chống sửa file có chủ ý rồi giữ nguyên mọi thuộc tính stat. Đồ thị cũ thiếu binding chỉ được xem với trạng thái UNVERIFIED và không được dùng cho phân tích tác động gián tiếp. Các lượt đối chiếu dùng chỉ mục riêng theo nguồn nộp vào vẫn giữ phạm vi riêng, chưa tự trở thành chỉ mục toàn kho.
 
 Kiểm thử bổ sung: `python -m unittest test.context_suite.test_corpus_snapshot -v`.
 
