@@ -17,6 +17,41 @@ from test.demo_suite.test_web_demo import docx
 
 
 class IntegratedTests(TestCase):
+    def test_replay_and_real_call_budget(self):
+        source = 'Thời hạn thông báo cho chủ sở hữu.'
+        model = Mock(max_calls=1)
+        model.request.return_value = json.dumps(dict(
+            dependency='TIME', status='POTENTIALLY_AFFECTED', severity='HIGH',
+            reason='Kiểm tra mốc cũ.', quote_change='20 ngày', quote_b=source))
+        item = dict(amendment_id='a', instruction=dict(quote='Sửa thời hạn'), target_locator='Điều 1',
+                    operation='AMEND', after_basis='QUOTED', before_text='30 ngày', after_text='15 ngày')
+        row = dict(amendment=item, text_diff=dict(changes=[]))
+        comparison = dict(report=dict(results=[row]))
+        step = dict(document_id='prior', effective_date='2019-01-01')
+        history = dict(as_of='2020-01-01', links=[dict(step, group='amendments_before')],
+                       reconstruction='PROVISIONAL', text_before_s='20 ngày', steps=[dict(step, text='20 ngày')])
+        expired = dict(quote=source, effective_to='01/01/2019')
+        eligible, extra = dict(quote=source), dict(quote=source)
+        search = dict(seed=dict(amendment_id='a'), history=history, candidates=[expired, eligible, extra])
+        assess_candidates(search, comparison, model, monotonic() + 20)
+        model.request.assert_called_once()
+        self.assertEqual(model.request.call_args.args[1]['before'], '20 ngày')
+        self.assertEqual(eligible['assessment']['before_basis'], 'PROVISIONAL')
+        self.assertEqual(eligible['assessment']['quote_change'], '20 ngày')
+        self.assertTrue(eligible['assessment']['needs_review'])
+        self.assertEqual(expired['assessment']['issue'], 'B_EFFECT_REVIEW_REQUIRED')
+        self.assertEqual(extra['assessment']['issue'], 'LLM_BUDGET_EXHAUSTED')
+        self.assertEqual(item['before_text'], '30 ngày')
+        self.assertEqual(row['text_diff']['changes'], [])
+        model.request.reset_mock()
+        item['after_basis'] = 'DERIVED'
+        assess_candidates(search, comparison, model, monotonic() + 20)
+        self.assertEqual(eligible['assessment']['issue'], 'V1_HISTORY_REVIEW_REQUIRED')
+        item['after_basis'] = 'QUOTED'
+        history['reconstruction'] = 'NEEDS_REVIEW'
+        assess_candidates(search, comparison, model, monotonic() + 20)
+        model.request.assert_not_called()
+
     def test_expired_document_requires_review(self):
         v1 = document('dataset:1', '91/2090/NĐ-CP')
         v1['version']['expiry_date_reported'] = '01/01/2019'

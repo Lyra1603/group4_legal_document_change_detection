@@ -98,11 +98,23 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(report['state'], 'READY')
         manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
         self.assertEqual(manifest['corpus_binding'], capture_binding(self.corpus, self.catalog))
+        from collections import OrderedDict
+        cache = OrderedDict()
         from backend.app.context import corpus_ingest
         with patch.object(corpus_ingest, 'LightRAGClient', partial(LightRAGClient, transport=transport)):
             result = query_indexed_corpus(self.corpus, manifest_path, config, 'thử nghiệm',
-                                          catalog=self.catalog, expected_binding=manifest['corpus_binding'])
+                                          catalog=self.catalog, expected_binding=manifest['corpus_binding'],
+                                          query_cache=cache)
             self.assertTrue(result['evidence'])
+            previous = len(server.queries)
+            again = query_indexed_corpus(self.corpus, manifest_path, config, 'thử nghiệm',
+                                         catalog=self.catalog, expected_binding=manifest['corpus_binding'],
+                                         query_cache=cache)
+            self.assertEqual(again, result)
+            self.assertEqual(len(server.queries), previous)
+            query_indexed_corpus(self.corpus, manifest_path, config, 'khác',
+                                 catalog=self.catalog, query_cache=cache, expected_binding=manifest['corpus_binding'])
+            self.assertEqual(len(server.queries), previous + 1)
         for mode, code in [('changed', 'CORPUS_SNAPSHOT_MISMATCH'), ('id', 'CORPUS_INDEX_SCOPE_MISMATCH'),
                            ('legacy', 'CORPUS_BINDING_REQUIRED')]:
             with self.subTest(mode=mode), patch.object(corpus_ingest, 'LightRAGClient') as upstream:
@@ -115,7 +127,8 @@ class SnapshotTests(unittest.TestCase):
                     del saved['corpus_binding']
                 manifest_path.write_text(json.dumps(saved), encoding='utf-8')
                 with self.assertRaisesRegex(RetrievalError, code):
-                    query_indexed_corpus(self.corpus, manifest_path, config, 'thử nghiệm', catalog=self.catalog)
+                    query_indexed_corpus(self.corpus, manifest_path, config, 'thử nghiệm', catalog=self.catalog,
+                                         query_cache=cache, expected_binding=manifest['corpus_binding'])
                 upstream.assert_not_called()
 
 

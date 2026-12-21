@@ -88,10 +88,14 @@ def validate_s_report(report):
                         require(origin is not None and origin.get('text_diff'), 'Impact source is missing')
                         require(bool(proposal.get('quote_b')) and proposal['quote_b'] in candidate['quote'],
                                 'B citation is missing')
-                        from backend.app.change_analysis.candidate_impact import overlaps_change
-                        require(any(overlaps_change(origin['amendment'][side + '_text'] or '',
+                        from backend.app.change_analysis.candidate_impact import assessment_change, overlaps_change
+                        history = search.get('history') or {}
+                        basis, diff = assessment_change(origin, history)
+                        require(bool(diff) and (not history.get('links') or
+                                proposal.get('before_basis') == 'PROVISIONAL'), 'Invalid impact version')
+                        require(any(overlaps_change(basis['amendment'][side + '_text'] or '',
                                                     proposal.get('quote_change') or '', key,
-                                                    origin['text_diff']['changes'])
+                                                    diff['changes'])
                                     for side, key in [('before', 'old'), ('after', 'new')]),
                                 'Impact citation is outside the change')
     coverage = report['coverage']

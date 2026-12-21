@@ -1,6 +1,8 @@
 # Phiên bản dữ liệu dân sự
 
-Mốc `civil-data-2026.12.20-r1` được ghi tại DATA_VERSION.json. Phiên bản này gồm nội dung/tên 3.694 DOCX trong kho, 11 CSV nguồn và 22 tệp công cụ của luồng tải, chuyển đổi, audit, hàng đợi, nhập kho chờ duyệt, đồ thị và index. Số liệu danh mục: 4.093 ID, 3.689 success, 404 failed. Không đồng nhất trạng thái success với đã duyệt pháp lý.
+Mốc `civil-data-2026.12.20-r2` được ghi tại DATA_VERSION.json. Phiên bản này gồm nội dung/tên 3.694 DOCX trong kho, 11 CSV nguồn và 22 tệp công cụ của luồng tải, chuyển đổi, audit, hàng đợi, nhập kho chờ duyệt, đồ thị và index. Số liệu danh mục: 4.093 ID, 3.689 success, 404 failed. Không đồng nhất trạng thái success với đã duyệt pháp lý.
+
+Bản r2 cập nhật SHA-256 của `backend/app/context/corpus_ingest.py` sau khi thêm cache truy vấn B có kiểm tra nguồn.
 
 Bản r1 cập nhật SHA-256 của `backend/app/context/document_graph.py` cho luồng demo tích hợp. Nội dung kho DOCX và các CSV nguồn giữ nguyên.
 

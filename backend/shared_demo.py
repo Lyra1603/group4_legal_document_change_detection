@@ -1,5 +1,6 @@
 """Team demo: one backend owns credentials; browsers never call LightRAG directly."""
 import argparse
+from collections import OrderedDict
 import json
 from contextlib import asynccontextmanager
 from functools import lru_cache
@@ -370,6 +371,8 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         except HTTPException:
             return None
 
+    indexed_b_cache = OrderedDict()
+
     def semantic_b(number, comparison, amendment_id):
         try:
             graph = require_document_graph()
@@ -384,7 +387,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
             def query_snapshot(query, deadline):
                 return query_indexed_corpus(*indexed_corpus, query, catalog=snapshot_catalog,
                                             expected_binding=graph.corpus_binding,
-                                            repo_root=snapshot_root, deadline=deadline)
+                                            repo_root=snapshot_root, deadline=deadline, query_cache=indexed_b_cache)
             return find_semantic_neighbors(None, number, comparison, graph, amendment_id,
                                            corpus_query=query_snapshot)
         cached = comparison.get('semantic_b_search', {})
