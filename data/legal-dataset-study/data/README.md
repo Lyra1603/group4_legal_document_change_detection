@@ -471,3 +471,17 @@ Kết quả trên kho `72ad41d` với 351 ID duy nhất (42 ưu tiên 1, 172 ưu
 Ca riêng 105007 (Thông tư 04/2016/TT-BCT) đã tải HTML từ content.parquet, chuyển thành DOCX với trạng thái `converted` và mở lại được 81 đoạn văn. File thử chỉ nằm trong runtime.
 
 Kiểm tra DOCX toàn hàng đợi bằng cách bỏ `--html-only` trong lệnh dry-run. Có 344 ID có thể thử chuyển và 7 ID bị từ chối ở bước kiểm tra số hiệu. Downloader trả mã 1 khi có lỗi từng ID. Giữ nguyên các dòng này để rà soát nguồn.
+
+## Git LFS cho kho DOCX
+
+Các DOCX trong `data/legal-dataset-study/data/lightrag/` được lưu bằng Git LFS; các file dữ liệu khác không thuộc phạm vi LFS. Cài Git LFS trước khi clone:
+
+```powershell
+git lfs install
+git clone https://github.com/Lyra1603/group4_legal_document_change_detection.git
+Set-Location .\group4_legal_document_change_detection
+git lfs pull
+python -X utf8 data/legal-dataset-study/verify_data_version.py
+```
+
+Kết quả cần là `MATCHED`. Nếu file DOCX chỉ chứa dòng `version https://git-lfs.github.com/spec/v1`, clone chưa tải nội dung LFS; cài Git LFS rồi chạy `git lfs pull`. CI cũng phải checkout với `lfs: true` ở các job đọc corpus. Không dùng `git lfs migrate` hoặc viết lại lịch sử Git.
