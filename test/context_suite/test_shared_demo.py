@@ -78,6 +78,78 @@ class SharedDemoTests(unittest.TestCase):
         validate_report(response.json())
         return response.json()
 
+    def test_early_diff_is_private_and_ready_before_server_start(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Event
+        from unittest.mock import patch
+        from uuid import uuid4
+
+        started, release = Event(), Event()
+        original = DoubleOwnedServer.start
+        def blocked(server):
+            started.set()
+            release.wait(10)
+            return original(server)
+
+        token, tab = uuid4().hex, uuid4().hex
+        path = '/api/demo/semantic-progress/' + token
+        headers = {'X-POCS-Session': tab, 'X-POCS-Progress-ID': token}
+        with patch.object(DoubleOwnedServer, 'start', blocked), ThreadPoolExecutor(1) as pool:
+            pending = pool.submit(self.client.post, '/api/compare', headers=headers, files={
+                'doc_v1': ('v1.docx', base_docx('Điều 2. Thời hạn', 'Phải báo cáo trong 30 ngày.')),
+                'doc_s': ('s.docx', amendment_docx('Thay cụm từ “30 ngày” bằng “15 ngày” tại Điều 2.'))})
+            try:
+                self.assertTrue(started.wait(10))
+                self.assertEqual(self.client.get(path).json(), {'phase': 'INACTIVE'})
+                status = self.client.get(path, headers=headers).json()
+                self.assertEqual(status['phase'], 'STARTING')
+                row = status['preview'][0]
+                self.assertIn('30 ngày', row['before'])
+                self.assertIn('15 ngày', row['after'])
+                self.assertTrue(row['changes'])
+                self.assertNotIn('preview', self.client.get(path, headers={
+                    **headers, 'X-POCS-Preview': 'received'}).json())
+            finally:
+                release.set()
+            validate_report(pending.result().json())
+            self.assertEqual(self.client.get(path, headers=headers).json(), {'phase': 'INACTIVE'})
+
+    def test_warm_index_rechecks_sources_and_isolates_tabs(self):
+        from uuid import uuid4
+        def submit(tab, days='30'):
+            response = self.client.post('/api/compare', headers={
+                'X-POCS-Session': tab, 'X-POCS-Progress-ID': uuid4().hex}, files={
+                'doc_v1': ('v1.docx', original if days == '30' else changed),
+                'doc_s': ('s.docx', amendment)})
+            self.assertEqual(response.status_code, 200)
+            validate_report(response.json())
+            return response.json()['comparison_id']
+
+        original = base_docx('Điều 2. Thời hạn', 'Phải báo cáo trong 30 ngày.')
+        changed = base_docx('Điều 2. Thời hạn', 'Phải báo cáo trong 30 ngày. Câu mới.')
+        amendment = amendment_docx('Thay cụm từ “30 ngày” bằng “15 ngày” tại Điều 2.')
+        tab = uuid4().hex
+        first = submit(tab)
+        server = DoubleOwnedServer.instances[0]
+        second = submit(tab)
+        self.assertNotEqual(first, second)
+        self.assertEqual(len(DoubleOwnedServer.instances), 1)
+        self.assertEqual(server.backend.track_counter, 1)
+        self.assertEqual(server.backend.calls.count(('POST', '/query/data')), 2)
+        self.assertTrue(self.service.context(second)['index_reused'])
+        self.assertEqual(self.service.context(first)['items'], self.service.context(second)['items'])
+        submit(uuid4().hex)
+        self.assertTrue(server.finished)
+        self.assertEqual(len(DoubleOwnedServer.instances), 2)
+        submit(tab)
+        submit(tab, '31')
+        self.assertEqual(len(DoubleOwnedServer.instances), 4)
+        expiry = self.service._warm[2]
+        self.service._expire(DoubleOwnedServer.instances[-1], expiry - 1)
+        self.assertFalse(DoubleOwnedServer.instances[-1].finished)
+        self.service._expire(DoubleOwnedServer.instances[-1], expiry)
+        self.assertTrue(DoubleOwnedServer.instances[-1].finished)
+
     def test_browsers_need_no_server_key_and_receive_no_secrets(self):
         for path in ('/','/health','/api/demo/config','/api/demo/corpus'):
             response=self.client.get(path)

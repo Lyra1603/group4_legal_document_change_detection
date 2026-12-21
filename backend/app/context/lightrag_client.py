@@ -20,6 +20,7 @@ from urllib.parse import quote, urlsplit
 
 import httpx
 
+from ..analysis_progress import notify
 from ..config import LightRAGConfig
 from .chunk_builder import SourceChunk
 
@@ -369,6 +370,7 @@ class LightRAGClient:
         self._save("SUBMITTED")
         while True:
             docs = self._track(track_id, sources)
+            notify("INDEX", batch_done=sum(d.get("status") == "processed" for d in docs))
             if any(d.get("status") == "failed" for d in docs):
                 track["phase"] = "FAILED"
                 self._save("BATCH_FAILED")

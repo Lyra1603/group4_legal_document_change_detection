@@ -828,21 +828,65 @@ async function requestJson(path, options) {
   throw error;
 }
 
+const analysisSession = globalThis.crypto?.randomUUID?.().replaceAll('-', '');
+const stages = {
+  PREPARING: 'Kiểm tra hồ sơ', READING: 'Đọc S và V1', LINKING: 'Xác định điều khoản',
+  TEXT: 'So sánh chữ', TEXT_READY: 'Đã so sánh chữ', STARTING: 'Chuẩn bị LightRAG',
+  REUSE: 'Kiểm tra chỉ mục đã có', INDEX: 'Lập chỉ mục LightRAG', CONTEXT: 'Chuẩn bị ngữ cảnh',
+  RETRIEVE: 'Truy xuất nguồn', MEANING: 'Phân tích ngữ nghĩa', SCORING: 'Đánh giá mức tác động',
+  GRAPH: 'Đối chiếu nguồn đồ thị', CLEANUP: 'Dọn chỉ mục tạm', SUMMARY: 'Tổng hợp thay đổi trực tiếp',
+  INDIRECT: 'Kiểm tra tác động gián tiếp'
+};
+
+function showEarlyDiff(panel, status) {
+  panel.append(node('h3', 'Xem trước đối chiếu chữ · ' + status.preview.length + '/' + status.diff_count + ' mục'));
+  panel.append(node('p', 'Phân tích vẫn đang chạy. Kết luận và bằng chứng sẽ có trong báo cáo cuối.', 'stage-note'));
+  status.preview.forEach((item, index) => {
+    const row = node('details');
+    row.open = index === 0;
+    const grid = node('div', undefined, 'diff-grid');
+    grid.append(pane('V1 · Trước sửa đổi', item.before ?? 'Bổ sung mới', item.changes, 'old'),
+      pane('Sau sửa đổi · Theo chỉ dẫn S', item.after ?? 'Bãi bỏ', item.changes, 'new'));
+    row.append(node('summary', item.id + ' · ' + item.changes.length + ' vùng thay đổi'), grid);
+    panel.append(row);
+  });
+}
+
 async function comparisonRequest(path, options) {
   if (!state.config?.semantic_progress_enabled || !globalThis.crypto?.randomUUID) {
     return requestJson(path, options);
   }
   const token = crypto.randomUUID().replaceAll('-', '');
   const initialText = $('#processing-stage')?.textContent || '';
+  const panel = node('section', undefined, 'early-diff');
+  panel.hidden = true;
+  $('#processing').after(panel);
+  const start = performance.now();
+  const headers = {'X-POCS-Session': analysisSession};
   let stopped = false, timer;
   const poll = async () => {
     if (stopped || options.signal.aborted) return;
     try {
-      const response = await fetch(`/api/demo/semantic-progress/${token}`, {signal: options.signal});
+      const response = await fetch(`/api/demo/semantic-progress/${token}`, {signal: options.signal, headers});
       if (response.ok && !stopped) {
         const status = await response.json();
-        if (status.phase === 'SEMANTIC' && !stopped) {
-          processStage(` LLM: ${status.finished}/${status.scheduled} mục đã xử lý · ${status.eligible} mục đủ điều kiện · ${status.verified} có giải thích kèm trích dẫn khớp nguồn · `
+        if (stopped || options.signal.aborted) return;
+        if (status.preview?.length && panel.hidden) {
+          showEarlyDiff(panel, status);
+          panel.hidden = false;
+          headers['X-POCS-Preview'] = 'received';
+          $('#processing').scrollIntoView({block:'nearest'});
+        }
+        const elapsed = Math.floor((performance.now() - start) / 1000) + ' giây · ';
+        const reuse = status.reused ? 'Dùng lại chỉ mục · ' : '';
+        if (stages[status.phase]) {
+          const detail = status.phase === 'INDEX' ? ' · ' + (status.indexed + (status.batch_done || 0)) + '/' + status.chunks + ' đoạn đã xác nhận'
+            : status.phase === 'RETRIEVE' ? ' · mục ' + status.step + '/' + status.total : '';
+          const label = status.reused && status.phase === 'INDEX' ? stages.REUSE : stages[status.phase];
+          processStage(elapsed + reuse + label + detail);
+        }
+        if (status.phase === 'SEMANTIC') {
+          processStage(elapsed + reuse + ` LLM: ${status.finished}/${status.scheduled} mục đã xử lý · ${status.eligible} mục đủ điều kiện · ${status.verified} có giải thích kèm trích dẫn khớp nguồn · `
             + (status.retry_total ? ` Đang thử lại ${status.retried}/${status.retry_total} mục.` : ''));
         }
       }
@@ -850,11 +894,12 @@ async function comparisonRequest(path, options) {
     if (!stopped && !options.signal.aborted) timer = setTimeout(poll, 1000);
   };
   try {
-    const pending = requestJson(path, {...options, headers: {'X-POCS-Progress-ID': token}});
-    timer = setTimeout(poll, 1000);
+    const pending = requestJson(path, {...options, headers: {...headers, 'X-POCS-Progress-ID': token}});
+    timer = setTimeout(poll, 300);
     return await pending;
   } finally {
     stopped = true;
+    panel.remove();
     clearTimeout(timer);
     processStage(initialText);
   }
