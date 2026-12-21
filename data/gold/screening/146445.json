@@ -1,0 +1,25 @@
+{
+  "status": "MISSING_SOURCE",
+  "missing": [
+    "s",
+    "vbhn"
+  ],
+  "metadata": {
+    "v1_id": "120708",
+    "s_id": "145918",
+    "vbhn_id": "146445",
+    "v1_number": "03/2017/TT-BTP",
+    "s_number": "08/2020/TT-BTP",
+    "vbhn_number": "249/VBHN-BTP",
+    "s_type": "Thông tư",
+    "directive_estimate": "",
+    "preferred": "0",
+    "id": "146445",
+    "title": "Văn bản hợp nhất số 249/VBHN-BTP Quy định chức danh, mã số ngạch và tiêu chuẩn nghiệp vụ các ngạch công chức chuyên ngành Thi hành án dân sự",
+    "so_ky_hieu": "249/VBHN-BTP",
+    "v1_in_civil": "1",
+    "s_in_civil": "1"
+  },
+  "article_candidates": [],
+  "possible_instructions": []
+}

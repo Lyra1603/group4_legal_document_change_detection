@@ -1,0 +1,101 @@
+{
+  "case_id": "case_006",
+  "revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+  "sources": {
+    "v1": {
+      "id": "22572",
+      "number": "32/2002/NĐ-CP"
+    },
+    "s": {
+      "id": "27159",
+      "number": "06/2012/NĐ-CP"
+    },
+    "vbhn": {
+      "id": "32774",
+      "number": "8015/VBHN-BTP"
+    }
+  },
+  "scope_note": "Điều 2 của S thay nguyên Điều 8 của V1. Điều 1, 3, 4 sửa các nghị định khác; Điều 5 quy định thi hành của S. Câu miễn lệ phí trong V1 mất do thay nguyên Điều, không phải chỉ thị REPEAL độc lập. Giữ nguyên lỗi chữ “hết hôn” xuất hiện trong cả S và Công báo VBHN.",
+  "directives": [
+    {
+      "amendment_id": "case_006:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:105",
+          "block:106",
+          "block:107",
+          "block:108",
+          "block:109",
+          "block:110",
+          "block:111"
+        ],
+        "quote": "Điều 2. Sửa đổi, bổ sung Điều 8 của Nghị định số 32/2002/NĐ-CP ngày 27 tháng 3 năm 2002 của Chính phủ quy định việc áp dụng Luật Hôn nhân và gia đình đối với các dân tộc thiểu số\n“Điều 8. Đăng ký kết hôn\nỦy ban nhân dân cấp xã nơi cư trú của một trong hai bên nam, nữ thực hiện việc đăng ký kết hôn.\nViệc đăng ký kết hôn được thực hiện tại trụ sở Ủy ban nhân dân cấp xã hoặc tại tổ dân phố, thôn, bản, phum, sóc, nơi cư trú của một trong hai bên kết hôn.\nKhi đăng ký kết hôn, hai bên nam, nữ cần làm 01 bộ hồ sơ bao gồm: Tờ khai đăng ký kết hôn, bản sao Giấy chứng minh nhân dân hoặc Sổ hộ khẩu hoặc Giấy khai sinh; trường hợp nộp bản sao không có chứng thực, thì phải xuất trình kèm bản chính để đối chiếu.\nSau khi nhận Tờ khai đăng ký kết hôn, Ủy ban nhân dân cấp xã kiểm tra, nếu các bên đã có đủ điều kiện hết hôn theo quy định tại Nghị định này, thì thực hiện ngay việc đăng ký kết hôn trong ngày làm việc đó, nếu nhận hồ sơ sau 15 giờ thì việc đăng ký được thực hiện trong ngày làm việc tiếp theo; trong trường hợp cần xác minh, thời hạn được kéo dài không quá 05 ngày làm việc.\nSau khi hai bên nam, nữ ký tên vào Giấy chứng nhận kết hôn và Sổ đăng ký kết hôn, Chủ tịch Ủy ban nhân dân cấp xã ký Giấy chứng nhận kết hôn. Bản chính Giấy chứng nhận kết hôn được trao cho vợ, chồng mỗi người một bản tại trụ sở Ủy ban nhân dân cấp xã hoặc tại nơi cư trú.”"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 8",
+      "target_unit_ids": [
+        "v1:n18"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 8. Đăng ký kết hôn\nUỷ ban nhân dân cấp xã, nơi cư trú của một trong hai bên kết hôn, thực hiện việc đăng ký kết hôn.\nĐể tạo điều kiện thuận lợi cho các bên kết hôn, việc đăng ký kết hôn cho người dân được thực hiện tại trụ sở Uỷ ban nhân dân cấp xã hoặc tại tổ dân phố, thôn, bản, phum, sóc, nơi cư trú của một trong hai bên kết hôn.\nKhi đăng ký kết hôn, các bên nam, nữ cần làm Tờ khai đăng ký kết hôn và xuất trình Giấy chứng minh nhân dân hoặc giấy tờ hợp lệ thay thế. Sau khi nhận Tờ khai đăng ký kết hôn, Uỷ ban nhân dân cấp xã kiểm tra, nếu các bên đã có đủ điều kiện kết hôn theo quy định tại Nghị định này, thì thực hiện việc đăng ký kết hôn. Sau khi hai bên nam, nữ ký tên vào Giấy chứng nhận kết hôn và Sổ đăng ký kết hôn, Chủ tịch Uỷ ban nhân dân cấp xã ký Giấy chứng nhận kết hôn. Bản chính Giấy chứng nhận kết hôn được trao cho vợ, chồng tại trụ sở Uỷ ban nhân dân cấp xã hoặc tại nơi cư trú.\nViệc đăng ký kết hôn cho người dân thuộc các dân tộc ở vùng sâu, vùng xa được miễn lệ phí.",
+      "after_text": "Điều 8. Đăng ký kết hôn2\nỦy ban nhân dân cấp xã nơi cư trú của một trong hai bên nam, nữ thực hiện việc đăng ký kết hôn.\nViệc đăng ký kết hôn được thực hiện tại trụ sở Ủy ban nhân dân cấp xã hoặc tại tổ dân phố, thôn, bản, phum, sóc, nơi cư trú của một trong hai bên kết hôn.\nKhi đăng ký kết hôn, hai bên nam, nữ cần làm 01 bộ hồ sơ bao gồm: Tờ khai đăng ký kết hôn, bản sao Giấy chứng minh nhân dân hoặc Sổ hộ khẩu hoặc Giấy khai sinh; trường hợp nộp bản sao không có chứng thực, thì phải xuất trình kèm bản chính để đối chiếu.\nSau khi nhận Tờ khai đăng ký kết hôn, Ủy ban nhân dân cấp xã kiểm tra, nếu các bên đã có đủ điều kiện hết hôn theo quy định tại Nghị định này, thì thực hiện ngay việc đăng ký kết hôn trong ngày làm việc đó, nếu nhận hồ sơ sau 15 giờ thì việc đăng ký được thực hiện trong ngày làm việc tiếp theo; trong trường hợp cần xác minh, thời hạn được kéo dài không quá 05 ngày làm việc.\nSau khi hai bên nam, nữ ký tên vào Giấy chứng nhận kết hôn và Sổ đăng ký kết hôn, Chủ tịch Ủy ban nhân dân cấp xã ký Giấy chứng nhận kết hôn. Bản chính Giấy chứng nhận kết hôn được trao cho vợ, chồng mỗi người một bản tại trụ sở Ủy ban nhân dân cấp xã hoặc tại nơi cư trú.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:105",
+            "block:106",
+            "block:107",
+            "block:108",
+            "block:109",
+            "block:110",
+            "block:111"
+          ],
+          "quote": "Điều 2. Sửa đổi, bổ sung Điều 8 của Nghị định số 32/2002/NĐ-CP ngày 27 tháng 3 năm 2002 của Chính phủ quy định việc áp dụng Luật Hôn nhân và gia đình đối với các dân tộc thiểu số\n“Điều 8. Đăng ký kết hôn\nỦy ban nhân dân cấp xã nơi cư trú của một trong hai bên nam, nữ thực hiện việc đăng ký kết hôn.\nViệc đăng ký kết hôn được thực hiện tại trụ sở Ủy ban nhân dân cấp xã hoặc tại tổ dân phố, thôn, bản, phum, sóc, nơi cư trú của một trong hai bên kết hôn.\nKhi đăng ký kết hôn, hai bên nam, nữ cần làm 01 bộ hồ sơ bao gồm: Tờ khai đăng ký kết hôn, bản sao Giấy chứng minh nhân dân hoặc Sổ hộ khẩu hoặc Giấy khai sinh; trường hợp nộp bản sao không có chứng thực, thì phải xuất trình kèm bản chính để đối chiếu.\nSau khi nhận Tờ khai đăng ký kết hôn, Ủy ban nhân dân cấp xã kiểm tra, nếu các bên đã có đủ điều kiện hết hôn theo quy định tại Nghị định này, thì thực hiện ngay việc đăng ký kết hôn trong ngày làm việc đó, nếu nhận hồ sơ sau 15 giờ thì việc đăng ký được thực hiện trong ngày làm việc tiếp theo; trong trường hợp cần xác minh, thời hạn được kéo dài không quá 05 ngày làm việc.\nSau khi hai bên nam, nữ ký tên vào Giấy chứng nhận kết hôn và Sổ đăng ký kết hôn, Chủ tịch Ủy ban nhân dân cấp xã ký Giấy chứng nhận kết hôn. Bản chính Giấy chứng nhận kết hôn được trao cho vợ, chồng mỗi người một bản tại trụ sở Ủy ban nhân dân cấp xã hoặc tại nơi cư trú.”"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:36",
+            "block:37",
+            "block:38",
+            "block:39",
+            "block:40"
+          ],
+          "quote": "Điều 8. Đăng ký kết hôn\nUỷ ban nhân dân cấp xã, nơi cư trú của một trong hai bên kết hôn, thực hiện việc đăng ký kết hôn.\nĐể tạo điều kiện thuận lợi cho các bên kết hôn, việc đăng ký kết hôn cho người dân được thực hiện tại trụ sở Uỷ ban nhân dân cấp xã hoặc tại tổ dân phố, thôn, bản, phum, sóc, nơi cư trú của một trong hai bên kết hôn.\nKhi đăng ký kết hôn, các bên nam, nữ cần làm Tờ khai đăng ký kết hôn và xuất trình Giấy chứng minh nhân dân hoặc giấy tờ hợp lệ thay thế. Sau khi nhận Tờ khai đăng ký kết hôn, Uỷ ban nhân dân cấp xã kiểm tra, nếu các bên đã có đủ điều kiện kết hôn theo quy định tại Nghị định này, thì thực hiện việc đăng ký kết hôn. Sau khi hai bên nam, nữ ký tên vào Giấy chứng nhận kết hôn và Sổ đăng ký kết hôn, Chủ tịch Uỷ ban nhân dân cấp xã ký Giấy chứng nhận kết hôn. Bản chính Giấy chứng nhận kết hôn được trao cho vợ, chồng tại trụ sở Uỷ ban nhân dân cấp xã hoặc tại nơi cư trú.\nViệc đăng ký kết hôn cho người dân thuộc các dân tộc ở vùng sâu, vùng xa được miễn lệ phí."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:40",
+            "block:41",
+            "block:42",
+            "block:43",
+            "block:44",
+            "block:45"
+          ],
+          "quote": "Điều 8. Đăng ký kết hôn2\nỦy ban nhân dân cấp xã nơi cư trú của một trong hai bên nam, nữ thực hiện việc đăng ký kết hôn.\nViệc đăng ký kết hôn được thực hiện tại trụ sở Ủy ban nhân dân cấp xã hoặc tại tổ dân phố, thôn, bản, phum, sóc, nơi cư trú của một trong hai bên kết hôn.\nKhi đăng ký kết hôn, hai bên nam, nữ cần làm 01 bộ hồ sơ bao gồm: Tờ khai đăng ký kết hôn, bản sao Giấy chứng minh nhân dân hoặc Sổ hộ khẩu hoặc Giấy khai sinh; trường hợp nộp bản sao không có chứng thực, thì phải xuất trình kèm bản chính để đối chiếu.\nSau khi nhận Tờ khai đăng ký kết hôn, Ủy ban nhân dân cấp xã kiểm tra, nếu các bên đã có đủ điều kiện hết hôn theo quy định tại Nghị định này, thì thực hiện ngay việc đăng ký kết hôn trong ngày làm việc đó, nếu nhận hồ sơ sau 15 giờ thì việc đăng ký được thực hiện trong ngày làm việc tiếp theo; trong trường hợp cần xác minh, thời hạn được kéo dài không quá 05 ngày làm việc.\nSau khi hai bên nam, nữ ký tên vào Giấy chứng nhận kết hôn và Sổ đăng ký kết hôn, Chủ tịch Ủy ban nhân dân cấp xã ký Giấy chứng nhận kết hôn. Bản chính Giấy chứng nhận kết hôn được trao cho vợ, chồng mỗi người một bản tại trụ sở Ủy ban nhân dân cấp xã hoặc tại nơi cư trú."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ],
+  "editorial_notes": {
+    "case_006:1": [
+      {
+        "offset": 23,
+        "marker": "2"
+      }
+    ]
+  }
+}

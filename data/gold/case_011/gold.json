@@ -1,0 +1,565 @@
+{
+  "case_id": "case_011",
+  "revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+  "sources": {
+    "v1": {
+      "id": "68080",
+      "number": "07/2015/TT-NHNN"
+    },
+    "s": {
+      "id": "125137",
+      "number": "13/2017/TT-NHNN"
+    },
+    "vbhn": {
+      "id": "127034",
+      "number": "09/VBHN-NHNN"
+    }
+  },
+  "scope_note": "Bảo lãnh ngân hàng. Điều 1 và 2 của S.",
+  "directives": [
+    {
+      "amendment_id": "case_011:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:17",
+          "block:18",
+          "block:19"
+        ],
+        "quote": "1. Điều 2 được sửa đổi, bổ sung như sau:\na) Sửa đổi, bổ sung khoản 3 như sau:\n\"3. Cá nhân và tổ chức có liên quan đến nghiệp vụ bảo lãnh bao gồm cá nhân và pháp nhân là người cư trú, người không cư trú\";"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 2 / khoản 3",
+      "target_unit_ids": [
+        "v1:n6"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "3. Các tổ chức (bao gồm cả tổ chức tín dụng ở nước ngoài trong trường hợp các tổ chức này tham gia đồng bảo lãnh, bảo lãnh đối ứng và xác nhận bảo lãnh), cá nhân có liên quan đến nghiệp vụ bảo lãnh.",
+      "after_text": "3. Cá nhân và tổ chức có liên quan đến nghiệp vụ bảo lãnh bao gồm cá nhân và pháp nhân là người cư trú, người không cư trú.2",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:17",
+            "block:18",
+            "block:19"
+          ],
+          "quote": "1. Điều 2 được sửa đổi, bổ sung như sau:\na) Sửa đổi, bổ sung khoản 3 như sau:\n\"3. Cá nhân và tổ chức có liên quan đến nghiệp vụ bảo lãnh bao gồm cá nhân và pháp nhân là người cư trú, người không cư trú\";"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:19"
+          ],
+          "quote": "3. Các tổ chức (bao gồm cả tổ chức tín dụng ở nước ngoài trong trường hợp các tổ chức này tham gia đồng bảo lãnh, bảo lãnh đối ứng và xác nhận bảo lãnh), cá nhân có liên quan đến nghiệp vụ bảo lãnh."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:24"
+          ],
+          "quote": "3. Cá nhân và tổ chức có liên quan đến nghiệp vụ bảo lãnh bao gồm cá nhân và pháp nhân là người cư trú, người không cư trú.2"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_011:2",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:17",
+          "block:20",
+          "block:21"
+        ],
+        "quote": "1. Điều 2 được sửa đổi, bổ sung như sau:\nb) Bổ sung khoản 4 như sau:\n\"4. Các tổ chức không có tư cách pháp nhân khi tham gia quan hệ bảo lãnh thì chủ thể tham gia xác lập, thực hiện các giao dịch bảo lãnh thực hiện theo quy định tại Điều 101 Bộ Luật dân sự\"."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 2 / khoản 4",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "4. Các tổ chức không có tư cách pháp nhân khi tham gia quan hệ bảo lãnh thì chủ thể tham gia xác lập, thực hiện các giao dịch bảo lãnh thực hiện theo quy định tại Điều 101 Bộ Luật dân sự.3",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:17",
+            "block:20",
+            "block:21"
+          ],
+          "quote": "1. Điều 2 được sửa đổi, bổ sung như sau:\nb) Bổ sung khoản 4 như sau:\n\"4. Các tổ chức không có tư cách pháp nhân khi tham gia quan hệ bảo lãnh thì chủ thể tham gia xác lập, thực hiện các giao dịch bảo lãnh thực hiện theo quy định tại Điều 101 Bộ Luật dân sự\"."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:16",
+            "block:17",
+            "block:18",
+            "block:19"
+          ],
+          "quote": "Điều 2. Đối tượng áp dụng\n1. Tổ chức tín dụng bao gồm: ngân hàng thương mại, ngân hàng hợp tác xã và công ty tài chính (trừ công ty tài chính chuyên ngành).\n2. Chi nhánh ngân hàng nước ngoài.\n3. Các tổ chức (bao gồm cả tổ chức tín dụng ở nước ngoài trong trường hợp các tổ chức này tham gia đồng bảo lãnh, bảo lãnh đối ứng và xác nhận bảo lãnh), cá nhân có liên quan đến nghiệp vụ bảo lãnh."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:25"
+          ],
+          "quote": "4. Các tổ chức không có tư cách pháp nhân khi tham gia quan hệ bảo lãnh thì chủ thể tham gia xác lập, thực hiện các giao dịch bảo lãnh thực hiện theo quy định tại Điều 101 Bộ Luật dân sự.3"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [
+          {
+            "document_id": "v1",
+            "source_refs": [
+              "block:16",
+              "block:17",
+              "block:18",
+              "block:19"
+            ],
+            "quote": "Điều 2. Đối tượng áp dụng\n1. Tổ chức tín dụng bao gồm: ngân hàng thương mại, ngân hàng hợp tác xã và công ty tài chính (trừ công ty tài chính chuyên ngành).\n2. Chi nhánh ngân hàng nước ngoài.\n3. Các tổ chức (bao gồm cả tổ chức tín dụng ở nước ngoài trong trường hợp các tổ chức này tham gia đồng bảo lãnh, bảo lãnh đối ứng và xác nhận bảo lãnh), cá nhân có liên quan đến nghiệp vụ bảo lãnh."
+          },
+          {
+            "document_id": "vbhn",
+            "source_refs": [
+              "block:21",
+              "block:22",
+              "block:23",
+              "block:24",
+              "block:25"
+            ],
+            "quote": "Điều 2. Đối tượng áp dụng\n1. Tổ chức tín dụng bao gồm: ngân hàng thương mại, ngân hàng hợp tác xã và công ty tài chính (trừ công ty tài chính chuyên ngành).\n2. Chi nhánh ngân hàng nước ngoài.\n3. Cá nhân và tổ chức có liên quan đến nghiệp vụ bảo lãnh bao gồm cá nhân và pháp nhân là người cư trú, người không cư trú.2\n4. Các tổ chức không có tư cách pháp nhân khi tham gia quan hệ bảo lãnh thì chủ thể tham gia xác lập, thực hiện các giao dịch bảo lãnh thực hiện theo quy định tại Điều 101 Bộ Luật dân sự.3"
+          }
+        ],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_011:3",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:22",
+          "block:23"
+        ],
+        "quote": "2. Khoản 2 Điều 10 được sửa đổi, bổ sung như sau:\n\"2. Nghĩa vụ được bảo lãnh là nghĩa vụ tài chính hợp pháp, trừ nghĩa vụ bảo lãnh thanh toán trái phiếu đối với các doanh nghiệp phát hành với mục đích cơ cấu lại nợ và trái phiếu phát hành bởi công ty con, công ty liên kết của tổ chức tín dụng khác\"."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 10 / khoản 2",
+      "target_unit_ids": [
+        "v1:n37"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "2. Nghĩa vụ được bảo lãnh là nghĩa vụ tài chính hợp pháp.",
+      "after_text": "2. Nghĩa vụ được bảo lãnh là nghĩa vụ tài chính hợp pháp, trừ nghĩa vụ bảo lãnh thanh toán trái phiếu đối với các doanh nghiệp phát hành với mục đích cơ cấu lại nợ và trái phiếu phát hành bởi công ty con, công ty liên kết của tổ chức tín dụng khác.4",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:22",
+            "block:23"
+          ],
+          "quote": "2. Khoản 2 Điều 10 được sửa đổi, bổ sung như sau:\n\"2. Nghĩa vụ được bảo lãnh là nghĩa vụ tài chính hợp pháp, trừ nghĩa vụ bảo lãnh thanh toán trái phiếu đối với các doanh nghiệp phát hành với mục đích cơ cấu lại nợ và trái phiếu phát hành bởi công ty con, công ty liên kết của tổ chức tín dụng khác\"."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:60"
+          ],
+          "quote": "2. Nghĩa vụ được bảo lãnh là nghĩa vụ tài chính hợp pháp."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:73"
+          ],
+          "quote": "2. Nghĩa vụ được bảo lãnh là nghĩa vụ tài chính hợp pháp, trừ nghĩa vụ bảo lãnh thanh toán trái phiếu đối với các doanh nghiệp phát hành với mục đích cơ cấu lại nợ và trái phiếu phát hành bởi công ty con, công ty liên kết của tổ chức tín dụng khác.4"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_011:4",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:24",
+          "block:25",
+          "block:26",
+          "block:27",
+          "block:28",
+          "block:29",
+          "block:30",
+          "block:31",
+          "block:32",
+          "block:33",
+          "block:34",
+          "block:35",
+          "block:36",
+          "block:37",
+          "block:38",
+          "block:39",
+          "block:40",
+          "block:41",
+          "block:42",
+          "block:43",
+          "block:44",
+          "block:45",
+          "block:46",
+          "block:47",
+          "block:48",
+          "block:49"
+        ],
+        "quote": "3. Điều 12 được sửa đổi, bổ sung như sau:\n\"Điều 12. Quy định về bảo lãnh trong bán, cho thuê mua nhà ở hình thành trong tương lai\n1. Bảo lãnh trong bán, cho thuê mua nhà ở hình thành trong tương lai (sau đây gọi là bảo lãnh nhà ở hình thành trong tương lai) là bảo lãnh ngân hàng, theo đó ngân hàng thương mại cam kết với bên mua, bên thuê mua (sau đây gọi là bên mua) về việc sẽ thực hiện nghĩa vụ tài chính thay cho chủ đầu tư khi đến thời hạn giao, nhận nhà ở đã cam kết nhưng chủ đầu tư không bàn giao nhà ở cho bên mua mà không hoàn lại hoặc hoàn lại không đầy đủ số tiền đã nhận ứng trước và các khoản tiền khác theo hợp đồng mua, thuê mua nhà ở đã ký kết cho bên mua; chủ đầu tư phải nhận nợ và hoàn trả cho ngân hàng thương mại.\n2. Công bố danh sách ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai:\na) Ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai là ngân hàng thương mại\n(i) Trong Giấy phép thành lập và hoạt động hoặc tại văn bản sửa đổi, bổ sung Giấy phép thành lập và hoạt động của ngân hàng thương mại có quy định nội dung hoạt động bảo lãnh ngân hàng;\n(ii) Không bị cấm thực hiện bảo lãnh nhà ở hình thành trong tương lai trong giai đoạn bị kiểm soát đặc biệt.\nb) Ngân hàng Nhà nước công bố công khai danh sách ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai trong từng thời kỳ trên trang thông tin điện tử của Ngân hàng Nhà nước. Ngân hàng thương mại không còn đáp ứng quy định tại điểm a khoản 2 Điều này bị loại khỏi danh sách vẫn phải tiếp tục thực hiện các thỏa thuận, cam kết đã ký về bảo lãnh nhà ở hình thành trong tương lai cho đến khi nghĩa vụ bảo lãnh chấm dứt.\n3. Ngân hàng thương mại xem xét, quyết định cấp bảo lãnh cho chủ đầu tư khi:\na) Chủ đầu tư có đủ các điều kiện quy định tại Điều 10 Thông tư này (trừ trường hợp ngân hàng thương mại bảo lãnh cho chủ đầu tư trên cơ sở bảo lãnh đối ứng);\nb) Dự án của chủ đầu tư đáp ứng đủ các điều kiện của bất động sản hình thành trong tương lai được đưa vào kinh doanh theo quy định tại Điều 55 Luật kinh doanh bất động sản.\n4. Trình tự thực hiện bảo lãnh nhà ở hình thành trong tương lai:\na) Căn cứ đề nghị của chủ đầu tư hoặc bên bảo lãnh đối ứng, ngân hàng thương mại xem xét, thẩm định và quyết định cấp bảo lãnh cho chủ đầu tư;\nb) Ngân hàng thương mại và chủ đầu tư ký hợp đồng bảo lãnh nhà ở hình thành trong tương lai theo quy định tại Điều 56 Luật kinh doanh bất động sản:\n(i) Hợp đồng bảo lãnh nhà ở hình thành trong tương lai được lập dưới hình thức thỏa thuận cấp bảo lãnh quy định tại khoản 11 Điều 3, Điều 14 Thông tư này và nội dung phù hợp với quy định tại Điều 56 Luật kinh doanh bất động sản;\n(ii) Số tiền bảo lãnh cho một dự án nhà ở hình thành trong tương lai tối đa bằng tổng số tiền chủ đầu tư được phép nhận ứng trước của bên mua theo quy định tại Điều 57 Luật kinh doanh bất động sản và các khoản tiền khác chủ đầu tư có nghĩa vụ phải hoàn lại cho bên mua theo hợp đồng mua, thuê mua nhà ở đã ký kết khi đến thời hạn giao, nhận nhà đã cam kết nhưng chủ đầu tư không bàn giao nhà ở cho bên mua;\n(iii) Thỏa thuận cấp bảo lãnh có hiệu lực kể từ ngày ký cho đến khi toàn bộ các cam kết bảo lãnh cho bên mua hết hiệu lực theo quy định tại Điều 23 Thông tư này.\nc) Ngân hàng thương mại phát hành cam kết bảo lãnh cho từng bên mua:\n(i) Trong vòng 10 ngày làm việc kể từ ngày ký hợp đồng mua, thuê mua nhà ở, trong đó có quy định nghĩa vụ của chủ đầu tư trong việc hoàn lại số tiền ứng trước và các khoản tiền khác cho bên mua khi đến thời hạn giao, nhận nhà đã cam kết nhưng chủ đầu tư không bàn giao nhà ở cho bên mua, chủ đầu tư phải gửi cho ngân hàng thương mại hợp đồng mua, thuê mua nhà ở;\n(ii) Trong thời hạn 5 ngày làm việc kể từ ngày nhận được hợp đồng mua, thuê mua nhà ở, ngân hàng thương mại căn cứ hợp đồng mua, thuê mua nhà ở và thỏa thuận cấp bảo lãnh để phát hành cam kết bảo lãnh cho bên mua và gửi đến địa chỉ của bên mua;\n(iii) Cam kết bảo lãnh được phát hành dưới hình thức thư bảo lãnh theo quy định tại điểm a khoản 12 Điều 3 và Điều 15 Thông tư này cho từng bên mua;\n(iv) Thời hạn hiệu lực của cam kết bảo lãnh được xác định kể từ ngày phát hành cho đến thời điểm ít nhất sau 30 ngày kể từ thời hạn giao, nhận nhà đã cam kết quy định tại hợp đồng mua, thuê mua nhà ở.\n5. Xác định số dư bảo lãnh:\na) Số dư bảo lãnh đối với chủ đầu tư là tổng số tiền chủ đầu tư đã nhận ứng trước của các bên mua theo tiến độ đã thỏa thuận trước khi nhà ở được bàn giao và giảm dần khi nghĩa vụ bảo lãnh đối với bên mua chấm dứt theo quy định tại Điều 23 Thông tư này. Thời điểm ghi nhận số dư bảo lãnh đối với chủ đầu tư là thời điểm chủ đầu tư thông báo với ngân hàng thương mại số tiền đã nhận ứng trước của các bên mua quy định tại điểm b khoản này;\nb) Ngân hàng thương mại và chủ đầu tư thỏa thuận về thời gian thông báo số tiền đã nhận ứng trước của các bên mua nhưng tối thiểu phải thông báo một lần vào ngày cuối cùng hàng tháng để làm cơ sở xác định số dư bảo lãnh. Chủ đầu tư tự chịu trách nhiệm trước pháp luật về việc thông báo chính xác số tiền đã nhận ứng trước của các bên mua theo đúng thời gian thỏa thuận cho ngân hàng thương mại.\n6. Ngoài các quy định tại Điều này, các nội dung khác về việc bảo lãnh nhà ở hình thành trong tương lai thực hiện theo quy định tương ứng tại Thông tư này\"."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 12",
+      "target_unit_ids": [
+        "v1:n54"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 12. Bảo lãnh trong bán, cho thuê mua nhà ở hình thành trong tương lai\n1. Khi thực hiện bảo lãnh cho chủ đầu tư dự án bất động sản để bán, cho thuê mua nhà ở hình thành trong tương lai theo quy định tại Điều 56 Luật kinh doanh bất động sản, ngân hàng thương mại phải tuân thủ các quy định sau đây:\na) Nhà ở hình thành trong tương lai có đủ điều kiện được bán, cho thuê mua theo quy định tại Điều 55 Luật kinh doanh bất động sản;\nb) Trong hợp đồng mua bán, thuê mua nhà ở ký kết giữa chủ đầu tư và bên mua, bên thuê mua có quy định nghĩa vụ của chủ đầu tư phải hoàn lại tiền cho bên mua, bên thuê mua khi chủ đầu tư vi phạm nghĩa vụ bàn giao nhà ở theo tiến độ đã cam kết với bên mua, bên thuê mua;\nc) Ngân hàng thương mại đánh giá chủ đầu tư có khả năng thực hiện đúng tiến độ dự án và sử dụng số tiền ứng trước, các khoản tiền khác của bên mua, bên thuê mua đã trả cho chủ đầu tư đúng mục đích;\nd) Ngân hàng thương mại được Ngân hàng Nhà nước cho phép thực hiện hoạt động bảo lãnh ngân hàng tại Giấy phép thành lập và hoạt động hoặc tại văn bản sửa đổi, bổ sung Giấy phép thành lập và hoạt động;\nđ) Thỏa thuận cấp bảo lãnh với chủ đầu tư, cam kết bảo lãnh phải phù hợp với quy định tại khoản 2, 3 Điều 56 Luật kinh doanh bất động sản 2014;\ne) Cam kết bảo lãnh trong bán, cho thuê mua nhà ở hình thành trong tương lai phải có hiệu lực đến thời điểm ít nhất sau 30 ngày kể từ ngày bàn giao nhà cho bên mua, bên thuê mua nhà ở theo thỏa thuận của chủ đầu tư với bên mua, bên thuê mua nhà ở.\n2. Hợp đồng bảo lãnh theo quy định tại Điều 56 Luật kinh doanh bất động sản được lập dưới một trong các hình thức cam kết bảo lãnh quy định tại khoản 12 Điều 3 và Điều 15 Thông tư này.\n3. Ngoài các quy định tại khoản 1, 2 Điều này, các nội dung khác về việc bảo lãnh trong bán, cho thuê mua nhà ở hình thành trong tương lai phải thực hiện theo quy định tại Thông tư này.",
+      "after_text": "Điều 12. Quy định về bảo lãnh trong bán, cho thuê mua nhà ở hình thành trong tương lai5\n1. Bảo lãnh trong bán, cho thuê mua nhà ở hình thành trong tương lai (sau đây gọi là bảo lãnh nhà ở hình thành trong tương lai) là bảo lãnh ngân hàng, theo đó ngân hàng thương mại cam kết với bên mua, bên thuê mua (sau đây gọi là bên mua) về việc sẽ thực hiện nghĩa vụ tài chính thay cho chủ đầu tư khi đến thời hạn giao, nhận nhà ở đã cam kết nhưng chủ đầu tư không bàn giao nhà ở cho bên mua mà không hoàn lại hoặc hoàn lại không đầy đủ số tiền đã nhận ứng trước và các khoản tiền khác theo hợp đồng mua, thuê mua nhà ở đã ký kết cho bên mua; chủ đầu tư phải nhận nợ và hoàn trả cho ngân hàng thương mại.\n2. Công bố danh sách ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai:\na) Ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai là ngân hàng thương mại:\n(i) Trong Giấy phép thành lập và hoạt động hoặc tại văn bản sửa đổi, bổ sung Giấy phép thành lập và hoạt động của ngân hàng thương mại có quy định nội dung hoạt động bảo lãnh ngân hàng;\n(ii) Không bị cấm thực hiện bảo lãnh nhà ở hình thành trong tương lai trong giai đoạn bị kiểm soát đặc biệt.\nb) Ngân hàng Nhà nước công bố công khai danh sách ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai trong từng thời kỳ trên trang thông tin điện tử của Ngân hàng Nhà nước. Ngân hàng thương mại không còn đáp ứng quy định tại điểm a khoản 2 Điều này bị loại khỏi danh sách vẫn phải tiếp tục thực hiện các thỏa thuận, cam kết đã ký về bảo lãnh nhà ở hình thành trong tương lai cho đến khi nghĩa vụ bảo lãnh chấm dứt.\n3. Ngân hàng thương mại xem xét, quyết định cấp bảo lãnh cho chủ đầu tư khi:\na) Chủ đầu tư có đủ các điều kiện quy định tại Điều 10 Thông tư này (trừ trường hợp ngân hàng thương mại bảo lãnh cho chủ đầu tư trên cơ sở bảo lãnh đối ứng);\nb) Dự án của chủ đầu tư đáp ứng đủ các điều kiện của bất động sản hình thành trong tương lai được đưa vào kinh doanh theo quy định tại Điều 55 Luật kinh doanh bất động sản.\n4. Trình tự thực hiện bảo lãnh nhà ở hình thành trong tương lai:\na) Căn cứ đề nghị của chủ đầu tư hoặc bên bảo lãnh đối ứng, ngân hàng thương mại xem xét, thẩm định và quyết định cấp bảo lãnh cho chủ đầu tư;\nb) Ngân hàng thương mại và chủ đầu tư ký hợp đồng bảo lãnh nhà ở hình thành trong tương lai theo quy định tại Điều 56 Luật kinh doanh bất động sản:\n(i) Hợp đồng bảo lãnh nhà ở hình thành trong tương lai được lập dưới hình thức thỏa thuận cấp bảo lãnh quy định tại khoản 11 Điều 3, Điều 14 Thông tư này và nội dung phù hợp với quy định tại Điều 56 Luật kinh doanh bất động sản;\n(ii) Số tiền bảo lãnh cho một dự án nhà ở hình thành trong tương lai tối đa bằng tổng số tiền chủ đầu tư được phép nhận ứng trước của bên mua theo quy định tại Điều 57 Luật kinh doanh bất động sản và các khoản tiền khác chủ đầu tư có nghĩa vụ phải hoàn lại cho bên mua theo hợp đồng mua, thuê mua nhà ở đã ký kết\nkhi đến thời hạn giao, nhận nhà đã cam kết nhưng chủ đầu tư không bàn giao nhà ở cho bên mua;\n(iii) Thỏa thuận cấp bảo lãnh có hiệu lực kể từ ngày ký cho đến khi toàn bộ các cam kết bảo lãnh cho bên mua hết hiệu lực theo quy định tại Điều 23 Thông tư này.\nc) Ngân hàng thương mại phát hành cam kết bảo lãnh cho từng bên mua:\n(i) Trong vòng 10 ngày làm việc kể từ ngày ký hợp đồng mua, thuê mua nhà ở, trong đó có quy định nghĩa vụ của chủ đầu tư trong việc hoàn lại số tiền ứng trước và các khoản tiền khác cho bên mua khi đến thời hạn giao, nhận nhà đã cam kết nhưng chủ đầu tư không bàn giao nhà ở cho bên mua, chủ đầu tư phải gửi cho ngân hàng thương mại hợp đồng mua, thuê mua nhà ở;\n(ii) Trong thời hạn 5 ngày làm việc kể từ ngày nhận được hợp đồng mua, thuê mua nhà ở, ngân hàng thương mại căn cứ hợp đồng mua, thuê mua nhà ở và thỏa thuận cấp bảo lãnh để phát hành cam kết bảo lãnh cho bên mua và gửi đến địa chỉ của bên mua;\n(iii) Cam kết bảo lãnh được phát hành dưới hình thức thư bảo lãnh theo quy định tại điểm a khoản 12 Điều 3 và Điều 15 Thông tư này cho từng bên mua;\n(iv) Thời hạn hiệu lực của cam kết bảo lãnh được xác định kể từ ngày phát hành cho đến thời điểm ít nhất sau 30 ngày kể từ thời hạn giao, nhận nhà đã cam kết quy định tại hợp đồng mua, thuê mua nhà ở.\n5. Xác định số dư bảo lãnh:\na) Số dư bảo lãnh đối với chủ đầu tư là tổng số tiền chủ đầu tư đã nhận ứng trước của các bên mua theo tiến độ đã thỏa thuận trước khi nhà ở được bàn giao và giảm dần khi nghĩa vụ bảo lãnh đối với bên mua chấm dứt theo quy định tại Điều 23 Thông tư này. Thời điểm ghi nhận số dư bảo lãnh đối với chủ đầu tư là thời điểm chủ đầu tư thông báo với ngân hàng thương mại số tiền đã nhận ứng trước của các bên mua quy định tại điểm b khoản này;\nb) Ngân hàng thương mại và chủ đầu tư thỏa thuận về thời gian thông báo số tiền đã nhận ứng trước của các bên mua nhưng tối thiểu phải thông báo một lần vào ngày cuối cùng hàng tháng để làm cơ sở xác định số dư bảo lãnh. Chủ đầu tư tự chịu trách nhiệm trước pháp luật về việc thông báo chính xác số tiền đã nhận ứng trước của các bên mua theo đúng thời gian thỏa thuận cho ngân hàng thương mại.\n6. Ngoài các quy định tại Điều này, các nội dung khác về việc bảo lãnh nhà ở hình thành trong tương lai thực hiện theo quy định tương ứng tại Thông tư này.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:24",
+            "block:25",
+            "block:26",
+            "block:27",
+            "block:28",
+            "block:29",
+            "block:30",
+            "block:31",
+            "block:32",
+            "block:33",
+            "block:34",
+            "block:35",
+            "block:36",
+            "block:37",
+            "block:38",
+            "block:39",
+            "block:40",
+            "block:41",
+            "block:42",
+            "block:43",
+            "block:44",
+            "block:45",
+            "block:46",
+            "block:47",
+            "block:48",
+            "block:49"
+          ],
+          "quote": "3. Điều 12 được sửa đổi, bổ sung như sau:\n\"Điều 12. Quy định về bảo lãnh trong bán, cho thuê mua nhà ở hình thành trong tương lai\n1. Bảo lãnh trong bán, cho thuê mua nhà ở hình thành trong tương lai (sau đây gọi là bảo lãnh nhà ở hình thành trong tương lai) là bảo lãnh ngân hàng, theo đó ngân hàng thương mại cam kết với bên mua, bên thuê mua (sau đây gọi là bên mua) về việc sẽ thực hiện nghĩa vụ tài chính thay cho chủ đầu tư khi đến thời hạn giao, nhận nhà ở đã cam kết nhưng chủ đầu tư không bàn giao nhà ở cho bên mua mà không hoàn lại hoặc hoàn lại không đầy đủ số tiền đã nhận ứng trước và các khoản tiền khác theo hợp đồng mua, thuê mua nhà ở đã ký kết cho bên mua; chủ đầu tư phải nhận nợ và hoàn trả cho ngân hàng thương mại.\n2. Công bố danh sách ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai:\na) Ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai là ngân hàng thương mại\n(i) Trong Giấy phép thành lập và hoạt động hoặc tại văn bản sửa đổi, bổ sung Giấy phép thành lập và hoạt động của ngân hàng thương mại có quy định nội dung hoạt động bảo lãnh ngân hàng;\n(ii) Không bị cấm thực hiện bảo lãnh nhà ở hình thành trong tương lai trong giai đoạn bị kiểm soát đặc biệt.\nb) Ngân hàng Nhà nước công bố công khai danh sách ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai trong từng thời kỳ trên trang thông tin điện tử của Ngân hàng Nhà nước. Ngân hàng thương mại không còn đáp ứng quy định tại điểm a khoản 2 Điều này bị loại khỏi danh sách vẫn phải tiếp tục thực hiện các thỏa thuận, cam kết đã ký về bảo lãnh nhà ở hình thành trong tương lai cho đến khi nghĩa vụ bảo lãnh chấm dứt.\n3. Ngân hàng thương mại xem xét, quyết định cấp bảo lãnh cho chủ đầu tư khi:\na) Chủ đầu tư có đủ các điều kiện quy định tại Điều 10 Thông tư này (trừ trường hợp ngân hàng thương mại bảo lãnh cho chủ đầu tư trên cơ sở bảo lãnh đối ứng);\nb) Dự án của chủ đầu tư đáp ứng đủ các điều kiện của bất động sản hình thành trong tương lai được đưa vào kinh doanh theo quy định tại Điều 55 Luật kinh doanh bất động sản.\n4. Trình tự thực hiện bảo lãnh nhà ở hình thành trong tương lai:\na) Căn cứ đề nghị của chủ đầu tư hoặc bên bảo lãnh đối ứng, ngân hàng thương mại xem xét, thẩm định và quyết định cấp bảo lãnh cho chủ đầu tư;\nb) Ngân hàng thương mại và chủ đầu tư ký hợp đồng bảo lãnh nhà ở hình thành trong tương lai theo quy định tại Điều 56 Luật kinh doanh bất động sản:\n(i) Hợp đồng bảo lãnh nhà ở hình thành trong tương lai được lập dưới hình thức thỏa thuận cấp bảo lãnh quy định tại khoản 11 Điều 3, Điều 14 Thông tư này và nội dung phù hợp với quy định tại Điều 56 Luật kinh doanh bất động sản;\n(ii) Số tiền bảo lãnh cho một dự án nhà ở hình thành trong tương lai tối đa bằng tổng số tiền chủ đầu tư được phép nhận ứng trước của bên mua theo quy định tại Điều 57 Luật kinh doanh bất động sản và các khoản tiền khác chủ đầu tư có nghĩa vụ phải hoàn lại cho bên mua theo hợp đồng mua, thuê mua nhà ở đã ký kết khi đến thời hạn giao, nhận nhà đã cam kết nhưng chủ đầu tư không bàn giao nhà ở cho bên mua;\n(iii) Thỏa thuận cấp bảo lãnh có hiệu lực kể từ ngày ký cho đến khi toàn bộ các cam kết bảo lãnh cho bên mua hết hiệu lực theo quy định tại Điều 23 Thông tư này.\nc) Ngân hàng thương mại phát hành cam kết bảo lãnh cho từng bên mua:\n(i) Trong vòng 10 ngày làm việc kể từ ngày ký hợp đồng mua, thuê mua nhà ở, trong đó có quy định nghĩa vụ của chủ đầu tư trong việc hoàn lại số tiền ứng trước và các khoản tiền khác cho bên mua khi đến thời hạn giao, nhận nhà đã cam kết nhưng chủ đầu tư không bàn giao nhà ở cho bên mua, chủ đầu tư phải gửi cho ngân hàng thương mại hợp đồng mua, thuê mua nhà ở;\n(ii) Trong thời hạn 5 ngày làm việc kể từ ngày nhận được hợp đồng mua, thuê mua nhà ở, ngân hàng thương mại căn cứ hợp đồng mua, thuê mua nhà ở và thỏa thuận cấp bảo lãnh để phát hành cam kết bảo lãnh cho bên mua và gửi đến địa chỉ của bên mua;\n(iii) Cam kết bảo lãnh được phát hành dưới hình thức thư bảo lãnh theo quy định tại điểm a khoản 12 Điều 3 và Điều 15 Thông tư này cho từng bên mua;\n(iv) Thời hạn hiệu lực của cam kết bảo lãnh được xác định kể từ ngày phát hành cho đến thời điểm ít nhất sau 30 ngày kể từ thời hạn giao, nhận nhà đã cam kết quy định tại hợp đồng mua, thuê mua nhà ở.\n5. Xác định số dư bảo lãnh:\na) Số dư bảo lãnh đối với chủ đầu tư là tổng số tiền chủ đầu tư đã nhận ứng trước của các bên mua theo tiến độ đã thỏa thuận trước khi nhà ở được bàn giao và giảm dần khi nghĩa vụ bảo lãnh đối với bên mua chấm dứt theo quy định tại Điều 23 Thông tư này. Thời điểm ghi nhận số dư bảo lãnh đối với chủ đầu tư là thời điểm chủ đầu tư thông báo với ngân hàng thương mại số tiền đã nhận ứng trước của các bên mua quy định tại điểm b khoản này;\nb) Ngân hàng thương mại và chủ đầu tư thỏa thuận về thời gian thông báo số tiền đã nhận ứng trước của các bên mua nhưng tối thiểu phải thông báo một lần vào ngày cuối cùng hàng tháng để làm cơ sở xác định số dư bảo lãnh. Chủ đầu tư tự chịu trách nhiệm trước pháp luật về việc thông báo chính xác số tiền đã nhận ứng trước của các bên mua theo đúng thời gian thỏa thuận cho ngân hàng thương mại.\n6. Ngoài các quy định tại Điều này, các nội dung khác về việc bảo lãnh nhà ở hình thành trong tương lai thực hiện theo quy định tương ứng tại Thông tư này\"."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:77",
+            "block:78",
+            "block:79",
+            "block:80",
+            "block:81",
+            "block:82",
+            "block:83",
+            "block:84",
+            "block:85",
+            "block:86"
+          ],
+          "quote": "Điều 12. Bảo lãnh trong bán, cho thuê mua nhà ở hình thành trong tương lai\n1. Khi thực hiện bảo lãnh cho chủ đầu tư dự án bất động sản để bán, cho thuê mua nhà ở hình thành trong tương lai theo quy định tại Điều 56 Luật kinh doanh bất động sản, ngân hàng thương mại phải tuân thủ các quy định sau đây:\na) Nhà ở hình thành trong tương lai có đủ điều kiện được bán, cho thuê mua theo quy định tại Điều 55 Luật kinh doanh bất động sản;\nb) Trong hợp đồng mua bán, thuê mua nhà ở ký kết giữa chủ đầu tư và bên mua, bên thuê mua có quy định nghĩa vụ của chủ đầu tư phải hoàn lại tiền cho bên mua, bên thuê mua khi chủ đầu tư vi phạm nghĩa vụ bàn giao nhà ở theo tiến độ đã cam kết với bên mua, bên thuê mua;\nc) Ngân hàng thương mại đánh giá chủ đầu tư có khả năng thực hiện đúng tiến độ dự án và sử dụng số tiền ứng trước, các khoản tiền khác của bên mua, bên thuê mua đã trả cho chủ đầu tư đúng mục đích;\nd) Ngân hàng thương mại được Ngân hàng Nhà nước cho phép thực hiện hoạt động bảo lãnh ngân hàng tại Giấy phép thành lập và hoạt động hoặc tại văn bản sửa đổi, bổ sung Giấy phép thành lập và hoạt động;\nđ) Thỏa thuận cấp bảo lãnh với chủ đầu tư, cam kết bảo lãnh phải phù hợp với quy định tại khoản 2, 3 Điều 56 Luật kinh doanh bất động sản 2014;\ne) Cam kết bảo lãnh trong bán, cho thuê mua nhà ở hình thành trong tương lai phải có hiệu lực đến thời điểm ít nhất sau 30 ngày kể từ ngày bàn giao nhà cho bên mua, bên thuê mua nhà ở theo thỏa thuận của chủ đầu tư với bên mua, bên thuê mua nhà ở.\n2. Hợp đồng bảo lãnh theo quy định tại Điều 56 Luật kinh doanh bất động sản được lập dưới một trong các hình thức cam kết bảo lãnh quy định tại khoản 12 Điều 3 và Điều 15 Thông tư này.\n3. Ngoài các quy định tại khoản 1, 2 Điều này, các nội dung khác về việc bảo lãnh trong bán, cho thuê mua nhà ở hình thành trong tương lai phải thực hiện theo quy định tại Thông tư này."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:93",
+            "block:94",
+            "block:95",
+            "block:98",
+            "block:99",
+            "block:100",
+            "block:101",
+            "block:102",
+            "block:103",
+            "block:104",
+            "block:105",
+            "block:106",
+            "block:107",
+            "block:108",
+            "block:109",
+            "block:111",
+            "block:112",
+            "block:113",
+            "block:114",
+            "block:115",
+            "block:116",
+            "block:117",
+            "block:118",
+            "block:119",
+            "block:120",
+            "block:122"
+          ],
+          "quote": "Điều 12. Quy định về bảo lãnh trong bán, cho thuê mua nhà ở hình thành trong tương lai5\n1. Bảo lãnh trong bán, cho thuê mua nhà ở hình thành trong tương lai (sau đây gọi là bảo lãnh nhà ở hình thành trong tương lai) là bảo lãnh ngân hàng, theo đó ngân hàng thương mại cam kết với bên mua, bên thuê mua (sau đây gọi là bên mua) về việc sẽ thực hiện nghĩa vụ tài chính thay cho chủ đầu tư khi đến thời hạn giao, nhận nhà ở đã cam kết nhưng chủ đầu tư không bàn giao nhà ở cho bên mua mà không hoàn lại hoặc hoàn lại không đầy đủ số tiền đã nhận ứng trước và các khoản tiền khác theo hợp đồng mua, thuê mua nhà ở đã ký kết cho bên mua; chủ đầu tư phải nhận nợ và hoàn trả cho ngân hàng thương mại.\n2. Công bố danh sách ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai:\na) Ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai là ngân hàng thương mại:\n(i) Trong Giấy phép thành lập và hoạt động hoặc tại văn bản sửa đổi, bổ sung Giấy phép thành lập và hoạt động của ngân hàng thương mại có quy định nội dung hoạt động bảo lãnh ngân hàng;\n(ii) Không bị cấm thực hiện bảo lãnh nhà ở hình thành trong tương lai trong giai đoạn bị kiểm soát đặc biệt.\nb) Ngân hàng Nhà nước công bố công khai danh sách ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai trong từng thời kỳ trên trang thông tin điện tử của Ngân hàng Nhà nước. Ngân hàng thương mại không còn đáp ứng quy định tại điểm a khoản 2 Điều này bị loại khỏi danh sách vẫn phải tiếp tục thực hiện các thỏa thuận, cam kết đã ký về bảo lãnh nhà ở hình thành trong tương lai cho đến khi nghĩa vụ bảo lãnh chấm dứt.\n3. Ngân hàng thương mại xem xét, quyết định cấp bảo lãnh cho chủ đầu tư khi:\na) Chủ đầu tư có đủ các điều kiện quy định tại Điều 10 Thông tư này (trừ trường hợp ngân hàng thương mại bảo lãnh cho chủ đầu tư trên cơ sở bảo lãnh đối ứng);\nb) Dự án của chủ đầu tư đáp ứng đủ các điều kiện của bất động sản hình thành trong tương lai được đưa vào kinh doanh theo quy định tại Điều 55 Luật kinh doanh bất động sản.\n4. Trình tự thực hiện bảo lãnh nhà ở hình thành trong tương lai:\na) Căn cứ đề nghị của chủ đầu tư hoặc bên bảo lãnh đối ứng, ngân hàng thương mại xem xét, thẩm định và quyết định cấp bảo lãnh cho chủ đầu tư;\nb) Ngân hàng thương mại và chủ đầu tư ký hợp đồng bảo lãnh nhà ở hình thành trong tương lai theo quy định tại Điều 56 Luật kinh doanh bất động sản:\n(i) Hợp đồng bảo lãnh nhà ở hình thành trong tương lai được lập dưới hình thức thỏa thuận cấp bảo lãnh quy định tại khoản 11 Điều 3, Điều 14 Thông tư này và nội dung phù hợp với quy định tại Điều 56 Luật kinh doanh bất động sản;\n(ii) Số tiền bảo lãnh cho một dự án nhà ở hình thành trong tương lai tối đa bằng tổng số tiền chủ đầu tư được phép nhận ứng trước của bên mua theo quy định tại Điều 57 Luật kinh doanh bất động sản và các khoản tiền khác chủ đầu tư có nghĩa vụ phải hoàn lại cho bên mua theo hợp đồng mua, thuê mua nhà ở đã ký kết\nkhi đến thời hạn giao, nhận nhà đã cam kết nhưng chủ đầu tư không bàn giao nhà ở cho bên mua;\n(iii) Thỏa thuận cấp bảo lãnh có hiệu lực kể từ ngày ký cho đến khi toàn bộ các cam kết bảo lãnh cho bên mua hết hiệu lực theo quy định tại Điều 23 Thông tư này.\nc) Ngân hàng thương mại phát hành cam kết bảo lãnh cho từng bên mua:\n(i) Trong vòng 10 ngày làm việc kể từ ngày ký hợp đồng mua, thuê mua nhà ở, trong đó có quy định nghĩa vụ của chủ đầu tư trong việc hoàn lại số tiền ứng trước và các khoản tiền khác cho bên mua khi đến thời hạn giao, nhận nhà đã cam kết nhưng chủ đầu tư không bàn giao nhà ở cho bên mua, chủ đầu tư phải gửi cho ngân hàng thương mại hợp đồng mua, thuê mua nhà ở;\n(ii) Trong thời hạn 5 ngày làm việc kể từ ngày nhận được hợp đồng mua, thuê mua nhà ở, ngân hàng thương mại căn cứ hợp đồng mua, thuê mua nhà ở và thỏa thuận cấp bảo lãnh để phát hành cam kết bảo lãnh cho bên mua và gửi đến địa chỉ của bên mua;\n(iii) Cam kết bảo lãnh được phát hành dưới hình thức thư bảo lãnh theo quy định tại điểm a khoản 12 Điều 3 và Điều 15 Thông tư này cho từng bên mua;\n(iv) Thời hạn hiệu lực của cam kết bảo lãnh được xác định kể từ ngày phát hành cho đến thời điểm ít nhất sau 30 ngày kể từ thời hạn giao, nhận nhà đã cam kết quy định tại hợp đồng mua, thuê mua nhà ở.\n5. Xác định số dư bảo lãnh:\na) Số dư bảo lãnh đối với chủ đầu tư là tổng số tiền chủ đầu tư đã nhận ứng trước của các bên mua theo tiến độ đã thỏa thuận trước khi nhà ở được bàn giao và giảm dần khi nghĩa vụ bảo lãnh đối với bên mua chấm dứt theo quy định tại Điều 23 Thông tư này. Thời điểm ghi nhận số dư bảo lãnh đối với chủ đầu tư là thời điểm chủ đầu tư thông báo với ngân hàng thương mại số tiền đã nhận ứng trước của các bên mua quy định tại điểm b khoản này;\nb) Ngân hàng thương mại và chủ đầu tư thỏa thuận về thời gian thông báo số tiền đã nhận ứng trước của các bên mua nhưng tối thiểu phải thông báo một lần vào ngày cuối cùng hàng tháng để làm cơ sở xác định số dư bảo lãnh. Chủ đầu tư tự chịu trách nhiệm trước pháp luật về việc thông báo chính xác số tiền đã nhận ứng trước của các bên mua theo đúng thời gian thỏa thuận cho ngân hàng thương mại.\n6. Ngoài các quy định tại Điều này, các nội dung khác về việc bảo lãnh nhà ở hình thành trong tương lai thực hiện theo quy định tương ứng tại Thông tư này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_011:5",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:50",
+          "block:51",
+          "block:52"
+        ],
+        "quote": "4. Điều 34 được sửa đổi, bổ sung như sau:\na) Điểm b khoản 1 được sửa đổi, bổ sung như sau:\n\"b) Phối hợp với Cơ quan Thanh tra, giám sát ngân hàng công bố danh sách ngân hàng thương mại theo quy định tại điểm b khoản 2 Điều này\";"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 34 / khoản 1 / điểm b",
+      "target_unit_ids": [
+        "v1:n236"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "b) Đầu mối tổng hợp, công bố danh sách ngân hàng thương mại theo quy định tại Khoản 1 Điều 56 Luật kinh doanh bất động sản 2014 là ngân hàng có đủ điều kiện quy định tại điểm d khoản 1 Điều 12 Thông tư này trên cổng thông tin điện tử của Ngân hàng Nhà nước;",
+      "after_text": "b) Phối hợp với Cơ quan Thanh tra, giám sát ngân hàng công bố danh sách ngân hàng thương mại theo quy định tại điểm b khoản 2 Điều này;7",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:50",
+            "block:51",
+            "block:52"
+          ],
+          "quote": "4. Điều 34 được sửa đổi, bổ sung như sau:\na) Điểm b khoản 1 được sửa đổi, bổ sung như sau:\n\"b) Phối hợp với Cơ quan Thanh tra, giám sát ngân hàng công bố danh sách ngân hàng thương mại theo quy định tại điểm b khoản 2 Điều này\";"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:271"
+          ],
+          "quote": "b) Đầu mối tổng hợp, công bố danh sách ngân hàng thương mại theo quy định tại Khoản 1 Điều 56 Luật kinh doanh bất động sản 2014 là ngân hàng có đủ điều kiện quy định tại điểm d khoản 1 Điều 12 Thông tư này trên cổng thông tin điện tử của Ngân hàng Nhà nước;"
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:316"
+          ],
+          "quote": "b) Phối hợp với Cơ quan Thanh tra, giám sát ngân hàng công bố danh sách ngân hàng thương mại theo quy định tại điểm b khoản 2 Điều này;7"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_011:6",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:50",
+          "block:53",
+          "block:54"
+        ],
+        "quote": "4. Điều 34 được sửa đổi, bổ sung như sau:\nb) Điểm b khoản 2 được sửa đổi, bổ sung như sau:\n\"b) Đầu mối tổng hợp, xem xét trình Thống đốc Ngân hàng Nhà nước ban hành quyết định công bố danh sách ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai theo quy định tại khoản 2 Điều 12 Thông tư này và kịp thời điều chỉnh danh sách ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai theo quy định tại điểm b khoản 2 Điều 12 Thông tư này\"."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 34 / khoản 2 / điểm b",
+      "target_unit_ids": [
+        "v1:n240"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "b) Phối hợp với Vụ Tín dụng các ngành kinh tế công bố danh sách ngân hàng thương mại theo quy định tại điểm b khoản 1 Điều này.",
+      "after_text": "b) Đầu mối tổng hợp, xem xét trình Thống đốc Ngân hàng Nhà nước ban hành quyết định công bố danh sách ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai theo quy định tại khoản 2 Điều 12 Thông tư này và kịp thời điều chỉnh danh sách ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai theo quy định tại điểm b khoản 2\nĐiều 12 Thông tư này;8",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:50",
+            "block:53",
+            "block:54"
+          ],
+          "quote": "4. Điều 34 được sửa đổi, bổ sung như sau:\nb) Điểm b khoản 2 được sửa đổi, bổ sung như sau:\n\"b) Đầu mối tổng hợp, xem xét trình Thống đốc Ngân hàng Nhà nước ban hành quyết định công bố danh sách ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai theo quy định tại khoản 2 Điều 12 Thông tư này và kịp thời điều chỉnh danh sách ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai theo quy định tại điểm b khoản 2 Điều 12 Thông tư này\"."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:275"
+          ],
+          "quote": "b) Phối hợp với Vụ Tín dụng các ngành kinh tế công bố danh sách ngân hàng thương mại theo quy định tại điểm b khoản 1 Điều này."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:322",
+            "block:323"
+          ],
+          "quote": "b) Đầu mối tổng hợp, xem xét trình Thống đốc Ngân hàng Nhà nước ban hành quyết định công bố danh sách ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai theo quy định tại khoản 2 Điều 12 Thông tư này và kịp thời điều chỉnh danh sách ngân hàng thương mại có đủ năng lực thực hiện bảo lãnh nhà ở hình thành trong tương lai theo quy định tại điểm b khoản 2\nĐiều 12 Thông tư này;8"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_011:7",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:55",
+          "block:56"
+        ],
+        "quote": "Điều 2.\nBãi bỏ Điều 22 của Thông tư số 07/2015/TT-NHNN ngày 25 tháng 6 năm 2015 quy định về bảo lãnh ngân hàng."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 22",
+      "target_unit_ids": [
+        "v1:n133"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 22. Quan hệ giữa cam kết bảo lãnh và hợp đồng có nghĩa vụ được bảo lãnh\n1. Hợp đồng có nghĩa vụ được bảo lãnh bị vô hiệu mà các bên chưa thực hiện hợp đồng đó thì cam kết bảo lãnh chấm dứt; nếu đã thực hiện một phần hoặc toàn bộ hợp đồng có nghĩa vụ được bảo lãnh thì cam kết bảo lãnh không chấm dứt, trừ trường hợp có thỏa thuận khác.\n2. Hợp đồng có nghĩa vụ được bảo lãnh bị hủy bỏ hoặc đơn phương chấm dứt thực hiện mà các bên chưa thực hiện hợp đồng đó thì cam kết bảo lãnh chấm dứt; nếu đã thực hiện một phần hoặc toàn bộ hợp đồng có nghĩa vụ được bảo lãnh thì cam kết bảo lãnh không chấm dứt, trừ trường hợp có thỏa thuận khác.\n3. Trong trường hợp cam kết bảo lãnh không chấm dứt theo quy định tại khoản 1 và khoản 2 Điều này thì bên nhận bảo lãnh có quyền yêu cầu bên bảo lãnh thực hiện nghĩa vụ tài chính để thanh toán nghĩa vụ hoàn trả của bên được bảo lãnh đối với mình.",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:55",
+            "block:56"
+          ],
+          "quote": "Điều 2.\nBãi bỏ Điều 22 của Thông tư số 07/2015/TT-NHNN ngày 25 tháng 6 năm 2015 quy định về bảo lãnh ngân hàng."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:164",
+            "block:165",
+            "block:166",
+            "block:167"
+          ],
+          "quote": "Điều 22. Quan hệ giữa cam kết bảo lãnh và hợp đồng có nghĩa vụ được bảo lãnh\n1. Hợp đồng có nghĩa vụ được bảo lãnh bị vô hiệu mà các bên chưa thực hiện hợp đồng đó thì cam kết bảo lãnh chấm dứt; nếu đã thực hiện một phần hoặc toàn bộ hợp đồng có nghĩa vụ được bảo lãnh thì cam kết bảo lãnh không chấm dứt, trừ trường hợp có thỏa thuận khác.\n2. Hợp đồng có nghĩa vụ được bảo lãnh bị hủy bỏ hoặc đơn phương chấm dứt thực hiện mà các bên chưa thực hiện hợp đồng đó thì cam kết bảo lãnh chấm dứt; nếu đã thực hiện một phần hoặc toàn bộ hợp đồng có nghĩa vụ được bảo lãnh thì cam kết bảo lãnh không chấm dứt, trừ trường hợp có thỏa thuận khác.\n3. Trong trường hợp cam kết bảo lãnh không chấm dứt theo quy định tại khoản 1 và khoản 2 Điều này thì bên nhận bảo lãnh có quyền yêu cầu bên bảo lãnh thực hiện nghĩa vụ tài chính để thanh toán nghĩa vụ hoàn trả của bên được bảo lãnh đối với mình."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:206"
+          ],
+          "quote": "Điều 22.6 (được bãi bỏ)"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [
+          {
+            "document_id": "v1",
+            "source_refs": [
+              "block:164",
+              "block:165",
+              "block:166",
+              "block:167"
+            ],
+            "quote": "Điều 22. Quan hệ giữa cam kết bảo lãnh và hợp đồng có nghĩa vụ được bảo lãnh\n1. Hợp đồng có nghĩa vụ được bảo lãnh bị vô hiệu mà các bên chưa thực hiện hợp đồng đó thì cam kết bảo lãnh chấm dứt; nếu đã thực hiện một phần hoặc toàn bộ hợp đồng có nghĩa vụ được bảo lãnh thì cam kết bảo lãnh không chấm dứt, trừ trường hợp có thỏa thuận khác.\n2. Hợp đồng có nghĩa vụ được bảo lãnh bị hủy bỏ hoặc đơn phương chấm dứt thực hiện mà các bên chưa thực hiện hợp đồng đó thì cam kết bảo lãnh chấm dứt; nếu đã thực hiện một phần hoặc toàn bộ hợp đồng có nghĩa vụ được bảo lãnh thì cam kết bảo lãnh không chấm dứt, trừ trường hợp có thỏa thuận khác.\n3. Trong trường hợp cam kết bảo lãnh không chấm dứt theo quy định tại khoản 1 và khoản 2 Điều này thì bên nhận bảo lãnh có quyền yêu cầu bên bảo lãnh thực hiện nghĩa vụ tài chính để thanh toán nghĩa vụ hoàn trả của bên được bảo lãnh đối với mình."
+          },
+          {
+            "document_id": "vbhn",
+            "source_refs": [
+              "block:206"
+            ],
+            "quote": "Điều 22.6 (được bãi bỏ)"
+          }
+        ],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ],
+  "editorial_notes": {
+    "case_011:1": [
+      {
+        "offset": 123,
+        "marker": "2"
+      }
+    ],
+    "case_011:2": [
+      {
+        "offset": 187,
+        "marker": "3"
+      }
+    ],
+    "case_011:3": [
+      {
+        "offset": 248,
+        "marker": "4"
+      }
+    ],
+    "case_011:4": [
+      {
+        "offset": 86,
+        "marker": "5"
+      }
+    ],
+    "case_011:5": [
+      {
+        "offset": 135,
+        "marker": "7"
+      }
+    ],
+    "case_011:6": [
+      {
+        "offset": 412,
+        "marker": "8"
+      }
+    ]
+  }
+}
