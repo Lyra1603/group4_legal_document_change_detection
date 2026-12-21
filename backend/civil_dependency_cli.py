@@ -79,8 +79,15 @@ def audit(source, output, corpus, catalog, pairs=None):
                             roles[rule+(":basis" if direction else ":dependent")] += 1
                             if pairs:
                                 continue
+                            if ":" in rule:
+                                bucket = sample[rule.split(":")[0], rule, direction]
+                                if len(bucket) < 3:
+                                    bucket.setdefault(doc, atom)
+                                continue
                             for term in atom["concepts"]:
                                 anchor = term["normalized"]
+                                if anchor.startswith("SD-"):
+                                    continue
                                 if (anchor in ACTORS) != (rule == "SD-02"):
                                     continue
                                 bucket = sample[rule,anchor,direction]

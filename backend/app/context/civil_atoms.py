@@ -2,6 +2,7 @@
 import re
 from unicodedata import normalize
 
+from .civil_roles import role_terms
 from .civil_scope import annotate
 from .civil_semantic_graph import extract_block, _outside_quotes, _MODALITY_CODES
 
@@ -85,6 +86,7 @@ def atoms(record, node):
         def span(m, code=None, group=0):
             return evidence(text[lo+m.start(group):lo+m.end(group)], pos+m.start(group), code)
         terms = [span(m, INDEX[canonical(m.group())]) for m in TERM.finditer(fragment)]
+        terms.extend(role_terms(text[lo:hi], fragment, pos))
         mods = list(MOD.finditer(fragment))
         issues = []
         if len(mods) > 1:

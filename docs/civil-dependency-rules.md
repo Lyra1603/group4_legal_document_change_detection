@@ -82,3 +82,19 @@ Dùng civil_dependency_cli với thư mục mới để dựng lại toàn bộ 
   sử dụng mức lãi suất của khoản 1 Điều 468 BLDS. Đây là đối chứng có dẫn chiếu, giao thoa hình sự và dân sự.
 - Các đối chứng kiểm tra hướng sử dụng thuộc tính trong phạm vi cụ thể, không khẳng định thứ bậc hay hiệu lực hiện hành.
   Chưa có tập kiểm định độc lập cho 12 nhóm.
+
+## Rà soát cặp vai trò pháp lý
+
+Từ bản cập nhật sau 41a6735, civil_roles.py nhận diện các cặp vai trò có hướng trên mệnh đề.
+Mỗi dấu hiệu giữ nguyên đoạn trích và vị trí. Hai phía phải khớp cùng chức năng.
+Kênh tìm ứng viên dùng các vai trò này trong requires/provides. Kết quả mới gắn
+CHECK_ROLE_SCOPE để rà thủ công, chưa xác nhận cạnh và chưa xác nhận hiệu lực.
+Cần trích lại mệnh đề từ nguồn để nhận vai trò mới trên các bản xuất cũ.
+
+Bộ 12 cặp đã được xem khi phát triển nên chỉ dùng cho hồi quy. Trên cặp cố định,
+số ca đúng nhóm và chiều tăng từ 0 lên 11. Không phát sinh gợi ý trên 12 ca đối chứng
+và 12 chiều ngược. SD-07 cần thông tin phân biệt thiệt hại về người và tài sản.
+Không đưa ghi chú tình huống của người gán nhãn vào đầu vào máy.
+Các kết quả này chưa đo khả năng tìm kiếm trên toàn kho hoặc độ chính xác pháp lý.
+
+Chạy từ gốc dự án bằng `python -B -m unittest test.context_suite.test_civil_roles test.context_suite.test_sd_holdout`.

@@ -45,6 +45,9 @@ def signals(atom):
             if side == 0 and rule == "SD-10" and not re.search(r"\b(vi phạm|chậm|không thực hiện|quá hạn)\b", text, re.I):
                 continue
             result[side][rule] = evidence(m.group(), atom["start"] + m.start())
+    for term in atom["concepts"]:
+        if "side" in term:
+            result[term["side"]][term["normalized"]] = term
     return result
 
 
@@ -104,8 +107,22 @@ def assess(dependent, basis):
         issues.add("CHECK_TRANSACTION")
     if left & ACTORS and right & ACTORS and not common & ACTORS:
         issues.add("CHECK_PARTIES")
-    for key in sorted(used.keys() & defined.keys()):
-        anchors = common & ACTORS if key == "SD-02" else common - ACTORS
+    for marker in sorted(used.keys() & defined.keys()):
+        key = marker.split(":")[0]
+        if marker != key:
+            specific = used[marker], defined[marker]
+            if any(m["rule"] == key for m in result["matches"]):
+                continue
+            reason = conflict(key, a, b, *specific)
+            if reason:
+                result["excluded"][key] = reason
+                continue
+            issues.add("CHECK_ROLE_SCOPE")
+            result["matches"].append(dict(rule=key, attribute=SIGNALS[key][0],
+                                          anchors=[specific[0]["normalized"]],
+                                          dependent=specific[0], basis=specific[1]))
+            continue
+        anchors = common & ACTORS if key == "SD-02" else {c for c in common - ACTORS if not c.startswith("SD-")}
         if key == "SD-03":
             anchors &= ASSETS
         if key in {"SD-05", "SD-06", "SD-08", "SD-10"}:

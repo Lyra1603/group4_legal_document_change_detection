@@ -40,7 +40,12 @@ def roles(a):
     def labels(markers):
         out = set()
         for rule in markers:
+            if "side" in markers[rule]:
+                out.add(SIGNALS[rule.split(":")[0]][0]+":"+rule)
+                continue
             for code in concepts:
+                if code.startswith("SD-"):
+                    continue
                 if (code in ACTORS) == (rule=="SD-02"):
                     out.add(SIGNALS[rule][0]+":"+code)
         return sorted(out)
