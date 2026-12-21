@@ -22,7 +22,7 @@ from .app.document_processing.target_lookup import base_document_numbers, discov
 from .app.pipeline import PipelineInputError, run_comparison
 from .app.s_analysis import Analysis, AnalysisStore, PersistentAnalysisStore, instruction_id, snapshot_id, source_binding
 from .main import DEADLINE_SECONDS, MAX_REFERENCE_FILES, _comparison_lock, _save_upload
-from .app.context.version_history import check_versions, describe_v1
+from .app.context.version_history import check_versions, describe_v1, provision_history, reconstruct_provision
 from .app.s_scope import check_scope, civil_metadata
 
 
@@ -106,6 +106,20 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
                 raise HTTPException(409, detail=dict(code='SEMANTIC_B_INDEX_REQUIRED',
                     message='Cần mở bản demo có kho LightRAG được ghim theo snapshot.'))
             comparison['semantic_b_search'] = semantic_b(target['document_number'], comparison, body.amendment_id)
+            search = comparison['semantic_b_search']
+            if search.get('seed'):
+                search['history'] = provision_history(analysis.version_check, target['document_number'],
+                                                      comparison.get('selection') or {}, search['seed']['locator'])
+                if search['history']['links'] and get_graph:
+                    reconstruct_provision(search['history'], get_graph(), scope_root, comparison, search['seed'])
+                if impact_model and impact_model.mode == 'LLM_LIVE':
+                    from .app.change_analysis.candidate_impact import assess_candidates
+                    sources = [edge['dependent_source'] for edge in search.get('verified_graph_edges', [])
+                               if edge.get('dependent_source')]
+                    sources.extend(search.get('candidates', []))
+                    if sources:
+                        assess_candidates({**search, 'candidates': sources}, comparison, impact_model,
+                                          monotonic() + 60)
             comparison.setdefault('semantic_b_searches', {})[body.amendment_id or '__default__'] = comparison['semantic_b_search']
             return analysis.report()
 
@@ -141,6 +155,14 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
                             version_history(), candidate, bindings['v1']['content_sha256'], target)
                         analysis.save_comparison(target_id, report, bindings, selection,
                                                  get_context(report["comparison_id"]) if get_context else None)
+                        comparison = analysis.comparisons[target_id]
+                        if analysis.version_check:
+                            comparison['provision_histories'] = {
+                                row['amendment']['amendment_id']: provision_history(
+                                    analysis.version_check, target_id, selection, row['amendment']['target_locator'])
+                                for row in report['results']
+                                if row.get('text_diff') and row['amendment'].get('target_locator')
+                            }
                         summary_deadline = min(deadline, monotonic() + 20)
                         analysis.comparisons[target_id]['direct_conclusion'] = conclude_target(
                             target_id, report, target['instructions'], direct_model, deadline=summary_deadline)

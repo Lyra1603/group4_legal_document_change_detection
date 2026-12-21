@@ -1,0 +1,801 @@
+{
+  "split": "outside-2ABC",
+  "cases": [
+    {
+      "rule": "SD-01",
+      "source": {
+        "document": "dataset:12505",
+        "locator": "I.5.1",
+        "blocks": [
+          34
+        ]
+      },
+      "basis": {
+        "document": "dataset:12675",
+        "locator": "3.5",
+        "blocks": [
+          25,
+          26,
+          27,
+          28
+        ]
+      },
+      "contrast": {
+        "document": "dataset:12675",
+        "locator": "3.1",
+        "blocks": [
+          21
+        ]
+      },
+      "scope": "Nhánh thiệt hại của bên thứ ba cần định nghĩa và các loại trừ về bên thứ ba, không dùng định nghĩa doanh nghiệp bảo hiểm.",
+      "as_of": "2010-01-01"
+    },
+    {
+      "rule": "SD-02",
+      "source": {
+        "document": "dataset:27026",
+        "locator": "10.5",
+        "blocks": [
+          79
+        ]
+      },
+      "basis": {
+        "document": "dataset:25408",
+        "locator": "5.1",
+        "blocks": [
+          42
+        ]
+      },
+      "contrast": {
+        "document": "dataset:25408",
+        "locator": "2.2",
+        "blocks": [
+          21
+        ]
+      },
+      "scope": "Giấy tờ ủy quyền phụ thuộc tư cách người có quyền yêu cầu đăng ký thông qua ủy quyền, không phụ thuộc định nghĩa sổ đăng ký.",
+      "as_of": "2012-02-01"
+    },
+    {
+      "rule": "SD-03",
+      "source": {
+        "document": "dataset:27026",
+        "locator": "3.2",
+        "blocks": [
+          30
+        ]
+      },
+      "basis": {
+        "document": "dataset:25408",
+        "locator": "2.7",
+        "blocks": [
+          26
+        ]
+      },
+      "contrast": {
+        "document": "dataset:25408",
+        "locator": "2.8",
+        "blocks": [
+          27
+        ]
+      },
+      "scope": "Đối chiếu tập tài sản gắn liền với đất được đăng ký thế chấp. Giấy tờ định danh không xác định loại tài sản.",
+      "as_of": "2012-02-01"
+    },
+    {
+      "rule": "SD-04",
+      "source": {
+        "document": "dataset:27026",
+        "locator": "20.2",
+        "blocks": [
+          170
+        ]
+      },
+      "basis": {
+        "document": "dataset:25408",
+        "locator": "11.1.a–b",
+        "blocks": [
+          66,
+          67,
+          68
+        ]
+      },
+      "contrast": {
+        "document": "dataset:25408",
+        "locator": "43.1.b",
+        "blocks": [
+          299
+        ]
+      },
+      "scope": "Căn cứ từ chối đăng ký được dẫn chiếu cụ thể. Từ chối cung cấp thông tin là thủ tục khác.",
+      "as_of": "2012-02-01"
+    },
+    {
+      "rule": "SD-05",
+      "source": {
+        "document": "dataset:12675",
+        "locator": "17.2",
+        "blocks": [
+          121
+        ]
+      },
+      "basis": {
+        "document": "dataset:12505",
+        "locator": "II.14.2",
+        "blocks": [
+          164
+        ]
+      },
+      "contrast": {
+        "document": "dataset:12505",
+        "locator": "II.1.3.đ",
+        "blocks": [
+          45
+        ]
+      },
+      "scope": "Quyền yêu cầu thông tin hợp đồng và nghĩa vụ giải thích tương ứng, không phải nghĩa vụ mở sổ nội bộ.",
+      "as_of": "2010-01-01"
+    },
+    {
+      "rule": "SD-06",
+      "source": {
+        "document": "dataset:27026",
+        "locator": "1.2",
+        "blocks": [
+          22
+        ]
+      },
+      "basis": {
+        "document": "dataset:25408",
+        "locator": "44",
+        "blocks": [
+          304
+        ]
+      },
+      "contrast": {
+        "document": "dataset:25408",
+        "locator": "15.3",
+        "blocks": [
+          100
+        ]
+      },
+      "scope": "Chương III quy định hạn cung cấp thông tin, không dùng hạn cấp bản sao.",
+      "as_of": "2012-02-01"
+    },
+    {
+      "rule": "SD-07",
+      "source": {
+        "document": "dataset:12675",
+        "locator": "14.1",
+        "blocks": [
+          98
+        ]
+      },
+      "basis": {
+        "document": "dataset:12505",
+        "locator": "II.4.1",
+        "blocks": [
+          70
+        ]
+      },
+      "contrast": {
+        "document": "dataset:12505",
+        "locator": "II.4.2",
+        "blocks": [
+          71
+        ]
+      },
+      "scope": "Xét riêng thiệt hại về người trong vụ tai nạn. Giới hạn thiệt hại tài sản xe máy không phải giới hạn cho người.",
+      "as_of": "2010-01-01"
+    },
+    {
+      "rule": "SD-08",
+      "source": {
+        "document": "dataset:27026",
+        "locator": "1.2",
+        "blocks": [
+          22
+        ]
+      },
+      "basis": {
+        "document": "dataset:25408",
+        "locator": "42.1",
+        "blocks": [
+          290,
+          291,
+          292,
+          293,
+          294
+        ]
+      },
+      "contrast": {
+        "document": "dataset:25408",
+        "locator": "14.2",
+        "blocks": [
+          95
+        ]
+      },
+      "scope": "Chương III cung cấp phương thức gửi đơn yêu cầu thông tin. Đơn sửa sai đăng ký không thay thế được.",
+      "as_of": "2012-02-01"
+    },
+    {
+      "rule": "SD-09",
+      "source": {
+        "document": "dataset:27026",
+        "locator": "26.3",
+        "blocks": [
+          205
+        ]
+      },
+      "basis": {
+        "document": "dataset:25408",
+        "locator": "7.1.a",
+        "blocks": [
+          49
+        ]
+      },
+      "contrast": {
+        "document": "dataset:25408",
+        "locator": "7.1.b",
+        "blocks": [
+          50
+        ]
+      },
+      "scope": "Sửa sai không làm đổi mốc đăng ký thế chấp quyền sử dụng đất. Mốc đăng ký tàu bay, tàu biển không áp dụng.",
+      "as_of": "2012-02-01"
+    },
+    {
+      "rule": "SD-10",
+      "source": {
+        "document": "dataset:12675",
+        "locator": "31.1",
+        "blocks": [
+          217
+        ]
+      },
+      "basis": {
+        "document": "dataset:12505",
+        "locator": "II.14.3",
+        "blocks": [
+          165
+        ]
+      },
+      "contrast": {
+        "document": "dataset:12505",
+        "locator": "II.1.3.đ",
+        "blocks": [
+          45
+        ]
+      },
+      "scope": "Chỉ xét vi phạm về mẫu giấy chứng nhận mà Bộ Tài chính quy định. Việc mở sổ theo dõi là nghiệp vụ khác.",
+      "as_of": "2010-01-01"
+    },
+    {
+      "rule": "SD-11",
+      "source": {
+        "document": "dataset:25408",
+        "locator": "8.1",
+        "blocks": [
+          57
+        ]
+      },
+      "basis": {
+        "document": "dataset:26427",
+        "locator": "1.3.a",
+        "blocks": [
+          13,
+          14
+        ]
+      },
+      "contrast": {
+        "document": "dataset:26427",
+        "locator": "1.4.a",
+        "blocks": [
+          17,
+          18
+        ]
+      },
+      "scope": "Xét nhánh miễn lệ phí đăng ký cho cá nhân, hộ đáp ứng điều kiện, phân biệt phí tra cứu thông tin.",
+      "as_of": "2012-02-01"
+    },
+    {
+      "rule": "SD-12",
+      "source": {
+        "document": "dataset:12505",
+        "locator": "I.4.2",
+        "blocks": [
+          25
+        ]
+      },
+      "basis": {
+        "document": "dataset:12675",
+        "locator": "2.1",
+        "blocks": [
+          17
+        ]
+      },
+      "contrast": {
+        "document": "dataset:12675",
+        "locator": "2.2",
+        "blocks": [
+          18
+        ]
+      },
+      "scope": "Xét phạm vi chủ xe tham gia giao thông tại Việt Nam khi cấm bảo hiểm trùng xe. Nhóm doanh nghiệp bảo hiểm không xác định phạm vi chủ xe.",
+      "as_of": "2010-01-01"
+    }
+  ],
+  "documents": {
+    "dataset:12505": {
+      "number": "126/2008/TT-BTC",
+      "path": "126_2008_TT-BTC-12505.docx",
+      "issuer": "Bộ Tài chính",
+      "version": "e10823767ffcf45df70581cf5dc278ae01ef45676bbbfeabd11a35458cf4a764",
+      "effective_from": "24/01/2009",
+      "effective_to": "01/04/2016",
+      "url": "https://thuvienphapluat.vn/van-ban/bao-hiem/Thong-tu-126-2008-TT-BTC-quy-tac-dieu-khoan-bieu-phi-muc-trach-nhiem-bao-hiem-bat-buoc-dan-su-chu-xe-co-gioi-83284.aspx"
+    },
+    "dataset:12675": {
+      "number": "103/2008/NĐ-CP",
+      "path": "103_2008_NĐ-CP-12675.docx",
+      "issuer": "Chính phủ",
+      "version": "0be3bb5fb2d18c4dbff6b5d4592f936059b00f42bf3c57170f25b8b28f3995d9",
+      "effective_from": "16/10/2008",
+      "effective_to": "01/03/2021",
+      "url": "https://thuvienphapluat.vn/van-ban/Bao-hiem/Nghi-dinh-103-2008-ND-CP-bao-hiem-bat-buoc-trach-nhiem-dan-su-chu-xe-co-gioi-70579.aspx"
+    },
+    "dataset:27026": {
+      "number": "20/2011/TTLT-BTP-BTNMT",
+      "path": "20_2011_TTLT-BTP-BTNMT-27026.docx",
+      "issuer": "Bộ Tư pháp, Bộ Tài nguyên và Môi trường",
+      "version": "62e1dabcaa45b5592a524d9ea54263c92597c790762907b16af7eb26a4236237",
+      "effective_from": "15/01/2012",
+      "effective_to": "08/08/2016",
+      "url": "https://thuvienphapluat.vn/van-ban/Bat-dong-san/Thong-tu-lien-tich-20-2011-TTLT-BTP-BTNMT-huong-dan-dang-ky-the-chap-quyen-su-132464.aspx"
+    },
+    "dataset:25408": {
+      "number": "83/2010/NĐ-CP",
+      "path": "83_2010_NĐ-CP-25408.docx",
+      "issuer": "Chính phủ",
+      "version": "9127b28dc8fafddcd82d55c1030bd5e958a6d980a1668017763e86fdf6b41132",
+      "effective_from": "09/09/2010",
+      "effective_to": "15/10/2017",
+      "url": "https://thuvienphapluat.vn/van-ban/Quyen-dan-su/Nghi-dinh-83-2010-ND-CP-dang-ky-giao-dich-bao-dam-109268.aspx"
+    },
+    "dataset:26427": {
+      "number": "69/2011/TTLT-BTC-BTP",
+      "path": "69_2011_TTLT-BTC-BTP-26427.docx",
+      "issuer": "Bộ Tài chính, Bộ Tư pháp",
+      "version": "1158028b581a0bcd2e7e14c00394270094788c61d0ca3ac037416cbcf415c9cb",
+      "effective_from": "02/07/2011",
+      "effective_to": "01/01/2017",
+      "url": "https://thuvienphapluat.vn/van-ban/Thue-Phi-Le-Phi/Thong-tu-lien-tich-69-2011-TTLT-BTC-BTP-huong-dan-che-do-thu-nop-quan-ly-va-su-124553.aspx"
+    }
+  },
+  "blocks": {
+    "dataset:12505:block:34": "5.1. Thiệt hại về thân thể, tính mạng và tài sản đối với bên thứ ba do xe cơ giới gây ra.",
+    "dataset:12675:block:25": "5. “Bên thứ ba” là người bị thiệt hại về thân thể, tính mạng, tài sản do xe cơ giới gây ra, trừ những người sau:",
+    "dataset:12675:block:26": "a. Lái xe, phụ xe trên chính chiếc xe đó;",
+    "dataset:12675:block:27": "b. Người trên xe và hành khách trên chính chiếc xe đó;",
+    "dataset:12675:block:28": "c. Chủ sở hữu xe trừ trường hợp chủ sở hữu đã giao cho tổ chức, cá nhân khác chiếm hữu, sử dụng chiếc xe đó.",
+    "dataset:12675:block:21": "1. “Doanh nghiệp bảo hiểm” là doanh nghiệp được thành lập và hoạt động kinh doanh bảo hiểm hợp pháp tại Việt Nam và được phép triển khai bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới.",
+    "dataset:27026:block:79": "5. Văn bản uỷ quyền trong trường hợp người yêu cầu đăng ký thế chấp là người được ủy quyền (01 bản sao có chứng thực), trừ trường hợp người yêu cầu đăng ký xuất trình bản chính Văn bản ủy quyền thì chỉ cần nộp 01 bản sao để đối chiếu.",
+    "dataset:25408:block:42": "1. Người yêu cầu đăng ký là bên bảo đảm, bên nhận bảo đảm hoặc Tổ trưởng tổ quản lý, thanh lý tài sản của bên nhận bảo đảm là doanh nghiệp, hợp tác xã bị lâm vào tình trạng phá sản hoặc người được một trong các chủ thể này ủy quyền. Trong trường hợp thay đổi bên bảo đảm, bên nhận bảo đảm, thì bên bảo đảm mới, bên nhận bảo đảm mới cũng có thể là người yêu cầu đăng ký thay đổi đó.",
+    "dataset:25408:block:21": "2. Sổ đăng ký giao dịch bảo đảm là sổ chuyên dùng để đăng ký giao dịch bảo đảm hoặc sổ có một phần dành để đăng ký giao dịch bảo đảm.",
+    "dataset:27026:block:30": "2. Đăng ký thế chấp tài sản gắn liền với đất gồm thế chấp nhà ở, công trình xây dựng khác, vườn cây lâu năm, rừng sản xuất là rừng trồng.",
+    "dataset:25408:block:26": "7. Tài sản gắn liền với đất bao gồm nhà ở, công trình xây dựng khác, rừng sản xuất là rừng trồng, vườn cây lâu năm.",
+    "dataset:25408:block:27": "8. Giấy tờ xác định tư cách pháp lý của người yêu cầu đăng ký là văn bản của cơ quan nhà nước có thẩm quyền cấp cho cá nhân, tổ chức, gồm: chứng minh nhân dân, hộ chiếu, thẻ thường trú, văn bản cấp mã số thuế, giấy chứng nhận đăng ký kinh doanh, quyết định thành lập, giấy phép đầu tư, giấy chứng nhận nhận đầu tư hoặc giấy tờ khác cấp cho tổ chức nước ngoài theo quy định của pháp luật nước đó.",
+    "dataset:27026:block:170": "2. Trường hợp có căn cứ từ chối đăng ký theo quy định tại khoản 1 Điều 11 Nghị định số 83/2010/NĐ-CP thì Văn phòng đăng ký quyền sử dụng đất từ chối đăng ký bằng văn bản và chuyển hồ sơ đăng ký, văn bản từ chối đăng ký cho bộ phận tiếp nhận hồ sơ để trả lại hồ sơ đăng ký và hướng dẫn người yêu cầu đăng ký thực hiện đúng quy định.",
+    "dataset:25408:block:66": "1. Cơ quan đăng ký giao dịch bảo đảm từ chối đăng ký khi có một trong các căn cứ sau đây:",
+    "dataset:25408:block:67": "a) Không thuộc thẩm quyền đăng ký;",
+    "dataset:25408:block:68": "b) Hồ sơ đăng ký không hợp lệ;",
+    "dataset:25408:block:299": "b) Đơn yêu cầu cung cấp thông tin không hợp lệ;",
+    "dataset:12675:block:121": "2. Yêu cầu doanh nghiệp bảo hiểm giải thích, cung cấp các thông tin liên quan đến việc giao kết, thực hiện và hủy bỏ hợp đồng bảo hiểm.",
+    "dataset:12505:block:164": "14.2. Phải tổ chức tuyên truyền rộng rãi về chế độ bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới; cung cấp đầy đủ thông tin liên quan đến hợp đồng bảo hiểm và giải thích rõ Quy tắc, điều khoản và biểu phí bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới cho chủ xe cơ giới.",
+    "dataset:12505:block:45": "đ) Doanh nghiệp bảo hiểm có trách nhiệm thực hiện mở sổ sách theo dõi việc phát hành, sử dụng và quyết toán việc sử dụng Giấy chứng nhận bảo hiểm, đảm bảo thường xuyên quản lý được chi tiết theo từng Giấy chứng nhận bảo hiểm.",
+    "dataset:27026:block:22": "2. Việc cung cấp thông tin về thế chấp quyền sử dụng đất, tài sản gắn liền với đất được thực hiện theo quy định tại Chương III Nghị định số 83/2010/NĐ-CP ngày 23 tháng 7 năm 2010 của Chính phủ về đăng ký giao dịch bảo đảm (sau đây gọi là Nghị định số 83/2010/NĐ-CP), Thông tư số 09/2007/TT-BTNMT ngày 02 tháng 8 năm 2007 của Bộ Tài nguyên và Môi trường hướng dẫn việc lập, chỉnh lý, quản lý hồ sơ địa chính (sau đây gọi là Thông tư số 09/2007/TT-BTNMT), Thông tư số 17/2009/TT-BTNMT ngày 21 tháng 10 năm 2009 của Bộ Tài nguyên và Môi trường quy định về Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất (sau đây gọi là Thông tư số 17/2009/TT-BTNMT) và Thông tư liên tịch số 69/2011/TTLT-BTC-BTP ngày 18 tháng 5 năm 2011 của Bộ Tài chính và Bộ Tư pháp hướng dẫn chế độ thu, nộp, quản lý và sử dụng lệ phí đăng ký giao dịch bảo đảm, phí cung cấp thông tin về giao dịch bảo đảm và phí sử dụng dịch vụ khách hàng thường xuyên (sau đây gọi là Thông tư liên tịch số 69/2011/TTLT-BTC-BTP).",
+    "dataset:25408:block:304": "Cơ quan đăng ký giao dịch bảo đảm có trách nhiệm cung cấp thông tin về giao dịch bảo đảm ngay trong ngày nhận đơn yêu cầu cung cấp thông tin hợp lệ. Trong trường hợp phải kéo dài thời gian giải quyết đơn yêu cầu cung cấp thông tin thì cũng không quá 03 ngày làm việc.",
+    "dataset:25408:block:100": "3. Trong thời hạn 01 ngày làm việc, kể từ ngày nhận được yêu cầu cấp bản sao văn bản chứng nhận đăng ký giao dịch bảo đảm, cơ quan đăng ký giao dịch bảo đảm cấp bản sao văn bản đó cho cá nhân, tổ chức có yêu cầu.",
+    "dataset:12675:block:98": "1. Khi tai nạn xảy ra, trong phạm vi mức trách nhiệm bảo hiểm, doanh nghiệp bảo hiểm phải bồi thường cho chủ xe cơ giới số tiền mà chủ xe cơ giới đã bồi thường hoặc sẽ phải bồi thường cho người bị thiệt hại.",
+    "dataset:12505:block:70": "4.1. Mức trách nhiệm bảo hiểm đối với thiệt hại về người do xe cơ giới gây ra là 50.000.000 đồng/1 người/1 vụ tai nạn.",
+    "dataset:12505:block:71": "4.2. Mức trách nhiệm bảo hiểm đối với thiệt hại về tài sản do xe mô tô hai bánh, xe mô tô ba bánh, xe gắn máy và các loại xe cơ giới tương tự (kể cả xe cơ giới dùng cho người tàn tật) gây ra là 30.000.000 đồng/1 vụ tai nạn.",
+    "dataset:25408:block:290": "1. Người tìm hiểu thông tin về giao dịch bảo đảm nộp đơn yêu cầu đến cơ quan có thẩm quyền cung cấp thông tin về giao dịch bảo đảm theo một trong các hình thức sau đây:",
+    "dataset:25408:block:291": "a) Trực tiếp nộp đơn hoặc ủy quyền cho người khác nộp đơn yêu cầu cơ quan đăng ký cung cấp thông tin;",
+    "dataset:25408:block:292": "b) Gửi đơn yêu cầu cung cấp thông tin qua đường bưu điện;",
+    "dataset:25408:block:293": "c) Gửi đơn yêu cầu cung cấp thông tin qua hệ thống trực tuyến;",
+    "dataset:25408:block:294": "d) Gửi đơn yêu cầu cung cấp thông tin qua fax hoặc gửi qua thư điện tử.",
+    "dataset:25408:block:95": "2. Trong trường hợp phát hiện có sai sót do lỗi của người thực hiện đăng ký thì người yêu cầu đăng ký gửi đơn yêu cầu sửa chữa sai sót đến cơ quan đã thực hiện đăng ký giao dịch bảo đảm đó.",
+    "dataset:27026:block:205": "3. Việc sửa chữa sai sót do lỗi của người thực hiện đăng ký không thay đổi thời điểm đăng ký thế chấp và người yêu cầu đăng ký không phải nộp lệ phí sửa chữa sai sót.",
+    "dataset:25408:block:49": "a) Trong trường hợp tài sản bảo đảm là quyền sử dụng đất, tài sản gắn liền với đất thì thời điểm đăng ký giao dịch bảo đảm là thời điểm cơ quan đăng ký nhận hồ sơ đăng ký hợp lệ;",
+    "dataset:25408:block:50": "b) Trong trường hợp tài sản bảo đảm là tàu bay, tàu biển thì thời điểm đăng ký giao dịch bảo đảm là thời điểm thông tin về giao dịch bảo đảm được ghi vào Sổ đăng bạ tàu bay, Sổ đăng ký tàu biển quốc gia Việt Nam;",
+    "dataset:12675:block:217": "1. Phạt tiền 50.000.000 đồng đối với doanh nghiệp bảo hiểm; phạt tiền 50.000.000 đồng đối với Tổng giám đốc (Giám đốc) và người có liên quan của doanh nghiệp bảo hiểm sử dụng Giấy chứng nhận bảo hiểm cấp cho chủ xe cơ giới không đúng quy định của Bộ Tài chính;",
+    "dataset:12505:block:165": "14.3. Phải sử dụng mẫu Giấy chứng nhận bảo hiểm theo quy định tại Phụ lục 1, Phụ lục 2 và Phụ lục 3 (nếu có) ban hành kèm theo Thông tư này để cấp cho chủ xe cơ giới.",
+    "dataset:25408:block:57": "1. Người yêu cầu đăng ký giao dịch bảo đảm phải nộp lệ phí đăng ký.",
+    "dataset:26427:block:13": "3. Không áp dụng thu lệ phí đăng ký giao dịch bảo đảm đối với các trường hợp sau đây:",
+    "dataset:26427:block:14": "a) Các cá nhân, hộ gia đình khi đăng ký giao dịch bảo đảm để vay vốn tại tổ chức tín dụng để sản xuất, kinh doanh thì không phải nộp lệ phí đăng ký giao dịch bảo đảm theo quy định tại Nghị định số 41/2010/NĐ-CP ngày 12 tháng 4 năm 2010 của Chính phủ về chính sách tín dụng phục vụ phát triển nông nghiệp, nông thôn;",
+    "dataset:26427:block:17": "4. Không áp dụng thu phí cung cấp thông tin về giao dịch bảo đảm đối với các trường hợp sau đây:",
+    "dataset:26427:block:18": "a) Tổ chức, cá nhân tự tra cứu thông tin về giao dịch bảo đảm, hợp đồng, tài sản kê biên trong Hệ thống đăng ký trực tuyến của Cục Đăng ký quốc gia giao dịch bảo đảm thuộc Bộ Tư pháp;",
+    "dataset:12505:block:25": "4.2. Chủ xe cơ giới không được đồng thời tham gia hai hợp đồng bảo hiểm bắt buộc trách nhiệm dân sự trở lên cho cùng một xe cơ giới.",
+    "dataset:12675:block:17": "1. Chủ xe cơ giới tham gia giao thông trên lãnh thổ nước Cộng hòa xã hội chủ nghĩa Việt Nam.",
+    "dataset:12675:block:18": "2. Doanh nghiệp bảo hiểm được phép triển khai bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới theo quy định của pháp luật."
+  },
+  "excluded_ids": [
+    "dataset:041bc220-5b2d-11f1-b5ce-791da9a91ea9",
+    "dataset:0ae72df0-4247-11f1-9aef-8b444472143a",
+    "dataset:100247",
+    "dataset:100346",
+    "dataset:10070",
+    "dataset:100867",
+    "dataset:101040",
+    "dataset:101348",
+    "dataset:102147",
+    "dataset:102648",
+    "dataset:105658",
+    "dataset:106535",
+    "dataset:106567",
+    "dataset:106618",
+    "dataset:10698",
+    "dataset:107721",
+    "dataset:108175",
+    "dataset:109201",
+    "dataset:10930",
+    "dataset:111683",
+    "dataset:111996",
+    "dataset:11674",
+    "dataset:117495",
+    "dataset:118077",
+    "dataset:118092",
+    "dataset:118308",
+    "dataset:118373",
+    "dataset:118459",
+    "dataset:118860",
+    "dataset:119131",
+    "dataset:11933",
+    "dataset:119824",
+    "dataset:120783",
+    "dataset:120785",
+    "dataset:121475",
+    "dataset:121554",
+    "dataset:121874",
+    "dataset:122026",
+    "dataset:122091",
+    "dataset:122250",
+    "dataset:122863",
+    "dataset:123083",
+    "dataset:12315",
+    "dataset:12318",
+    "dataset:12337",
+    "dataset:123404",
+    "dataset:123433",
+    "dataset:123649",
+    "dataset:124249",
+    "dataset:124453",
+    "dataset:124871",
+    "dataset:126384",
+    "dataset:127056",
+    "dataset:127706",
+    "dataset:127877",
+    "dataset:12939",
+    "dataset:129495",
+    "dataset:129890",
+    "dataset:13178",
+    "dataset:131784",
+    "dataset:133483",
+    "dataset:13379",
+    "dataset:134024",
+    "dataset:134444",
+    "dataset:135582",
+    "dataset:136174",
+    "dataset:136475",
+    "dataset:136487",
+    "dataset:13865",
+    "dataset:139237",
+    "dataset:139943",
+    "dataset:14011",
+    "dataset:140422",
+    "dataset:140553",
+    "dataset:140646",
+    "dataset:141069",
+    "dataset:14116",
+    "dataset:141415",
+    "dataset:141920",
+    "dataset:14269",
+    "dataset:14633",
+    "dataset:146727",
+    "dataset:146919",
+    "dataset:146977",
+    "dataset:147004",
+    "dataset:14703",
+    "dataset:147337",
+    "dataset:147341",
+    "dataset:148112",
+    "dataset:14830",
+    "dataset:148338",
+    "dataset:14934",
+    "dataset:149352",
+    "dataset:150673",
+    "dataset:15080",
+    "dataset:150949",
+    "dataset:15145",
+    "dataset:151626",
+    "dataset:151868",
+    "dataset:152009",
+    "dataset:152403",
+    "dataset:15331",
+    "dataset:153553",
+    "dataset:153773",
+    "dataset:153885",
+    "dataset:153921",
+    "dataset:153952",
+    "dataset:154591",
+    "dataset:15528",
+    "dataset:155316",
+    "dataset:15535",
+    "dataset:155459",
+    "dataset:155460",
+    "dataset:15604",
+    "dataset:15605",
+    "dataset:156301",
+    "dataset:159372",
+    "dataset:16001",
+    "dataset:160066",
+    "dataset:161116",
+    "dataset:16114",
+    "dataset:161263",
+    "dataset:162566",
+    "dataset:16287",
+    "dataset:16333",
+    "dataset:163817",
+    "dataset:16388",
+    "dataset:164820",
+    "dataset:16536",
+    "dataset:166570",
+    "dataset:16748",
+    "dataset:167688",
+    "dataset:167690",
+    "dataset:167692",
+    "dataset:168145",
+    "dataset:169027",
+    "dataset:169032",
+    "dataset:169188",
+    "dataset:169363",
+    "dataset:1696",
+    "dataset:169709",
+    "dataset:169712",
+    "dataset:170350",
+    "dataset:171201",
+    "dataset:172393",
+    "dataset:172796",
+    "dataset:172799",
+    "dataset:172869",
+    "dataset:172872",
+    "dataset:173571",
+    "dataset:174223",
+    "dataset:174313",
+    "dataset:174338",
+    "dataset:174344",
+    "dataset:174592",
+    "dataset:174608",
+    "dataset:174766",
+    "dataset:175166",
+    "dataset:175419",
+    "dataset:176555",
+    "dataset:177777",
+    "dataset:178104",
+    "dataset:17825",
+    "dataset:178491",
+    "dataset:180655",
+    "dataset:18128",
+    "dataset:181345",
+    "dataset:181844",
+    "dataset:181864",
+    "dataset:182140",
+    "dataset:182399",
+    "dataset:182402",
+    "dataset:182862",
+    "dataset:18288",
+    "dataset:1838",
+    "dataset:183900",
+    "dataset:183907",
+    "dataset:184040",
+    "dataset:184235",
+    "dataset:184395",
+    "dataset:18505",
+    "dataset:18525",
+    "dataset:18542",
+    "dataset:185952",
+    "dataset:186217",
+    "dataset:186273",
+    "dataset:186766",
+    "dataset:187615",
+    "dataset:187942",
+    "dataset:1891",
+    "dataset:19147",
+    "dataset:19419",
+    "dataset:19469",
+    "dataset:19609",
+    "dataset:19859",
+    "dataset:20316",
+    "dataset:20518",
+    "dataset:20658",
+    "dataset:20920",
+    "dataset:21009",
+    "dataset:2121",
+    "dataset:21424",
+    "dataset:21590",
+    "dataset:21656",
+    "dataset:22004",
+    "dataset:22042",
+    "dataset:22052",
+    "dataset:22574",
+    "dataset:22588",
+    "dataset:22635",
+    "dataset:22abafe0-693b-11f1-9b68-316e76f1d3bd",
+    "dataset:23250",
+    "dataset:23418",
+    "dataset:23474",
+    "dataset:23481",
+    "dataset:2349",
+    "dataset:23561",
+    "dataset:23591",
+    "dataset:24202",
+    "dataset:24310",
+    "dataset:24409",
+    "dataset:24817",
+    "dataset:24985",
+    "dataset:25095",
+    "dataset:25124",
+    "dataset:25317",
+    "dataset:25424",
+    "dataset:25484",
+    "dataset:25553",
+    "dataset:25598",
+    "dataset:25651",
+    "dataset:25657",
+    "dataset:2567",
+    "dataset:25860",
+    "dataset:26011",
+    "dataset:26034",
+    "dataset:26107",
+    "dataset:26170",
+    "dataset:26649",
+    "dataset:27223",
+    "dataset:27341",
+    "dataset:27351",
+    "dataset:27388",
+    "dataset:27516",
+    "dataset:27529",
+    "dataset:27844",
+    "dataset:27879",
+    "dataset:28003",
+    "dataset:28054",
+    "dataset:29365",
+    "dataset:29554",
+    "dataset:2df4bb10-7374-11f1-a50f-477654cb48ce",
+    "dataset:30356",
+    "dataset:30386",
+    "dataset:30433",
+    "dataset:31537140-58ab-11f1-b443-b36c00ed7382",
+    "dataset:31905",
+    "dataset:32442",
+    "dataset:32498",
+    "dataset:32563",
+    "dataset:32635",
+    "dataset:32773",
+    "dataset:32881",
+    "dataset:32918",
+    "dataset:32984",
+    "dataset:33486",
+    "dataset:33554",
+    "dataset:33712",
+    "dataset:35016",
+    "dataset:36036",
+    "dataset:36627",
+    "dataset:36686",
+    "dataset:36877",
+    "dataset:37333",
+    "dataset:37334",
+    "dataset:37502",
+    "dataset:37527",
+    "dataset:38521",
+    "dataset:38753",
+    "dataset:38755",
+    "dataset:40172",
+    "dataset:4077",
+    "dataset:41829",
+    "dataset:42285",
+    "dataset:42369",
+    "dataset:42579",
+    "dataset:42721",
+    "dataset:42839",
+    "dataset:42965",
+    "dataset:44193",
+    "dataset:44201",
+    "dataset:44299",
+    "dataset:46567",
+    "dataset:46705",
+    "dataset:46742",
+    "dataset:47412",
+    "dataset:47460",
+    "dataset:47610",
+    "dataset:48364",
+    "dataset:49067",
+    "dataset:49907",
+    "dataset:50291",
+    "dataset:51086",
+    "dataset:515d8fe0-80b8-11f1-8f74-1b895e10cdfb",
+    "dataset:51776",
+    "dataset:52369",
+    "dataset:52553",
+    "dataset:52609",
+    "dataset:53252",
+    "dataset:53259",
+    "dataset:53773",
+    "dataset:54111",
+    "dataset:55231",
+    "dataset:55954",
+    "dataset:56011",
+    "dataset:58809",
+    "dataset:59001",
+    "dataset:59043",
+    "dataset:5912",
+    "dataset:60165",
+    "dataset:61057",
+    "dataset:61271",
+    "dataset:61370",
+    "dataset:61939",
+    "dataset:63369",
+    "dataset:64835",
+    "dataset:64863",
+    "dataset:6524",
+    "dataset:6662",
+    "dataset:66995",
+    "dataset:67630",
+    "dataset:67856",
+    "dataset:6806",
+    "dataset:68080",
+    "dataset:68970",
+    "dataset:68998",
+    "dataset:69025",
+    "dataset:6d4a3400-696c-11f1-a16e-1f748cce0bca",
+    "dataset:6d8458a0-5cfc-11f1-9924-4364420da40d",
+    "dataset:7126",
+    "dataset:7155",
+    "dataset:72266",
+    "dataset:72652",
+    "dataset:73346",
+    "dataset:73599",
+    "dataset:7371",
+    "dataset:75594",
+    "dataset:76796",
+    "dataset:77578",
+    "dataset:79292",
+    "dataset:7940",
+    "dataset:80429",
+    "dataset:80921",
+    "dataset:80932",
+    "dataset:81311",
+    "dataset:81446",
+    "dataset:82463",
+    "dataset:84011",
+    "dataset:84863",
+    "dataset:84d2b1c0-6547-11f1-bdec-cb1a89007786",
+    "dataset:85003",
+    "dataset:8590d110-5ff6-11f1-a133-7bf9be45262b",
+    "dataset:86518",
+    "dataset:9108",
+    "dataset:9120",
+    "dataset:9186",
+    "dataset:91948",
+    "dataset:94901",
+    "dataset:95942",
+    "dataset:96238",
+    "dataset:96496",
+    "dataset:9683",
+    "dataset:96839",
+    "dataset:97576",
+    "dataset:97615",
+    "dataset:99856",
+    "dataset:dde653a0-7075-11f1-86ff-477d0c1d0ad9"
+  ]
+}

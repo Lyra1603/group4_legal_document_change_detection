@@ -1,5 +1,6 @@
 """Team demo: one backend owns credentials; browsers never call LightRAG directly."""
 import argparse
+from collections import OrderedDict
 import json
 from contextlib import asynccontextmanager
 from functools import lru_cache
@@ -193,7 +194,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
                 'target_lookup_enabled': True, 's_analysis_enabled': True,
                 'indexed_docx_enabled': indexed_corpus is not None or corpus_reader is not None,
                 'graph_retrieval_enabled': corpus_reader is not None,
-                'semantic_b_enabled': True, 'semantic_b_retrieval_enabled': corpus_reader is not None}
+                'semantic_b_enabled': True, 'semantic_b_retrieval_enabled': corpus_reader is not None or indexed_corpus is not None}
 
     def failure(exc):
         return HTTPException(409 if exc.code in ('DEMO_BUSY', 'CORPUS_RESTART_REQUIRED', 'SERVER_RESERVED') else 503,
@@ -370,6 +371,8 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         except HTTPException:
             return None
 
+    indexed_b_cache = OrderedDict()
+
     def semantic_b(number, comparison, amendment_id):
         try:
             graph = require_document_graph()
@@ -380,8 +383,17 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
             issue = (exc.detail.get('code', 'DOCUMENT_GRAPH_INVALID') if isinstance(exc, HTTPException)
                      else exc.code if isinstance(exc, RetrievalError) else 'CORPUS_SNAPSHOT_MISMATCH')
             return semantic_b_status('UNAVAILABLE', issue=issue, amendment_id=amendment_id)
+        if indexed_corpus is not None and corpus_reader is None:
+            def query_snapshot(query, deadline):
+                return query_indexed_corpus(*indexed_corpus, query, catalog=snapshot_catalog,
+                                            expected_binding=graph.corpus_binding,
+                                            repo_root=snapshot_root, deadline=deadline, query_cache=indexed_b_cache)
+            return find_semantic_neighbors(None, number, comparison, graph, amendment_id,
+                                           corpus_query=query_snapshot)
         cached = comparison.get('semantic_b_search', {})
-        if cached.get('amendment_id') == amendment_id and cached.get('state') in ('CANDIDATES', 'NO_CANDIDATE', 'NOT_RUN'):
+        if (cached.get('amendment_id') == amendment_id
+                and cached.get('corpus_snapshot_id') == (graph.corpus_binding or {}).get('snapshot_id')
+                and cached.get('state') in ('CANDIDATES', 'NO_CANDIDATE')):
             return cached
         return find_semantic_neighbors(corpus_reader, number, comparison, graph, amendment_id)
 
