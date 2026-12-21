@@ -205,6 +205,16 @@ def check(page, base, graph, evidence_dir, *, verify_semantic=False):
 
     review_tab.press('Space')
     expect(review_tab).to_have_attribute('aria-selected', 'true')
+    # Even the exact fixture bytes must stop at V1 selection on manual upload.
+    manual_s = Path(__file__).resolve().parents[2] / 'data/raw/case_02/08_2020_TT-NHNN.docx'
+    page.locator('#s-file').set_input_files(manual_s)
+    page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()
+    candidate = page.locator('#target-lookup').get_by_role('button', name='Dùng phiên bản này', exact=True)
+    expect(candidate).to_be_enabled(timeout=REQUEST_TIMEOUT_MS)
+    expect(candidate).to_be_visible()
+    expect(page.locator('#lookup-elapsed')).to_contain_text('ms')
+    expect(page.locator('[data-analysis-step="diff"]')).to_be_disabled()
+
     page.get_by_label('Chọn bộ dữ liệu mẫu').select_option('case_02')
     page.get_by_role('button', name='Nạp file mẫu', exact=False).click()
     page.get_by_role('button', name='Tìm văn bản gốc', exact=True).click()

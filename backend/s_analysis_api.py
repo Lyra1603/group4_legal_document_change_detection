@@ -2,6 +2,7 @@
 from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from threading import Lock
 from time import monotonic
 from typing import Annotated, Literal
 from uuid import uuid4
@@ -18,7 +19,7 @@ from .app.change_analysis.indirect_explanation import (
 from .app.context.indirect_impact import analyze_indirect
 from .app.context.related_provisions import analyze_related_provisions
 from .app.document_processing.effect_extractor import extract_effect_info
-from .app.document_processing.target_lookup import base_document_numbers, discover_targets, file_digest
+from .app.document_processing.target_lookup import base_document_numbers, discover_targets, file_digest, index_candidates
 from .app.pipeline import PipelineInputError, run_comparison
 from .app.s_analysis import Analysis, AnalysisStore, PersistentAnalysisStore, instruction_id, snapshot_id, source_binding
 from .main import DEADLINE_SECONDS, MAX_REFERENCE_FILES, _comparison_lock, _save_upload
@@ -44,25 +45,62 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
     scope_root = getattr(app.state, 'scope_root', Path(__file__).resolve().parents[1])
     version_history = getattr(app.state, 'version_history', lambda: None)
 
+    # catalog() publishes a new mapping on reload and never mutates old ones.
+    index_lock = Lock()
+    indexed = prepared = None
+
+    def lookup_index():
+        nonlocal indexed, prepared
+        with index_lock:
+            current = catalog()
+            if current is not indexed:
+                entries = tuple(current.values())
+                prepared = entries, snapshot_id(entries), index_candidates(entries)
+                indexed = current
+            return prepared
+
+    def warm_lookup():
+        lookup_index()
+        civil_metadata(scope_root)
+        version_history()
+
     @app.post('/api/demo/analyses')
     def start_analysis(response: Response, doc_s: Annotated[UploadFile, File()]):
         response.headers['Cache-Control'] = 'no-store'
 
+        started = monotonic()
+        timings = []
+
+        def mark(stage):
+            nonlocal started
+            now = monotonic()
+            timings.append(f'{stage};dur={(now - started) * 1000:.1f}')
+            started = now
+
         def inspect(parsed):
-            entries = tuple(catalog().values())
-            lookup = discover_targets(parsed, entries)
+            mark('parse')
+            entries, snapshot, by_number = lookup_index()
+            mark('catalog')
+            lookup = discover_targets(parsed, entries, by_number=by_number)
             if decorate_lookup is not None:
                 lookup = decorate_lookup(lookup)
             binding = source_binding(parsed.document, file_digest(parsed.document.path))
             _, numbers = base_document_numbers(parsed.tree['source_blocks'])
-            scope = check_scope(numbers[0] if len(numbers) == 1 else None, lookup, entries, civil_metadata(scope_root))
+            matched = (item for target in lookup['targets']
+                       for item in by_number.get(target['document_number'], ()))
+            scope = check_scope(numbers[0] if len(numbers) == 1 else None, lookup, matched, civil_metadata(scope_root))
             effects = extract_effect_info(parsed)
+            mark('lookup')
             versions = check_versions(version_history(), lookup,
                                       lookup['amendment_document']['document_date'],
                                       numbers[0] if len(numbers) == 1 else None,
                                       binding['content_sha256'], effects)
-            return store.add(Analysis(binding, snapshot_id(entries), len(entries), lookup,
-                                      effects, scope_check=scope, version_check=versions))
+            mark('versions')
+            report = store.add(Analysis(binding, snapshot, len(entries), lookup,
+                                        effects, scope_check=scope, version_check=versions))
+            mark('store')
+            response.headers['Server-Timing'] = ', '.join(timings)
+            return report
 
         return inspect_upload(doc_s, 's', 'AMENDMENT', inspect)
 
@@ -200,6 +238,8 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
         finally:
             for upload in [doc_v1, doc_s, *references]:
                 upload.file.close()
+
+    return warm_lookup
 
 
 def compare_target(analysis, target, base, amendment, references, candidate_id, catalog, runner, *, capture_sources=False):
