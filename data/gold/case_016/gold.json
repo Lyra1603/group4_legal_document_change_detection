@@ -1,0 +1,167 @@
+{
+  "case_id": "case_016",
+  "revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+  "sources": {
+    "v1": {
+      "id": "22950",
+      "number": "77/2001/NĐ-CP"
+    },
+    "s": {
+      "id": "27159",
+      "number": "06/2012/NĐ-CP"
+    },
+    "vbhn": {
+      "id": "32949",
+      "number": "8016/VBHN-BTP"
+    }
+  },
+  "scope_note": "Theo trang đầu 8016/VBHN-BTP và Điều 3 S. Cạnh HF trỏ nhầm 77/2008, 05/2012. Thực tế là 77/2001 và 06/2012.",
+  "directives": [
+    {
+      "amendment_id": "case_016:1",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:112"
+        ],
+        "quote": "Điều 3. Bãi bỏ quy định tại điểm b khoản 1 Điều 1 và Điều 7 của Nghị định số 77/2001/NĐ-CP ngày 22 tháng 10 năm 2001 của Chính phủ quy định chi tiết về đăng ký kết hôn theo Nghị quyết số 35/2000/QH10 của Quốc hội về việc thi hành Luật Hôn nhân và gia đình."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 1 / khoản 1 / điểm b",
+      "target_unit_ids": [
+        "v1:n5"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "b) Các trường hợp nam và nữ chung sống với nhau như vợ chồng từ ngày 03 tháng 01 năm 1987 đến ngày 01 tháng 01 năm 2001, ngày Luật Hôn nhân và gia đình năm 2000 có hiệu lực pháp luật, mà chưa đăng ký kết hôn.",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:112"
+          ],
+          "quote": "Điều 3. Bãi bỏ quy định tại điểm b khoản 1 Điều 1 và Điều 7 của Nghị định số 77/2001/NĐ-CP ngày 22 tháng 10 năm 2001 của Chính phủ quy định chi tiết về đăng ký kết hôn theo Nghị quyết số 35/2000/QH10 của Quốc hội về việc thi hành Luật Hôn nhân và gia đình."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:17"
+          ],
+          "quote": "b) Các trường hợp nam và nữ chung sống với nhau như vợ chồng từ ngày 03 tháng 01 năm 1987 đến ngày 01 tháng 01 năm 2001, ngày Luật Hôn nhân và gia đình năm 2000 có hiệu lực pháp luật, mà chưa đăng ký kết hôn."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:19"
+          ],
+          "quote": "b)2 (được bãi bỏ)"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [
+          {
+            "document_id": "v1",
+            "source_refs": [
+              "block:14",
+              "block:15",
+              "block:16",
+              "block:17",
+              "block:18",
+              "block:19"
+            ],
+            "quote": "Điều 1. Phạm vi điều chỉnh\n1. Nghị định này quy định chi tiết về đăng ký kết hôn đối với:\na) Các trường hợp quan hệ vợ chồng được xác lập trước ngày 03 tháng 01 năm 1987, ngày Luật Hôn nhân và gia đình năm 1986 có hiệu lực pháp luật, mà chưa đăng ký kết hôn;\nb) Các trường hợp nam và nữ chung sống với nhau như vợ chồng từ ngày 03 tháng 01 năm 1987 đến ngày 01 tháng 01 năm 2001, ngày Luật Hôn nhân và gia đình năm 2000 có hiệu lực pháp luật, mà chưa đăng ký kết hôn.\n2. Quy định tại khoản 1 Điều này bao gồm cả các trường hợp giữa một bên là công dân Việt Nam và một bên là công dân của nước láng giềng có chung đường biên giới với Việt Nam đã sinh sống ổn định, lâu dài tại Việt Nam; các trường hợp giữa một bên là công dân Việt Nam và một bên là người không quốc tịch thường trú tại Việt Nam hoặc cả hai bên đều là người không quốc tịch thường trú tại Việt Nam.\nNgười không quốc tịch thường trú tại Việt Nam nói tại khoản này là người không có quốc tịch Việt Nam và cũng không được các nước khác thừa nhận có quốc tịch nước đó, đang làm ăn và sinh sống ổn định, lâu dài ở Việt Nam."
+          },
+          {
+            "document_id": "vbhn",
+            "source_refs": [
+              "block:11",
+              "block:12",
+              "block:18",
+              "block:19",
+              "block:20",
+              "block:21"
+            ],
+            "quote": "Điều 1. Phạm vi điều chỉnh\n1. Nghị định này quy định chi tiết về đăng ký kết hôn đối với:\na) Các trường hợp quan hệ vợ chồng được xác lập trước ngày 03 tháng 01 năm 1987, ngày Luật Hôn nhân và gia đình năm 1986 có hiệu lực pháp luật, mà chưa đăng ký kết hôn;\nb)2 (được bãi bỏ)\n2. Quy định tại khoản 1 Điều này bao gồm cả các trường hợp giữa một bên là công dân Việt Nam và một bên là công dân của nước láng giềng có chung đường biên giới với Việt Nam đã sinh sống ổn định, lâu dài tại Việt Nam; các trường hợp giữa một bên là công dân Việt Nam và một bên là người không quốc tịch thường trú tại Việt Nam hoặc cả hai bên đều là người không quốc tịch thường trú tại Việt Nam.\nNgười không quốc tịch thường trú tại Việt Nam nói tại khoản này là người không có quốc tịch Việt Nam và cũng không được các nước khác thừa nhận có quốc tịch nước đó, đang làm ăn và sinh sống ổn định, lâu dài ở Việt Nam."
+          }
+        ],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_016:2",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:112"
+        ],
+        "quote": "Điều 3. Bãi bỏ quy định tại điểm b khoản 1 Điều 1 và Điều 7 của Nghị định số 77/2001/NĐ-CP ngày 22 tháng 10 năm 2001 của Chính phủ quy định chi tiết về đăng ký kết hôn theo Nghị quyết số 35/2000/QH10 của Quốc hội về việc thi hành Luật Hôn nhân và gia đình."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 7",
+      "target_unit_ids": [
+        "v1:n16"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 7. Giải quyết việc đăng ký kết hôn đối với trường hợp nam và nữ chung sống với nhau như vợ chồng từ ngày 03 tháng 01 năm 1987 đến ngày 01 tháng 01 năm 2001\nTrong trường hợp một trong hai bên kết hôn không có hộ khẩu thường trú hoặc tạm trú có thời hạn tại nơi đăng ký kết hôn, thì Tờ khai đăng ký kết hôn phải được cơ quan, đơn vị nơi đang công tác (đối với cán bộ, công chức, người đang phục vụ trong lực lượng vũ trang) hoặc Uỷ ban nhân dân cấp xã, nơi đăng ký hộ khẩu thường trú hoặc tạm trú có thời hạn xác nhận về tình trạng hôn nhân của người đó. Nếu cả hai bên cùng thường trú hoặc tạm trú có thời hạn tại nơi đăng ký kết hôn, thì không cần sự xác nhận nói trên.\nSau khi nhận Tờ khai đăng ký kết hôn, Uỷ ban nhân dân kiểm tra, nếu các bên đã đủ điều kiện kết hôn theo quy định tại Điều 9 của Luật Hôn nhân và gia đình năm 2000, thì đăng ký kết hôn ngay. Khi có tình tiết chưa rõ là một trong hai bên hoặc cả hai bên có đủ điều kiện kết hôn hay không, thì Uỷ ban nhân dân yêu cầu họ làm giấy cam đoan và có xác nhận của ít nhất hai người làm chứng về nội dung cam đoan đó. Người làm chứng phải chịu trách nhiệm trước pháp luật về tính chính xác của lời chứng.",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:112"
+          ],
+          "quote": "Điều 3. Bãi bỏ quy định tại điểm b khoản 1 Điều 1 và Điều 7 của Nghị định số 77/2001/NĐ-CP ngày 22 tháng 10 năm 2001 của Chính phủ quy định chi tiết về đăng ký kết hôn theo Nghị quyết số 35/2000/QH10 của Quốc hội về việc thi hành Luật Hôn nhân và gia đình."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:39",
+            "block:40",
+            "block:41"
+          ],
+          "quote": "Điều 7. Giải quyết việc đăng ký kết hôn đối với trường hợp nam và nữ chung sống với nhau như vợ chồng từ ngày 03 tháng 01 năm 1987 đến ngày 01 tháng 01 năm 2001\nTrong trường hợp một trong hai bên kết hôn không có hộ khẩu thường trú hoặc tạm trú có thời hạn tại nơi đăng ký kết hôn, thì Tờ khai đăng ký kết hôn phải được cơ quan, đơn vị nơi đang công tác (đối với cán bộ, công chức, người đang phục vụ trong lực lượng vũ trang) hoặc Uỷ ban nhân dân cấp xã, nơi đăng ký hộ khẩu thường trú hoặc tạm trú có thời hạn xác nhận về tình trạng hôn nhân của người đó. Nếu cả hai bên cùng thường trú hoặc tạm trú có thời hạn tại nơi đăng ký kết hôn, thì không cần sự xác nhận nói trên.\nSau khi nhận Tờ khai đăng ký kết hôn, Uỷ ban nhân dân kiểm tra, nếu các bên đã đủ điều kiện kết hôn theo quy định tại Điều 9 của Luật Hôn nhân và gia đình năm 2000, thì đăng ký kết hôn ngay. Khi có tình tiết chưa rõ là một trong hai bên hoặc cả hai bên có đủ điều kiện kết hôn hay không, thì Uỷ ban nhân dân yêu cầu họ làm giấy cam đoan và có xác nhận của ít nhất hai người làm chứng về nội dung cam đoan đó. Người làm chứng phải chịu trách nhiệm trước pháp luật về tính chính xác của lời chứng."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:43"
+          ],
+          "quote": "Điều 7.3 (được bãi bỏ)"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [
+          {
+            "document_id": "v1",
+            "source_refs": [
+              "block:39",
+              "block:40",
+              "block:41"
+            ],
+            "quote": "Điều 7. Giải quyết việc đăng ký kết hôn đối với trường hợp nam và nữ chung sống với nhau như vợ chồng từ ngày 03 tháng 01 năm 1987 đến ngày 01 tháng 01 năm 2001\nTrong trường hợp một trong hai bên kết hôn không có hộ khẩu thường trú hoặc tạm trú có thời hạn tại nơi đăng ký kết hôn, thì Tờ khai đăng ký kết hôn phải được cơ quan, đơn vị nơi đang công tác (đối với cán bộ, công chức, người đang phục vụ trong lực lượng vũ trang) hoặc Uỷ ban nhân dân cấp xã, nơi đăng ký hộ khẩu thường trú hoặc tạm trú có thời hạn xác nhận về tình trạng hôn nhân của người đó. Nếu cả hai bên cùng thường trú hoặc tạm trú có thời hạn tại nơi đăng ký kết hôn, thì không cần sự xác nhận nói trên.\nSau khi nhận Tờ khai đăng ký kết hôn, Uỷ ban nhân dân kiểm tra, nếu các bên đã đủ điều kiện kết hôn theo quy định tại Điều 9 của Luật Hôn nhân và gia đình năm 2000, thì đăng ký kết hôn ngay. Khi có tình tiết chưa rõ là một trong hai bên hoặc cả hai bên có đủ điều kiện kết hôn hay không, thì Uỷ ban nhân dân yêu cầu họ làm giấy cam đoan và có xác nhận của ít nhất hai người làm chứng về nội dung cam đoan đó. Người làm chứng phải chịu trách nhiệm trước pháp luật về tính chính xác của lời chứng."
+          },
+          {
+            "document_id": "vbhn",
+            "source_refs": [
+              "block:43"
+            ],
+            "quote": "Điều 7.3 (được bãi bỏ)"
+          }
+        ],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ]
+}

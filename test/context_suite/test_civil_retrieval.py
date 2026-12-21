@@ -8,7 +8,7 @@ if importlib.util.find_spec("numpy") and importlib.util.find_spec("httpx"):
     import httpx
     from backend.app.context.civil_vectors import VectorCache, MODEL, URL, DIM
     from backend.app.context.civil_rank import rank_all, explicit_supply, fuse, pinned_hits, roles
-    from .test_civil_scope import fixture
+    from test.context_suite.test_civil_scope import fixture
 
 
 @unittest.skipUnless("np" in globals(), "install requirements-civil-pilot.txt")

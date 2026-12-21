@@ -3,8 +3,8 @@ import unittest
 
 from backend.app.context.civil_dependencies import assess
 from backend.app.context.civil_rank import roles
-from .test_civil_dependencies import make, pair
-from .test_sd_holdout import holdout
+from test.context_suite.test_civil_dependencies import make, pair
+from test.context_suite.test_sd_holdout import holdout
 
 
 class CivilRoleTests(unittest.TestCase):

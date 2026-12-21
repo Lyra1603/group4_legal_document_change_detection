@@ -1,0 +1,96 @@
+{
+  "case_id": "case_012",
+  "revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+  "sources": {
+    "v1": {
+      "id": "25700",
+      "number": "54/2010/QH12"
+    },
+    "s": {
+      "id": "179416",
+      "number": "81/2025/QH15"
+    },
+    "vbhn": {
+      "id": "182339",
+      "number": "60/VBHN-VPQH"
+    }
+  },
+  "scope_note": "Thẩm quyền tòa án đối với trọng tài thương mại, V1 thuộc danh sách ứng viên. Chỉ khoản 1 sửa Luật Trọng tài thương mại.",
+  "directives": [
+    {
+      "amendment_id": "case_012:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:447",
+          "block:448",
+          "block:449",
+          "block:450",
+          "block:451",
+          "block:452",
+          "block:453",
+          "block:454"
+        ],
+        "quote": "1. Sửa đổi, bổ sung khoản 3 Điều 7 của Luật Trọng tài thương mại số 54/2010/QH12\nnhư sau:\n“3. Tòa án có thẩm quyền đối với hoạt động trọng tài quy định tại khoản 1 và\nđiểm a, b, c, d, đ và e khoản 2 Điều này là Tòa án nhân dân khu vực.\nTòa án có thẩm quyền đối với hoạt động trọng tài quy định tại điểm g khoản 2\nĐiều này là một số Tòa án nhân dân cấp tỉnh. Ủy ban Thường vụ Quốc hội quy\nđịnh phạm vi thẩm quyền theo lãnh thổ của một số Tòa án nhân dân cấp tỉnh đối\nvới yêu cầu quy định tại điểm g khoản 2 Điều này.”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 7 / khoản 3",
+      "target_unit_ids": [
+        "v1:n41"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "3. Tòa án có thẩm quyền đối với hoạt động trọng tài quy định tại khoản 1 và khoản 2 Điều này là Tòa án nhân dân tỉnh, thành phố trực thuộc trung ương.",
+      "after_text": "3.2 Tòa án có thẩm quyền đối với hoạt động trọng tài quy định tại khoản 1 và điểm a, b, c, d, đ và e khoản 2 Điều này là Tòa án nhân dân khu vực.\nTòa án có thẩm quyền đối với hoạt động trọng tài quy định tại điểm g khoản 2\nĐiều này là một số Tòa án nhân dân cấp tỉnh. Ủy ban Thường vụ Quốc hội quy định phạm vi thẩm quyền theo lãnh thổ của một số Tòa án nhân dân cấp tỉnh đối với yêu cầu quy định tại điểm g khoản 2 Điều này.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:447",
+            "block:448",
+            "block:449",
+            "block:450",
+            "block:451",
+            "block:452",
+            "block:453",
+            "block:454"
+          ],
+          "quote": "1. Sửa đổi, bổ sung khoản 3 Điều 7 của Luật Trọng tài thương mại số 54/2010/QH12\nnhư sau:\n“3. Tòa án có thẩm quyền đối với hoạt động trọng tài quy định tại khoản 1 và\nđiểm a, b, c, d, đ và e khoản 2 Điều này là Tòa án nhân dân khu vực.\nTòa án có thẩm quyền đối với hoạt động trọng tài quy định tại điểm g khoản 2\nĐiều này là một số Tòa án nhân dân cấp tỉnh. Ủy ban Thường vụ Quốc hội quy\nđịnh phạm vi thẩm quyền theo lãnh thổ của một số Tòa án nhân dân cấp tỉnh đối\nvới yêu cầu quy định tại điểm g khoản 2 Điều này.”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:61"
+          ],
+          "quote": "3. Tòa án có thẩm quyền đối với hoạt động trọng tài quy định tại khoản 1 và khoản 2 Điều này là Tòa án nhân dân tỉnh, thành phố trực thuộc trung ương."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:60",
+            "block:61",
+            "block:62"
+          ],
+          "quote": "3.2 Tòa án có thẩm quyền đối với hoạt động trọng tài quy định tại khoản 1 và điểm a, b, c, d, đ và e khoản 2 Điều này là Tòa án nhân dân khu vực.\nTòa án có thẩm quyền đối với hoạt động trọng tài quy định tại điểm g khoản 2\nĐiều này là một số Tòa án nhân dân cấp tỉnh. Ủy ban Thường vụ Quốc hội quy định phạm vi thẩm quyền theo lãnh thổ của một số Tòa án nhân dân cấp tỉnh đối với yêu cầu quy định tại điểm g khoản 2 Điều này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ],
+  "editorial_notes": {
+    "case_012:1": [
+      {
+        "offset": 2,
+        "marker": "2"
+      }
+    ]
+  }
+}

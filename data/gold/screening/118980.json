@@ -1,0 +1,57 @@
+{
+  "status": "MISSING_SOURCE",
+  "missing": [
+    "vbhn"
+  ],
+  "metadata": {
+    "v1_id": "37526",
+    "s_id": "105375",
+    "vbhn_id": "118980",
+    "v1_number": "32/2014/TT-BCT",
+    "s_number": "06/2016/TT-BCT",
+    "vbhn_number": "13/VBHN-BCT",
+    "s_type": "Thông tư",
+    "directive_estimate": "",
+    "preferred": "0",
+    "id": "118980",
+    "title": "Văn bản hợp nhất số 13/VBHN-BCT Quy trình về trình tự xây dựng, áp dụng Biểu giá chi phí tránh được và ban hành Hợp đồng mua bán điện mẫu cho các nhà máy thủy điện nhỏ",
+    "so_ky_hieu": "13/VBHN-BCT",
+    "v1_in_civil": "1",
+    "s_in_civil": "1"
+  },
+  "article_candidates": [],
+  "possible_instructions": [
+    {
+      "p": 3,
+      "text": "Thông tư sửa đổi, bổ sung một số điều của Thông tư số 32/2014/TT-BCT ngày 09 tháng 10 năm 2014 của Bộ trưởng Bộ Công Thương quy định về trình tự xây dựng, áp dụng biểu giá chi phí tránh được và ban hành Hợp đồng mua bán điện mẫu cho các nhà máy thủy điện nhỏ"
+    },
+    {
+      "p": 6,
+      "text": "Căn cứ Luật Điện lực ngày 03 tháng 12 năm 2004; Luật sửa đổi, bổ sung một số điều của Luật Điện lực ngày 20 tháng 11 năm 2012;"
+    },
+    {
+      "p": 8,
+      "text": "Bộ trưởng Bộ Công Thương sửa đổi, bổ sung một số điều của Thông tư số 32/2014/TT-BCT ngày 09 tháng 10 năm 2014 của Bộ trưởng Bộ Công Thương quy định về trình tự xây dựng, áp dụng biểu giá chi phí tránh được và ban hành Hợp đồng mua bán điện mẫu cho các nhà máy thủy điện nhỏ như sau:"
+    },
+    {
+      "p": 10,
+      "text": "Điều 1. Sửa đổi, bổ sung Điều 7 như sau:"
+    },
+    {
+      "p": 16,
+      "text": "Điều 2. Sửa đổi, bổ sung Khoản 2 Điều 3 Phụ lục IV - Hợp đồng mua bán điện mẫu áp dụng biểu giá chi phí tránh được như sau:"
+    },
+    {
+      "p": 18,
+      "text": "         Bên bán có trách nhiệm trang bị cơ sở hạ tầng về đo đếm và truyền số liệu để đảm bảo truyền số liệu vận hành về Trung tâm Điều độ hệ thống điện miền,c) Bên bán có trách nhiệm đầu tư, xây dựng, vận hành và bảo dưỡng các thiết bị đấu nối để đấu nối nhà máy với lưới điện phân phối và hệ thống SCADA phù hợp với Quy định về lưới điện phân phối và các quy định khác có liên quan. Bên bán phải chịu chi phí để nâng cấp hệ thống đo đếm tại trạm biến áp để đo điện năng tác dụng và phản kháng theo 2 chiều trên đường dây phân phối nối với nhà máy điện theo quy định tại Phụ lục C của Hợp đồng này;d) Bên mua có quyền xem xét thiết kế, kiểm tra tính đầy đủ của thiết bị bảo vệ. Bên mua phải thông báo cho Bên bán kết quả thẩm định bằng văn bản trong thời hạn ba 30 ngày kể từ ngày nhận được toàn bộ hồ sơ kỹ thuật liên quan đến thiết kế. Bên mua phải thông báo bằng văn bản các lỗi thiết kế được phát hiện. Bên bán phải thực hiện sửa đổi, bổ sung do Bên mua đề xuất phù hợp với Quy định về lưới điện phân phối, lưới điện truyền tải theo cấp điện áp đấu nối của nhà máy;"
+    },
+    {
+      "p": 19,
+      "text": "e) Bên mua có trách nhiệm cho nhà máy điện của Bên bán đấu nối vào lưới điện của Bên mua sau khi Bên bán đã thực hiện xong các yêu cầu sửa đổi, bổ sung của Bên mua và hợp tác với Bên bán để hoàn tất việc chạy thử, nghiệm thu nhà máy điện.\""
+    },
+    {
+      "p": 28,
+      "text": "3. Trong quá trình thực hiện Thông tư này, nếu có vấn đề vướng mắc các đơn vị có liên quan có trách nhiệm báo cáo Cục Điều tiết điện lực để nghiên cứu, đề xuất, trình Bộ Công Thương sửa đổi, bổ sung Thông tư cho phù hợp."
+    }
+  ]
+}

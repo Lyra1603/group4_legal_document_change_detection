@@ -1,0 +1,374 @@
+{
+  "case_id": "case_007",
+  "revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+  "sources": {
+    "v1": {
+      "id": "26528",
+      "number": "12/2011/TT-BTP"
+    },
+    "s": {
+      "id": "48124",
+      "number": "24/2014/TT-BTP"
+    },
+    "vbhn": {
+      "id": "57035",
+      "number": "465/VBHN-BTP"
+    }
+  },
+  "directives": [
+    {
+      "amendment_id": "case_007:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:21",
+          "block:22",
+          "block:23",
+          "block:24",
+          "block:25"
+        ],
+        "quote": "1. Điều 3 được sửa đổi như sau:\n\"1. Ban hành 27 loại biểu mẫu nuôi con nuôi với ký hiệu như quy định tại danh mục dưới đây:\nSTT\tLOẠI BIỂU MẪU\tKÝ HIỆU\n\tMục I. Biểu mẫu do Sở Tư pháp in, phát hành\t\n01\tSổ đăng ký nuôi con nuôi\tTP/CN-2011/SĐK\n02\tGiấy chứng nhận nuôi con nuôi (bản chính - mẫu sử dụng cho việc đăng ký nuôi con nuôi tại Ủy ban nhân dân cấp xã và Cơ quan đại diện Việt Nam ở nước ngoài)\tTP/CN-2011/CN.01\n\tMục II. Biểu mẫu do Bộ Tư pháp in, phát hành\t\n03\tQuyết định về việc cho trẻ em Việt Nam làm con nuôi nước ngoài (bản chính - mẫu sử dụng cho việc đăng ký nuôi con nuôi nước ngoài tại Ủy ban nhân dân cấp tỉnh)\tTP/CN-2011/CNNNg.01\n04\tGiấy phép hoạt động nuôi con nuôi nước ngoài tại Việt Nam (mẫu giấy phép do Bộ Tư pháp cấp cho tổ chức con nuôi nước ngoài)\tTP/CN-2011/CNNNg.03\n\tMục III. Biểu mẫu được đăng tải trên Cổng thông tin điện tử Bộ Tư pháp  \t\n05\tGiấy chứng nhận nuôi con nuôi (bản sao - mẫu sử dụng cho việc đăng ký nuôi con nuôi tại Ủy ban nhân dân cấp xã và Cơ quan đại diện Việt Nam ở nước ngoài)\tTP/CN-2011/CN.01.a\n06\tĐơn xin nhận con nuôi (dùng cho trường hợp nuôi con nuôi trong nước)\tTP/CN-2014/CN.02\n07\tTờ khai đăng ký việc nuôi con nuôi thực tế\tTP/CN-2014/CN.03\n08\t Tờ khai đăng ký lại việc nuôi con nuôi\tTP/CN-2011/CN.04\n09\tPhiếu đăng ký nhận con nuôi\tTP/CN-2011/CN.05\n10\tTờ khai hoàn cảnh gia đình của người nhận con nuôi (mẫu sử dụng cho người nhận con nuôi tại Ủy ban nhân dân cấp xã và Cơ quan đại diện Việt Nam ở nước ngoài)\tTP/CN-2011/CN.06\n11\tBiên bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ về việc cho trẻ em làm con nuôi trong nước\tTP/CN-2014/CN.07\n12\tBiên bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi\tTP/CN-2014/CN.07.a\n13\tBiên bản giao nhận con nuôi (dùng cho trường hợp nuôi con nuôi trong nước)\tTP/CN-2011/CN.08\n14\tBáo cáo tình hình phát triển của con nuôi (dùng cho trường hợp nuôi con nuôi trong nước)\tTP/CN-2011/CN.09\n15\t Giấy xác nhận ghi chú việc nuôi con nuôi đã đăng ký tại cơ quan có thẩm quyền của nước ngoài\tTP/CN-2011/CN.10\n16\tQuyết định về việc cho trẻ em Việt Nam làm con nuôi nước ngoài (bản sao - mẫu sử dụng cho việc đăng ký nuôi con nuôi nước ngoài tại Ủy ban nhân dân cấp tỉnh)\tTP/CN-2011/CNNNg.01.a\n17\tGiấy chứng nhận việc nuôi con nuôi nước ngoài (mẫu của Bộ Tư pháp chứng nhận việc cho trẻ em Việt Nam làm con nuôi nước ngoài được giải quyết theo đúng quy định của pháp luật Việt Nam)\tTP/CN-2014/CNNNg.02\n18\tĐơn xin nhận đích danh trẻ em Việt Nam làm con nuôi\tTP/CN-2014/CNNNg.04\n19\tĐơn xin nhận trẻ em Việt Nam làm con nuôi (không đích danh - dùng cho trường hợp người nhận con nuôi nộp hồ sơ thông qua tổ chức con nuôi nước ngoài được cấp phép hoạt động tại Việt Nam)\tTP/CN-2014/CNNNg.04.a\n20\tVăn bản về đặc điểm, sở thích, thói quen đáng lưu ý của trẻ em\tTP/CN-2014/CNNNg.05\n21\tBiên bản giao nhận con nuôi (dùng cho trường hợp nuôi con nuôi nước ngoài)\tTP/CN-2011/CNNNg.06\n22\tBáo cáo tình hình phát triển của con nuôi (dùng cho trường hợp nuôi con nuôi nước ngoài)\tTP/CN-2014/CNNNg.07\n23\tBiên bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ về việc cho trẻ em làm con nuôi nước ngoài\tTP/CN-2014/CNNNg.08\n24\t Đơn xin cấp phép hoạt động nuôi con nuôi nước ngoài tại Việt Nam\tTP/CN-2011/CNNNg.08.a\n25\tĐơn xin sửa đổi, gia hạn giấy phép hoạt động nuôi con nuôi nước ngoài tại Việt Nam\tTP/CN-2011/CNNNg.08.b\n26\tDanh sách trẻ em cần tìm gia đình thay thế (Danh sách 1)\tTP/CN-2014/DS.01\n27\t Danh sách trẻ em cần tìm gia đình thay thế ở nước ngoài (Danh sách 2)\tTP/CN-2014/DS.02\n\n2. Các loại biểu mẫu quy định tại khoản 1 Điều này được thiết kế để in, chụp trên giấy khổ A4 theo mẫu được đính kèm Thông tư này.\nViệc sử dụng biểu mẫu phải bảo đảm đúng quy cách, nội dung và hình thức quy định tại Thông tư này.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 3",
+      "target_unit_ids": [
+        "v1:n12"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "1. Ban hành 26 loại biểu mẫu và 01 loại Sổ đăng ký nuôi con nuôi với ký hiệu như quy định tại danh mục dưới đây:\nSTT\tLOẠI  BIỂU MẪU\tKÝ HIỆU\n\tMục I. Biểu mẫu do Sở Tư pháp in, phát hành\t\n01\tSổ đăng ký nuôi con nuôi\tTP/CN-2011/SĐK\n02\tGiấy chứng nhận nuôi con nuôi (bản chính - mẫu sử dụng cho việc đăng ký nuôi con nuôi tại Ủy ban nhân dân cấp xã và Cơ quan đại diện Việt Nam ở nước ngoài)\tTP/CN-2011/CN.01\n\tMục II. Biểu mẫu do Bộ Tư pháp in, phát hành\t\n03\tQuyết định về việc cho trẻ em Việt Nam làm con nuôi nước ngoài (bản chính - mẫu sử dụng cho việc đăng ký nuôi con nuôi có yếu tố nước ngoài tại Ủy ban nhân dân cấp tỉnh)\tTP/CN-2011/CNNNg.01\n04\tGiấy phép hoạt động nuôi con nuôi nước ngoài tại Việt Nam (mẫu giấy phép do Bộ Tư pháp cấp cho tổ chức con nuôi nước ngoài)\tTP/CN-2011/CNNNg.03\n\tMục III. Biểu mẫu được công bố trên Cổng thông tin điện tử của Bộ Tư pháp (được sử dụng miễn phí)\t\n05\tGiấy chứng nhận nuôi con nuôi (bản sao - mẫu sử dụng cho việc đăng ký nuôi con nuôi tại Ủy ban nhân dân cấp xã và Cơ quan đại diện Việt Nam ở nước ngoài)\tTP/CN-2011/CN.01.a\n06\tQuyết định về việc cho trẻ em Việt Nam làm con nuôi nước ngoài (bản sao - mẫu sử dụng cho việc đăng ký nuôi con nuôi có yếu tố nước ngoài tại Ủy ban nhân dân cấp tỉnh)\tTP/CN-2011/CNNNg.01.a\n07\tGiấy chứng nhận việc nuôi con nuôi nước ngoài (mẫu của Bộ Tư pháp chứng nhận việc cho trẻ em Việt Nam làm con nuôi ở nước ngoài được giải quyết theo đúng quy định của pháp luật Việt Nam)\tTP/CN-2011/CNNNg.02\n08\tĐơn xin nhận con nuôi\tTP/CN-2011/CN.02\n09\tTờ khai đăng ký việc nuôi con nuôi thực tế\tTP/CN-2011/CN.03\n10\t Tờ khai đăng ký lại việc nuôi con nuôi\tTP/CN-2011/CN.04\n11\t Phiếu đăng ký nhận con nuôi\tTP/CN-2011/CN.05\n12\tTờ khai hoàn cảnh gia đình của người nhận con nuôi (mẫu sử dụng cho người nhận con nuôi tại Ủy ban nhân dân cấp xã và Cơ quan đại diện Việt Nam ở nước ngoài)\tTP/CN-2011/CN.06\n13\tBiên bản lấy ý kiến về việc cho trẻ em làm con nuôi\tTP/CN-2011/CN.07.a\n14\tBiên bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi (dùng trong trường hợp trẻ em bị bỏ rơi đang sống tại cơ sở nuôi dưỡng)\tTP/CN-2011/CN.07.b\n15\tBiên bản giao nhận con nuôi (dùng cho trường hợp nuôi con nuôi trong nước)\tTP/CN-2011/CN.08\n16\tBáo cáo tình hình phát triển của con nuôi (dùng cho trường hợp nuôi con nuôi trong nước)\tTP/CN-2011/CN.09\n17\t Giấy xác nhận ghi chú việc nuôi con nuôi đã đăng ký tại cơ quan có thẩm quyền của nước ngoài\tTP/CN-2011/CN.10\n18\tĐơn xin nhận trẻ em Việt Nam làm con nuôi (dùng cho trường hợp xin đích danh)\tTP/CN-2011/CNNNg.04.a\n19\tĐơn xin nhận trẻ em Việt Nam làm con nuôi (dùng cho trường hợp xin không đích danh)\tTP/CN-2011/CNNNg.04.b\n20\tBản tóm tắt đặc điểm, sở thích, thói quen của trẻ em\tTP/CN-2011/CNNNg.05\n21\tBiên bản giao nhận con nuôi (dùng cho trường hợp nuôi con nuôi nước ngoài)\tTP/CN-2011/CNNNg.06\n22\tBáo cáo tình hình phát triển của con nuôi (dùng cho trường hợp nuôi con nuôi nước ngoài)\tTP/CN-2011/CNNNg.07\n23\t Đơn xin cấp phép hoạt động nuôi con nuôi nước ngoài tại Việt Nam\tTP/CN-2011/CNNNg.08.a\n24\tĐơn xin sửa đổi, gia hạn giấy phép hoạt động nuôi con nuôi nước ngoài tại Việt Nam\tTP/CN-2011/CNNNg.08.b\n25\tDanh sách trẻ em cần tìm gia đình thay thế trong nước (Danh sách 1)\tTP/CN-2011/DS.01\n26\tDanh sách trẻ em được nhận đích danh làm con nuôi (Danh sách 2)\tTP/CN-2011/DS.02\n27\tDanh sách trẻ em được xác nhận đủ điều kiện để cho làm con nuôi nước ngoài\tTP/CN-2011/DS.03\n2. Các loại biểu mẫu quy định tại khoản 1 Điều này được thiết kế để in, chụp trên giấy khổ A4.\nViệc sử dụng biểu mẫu phải bảo đảm đúng quy cách, nội dung và hình thức quy định tại Thông tư này; nghiêm cấm thay đổi quy cách, nội dung và hình thức của các loại biểu mẫu về nuôi con nuôi.",
+      "after_text": "1. Ban hành 27 loại biểu mẫu nuôi con nuôi với ký hiệu như quy định tại danh mục dưới đây: \nSTT\tLOẠI BIỂU MẪU\tKÝ HIỆU\n\tMục I. Biểu mẫu do Sở Tư pháp in, phát hành\t\n01\tSổ đăng ký nuôi con nuôi\tTP/CN-2011/SĐK\n02\tGiấy chứng nhận nuôi con nuôi (bản chính - mẫu sử dụng cho việc đăng ký nuôi con nuôi tại Ủy ban nhân dân cấp xã và Cơ quan đại diện Việt Nam ở nước ngoài)\tTP/CN-2011/CN.01\n\tMục II. Biểu mẫu do Bộ Tư pháp in, phát hành\t\n03\tQuyết định về việc cho trẻ em Việt Nam làm con nuôi nước ngoài (bản chính - mẫu sử dụng cho việc đăng ký nuôi con nuôi nước ngoài tại Ủy ban nhân dân cấp tỉnh)\tTP/CN-2011/CNNNg.01\n04\tGiấy phép hoạt động nuôi con nuôi nước ngoài tại Việt Nam (mẫu giấy phép do Bộ Tư pháp cấp cho tổ chức con nuôi nước ngoài)\tTP/CN-2011/CNNNg.03\n\tMục III. Biểu mẫu được đăng tải trên Cổng thông tin điện tử Bộ Tư pháp  \t\n05\tGiấy chứng nhận nuôi con nuôi (bản sao - mẫu sử dụng cho việc đăng ký nuôi con nuôi tại Ủy ban nhân dân cấp xã và Cơ quan đại diện Việt Nam ở nước ngoài)\tTP/CN-2011/CN.01.a\n06\tĐơn xin nhận con nuôi (dùng cho trường hợp nuôi con nuôi trong nước)\tTP/CN-2014/CN.02\n07\tTờ khai đăng ký việc nuôi con nuôi thực tế\tTP/CN-2014/CN.03\n08\t Tờ khai đăng ký lại việc nuôi con nuôi\tTP/CN-2011/CN.04\n09\tPhiếu đăng ký nhận con nuôi\tTP/CN-2011/CN.05\n10\tTờ khai hoàn cảnh gia đình của người nhận con nuôi (mẫu sử dụng cho người nhận con nuôi tại Ủy ban nhân dân cấp xã và Cơ quan đại diện Việt Nam ở nước ngoài)\tTP/CN-2011/CN.06\n11\tBiên bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ về việc cho trẻ em làm con nuôi trong nước\tTP/CN-2014/CN.07\n12\tBiên bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi\tTP/CN-2014/CN.07.a\n13\tBiên bản giao nhận con nuôi (dùng cho trường hợp nuôi con nuôi trong nước)\tTP/CN-2011/CN.08\n14\tBáo cáo tình hình phát triển của con nuôi (dùng cho trường hợp nuôi con nuôi trong nước)\tTP/CN-2011/CN.09\n15\t Giấy xác nhận ghi chú việc nuôi con nuôi đã đăng ký tại cơ quan có thẩm quyền của nước ngoài\tTP/CN-2011/CN.10\n16\tQuyết định về việc cho trẻ em Việt Nam làm con nuôi nước ngoài (bản sao - mẫu sử dụng cho việc đăng ký nuôi con nuôi nước ngoài tại Ủy ban nhân dân cấp tỉnh)\tTP/CN-2011/CNNNg.01.a\n17\tGiấy chứng nhận việc nuôi con nuôi nước ngoài (mẫu của Bộ Tư pháp chứng nhận việc cho trẻ em Việt Nam làm con nuôi nước ngoài được giải quyết theo đúng quy định của pháp luật Việt Nam)\tTP/CN-2014/CNNNg.02\n18\tĐơn xin nhận đích danh trẻ em Việt Nam làm con nuôi\tTP/CN-2014/CNNNg.04\n19\tĐơn xin nhận trẻ em Việt Nam làm con nuôi (không đích danh - dùng cho trường hợp người nhận con nuôi nộp hồ sơ thông qua tổ chức con nuôi nước ngoài được cấp phép hoạt động tại Việt Nam)\tTP/CN-2014/CNNNg.04.a\n20\tVăn bản về đặc điểm, sở thích, thói quen đáng lưu ý của trẻ em\tTP/CN-2014/CNNNg.05\n21\tBiên bản giao nhận con nuôi (dùng cho trường hợp nuôi con nuôi nước ngoài)\tTP/CN-2011/CNNNg.06\n22\tBáo cáo tình hình phát triển của con nuôi (dùng cho trường hợp nuôi con nuôi nước ngoài)\tTP/CN-2014/CNNNg.07\n23\tBiên bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ về việc cho trẻ em làm con nuôi nước ngoài\tTP/CN-2014/CNNNg.08\n24\t Đơn xin cấp phép hoạt động nuôi con nuôi nước ngoài tại Việt Nam\tTP/CN-2011/CNNNg.08.a\n25\tĐơn xin sửa đổi, gia hạn giấy phép hoạt động nuôi con nuôi nước ngoài tại Việt Nam\tTP/CN-2011/CNNNg.08.b\n26\tDanh sách trẻ em cần tìm gia đình thay thế (Danh sách 1)\tTP/CN-2014/DS.01\n27\t Danh sách trẻ em cần tìm gia đình thay thế ở nước ngoài (Danh sách 2)\tTP/CN-2014/DS.02\n\t\t2. Các loại biểu mẫu quy định tại khoản 1 Điều này được thiết kế để in, chụp trên giấy khổ A4 theo mẫu được đính kèm Thông tư này. \n\t\tViệc sử dụng biểu mẫu phải bảo đảm đúng quy cách, nội dung và hình thức quy định tại Thông tư này.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:21",
+            "block:22",
+            "block:23",
+            "block:24",
+            "block:25"
+          ],
+          "quote": "1. Điều 3 được sửa đổi như sau:\n\"1. Ban hành 27 loại biểu mẫu nuôi con nuôi với ký hiệu như quy định tại danh mục dưới đây:\nSTT\tLOẠI BIỂU MẪU\tKÝ HIỆU\n\tMục I. Biểu mẫu do Sở Tư pháp in, phát hành\t\n01\tSổ đăng ký nuôi con nuôi\tTP/CN-2011/SĐK\n02\tGiấy chứng nhận nuôi con nuôi (bản chính - mẫu sử dụng cho việc đăng ký nuôi con nuôi tại Ủy ban nhân dân cấp xã và Cơ quan đại diện Việt Nam ở nước ngoài)\tTP/CN-2011/CN.01\n\tMục II. Biểu mẫu do Bộ Tư pháp in, phát hành\t\n03\tQuyết định về việc cho trẻ em Việt Nam làm con nuôi nước ngoài (bản chính - mẫu sử dụng cho việc đăng ký nuôi con nuôi nước ngoài tại Ủy ban nhân dân cấp tỉnh)\tTP/CN-2011/CNNNg.01\n04\tGiấy phép hoạt động nuôi con nuôi nước ngoài tại Việt Nam (mẫu giấy phép do Bộ Tư pháp cấp cho tổ chức con nuôi nước ngoài)\tTP/CN-2011/CNNNg.03\n\tMục III. Biểu mẫu được đăng tải trên Cổng thông tin điện tử Bộ Tư pháp  \t\n05\tGiấy chứng nhận nuôi con nuôi (bản sao - mẫu sử dụng cho việc đăng ký nuôi con nuôi tại Ủy ban nhân dân cấp xã và Cơ quan đại diện Việt Nam ở nước ngoài)\tTP/CN-2011/CN.01.a\n06\tĐơn xin nhận con nuôi (dùng cho trường hợp nuôi con nuôi trong nước)\tTP/CN-2014/CN.02\n07\tTờ khai đăng ký việc nuôi con nuôi thực tế\tTP/CN-2014/CN.03\n08\t Tờ khai đăng ký lại việc nuôi con nuôi\tTP/CN-2011/CN.04\n09\tPhiếu đăng ký nhận con nuôi\tTP/CN-2011/CN.05\n10\tTờ khai hoàn cảnh gia đình của người nhận con nuôi (mẫu sử dụng cho người nhận con nuôi tại Ủy ban nhân dân cấp xã và Cơ quan đại diện Việt Nam ở nước ngoài)\tTP/CN-2011/CN.06\n11\tBiên bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ về việc cho trẻ em làm con nuôi trong nước\tTP/CN-2014/CN.07\n12\tBiên bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi\tTP/CN-2014/CN.07.a\n13\tBiên bản giao nhận con nuôi (dùng cho trường hợp nuôi con nuôi trong nước)\tTP/CN-2011/CN.08\n14\tBáo cáo tình hình phát triển của con nuôi (dùng cho trường hợp nuôi con nuôi trong nước)\tTP/CN-2011/CN.09\n15\t Giấy xác nhận ghi chú việc nuôi con nuôi đã đăng ký tại cơ quan có thẩm quyền của nước ngoài\tTP/CN-2011/CN.10\n16\tQuyết định về việc cho trẻ em Việt Nam làm con nuôi nước ngoài (bản sao - mẫu sử dụng cho việc đăng ký nuôi con nuôi nước ngoài tại Ủy ban nhân dân cấp tỉnh)\tTP/CN-2011/CNNNg.01.a\n17\tGiấy chứng nhận việc nuôi con nuôi nước ngoài (mẫu của Bộ Tư pháp chứng nhận việc cho trẻ em Việt Nam làm con nuôi nước ngoài được giải quyết theo đúng quy định của pháp luật Việt Nam)\tTP/CN-2014/CNNNg.02\n18\tĐơn xin nhận đích danh trẻ em Việt Nam làm con nuôi\tTP/CN-2014/CNNNg.04\n19\tĐơn xin nhận trẻ em Việt Nam làm con nuôi (không đích danh - dùng cho trường hợp người nhận con nuôi nộp hồ sơ thông qua tổ chức con nuôi nước ngoài được cấp phép hoạt động tại Việt Nam)\tTP/CN-2014/CNNNg.04.a\n20\tVăn bản về đặc điểm, sở thích, thói quen đáng lưu ý của trẻ em\tTP/CN-2014/CNNNg.05\n21\tBiên bản giao nhận con nuôi (dùng cho trường hợp nuôi con nuôi nước ngoài)\tTP/CN-2011/CNNNg.06\n22\tBáo cáo tình hình phát triển của con nuôi (dùng cho trường hợp nuôi con nuôi nước ngoài)\tTP/CN-2014/CNNNg.07\n23\tBiên bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ về việc cho trẻ em làm con nuôi nước ngoài\tTP/CN-2014/CNNNg.08\n24\t Đơn xin cấp phép hoạt động nuôi con nuôi nước ngoài tại Việt Nam\tTP/CN-2011/CNNNg.08.a\n25\tĐơn xin sửa đổi, gia hạn giấy phép hoạt động nuôi con nuôi nước ngoài tại Việt Nam\tTP/CN-2011/CNNNg.08.b\n26\tDanh sách trẻ em cần tìm gia đình thay thế (Danh sách 1)\tTP/CN-2014/DS.01\n27\t Danh sách trẻ em cần tìm gia đình thay thế ở nước ngoài (Danh sách 2)\tTP/CN-2014/DS.02\n\n2. Các loại biểu mẫu quy định tại khoản 1 Điều này được thiết kế để in, chụp trên giấy khổ A4 theo mẫu được đính kèm Thông tư này.\nViệc sử dụng biểu mẫu phải bảo đảm đúng quy cách, nội dung và hình thức quy định tại Thông tư này.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:21",
+            "block:22",
+            "block:23",
+            "block:24"
+          ],
+          "quote": "1. Ban hành 26 loại biểu mẫu và 01 loại Sổ đăng ký nuôi con nuôi với ký hiệu như quy định tại danh mục dưới đây:\nSTT\tLOẠI  BIỂU MẪU\tKÝ HIỆU\n\tMục I. Biểu mẫu do Sở Tư pháp in, phát hành\t\n01\tSổ đăng ký nuôi con nuôi\tTP/CN-2011/SĐK\n02\tGiấy chứng nhận nuôi con nuôi (bản chính - mẫu sử dụng cho việc đăng ký nuôi con nuôi tại Ủy ban nhân dân cấp xã và Cơ quan đại diện Việt Nam ở nước ngoài)\tTP/CN-2011/CN.01\n\tMục II. Biểu mẫu do Bộ Tư pháp in, phát hành\t\n03\tQuyết định về việc cho trẻ em Việt Nam làm con nuôi nước ngoài (bản chính - mẫu sử dụng cho việc đăng ký nuôi con nuôi có yếu tố nước ngoài tại Ủy ban nhân dân cấp tỉnh)\tTP/CN-2011/CNNNg.01\n04\tGiấy phép hoạt động nuôi con nuôi nước ngoài tại Việt Nam (mẫu giấy phép do Bộ Tư pháp cấp cho tổ chức con nuôi nước ngoài)\tTP/CN-2011/CNNNg.03\n\tMục III. Biểu mẫu được công bố trên Cổng thông tin điện tử của Bộ Tư pháp (được sử dụng miễn phí)\t\n05\tGiấy chứng nhận nuôi con nuôi (bản sao - mẫu sử dụng cho việc đăng ký nuôi con nuôi tại Ủy ban nhân dân cấp xã và Cơ quan đại diện Việt Nam ở nước ngoài)\tTP/CN-2011/CN.01.a\n06\tQuyết định về việc cho trẻ em Việt Nam làm con nuôi nước ngoài (bản sao - mẫu sử dụng cho việc đăng ký nuôi con nuôi có yếu tố nước ngoài tại Ủy ban nhân dân cấp tỉnh)\tTP/CN-2011/CNNNg.01.a\n07\tGiấy chứng nhận việc nuôi con nuôi nước ngoài (mẫu của Bộ Tư pháp chứng nhận việc cho trẻ em Việt Nam làm con nuôi ở nước ngoài được giải quyết theo đúng quy định của pháp luật Việt Nam)\tTP/CN-2011/CNNNg.02\n08\tĐơn xin nhận con nuôi\tTP/CN-2011/CN.02\n09\tTờ khai đăng ký việc nuôi con nuôi thực tế\tTP/CN-2011/CN.03\n10\t Tờ khai đăng ký lại việc nuôi con nuôi\tTP/CN-2011/CN.04\n11\t Phiếu đăng ký nhận con nuôi\tTP/CN-2011/CN.05\n12\tTờ khai hoàn cảnh gia đình của người nhận con nuôi (mẫu sử dụng cho người nhận con nuôi tại Ủy ban nhân dân cấp xã và Cơ quan đại diện Việt Nam ở nước ngoài)\tTP/CN-2011/CN.06\n13\tBiên bản lấy ý kiến về việc cho trẻ em làm con nuôi\tTP/CN-2011/CN.07.a\n14\tBiên bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi (dùng trong trường hợp trẻ em bị bỏ rơi đang sống tại cơ sở nuôi dưỡng)\tTP/CN-2011/CN.07.b\n15\tBiên bản giao nhận con nuôi (dùng cho trường hợp nuôi con nuôi trong nước)\tTP/CN-2011/CN.08\n16\tBáo cáo tình hình phát triển của con nuôi (dùng cho trường hợp nuôi con nuôi trong nước)\tTP/CN-2011/CN.09\n17\t Giấy xác nhận ghi chú việc nuôi con nuôi đã đăng ký tại cơ quan có thẩm quyền của nước ngoài\tTP/CN-2011/CN.10\n18\tĐơn xin nhận trẻ em Việt Nam làm con nuôi (dùng cho trường hợp xin đích danh)\tTP/CN-2011/CNNNg.04.a\n19\tĐơn xin nhận trẻ em Việt Nam làm con nuôi (dùng cho trường hợp xin không đích danh)\tTP/CN-2011/CNNNg.04.b\n20\tBản tóm tắt đặc điểm, sở thích, thói quen của trẻ em\tTP/CN-2011/CNNNg.05\n21\tBiên bản giao nhận con nuôi (dùng cho trường hợp nuôi con nuôi nước ngoài)\tTP/CN-2011/CNNNg.06\n22\tBáo cáo tình hình phát triển của con nuôi (dùng cho trường hợp nuôi con nuôi nước ngoài)\tTP/CN-2011/CNNNg.07\n23\t Đơn xin cấp phép hoạt động nuôi con nuôi nước ngoài tại Việt Nam\tTP/CN-2011/CNNNg.08.a\n24\tĐơn xin sửa đổi, gia hạn giấy phép hoạt động nuôi con nuôi nước ngoài tại Việt Nam\tTP/CN-2011/CNNNg.08.b\n25\tDanh sách trẻ em cần tìm gia đình thay thế trong nước (Danh sách 1)\tTP/CN-2011/DS.01\n26\tDanh sách trẻ em được nhận đích danh làm con nuôi (Danh sách 2)\tTP/CN-2011/DS.02\n27\tDanh sách trẻ em được xác nhận đủ điều kiện để cho làm con nuôi nước ngoài\tTP/CN-2011/DS.03\n2. Các loại biểu mẫu quy định tại khoản 1 Điều này được thiết kế để in, chụp trên giấy khổ A4.\nViệc sử dụng biểu mẫu phải bảo đảm đúng quy cách, nội dung và hình thức quy định tại Thông tư này; nghiêm cấm thay đổi quy cách, nội dung và hình thức của các loại biểu mẫu về nuôi con nuôi."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:30",
+            "block:31",
+            "block:32",
+            "block:33"
+          ],
+          "quote": "1. Ban hành 27 loại biểu mẫu nuôi con nuôi với ký hiệu như quy định tại danh mục dưới đây: \nSTT\tLOẠI BIỂU MẪU\tKÝ HIỆU\n\tMục I. Biểu mẫu do Sở Tư pháp in, phát hành\t\n01\tSổ đăng ký nuôi con nuôi\tTP/CN-2011/SĐK\n02\tGiấy chứng nhận nuôi con nuôi (bản chính - mẫu sử dụng cho việc đăng ký nuôi con nuôi tại Ủy ban nhân dân cấp xã và Cơ quan đại diện Việt Nam ở nước ngoài)\tTP/CN-2011/CN.01\n\tMục II. Biểu mẫu do Bộ Tư pháp in, phát hành\t\n03\tQuyết định về việc cho trẻ em Việt Nam làm con nuôi nước ngoài (bản chính - mẫu sử dụng cho việc đăng ký nuôi con nuôi nước ngoài tại Ủy ban nhân dân cấp tỉnh)\tTP/CN-2011/CNNNg.01\n04\tGiấy phép hoạt động nuôi con nuôi nước ngoài tại Việt Nam (mẫu giấy phép do Bộ Tư pháp cấp cho tổ chức con nuôi nước ngoài)\tTP/CN-2011/CNNNg.03\n\tMục III. Biểu mẫu được đăng tải trên Cổng thông tin điện tử Bộ Tư pháp  \t\n05\tGiấy chứng nhận nuôi con nuôi (bản sao - mẫu sử dụng cho việc đăng ký nuôi con nuôi tại Ủy ban nhân dân cấp xã và Cơ quan đại diện Việt Nam ở nước ngoài)\tTP/CN-2011/CN.01.a\n06\tĐơn xin nhận con nuôi (dùng cho trường hợp nuôi con nuôi trong nước)\tTP/CN-2014/CN.02\n07\tTờ khai đăng ký việc nuôi con nuôi thực tế\tTP/CN-2014/CN.03\n08\t Tờ khai đăng ký lại việc nuôi con nuôi\tTP/CN-2011/CN.04\n09\tPhiếu đăng ký nhận con nuôi\tTP/CN-2011/CN.05\n10\tTờ khai hoàn cảnh gia đình của người nhận con nuôi (mẫu sử dụng cho người nhận con nuôi tại Ủy ban nhân dân cấp xã và Cơ quan đại diện Việt Nam ở nước ngoài)\tTP/CN-2011/CN.06\n11\tBiên bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ về việc cho trẻ em làm con nuôi trong nước\tTP/CN-2014/CN.07\n12\tBiên bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi\tTP/CN-2014/CN.07.a\n13\tBiên bản giao nhận con nuôi (dùng cho trường hợp nuôi con nuôi trong nước)\tTP/CN-2011/CN.08\n14\tBáo cáo tình hình phát triển của con nuôi (dùng cho trường hợp nuôi con nuôi trong nước)\tTP/CN-2011/CN.09\n15\t Giấy xác nhận ghi chú việc nuôi con nuôi đã đăng ký tại cơ quan có thẩm quyền của nước ngoài\tTP/CN-2011/CN.10\n16\tQuyết định về việc cho trẻ em Việt Nam làm con nuôi nước ngoài (bản sao - mẫu sử dụng cho việc đăng ký nuôi con nuôi nước ngoài tại Ủy ban nhân dân cấp tỉnh)\tTP/CN-2011/CNNNg.01.a\n17\tGiấy chứng nhận việc nuôi con nuôi nước ngoài (mẫu của Bộ Tư pháp chứng nhận việc cho trẻ em Việt Nam làm con nuôi nước ngoài được giải quyết theo đúng quy định của pháp luật Việt Nam)\tTP/CN-2014/CNNNg.02\n18\tĐơn xin nhận đích danh trẻ em Việt Nam làm con nuôi\tTP/CN-2014/CNNNg.04\n19\tĐơn xin nhận trẻ em Việt Nam làm con nuôi (không đích danh - dùng cho trường hợp người nhận con nuôi nộp hồ sơ thông qua tổ chức con nuôi nước ngoài được cấp phép hoạt động tại Việt Nam)\tTP/CN-2014/CNNNg.04.a\n20\tVăn bản về đặc điểm, sở thích, thói quen đáng lưu ý của trẻ em\tTP/CN-2014/CNNNg.05\n21\tBiên bản giao nhận con nuôi (dùng cho trường hợp nuôi con nuôi nước ngoài)\tTP/CN-2011/CNNNg.06\n22\tBáo cáo tình hình phát triển của con nuôi (dùng cho trường hợp nuôi con nuôi nước ngoài)\tTP/CN-2014/CNNNg.07\n23\tBiên bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ về việc cho trẻ em làm con nuôi nước ngoài\tTP/CN-2014/CNNNg.08\n24\t Đơn xin cấp phép hoạt động nuôi con nuôi nước ngoài tại Việt Nam\tTP/CN-2011/CNNNg.08.a\n25\tĐơn xin sửa đổi, gia hạn giấy phép hoạt động nuôi con nuôi nước ngoài tại Việt Nam\tTP/CN-2011/CNNNg.08.b\n26\tDanh sách trẻ em cần tìm gia đình thay thế (Danh sách 1)\tTP/CN-2014/DS.01\n27\t Danh sách trẻ em cần tìm gia đình thay thế ở nước ngoài (Danh sách 2)\tTP/CN-2014/DS.02\n\t\t2. Các loại biểu mẫu quy định tại khoản 1 Điều này được thiết kế để in, chụp trên giấy khổ A4 theo mẫu được đính kèm Thông tư này. \n\t\tViệc sử dụng biểu mẫu phải bảo đảm đúng quy cách, nội dung và hình thức quy định tại Thông tư này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_007:2",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:26",
+          "block:27"
+        ],
+        "quote": "2. Điều 4 được sửa đổi như sau:\n\"1. Sở Tư pháp in, phát hành các biểu mẫu từ số thứ tự 01 đến số thứ tự 02 Mục I danh mục quy định tại khoản 1 Điều 3 Thông tư này. Biểu mẫu số thứ tự 01 được in đóng quyển gồm loại 100 trang và loại 200 trang.\n2. Bộ Tư pháp in, phát hành các biểu mẫu từ số thứ tự 03 đến số thứ tự 04 Mục II danh mục quy định tại khoản 1 Điều 3 Thông tư này.\n3. Các biểu mẫu từ số thứ tự 02 đến số thứ tự 04 danh mục quy định tại khoản 1 Điều 3 Thông tư này được in màu, có họa tiết hoa văn.\n4. Đăng tải trên Cổng thông tin điện tử Bộ Tư pháp (www.moj.gov.vn) 23 biểu mẫu từ số thứ tự 05 đến số thứ tự 27 Mục III danh mục quy định tại khoản 1 Điều 3 Thông tư này để các cơ quan, tổ chức, cá nhân có nhu cầu sử dụng thì truy cập Cổng thông tin điện tử của Bộ Tư pháp in và sử dụng miễn phí. Đối với những địa phương chưa có điều kiện sử dụng Internet, thì Sở Tư pháp hoặc Phòng Tư pháp tổ chức in, phát hành miễn phí các biểu mẫu này nhằm đáp ứng nhu cầu sử dụng của địa phương mình.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 4",
+      "target_unit_ids": [
+        "v1:n15"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "1. Sở Tư pháp in, phát hành một (01) loại sổ và một (01) loại biểu mẫu từ số thứ tự 01 đến số thứ tự 02 Mục I theo danh mục quy định tại Điều 3 của Thông tư này. Sổ đăng ký nuôi con nuôi được in đóng quyển gồm hai loại 100 trang và 200 trang.\n2. Bộ Tư pháp in, phát hành hai (02) loại biểu mẫu từ số thứ tự 03 đến số thứ tự 04 Mục II theo danh mục quy định tại Điều 3 của Thông tư này.\n3. Ba (03) loại biểu mẫu từ số thứ tự 02 đến số thứ tự 04 theo danh mục quy định tại Điều 3 của Thông tư này được in màu, có họa tiết hoa văn.\n4. Cục Con nuôi phối hợp Cục Công nghệ thông tin công bố trên Cổng thông tin điện tử của Bộ Tư pháp 23 loại biểu mẫu từ số thứ tự 05 đến số thứ tự 26 Mục III theo danh mục quy định tại Điều 3 của Thông tư này.\nCơ quan, tổ chức, cá nhân có nhu cầu sử dụng biểu mẫu về nuôi con nuôi từ số thứ tự 05 đến số thứ tự 26 Mục III theo danh mục quy định tại Điều 3 của Thông tư này được truy cập vào Cổng thông tin điện tử của Bộ Tư pháp (www.moj.gov.vn) để in và sử dụng miễn phí. Đối với những địa phương chưa có điều kiện sử dụng internet, thì Sở Tư pháp tổ chức in, phát hành miễn phí các biểu mẫu này nhằm đáp ứng nhu cầu sử dụng của địa phương mình.",
+      "after_text": "1. Sở Tư pháp in, phát hành các biểu mẫu từ số thứ tự 01 đến số thứ tự 02 Mục I danh mục quy định tại khoản 1 Điều 3 Thông tư này. Biểu mẫu số thứ tự 01 được in đóng quyển gồm loại 100 trang và loại 200 trang. \n\t\t2. Bộ Tư pháp in, phát hành các biểu mẫu từ số thứ tự 03 đến số thứ tự 04 Mục II danh mục quy định tại khoản 1 Điều 3 Thông tư này. \n\t\t3. Các biểu mẫu từ số thứ tự 02 đến số thứ tự 04 danh mục quy định tại khoản 1 Điều 3 Thông tư này được in màu, có họa tiết hoa văn. \n4. Đăng tải trên Cổng thông tin điện tử Bộ Tư pháp (www.moj.gov.vn) 23 biểu mẫu từ số thứ tự 05 đến số thứ tự 27 Mục III danh mục quy định tại khoản 1 Điều 3 Thông tư này để các cơ quan, tổ chức, cá nhân có nhu cầu sử dụng thì truy cập Cổng thông tin điện tử của Bộ Tư pháp in và sử dụng miễn phí. Đối với những địa phương chưa có điều kiện sử dụng Internet, thì Sở Tư pháp hoặc Phòng Tư pháp tổ chức in, phát hành miễn phí các biểu mẫu này nhằm đáp ứng nhu cầu sử dụng của địa phương mình.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:26",
+            "block:27"
+          ],
+          "quote": "2. Điều 4 được sửa đổi như sau:\n\"1. Sở Tư pháp in, phát hành các biểu mẫu từ số thứ tự 01 đến số thứ tự 02 Mục I danh mục quy định tại khoản 1 Điều 3 Thông tư này. Biểu mẫu số thứ tự 01 được in đóng quyển gồm loại 100 trang và loại 200 trang.\n2. Bộ Tư pháp in, phát hành các biểu mẫu từ số thứ tự 03 đến số thứ tự 04 Mục II danh mục quy định tại khoản 1 Điều 3 Thông tư này.\n3. Các biểu mẫu từ số thứ tự 02 đến số thứ tự 04 danh mục quy định tại khoản 1 Điều 3 Thông tư này được in màu, có họa tiết hoa văn.\n4. Đăng tải trên Cổng thông tin điện tử Bộ Tư pháp (www.moj.gov.vn) 23 biểu mẫu từ số thứ tự 05 đến số thứ tự 27 Mục III danh mục quy định tại khoản 1 Điều 3 Thông tư này để các cơ quan, tổ chức, cá nhân có nhu cầu sử dụng thì truy cập Cổng thông tin điện tử của Bộ Tư pháp in và sử dụng miễn phí. Đối với những địa phương chưa có điều kiện sử dụng Internet, thì Sở Tư pháp hoặc Phòng Tư pháp tổ chức in, phát hành miễn phí các biểu mẫu này nhằm đáp ứng nhu cầu sử dụng của địa phương mình.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:26",
+            "block:27",
+            "block:28",
+            "block:29",
+            "block:30"
+          ],
+          "quote": "1. Sở Tư pháp in, phát hành một (01) loại sổ và một (01) loại biểu mẫu từ số thứ tự 01 đến số thứ tự 02 Mục I theo danh mục quy định tại Điều 3 của Thông tư này. Sổ đăng ký nuôi con nuôi được in đóng quyển gồm hai loại 100 trang và 200 trang.\n2. Bộ Tư pháp in, phát hành hai (02) loại biểu mẫu từ số thứ tự 03 đến số thứ tự 04 Mục II theo danh mục quy định tại Điều 3 của Thông tư này.\n3. Ba (03) loại biểu mẫu từ số thứ tự 02 đến số thứ tự 04 theo danh mục quy định tại Điều 3 của Thông tư này được in màu, có họa tiết hoa văn.\n4. Cục Con nuôi phối hợp Cục Công nghệ thông tin công bố trên Cổng thông tin điện tử của Bộ Tư pháp 23 loại biểu mẫu từ số thứ tự 05 đến số thứ tự 26 Mục III theo danh mục quy định tại Điều 3 của Thông tư này.\nCơ quan, tổ chức, cá nhân có nhu cầu sử dụng biểu mẫu về nuôi con nuôi từ số thứ tự 05 đến số thứ tự 26 Mục III theo danh mục quy định tại Điều 3 của Thông tư này được truy cập vào Cổng thông tin điện tử của Bộ Tư pháp (www.moj.gov.vn) để in và sử dụng miễn phí. Đối với những địa phương chưa có điều kiện sử dụng internet, thì Sở Tư pháp tổ chức in, phát hành miễn phí các biểu mẫu này nhằm đáp ứng nhu cầu sử dụng của địa phương mình."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:36",
+            "block:37",
+            "block:38",
+            "block:39"
+          ],
+          "quote": "1. Sở Tư pháp in, phát hành các biểu mẫu từ số thứ tự 01 đến số thứ tự 02 Mục I danh mục quy định tại khoản 1 Điều 3 Thông tư này. Biểu mẫu số thứ tự 01 được in đóng quyển gồm loại 100 trang và loại 200 trang. \n\t\t2. Bộ Tư pháp in, phát hành các biểu mẫu từ số thứ tự 03 đến số thứ tự 04 Mục II danh mục quy định tại khoản 1 Điều 3 Thông tư này. \n\t\t3. Các biểu mẫu từ số thứ tự 02 đến số thứ tự 04 danh mục quy định tại khoản 1 Điều 3 Thông tư này được in màu, có họa tiết hoa văn. \n4. Đăng tải trên Cổng thông tin điện tử Bộ Tư pháp (www.moj.gov.vn) 23 biểu mẫu từ số thứ tự 05 đến số thứ tự 27 Mục III danh mục quy định tại khoản 1 Điều 3 Thông tư này để các cơ quan, tổ chức, cá nhân có nhu cầu sử dụng thì truy cập Cổng thông tin điện tử của Bộ Tư pháp in và sử dụng miễn phí. Đối với những địa phương chưa có điều kiện sử dụng Internet, thì Sở Tư pháp hoặc Phòng Tư pháp tổ chức in, phát hành miễn phí các biểu mẫu này nhằm đáp ứng nhu cầu sử dụng của địa phương mình."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_007:3",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:28",
+          "block:29"
+        ],
+        "quote": "3. Khoản 2 Điều 5 được sửa đổi như sau:\n\"2. Biểu mẫu Biên bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi, ký hiệu TP/CN-2014/CN.07.a, được sử dụng chung cho việc lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi trong nước và con nuôi nước ngoài.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 5 / khoản 2",
+      "target_unit_ids": [
+        "v1:n22"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "2. Biểu mẫu Biên bản lấy ý kiến về việc cho trẻ em làm con nuôi, ký hiệu TP/CN-2011/CN.07.a và biểu mẫu Biên bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi (dùng trong trường hợp trẻ em bị bỏ rơi đang sống tại cơ sở nuôi dưỡng), ký hiệu TP/CN-2011/CN.07.b, được sử dụng chung cho việc lấy ý kiến của những người liên quan về việc cho trẻ em làm con nuôi trong nước và làm con nuôi ở nước ngoài theo quy định tại Điều 20 và Điều 21 của Luật Nuôi con nuôi.",
+      "after_text": "2.[4] Biểu mẫu Biên bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi, ký hiệu TP/CN-2014/CN.07.a, được sử dụng chung cho việc lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi trong nước và con nuôi nước ngoài.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:28",
+            "block:29"
+          ],
+          "quote": "3. Khoản 2 Điều 5 được sửa đổi như sau:\n\"2. Biểu mẫu Biên bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi, ký hiệu TP/CN-2014/CN.07.a, được sử dụng chung cho việc lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi trong nước và con nuôi nước ngoài.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:33"
+          ],
+          "quote": "2. Biểu mẫu Biên bản lấy ý kiến về việc cho trẻ em làm con nuôi, ký hiệu TP/CN-2011/CN.07.a và biểu mẫu Biên bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi (dùng trong trường hợp trẻ em bị bỏ rơi đang sống tại cơ sở nuôi dưỡng), ký hiệu TP/CN-2011/CN.07.b, được sử dụng chung cho việc lấy ý kiến của những người liên quan về việc cho trẻ em làm con nuôi trong nước và làm con nuôi ở nước ngoài theo quy định tại Điều 20 và Điều 21 của Luật Nuôi con nuôi."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:47"
+          ],
+          "quote": "2.[4] Biểu mẫu Biên bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi, ký hiệu TP/CN-2014/CN.07.a, được sử dụng chung cho việc lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi trong nước và con nuôi nước ngoài."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_007:4",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:30",
+          "block:31"
+        ],
+        "quote": "4. Điểm c khoản 3 Điều 6 được sửa đổi như sau:\n\"c) Đối với trường hợp nuôi con nuôi trong nước mà cha mẹ đẻ có thỏa thuận bằng văn bản với cha mẹ nuôi về việc giữ lại các quyền, nghĩa vụ đối với con sau khi đã cho con làm con nuôi theo quy định tại khoản 4 Điều 24 của Luật nuôi con nuôi, thì phải ghi rõ cha mẹ đẻ còn quyền, nghĩa vụ gì, cha mẹ nuôi có quyền, nghĩa vụ gì trong số quyền, nghĩa vụ chăm sóc, nuôi dưỡng, cấp dưỡng, đại diện theo pháp luật, bồi thường thiệt hại, quản lý, định đoạt tài sản riêng đối với con đã cho làm con nuôi.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 6 / khoản 3 / điểm c",
+      "target_unit_ids": [
+        "v1:n29"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "c) Đối với trường hợp nuôi con nuôi trong nước mà cha mẹ đẻ có thỏa thuận bằng văn bản với cha mẹ nuôi về việc giữ lại các quyền, nghĩa vụ đối với con sau khi đã cho con làm con nuôi, thì ghi \"Cha mẹ đẻ và cha mẹ nuôi có thỏa thuận theo khoản 4 Điều 24 của Luật Nuôi con nuôi\".",
+      "after_text": "c)[5] Đối với trường hợp nuôi con nuôi trong nước mà cha mẹ đẻ có thỏa thuận bằng văn bản với cha mẹ nuôi về việc giữ lại các quyền, nghĩa vụ đối với con sau khi đã cho con làm con nuôi theo quy định tại khoản 4 Điều 24 của Luật nuôi con nuôi, thì phải ghi rõ cha mẹ đẻ còn quyền, nghĩa vụ gì, cha mẹ nuôi có quyền, nghĩa vụ gì trong số quyền, nghĩa vụ chăm sóc, nuôi dưỡng, cấp dưỡng, đại diện theo pháp luật, bồi thường thiệt hại, quản lý, định đoạt tài sản riêng đối với con đã cho làm con nuôi.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:30",
+            "block:31"
+          ],
+          "quote": "4. Điểm c khoản 3 Điều 6 được sửa đổi như sau:\n\"c) Đối với trường hợp nuôi con nuôi trong nước mà cha mẹ đẻ có thỏa thuận bằng văn bản với cha mẹ nuôi về việc giữ lại các quyền, nghĩa vụ đối với con sau khi đã cho con làm con nuôi theo quy định tại khoản 4 Điều 24 của Luật nuôi con nuôi, thì phải ghi rõ cha mẹ đẻ còn quyền, nghĩa vụ gì, cha mẹ nuôi có quyền, nghĩa vụ gì trong số quyền, nghĩa vụ chăm sóc, nuôi dưỡng, cấp dưỡng, đại diện theo pháp luật, bồi thường thiệt hại, quản lý, định đoạt tài sản riêng đối với con đã cho làm con nuôi.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:41"
+          ],
+          "quote": "c) Đối với trường hợp nuôi con nuôi trong nước mà cha mẹ đẻ có thỏa thuận bằng văn bản với cha mẹ nuôi về việc giữ lại các quyền, nghĩa vụ đối với con sau khi đã cho con làm con nuôi, thì ghi \"Cha mẹ đẻ và cha mẹ nuôi có thỏa thuận theo khoản 4 Điều 24 của Luật Nuôi con nuôi\"."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:56"
+          ],
+          "quote": "c)[5] Đối với trường hợp nuôi con nuôi trong nước mà cha mẹ đẻ có thỏa thuận bằng văn bản với cha mẹ nuôi về việc giữ lại các quyền, nghĩa vụ đối với con sau khi đã cho con làm con nuôi theo quy định tại khoản 4 Điều 24 của Luật nuôi con nuôi, thì phải ghi rõ cha mẹ đẻ còn quyền, nghĩa vụ gì, cha mẹ nuôi có quyền, nghĩa vụ gì trong số quyền, nghĩa vụ chăm sóc, nuôi dưỡng, cấp dưỡng, đại diện theo pháp luật, bồi thường thiệt hại, quản lý, định đoạt tài sản riêng đối với con đã cho làm con nuôi."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_007:5",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:32",
+          "block:33"
+        ],
+        "quote": "5. Điều 7 được bổ sung như sau:\n\"7. Người ghi Sổ phải ghi rõ trẻ em được nhận làm con nuôi có tình trạng sức khỏe bình thường hay trẻ em có nhu cầu đặc biệt vào Cột ghi chú.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 7 / khoản 7",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "7.[6] Người ghi Sổ phải ghi rõ trẻ em được nhận làm con nuôi có tình trạng sức khỏe bình thường hay trẻ em có nhu cầu đặc biệt vào Cột ghi chú.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:32",
+            "block:33"
+          ],
+          "quote": "5. Điều 7 được bổ sung như sau:\n\"7. Người ghi Sổ phải ghi rõ trẻ em được nhận làm con nuôi có tình trạng sức khỏe bình thường hay trẻ em có nhu cầu đặc biệt vào Cột ghi chú.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:55"
+          ],
+          "quote": "Nghiêm cấm việc tự ý tẩy xóa, sửa chữa, bổ sung làm sai lệch nội dung đã ghi trong Sổ đăng ký nuôi con nuôi, biểu mẫu về nuôi con nuôi."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:80"
+          ],
+          "quote": "7.[6] Người ghi Sổ phải ghi rõ trẻ em được nhận làm con nuôi có tình trạng sức khỏe bình thường hay trẻ em có nhu cầu đặc biệt vào Cột ghi chú."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [
+          {
+            "document_id": "v1",
+            "source_refs": [
+              "block:42",
+              "block:43",
+              "block:44",
+              "block:45",
+              "block:46",
+              "block:47",
+              "block:48",
+              "block:49",
+              "block:50",
+              "block:51",
+              "block:52",
+              "block:53",
+              "block:54",
+              "block:55"
+            ],
+            "quote": "Điều 7. Cách thức ghi Sổ đăng ký nuôi con nuôi\n1. Khi đăng ký việc nuôi con nuôi, công chức tư pháp hộ tịch tại Uỷ ban nhân dân cấp xã, cán bộ hộ tịch của Sở Tư pháp hoặc Viên chức lãnh sự (sau đây gọi chung là người thực hiện) phải tự mình ghi vào Sổ đăng ký nuôi con nuôi và  biểu mẫu nuôi con nuôi; nội dung ghi phải chính xác; chữ viết phải rõ ràng, đủ nét, không viết tắt, không tẩy xóa; viết cùng một loại mực tốt, màu đen. Đối với những nơi đã ứng dụng công nghệ thông tin trong đăng ký hộ tịch, thì nội dung cần ghi trong các biểu mẫu nuôi con nuôi có thể được in qua máy vi tính.\n2. Sổ đăng ký nuôi con nuôi phải được ghi liên tục theo thứ tự từng trang, không được bỏ trống, phải đóng dấu giáp lai từ trang đầu đến trang cuối của Sổ.\n3. Khi bắt đầu mở Sổ mới theo quy định tại Thông tư này, số đăng ký phải được ghi theo trật tự thời gian, bắt đầu từ số 01 đến hết ngày 31 tháng 12 của năm đó; trường hợp chưa hết năm mà hết Sổ thì phải sử dụng Sổ khác và lấy số tiếp theo của Sổ trước (xem Ví dụ 1 dưới đây). Nếu hết năm mà chưa hết Sổ, thì được sử dụng Sổ cho năm tiếp theo, nhưng trường hợp đăng ký đầu tiên của năm sau sẽ bắt đầu từ số 01 (xem Ví dụ 2 dưới đây).\n4. Số ghi trong biểu mẫu nuôi con nuôi là số ghi tại đầu trang Sổ đăng ký  nuôi con nuôi kèm theo năm đăng ký việc nuôi con nuôi đó; quyển số là số quyển sổ và năm mở Sổ đăng ký việc nuôi con nuôi.\nVí dụ 1: Sổ đăng ký nuôi con nuôi ở phường X. mở năm 2011 và trong năm 2011 phường X. sử dụng 02 quyển Sổ đăng ký nuôi con nuôi. Anh Nguyễn Văn A nhận nuôi cháu Nguyễn Hải Anh và được đăng ký nuôi con nuôi vào cuối năm 2011 ở số thứ tự 300, quyển số 02. Do đó, tại mục “số/quyển số” trong Giấy chứng nhận nuôi con nuôi của anh Nguyễn Văn A và cháu Nguyễn Hải Anh phải ghi rõ là:\n“Số: 300/2011.\nQuyển số: 02/2011”.\nVí dụ 2: Sổ đăng ký nuôi con nuôi ở phường Y. mở năm 2011 và trong năm 2011 chỉ đăng ký được 25 trường hợp. Sổ còn trang và được sử dụng tiếp cho năm 2012 mà không phải mở Sổ mới. Anh Nguyễn Văn B nhận nuôi cháu Nguyễn Hải Hà và là trường hợp đầu tiên được đăng ký nuôi con nuôi của năm 2012. Do đó, tại mục “số/quyển số” trong Giấy chứng nhận nuôi con nuôi của anh Nguyễn Văn B và cháu Nguyễn Hải Hà phải ghi rõ là:\n“Số: 01/2012.\nQuyển số: 01/2011”.\n5. Việc ghi các cột mục trong sổ, biểu mẫu nuôi con nuôi phải ghi theo đúng hướng dẫn sử dụng trong Sổ đăng ký nuôi con nuôi và Thông tư này.\n6. Trong khi đăng ký, nếu có sai sót do ghi chép trong Sổ đăng ký nuôi con nuôi, thì người thực hiện phải trực tiếp gạch bỏ phần sai sót, không được chữa đè lên chữ cũ, không được tẩy xóa để viết lại. Cột ghi chú những thay đổi của Sổ đăng ký nuôi con nuôi phải ghi rõ nội dung sửa; họ và tên, chữ ký của người đã sửa và ngày, tháng, năm sửa. Người thực hiện đóng dấu vào phần đã sửa chữa. Nếu có sai sót do ghi chép trong các biểu mẫu nuôi con nuôi, thì hủy  biểu mẫu đó và viết lại tờ khác.\nNghiêm cấm việc tự ý tẩy xóa, sửa chữa, bổ sung làm sai lệch nội dung đã ghi trong Sổ đăng ký nuôi con nuôi, biểu mẫu về nuôi con nuôi."
+          },
+          {
+            "document_id": "vbhn",
+            "source_refs": [
+              "block:57",
+              "block:58",
+              "block:59",
+              "block:60",
+              "block:61",
+              "block:62",
+              "block:63",
+              "block:64",
+              "block:65",
+              "block:66",
+              "block:67",
+              "block:68",
+              "block:69",
+              "block:70",
+              "block:71",
+              "block:72",
+              "block:73",
+              "block:74",
+              "block:75",
+              "block:76",
+              "block:77",
+              "block:78",
+              "block:79",
+              "block:80"
+            ],
+            "quote": "Điều 7. Cách thức ghi Sổ đăng ký nuôi con nuôi\n1. Khi đăng ký việc nuôi con nuôi, công chức tư pháp hộ tịch tại Ủy ban nhân dân cấp xã, cán bộ hộ tịch của Sở Tư pháp hoặc Viên chức lãnh sự (sau đây gọi \n4 Khoản này được sửa đổi theo quy định tại khoản 4 Điều 1 của Thông tư số 24/2014/TT-BTP sửa đổi, bổ sung một số điều của Thông tư số 12/2011/TT-BTP ngày 27 tháng 6 năm 2011 của Bộ Tư pháp về việc ban hành và hướng dẫn việc ghi chép, lưu trữ, sử dụng biểu mẫu nuôi con nuôi, có hiệu lực kể từ ngày 11 tháng 02 năm 2015. \n5 Điểm này được sửa đổi theo quy định tại khoản 5 Điều 1 của Thông tư số 24/2014/TT-BTP sửa đổi, bổ sung một số điều của Thông tư số 12/2011/TT-BTP ngày 27 tháng 6 năm 2011 của Bộ Tư pháp về việc ban hành và hướng dẫn việc ghi chép, lưu trữ, sử dụng biểu mẫu nuôi con nuôi, có hiệu lực kể từ ngày 11 tháng 02 năm 2015. \n\n\n76\tCÔNG BÁO/Số 295 + 296/Ngày 05-3-2015\nchung là người thực hiện) phải tự mình ghi vào Sổ đăng ký nuôi con nuôi và biểu mẫu nuôi con nuôi; nội dung ghi phải chính xác; chữ viết phải rõ ràng, đủ nét, không viết tắt, không tẩy xóa; viết cùng một loại mực tốt, màu đen. Đối với những nơi đã ứng dụng công nghệ thông tin trong đăng ký hộ tịch, thì nội dung cần ghi trong các biểu mẫu nuôi con nuôi có thể được in qua máy vi tính. \n\t\t2. Sổ đăng ký nuôi con nuôi phải được ghi liên tục theo thứ tự từng trang, không được bỏ trống, phải đóng dấu giáp lai từ trang đầu đến trang cuối của Sổ. \n3. Khi bắt đầu mở Sổ mới theo quy định tại Thông tư này, số đăng ký phải được ghi theo trật tự thời gian, bắt đầu từ số 01 đến hết ngày 31 tháng 12 của năm đó; trường hợp chưa hết năm mà hết Sổ thì phải sử dụng Sổ khác và lấy số tiếp theo của Sổ trước (xem Ví dụ 1 dưới đây). Nếu hết năm mà chưa hết Sổ, thì được sử dụng Sổ cho năm tiếp theo, nhưng trường hợp đăng ký đầu tiên của năm sau sẽ bắt đầu từ số 01 (xem Ví dụ 2 dưới đây). \n4. Số ghi trong biểu mẫu nuôi con nuôi là số ghi tại đầu trang Sổ đăng ký nuôi con nuôi kèm theo năm đăng ký việc nuôi con nuôi đó; quyển số là số quyển sổ và năm mở Sổ đăng ký việc nuôi con nuôi. \nVí dụ 1: Sổ đăng ký nuôi con nuôi ở phường X. mở năm 2011 và trong năm 2011 phường X. sử dụng 02 quyển Sổ đăng ký nuôi con nuôi. Anh Nguyễn Văn A nhận nuôi cháu Nguyễn Hải Anh và được đăng ký nuôi con nuôi vào cuối năm 2011 ở số thứ tự 300, quyển số 02. Do đó, tại mục “số/quyển số” trong Giấy chứng nhận nuôi con nuôi của anh Nguyễn Văn A và cháu Nguyễn Hải Anh phải ghi rõ là: \n“Số: 300/2011. \nQuyển số: 02/2011”. \nVí dụ 2: Sổ đăng ký nuôi con nuôi ở phường Y. mở năm 2011 và trong năm 2011 chỉ đăng ký được 25 trường hợp. Sổ còn trang và được sử dụng tiếp cho năm 2012 mà không phải mở Sổ mới. Anh Nguyễn Văn B nhận nuôi cháu Nguyễn Hải Hà và là trường hợp đầu tiên được đăng ký nuôi con nuôi của năm 2012. Do đó, tại mục “số/quyển số” trong Giấy chứng nhận nuôi con nuôi của anh Nguyễn Văn B và cháu Nguyễn Hải Hà phải ghi rõ là: \n“Số: 01/2012. \nQuyển số: 01/2011”. \n\t\t5. Việc ghi các cột mục trong sổ, biểu mẫu nuôi con nuôi phải ghi theo đúng hướng dẫn sử dụng trong Sổ đăng ký nuôi con nuôi và Thông tư này. \n6. Trong khi đăng ký, nếu có sai sót do ghi chép trong Sổ đăng ký nuôi con nuôi, thì người thực hiện phải trực tiếp gạch bỏ phần sai sót, không được chữa đè lên chữ cũ, không được tẩy xóa để viết lại. Cột ghi chú những thay đổi của Sổ đăng ký nuôi con nuôi phải ghi rõ nội dung sửa; họ và tên, chữ ký của người đã sửa và ngày, tháng, năm sửa. Người thực hiện đóng dấu vào phần đã sửa chữa. Nếu có sai sót do ghi chép trong các biểu mẫu nuôi con nuôi, thì hủy biểu mẫu đó và viết lại tờ khác. \n\n\nCÔNG BÁO/Số 295 + 296/Ngày 05-3-2015\t77\n\t\tNghiêm cấm việc tự ý tẩy xóa, sửa chữa, bổ sung làm sai lệch nội dung đã ghi trong Sổ đăng ký nuôi con nuôi, biểu mẫu về nuôi con nuôi. \n\t7.[6] Người ghi Sổ phải ghi rõ trẻ em được nhận làm con nuôi có tình trạng sức khỏe bình thường hay trẻ em có nhu cầu đặc biệt vào Cột ghi chú."
+          }
+        ],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ],
+  "editorial_notes": {
+    "case_007:3": [
+      {
+        "offset": 2,
+        "marker": "[4]"
+      }
+    ],
+    "case_007:4": [
+      {
+        "offset": 2,
+        "marker": "[5]"
+      }
+    ],
+    "case_007:5": [
+      {
+        "offset": 2,
+        "marker": "[6]"
+      }
+    ]
+  },
+  "scope_note": "Bản Công báo S xác nhận khoảng trắng ở “với những”. Chỉ sửa lỗi dính chữ này trong bản sao S; không sửa kho nguồn."
+}

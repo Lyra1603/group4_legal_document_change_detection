@@ -82,7 +82,7 @@ class ScopeReviewTests(unittest.TestCase):
                     self.assertTrue(held["blocks"][ref["document"]+":block:"+str(block)].strip())
 
     def test_valid_neighbours_survive(self):
-        from .test_civil_dependencies import pair
+        from test.context_suite.test_civil_dependencies import pair
         for rule,a,b in [
             ("SD-01","Bên mua phải đặt cọc.","Đặt cọc là việc giao tài sản."),
             ("SD-09","Thế chấp có hiệu lực kể từ khi đăng ký.","Thời điểm đăng ký là thời điểm ghi vào sổ."),

@@ -1,0 +1,333 @@
+{
+  "status": "MISSING_SOURCE",
+  "missing": [
+    "vbhn"
+  ],
+  "metadata": {
+    "v1_id": "32442",
+    "s_id": "75724",
+    "vbhn_id": "116988",
+    "v1_number": "110/2013/NĐ-CP",
+    "s_number": "67/2015/NĐ-CP",
+    "vbhn_number": "462/VBHN-BTP",
+    "s_type": "Nghị định",
+    "directive_estimate": "",
+    "preferred": "0",
+    "id": "116988",
+    "title": "Văn bản hợp nhất số 462/VBHN-BTP Quy định xử phạt vi phạm hành chính trong lĩnh vực bổ trợ tư pháp, hành chính tư pháp, hôn nhân và gia đình, thi hành án dân sự, phá sản doanh nghiệp, hợp tác xã",
+    "so_ky_hieu": "462/VBHN-BTP",
+    "v1_in_civil": "1",
+    "s_in_civil": "1"
+  },
+  "article_candidates": [],
+  "possible_instructions": [
+    {
+      "p": 2,
+      "text": "Sửa đổi, bổ sung một số điều của Nghị định số 110/2013/NĐ-CP ngày 24 tháng 9 năm 2013 "
+    },
+    {
+      "p": 13,
+      "text": "Căn cứ Luật sửa đổi, bổ sung một số điều của Luật Thi hành án dân sự ngày 25 tháng 11 năm 2014;"
+    },
+    {
+      "p": 17,
+      "text": "Chính phủ ban hành Nghị định sửa đổi, bổ sung một số điều của Nghị định số 110/2013/NĐ-CP ngày 24 tháng 9 năm 2013 của Chính phủ quy định xử phạt vi phạm hành chính trong lĩnh vực bổ trợ tư pháp, hành chính tư pháp, hôn nhân và gia đình, thi hành án dân sự, phá sản doanh nghiệp, hợp tác xã."
+    },
+    {
+      "p": 18,
+      "text": "Điều 1. Sửa đổi, bổ sung một số điều của Nghị định số 110/2013/NĐ-CP ngày 24 tháng 9 năm 2013 của Chính phủ quy định xử phạt vi phạm hành chính trong lĩnh vực bổ trợ tư pháp, hành chính tư pháp, hôn nhân và gia đình, thi hành án dân sự, phá sản doanh nghiệp, hợp tác xã"
+    },
+    {
+      "p": 19,
+      "text": "1. Sửa đổi Điểm a, Điểm c, Điểm d Khoản 2 Điều 2 như sau:"
+    },
+    {
+      "p": 25,
+      "text": "2. Sửa đổi Khoản 2 Điều 4 như sau:"
+    },
+    {
+      "p": 27,
+      "text": "3. Sửa đổi, bổ sung Điều 11 như sau:"
+    },
+    {
+      "p": 40,
+      "text": "a) Hủy bỏ giấy tờ giả đối với hành vi quy định tại Điểm a và Điểm b Khoản 2, Khoản 3 Điều này;"
+    },
+    {
+      "p": 42,
+      "text": "4. Sửa đổi, bổ sung Điều 12 như sau:"
+    },
+    {
+      "p": 50,
+      "text": "Hủy bỏ giấy tờ, văn bản giả đối với hành vi quy định tại Khoản 2 và Khoản 3 Điều này.”"
+    },
+    {
+      "p": 51,
+      "text": "5. Bãi bỏ Điểm b Khoản 1, Điểm h Khoản 2 Điều 13."
+    },
+    {
+      "p": 52,
+      "text": "6. Sửa đổi tên Điều 13, Điểm a, Điểm b, Điểm đ, Điểm 1 Khoản 2 Điều 13 như sau:"
+    },
+    {
+      "p": 59,
+      "text": "7. Bổ sung Điểm k Khoản 2, Khoản 3 Điều 13 như sau:"
+    },
+    {
+      "p": 62,
+      "text": "8. Sửa đổi Điểm a, Điểm đ Khoản 1 Điều 14 như sau:"
+    },
+    {
+      "p": 67,
+      "text": "9. Bổ sung Điểm e Khoản 1 Điều 14 như sau:"
+    },
+    {
+      "p": 69,
+      "text": "10. Sửa đổi Điểm a, Điểm b, Điểm d, Điểm đ Khoản 2 Điều 14 như sau:"
+    },
+    {
+      "p": 75,
+      "text": "11. Bổ sung Điểm e, Điểm g, Điểm h Khoản 2 Điều 14 như sau:"
+    },
+    {
+      "p": 80,
+      "text": "12. Sửa đổi Điểm a, Điểm b, Điểm d, Điểm e Khoản 3 Điều 14 như sau:"
+    },
+    {
+      "p": 84,
+      "text": "d) Công chứng sửa đổi, bổ sung, hủy bỏ hợp đồng, giao dịch đã được công chứng mà không có sự thỏa thuận, cam kết bằng văn bản của tất cả những người đã tham gia hợp đồng, giao dịch đó; không được thực hiện tại tổ chức hành nghề công chứng đã công chứng hợp đồng, giao dịch đó trừ trường hợp pháp luật có quy định khác;"
+    },
+    {
+      "p": 86,
+      "text": "13. Bổ sung Điểm h, Điểm i, Điểm k, Điểm 1 Khoản 3 Điều 14 như sau:"
+    },
+    {
+      "p": 91,
+      "text": "14. Sửa đổi Điểm b Khoản 5 Điều 14 như sau:"
+    },
+    {
+      "p": 94,
+      "text": "15. Sửa đổi, bổ sung Điểm a, Điểm b Khoản 7 Điều 14 như sau:"
+    },
+    {
+      "p": 95,
+      "text": "“7. Hình thức xử phạt bổ sung:"
+    },
+    {
+      "p": 98,
+      "text": "16. Sửa đổi Điểm b Khoản 8 Điều 14 như sau:"
+    },
+    {
+      "p": 101,
+      "text": "17. Sửa đổi Điểm a, Điểm c Khoản 1 Điều 15 như sau:"
+    },
+    {
+      "p": 106,
+      "text": "18. Bổ sung Điểm d, Điểm đ, Điểm e, Điểm g Khoản 2 Điều 15 như sau:"
+    },
+    {
+      "p": 112,
+      "text": "19. Sửa đổi Điểm a, Điểm b Khoản 3 Điều 15 như sau:"
+    },
+    {
+      "p": 116,
+      "text": "20. Bãi bỏ Điểm b Khoản 4 Điều 15."
+    },
+    {
+      "p": 117,
+      "text": "21. Sửa đổi Điểm c, Điểm d, Điểm đ Khoản 4 Điều 15 như sau:"
+    },
+    {
+      "p": 122,
+      "text": "22. Bổ sung Điểm e, Điểm g, Điểm h, Điểm i Khoản 4 Điều 15 như sau:"
+    },
+    {
+      "p": 128,
+      "text": "23. Sửa đổi Khoản 5 Điều 15 như sau:"
+    },
+    {
+      "p": 130,
+      "text": "24. Sửa đổi Khoản 6 Điều 15 như sau:"
+    },
+    {
+      "p": 132,
+      "text": "25. Sửa đổi Điểm b Khoản 7 Điều 15 như sau:"
+    },
+    {
+      "p": 135,
+      "text": "26. Bổ sung Điều 15a như sau:"
+    },
+    {
+      "p": 138,
+      "text": "27. Sửa đổi Khoản 1, Điểm b Khoản 2 Điều 24 như sau:"
+    },
+    {
+      "p": 143,
+      "text": "28. Bổ sung Điểm c, Điểm d, Điểm đ, Điểm e Khoản 2 Điều 24 như sau:"
+    },
+    {
+      "p": 149,
+      "text": "29. Bổ sung Điểm c, Điểm d, Điểm đ, Điểm e, Điểm g, Điểm h, Điểm i, Điểm k, Điểm 1 Khoản 3 Điều 24 như sau:"
+    },
+    {
+      "p": 160,
+      "text": "30. Bổ sung Khoản 3a Điều 24 như sau:"
+    },
+    {
+      "p": 170,
+      "text": "31. Sửa đổi, bổ sung Khoản 4 Điều 24 như sau:"
+    },
+    {
+      "p": 172,
+      "text": "a) Hủy bỏ giấy tờ giả đối với hành vi quy định tại Điểm a và Điểm b Khoản 2 và Điểm a và Điểm b Khoản 3 Điều này."
+    },
+    {
+      "p": 174,
+      "text": "32. Bổ sung Điểm c, Điểm d, Điểm đ Khoản 2, Điểm đ Khoản 4 Điều 29 như sau:"
+    },
+    {
+      "p": 182,
+      "text": "33. Bổ sung Điểm d Khoản 2 Điều 30 như sau:"
+    },
+    {
+      "p": 186,
+      "text": "34. Thay thế Điều 41 như sau:"
+    },
+    {
+      "p": 195,
+      "text": "a) Không lấy ý kiến Bộ Tư pháp trước khi phê duyệt sửa đổi, bổ sung văn kiện chương trình, dự án hợp tác pháp luật theo quy định tại Khoản 1 Điều 9 Nghị định số 113/2014/NĐ-CP;"
+    },
+    {
+      "p": 202,
+      "text": "35. Sửa đổi tên Điều 48, Điểm d, Điểm đ, Điểm e Khoản 1, Điểm a Khoản 2 và bổ sung Điểm b Khoản 2 Điều 48 như sau:"
+    },
+    {
+      "p": 211,
+      "text": "36. Sửa đổi, bổ sung Khoản 2 Điều 52 như sau:"
+    },
+    {
+      "p": 217,
+      "text": "37. Sửa đổi Điều 53 như sau:"
+    },
+    {
+      "p": 220,
+      "text": "38. Sửa đổi Điều 54 như sau:"
+    },
+    {
+      "p": 223,
+      "text": "39. Bổ sung Điều 54a như sau:"
+    },
+    {
+      "p": 226,
+      "text": "40. Sửa đổi Điều 55 như sau:"
+    },
+    {
+      "p": 229,
+      "text": "41. Sửa đổi Điều 57 như sau:"
+    },
+    {
+      "p": 232,
+      "text": "42. Sửa đổi Điều 58 như sau:"
+    },
+    {
+      "p": 245,
+      "text": "43. Sửa đổi, bổ sung Điều 59 như sau:"
+    },
+    {
+      "p": 249,
+      "text": "44. Sửa đổi Điều 60 như sau:"
+    },
+    {
+      "p": 257,
+      "text": "45. Sửa đổi tên Điều và Điều 61 như sau:"
+    },
+    {
+      "p": 261,
+      "text": "46. Bãi bỏ Điều 62."
+    },
+    {
+      "p": 262,
+      "text": "47. Sửa đổi Điều 63 như sau:"
+    },
+    {
+      "p": 265,
+      "text": "48. Sửa đổi Điều 64 như sau:"
+    },
+    {
+      "p": 268,
+      "text": "49. Bổ sung Điều 64a, Điều 64b và Điều 64c như sau:"
+    },
+    {
+      "p": 274,
+      "text": "Hủy bỏ giấy tờ giả đối với hành vi quy định tại Khoản 2 và Khoản 3 Điều này.”"
+    },
+    {
+      "p": 297,
+      "text": "6. Hình thức xử phạt bổ sung:"
+    },
+    {
+      "p": 301,
+      "text": "a) Hủy bỏ giấy tờ giả đối với hành vi quy định tại Khoản 4, Điểm a Khoản 5 Điều này;"
+    },
+    {
+      "p": 314,
+      "text": "50. Sửa đổi các Điểm b, Điểm c, Điểm d, Điểm e, Điểm g, Điểm k Khoản 2 Điều 65 như sau:"
+    },
+    {
+      "p": 323,
+      "text": "51. Bổ sung Điểm n, Điểm o Khoản 2 Điều 65 như sau:"
+    },
+    {
+      "p": 327,
+      "text": "52. Sửa đổi Điểm b, Điểm d Khoản 3 Điều 66 như sau:"
+    },
+    {
+      "p": 332,
+      "text": "53. Sửa đổi Điểm b Khoản 1 Điều 67 như sau:"
+    },
+    {
+      "p": 336,
+      "text": "54. Bổ sung Khoản 1a, Khoản 1b Điều 67 như sau:"
+    },
+    {
+      "p": 343,
+      "text": "55. Sửa đổi Điểm b, Điểm d Khoản 2, Điểm b, Điểm d Khoản 3 Điều 67 như sau:"
+    },
+    {
+      "p": 350,
+      "text": "56. Bổ sung Khoản 3a, Khoản 3b Điều 67 như sau:"
+    },
+    {
+      "p": 361,
+      "text": "57. Sửa đổi Điểm b, Điểm d Khoản 4 Điều 67 như sau:"
+    },
+    {
+      "p": 365,
+      "text": "58. Bãi bỏ Khoản 3 Điều 68."
+    },
+    {
+      "p": 366,
+      "text": "59. Sửa đổi Điều 70 như sau:"
+    },
+    {
+      "p": 370,
+      "text": "60. Sửa đổi Điều 71 như sau:"
+    },
+    {
+      "p": 373,
+      "text": "61. Sửa đổi Khoản 1 Điều 72,như sau:"
+    },
+    {
+      "p": 379,
+      "text": "62. Sửa đổi Điểm a, Điểm b, bổ sung Điểm c, Điểm d Khoản 2 Điều 72 như sau:"
+    },
+    {
+      "p": 385,
+      "text": "63. Bãi bỏ Điểm c Khoản 3 Điều 72 của Nghị định số 110/2013/NĐ-CP."
+    },
+    {
+      "p": 386,
+      "text": "64. Sửa đổi Khoản 5 Điều 72 như sau:"
+    }
+  ]
+}

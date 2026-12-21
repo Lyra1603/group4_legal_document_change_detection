@@ -1,0 +1,548 @@
+{
+  "case_id": "case_010",
+  "revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+  "sources": {
+    "v1": {
+      "id": "161116",
+      "number": "08/2023/TT-NHNN"
+    },
+    "s": {
+      "id": "168278",
+      "number": "19/2024/TT-NHNN"
+    },
+    "vbhn": {
+      "id": "170741",
+      "number": "24/VBHN-NHNN"
+    }
+  },
+  "scope_note": "Điều 1 S thay đổi quy định về vay nước ngoài. Không tính sửa đổi Thông tư khác.",
+  "directives": [
+    {
+      "amendment_id": "case_010:1",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:16",
+          "block:17"
+        ],
+        "quote": "1. Bổ sung khoản 9 vào Điều 3 như sau:\n\"9. Khoản vay nước ngoài phát sinh từ nghiệp vụ phát hành Thư tín dụng của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài (ngân hàng phát hành) là khoản vay hình thành từ nghiệp vụ phát hành thư tín dụng trả chậm có điều khoản thanh toán trả ngay hoặc trả trước ngày đến hạn thư tín dụng theo quy định của pháp luật hiện hành về nghiệp vụ thư tín dụng và các hoạt động kinh doanh khác liên quan đến thư tín dụng. Trong đó, ngân hàng phát hành (bên đi vay) nhận khoản tín dụng từ ngân hàng hoàn trả (bên cho vay) là người không cư trú khi ngân hàng hoàn trả thanh toán cho bên thụ hưởng bằng nguồn tiền của ngân hàng hoàn trả trước ngày đến hạn thư tín dụng theo thỏa thuận tại thư tín dụng.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 3 / khoản 9",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "9.2 Khoản vay nước ngoài phát sinh từ nghiệp vụ phát hành Thư tín dụng của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài (ngân hàng phát hành) là khoản\nvay hình thành từ nghiệp vụ phát hành thư tín dụng trả chậm có điều khoản thanh toán trả ngay hoặc trả trước ngày đến hạn thư tín dụng theo quy định của pháp luật hiện hành về nghiệp vụ thư tín dụng và các hoạt động kinh doanh khác liên quan đến thư tín dụng. Trong đó, ngân hàng phát hành (bên đi vay) nhận khoản tín dụng từ ngân hàng hoàn trả (bên cho vay) là người không cư trú khi ngân hàng hoàn trả thanh toán cho bên thụ hưởng bằng nguồn tiền của ngân hàng hoàn trả trước ngày đến hạn thư tín dụng theo thỏa thuận tại thư tín dụng.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:16",
+            "block:17"
+          ],
+          "quote": "1. Bổ sung khoản 9 vào Điều 3 như sau:\n\"9. Khoản vay nước ngoài phát sinh từ nghiệp vụ phát hành Thư tín dụng của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài (ngân hàng phát hành) là khoản vay hình thành từ nghiệp vụ phát hành thư tín dụng trả chậm có điều khoản thanh toán trả ngay hoặc trả trước ngày đến hạn thư tín dụng theo quy định của pháp luật hiện hành về nghiệp vụ thư tín dụng và các hoạt động kinh doanh khác liên quan đến thư tín dụng. Trong đó, ngân hàng phát hành (bên đi vay) nhận khoản tín dụng từ ngân hàng hoàn trả (bên cho vay) là người không cư trú khi ngân hàng hoàn trả thanh toán cho bên thụ hưởng bằng nguồn tiền của ngân hàng hoàn trả trước ngày đến hạn thư tín dụng theo thỏa thuận tại thư tín dụng.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:18",
+            "block:19",
+            "block:20",
+            "block:21",
+            "block:22",
+            "block:23",
+            "block:24",
+            "block:25",
+            "block:26",
+            "block:27"
+          ],
+          "quote": "Điều 3. Giải thích từ ngữ\nTrong Thông tư này, các từ ngữ dưới đây được hiểu như sau:\n1. Khoản vay ngắn hạn nước ngoài tự vay, tự trả (sau đây gọi là khoản vay ngắn hạn nước ngoài) là khoản vay nước ngoài không được Chính phủ bảo lãnh có thời hạn vay đến 01 năm.\n2. Khoản vay trung, dài hạn nước ngoài tự vay, tự trả (sau đây gọi là khoản vay trung, dài hạn nước ngoài) là khoản vay nước ngoài không được Chính phủ bảo lãnh có thời hạn vay trên 01 năm.\n3. Dự án đầu tư là các dự án được cấp có thẩm quyền cấp Giấy chứng nhận đầu tư, Giấy chứng nhận đăng ký đầu tư hoặc văn bản chấp thuận chủ trương đầu tư theo quy định của pháp luật về đầu tư và các quy định khác của pháp luật có liên quan.\n4. Dự án khác là các dự án không thuộc trường hợp dự án đầu tư quy định tại khoản 3 Điều này.\n5. Chi phí vay nước ngoài là tổng mức chi phí quy đổi theo tỷ lệ phần trăm hàng năm tính trên giá trị khoản vay, bao gồm lãi suất vay nước ngoài và các chi phí khác có liên quan đến khoản vay nước ngoài mà bên đi vay chắc chắn phải trả cho bên cho vay, các bên bảo đảm khoản vay, bên bảo hiểm khoản vay, các đại lý và các bên liên quan khác.\n6. Cơ cấu lại khoản nợ nước ngoài là việc trả khoản nợ nước ngoài hiện hữu từ nguồn vốn vay nước ngoài mới.\n7. Khoản vay nước ngoài bằng đồng Việt Nam là khoản vay nước ngoài được rút vốn vào tài khoản vay, trả nợ nước ngoài bằng đồng Việt Nam của bên đi vay hoặc nghĩa vụ nợ của khoản vay được xác định bằng đồng Việt Nam.\n8. Nghĩa vụ nợ của khoản vay được xác định bằng đồng Việt Nam là việc khoản vay được rút vốn bằng ngoại tệ nhưng giá trị nhận nợ theo thỏa thuận vay nước ngoài được ghi nhận bằng đồng Việt Nam theo tỷ giá mua, bán ngoại tệ được niêm yết bởi tổ chức tín dụng do các bên thỏa thuận."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:55",
+            "block:58"
+          ],
+          "quote": "9.2 Khoản vay nước ngoài phát sinh từ nghiệp vụ phát hành Thư tín dụng của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài (ngân hàng phát hành) là khoản\nvay hình thành từ nghiệp vụ phát hành thư tín dụng trả chậm có điều khoản thanh toán trả ngay hoặc trả trước ngày đến hạn thư tín dụng theo quy định của pháp luật hiện hành về nghiệp vụ thư tín dụng và các hoạt động kinh doanh khác liên quan đến thư tín dụng. Trong đó, ngân hàng phát hành (bên đi vay) nhận khoản tín dụng từ ngân hàng hoàn trả (bên cho vay) là người không cư trú khi ngân hàng hoàn trả thanh toán cho bên thụ hưởng bằng nguồn tiền của ngân hàng hoàn trả trước ngày đến hạn thư tín dụng theo thỏa thuận tại thư tín dụng."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [
+          {
+            "document_id": "v1",
+            "source_refs": [
+              "block:18",
+              "block:19",
+              "block:20",
+              "block:21",
+              "block:22",
+              "block:23",
+              "block:24",
+              "block:25",
+              "block:26",
+              "block:27"
+            ],
+            "quote": "Điều 3. Giải thích từ ngữ\nTrong Thông tư này, các từ ngữ dưới đây được hiểu như sau:\n1. Khoản vay ngắn hạn nước ngoài tự vay, tự trả (sau đây gọi là khoản vay ngắn hạn nước ngoài) là khoản vay nước ngoài không được Chính phủ bảo lãnh có thời hạn vay đến 01 năm.\n2. Khoản vay trung, dài hạn nước ngoài tự vay, tự trả (sau đây gọi là khoản vay trung, dài hạn nước ngoài) là khoản vay nước ngoài không được Chính phủ bảo lãnh có thời hạn vay trên 01 năm.\n3. Dự án đầu tư là các dự án được cấp có thẩm quyền cấp Giấy chứng nhận đầu tư, Giấy chứng nhận đăng ký đầu tư hoặc văn bản chấp thuận chủ trương đầu tư theo quy định của pháp luật về đầu tư và các quy định khác của pháp luật có liên quan.\n4. Dự án khác là các dự án không thuộc trường hợp dự án đầu tư quy định tại khoản 3 Điều này.\n5. Chi phí vay nước ngoài là tổng mức chi phí quy đổi theo tỷ lệ phần trăm hàng năm tính trên giá trị khoản vay, bao gồm lãi suất vay nước ngoài và các chi phí khác có liên quan đến khoản vay nước ngoài mà bên đi vay chắc chắn phải trả cho bên cho vay, các bên bảo đảm khoản vay, bên bảo hiểm khoản vay, các đại lý và các bên liên quan khác.\n6. Cơ cấu lại khoản nợ nước ngoài là việc trả khoản nợ nước ngoài hiện hữu từ nguồn vốn vay nước ngoài mới.\n7. Khoản vay nước ngoài bằng đồng Việt Nam là khoản vay nước ngoài được rút vốn vào tài khoản vay, trả nợ nước ngoài bằng đồng Việt Nam của bên đi vay hoặc nghĩa vụ nợ của khoản vay được xác định bằng đồng Việt Nam.\n8. Nghĩa vụ nợ của khoản vay được xác định bằng đồng Việt Nam là việc khoản vay được rút vốn bằng ngoại tệ nhưng giá trị nhận nợ theo thỏa thuận vay nước ngoài được ghi nhận bằng đồng Việt Nam theo tỷ giá mua, bán ngoại tệ được niêm yết bởi tổ chức tín dụng do các bên thỏa thuận."
+          },
+          {
+            "document_id": "vbhn",
+            "source_refs": [
+              "block:36",
+              "block:37",
+              "block:47",
+              "block:48",
+              "block:49",
+              "block:50",
+              "block:51",
+              "block:52",
+              "block:53",
+              "block:54",
+              "block:55",
+              "block:58"
+            ],
+            "quote": "Điều 3. Giải thích từ ngữ\nTrong Thông tư này, các từ ngữ dưới đây được hiểu như sau:\n1. Khoản vay ngắn hạn nước ngoài tự vay, tự trả (sau đây gọi là khoản vay ngắn hạn nước ngoài) là khoản vay nước ngoài không được Chính phủ bảo lãnh có thời hạn vay đến 01 năm.\n2. Khoản vay trung, dài hạn nước ngoài tự vay, tự trả (sau đây gọi là khoản vay trung, dài hạn nước ngoài) là khoản vay nước ngoài không được Chính phủ bảo lãnh có thời hạn vay trên 01 năm.\n3. Dự án đầu tư là các dự án được cấp có thẩm quyền cấp Giấy chứng nhận đầu tư, Giấy chứng nhận đăng ký đầu tư hoặc văn bản chấp thuận chủ trương đầu tư theo quy định của pháp luật về đầu tư và các quy định khác của pháp luật có liên quan.\n4. Dự án khác là các dự án không thuộc trường hợp dự án đầu tư quy định tại khoản 3 Điều này.\n5. Chi phí vay nước ngoài là tổng mức chi phí quy đổi theo tỷ lệ phần trăm hàng năm tính trên giá trị khoản vay, bao gồm lãi suất vay nước ngoài và các chi phí khác có liên quan đến khoản vay nước ngoài mà bên đi vay chắc chắn phải trả cho bên cho vay, các bên bảo đảm khoản vay, bên bảo hiểm khoản vay, các đại lý và các bên liên quan khác.\n6. Cơ cấu lại khoản nợ nước ngoài là việc trả khoản nợ nước ngoài hiện hữu từ nguồn vốn vay nước ngoài mới.\n7. Khoản vay nước ngoài bằng đồng Việt Nam là khoản vay nước ngoài được rút vốn vào tài khoản vay, trả nợ nước ngoài bằng đồng Việt Nam của bên đi vay hoặc nghĩa vụ nợ của khoản vay được xác định bằng đồng Việt Nam.\n8. Nghĩa vụ nợ của khoản vay được xác định bằng đồng Việt Nam là việc khoản vay được rút vốn bằng ngoại tệ nhưng giá trị nhận nợ theo thỏa thuận vay nước ngoài được ghi nhận bằng đồng Việt Nam theo tỷ giá mua, bán ngoại tệ được niêm yết bởi tổ chức tín dụng do các bên thỏa thuận.\n9.2 Khoản vay nước ngoài phát sinh từ nghiệp vụ phát hành Thư tín dụng của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài (ngân hàng phát hành) là khoản\nvay hình thành từ nghiệp vụ phát hành thư tín dụng trả chậm có điều khoản thanh toán trả ngay hoặc trả trước ngày đến hạn thư tín dụng theo quy định của pháp luật hiện hành về nghiệp vụ thư tín dụng và các hoạt động kinh doanh khác liên quan đến thư tín dụng. Trong đó, ngân hàng phát hành (bên đi vay) nhận khoản tín dụng từ ngân hàng hoàn trả (bên cho vay) là người không cư trú khi ngân hàng hoàn trả thanh toán cho bên thụ hưởng bằng nguồn tiền của ngân hàng hoàn trả trước ngày đến hạn thư tín dụng theo thỏa thuận tại thư tín dụng."
+          }
+        ],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_010:2",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:18",
+          "block:19",
+          "block:20",
+          "block:21",
+          "block:22",
+          "block:23"
+        ],
+        "quote": "2. Bổ sung Điều 5a như sau:\n\"Điều 5a. Khoản vay nước ngoài để thanh toán hợp đồng nhập khẩu hàng hóa của bên đi vay không phải là tổ chức tín dụng, chi nhánh ngân hàng nước ngoài\n1. Khi thực hiện khoản vay nước ngoài để thanh toán hợp đồng nhập khẩu hàng hóa trả chậm phục vụ thực hiện dự án đầu tư hoặc kế hoạch sản xuất kinh doanh, dự án khác của bên đi vay:\na) Mục đích vay nước ngoài của bên đi vay được xác định nhằm thực hiện dự án đầu tư hoặc thực hiện kế hoạch sản xuất kinh doanh, dự án khác của bên đi vay theo quy định tại Điều 17 Thông tư này;\nb) Bên đi vay được loại trừ dư nợ vay trung dài hạn nước ngoài bằng hàng phát sinh từ hợp đồng nhập khẩu hàng hóa trả chậm khi tính toán giới hạn vay nước ngoài quy định tại điểm a khoản 1 và khoản 2 Điều 18 Thông tư này.\n2. Bên đi vay được vay nước ngoài để thanh toán hợp đồng nhập khẩu hàng hóa (bao gồm cả việc trả nợ bắt buộc đối với ngân hàng phát hành) theo thư tín dụng được phát hành bởi ngân hàng phát hành.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 5a",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "Điều 5a.3 Khoản vay nước ngoài để thanh toán hợp đồng nhập khẩu hàng hóa của bên đi vay không phải là tổ chức tín dụng, chi nhánh ngân hàng nước ngoài\n1. Khi thực hiện khoản vay nước ngoài để thanh toán hợp đồng nhập khẩu\nhàng hóa trả chậm phục vụ thực hiện dự án đầu tư hoặc kế hoạch sản xuất kinh\ndoanh, dự án khác của bên đi vay:\na) Mục đích vay nước ngoài của bên đi vay được xác định nhằm thực hiện dự\nán đầu tư hoặc thực hiện kế hoạch sản xuất kinh doanh, dự án khác của bên đi vay\ntheo quy định tại Điều 17 Thông tư này;\nb) Bên đi vay được loại trừ dư nợ vay trung dài hạn nước ngoài bằng hàng phát\nsinh từ hợp đồng nhập khẩu hàng hóa trả chậm khi tính toán giới hạn vay nước\nngoài quy định tại điểm a khoản 1 và khoản 2 Điều 18 Thông tư này.\n2. Bên đi vay được vay nước ngoài để thanh toán hợp đồng nhập khẩu hàng\nhóa (bao gồm cả việc trả nợ bắt buộc đối với ngân hàng phát hành) theo thư tín\ndụng được phát hành bởi ngân hàng phát hành.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:18",
+            "block:19",
+            "block:20",
+            "block:21",
+            "block:22",
+            "block:23"
+          ],
+          "quote": "2. Bổ sung Điều 5a như sau:\n\"Điều 5a. Khoản vay nước ngoài để thanh toán hợp đồng nhập khẩu hàng hóa của bên đi vay không phải là tổ chức tín dụng, chi nhánh ngân hàng nước ngoài\n1. Khi thực hiện khoản vay nước ngoài để thanh toán hợp đồng nhập khẩu hàng hóa trả chậm phục vụ thực hiện dự án đầu tư hoặc kế hoạch sản xuất kinh doanh, dự án khác của bên đi vay:\na) Mục đích vay nước ngoài của bên đi vay được xác định nhằm thực hiện dự án đầu tư hoặc thực hiện kế hoạch sản xuất kinh doanh, dự án khác của bên đi vay theo quy định tại Điều 17 Thông tư này;\nb) Bên đi vay được loại trừ dư nợ vay trung dài hạn nước ngoài bằng hàng phát sinh từ hợp đồng nhập khẩu hàng hóa trả chậm khi tính toán giới hạn vay nước ngoài quy định tại điểm a khoản 1 và khoản 2 Điều 18 Thông tư này.\n2. Bên đi vay được vay nước ngoài để thanh toán hợp đồng nhập khẩu hàng hóa (bao gồm cả việc trả nợ bắt buộc đối với ngân hàng phát hành) theo thư tín dụng được phát hành bởi ngân hàng phát hành.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:31",
+            "block:32",
+            "block:33",
+            "block:34"
+          ],
+          "quote": "Điều 5. Khoản vay nước ngoài dưới hình thức nhập khẩu hàng hóa trả chậm\n1. Bên đi vay vay nước ngoài dưới hình thức nhập khẩu hàng hóa trả chậm không phải tuân thủ các điều kiện vay nước ngoài quy định tại Thông tư này.\n2. Bên đi vay nước ngoài dưới hình thức nhập khẩu hàng hóa trả chậm chịu trách nhiệm tuân thủ quy định hướng dẫn về quản lý ngoại hối đối với việc vay, trả nợ nước ngoài của doanh nghiệp, các quy định của pháp luật về thương mại, quản lý ngoại thương và các quy định khác của pháp luật có liên quan.\nĐiều 6. Nguyên tắc sử dụng vốn vay nước ngoài"
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:75",
+            "block:78",
+            "block:79",
+            "block:80",
+            "block:81",
+            "block:82",
+            "block:83",
+            "block:84",
+            "block:85",
+            "block:86",
+            "block:87",
+            "block:88",
+            "block:89"
+          ],
+          "quote": "Điều 5a.3 Khoản vay nước ngoài để thanh toán hợp đồng nhập khẩu hàng hóa của bên đi vay không phải là tổ chức tín dụng, chi nhánh ngân hàng nước ngoài\n1. Khi thực hiện khoản vay nước ngoài để thanh toán hợp đồng nhập khẩu\nhàng hóa trả chậm phục vụ thực hiện dự án đầu tư hoặc kế hoạch sản xuất kinh\ndoanh, dự án khác của bên đi vay:\na) Mục đích vay nước ngoài của bên đi vay được xác định nhằm thực hiện dự\nán đầu tư hoặc thực hiện kế hoạch sản xuất kinh doanh, dự án khác của bên đi vay\ntheo quy định tại Điều 17 Thông tư này;\nb) Bên đi vay được loại trừ dư nợ vay trung dài hạn nước ngoài bằng hàng phát\nsinh từ hợp đồng nhập khẩu hàng hóa trả chậm khi tính toán giới hạn vay nước\nngoài quy định tại điểm a khoản 1 và khoản 2 Điều 18 Thông tư này.\n2. Bên đi vay được vay nước ngoài để thanh toán hợp đồng nhập khẩu hàng\nhóa (bao gồm cả việc trả nợ bắt buộc đối với ngân hàng phát hành) theo thư tín\ndụng được phát hành bởi ngân hàng phát hành."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [
+          {
+            "document_id": "v1",
+            "source_refs": [
+              "block:31",
+              "block:32",
+              "block:33",
+              "block:34"
+            ],
+            "quote": "Điều 5. Khoản vay nước ngoài dưới hình thức nhập khẩu hàng hóa trả chậm\n1. Bên đi vay vay nước ngoài dưới hình thức nhập khẩu hàng hóa trả chậm không phải tuân thủ các điều kiện vay nước ngoài quy định tại Thông tư này.\n2. Bên đi vay nước ngoài dưới hình thức nhập khẩu hàng hóa trả chậm chịu trách nhiệm tuân thủ quy định hướng dẫn về quản lý ngoại hối đối với việc vay, trả nợ nước ngoài của doanh nghiệp, các quy định của pháp luật về thương mại, quản lý ngoại thương và các quy định khác của pháp luật có liên quan.\nĐiều 6. Nguyên tắc sử dụng vốn vay nước ngoài"
+          },
+          {
+            "document_id": "vbhn",
+            "source_refs": [
+              "block:75",
+              "block:78",
+              "block:79",
+              "block:80",
+              "block:81",
+              "block:82",
+              "block:83",
+              "block:84",
+              "block:85",
+              "block:86",
+              "block:87",
+              "block:88",
+              "block:89"
+            ],
+            "quote": "Điều 5a.3 Khoản vay nước ngoài để thanh toán hợp đồng nhập khẩu hàng hóa của bên đi vay không phải là tổ chức tín dụng, chi nhánh ngân hàng nước ngoài\n1. Khi thực hiện khoản vay nước ngoài để thanh toán hợp đồng nhập khẩu\nhàng hóa trả chậm phục vụ thực hiện dự án đầu tư hoặc kế hoạch sản xuất kinh\ndoanh, dự án khác của bên đi vay:\na) Mục đích vay nước ngoài của bên đi vay được xác định nhằm thực hiện dự\nán đầu tư hoặc thực hiện kế hoạch sản xuất kinh doanh, dự án khác của bên đi vay\ntheo quy định tại Điều 17 Thông tư này;\nb) Bên đi vay được loại trừ dư nợ vay trung dài hạn nước ngoài bằng hàng phát\nsinh từ hợp đồng nhập khẩu hàng hóa trả chậm khi tính toán giới hạn vay nước\nngoài quy định tại điểm a khoản 1 và khoản 2 Điều 18 Thông tư này.\n2. Bên đi vay được vay nước ngoài để thanh toán hợp đồng nhập khẩu hàng\nhóa (bao gồm cả việc trả nợ bắt buộc đối với ngân hàng phát hành) theo thư tín\ndụng được phát hành bởi ngân hàng phát hành."
+          }
+        ],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_010:3",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:24",
+          "block:25",
+          "block:26",
+          "block:27",
+          "block:28"
+        ],
+        "quote": "3. Sửa đổi, bổ sung khoản 3 Điều 9 như sau:\n\"3. Thỏa thuận vay nước ngoài phải được giao kết bằng văn bản trước hoặc vào ngày rút vốn khoản vay nước ngoài. Việc giao kết thỏa thuận vay nước ngoài vào ngày rút vốn khoản vay nước ngoài chỉ được thực hiện trong các trường hợp sau:\na) Khoản vay ngắn hạn nước ngoài với điều kiện việc giải ngân khoản vay thực hiện sau khi các bên giao kết thỏa thuận vay;\nb) Khoản vay nước ngoài phát sinh từ việc chuyển số tiền thực hiện chuẩn bị đầu tư của các dự án đã được cấp Giấy chứng nhận đăng ký đầu tư thành vốn vay nước ngoài theo quy định của pháp luật về quản lý ngoại hối đối với hoạt động vay trả nợ nước ngoài và hoạt động đầu tư trực tiếp nước ngoài vào Việt Nam;\nc) Khoản vay nước ngoài ngắn hạn phát sinh từ các nghiệp vụ thư tín dụng của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 9 / khoản 3",
+      "target_unit_ids": [
+        "v1:n57"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "3. Thỏa thuận vay nước ngoài phải được ký kết trước hoặc vào ngày rút vốn khoản vay nước ngoài. Việc ký kết thỏa thuận vay nước ngoài vào ngày rút vốn khoản vay nước ngoài chỉ được thực hiện trong các trường hợp sau: \na) Khoản vay ngắn hạn nước ngoài với điều kiện việc giải ngân khoản vay thực hiện sau khi các bên ký kết thỏa thuận vay;\nb) Khoản vay nước ngoài phát sinh từ việc chuyển số tiền thực hiện chuẩn bị đầu tư của các dự án đã được cấp Giấy chứng nhận đăng ký đầu tư thành vốn vay nước ngoài theo quy định của pháp luật về quản lý ngoại hối đối với hoạt động vay trả nợ nước ngoài và hoạt động đầu tư trực tiếp nước ngoài vào Việt Nam.",
+      "after_text": "3.4 Thỏa thuận vay nước ngoài phải được giao kết bằng văn bản trước hoặc\nvào ngày rút vốn khoản vay nước ngoài. Việc giao kết thỏa thuận vay nước\nngoài vào ngày rút vốn khoản vay nước ngoài chỉ được thực hiện trong các\ntrường hợp sau:\na) Khoản vay ngắn hạn nước ngoài với điều kiện việc giải ngân khoản vay\nthực hiện sau khi các bên giao kết thỏa thuận vay;\nb) Khoản vay nước ngoài phát sinh từ việc chuyển số tiền thực hiện chuẩn\nbị đầu tư của các dự án đã được cấp Giấy chứng nhận đăng ký đầu tư thành\nvốn vay nước ngoài theo quy định của pháp luật về quản lý ngoại hối đối với\nhoạt động vay trả nợ nước ngoài và hoạt động đầu tư trực tiếp nước ngoài vào\nViệt Nam;\nc) Khoản vay nước ngoài ngắn hạn phát sinh từ các nghiệp vụ thư tín dụng của\ntổ chức tín dụng, chi nhánh ngân hàng nước ngoài.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:24",
+            "block:25",
+            "block:26",
+            "block:27",
+            "block:28"
+          ],
+          "quote": "3. Sửa đổi, bổ sung khoản 3 Điều 9 như sau:\n\"3. Thỏa thuận vay nước ngoài phải được giao kết bằng văn bản trước hoặc vào ngày rút vốn khoản vay nước ngoài. Việc giao kết thỏa thuận vay nước ngoài vào ngày rút vốn khoản vay nước ngoài chỉ được thực hiện trong các trường hợp sau:\na) Khoản vay ngắn hạn nước ngoài với điều kiện việc giải ngân khoản vay thực hiện sau khi các bên giao kết thỏa thuận vay;\nb) Khoản vay nước ngoài phát sinh từ việc chuyển số tiền thực hiện chuẩn bị đầu tư của các dự án đã được cấp Giấy chứng nhận đăng ký đầu tư thành vốn vay nước ngoài theo quy định của pháp luật về quản lý ngoại hối đối với hoạt động vay trả nợ nước ngoài và hoạt động đầu tư trực tiếp nước ngoài vào Việt Nam;\nc) Khoản vay nước ngoài ngắn hạn phát sinh từ các nghiệp vụ thư tín dụng của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:81",
+            "block:82",
+            "block:83"
+          ],
+          "quote": "3. Thỏa thuận vay nước ngoài phải được ký kết trước hoặc vào ngày rút vốn khoản vay nước ngoài. Việc ký kết thỏa thuận vay nước ngoài vào ngày rút vốn khoản vay nước ngoài chỉ được thực hiện trong các trường hợp sau: \na) Khoản vay ngắn hạn nước ngoài với điều kiện việc giải ngân khoản vay thực hiện sau khi các bên ký kết thỏa thuận vay;\nb) Khoản vay nước ngoài phát sinh từ việc chuyển số tiền thực hiện chuẩn bị đầu tư của các dự án đã được cấp Giấy chứng nhận đăng ký đầu tư thành vốn vay nước ngoài theo quy định của pháp luật về quản lý ngoại hối đối với hoạt động vay trả nợ nước ngoài và hoạt động đầu tư trực tiếp nước ngoài vào Việt Nam."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:216",
+            "block:217",
+            "block:218",
+            "block:219",
+            "block:220",
+            "block:221",
+            "block:222",
+            "block:223",
+            "block:224",
+            "block:225",
+            "block:226",
+            "block:227",
+            "block:228"
+          ],
+          "quote": "3.4 Thỏa thuận vay nước ngoài phải được giao kết bằng văn bản trước hoặc\nvào ngày rút vốn khoản vay nước ngoài. Việc giao kết thỏa thuận vay nước\nngoài vào ngày rút vốn khoản vay nước ngoài chỉ được thực hiện trong các\ntrường hợp sau:\na) Khoản vay ngắn hạn nước ngoài với điều kiện việc giải ngân khoản vay\nthực hiện sau khi các bên giao kết thỏa thuận vay;\nb) Khoản vay nước ngoài phát sinh từ việc chuyển số tiền thực hiện chuẩn\nbị đầu tư của các dự án đã được cấp Giấy chứng nhận đăng ký đầu tư thành\nvốn vay nước ngoài theo quy định của pháp luật về quản lý ngoại hối đối với\nhoạt động vay trả nợ nước ngoài và hoạt động đầu tư trực tiếp nước ngoài vào\nViệt Nam;\nc) Khoản vay nước ngoài ngắn hạn phát sinh từ các nghiệp vụ thư tín dụng của\ntổ chức tín dụng, chi nhánh ngân hàng nước ngoài."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_010:4",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:29",
+          "block:30",
+          "block:31",
+          "block:32",
+          "block:33",
+          "block:34",
+          "block:35",
+          "block:36",
+          "block:37"
+        ],
+        "quote": "4. Sửa đổi, bổ sung Điều 14 như sau:\n\"Điều 14. Mục đích vay nước ngoài\n1. Bên đi vay vay ngắn và trung, dài hạn nước ngoài để phục vụ các mục đích sau đây:\na) Bổ sung nguồn vốn phục vụ hoạt động cấp tín dụng theo tăng trưởng tín dụng của bên đi vay;\nb) Cơ cấu lại khoản nợ nước ngoài của bên đi vay;\nc) Thanh toán cho bên thụ hưởng thông qua ngân hàng hoàn trả trong nghiệp vụ phát hành thư tín dụng trả chậm có điều khoản thanh toán trả ngay hoặc trả trước ngày đến hạn thư tín dụng theo quy định của pháp luật hiện hành về nghiệp vụ thư tín dụng và các hoạt động kinh doanh khác liên quan đến thư tín dụng.\n2. Trừ trường hợp quy định tại điểm c khoản 1 Điều này, bên đi vay khi vay trung, dài hạn nước ngoài phải chứng minh mục đích vay nước ngoài thông qua:\na) Phương án sử dụng vốn vay nước ngoài theo quy định tại khoản 2 Điều 7 Thông tư này trong trường hợp vay để thực hiện mục đích nêu tại điểm a khoản 1 Điều này;\nb) Phương án cơ cấu nợ theo quy định tại Điều 8 Thông tư này trong trường hợp vay để thực hiện mục đích nêu tại điểm b khoản 1 Điều này.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 14",
+      "target_unit_ids": [
+        "v1:n71"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 14. Mục đích vay nước ngoài\n1. Bên đi vay vay ngắn và trung, dài hạn nước ngoài để phục vụ các mục đích sau đây:\na) Bổ sung nguồn vốn phục vụ hoạt động cấp tín dụng theo tăng trưởng tín dụng của bên đi vay;\nb) Cơ cấu lại khoản nợ nước ngoài của bên đi vay;\n2. Bên đi vay khi vay trung, dài hạn nước ngoài phải chứng minh mục đích vay nước ngoài thông qua:\na) Phương án sử dụng vốn vay nước ngoài theo quy định tại khoản 2 Điều 7 Thông tư này trong trường hợp vay để thực hiện mục đích nêu tại điểm a khoản 1 Điều này;\nb) Phương án cơ cấu nợ theo quy định tại Điều 8 Thông tư này trong trường hợp vay để thực hiện mục đích nêu tại điểm b khoản 1 Điều này.",
+      "after_text": "Điều 14. Mục đích vay nước ngoài5\n1. Bên đi vay vay ngắn và trung, dài hạn nước ngoài để phục vụ các mục đích\nsau đây:\na) Bổ sung nguồn vốn phục vụ hoạt động cấp tín dụng theo tăng trưởng tín\ndụng của bên đi vay;\nb) Cơ cấu lại khoản nợ nước ngoài của bên đi vay;\nc) Thanh toán cho bên thụ hưởng thông qua ngân hàng hoàn trả trong\nnghiệp vụ phát hành thư tín dụng trả chậm có điều khoản thanh toán trả ngay\nhoặc trả trước ngày đến hạn thư tín dụng theo quy định của pháp luật hiện hành\nvề nghiệp vụ thư tín dụng và các hoạt động kinh doanh khác liên quan đến thư\ntín dụng.\n2. Trừ trường hợp quy định tại điểm c khoản 1 Điều này, bên đi vay khi vay\ntrung, dài hạn nước ngoài phải chứng minh mục đích vay nước ngoài thông qua:\na) Phương án sử dụng vốn vay nước ngoài theo quy định tại khoản 2 Điều 7\nThông tư này trong trường hợp vay để thực hiện mục đích nêu tại điểm a khoản 1\nĐiều này;\nb) Phương án cơ cấu nợ theo quy định tại Điều 8 Thông tư này trong trường\nhợp vay để thực hiện mục đích nêu tại điểm b khoản 1 Điều này.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:29",
+            "block:30",
+            "block:31",
+            "block:32",
+            "block:33",
+            "block:34",
+            "block:35",
+            "block:36",
+            "block:37"
+          ],
+          "quote": "4. Sửa đổi, bổ sung Điều 14 như sau:\n\"Điều 14. Mục đích vay nước ngoài\n1. Bên đi vay vay ngắn và trung, dài hạn nước ngoài để phục vụ các mục đích sau đây:\na) Bổ sung nguồn vốn phục vụ hoạt động cấp tín dụng theo tăng trưởng tín dụng của bên đi vay;\nb) Cơ cấu lại khoản nợ nước ngoài của bên đi vay;\nc) Thanh toán cho bên thụ hưởng thông qua ngân hàng hoàn trả trong nghiệp vụ phát hành thư tín dụng trả chậm có điều khoản thanh toán trả ngay hoặc trả trước ngày đến hạn thư tín dụng theo quy định của pháp luật hiện hành về nghiệp vụ thư tín dụng và các hoạt động kinh doanh khác liên quan đến thư tín dụng.\n2. Trừ trường hợp quy định tại điểm c khoản 1 Điều này, bên đi vay khi vay trung, dài hạn nước ngoài phải chứng minh mục đích vay nước ngoài thông qua:\na) Phương án sử dụng vốn vay nước ngoài theo quy định tại khoản 2 Điều 7 Thông tư này trong trường hợp vay để thực hiện mục đích nêu tại điểm a khoản 1 Điều này;\nb) Phương án cơ cấu nợ theo quy định tại Điều 8 Thông tư này trong trường hợp vay để thực hiện mục đích nêu tại điểm b khoản 1 Điều này.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:102",
+            "block:103",
+            "block:104",
+            "block:105",
+            "block:106",
+            "block:107",
+            "block:108"
+          ],
+          "quote": "Điều 14. Mục đích vay nước ngoài\n1. Bên đi vay vay ngắn và trung, dài hạn nước ngoài để phục vụ các mục đích sau đây:\na) Bổ sung nguồn vốn phục vụ hoạt động cấp tín dụng theo tăng trưởng tín dụng của bên đi vay;\nb) Cơ cấu lại khoản nợ nước ngoài của bên đi vay;\n2. Bên đi vay khi vay trung, dài hạn nước ngoài phải chứng minh mục đích vay nước ngoài thông qua:\na) Phương án sử dụng vốn vay nước ngoài theo quy định tại khoản 2 Điều 7 Thông tư này trong trường hợp vay để thực hiện mục đích nêu tại điểm a khoản 1 Điều này;\nb) Phương án cơ cấu nợ theo quy định tại Điều 8 Thông tư này trong trường hợp vay để thực hiện mục đích nêu tại điểm b khoản 1 Điều này."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:252",
+            "block:255",
+            "block:256",
+            "block:257",
+            "block:258",
+            "block:259",
+            "block:260",
+            "block:261",
+            "block:262",
+            "block:263",
+            "block:264",
+            "block:265",
+            "block:266",
+            "block:267",
+            "block:268",
+            "block:269",
+            "block:270",
+            "block:271"
+          ],
+          "quote": "Điều 14. Mục đích vay nước ngoài5\n1. Bên đi vay vay ngắn và trung, dài hạn nước ngoài để phục vụ các mục đích\nsau đây:\na) Bổ sung nguồn vốn phục vụ hoạt động cấp tín dụng theo tăng trưởng tín\ndụng của bên đi vay;\nb) Cơ cấu lại khoản nợ nước ngoài của bên đi vay;\nc) Thanh toán cho bên thụ hưởng thông qua ngân hàng hoàn trả trong\nnghiệp vụ phát hành thư tín dụng trả chậm có điều khoản thanh toán trả ngay\nhoặc trả trước ngày đến hạn thư tín dụng theo quy định của pháp luật hiện hành\nvề nghiệp vụ thư tín dụng và các hoạt động kinh doanh khác liên quan đến thư\ntín dụng.\n2. Trừ trường hợp quy định tại điểm c khoản 1 Điều này, bên đi vay khi vay\ntrung, dài hạn nước ngoài phải chứng minh mục đích vay nước ngoài thông qua:\na) Phương án sử dụng vốn vay nước ngoài theo quy định tại khoản 2 Điều 7\nThông tư này trong trường hợp vay để thực hiện mục đích nêu tại điểm a khoản 1\nĐiều này;\nb) Phương án cơ cấu nợ theo quy định tại Điều 8 Thông tư này trong trường\nhợp vay để thực hiện mục đích nêu tại điểm b khoản 1 Điều này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_010:5",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:38",
+          "block:39",
+          "block:40",
+          "block:41",
+          "block:42",
+          "block:43"
+        ],
+        "quote": "5. Sửa đổi, bổ sung Điều 15 như sau:\n\"Điều 15. Giới hạn vay ngắn hạn nước ngoài\n1. Bên đi vay chỉ được vay ngắn hạn nước ngoài trong trường hợp đáp ứng giới hạn vay ngắn hạn nước ngoài tại thời điểm 31/12 của năm liền trước thời điểm phát sinh khoản vay. Giới hạn vay ngắn hạn nước ngoài là tỷ lệ tối đa tổng dư nợ gốc của các khoản vay ngắn hạn nước ngoài tính trên vốn tự có riêng lẻ, áp dụng với các đối tượng cụ thể như sau:\na) 30% đối với ngân hàng thương mại;\nb) 150% đối với chi nhánh ngân hàng nước ngoài, tổ chức tín dụng khác.\n2. Quy định tại khoản 1 Điều này không áp dụng trong trường hợp khoản vay nước ngoài phát sinh từ nghiệp vụ phát hành thư tín dụng của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 15",
+      "target_unit_ids": [
+        "v1:n78"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 15. Giới hạn vay ngắn hạn nước ngoài\nBên đi vay chỉ được vay ngắn hạn nước ngoài trong trường hợp đáp ứng giới hạn vay ngắn hạn nước ngoài tại thời điểm 31/12 của năm liền trước thời điểm phát sinh khoản vay. Giới hạn vay ngắn hạn nước ngoài là tỷ lệ tối đa tổng dư nợ gốc của các khoản vay ngắn hạn nước ngoài tính trên vốn tự có riêng lẻ, áp dụng với các đối tượng cụ thể như sau:  \n1. 30% đối với ngân hàng thương mại;\n2. 150% đối với chi nhánh ngân hàng nước ngoài, tổ chức tín dụng khác.",
+      "after_text": "Điều 15. Giới hạn vay ngắn hạn nước ngoài6\n1. Bên đi vay chỉ được vay ngắn hạn nước ngoài trong trường hợp đáp ứng\ngiới hạn vay ngắn hạn nước ngoài tại thời điểm 31/12 của năm liền trước thời điểm\nphát sinh khoản vay. Giới hạn vay ngắn hạn nước ngoài là tỷ lệ tối đa tổng dư nợ\ngốc của các khoản vay ngắn hạn nước ngoài tính trên vốn tự có riêng lẻ, áp dụng\nvới các đối tượng cụ thể như sau:\na) 30% đối với ngân hàng thương mại;\nb) 150% đối với chi nhánh ngân hàng nước ngoài, tổ chức tín dụng khác.\n2. Quy định tại khoản 1 Điều này không áp dụng trong trường hợp khoản vay nước ngoài phát sinh từ nghiệp vụ phát hành thư tín dụng của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:38",
+            "block:39",
+            "block:40",
+            "block:41",
+            "block:42",
+            "block:43"
+          ],
+          "quote": "5. Sửa đổi, bổ sung Điều 15 như sau:\n\"Điều 15. Giới hạn vay ngắn hạn nước ngoài\n1. Bên đi vay chỉ được vay ngắn hạn nước ngoài trong trường hợp đáp ứng giới hạn vay ngắn hạn nước ngoài tại thời điểm 31/12 của năm liền trước thời điểm phát sinh khoản vay. Giới hạn vay ngắn hạn nước ngoài là tỷ lệ tối đa tổng dư nợ gốc của các khoản vay ngắn hạn nước ngoài tính trên vốn tự có riêng lẻ, áp dụng với các đối tượng cụ thể như sau:\na) 30% đối với ngân hàng thương mại;\nb) 150% đối với chi nhánh ngân hàng nước ngoài, tổ chức tín dụng khác.\n2. Quy định tại khoản 1 Điều này không áp dụng trong trường hợp khoản vay nước ngoài phát sinh từ nghiệp vụ phát hành thư tín dụng của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:109",
+            "block:110",
+            "block:111",
+            "block:112"
+          ],
+          "quote": "Điều 15. Giới hạn vay ngắn hạn nước ngoài\nBên đi vay chỉ được vay ngắn hạn nước ngoài trong trường hợp đáp ứng giới hạn vay ngắn hạn nước ngoài tại thời điểm 31/12 của năm liền trước thời điểm phát sinh khoản vay. Giới hạn vay ngắn hạn nước ngoài là tỷ lệ tối đa tổng dư nợ gốc của các khoản vay ngắn hạn nước ngoài tính trên vốn tự có riêng lẻ, áp dụng với các đối tượng cụ thể như sau:  \n1. 30% đối với ngân hàng thương mại;\n2. 150% đối với chi nhánh ngân hàng nước ngoài, tổ chức tín dụng khác."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:272",
+            "block:273",
+            "block:274",
+            "block:275",
+            "block:276",
+            "block:277",
+            "block:278",
+            "block:279",
+            "block:282"
+          ],
+          "quote": "Điều 15. Giới hạn vay ngắn hạn nước ngoài6\n1. Bên đi vay chỉ được vay ngắn hạn nước ngoài trong trường hợp đáp ứng\ngiới hạn vay ngắn hạn nước ngoài tại thời điểm 31/12 của năm liền trước thời điểm\nphát sinh khoản vay. Giới hạn vay ngắn hạn nước ngoài là tỷ lệ tối đa tổng dư nợ\ngốc của các khoản vay ngắn hạn nước ngoài tính trên vốn tự có riêng lẻ, áp dụng\nvới các đối tượng cụ thể như sau:\na) 30% đối với ngân hàng thương mại;\nb) 150% đối với chi nhánh ngân hàng nước ngoài, tổ chức tín dụng khác.\n2. Quy định tại khoản 1 Điều này không áp dụng trong trường hợp khoản vay nước ngoài phát sinh từ nghiệp vụ phát hành thư tín dụng của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_010:6",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:44",
+          "block:45"
+        ],
+        "quote": "6. Sửa đổi, bổ sung khoản 1 Điều 16 như sau:\n\"1. Khi vay ngắn hạn nước ngoài hoặc thực hiện khoản vay nước ngoài phát sinh từ nghiệp vụ phát hành thư tín dụng của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài, bên đi vay phải đảm bảo tuân thủ các quy định của pháp luật về các tỷ lệ bảo đảm an toàn tại Luật Các tổ chức tín dụng tại các thời điểm cuối của 03 tháng gần nhất trước ngày ký thỏa thuận vay nước ngoài, thỏa thuận thay đổi tăng giá trị khoản vay nước ngoài, trừ trường hợp quy định tại điểm c khoản 2 Điều này.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 16 / khoản 1",
+      "target_unit_ids": [
+        "v1:n82"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "1. Khi vay ngắn hạn nước ngoài, bên đi vay phải đảm bảo tuân thủ các quy định của pháp luật về các tỷ lệ bảo đảm an toàn tại Luật Các tổ chức tín dụng tại các thời điểm cuối của 03 tháng gần nhất trước ngày ký thỏa thuận vay nước ngoài, thỏa thuận thay đổi tăng giá trị khoản vay nước ngoài, trừ trường hợp quy định tại điểm c khoản 2 Điều này.  ",
+      "after_text": "1.7 Khi vay ngắn hạn nước ngoài hoặc thực hiện khoản vay nước ngoài phát sinh từ nghiệp vụ phát hành thư tín dụng của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài, bên đi vay phải đảm bảo tuân thủ các quy định của pháp luật về các tỷ lệ bảo đảm an toàn tại Luật Các tổ chức tín dụng tại các thời điểm cuối của 03 tháng gần nhất trước ngày ký thỏa thuận vay nước ngoài, thỏa thuận thay đổi tăng giá trị khoản vay nước ngoài, trừ trường hợp quy định tại điểm c khoản 2\nĐiều này.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:44",
+            "block:45"
+          ],
+          "quote": "6. Sửa đổi, bổ sung khoản 1 Điều 16 như sau:\n\"1. Khi vay ngắn hạn nước ngoài hoặc thực hiện khoản vay nước ngoài phát sinh từ nghiệp vụ phát hành thư tín dụng của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài, bên đi vay phải đảm bảo tuân thủ các quy định của pháp luật về các tỷ lệ bảo đảm an toàn tại Luật Các tổ chức tín dụng tại các thời điểm cuối của 03 tháng gần nhất trước ngày ký thỏa thuận vay nước ngoài, thỏa thuận thay đổi tăng giá trị khoản vay nước ngoài, trừ trường hợp quy định tại điểm c khoản 2 Điều này.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:114"
+          ],
+          "quote": "1. Khi vay ngắn hạn nước ngoài, bên đi vay phải đảm bảo tuân thủ các quy định của pháp luật về các tỷ lệ bảo đảm an toàn tại Luật Các tổ chức tín dụng tại các thời điểm cuối của 03 tháng gần nhất trước ngày ký thỏa thuận vay nước ngoài, thỏa thuận thay đổi tăng giá trị khoản vay nước ngoài, trừ trường hợp quy định tại điểm c khoản 2 Điều này.  "
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:284",
+            "block:285"
+          ],
+          "quote": "1.7 Khi vay ngắn hạn nước ngoài hoặc thực hiện khoản vay nước ngoài phát sinh từ nghiệp vụ phát hành thư tín dụng của tổ chức tín dụng, chi nhánh ngân hàng nước ngoài, bên đi vay phải đảm bảo tuân thủ các quy định của pháp luật về các tỷ lệ bảo đảm an toàn tại Luật Các tổ chức tín dụng tại các thời điểm cuối của 03 tháng gần nhất trước ngày ký thỏa thuận vay nước ngoài, thỏa thuận thay đổi tăng giá trị khoản vay nước ngoài, trừ trường hợp quy định tại điểm c khoản 2\nĐiều này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ],
+  "editorial_notes": {
+    "case_010:1": [
+      {
+        "offset": 2,
+        "marker": "2"
+      }
+    ],
+    "case_010:2": [
+      {
+        "offset": 8,
+        "marker": "3"
+      }
+    ],
+    "case_010:3": [
+      {
+        "offset": 2,
+        "marker": "4"
+      }
+    ],
+    "case_010:4": [
+      {
+        "offset": 32,
+        "marker": "5"
+      }
+    ],
+    "case_010:5": [
+      {
+        "offset": 41,
+        "marker": "6"
+      }
+    ],
+    "case_010:6": [
+      {
+        "offset": 2,
+        "marker": "7"
+      }
+    ]
+  }
+}

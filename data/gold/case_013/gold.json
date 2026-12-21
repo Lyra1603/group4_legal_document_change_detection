@@ -1,0 +1,108 @@
+{
+  "case_id": "case_013",
+  "revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+  "sources": {
+    "v1": {
+      "id": "119155",
+      "number": "216/2016/TT-BTC"
+    },
+    "s": {
+      "id": "139277",
+      "number": "74/2019/TT-BTC"
+    },
+    "vbhn": {
+      "id": "140513",
+      "number": "07/VBHN-BTC"
+    }
+  },
+  "scope_note": "Phí thi hành án dân sự. Điều 1 S thay khoản 2 Điều 9.",
+  "directives": [
+    {
+      "amendment_id": "case_013:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:17",
+          "block:18",
+          "block:19",
+          "block:20",
+          "block:21",
+          "block:22",
+          "block:23",
+          "block:24"
+        ],
+        "quote": "Điều 1. Sửa đổi, bổ sung Khoản 2 Điều 9 Thông tư số 216/2016/TT-BTC như sau:\n\"2. Trường hợp tổ chức thu phí được khoán chi phí hoạt động theo quy định của Chính phủ hoặc Thủ tướng Chính phủ về cơ chế tự chủ, tự chịu trách nhiệm trong việc sử dụng biên chế và sử dụng kinh phí quản lý hành chính đối với các cơ quan nhà nước thì thực hiện quản lý, sử dụng tiền phí thi hành án dân sự như sau:\na) Tổ chức thu phí được trích lại 55% số tiền phí thu được để trang trải chi phí cho các nội dung quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ.\nĐối với trường hợp cơ quan trại giam, cơ quan thi hành án hình sự Công an cấp huyện thu tiền, tài sản thi hành án: Trong thời hạn 10 ngày, kể từ ngày cơ quan thi hành án dân sự thu phí thi hành án đối với số tiền, tài sản do cơ quan trại giam, cơ quan thi hành án hình sự Công an cấp huyện thu thì cơ quan thi hành án dân sự chuyển 55% tiền phí thi hành án dân sự thu được vào tài khoản của cơ quan trại giam, cơ quan thi hành án hình sự Công an cấp huyện đã thu tiền, tài sản thi hành án. Số tiền này sử dụng để chi cho các nội dung theo quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ.\nb) Tổ chức thu phí có trách nhiệm nộp 20% số tiền phí thu được vào tài khoản của Tổng cục Thi hành án dân sự thuộc Bộ Tư pháp (hoặc Cục Thi hành án thuộc Bộ Quốc phòng đối với tổ chức thu phí là cơ quan thi hành án quân khu và tương đương) tại Kho bạc Nhà nước. Tổng cục Thi hành án dân sự thuộc Bộ Tư pháp (hoặc Cục Thi hành án thuộc Bộ Quốc phòng) thực hiện điều hòa phí tiền phí cho các tổ chức thu phí ở những nơi tiền phí thu được không bảo đảm đủ các nội dung chi theo quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ.\nSố tiền phí do tổ chức thu phí nộp vào tài khoản của Tổng cục Thi hành án dân sự (hoặc Cục Thi hành án thuộc Bộ Quốc phòng đối với tổ chức thu phí là cơ quan thi hành án quân khu và tương đương) được xác định là 100%. Tổng cục Thi hành án dân sự (hoặc Cục Thi hành án thuộc Bộ Quốc phòng) thực hiện việc điều hòa tiền phí thi hành án được phép chi quản lý, điều hòa tiền phí thi hành án (chi văn phòng phẩm, sổ sách kế toán, theo dõi, tổng hợp số liệu phân bổ tiền phí, thông tin liên lạc, tập huấn, chỉ đạo nghiệp vụ, kiểm tra, báo cáo và các hoạt động khác có liên quan trực tiếp đến việc quản lý, điều hòa tiền phí thi hành án) và các nội dung chi theo quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ; nhưng số chi hàng năm không quá 15% tổng số tiền phí thi hành án do các đơn vị nộp về.\nHàng năm, tổ chức thu phí phải quyết toán thu chi theo thực tế. Sau khi quyết toán đúng chế độ, số tiền phí chưa chi trong năm được phép chuyển sang năm sau để tiếp tục chi theo chế độ quy định.\nc) Tổ chức thu phí có trách nhiệm nộp 25% số tiền phí thu được vào ngân sách nhà nước''."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 9 / khoản 2",
+      "target_unit_ids": [
+        "v1:n52"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "2. Trường hợp tổ chức thu phí thực hiện cơ chế tài chính theo quy định của Chính phủ hoặc Thủ tướng Chính phủ về cơ chế tự chủ, tự chịu trách nhiệm trong việc sử dụng biên chế và sử dụng kinh phí quản lý hành chính đối với các cơ quan nhà nước thì thực hiện quản lý, sử dụng tiền phí thi hành án dân sự như sau:\na) Tổ chức thu phí được trích lại 65% số tiền phí thu được để trang trải chi phí cho các nội dung quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ.\nĐối với trường hợp cơ quan trại giam, cơ quan thi hành án hình sự Công an cấp huyện thu tiền, tài sản thi hành án: Trong thời hạn 10 ngày, kể từ ngày cơ quan thi hành án dân sự thu phí thi hành án dân sự đối với số tiền, tài sản do cơ quan trại giam, cơ quan thi hành án hình sự Công an cấp huyện thu thì cơ quan thi hành án dân sự chuyển 65% tiền phí thu được vào tài khoản của cơ quan trại giam, cơ quan thi hành án hình sự Công an cấp huyện đã thu tiền, tài sản thi hành án. Số tiền này sử dụng để chi cho các nội dung theo quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ.\nb) Tổ chức thu phí có trách nhiệm nộp 20% số tiền phí thu được vào tài khoản của Tổng cục Thi hành án dân sự thuộc Bộ Tư pháp (hoặc Cục Thi hành án thuộc Bộ Quốc phòng đối với tổ chức thu phí là cơ quan thi hành án quân khu và tương đương) tại Kho bạc nhà nước. Tổng cục Thi hành án dân sự thuộc Bộ Tư pháp (hoặc Cục Thi hành án thuộc Bộ Quốc phòng) thực hiện điều hòa tiền phí cho các tổ chức thu phí ở những nơi tiền phí thu được không bảo đảm đủ các nội dung chi theo quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ.\nSố tiền phí do tổ chức thu phí nộp vào tài khoản của Tổng cục Thi hành án dân sự (hoặc Cục Thi hành án thuộc Bộ Quốc phòng đối với tổ chức thu phí là cơ quan thi hành án quân khu và tương đương) được xác định là 100%, Tổng cục Thi hành án dân sự (hoặc Cục Thi hành án thuộc Bộ Quốc phòng) thực hiện việc điều hòa tiền phí thi hành án được phép chi quản lý, điều hòa tiền phí thi hành án (chi văn phòng phẩm, sổ sách kế toán, theo dõi, tổng hợp số liệu phân bổ tiền phí, thông tin liên lạc, tập huấn, chỉ đạo nghiệp vụ, kiểm tra, báo cáo và các hoạt động khác có liên quan trực tiếp đến việc quản lý, điều hòa tiền phí thi hành án) và các nội dung chi theo quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ; nhưng số chi hàng năm không quá 35% tổng số tiền phí thi hành án do các đơn vị nộp về.\nHàng năm, tổ chức thu phí phải quyết toán thu chi theo thực tế. Sau khi quyết toán đúng chế độ, số tiền phí chưa chi trong năm được phép chuyển sang năm sau để tiếp tục chi theo chế độ quy định.\nc) Tổ chức thu phí có trách nhiệm nộp 15% số tiền phí thu được vào ngân sách nhà nước.",
+      "after_text": "2.3 Trường hợp tổ chức thu phí được khoán chi phí hoạt động theo quy định của Chính phủ hoặc Thủ tướng Chính phủ về cơ chế tự chủ, tự chịu trách nhiệm trong việc sử dụng biên chế và sử dụng kinh phí quản lý hành chính đối với các cơ quan nhà nước thì thực hiện quản lý, sử dụng tiền phí thi hành án dân sự như sau:\na) Tổ chức thu phí được trích lại 55% số tiền phí thu được để trang trải chi phí cho các nội dung quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ.\nĐối với trường hợp cơ quan trại giam, cơ quan thi hành án hình sự Công an\ncấp huyện thu tiền, tài sản thi hành án: Trong thời hạn 10 ngày, kể từ ngày cơ quan thi hành án dân sự thu phí thi hành án đối với số tiền, tài sản do cơ quan trại giam, cơ quan thi hành án hình sự Công an cấp huyện thu thì cơ quan thi hành án dân sự chuyển 55% tiền phí thi hành án dân sự thu được vào tài khoản của cơ quan trại giam, cơ quan thi hành án hình sự Công an cấp huyện đã thu tiền, tài sản thi hành án. Số tiền này sử dụng để chi cho các nội dung theo quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ.\nb) Tổ chức thu phí có trách nhiệm nộp 20% số tiền phí thu được vào tài khoản của Tổng cục Thi hành án dân sự thuộc Bộ Tư pháp (hoặc Cục Thi hành án thuộc Bộ Quốc phòng đối với tổ chức thu phí là cơ quan thi hành án quân khu và tương đương) tại Kho bạc Nhà nước. Tổng cục Thi hành án dân sự thuộc Bộ Tư pháp (hoặc Cục Thi hành án thuộc Bộ Quốc phòng) thực hiện điều hòa phí tiền phí cho các tổ chức thu phí ở những nơi tiền phí thu được không bảo đảm đủ các nội dung chi theo quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ.\nSố tiền phí do tổ chức thu phí nộp vào tài khoản của Tổng cục Thi hành án dân sự (hoặc Cục Thi hành án thuộc Bộ Quốc phòng đối với tổ chức thu phí là cơ quan thi hành án quân khu và tương đương) được xác định là 100%. Tổng cục Thi hành án dân sự (hoặc Cục Thi hành án thuộc Bộ Quốc phòng) thực hiện việc điều hòa tiền phí thi hành án được phép chi quản lý, điều hòa tiền phí thi hành án (chi văn phòng phẩm, sổ sách kế toán, theo dõi, tổng hợp số liệu phân bổ tiền phí, thông tin liên lạc, tập huấn, chỉ đạo nghiệp vụ, kiểm tra, báo cáo và các hoạt động khác có liên quan trực tiếp đến việc quản lý, điều hòa tiền phí thi hành án) và các nội dung chi theo quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ; nhưng số chi hàng năm không quá 15% tổng số tiền phí thi hành án do các đơn vị nộp về.\nHàng năm, tổ chức thu phí phải quyết toán thu chi theo thực tế. Sau khi quyết\ntoán đúng chế độ, số tiền phí chưa chi trong năm được phép chuyển sang năm sau để tiếp tục chi theo chế độ quy định.\nc) Tổ chức thu phí có trách nhiệm nộp 25% số tiền phí thu được vào ngân sách nhà nước.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:17",
+            "block:18",
+            "block:19",
+            "block:20",
+            "block:21",
+            "block:22",
+            "block:23",
+            "block:24"
+          ],
+          "quote": "Điều 1. Sửa đổi, bổ sung Khoản 2 Điều 9 Thông tư số 216/2016/TT-BTC như sau:\n\"2. Trường hợp tổ chức thu phí được khoán chi phí hoạt động theo quy định của Chính phủ hoặc Thủ tướng Chính phủ về cơ chế tự chủ, tự chịu trách nhiệm trong việc sử dụng biên chế và sử dụng kinh phí quản lý hành chính đối với các cơ quan nhà nước thì thực hiện quản lý, sử dụng tiền phí thi hành án dân sự như sau:\na) Tổ chức thu phí được trích lại 55% số tiền phí thu được để trang trải chi phí cho các nội dung quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ.\nĐối với trường hợp cơ quan trại giam, cơ quan thi hành án hình sự Công an cấp huyện thu tiền, tài sản thi hành án: Trong thời hạn 10 ngày, kể từ ngày cơ quan thi hành án dân sự thu phí thi hành án đối với số tiền, tài sản do cơ quan trại giam, cơ quan thi hành án hình sự Công an cấp huyện thu thì cơ quan thi hành án dân sự chuyển 55% tiền phí thi hành án dân sự thu được vào tài khoản của cơ quan trại giam, cơ quan thi hành án hình sự Công an cấp huyện đã thu tiền, tài sản thi hành án. Số tiền này sử dụng để chi cho các nội dung theo quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ.\nb) Tổ chức thu phí có trách nhiệm nộp 20% số tiền phí thu được vào tài khoản của Tổng cục Thi hành án dân sự thuộc Bộ Tư pháp (hoặc Cục Thi hành án thuộc Bộ Quốc phòng đối với tổ chức thu phí là cơ quan thi hành án quân khu và tương đương) tại Kho bạc Nhà nước. Tổng cục Thi hành án dân sự thuộc Bộ Tư pháp (hoặc Cục Thi hành án thuộc Bộ Quốc phòng) thực hiện điều hòa phí tiền phí cho các tổ chức thu phí ở những nơi tiền phí thu được không bảo đảm đủ các nội dung chi theo quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ.\nSố tiền phí do tổ chức thu phí nộp vào tài khoản của Tổng cục Thi hành án dân sự (hoặc Cục Thi hành án thuộc Bộ Quốc phòng đối với tổ chức thu phí là cơ quan thi hành án quân khu và tương đương) được xác định là 100%. Tổng cục Thi hành án dân sự (hoặc Cục Thi hành án thuộc Bộ Quốc phòng) thực hiện việc điều hòa tiền phí thi hành án được phép chi quản lý, điều hòa tiền phí thi hành án (chi văn phòng phẩm, sổ sách kế toán, theo dõi, tổng hợp số liệu phân bổ tiền phí, thông tin liên lạc, tập huấn, chỉ đạo nghiệp vụ, kiểm tra, báo cáo và các hoạt động khác có liên quan trực tiếp đến việc quản lý, điều hòa tiền phí thi hành án) và các nội dung chi theo quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ; nhưng số chi hàng năm không quá 15% tổng số tiền phí thi hành án do các đơn vị nộp về.\nHàng năm, tổ chức thu phí phải quyết toán thu chi theo thực tế. Sau khi quyết toán đúng chế độ, số tiền phí chưa chi trong năm được phép chuyển sang năm sau để tiếp tục chi theo chế độ quy định.\nc) Tổ chức thu phí có trách nhiệm nộp 25% số tiền phí thu được vào ngân sách nhà nước''."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:89",
+            "block:90",
+            "block:91",
+            "block:92",
+            "block:93",
+            "block:94",
+            "block:95"
+          ],
+          "quote": "2. Trường hợp tổ chức thu phí thực hiện cơ chế tài chính theo quy định của Chính phủ hoặc Thủ tướng Chính phủ về cơ chế tự chủ, tự chịu trách nhiệm trong việc sử dụng biên chế và sử dụng kinh phí quản lý hành chính đối với các cơ quan nhà nước thì thực hiện quản lý, sử dụng tiền phí thi hành án dân sự như sau:\na) Tổ chức thu phí được trích lại 65% số tiền phí thu được để trang trải chi phí cho các nội dung quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ.\nĐối với trường hợp cơ quan trại giam, cơ quan thi hành án hình sự Công an cấp huyện thu tiền, tài sản thi hành án: Trong thời hạn 10 ngày, kể từ ngày cơ quan thi hành án dân sự thu phí thi hành án dân sự đối với số tiền, tài sản do cơ quan trại giam, cơ quan thi hành án hình sự Công an cấp huyện thu thì cơ quan thi hành án dân sự chuyển 65% tiền phí thu được vào tài khoản của cơ quan trại giam, cơ quan thi hành án hình sự Công an cấp huyện đã thu tiền, tài sản thi hành án. Số tiền này sử dụng để chi cho các nội dung theo quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ.\nb) Tổ chức thu phí có trách nhiệm nộp 20% số tiền phí thu được vào tài khoản của Tổng cục Thi hành án dân sự thuộc Bộ Tư pháp (hoặc Cục Thi hành án thuộc Bộ Quốc phòng đối với tổ chức thu phí là cơ quan thi hành án quân khu và tương đương) tại Kho bạc nhà nước. Tổng cục Thi hành án dân sự thuộc Bộ Tư pháp (hoặc Cục Thi hành án thuộc Bộ Quốc phòng) thực hiện điều hòa tiền phí cho các tổ chức thu phí ở những nơi tiền phí thu được không bảo đảm đủ các nội dung chi theo quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ.\nSố tiền phí do tổ chức thu phí nộp vào tài khoản của Tổng cục Thi hành án dân sự (hoặc Cục Thi hành án thuộc Bộ Quốc phòng đối với tổ chức thu phí là cơ quan thi hành án quân khu và tương đương) được xác định là 100%, Tổng cục Thi hành án dân sự (hoặc Cục Thi hành án thuộc Bộ Quốc phòng) thực hiện việc điều hòa tiền phí thi hành án được phép chi quản lý, điều hòa tiền phí thi hành án (chi văn phòng phẩm, sổ sách kế toán, theo dõi, tổng hợp số liệu phân bổ tiền phí, thông tin liên lạc, tập huấn, chỉ đạo nghiệp vụ, kiểm tra, báo cáo và các hoạt động khác có liên quan trực tiếp đến việc quản lý, điều hòa tiền phí thi hành án) và các nội dung chi theo quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ; nhưng số chi hàng năm không quá 35% tổng số tiền phí thi hành án do các đơn vị nộp về.\nHàng năm, tổ chức thu phí phải quyết toán thu chi theo thực tế. Sau khi quyết toán đúng chế độ, số tiền phí chưa chi trong năm được phép chuyển sang năm sau để tiếp tục chi theo chế độ quy định.\nc) Tổ chức thu phí có trách nhiệm nộp 15% số tiền phí thu được vào ngân sách nhà nước."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:130",
+            "block:131",
+            "block:132",
+            "block:133",
+            "block:134",
+            "block:137",
+            "block:138",
+            "block:139",
+            "block:140"
+          ],
+          "quote": "2.3 Trường hợp tổ chức thu phí được khoán chi phí hoạt động theo quy định của Chính phủ hoặc Thủ tướng Chính phủ về cơ chế tự chủ, tự chịu trách nhiệm trong việc sử dụng biên chế và sử dụng kinh phí quản lý hành chính đối với các cơ quan nhà nước thì thực hiện quản lý, sử dụng tiền phí thi hành án dân sự như sau:\na) Tổ chức thu phí được trích lại 55% số tiền phí thu được để trang trải chi phí cho các nội dung quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ.\nĐối với trường hợp cơ quan trại giam, cơ quan thi hành án hình sự Công an\ncấp huyện thu tiền, tài sản thi hành án: Trong thời hạn 10 ngày, kể từ ngày cơ quan thi hành án dân sự thu phí thi hành án đối với số tiền, tài sản do cơ quan trại giam, cơ quan thi hành án hình sự Công an cấp huyện thu thì cơ quan thi hành án dân sự chuyển 55% tiền phí thi hành án dân sự thu được vào tài khoản của cơ quan trại giam, cơ quan thi hành án hình sự Công an cấp huyện đã thu tiền, tài sản thi hành án. Số tiền này sử dụng để chi cho các nội dung theo quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ.\nb) Tổ chức thu phí có trách nhiệm nộp 20% số tiền phí thu được vào tài khoản của Tổng cục Thi hành án dân sự thuộc Bộ Tư pháp (hoặc Cục Thi hành án thuộc Bộ Quốc phòng đối với tổ chức thu phí là cơ quan thi hành án quân khu và tương đương) tại Kho bạc Nhà nước. Tổng cục Thi hành án dân sự thuộc Bộ Tư pháp (hoặc Cục Thi hành án thuộc Bộ Quốc phòng) thực hiện điều hòa phí tiền phí cho các tổ chức thu phí ở những nơi tiền phí thu được không bảo đảm đủ các nội dung chi theo quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ.\nSố tiền phí do tổ chức thu phí nộp vào tài khoản của Tổng cục Thi hành án dân sự (hoặc Cục Thi hành án thuộc Bộ Quốc phòng đối với tổ chức thu phí là cơ quan thi hành án quân khu và tương đương) được xác định là 100%. Tổng cục Thi hành án dân sự (hoặc Cục Thi hành án thuộc Bộ Quốc phòng) thực hiện việc điều hòa tiền phí thi hành án được phép chi quản lý, điều hòa tiền phí thi hành án (chi văn phòng phẩm, sổ sách kế toán, theo dõi, tổng hợp số liệu phân bổ tiền phí, thông tin liên lạc, tập huấn, chỉ đạo nghiệp vụ, kiểm tra, báo cáo và các hoạt động khác có liên quan trực tiếp đến việc quản lý, điều hòa tiền phí thi hành án) và các nội dung chi theo quy định tại Điều 5 Nghị định số 120/2016/NĐ-CP ngày 23 tháng 8 năm 2016 của Chính phủ; nhưng số chi hàng năm không quá 15% tổng số tiền phí thi hành án do các đơn vị nộp về.\nHàng năm, tổ chức thu phí phải quyết toán thu chi theo thực tế. Sau khi quyết\ntoán đúng chế độ, số tiền phí chưa chi trong năm được phép chuyển sang năm sau để tiếp tục chi theo chế độ quy định.\nc) Tổ chức thu phí có trách nhiệm nộp 25% số tiền phí thu được vào ngân sách nhà nước."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ],
+  "editorial_notes": {
+    "case_013:1": [
+      {
+        "offset": 2,
+        "marker": "3"
+      }
+    ]
+  }
+}

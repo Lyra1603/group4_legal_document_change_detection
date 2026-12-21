@@ -1,0 +1,43 @@
+name: DATA-B1 relationship tables
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/relationship-artifact.yml'
+      - 'data/legal-dataset-study/download_relationships.py'
+      - 'data/legal-dataset-study/data/relationships_report.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-demo.txt
+      - name: Generate tables and check published hashes
+        run: |
+          python data/legal-dataset-study/download_relationships.py
+          python - <<'PY'
+          import hashlib, json
+          from pathlib import Path
+          report = json.loads(Path('data/legal-dataset-study/data/relationships_report.json').read_text())
+          for name in ('relationships.csv', 'missing_relationships.csv'):
+              with (Path('runtime/relationships') / name).open('rb') as stream:
+                  if hashlib.file_digest(stream, 'sha256').hexdigest() != report['sha256'][name]:
+                      raise SystemExit(f'SHA-256 mismatch: {name}')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: data-b1-relationships
+          if-no-files-found: error
+          path: |
+            runtime/relationships/relationships.csv
+            runtime/relationships/missing_relationships.csv
+            runtime/relationships/SHA256SUMS

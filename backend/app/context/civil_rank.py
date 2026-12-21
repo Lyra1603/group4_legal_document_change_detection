@@ -3,8 +3,6 @@ from collections import Counter, defaultdict
 import math
 import re
 
-import numpy as np
-
 from .civil_dependencies import signals, SIGNALS
 from .civil_atoms import ACTORS
 
@@ -18,6 +16,7 @@ def tokens(t):
 
 
 def lexical(texts):
+    import numpy as np
     counts = [Counter(tokens(t)) for t in texts]
     n = len(counts)
     avg = max(1,sum(sum(c.values()) for c in counts)/n)
@@ -73,6 +72,7 @@ def graph_links(edges, documents):
 
 
 def top(scores, eligible, limit):
+    import numpy as np
     eligible = eligible & (scores>0)
     idx = np.flatnonzero(eligible)
     return idx[np.argsort(-scores[idx],kind="stable")[:limit]].tolist()
@@ -125,6 +125,7 @@ def pinned_hits(reader, query, snapshot, atoms):
 
 
 def rank_all(atoms, matrix, attr_idx, doc_keys, edges, *, reader=None, snapshot=None, queries=()):
+    import numpy as np
     n=len(atoms)
     if n>2050 or len(matrix)!=n+len(attr_idx)+len(doc_keys):
         raise ValueError("PILOT_MATRIX_SHAPE")

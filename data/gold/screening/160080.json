@@ -1,0 +1,45 @@
+{
+  "status": "MISSING_SOURCE",
+  "missing": [
+    "vbhn"
+  ],
+  "metadata": {
+    "v1_id": "26904",
+    "s_id": "160077",
+    "vbhn_id": "160080",
+    "v1_number": "99/2011/NĐ-CP",
+    "s_number": "03/2023/NĐ-CP",
+    "vbhn_number": "08/VBHN-BCT",
+    "s_type": "Nghị định",
+    "directive_estimate": "",
+    "preferred": "0",
+    "id": "160080",
+    "title": "Văn bản hợp nhất số 08/VBHN-BCT Nghị định quy định chi tiết và hướng dẫn thi hành một số điều của Luật Bảo vệ quyền lợi người tiêu dùng",
+    "so_ky_hieu": "08/VBHN-BCT",
+    "v1_in_civil": "1",
+    "s_in_civil": "0"
+  },
+  "article_candidates": [],
+  "possible_instructions": [
+    {
+      "p": 8,
+      "text": "Căn cứ Luật Tổ chức Chính phủ ngày 19 tháng 6 năm 2015; Luật sửa đổi, bổ sung một số điều của Luật Tổ chức Chính phủ và Luật Tổ chức chính quyền địa phương ngày 22 tháng 11 năm 2019;"
+    },
+    {
+      "p": 32,
+      "text": "m) Xử phạt vi phạm hành chính theo thẩm quyền, yêu cầu cơ quan nhà nước có thẩm quyền áp dụng một số hình thức xử phạt bổ sung, biện pháp khắc phục hậu quả đối với hành vi vi phạm pháp luật về cạnh tranh;"
+    },
+    {
+      "p": 61,
+      "text": "3. Nghị định này sửa đổi cụm từ \"Cục Cạnh tranh và Bảo vệ người tiêu dùng\" thành \"Ủy ban Cạnh tranh Quốc gia\" tại khoản 2 Điều 54 và Phụ lục kèm theo Nghị định 40/2018/NĐ-CP ngày 12 tháng 3 năm 2018 của Chính phủ về quản lý hoạt động kinh doanh theo phương thức đa cấp."
+    },
+    {
+      "p": 62,
+      "text": "4. Nghị định này sửa đổi cụm từ \"Cục Quản lý cạnh tranh\" thành \"Ủy ban Cạnh tranh Quốc gia\" tại khoản 1 Điều 34 Nghị định 99/2011/NĐ-CP ngày 27 tháng 10 năm 2011 của Chính phủ quy định chi tiết và hướng dẫn thi hành một số điều của Luật Bảo vệ quyền lợi người tiêu dùng."
+    },
+    {
+      "p": 63,
+      "text": "5. Nghị định này sửa đổi cụm từ \"Cục Cạnh tranh và Bảo vệ người tiêu dùng\" thành \"Ủy ban Cạnh tranh Quốc gia\" tại khoản 1 Điều 1 Nghị định 54/2020/NĐ-CP ngày 18 tháng 5 năm 2020 của Chính phủ sửa đổi, bổ sung một số điều của Nghị định số 127/2015/NĐ-CP ngày 14 tháng 12 năm 2015 của Chính phủ về tổ chức và hoạt động thanh tra ngành Công Thương."
+    }
+  ]
+}
