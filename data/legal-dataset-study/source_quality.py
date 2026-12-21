@@ -1,8 +1,13 @@
 """Conservative source screening; ACCEPT is not a completeness certificate."""
-import hashlib
+from pathlib import Path
+import sys
 import re
 import unicodedata
 from difflib import SequenceMatcher
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import sha256_bytes
+
 from backend.app.document_processing.html_content import parse_html_content, html_identity_text
 
 
@@ -13,7 +18,7 @@ def words(value):
 
 def assess_source(content, row):
     result={'decision':'ACCEPT','rule':'NO_BLOCKING_SIGNAL','id':row.get('id',''),
-            'html_sha256':hashlib.sha256(content.encode('utf-8')).hexdigest()}
+            'html_sha256':sha256_bytes(content.encode('utf-8'))}
     try:
         _,body,_,_=parse_html_content(content)
     except ValueError as error:

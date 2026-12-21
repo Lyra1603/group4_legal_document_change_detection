@@ -5,8 +5,8 @@ import tempfile
 import unittest
 import zipfile
 
-ROOT = Path(__file__).resolve().parents[2]
-spec = importlib.util.spec_from_file_location('rename_id_files', ROOT/'data/legal-dataset-study/rename_docx_with_ids.py')
+ROOT = Path(__file__).resolve().parents[3]
+spec = importlib.util.spec_from_file_location('rename_id_files', ROOT/'data/legal-dataset-study/archive/rename_docx_with_ids.py')
 migration = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(migration)
 

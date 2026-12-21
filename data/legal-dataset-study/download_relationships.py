@@ -5,9 +5,14 @@ import csv
 import hashlib
 import json
 from pathlib import Path
+import sys
 import tempfile
 from urllib.request import urlopen
 import shutil
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import iter_csv as rows, sha256_file
 
 DATA = Path(__file__).resolve().parent / 'data'
 ROOT = DATA.parents[2]
@@ -25,11 +30,6 @@ INVERSE = {'Văn bản sửa đổi': 'AMENDS', 'Văn bản bổ sung': 'SUPPLEM
            'Văn bản HD, QĐ chi tiết': 'GUIDES'}
 FIELDS = ('source_id','target_id','relation','raw_label','source_number','target_number',
           'source_candidate','target_candidate')
-
-
-def rows(path):
-    with path.open(encoding='utf-8-sig', newline='') as stream:
-        yield from csv.DictReader(stream)
 
 
 def parquet_rows(path):
@@ -123,8 +123,7 @@ def main():
         report = normalize(parquet_rows(path), numbers, candidates, graph, args.output)
     report['sha256'] = {}
     for name in ('relationships.csv', 'missing_relationships.csv'):
-        with (args.output/name).open('rb') as table:
-            report['sha256'][name] = hashlib.file_digest(table, 'sha256').hexdigest()
+        report['sha256'][name] = sha256_file(args.output/name)
     (args.output/'SHA256SUMS').write_text(
         ''.join(f'{digest}  {name}\n' for name, digest in report['sha256'].items()),
         encoding='ascii', newline='\n')

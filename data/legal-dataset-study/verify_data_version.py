@@ -1,11 +1,13 @@
 """Verify the recorded corpus/catalog/tool version without changing any input."""
 import argparse
 from collections import Counter
-import csv
-from hashlib import sha256
-import io
 import json
 from pathlib import Path
+import sys
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import read_csv, sha256_bytes
 
 ROOT=Path(__file__).resolve().parents[2]
 MANIFEST=Path(__file__).with_name('DATA_VERSION.json')
@@ -15,7 +17,7 @@ FORMAT='pocs-civil-data-version-v1'
 
 def text_hash(path):
  text=path.read_text(encoding='utf-8-sig').replace('\r\n','\n')
- return sha256(text.encode('utf-8')).hexdigest()
+ return sha256_bytes(text.encode('utf-8'))
 
 
 def inventory(root):
@@ -25,14 +27,13 @@ def inventory(root):
   data=path.read_bytes()
   if data.startswith(b'version https://git-lfs.github.com/spec/v1'):
    raise ValueError(f'{path.name}: Git LFS pointer. Run git lfs pull before verifying DOCX.')
-  records.append([path.relative_to(root).as_posix(),sha256(data).hexdigest()])
+  records.append([path.relative_to(root).as_posix(),sha256_bytes(data)])
  encoded=json.dumps(records,ensure_ascii=False,separators=(',',':')).encode('utf-8')
- return dict(count=len(records),sha256=sha256(encoded).hexdigest())
+ return dict(count=len(records),sha256=sha256_bytes(encoded))
 
 
 def signature(root,tool_paths,csv_paths):
- with (root/'data/legal-dataset-study/data/ung_vien_dan_su.csv').open(encoding='utf-8-sig',newline='') as f:
-  rows=list(csv.DictReader(f))
+ rows=read_csv(root/'data/legal-dataset-study/data/ung_vien_dan_su.csv')
  return dict(docx=inventory(root),candidate_rows=len(rows),
   download_status=dict(sorted(Counter(row['download_status'] for row in rows).items())),
   csv_files={p:text_hash(root/p) for p in csv_paths},tool_files={p:text_hash(root/p) for p in tool_paths})

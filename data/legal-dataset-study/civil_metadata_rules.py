@@ -15,7 +15,6 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import csv
-import hashlib
 import io
 import json
 import os
@@ -24,6 +23,10 @@ import re
 import sys
 import tempfile
 import unicodedata
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import csv_reader, sha256_bytes
 
 RULE_VERSION = 'round2-0.1.0'
 DATASET = {'name': 'th1nhng0/vietnamese-legal-documents', 'config': 'metadata',
@@ -185,8 +188,7 @@ def classify(row):
 
 
 def _load(path):
-    with Path(path).open(encoding='utf-8-sig', newline='') as handle:
-        reader = csv.DictReader(handle)
+    with csv_reader(Path(path)) as reader:
         columns = reader.fieldnames
         if columns is None or len(columns) != len(set(columns)) or 'id' not in columns:
             raise ValueError(f'CSV thiếu header/id hoặc trùng tên cột: {path}')
@@ -285,7 +287,7 @@ def expand_candidates(metadata_path, candidates_path, *, evidence_path=None, rep
                'not_selected_is_not_legal_exclusion': True}
     report = {
         'rule_version': RULE_VERSION, 'dataset': DATASET, 'summary': summary,
-        'metadata_sha256': hashlib.sha256(metadata_bytes).hexdigest(),
+        'metadata_sha256': sha256_bytes(metadata_bytes),
         'candidate_csv_columns_unchanged': columns, 'sources': SOURCES,
         'rule_hit_counts': dict(Counter(hit['rule_id'] for result in results.values() for hit in result['hits'])),
         'new_admission_columns': dict(Counter(column for row in combined if row['id'] not in first_ids

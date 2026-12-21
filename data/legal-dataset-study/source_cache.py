@@ -1,18 +1,22 @@
 """Cache content.parquet tu Hugging Face (co kiem tra SHA-256) va doc theo ID bang pyarrow."""
 from __future__ import annotations
 
+from pathlib import Path
+import sys
 import argparse
 from collections.abc import Iterable
 from datetime import datetime, timezone
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
-import sys
 import tempfile
 import urllib.error
 import urllib.request
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import sha256_bytes, sha256_file
 
 DATASET = "th1nhng0/vietnamese-legal-documents"
 REVISION = "8977887f17be2defae4c5171d55562e1cde7d695"
@@ -58,18 +62,7 @@ def source_url(revision: str | None = None) -> str:
 
 def hash_html(content: str | None) -> str:
     raw = ("" if content is None else str(content)).encode("utf-8")
-    return hashlib.sha256(raw).hexdigest()
-
-
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with Path(path).open("rb") as handle:
-        while True:
-            chunk = handle.read(_CHUNK_SIZE)
-            if not chunk:
-                break
-            digest.update(chunk)
-    return digest.hexdigest()
+    return sha256_bytes(raw)
 
 
 def _normalize_hex64(value: str | None, label: str = "SHA-256") -> str | None:

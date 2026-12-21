@@ -2,13 +2,60 @@
 
 Thư mục khảo sát nguồn văn bản pháp luật, lọc ứng viên dân sự từ metadata và tải văn bản thành DOCX theo số hiệu. HTML được xử lý tạm trong luồng mặc định.
 
+## Từ dataset đến kho kiểm định
+
+Mỗi bước có thể chạy riêng nếu đã có đầu vào tương ứng. Tên script tính từ
+`data/legal-dataset-study/`. Các đường dẫn `runtime/` tính từ gốc repo.
+Bắt đầu từ dữ liệu đã checkout bằng Git LFS nếu chỉ muốn kiểm kê hoặc dựng catalog.
+Không cần tải lại dataset cho hai bước này.
+
+| Bước | Script | Đầu vào | Đầu ra |
+| --- | --- | --- | --- |
+| 1. Metadata | `download_metadata.py` | Metadata trên Hugging Face | `data/metadata.csv`, thống kê và danh sách ứng viên ban đầu |
+| 2. Lọc ứng viên | `civil_metadata_rules.py` | Metadata và danh sách ứng viên | `ung_vien_dan_su.csv`, bằng chứng và thống kê lượt lọc |
+| 3. Cache và tải | `source_cache.py`, `open_document.py` | Snapshot, ID ứng viên và thư mục đích | Cache Parquet hoặc HTML theo ID, DOCX và trạng thái tải theo chế độ chạy |
+| 4. Chuyển đổi | `source_quality.py` được gọi bởi `open_document.py`, bộ chuyển `backend/app/document_processing/html_to_docx.py` | HTML và số hiệu | Quyết định sàng lọc, DOCX hoặc lý do lỗi |
+| 5. PDF dự phòng | `fetch_official_source.py` | Các ID lỗi nguồn trong CSV hoặc catalog, VBPL và Công báo | PDF, DOCX thử, `fallback_sources.csv`, `batch_candidates.csv` trong thư mục chạy |
+| 6. Rà nội dung | `audit_document_completeness.py` | DOCX, danh mục, bằng chứng đã lưu | `runtime/completeness/` gồm báo cáo, danh sách REVIEW, HOLD và hàng đợi |
+| 7. Kiểm kê và phục hồi | `audit_corpus_readiness.py`, `recover_documents.py`, `stage_corpus_batch.py` | Kho và CSV để kiểm kê, hàng đợi để phục hồi, lô DOCX để duyệt | `readiness.csv`, `summary.json`, báo cáo phục hồi hoặc đề xuất `catalog-patch.csv` riêng |
+| 8. Catalog | `build_catalog.py` | CSV, ánh xạ tên, DOCX và manifest ca mẫu | `runtime/catalog/catalog.sqlite` |
+| 9. Quan hệ | `download_relationships.py`, `build_relation_queue.py` | Snapshot quan hệ, metadata, ID trong kho | Bảng quan hệ, bảng thiếu metadata, `relation_queue.csv` và báo cáo |
+| 10. Phiên bản | `verify_data_version.py` | `DATA_VERSION.json`, kho, CSV và mã nguồn | MATCHED hoặc MISMATCH cùng danh sách khác biệt |
+
+### Chọn đúng công cụ audit
+
+- **Dùng `audit_document_completeness.py` làm chuẩn rà nội dung DOCX hiện tại.**
+  PASS là chưa thấy dấu hiệu chặn. Xem [quy trình rà và phục hồi](../RECOVERY.md).
+- `audit_corpus_readiness.py` chỉ đọc kho và ghép bằng chứng theo ID. Báo cáo
+  này kiểm tra độ phủ, trạng thái tải và hash. Nó không chấm lại nội dung.
+- `audit_corpus_quality.py` phục vụ tái hiện báo cáo lịch sử khi cần đối chiếu
+  HTML với DOCX. Luồng thường chỉ đọc `corpus_quality_audit.csv` đã lưu.
+  Khi thử lại, chỉ định `--output` riêng để tránh ghi đè báo cáo gốc.
+- Giữ `audit_document_numbers.py`, `document_number_audit.csv` và
+  `number_rules_retest.csv` để rà số hiệu. `docx_filename_migration.csv`
+  là bằng chứng nối tên cũ với ID và được catalog sử dụng.
+- `common.py` cung cấp hàm đọc CSV và DOCX, chuẩn hóa khoảng trắng và tính
+  SHA-256. `backend/app/corpus/naming.py` quản lý cách tạo tên và đọc ID.
+  Không chạy trực tiếp hai module thư viện này.
+
+Có thể xác minh kho hiện có mà không cập nhật CSV bằng các lệnh từ gốc repo.
+
+```powershell
+$s = "data/legal-dataset-study"
+python "$s/audit_document_completeness.py" --check
+python "$s/audit_corpus_readiness.py" --output-dir runtime/readiness
+python "$s/build_catalog.py" --output runtime/catalog/catalog.sqlite
+python "$s/verify_data_version.py"
+```
+
 ## Cấu trúc thư mục
 
 ```text
 legal-dataset-study/
 ├── download_metadata.py           Tải metadata, xuất CSV và gọi bộ lọc ứng viên
 ├── civil_metadata_rules.py        Bổ sung quy tắc lọc dữ liệu dân sự từ metadata
-├── rename_docx_with_ids.py         Kiểm tra/đổi tên DOCX theo số hiệu và ID, xuất ánh xạ
+├── archive/                     Công cụ đổi tên một lần và test lịch sử
+├── common.py                    Hàm I/O dùng chung
 ├── open_document.py               Tải ứng viên thành DOCX theo số hiệu
 └── data/
     ├── README.md                 Hướng dẫn sử dụng thư mục
@@ -34,7 +81,7 @@ Các script tải dữ liệu cố định revision `8977887f17be2defae4c5171d55
 | --- | --- | --- |
 | `metadata` | Thông tin mô tả từng văn bản | Xuất thành `data/metadata.csv`, dùng để khảo sát và lọc ứng viên |
 | `content` | Toàn văn trong trường `content_html` | Đọc streaming theo ID; chuyển HTML tạm thành DOCX |
-| `relationships` | Quan hệ giữa các văn bản | Chưa được các script trong thư mục xử lý |
+| `relationships` | Quan hệ giữa các văn bản | Xử lý bằng `download_relationships.py` và `build_relation_queue.py` |
 
 [vohuutridung/vietnamese-legal-documents](https://huggingface.co/datasets/vohuutridung/vietnamese-legal-documents) là nguồn tham khảo bổ sung, chưa được tích hợp vào các script hiện tại.
 
@@ -248,7 +295,7 @@ Chạy tại thư mục gốc repo bằng môi trường Python đang sử dụn
 
 Trong `data/lightrag/`, tên là `<số-hiệu-đã-đổi-dấu-/>-<id>.docx`, ví dụ `33_2024_QĐ-UBND-174137.docx`. Giữ nguyên ID gốc và toàn bộ metadata nguồn. Hai ID khác nhau có thể có cùng số hiệu nhưng phải có tên file riêng. `open_document.py` dùng quy ước này cho các DOCX tải mới; converter HTML/PDF gọi riêng vẫn giữ cách đặt tên mặc định của converter.
 
-`rename_docx_with_ids.py` chạy từ gốc repo với Python để kiểm tra trước; thêm `--apply` để đổi tên. Công cụ kiểm tra ứng viên với metadata, không ghi đè tên đích, kiểm tra hash DOCX trước/sau và xuất `data/docx_filename_migration.csv` bên trong thư mục nghiên cứu. Dữ liệu nguồn/ID/trạng thái tải không đổi. File chưa có ánh xạ success chỉ được đổi tên khi có kiểm tra header/tiêu đề riêng; việc đó không tự xác nhận provenance hoặc nâng trạng thái thành success.
+Đợt đổi tên đã hoàn tất. Công cụ nằm trong `archive/rename_docx_with_ids.py`. Chạy riêng các test bằng `python -m unittest discover -s data/legal-dataset-study/archive` từ gốc repo. Không cần chạy lại migration khi tải văn bản mới.
 
 Các dòng failed từng trỏ nhầm tên đang do ID khác sở hữu được chuyển sang đường dẫn dự kiến có ID của chính dòng đó; đường dẫn failed có thể chưa có file. Không dùng file của ID khác làm kết quả tải. Tên cũ trong báo cáo chạy lịch sử, ví dụ `data/demo-results/document-graph-pilot-live.json`, giữ nguyên để bảo toàn bằng chứng lần chạy; tra migration CSV để tìm vị trí file hiện tại. Dựng lại các graph/cache runtime sau khi đổi tên để dùng đường dẫn mới. Các fixture `data/raw` và bộ test độc lập không thuộc kho dataset nên giữ tên hiện có.
 
@@ -348,10 +395,10 @@ Các cột `verified_number`, `verification_source`, `review_note` dành cho xá
 
 ## Kiểm tra chất lượng kho DOCX
 
-`../audit_corpus_quality.py` là bộ rà soát độc lập, chỉ ghi `corpus_quality_audit.csv`. Chạy bằng Python có `lxml`:
+Bộ đối chiếu lịch sử `../audit_corpus_quality.py` vẫn có thể chạy với Python và `lxml`. Để rà kho hiện tại, dùng `audit_document_completeness.py` ở phần đầu tài liệu.
 
 ```powershell
-python -B .\audit_corpus_quality.py --html-dir .\data --html-dir "C:\Users\DELL\OneDrive - vnu.edu.vn\Desktop\đang học\POCS\cache pocs\check html"
+python -B ./audit_corpus_quality.py --html-dir ./data --output ../../runtime/quality-replay.csv
 ```
 
 Mỗi dòng gồm ID, tên DOCX, số byte/ký tự/đoạn/Điều, hash DOCX, trạng thái tải trong CSV, kiểm tra hash khi có hash đã ghi, nguồn HTML cục bộ và hash của nó, mẫu đầu/cuối nguồn và DOCX, cùng các cờ cần rà soát. Bộ so sánh nguồn lấy ba đoạn ở đầu, giữa, cuối HTML và tìm trong DOCX theo thứ tự chữ; đây là kiểm tra mẫu, không chứng minh đủ toàn văn. `PASS_SAMPLED` chỉ có nghĩa các kiểm tra mẫu đã đạt. `UNVERIFIED` nghĩa thiếu HTML cục bộ; `REVIEW` là có dấu hiệu nghi vấn; `FAIL` dành cho DOCX không đọc được hoặc khác hash đã ghi. File rất ngắn, không có Điều hoặc thiếu dấu hiệu kết thúc chỉ gắn cờ để xem tay vì có loại văn bản hợp lệ rất ngắn.
@@ -369,7 +416,7 @@ Cập nhật kiểm tra chuyển đổi: trước khi dò ba cửa sổ, audit s
 
 Từ chối nguồn ghi `source_quality_rejected` qua cơ chế trạng thái hiện có; lý do có ID, hash HTML, quy tắc và đoạn bằng chứng trong `download_result`/`docx_failures.csv`. Dataset/revision vẫn dùng cấu hình downloader. Văn bản ngắn hoặc có ký tự thay thế nhưng chưa đủ bằng chứng loại nhận `REVIEW` trong báo cáo; hiện không tự chặn chuyển đổi các ca REVIEW. `ACCEPT` chỉ có nghĩa chưa phát hiện điều kiện chặn. Không áp dụng hồi tố để xóa hoặc đổi trạng thái file đã có. Chế độ `--html-only` tiếp tục lưu HTML phục vụ nghiên cứu.
 
-`source_quality_screening.json` là kết quả thử quy tắc trên snapshot ứng viên: 4.071 bản ghi content tìm được, gồm ACCEPT 3.748, REJECT 320 (bao gồm body rỗng và chỉ trích yếu), REVIEW 3; 22 ID không có content không nằm trong báo cáo này. Sáu ca cực ngắn đã xác minh đều bị chặn.
+Quy tắc hiện hành nằm trong `source_quality.py`. Kết quả ACCEPT, REVIEW và REJECT phụ thuộc snapshot và tập ID đã xét. Xem trạng thái từng lượt trong CSV ứng viên và báo cáo lỗi.
 
 ## Kiểm kê, hàng đợi bổ sung và nhập kho chờ duyệt
 

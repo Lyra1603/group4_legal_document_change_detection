@@ -3,9 +3,9 @@ import argparse
 from collections import Counter
 import csv
 from pathlib import Path
-import hashlib
 
-from download_relationships import DATA, ROOT, rows
+from download_relationships import DATA, ROOT
+from common import iter_csv as rows, sha256_file
 
 
 def available(catalog, corpus, root):
@@ -34,8 +34,7 @@ def available(catalog, corpus, root):
             expected.add(catalog[identity]['docx_sha256'])
         if len(expected) != 1:
             continue
-        with path.open('rb') as stream:
-            digest = hashlib.file_digest(stream, 'sha256').hexdigest()
+        digest = sha256_file(path)
         if digest in expected:
             yield identity
 
