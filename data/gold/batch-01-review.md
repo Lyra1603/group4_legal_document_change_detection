@@ -1,3 +1,5 @@
+> Ảnh chụp tiến độ lô 01. Ca 008 đã được kiểm tra lại trong [lô 02](batch-02-review.md).
+
 # DATA-B2: lô dân sự thử nghiệm 01
 
 Lô này tách khỏi năm ca kỹ thuật. Người lập và người rà là các lượt AI khác nhau theo phê duyệt của nhóm trưởng; manifest ghi rõ AI, không sử dụng tên hay chữ ký thành viên. `REVIEWED` trong lô này là đã đối chiếu độc lập bằng AI, không phải thẩm định pháp lý của người. Không thêm dữ liệu gold vào LightRAG.

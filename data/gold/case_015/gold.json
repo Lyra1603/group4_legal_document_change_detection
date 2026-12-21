@@ -1,0 +1,398 @@
+{
+  "case_id": "case_015",
+  "revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+  "sources": {
+    "v1": {
+      "id": "179217",
+      "number": "192/2025/NĐ-CP"
+    },
+    "s": {
+      "id": "182774",
+      "number": "261/2025/NĐ-CP"
+    },
+    "vbhn": {
+      "id": "185713",
+      "number": "20/VBHN-BXD"
+    }
+  },
+  "scope_note": "Nhà ở xã hội, phần giao chủ đầu tư và quỹ đất. Điều 2 S sửa NĐ 192, không gán Điều 1 sửa NĐ 100.",
+  "directives": [
+    {
+      "amendment_id": "case_015:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:52",
+          "block:53"
+        ],
+        "quote": "1. Sửa đổi, bổ sung khoản 3 Điều 4 như sau:\n\"3. Trường hợp hồ sơ được gửi trực tiếp hoặc thông qua dịch vụ bưu chính thì cơ quan tiếp nhận hồ sơ phải ký biên bản giao nhận hoặc giấy tiếp nhận hồ sơ và hẹn trả kết quả, trong đó ghi rõ ngày, giờ giao nhận hồ sơ. Các tài liệu trong hồ sơ phải được gửi bằng bản chính hoặc bản sao hợp lệ theo quy định của pháp luật\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 4 / khoản 3",
+      "target_unit_ids": [
+        "v1:n27"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "3. Trường hợp hồ sơ được gửi trực tiếp hoặc thông qua dịch vụ bưu chính thì cơ quan tiếp nhận hồ sơ phải ký biên bản giao nhận, trong đó ghi rõ ngày, giờ giao nhận hồ sơ. Các tài liệu trong hồ sơ phải được gửi bằng bản chính hoặc bản sao hợp lệ theo quy định của pháp luật.",
+      "after_text": "3.2 Trường hợp hồ sơ được gửi trực tiếp hoặc thông qua dịch vụ bưu chính thì cơ quan tiếp nhận hồ sơ phải ký biên bản giao nhận hoặc giấy tiếp nhận hồ sơ và hẹn trả kết quả, trong đó ghi rõ ngày, giờ giao nhận hồ sơ. Các tài liệu trong hồ sơ phải được gửi bằng bản chính hoặc bản sao hợp lệ theo quy định của pháp luật.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:52",
+            "block:53"
+          ],
+          "quote": "1. Sửa đổi, bổ sung khoản 3 Điều 4 như sau:\n\"3. Trường hợp hồ sơ được gửi trực tiếp hoặc thông qua dịch vụ bưu chính thì cơ quan tiếp nhận hồ sơ phải ký biên bản giao nhận hoặc giấy tiếp nhận hồ sơ và hẹn trả kết quả, trong đó ghi rõ ngày, giờ giao nhận hồ sơ. Các tài liệu trong hồ sơ phải được gửi bằng bản chính hoặc bản sao hợp lệ theo quy định của pháp luật\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:39"
+          ],
+          "quote": "3. Trường hợp hồ sơ được gửi trực tiếp hoặc thông qua dịch vụ bưu chính thì cơ quan tiếp nhận hồ sơ phải ký biên bản giao nhận, trong đó ghi rõ ngày, giờ giao nhận hồ sơ. Các tài liệu trong hồ sơ phải được gửi bằng bản chính hoặc bản sao hợp lệ theo quy định của pháp luật."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:71"
+          ],
+          "quote": "3.2 Trường hợp hồ sơ được gửi trực tiếp hoặc thông qua dịch vụ bưu chính thì cơ quan tiếp nhận hồ sơ phải ký biên bản giao nhận hoặc giấy tiếp nhận hồ sơ và hẹn trả kết quả, trong đó ghi rõ ngày, giờ giao nhận hồ sơ. Các tài liệu trong hồ sơ phải được gửi bằng bản chính hoặc bản sao hợp lệ theo quy định của pháp luật."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_015:2",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:54",
+          "block:55",
+          "block:56"
+        ],
+        "quote": "2. Bổ sung điểm c vào khoản 1 Điều 7 như sau:\n\"c) Trường hợp trong thời gian 30 ngày, kể từ ngày Sở Xây dựng đã tiếp nhận hồ sơ của nhà đầu tư đầu tiên theo quy định tại điểm a khoản này để tổ chức thẩm định và Ủy ban nhân dân cấp tỉnh chưa ban hành quyết định chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư mà có nhà đầu tư khác gửi hồ sơ đề xuất đối với dự án này thì thực hiện việc chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư cho nhà đầu tư đáp ứng đủ điều kiện giao chủ đầu tư theo quy định tại khoản 1 Điều 5 của Nghị định này và có quyền sử dụng đất thông qua thỏa thuận về nhận quyền sử dụng đất hoặc đang có quyền sử dụng đất đối với toàn bộ diện tích đất dự án hoặc là nhà đầu tư duy nhất có quyền sử dụng đất đối với một phần diện tích đất của dự án.\nTrường hợp trong thời gian 30 ngày kể từ ngày Sở Xây dựng đã tiếp nhận hồ sơ của nhà đầu tư đầu tiên theo quy định tại khoản này và chỉ có một (01) nhà đầu tư đề xuất dự án nhưng sau thời gian 30 ngày kể từ ngày Sở Xây dựng đã tiếp nhận hồ sơ của nhà đầu tư đầu tiên và Ủy ban nhân dân cấp tỉnh chưa ban hành quyết định chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư mà có nhà đầu tư khác gửi hồ sơ đề xuất đối với dự án này thì Sở Xây dựng tiếp tục thẩm định và trình Ủy ban nhân dân cấp tỉnh chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư cho nhà đầu tư đầu tiên nếu đáp ứng đủ điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 7 / khoản 1 / điểm c",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "c)3 Trường hợp trong thời gian 30 ngày, kể từ ngày Sở Xây dựng đã tiếp nhận hồ sơ của nhà đầu tư đầu tiên theo quy định tại điểm a khoản này để tổ chức thẩm định và Ủy ban nhân dân cấp tỉnh chưa ban hành quyết định chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư mà có nhà đầu tư khác gửi hồ sơ đề xuất đối với dự án này thì thực hiện việc chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư cho nhà đầu tư đáp ứng đủ điều kiện giao chủ đầu tư theo quy định tại khoản 1\nĐiều 5 của Nghị định này và có quyền sử dụng đất thông qua thỏa thuận về nhận quyền sử dụng đất hoặc đang có quyền sử dụng đất đối với toàn bộ diện tích đất dự án hoặc là nhà đầu tư duy nhất có quyền sử dụng đất đối với một phần diện tích đất của dự án.\nTrường hợp trong thời gian 30 ngày kể từ ngày Sở Xây dựng đã tiếp nhận hồ sơ của nhà đầu tư đầu tiên theo quy định tại khoản này và chỉ có một (01) nhà đầu tư đề xuất dự án nhưng sau thời gian 30 ngày kể từ ngày Sở Xây dựng đã tiếp nhận hồ sơ của nhà đầu tư đầu tiên và Ủy ban nhân dân cấp tỉnh chưa ban hành quyết định chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư mà có nhà đầu tư khác gửi hồ sơ đề xuất đối với dự án này thì Sở Xây dựng tiếp tục thẩm định và trình Ủy ban nhân dân cấp tỉnh chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư cho nhà đầu tư đầu tiên nếu đáp ứng đủ điều kiện theo quy định tại khoản 1\nĐiều 5 của Nghị định này.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:54",
+            "block:55",
+            "block:56"
+          ],
+          "quote": "2. Bổ sung điểm c vào khoản 1 Điều 7 như sau:\n\"c) Trường hợp trong thời gian 30 ngày, kể từ ngày Sở Xây dựng đã tiếp nhận hồ sơ của nhà đầu tư đầu tiên theo quy định tại điểm a khoản này để tổ chức thẩm định và Ủy ban nhân dân cấp tỉnh chưa ban hành quyết định chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư mà có nhà đầu tư khác gửi hồ sơ đề xuất đối với dự án này thì thực hiện việc chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư cho nhà đầu tư đáp ứng đủ điều kiện giao chủ đầu tư theo quy định tại khoản 1 Điều 5 của Nghị định này và có quyền sử dụng đất thông qua thỏa thuận về nhận quyền sử dụng đất hoặc đang có quyền sử dụng đất đối với toàn bộ diện tích đất dự án hoặc là nhà đầu tư duy nhất có quyền sử dụng đất đối với một phần diện tích đất của dự án.\nTrường hợp trong thời gian 30 ngày kể từ ngày Sở Xây dựng đã tiếp nhận hồ sơ của nhà đầu tư đầu tiên theo quy định tại khoản này và chỉ có một (01) nhà đầu tư đề xuất dự án nhưng sau thời gian 30 ngày kể từ ngày Sở Xây dựng đã tiếp nhận hồ sơ của nhà đầu tư đầu tiên và Ủy ban nhân dân cấp tỉnh chưa ban hành quyết định chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư mà có nhà đầu tư khác gửi hồ sơ đề xuất đối với dự án này thì Sở Xây dựng tiếp tục thẩm định và trình Ủy ban nhân dân cấp tỉnh chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư cho nhà đầu tư đầu tiên nếu đáp ứng đủ điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:65",
+            "block:66",
+            "block:67",
+            "block:68",
+            "block:69"
+          ],
+          "quote": "Điều 7. Thủ tục chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư đối với trường hợp dự án đầu tư xây dựng nhà ở xã hội chưa được chấp thuận chủ trương đầu tư, chấp thuận đầu tư hoặc chưa có văn bản pháp lý tương đương\n1. Trường hợp nhà đầu tư có quyền sử dụng đất theo quy định của pháp luật về đất đai thông qua thỏa thuận về nhận quyền sử dụng đất hoặc đang có quyền sử dụng đất đối với một phần hoặc toàn bộ diện tích đất của dự án hoặc nhà đầu tư đề xuất dự án chưa được công khai theo quy định tại khoản 2 Điều này, phù hợp với quy hoạch đô thị và nông thôn đã được cấp có thẩm quyền phê duyệt hoặc vị trí khu đất đã được xác định để phát triển nhà ở xã hội thì thủ tục chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư được thực hiện như sau:\na) Nhà đầu tư gửi hồ sơ chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư theo quy định tại điểm a, điểm b, điểm d khoản 3 Điều này đến Sở Xây dựng;\nb) Trong thời gian 30 ngày, kể từ ngày nhận được hồ sơ của nhà đầu tư, Sở Xây dựng có trách nhiệm chủ trì, phối hợp với Sở Tài chính, Sở Nông nghiệp và Môi trường, Sở Quy hoạch và Kiến trúc (nếu có), Ủy ban nhân dân cấp xã nơi có dự án tổ chức thẩm định hồ sơ theo quy định tại điểm a, điểm c khoản 5 Điều này để trình Ủy ban nhân dân cấp tỉnh ban hành quyết định chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư nếu đáp ứng đủ điều kiện, trường hợp hồ sơ không đủ điều kiện thì Sở Xây dựng phải có văn bản thông báo và nêu rõ lý do.\nTrong thời gian 07 ngày, kể từ ngày nhận được hồ sơ và báo cáo thẩm định, Ủy ban nhân dân cấp tỉnh có trách nhiệm ban hành quyết định chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:110",
+            "block:111",
+            "block:112",
+            "block:113"
+          ],
+          "quote": "c)3 Trường hợp trong thời gian 30 ngày, kể từ ngày Sở Xây dựng đã tiếp nhận hồ sơ của nhà đầu tư đầu tiên theo quy định tại điểm a khoản này để tổ chức thẩm định và Ủy ban nhân dân cấp tỉnh chưa ban hành quyết định chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư mà có nhà đầu tư khác gửi hồ sơ đề xuất đối với dự án này thì thực hiện việc chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư cho nhà đầu tư đáp ứng đủ điều kiện giao chủ đầu tư theo quy định tại khoản 1\nĐiều 5 của Nghị định này và có quyền sử dụng đất thông qua thỏa thuận về nhận quyền sử dụng đất hoặc đang có quyền sử dụng đất đối với toàn bộ diện tích đất dự án hoặc là nhà đầu tư duy nhất có quyền sử dụng đất đối với một phần diện tích đất của dự án.\nTrường hợp trong thời gian 30 ngày kể từ ngày Sở Xây dựng đã tiếp nhận hồ sơ của nhà đầu tư đầu tiên theo quy định tại khoản này và chỉ có một (01) nhà đầu tư đề xuất dự án nhưng sau thời gian 30 ngày kể từ ngày Sở Xây dựng đã tiếp nhận hồ sơ của nhà đầu tư đầu tiên và Ủy ban nhân dân cấp tỉnh chưa ban hành quyết định chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư mà có nhà đầu tư khác gửi hồ sơ đề xuất đối với dự án này thì Sở Xây dựng tiếp tục thẩm định và trình Ủy ban nhân dân cấp tỉnh chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư cho nhà đầu tư đầu tiên nếu đáp ứng đủ điều kiện theo quy định tại khoản 1\nĐiều 5 của Nghị định này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [
+          {
+            "document_id": "v1",
+            "source_refs": [
+              "block:65",
+              "block:66",
+              "block:67",
+              "block:68",
+              "block:69"
+            ],
+            "quote": "Điều 7. Thủ tục chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư đối với trường hợp dự án đầu tư xây dựng nhà ở xã hội chưa được chấp thuận chủ trương đầu tư, chấp thuận đầu tư hoặc chưa có văn bản pháp lý tương đương\n1. Trường hợp nhà đầu tư có quyền sử dụng đất theo quy định của pháp luật về đất đai thông qua thỏa thuận về nhận quyền sử dụng đất hoặc đang có quyền sử dụng đất đối với một phần hoặc toàn bộ diện tích đất của dự án hoặc nhà đầu tư đề xuất dự án chưa được công khai theo quy định tại khoản 2 Điều này, phù hợp với quy hoạch đô thị và nông thôn đã được cấp có thẩm quyền phê duyệt hoặc vị trí khu đất đã được xác định để phát triển nhà ở xã hội thì thủ tục chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư được thực hiện như sau:\na) Nhà đầu tư gửi hồ sơ chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư theo quy định tại điểm a, điểm b, điểm d khoản 3 Điều này đến Sở Xây dựng;\nb) Trong thời gian 30 ngày, kể từ ngày nhận được hồ sơ của nhà đầu tư, Sở Xây dựng có trách nhiệm chủ trì, phối hợp với Sở Tài chính, Sở Nông nghiệp và Môi trường, Sở Quy hoạch và Kiến trúc (nếu có), Ủy ban nhân dân cấp xã nơi có dự án tổ chức thẩm định hồ sơ theo quy định tại điểm a, điểm c khoản 5 Điều này để trình Ủy ban nhân dân cấp tỉnh ban hành quyết định chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư nếu đáp ứng đủ điều kiện, trường hợp hồ sơ không đủ điều kiện thì Sở Xây dựng phải có văn bản thông báo và nêu rõ lý do.\nTrong thời gian 07 ngày, kể từ ngày nhận được hồ sơ và báo cáo thẩm định, Ủy ban nhân dân cấp tỉnh có trách nhiệm ban hành quyết định chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư."
+          },
+          {
+            "document_id": "vbhn",
+            "source_refs": [
+              "block:104",
+              "block:105",
+              "block:106",
+              "block:107",
+              "block:108",
+              "block:109",
+              "block:110",
+              "block:111",
+              "block:112",
+              "block:113"
+            ],
+            "quote": "Điều 7. Thủ tục chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư đối với trường hợp dự án đầu tư xây dựng nhà ở xã hội chưa được chấp thuận chủ trương đầu tư, chấp thuận đầu tư hoặc chưa có văn bản pháp lý tương đương\n1. Trường hợp nhà đầu tư có quyền sử dụng đất theo quy định của pháp luật về đất đai thông qua thỏa thuận về nhận quyền sử dụng đất hoặc đang có quyền sử dụng đất đối với một phần hoặc toàn bộ diện tích đất của dự án hoặc nhà đầu tư đề xuất dự án chưa được công khai theo quy định tại khoản 2 Điều này, phù hợp với quy hoạch đô thị và nông thôn đã được cấp có thẩm quyền phê duyệt hoặc vị trí khu đất đã được xác định để phát triển nhà ở xã hội thì thủ tục chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư được thực hiện như sau:\na) Nhà đầu tư gửi hồ sơ chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư theo quy định tại điểm a, điểm b, điểm d khoản 3 Điều này đến Sở Xây dựng;\nb) Trong thời gian 30 ngày, kể từ ngày nhận được hồ sơ của nhà đầu tư, Sở Xây dựng có trách nhiệm chủ trì, phối hợp với Sở Tài chính, Sở Nông nghiệp và\nMôi trường, Sở Quy hoạch và Kiến trúc (nếu có), Ủy ban nhân dân cấp xã nơi có dự án tổ chức thẩm định hồ sơ theo quy định tại điểm a, điểm c khoản 5 Điều này để trình Ủy ban nhân dân cấp tỉnh ban hành quyết định chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư nếu đáp ứng đủ điều kiện, trường hợp hồ sơ không đủ điều kiện thì Sở Xây dựng phải có văn bản thông báo và nêu rõ lý do.\nTrong thời gian 07 ngày, kể từ ngày nhận được hồ sơ và báo cáo thẩm định, Ủy ban nhân dân cấp tỉnh có trách nhiệm ban hành quyết định chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư.\nc)3 Trường hợp trong thời gian 30 ngày, kể từ ngày Sở Xây dựng đã tiếp nhận hồ sơ của nhà đầu tư đầu tiên theo quy định tại điểm a khoản này để tổ chức thẩm định và Ủy ban nhân dân cấp tỉnh chưa ban hành quyết định chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư mà có nhà đầu tư khác gửi hồ sơ đề xuất đối với dự án này thì thực hiện việc chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư cho nhà đầu tư đáp ứng đủ điều kiện giao chủ đầu tư theo quy định tại khoản 1\nĐiều 5 của Nghị định này và có quyền sử dụng đất thông qua thỏa thuận về nhận quyền sử dụng đất hoặc đang có quyền sử dụng đất đối với toàn bộ diện tích đất dự án hoặc là nhà đầu tư duy nhất có quyền sử dụng đất đối với một phần diện tích đất của dự án.\nTrường hợp trong thời gian 30 ngày kể từ ngày Sở Xây dựng đã tiếp nhận hồ sơ của nhà đầu tư đầu tiên theo quy định tại khoản này và chỉ có một (01) nhà đầu tư đề xuất dự án nhưng sau thời gian 30 ngày kể từ ngày Sở Xây dựng đã tiếp nhận hồ sơ của nhà đầu tư đầu tiên và Ủy ban nhân dân cấp tỉnh chưa ban hành quyết định chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư mà có nhà đầu tư khác gửi hồ sơ đề xuất đối với dự án này thì Sở Xây dựng tiếp tục thẩm định và trình Ủy ban nhân dân cấp tỉnh chấp thuận chủ trương đầu tư đồng thời giao chủ đầu tư cho nhà đầu tư đầu tiên nếu đáp ứng đủ điều kiện theo quy định tại khoản 1\nĐiều 5 của Nghị định này."
+          }
+        ],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_015:3",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:57",
+          "block:58"
+        ],
+        "quote": "3. Bổ sung khoản 1a vào sau khoản 1 Điều 13 như sau:\n\"1a. Trường hợp chủ đầu tư tự nguyện ứng trước kinh phí bồi thường, hỗ trợ, tái định cư theo phương án bồi thường, hỗ trợ, tái định cư đã được cơ quan có thẩm quyền phê duyệt thì kinh phí bồi thường, hỗ trợ, tái định cư được tính vào chi phí đầu tư của dự án theo quy định của pháp luật về đất đai.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 13 / khoản 1a",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "1a.4 Trường hợp chủ đầu tư tự nguyện ứng trước kinh phí bồi thường, hỗ trợ,\ntái định cư theo phương án bồi thường, hỗ trợ, tái định cư đã được cơ quan có thẩm\nquyền phê duyệt thì kinh phí bồi thường, hỗ trợ, tái định cư được tính vào chi phí\nđầu tư của dự án theo quy định của pháp luật về đất đai.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:57",
+            "block:58"
+          ],
+          "quote": "3. Bổ sung khoản 1a vào sau khoản 1 Điều 13 như sau:\n\"1a. Trường hợp chủ đầu tư tự nguyện ứng trước kinh phí bồi thường, hỗ trợ, tái định cư theo phương án bồi thường, hỗ trợ, tái định cư đã được cơ quan có thẩm quyền phê duyệt thì kinh phí bồi thường, hỗ trợ, tái định cư được tính vào chi phí đầu tư của dự án theo quy định của pháp luật về đất đai.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:165",
+            "block:166",
+            "block:167",
+            "block:168"
+          ],
+          "quote": "Điều 13. Xác định giá bán, giá thuê mua nhà ở xã hội\n1. Chủ đầu tư căn cứ phương pháp xác định giá bán, giá thuê mua nhà ở xã hội và lợi nhuận định mức theo quy định của pháp luật về nhà ở, chủ đầu tư tự xây dựng, thuê tư vấn có đủ điều kiện năng lực trong hoạt động xây dựng về quản lý chi phí đầu tư xây dựng để thẩm tra trước khi chủ đầu tư phê duyệt giá bán, giá thuê mua nhà ở xã hội.\nTrước thời điểm thông báo tiếp nhận hồ sơ đăng ký mua, thuê mua nhà ở xã hội 30 ngày hoặc khi nộp hồ sơ đề nghị thông báo nhà ở đủ điều kiện bán, cho thuê mua nhà ở hình thành trong tương lai, chủ đầu tư phải gửi quyết định giá bán, giá thuê mua nhà ở xã hội kèm theo hồ sơ xây dựng giá bán, giá thuê mua đã được thẩm tra, kết quả thẩm tra về Sở Xây dựng cấp tỉnh nơi có dự án để công khai giá bán, giá thuê mua nhà ở xã hội lên cổng thông tin điện tử của Ủy ban nhân dân cấp tỉnh và Trang thông tin điện tử của Sở Xây dựng.\n2. Trong thời gian 180 ngày, kể từ ngày nghiệm thu hoàn thành công trình xây dựng đưa vào sử dụng, chủ đầu tư có trách nhiệm thực hiện kiểm toán nhà nước hoặc kiểm toán độc lập, quyết toán chi phí đầu tư xây dựng theo quy định của pháp luật về nhà ở, pháp luật về xây dựng, pháp luật khác có liên quan và gửi 01 bộ hồ sơ kiểm toán, quyết toán đến Sở Xây dựng cấp tỉnh nơi có dự án để kiểm tra giá bán, giá thuê mua nhà ở xã hội."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:322",
+            "block:323",
+            "block:324",
+            "block:325"
+          ],
+          "quote": "1a.4 Trường hợp chủ đầu tư tự nguyện ứng trước kinh phí bồi thường, hỗ trợ,\ntái định cư theo phương án bồi thường, hỗ trợ, tái định cư đã được cơ quan có thẩm\nquyền phê duyệt thì kinh phí bồi thường, hỗ trợ, tái định cư được tính vào chi phí\nđầu tư của dự án theo quy định của pháp luật về đất đai."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [
+          {
+            "document_id": "v1",
+            "source_refs": [
+              "block:165",
+              "block:166",
+              "block:167",
+              "block:168"
+            ],
+            "quote": "Điều 13. Xác định giá bán, giá thuê mua nhà ở xã hội\n1. Chủ đầu tư căn cứ phương pháp xác định giá bán, giá thuê mua nhà ở xã hội và lợi nhuận định mức theo quy định của pháp luật về nhà ở, chủ đầu tư tự xây dựng, thuê tư vấn có đủ điều kiện năng lực trong hoạt động xây dựng về quản lý chi phí đầu tư xây dựng để thẩm tra trước khi chủ đầu tư phê duyệt giá bán, giá thuê mua nhà ở xã hội.\nTrước thời điểm thông báo tiếp nhận hồ sơ đăng ký mua, thuê mua nhà ở xã hội 30 ngày hoặc khi nộp hồ sơ đề nghị thông báo nhà ở đủ điều kiện bán, cho thuê mua nhà ở hình thành trong tương lai, chủ đầu tư phải gửi quyết định giá bán, giá thuê mua nhà ở xã hội kèm theo hồ sơ xây dựng giá bán, giá thuê mua đã được thẩm tra, kết quả thẩm tra về Sở Xây dựng cấp tỉnh nơi có dự án để công khai giá bán, giá thuê mua nhà ở xã hội lên cổng thông tin điện tử của Ủy ban nhân dân cấp tỉnh và Trang thông tin điện tử của Sở Xây dựng.\n2. Trong thời gian 180 ngày, kể từ ngày nghiệm thu hoàn thành công trình xây dựng đưa vào sử dụng, chủ đầu tư có trách nhiệm thực hiện kiểm toán nhà nước hoặc kiểm toán độc lập, quyết toán chi phí đầu tư xây dựng theo quy định của pháp luật về nhà ở, pháp luật về xây dựng, pháp luật khác có liên quan và gửi 01 bộ hồ sơ kiểm toán, quyết toán đến Sở Xây dựng cấp tỉnh nơi có dự án để kiểm tra giá bán, giá thuê mua nhà ở xã hội."
+          },
+          {
+            "document_id": "vbhn",
+            "source_refs": [
+              "block:314",
+              "block:315",
+              "block:316",
+              "block:317",
+              "block:318",
+              "block:319",
+              "block:320",
+              "block:321",
+              "block:322",
+              "block:323",
+              "block:324",
+              "block:325",
+              "block:326"
+            ],
+            "quote": "Điều 13. Xác định giá bán, giá thuê mua nhà ở xã hội\n1. Chủ đầu tư căn cứ phương pháp xác định giá bán, giá thuê mua nhà ở xã hội\nvà lợi nhuận định mức theo quy định của pháp luật về nhà ở, chủ đầu tư tự xây\ndựng, thuê tư vấn có đủ điều kiện năng lực trong hoạt động xây dựng về quản lý\nchi phí đầu tư xây dựng để thẩm tra trước khi chủ đầu tư phê duyệt giá bán, giá\nthuê mua nhà ở xã hội.\nTrước thời điểm thông báo tiếp nhận hồ sơ đăng ký mua, thuê mua nhà ở xã hội 30 ngày hoặc khi nộp hồ sơ đề nghị thông báo nhà ở đủ điều kiện bán, cho thuê mua nhà ở hình thành trong tương lai, chủ đầu tư phải gửi quyết định giá bán, giá\nthuê mua nhà ở xã hội kèm theo hồ sơ xây dựng giá bán, giá thuê mua đã được thẩm tra, kết quả thẩm tra về Sở Xây dựng cấp tỉnh nơi có dự án để công khai giá bán, giá thuê mua nhà ở xã hội lên cổng thông tin điện tử của Ủy ban nhân dân cấp tỉnh và Trang thông tin điện tử của Sở Xây dựng.\n1a.4 Trường hợp chủ đầu tư tự nguyện ứng trước kinh phí bồi thường, hỗ trợ,\ntái định cư theo phương án bồi thường, hỗ trợ, tái định cư đã được cơ quan có thẩm\nquyền phê duyệt thì kinh phí bồi thường, hỗ trợ, tái định cư được tính vào chi phí\nđầu tư của dự án theo quy định của pháp luật về đất đai.\n2. Trong thời gian 180 ngày, kể từ ngày nghiệm thu hoàn thành công trình xây"
+          }
+        ],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_015:4",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:59",
+          "block:60",
+          "block:61",
+          "block:62"
+        ],
+        "quote": "4. Sửa đổi, bổ sung điểm a, điểm b khoản 4 Điều 17 như sau:\n\"a) Trường hợp quỹ đất xây dựng nhà ở xã hội có đủ thông tin dự án quy định tại khoản 2 Điều 7 của Nghị định này và chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị có đề xuất được trực tiếp đầu tư xây dựng nhà ở xã hội, đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này thì việc giao chủ đầu tư được thực hiện như trường hợp quy định tại khoản 1 Điều 6 của Nghị định này.\nTrường hợp quỹ đất xây dựng nhà ở xã hội chưa có thông tin dự án theo quy định tại khoản 2 Điều 7 của Nghị định này thì chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị phải đề xuất dự án theo nội dung thông tin dự án quy định tại khoản 2 Điều 7 của Nghị định này để thực hiện giao chủ đầu tư như trường hợp quy định tại khoản 1 Điều 6 của Nghị định này nếu đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này.\nb) Trường hợp chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị không đề xuất trực tiếp đầu tư xây dựng nhà ở xã hội tại quỹ đất này hoặc có đề xuất nhưng không đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này thì Ủy ban nhân dân cấp tỉnh giao Sở Xây dựng chủ trì, tổ chức lập, trình Ủy ban nhân dân cấp tỉnh quyết định công bố thông tin dự án tại khu đất theo quy định tại khoản 2 Điều 7 của Nghị định này để thực hiện giao chủ đầu tư như trường hợp quy định tại khoản 2 Điều 6 của Nghị định này hoặc đấu giá quyền sử dụng đất theo quy định của pháp luật để làm nhà ở thương mại.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 17 / khoản 4 / điểm a",
+      "target_unit_ids": [
+        "v1:n168"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "a) Trường hợp chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị có đề xuất và đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này thì việc giao chủ đầu tư được thực hiện như trường hợp quy định tại khoản 1 Điều 6 của Nghị định này;",
+      "after_text": "a) 6 Trường hợp quỹ đất xây dựng nhà ở xã hội có đủ thông tin dự án quy định tại khoản 2 Điều 7 của Nghị định này và chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị có đề xuất được trực tiếp đầu tư xây dựng nhà ở xã hội, đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này thì việc giao chủ đầu tư được thực hiện như trường hợp quy định tại khoản 1\nĐiều 6 của Nghị định này.\nTrường hợp quỹ đất xây dựng nhà ở xã hội chưa có thông tin dự án theo quy định tại khoản 2 Điều 7 của Nghị định này thì chủ đầu tư dự án đầu tư xây dựng\nnhà ở thương mại, khu đô thị phải đề xuất dự án theo nội dung thông tin dự án quy định tại khoản 2 Điều 7 của Nghị định này để thực hiện giao chủ đầu tư như trường hợp quy định tại khoản 1 Điều 6 của Nghị định này nếu đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:59",
+            "block:60",
+            "block:61",
+            "block:62"
+          ],
+          "quote": "4. Sửa đổi, bổ sung điểm a, điểm b khoản 4 Điều 17 như sau:\n\"a) Trường hợp quỹ đất xây dựng nhà ở xã hội có đủ thông tin dự án quy định tại khoản 2 Điều 7 của Nghị định này và chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị có đề xuất được trực tiếp đầu tư xây dựng nhà ở xã hội, đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này thì việc giao chủ đầu tư được thực hiện như trường hợp quy định tại khoản 1 Điều 6 của Nghị định này.\nTrường hợp quỹ đất xây dựng nhà ở xã hội chưa có thông tin dự án theo quy định tại khoản 2 Điều 7 của Nghị định này thì chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị phải đề xuất dự án theo nội dung thông tin dự án quy định tại khoản 2 Điều 7 của Nghị định này để thực hiện giao chủ đầu tư như trường hợp quy định tại khoản 1 Điều 6 của Nghị định này nếu đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này.\nb) Trường hợp chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị không đề xuất trực tiếp đầu tư xây dựng nhà ở xã hội tại quỹ đất này hoặc có đề xuất nhưng không đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này thì Ủy ban nhân dân cấp tỉnh giao Sở Xây dựng chủ trì, tổ chức lập, trình Ủy ban nhân dân cấp tỉnh quyết định công bố thông tin dự án tại khu đất theo quy định tại khoản 2 Điều 7 của Nghị định này để thực hiện giao chủ đầu tư như trường hợp quy định tại khoản 2 Điều 6 của Nghị định này hoặc đấu giá quyền sử dụng đất theo quy định của pháp luật để làm nhà ở thương mại.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:204"
+          ],
+          "quote": "a) Trường hợp chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị có đề xuất và đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này thì việc giao chủ đầu tư được thực hiện như trường hợp quy định tại khoản 1 Điều 6 của Nghị định này;"
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:418",
+            "block:419",
+            "block:420",
+            "block:422"
+          ],
+          "quote": "a) 6 Trường hợp quỹ đất xây dựng nhà ở xã hội có đủ thông tin dự án quy định tại khoản 2 Điều 7 của Nghị định này và chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị có đề xuất được trực tiếp đầu tư xây dựng nhà ở xã hội, đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này thì việc giao chủ đầu tư được thực hiện như trường hợp quy định tại khoản 1\nĐiều 6 của Nghị định này.\nTrường hợp quỹ đất xây dựng nhà ở xã hội chưa có thông tin dự án theo quy định tại khoản 2 Điều 7 của Nghị định này thì chủ đầu tư dự án đầu tư xây dựng\nnhà ở thương mại, khu đô thị phải đề xuất dự án theo nội dung thông tin dự án quy định tại khoản 2 Điều 7 của Nghị định này để thực hiện giao chủ đầu tư như trường hợp quy định tại khoản 1 Điều 6 của Nghị định này nếu đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_015:5",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:59",
+          "block:60",
+          "block:61",
+          "block:62"
+        ],
+        "quote": "4. Sửa đổi, bổ sung điểm a, điểm b khoản 4 Điều 17 như sau:\n\"a) Trường hợp quỹ đất xây dựng nhà ở xã hội có đủ thông tin dự án quy định tại khoản 2 Điều 7 của Nghị định này và chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị có đề xuất được trực tiếp đầu tư xây dựng nhà ở xã hội, đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này thì việc giao chủ đầu tư được thực hiện như trường hợp quy định tại khoản 1 Điều 6 của Nghị định này.\nTrường hợp quỹ đất xây dựng nhà ở xã hội chưa có thông tin dự án theo quy định tại khoản 2 Điều 7 của Nghị định này thì chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị phải đề xuất dự án theo nội dung thông tin dự án quy định tại khoản 2 Điều 7 của Nghị định này để thực hiện giao chủ đầu tư như trường hợp quy định tại khoản 1 Điều 6 của Nghị định này nếu đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này.\nb) Trường hợp chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị không đề xuất trực tiếp đầu tư xây dựng nhà ở xã hội tại quỹ đất này hoặc có đề xuất nhưng không đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này thì Ủy ban nhân dân cấp tỉnh giao Sở Xây dựng chủ trì, tổ chức lập, trình Ủy ban nhân dân cấp tỉnh quyết định công bố thông tin dự án tại khu đất theo quy định tại khoản 2 Điều 7 của Nghị định này để thực hiện giao chủ đầu tư như trường hợp quy định tại khoản 2 Điều 6 của Nghị định này hoặc đấu giá quyền sử dụng đất theo quy định của pháp luật để làm nhà ở thương mại.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 17 / khoản 4 / điểm b",
+      "target_unit_ids": [
+        "v1:n169"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "b) Trường hợp chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị không đề xuất trực tiếp đầu tư xây dựng nhà ở xã hội tại quỹ đất này thì Ủy ban nhân dân cấp tỉnh thực hiện giao chủ đầu tư như trường hợp quy định tại khoản 2 Điều 6 của Nghị định này hoặc đấu giá quyền sử dụng đất theo quy định của pháp luật về đất đai;",
+      "after_text": "b) 7 Trường hợp chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị không đề xuất trực tiếp đầu tư xây dựng nhà ở xã hội tại quỹ đất này hoặc có đề xuất nhưng không đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này thì Ủy ban nhân dân cấp tỉnh giao Sở Xây dựng chủ trì, tổ chức lập, trình Ủy ban nhân dân cấp tỉnh quyết định công bố thông tin dự án tại khu đất theo quy định tại khoản 2 Điều 7 của Nghị định này để thực hiện giao chủ đầu tư như trường hợp quy định tại khoản 2 Điều 6 của Nghị định này hoặc đấu giá quyền sử dụng đất theo quy định của pháp luật để làm nhà ở thương mại.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:59",
+            "block:60",
+            "block:61",
+            "block:62"
+          ],
+          "quote": "4. Sửa đổi, bổ sung điểm a, điểm b khoản 4 Điều 17 như sau:\n\"a) Trường hợp quỹ đất xây dựng nhà ở xã hội có đủ thông tin dự án quy định tại khoản 2 Điều 7 của Nghị định này và chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị có đề xuất được trực tiếp đầu tư xây dựng nhà ở xã hội, đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này thì việc giao chủ đầu tư được thực hiện như trường hợp quy định tại khoản 1 Điều 6 của Nghị định này.\nTrường hợp quỹ đất xây dựng nhà ở xã hội chưa có thông tin dự án theo quy định tại khoản 2 Điều 7 của Nghị định này thì chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị phải đề xuất dự án theo nội dung thông tin dự án quy định tại khoản 2 Điều 7 của Nghị định này để thực hiện giao chủ đầu tư như trường hợp quy định tại khoản 1 Điều 6 của Nghị định này nếu đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này.\nb) Trường hợp chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị không đề xuất trực tiếp đầu tư xây dựng nhà ở xã hội tại quỹ đất này hoặc có đề xuất nhưng không đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này thì Ủy ban nhân dân cấp tỉnh giao Sở Xây dựng chủ trì, tổ chức lập, trình Ủy ban nhân dân cấp tỉnh quyết định công bố thông tin dự án tại khu đất theo quy định tại khoản 2 Điều 7 của Nghị định này để thực hiện giao chủ đầu tư như trường hợp quy định tại khoản 2 Điều 6 của Nghị định này hoặc đấu giá quyền sử dụng đất theo quy định của pháp luật để làm nhà ở thương mại.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:205"
+          ],
+          "quote": "b) Trường hợp chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị không đề xuất trực tiếp đầu tư xây dựng nhà ở xã hội tại quỹ đất này thì Ủy ban nhân dân cấp tỉnh thực hiện giao chủ đầu tư như trường hợp quy định tại khoản 2 Điều 6 của Nghị định này hoặc đấu giá quyền sử dụng đất theo quy định của pháp luật về đất đai;"
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:423"
+          ],
+          "quote": "b) 7 Trường hợp chủ đầu tư dự án đầu tư xây dựng nhà ở thương mại, khu đô thị không đề xuất trực tiếp đầu tư xây dựng nhà ở xã hội tại quỹ đất này hoặc có đề xuất nhưng không đáp ứng điều kiện theo quy định tại khoản 1 Điều 5 của Nghị định này thì Ủy ban nhân dân cấp tỉnh giao Sở Xây dựng chủ trì, tổ chức lập, trình Ủy ban nhân dân cấp tỉnh quyết định công bố thông tin dự án tại khu đất theo quy định tại khoản 2 Điều 7 của Nghị định này để thực hiện giao chủ đầu tư như trường hợp quy định tại khoản 2 Điều 6 của Nghị định này hoặc đấu giá quyền sử dụng đất theo quy định của pháp luật để làm nhà ở thương mại."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ],
+  "editorial_notes": {
+    "case_015:1": [
+      {
+        "offset": 2,
+        "marker": "2"
+      }
+    ],
+    "case_015:2": [
+      {
+        "offset": 2,
+        "marker": "3"
+      }
+    ],
+    "case_015:3": [
+      {
+        "offset": 3,
+        "marker": "4"
+      }
+    ],
+    "case_015:4": [
+      {
+        "offset": 3,
+        "marker": "6"
+      }
+    ],
+    "case_015:5": [
+      {
+        "offset": 3,
+        "marker": "7"
+      }
+    ]
+  }
+}

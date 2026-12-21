@@ -1,0 +1,200 @@
+{
+  "case_id": "case_009",
+  "revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+  "sources": {
+    "v1": {
+      "id": "12675",
+      "number": "103/2008/NĐ-CP"
+    },
+    "s": {
+      "id": "32874",
+      "number": "214/2013/NĐ-CP"
+    },
+    "vbhn": {
+      "id": "111436",
+      "number": "25/VBHN-BTC"
+    }
+  },
+  "scope_note": "Điều 1 Nghị định 214/2013/NĐ-CP sửa 3 khoản. Giữ dấu chú thích 6–8 của Công báo.",
+  "directives": [
+    {
+      "amendment_id": "case_009:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:22",
+          "block:23"
+        ],
+        "quote": "1. Sửa đổi Khoản 2 Điều 4 như sau:\n\"2. Doanh nghiệp bảo hiểm có trách nhiệm trích 1% doanh thu phí bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới hàng năm để đóng vào Quỹ bảo hiểm xe cơ giới\"."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 4 / khoản 2",
+      "target_unit_ids": [
+        "v1:n16"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "2. Doanh nghiệp bảo hiểm có trách nhiệm trích tối thiểu 2% doanh thu phí bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới hàng năm để đóng vào Quỹ bảo hiểm xe cơ giới.",
+      "after_text": "2.6 Doanh nghiệp bảo hiểm có trách nhiệm trích 1% doanh thu phí bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới hàng năm để đóng vào Quỹ bảo hiểm xe cơ giới.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:22",
+            "block:23"
+          ],
+          "quote": "1. Sửa đổi Khoản 2 Điều 4 như sau:\n\"2. Doanh nghiệp bảo hiểm có trách nhiệm trích 1% doanh thu phí bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới hàng năm để đóng vào Quỹ bảo hiểm xe cơ giới\"."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:39"
+          ],
+          "quote": "2. Doanh nghiệp bảo hiểm có trách nhiệm trích tối thiểu 2% doanh thu phí bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới hàng năm để đóng vào Quỹ bảo hiểm xe cơ giới."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:44"
+          ],
+          "quote": "2.6 Doanh nghiệp bảo hiểm có trách nhiệm trích 1% doanh thu phí bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới hàng năm để đóng vào Quỹ bảo hiểm xe cơ giới."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_009:2",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:24",
+          "block:25"
+        ],
+        "quote": "2. Sửa đổi Khoản 9 Điều 20 như sau:\n\"9. Trích 1% doanh thu phí bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới hàng năm đóng góp vào Quỹ bảo hiểm xe cơ giới.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 20 / khoản 9",
+      "target_unit_ids": [
+        "v1:n106"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "9. Trích tối thiểu 2% doanh thu phí bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới hàng năm đóng vào Quỹ bảo hiểm xe cơ giới. Mức đóng góp hàng năm theo quy định của Bộ Tài chính.",
+      "after_text": "9.7 Trích 1% doanh thu phí bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới hàng năm đóng góp vào Quỹ bảo hiểm xe cơ giới.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:24",
+            "block:25"
+          ],
+          "quote": "2. Sửa đổi Khoản 9 Điều 20 như sau:\n\"9. Trích 1% doanh thu phí bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới hàng năm đóng góp vào Quỹ bảo hiểm xe cơ giới.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:154"
+          ],
+          "quote": "9. Trích tối thiểu 2% doanh thu phí bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới hàng năm đóng vào Quỹ bảo hiểm xe cơ giới. Mức đóng góp hàng năm theo quy định của Bộ Tài chính."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:167"
+          ],
+          "quote": "9.7 Trích 1% doanh thu phí bảo hiểm bắt buộc trách nhiệm dân sự của chủ xe cơ giới hàng năm đóng góp vào Quỹ bảo hiểm xe cơ giới."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_009:3",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:26",
+          "block:27"
+        ],
+        "quote": "3. Sửa đổi Khoản 5 Điều 21 như sau:\n\"Ban hành cơ chế quản lý, sử dụng, thanh toán và quyết toán Quỹ bảo hiểm xe cơ giới.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 21 / khoản 5",
+      "target_unit_ids": [
+        "v1:n117"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "5. Quy định mức đóng góp hàng năm và ban hành cơ chế quản lý, sử dụng, thanh toán, quyết toán Quỹ bảo hiểm xe cơ giới.",
+      "after_text": "5.8 Ban hành cơ chế quản lý, sử dụng, thanh toán và quyết toán Quỹ bảo hiểm xe cơ giới.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:26",
+            "block:27"
+          ],
+          "quote": "3. Sửa đổi Khoản 5 Điều 21 như sau:\n\"Ban hành cơ chế quản lý, sử dụng, thanh toán và quyết toán Quỹ bảo hiểm xe cơ giới.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:167"
+          ],
+          "quote": "5. Quy định mức đóng góp hàng năm và ban hành cơ chế quản lý, sử dụng, thanh toán, quyết toán Quỹ bảo hiểm xe cơ giới."
+        },
+        {
+          "document_id": "vbhn",
+          "source_refs": [
+            "block:180"
+          ],
+          "quote": "5.8 Ban hành cơ chế quản lý, sử dụng, thanh toán và quyết toán Quỹ bảo hiểm xe cơ giới."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ],
+  "editorial_notes": {
+    "case_009:1": [
+      {
+        "offset": 2,
+        "marker": "6"
+      }
+    ],
+    "case_009:2": [
+      {
+        "offset": 2,
+        "marker": "7"
+      }
+    ],
+    "case_009:3": [
+      {
+        "offset": 2,
+        "marker": "8"
+      }
+    ]
+  }
+}

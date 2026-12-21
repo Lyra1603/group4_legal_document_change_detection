@@ -1,6 +1,6 @@
 # DATA-B2 — Bộ đối chiếu V1, S và VBHN
 
-Năm ca đầu là bản nháp để thống nhất cách gán nhãn. Hai ca dân sự 006 và 007 được đối chiếu độc lập bằng AI, chưa được chuyên gia pháp lý thẩm định. Ca 008 còn hai khác biệt giữa S và VBHN. Không đưa thư mục này vào chỉ mục LightRAG hoặc manifest chung.
+Đã rà độc lập bằng AI 11/30 ca dân sự (006–016). Năm ca kỹ thuật 001–005 tách riêng. Xem [hồ sơ lô 02](batch-02-review.md). Không đưa dữ liệu gold vào chỉ mục LightRAG.
 
 ## Chọn nguồn
 
