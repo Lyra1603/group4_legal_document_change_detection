@@ -1,21 +1,23 @@
 """Offline screening only. PASS means no flagged defect, not legal certification."""
+from pathlib import Path
+import sys
 import csv
-import hashlib
 import json
 import re
 import zipfile
 import subprocess
 from collections import Counter
 from difflib import SequenceMatcher
-from io import BytesIO
-from pathlib import Path
 from unicodedata import normalize
 from lxml import etree
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import extract, indexed_csv, parse_dataset_id, sha256_bytes, sha256_file
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = Path(__file__).resolve().parent / 'data'
 OUT = ROOT / 'runtime' / 'completeness'
-ID = re.compile(r'-(\d+|[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12})$', re.I)
 ARTICLE = re.compile(r'(?im)(?:^[^\S\n]*(?:[-–•][ \t]*)?|[ \t\xa0]{4,})điều[ \t]*(\d{1,4})(?:[.:](?!\d)|[ \t]+|$)')
 PROFILES = {
     'quyết định': r'quyết định\s*:|quyết định ban hành',
@@ -87,22 +89,8 @@ def screen(text, row, tables=0):
     return result('REVIEW', '|'.join(flags)) if flags else result('PASS', 'NO_BLOCKING_SIGNAL')
 
 
-def extract(data):
-    if data.startswith(b'version https://git-lfs.github.com/spec/'):
-        return '', 0, 'LFS_POINTER'
-    with zipfile.ZipFile(BytesIO(data)) as z:
-        xml = etree.fromstring(z.read('word/document.xml'), etree.XMLParser(resolve_entities=False, no_network=True))
-    w = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
-    body = xml.find(w+'body')
-    if body is None:
-        raise ValueError('no body')
-    lines = [''.join(t.text or '' for t in p.iter(w+'t')).strip() for p in body.iter(w+'p')]
-    return '\n'.join(filter(None, lines)), sum(1 for _ in body.iter(w+'tbl')), ''
-
-
 def rows(name):
-    with (DATA/(name+'.csv')).open(encoding='utf-8-sig', newline='') as f:
-        return {r['id']: r for r in csv.DictReader(f)}
+    return indexed_csv(DATA/(name+'.csv'))
 
 
 def check(path, row, previous):
@@ -120,10 +108,10 @@ def check(path, row, previous):
         digest = match[1].decode('ascii')
         git_dir = subprocess.check_output(['git','rev-parse','--git-common-dir'], cwd=ROOT, text=True).strip()
         raw = (ROOT/git_dir/'lfs/objects'/digest[:2]/digest[2:4]/digest).read_bytes()
-        if hashlib.sha256(raw).hexdigest() != digest:
+        if sha256_bytes(raw) != digest:
             raise ValueError('invalid LFS copy')
         locked = True
-    digest = hashlib.sha256(raw).hexdigest()
+    digest = sha256_bytes(raw)
     text, tables, problem = extract(raw)
     r = screen(text, row, tables)
     if problem:
@@ -156,8 +144,7 @@ def run():
     names = {Path(r['download_path']).name: k for k,r in candidates.items() if r['download_path']}
     records = []
     for p in sorted((DATA/'lightrag').glob('*.docx')):
-        match = ID.search(p.stem)
-        identity = match[1] if match else names.get(p.name, '')
+        identity = parse_dataset_id(p.name) or names.get(p.name, '')
         row = candidates.get(identity, {})
         try:
             report = check(p, row, prior.get(identity, {}))
@@ -205,7 +192,7 @@ def run():
             if f['result_status'] == 'converted':
                 target = (ROOT/f['docx_path']).resolve()
                 valid = (target.is_relative_to((ROOT/'runtime').resolve()) and target.is_file()
-                         and hashlib.sha256(target.read_bytes()).hexdigest() == f['docx_sha256'])
+                         and sha256_file(target) == f['docx_sha256'])
                 action = 'VERIFY_FALLBACK' if valid else 'RESTORE_OR_VERIFY_FALLBACK'
             else:
                 action = 'MANUAL_FALLBACK'
@@ -220,7 +207,7 @@ def run():
                    missing_success=sum(k not in counts and r['download_status']=='success' for k,r in candidates.items()))
     (OUT/'summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding='utf8')
     print(summary)
-    if '--check' in __import__('sys').argv:
+    if '--check' in sys.argv:
         expected = json.loads(Path(__file__).with_name('completeness-baseline.json').read_text(encoding='utf8'))
         for field, value in expected.items():
             if value != summary[field]:

@@ -4,21 +4,19 @@ Default: validate/preview. --apply also updates candidate paths and writes a map
 """
 import argparse
 import csv
-import hashlib
 import io
 import json
-import os
 from pathlib import Path
 import tempfile
 import sys
-import xml.etree.ElementTree as ET
-import zipfile
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 STUDY = Path('data/legal-dataset-study/data')
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
-from backend.app.document_processing.document_number import dataset_docx_filename
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from common import csv_reader, csv_table as read_csv, docx_text, native_path, sha256_file
+from backend.app.corpus.naming import dataset_docx_filename
 # Header/title checks below disambiguate these legacy files, not their legal effect.
 LEGACY = {
     '01_2002_CT-UB.docx': ('71613', 'LẠNG SƠN'),
@@ -26,16 +24,6 @@ LEGACY = {
     '13_2021_TT-BTP.docx': ('152408', '13/2021/TT-BTP'),
     '35_2001_CT-UB.docx': ('20283', 'HÀ NỘI'),
 }
-
-def native_path(path):
-    # Extended-length Win32 paths retain the full legal number and dataset ID.
-    path = Path(path)
-    return Path('\\\\?\\' + str(path.resolve())) if os.name == 'nt' else path
-
-def read_csv(path):
-    with path.open(encoding='utf-8-sig', newline='') as stream:
-        reader = csv.DictReader(stream)
-        return reader.fieldnames, list(reader)
 
 def csv_bytes(columns, rows):
     stream = io.StringIO(newline='')
@@ -56,9 +44,8 @@ def migrate(root, apply=False):
     if len(by_id) != len(rows):
         raise ValueError('Duplicate candidate IDs')
     metadata = folder / 'metadata.csv'
-    metadata_hash = hashlib.sha256(metadata.read_bytes()).hexdigest()
-    with metadata.open(encoding='utf-8-sig', newline='') as stream:
-        reader = csv.DictReader(stream)
+    metadata_hash = sha256_file(metadata)
+    with csv_reader(metadata) as reader:
         source_columns = reader.fieldnames
         matched = set()
         for r in reader:
@@ -83,7 +70,7 @@ def migrate(root, apply=False):
         if not owners and old in prior:
             entry = prior[old]
             row = by_id[entry['id']]
-            if row['download_path'] != old or hashlib.sha256(native_path(source).read_bytes()).hexdigest() != entry['sha256']:
+            if row['download_path'] != old or sha256_file(native_path(source)) != entry['sha256']:
                 raise ValueError('Previous migration mapping no longer matches the file')
             owners = [row]
             basis = entry['identity_basis']
@@ -92,9 +79,7 @@ def migrate(root, apply=False):
             row = by_id[identity]
             if row['download_path'] != old:
                 raise ValueError('Legacy mapping differs from the reviewed catalog')
-            with zipfile.ZipFile(source) as archive:
-                tree = ET.fromstring(archive.read('word/document.xml'))
-            text = ' '.join(' '.join(n.itertext()) for n in tree.iter('{http://schemas.openxmlformats.org/wordprocessingml/2006/main}t'))
+            text, _ = docx_text(source, legacy_runs=True)
             if marker.casefold() not in ' '.join(text.split()).casefold():
                 raise ValueError('Legacy header/title check failed: ' + identity)
             owners = [row]
@@ -108,7 +93,7 @@ def migrate(root, apply=False):
         if target != source and native_path(target).exists():
             raise FileExistsError(target)
         plan.append(dict(id=row['id'], old_path=old, new_path=target.relative_to(root).as_posix(),
-                         sha256=hashlib.sha256(native_path(source).read_bytes()).hexdigest(), identity_basis=basis,
+                         sha256=sha256_file(native_path(source)), identity_basis=basis,
                          download_status=row['download_status']))
     if len({p['new_path'].casefold() for p in plan}) != len(plan):
         raise ValueError('Duplicate output paths')
@@ -144,7 +129,7 @@ def migrate(root, apply=False):
             native_path(source).rename(native_path(target))
             moved.append(p)
         for p in plan:
-            if hashlib.sha256(native_path(root / p['new_path']).read_bytes()).hexdigest() != p['sha256']:
+            if sha256_file(native_path(root / p['new_path'])) != p['sha256']:
                 raise RuntimeError('DOCX content changed: ' + p['id'])
         if catalog.read_bytes() != before:
             raise RuntimeError('Candidate CSV changed concurrently')
@@ -155,7 +140,7 @@ def migrate(root, apply=False):
         staged_map = mapping.with_suffix('.csv.tmp')
         staged_map.write_bytes(map_bytes)
         staged_map.replace(mapping)
-        if hashlib.sha256(metadata.read_bytes()).hexdigest() != metadata_hash:
+        if sha256_file(metadata) != metadata_hash:
             raise RuntimeError('Metadata changed during migration')
     except BaseException:
         for p in reversed(moved):

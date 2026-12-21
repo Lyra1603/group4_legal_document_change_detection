@@ -1,16 +1,18 @@
 """Dung catalog SQLite chi-doc-tu-CSV (documents, files, audits, cases), giu ID dang TEXT."""
 from __future__ import annotations
 
+from pathlib import Path
+import sys
 import argparse
 from collections import Counter
-import csv
-import hashlib
 import json
 import os
-from pathlib import Path
 import sqlite3
-import sys
 import tempfile
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import optional_csv as _read_csv_rows, parse_dataset_id, sha256_file as _sha256_file
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 REPO_ROOT = SCRIPT_DIR.parents[1]
@@ -19,7 +21,7 @@ DEFAULT_CORPUS_DIR = DEFAULT_DATA_DIR / "lightrag"
 DEFAULT_MANIFEST = REPO_ROOT / "data" / "manifest.csv"
 DEFAULT_OUTPUT = REPO_ROOT / "runtime" / "catalog" / "catalog.sqlite"
 DATASET_PREFIXES = ("th1nhng0:", "th1nhng0/vietnamese-legal-documents:")
-_CHUNK_SIZE = 1024 * 1024
+
 
 SCHEMA_SQL = """
 CREATE TABLE documents (
@@ -120,30 +122,6 @@ CREATE INDEX idx_cases_dataset_id ON cases(dataset_id);
 """
 
 
-def _read_csv_rows(path: Path) -> list[dict[str, str]]:
-    if not path.is_file():
-        return []
-    with path.open(encoding="utf-8-sig", newline="") as handle:
-        reader = csv.DictReader(handle)
-        if not reader.fieldnames:
-            return []
-        return [
-            {str(k): ("" if v is None else str(v)) for k, v in row.items() if k is not None}
-            for row in reader
-        ]
-
-
-def _sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        while True:
-            chunk = handle.read(_CHUNK_SIZE)
-            if not chunk:
-                break
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
 def _rel_posix(path: Path, root: Path) -> str:
     try:
         return path.resolve().relative_to(root.resolve()).as_posix()
@@ -161,14 +139,6 @@ def _extract_dataset_id(manifest_doc_id: str) -> str:
         if text.startswith(prefix):
             return text[len(prefix):]
     return ""
-
-
-def _infer_id_from_filename(filename: str, known_ids: set[str]) -> str | None:
-    stem = Path(filename).stem
-    for candidate_id in sorted(known_ids, key=len, reverse=True):
-        if stem.endswith("-" + candidate_id) or stem == f"vbpl-{candidate_id}":
-            return candidate_id
-    return None
 
 
 def build_catalog(
@@ -284,7 +254,7 @@ def build_catalog(
             doc_id = str(mig["id"])
             link_status = "mapped_migration"
         else:
-            inferred = _infer_id_from_filename(path.name, known_ids)
+            inferred = parse_dataset_id(path.name, known_ids)
             if inferred is not None:
                 doc_id = inferred
                 link_status = "mapped_filename_suffix"

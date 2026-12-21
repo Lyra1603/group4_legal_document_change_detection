@@ -1,13 +1,15 @@
 """Join civil corpus inventory and existing audits without changing source files."""
+from pathlib import Path
+import sys
 import argparse
 import csv
-import hashlib
 import json
-import os
 from collections import Counter, defaultdict
-from pathlib import Path
 
-from audit_corpus_quality import read_csv
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from common import parse_dataset_id, read_csv, sha256_file as digest
 
 DATA = Path(__file__).resolve().parent / "data"
 
@@ -19,19 +21,6 @@ def index(rows):
     return result
 
 
-def digest(path):
-    if os.name == "nt":
-        absolute = os.path.abspath(path)
-        sep = chr(92)
-        prefix = sep * 2 + "?" + sep
-        if not absolute.startswith(prefix):
-            absolute = (prefix + "UNC" + sep + absolute[2:]
-                        if absolute.startswith(sep * 2) else prefix + absolute)
-        path = Path(absolute)
-    with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
-
-
 def build(data, docx_dir):
     candidates = index(read_csv(data / "ung_vien_dan_su.csv"))
     quality = index(read_csv(data / "corpus_quality_audit.csv"))
@@ -39,9 +28,7 @@ def build(data, docx_dir):
     files = defaultdict(list)
     for path in sorted(docx_dir.glob("*.docx")):
         # Match the full ID suffix, including UUIDs with hyphens.
-        positions = (i for i, char in enumerate(path.stem) if char == "-")
-        identity = next((path.stem[i + 1:] for i in positions
-                         if path.stem[i + 1:] in candidates), "")
+        identity = parse_dataset_id(path.name, candidates) or ""
         files[identity].append(path)
 
     for identity, rows in sorted(candidates.items()):

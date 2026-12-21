@@ -7,7 +7,7 @@ from docx import Document
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]/'data/legal-dataset-study'))
 try:
-    from audit_document_completeness import screen, extract, ID
+    from audit_document_completeness import screen, extract, parse_dataset_id
 finally:
     sys.path.pop(0)
 
@@ -57,4 +57,4 @@ class CompletenessTests(unittest.TestCase):
 
     def test_uuid(self):
         key='b6af8290-49e5-11f1-a584-a703e3944d3a'
-        self.assertEqual(ID.search('62_2026_QD-'+key)[1],key)
+        self.assertEqual(parse_dataset_id('62_2026_QD-'+key+'.docx'),key)

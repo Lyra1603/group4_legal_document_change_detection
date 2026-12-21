@@ -101,14 +101,8 @@ def resolve_docx_output(source, output_path, number, output_dir=None):
     return output
 
 
-def dataset_docx_filename(number, dataset_id):
-    """Human-readable number + unchanged dataset ID; cap names for deep Windows checkouts."""
-    identity = str(dataset_id)
-    if not re.fullmatch(r'[A-Za-z0-9_-]{1,80}', identity):
-        raise ValueError('Invalid dataset ID for DOCX filename')
-    stem = 'khong-so' if is_missing_document_number(number) else normalize_document_number(number).replace('/', '_').replace(' ', '_')
-    suffix = '-' + identity + '.docx'
-    available = 100 - len(suffix)
-    if len(stem) > available:
-        stem = stem[:available - 1] + '~'
-    return stem + suffix
+# Also support the standalone HTML/PDF scripts launched outside the repository.
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from backend.app.corpus.naming import dataset_docx_filename
