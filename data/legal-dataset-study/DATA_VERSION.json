@@ -1,6 +1,6 @@
 {
   "format": "pocs-civil-data-version-v1",
-  "version": "civil-data-2026.12.20-r4",
+  "version": "civil-data-2026.12.20-r5",
   "dataset": "th1nhng0/vietnamese-legal-documents",
   "dataset_revision": "8977887f17be2defae4c5171d55562e1cde7d695",
   "scope": [
@@ -38,7 +38,7 @@
       "backend/app/context/corpus_ingest.py": "b737e8729f5d6b86d5a050b20e771feac56efb7e62901735eff3b0eb179866ca",
       "backend/app/context/corpus_snapshot.py": "a0bd97c9bf2911eef4ed58ba141e5dbe5b581b0529b4e0a0a5a893f36b19fd44",
       "backend/app/context/document_graph.py": "2eb0f8e8bcefd5f8272ee43e24d151fb78d136accde0a1ab373a2e8c7f33c8eb",
-      "backend/app/corpus/naming.py": "66ae8b4652948fc83078563d94f95c249b653558070a9016bd6de9c8aa1d7771",
+      "backend/app/corpus/naming.py": "dd6f26f71c430e858771e89cddca9cebac3a4038f687a7ea9a73b112add2aa9c",
       "backend/app/document_processing/document_number.py": "f8c1fd684d28be7bff265b30910ec82a66ca95b98cd61cca3c471d58cba40ae9",
       "backend/app/document_processing/html_to_docx.py": "7db4f24ff5d9f406a48114272052d080d15509a03df4562558002de281035728",
       "backend/corpus_cli.py": "587f036f386d942eaf440563a51311e6e794169f7960dd30cc4dd42fd27d353d",
@@ -47,7 +47,7 @@
       "data/acceptance/audit_s_v1.py": "d407a270be5e6ea3b147f58f22c1818534a46ea933ca0b2ea77e510aa6b4d4ca",
       "data/legal-dataset-study/audit_corpus_quality.py": "905b9e6e04e9a66d10fea6de97bde9c89b3587855c907cb12872806ef72660be",
       "data/legal-dataset-study/audit_corpus_readiness.py": "3c943aa840836f66d3f69f76e02f3406b2286e6cbac9725c56a3fa63db7abf36",
-      "data/legal-dataset-study/audit_document_completeness.py": "451b19efc08d43d099e6d755b9d7d8c9f814584cdbd829962b95052ba13e9150",
+      "data/legal-dataset-study/audit_document_completeness.py": "5ff3438fabbcd09f140e000428ef54ab4e81f93fcae1ca45d93942db581292ea",
       "data/legal-dataset-study/audit_document_numbers.py": "50f8a1e39bd00dbf8108a57ca6a8a84503c331175c8577bb83e70e9a64d13b51",
       "data/legal-dataset-study/build_catalog.py": "7dd70c48b6903e31ca9221242ed2582ceb5d002cf66a2db05d51a873c5ae747e",
       "data/legal-dataset-study/build_relation_queue.py": "a384b40ca8ba8ff1a13c20f80a6efc38ca66de36ad2e6c3f84f00fd34e5e67a8",

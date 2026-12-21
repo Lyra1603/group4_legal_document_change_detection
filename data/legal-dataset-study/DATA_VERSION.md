@@ -1,6 +1,8 @@
 # Phiên bản dữ liệu dân sự
 
-Mốc `civil-data-2026.12.20-r4` được ghi tại DATA_VERSION.json. Phiên bản này gồm nội dung/tên 3.694 DOCX trong kho, 11 CSV nguồn và 29 tệp công cụ của luồng tải, chuyển đổi, audit, hàng đợi, nhập kho chờ duyệt, đồ thị và index. Số liệu danh mục: 4.093 ID, 3.689 success, 404 failed. Không đồng nhất trạng thái success với đã duyệt pháp lý.
+Mốc `civil-data-2026.12.20-r5` được ghi tại DATA_VERSION.json. Phiên bản này gồm nội dung/tên 3.694 DOCX trong kho, 11 CSV nguồn và 29 tệp công cụ của luồng tải, chuyển đổi, audit, hàng đợi, nhập kho chờ duyệt, đồ thị và index. Số liệu danh mục: 4.093 ID, 3.689 success, 404 failed. Không đồng nhất trạng thái success với đã duyệt pháp lý.
+
+Bản r5 cập nhật cách đọc ID hhtquyetdinh và đối chiếu tên DOCX với danh mục. metadata.csv được chuyển sang Git LFS, giữ nguyên nội dung trong Git.
 
 Bản r4 cập nhật hash sau khi tách quy ước tên, dùng chung I/O và chuyển công cụ đổi tên sang archive. Bổ sung các module kiểm kê, phục hồi và quan hệ vào danh sách kiểm tra. Giữ nguyên DOCX và CSV.
 
