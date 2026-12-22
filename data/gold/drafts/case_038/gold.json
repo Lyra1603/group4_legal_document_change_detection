@@ -1,0 +1,152 @@
+{
+  "case_id": "case_038",
+  "revision": "draft",
+  "sources": {
+    "v1": {
+      "number": "61/2024/QĐ-UBND"
+    },
+    "s": {
+      "number": "100/2025/QĐ-UBND"
+    },
+    "vbhn": {
+      "number": null
+    }
+  },
+  "scope_note": "Thừa Thiên Huế (nay là thành phố Huế).",
+  "directives": [
+    {
+      "amendment_id": "case_038:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:30",
+          "block:31",
+          "block:32",
+          "block:33",
+          "block:34",
+          "block:35",
+          "block:36",
+          "block:37",
+          "block:38",
+          "block:39",
+          "block:40",
+          "block:41",
+          "block:42",
+          "block:43",
+          "block:44"
+        ],
+        "quote": "1. Sửa đổi, bổ sung Điều 5 như sau:\n\" Điều 5. Trách nhiệm của các sở, ngành và Ủy ban nhân dân cấp xã\n1. Sở Nông nghiệp và Môi trường:\na) Hướng dẫn các cơ quan chuyên môn thực hiện việc tuyên truyền và tổ chức thực hiện đăng ký đất đai, tài sản gắn liền với đất, cấp Giấy chứng nhận và lập, cập nhật, chỉnh lý và quản lý hồ sơ địa chính, cơ sở dữ liệu đất đai.\nb) Tổ chức kiểm tra việc đăng ký đất đai, cấp Giấy chứng nhận, đăng ký biến động.\nc) Thực hiện đúng trình tự, thời gian giải quyết thủ tục cấp Giấy chứng nhận; chịu trách nhiệm trước Ủy ban nhân dân, Chủ tịch Ủy ban nhân dân thành phố về kết quả thực hiện cấp Giấy chứng nhận.\n2. Sở Xây dựng:\na) Phối hợp tham gia ý kiến trong công tác xử lý việc đăng ký, cấp Giấy chứng nhận, đăng ký biến động đối với các trường hợp xây dựng không phép, sai phép, không đúng theo quy hoạch và dự án đầu tư đối với các công trình thuộc thẩm quyền cấp phép xây dựng của Sở Xây dựng theo phân cấp khi Sở Nông nghiệp và Môi trường có văn bản đề nghị.\nb) Phối hợp cung cấp thông tin về phạm vi hành lang bảo vệ các công trình hạ tầng kỹ thuật thuộc thẩm quyền đã được Ủy ban nhân dân thành phố phân công, phân cấp quản lý; không thuộc phạm vi hành lang bảo vệ các công trình hạ tầng kỹ thuật do Ủy ban nhân dân cấp xã, Ban Quản lý Khu kinh tế, công nghiệp thành phố và Ban Quản lý Khu vực phát triển đô thị thành phố quản lý; trong thời gian 05 ngày kể từ ngày nhận được văn bản đề nghị của Ủy ban nhân dân cấp xã hoặc Văn phòng Đăng ký đất đai.\n3. Thuế thành phố Huế:\na) Hướng dẫn mức nộp nghĩa vụ tài chính về lệ phí đăng ký cấp Giấy chứng nhận, lệ phí trước bạ, tiền sử dụng đất, tiền thuê đất, thuế thu nhập từ việc chuyển quyền sử dụng đất, chuyển quyền sở hữu tài sản gắn liền với đất, miễn giảm tiền sử dụng đất, tiền thuê đất khi cấp Giấy chứng nhận, đăng ký biến động;\nb) Chỉ đạo Thuế cơ sở tổ chức thu các khoản nghĩa vụ tài chính khi cấp Giấy chứng nhận, đăng ký biến động.\n4. Ủy ban nhân dân cấp xã:\na) Tổ chức việc đăng ký đất đai; hướng dẫn, tuyên truyền người sử dụng đất thực hiện việc đăng ký đất đai, cấp Giấy chứng nhận; kiểm tra, xử lý các trường hợp không đăng ký đất đai theo quy định của pháp luật;\nb) Thực hiện đúng trình tự, thời gian giải quyết thủ tục cấp Giấy chứng nhận; chịu trách nhiệm trước Ủy ban nhân dân thành phố về kết quả thực hiện cấp Giấy chứng nhận thuộc thẩm quyền.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 5",
+      "target_unit_ids": [
+        "v1:n30"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 5. Trách nhiệm của các sở, ngành và Ủy ban nhân dân các cấp\n1. Sở Tài nguyên và Môi trường:\na) Hướng dẫn các cơ quan chuyên môn thực hiện việc tuyên truyền và tổ chức thực hiện đăng ký đất đai, tài sản gắn liền với đất, cấp Giấy chứng nhận và lập, cập nhật, chỉnh lý và quản lý hồ sơ địa chính, cơ sở dữ liệu đất đai.\nb) Tổ chức kiểm tra, thanh tra việc đăng ký đất đai, cấp Giấy chứng nhận, đăng ký biến động.\nc) Thực hiện đúng trình tự, thời gian giải quyết thủ tục cấp Giấy chứng nhận; chịu trách nhiệm trước Ủy ban nhân dân tỉnh về kết quả thực hiện cấp Giấy chứng nhận.\n2. Sở Xây dựng:\na) Phối hợp tham gia ý kiến trong công tác xử lý việc đăng ký, cấp Giấy chứng nhận, đăng ký biến động đối với các trường hợp xây dựng không phép, sai phép, không đúng theo quy hoạch và dự án đầu tư đối với các công trình thuộc thẩm quyền cấp phép xây dựng của Sở Xây dựng theo phân cấp khi Sở Tài nguyên và Môi trường có văn bản đề nghị.\nb) Phối hợp cung cấp thông tin về phạm vi hành lang bảo vệ các công trình hạ tầng kỹ thuật thuộc thẩm quyền đã được Ủy ban nhân dân tỉnh phân công, phân cấp quản lý; không thuộc phạm vi hành lang bảo vệ các công trình hạ tầng kỹ thuật do Ủy ban nhân dân cấp huyện, Ban Quản lý Khu kinh tế, công nghiệp và Ban Quản lý dự án Đầu tư xây dựng và Phát triển đô thị quản lý; trong thời gian 05 ngày kể từ ngày nhận được văn bản đề nghị của Ủy ban nhân dân cấp huyện hoặc Văn phòng Đăng ký đất đai.\n3. Cục Thuế tỉnh:\na) Hướng dẫn mức nộp nghĩa vụ tài chính về lệ phí đăng ký cấp Giấy chứng nhận, lệ phí trước bạ, tiền sử dụng đất, tiền thuê đất, thuế thu nhập từ việc chuyển quyền sử dụng đất, chuyển quyền sở hữu tài sản gắn liền với đất, miễn giảm tiền sử dụng đất, tiền thuê đất khi cấp Giấy chứng nhận, đăng ký biến động;\nb) Chỉ đạo Chi cục Thuế tổ chức thu các khoản nghĩa vụ tài chính khi cấp Giấy chứng nhận, đăng ký biến động.\n4. Ủy ban nhân dân các huyện, thị xã, thành phố Huế:\na) Triển khai, hướng dẫn và tổ chức thực hiện đăng ký đất đai, cấp Giấy chứng nhận; chỉ đạo việc kiểm tra, xử lý các trường hợp không đăng ký đất đai theo quy định của pháp luật.\nb) Thực hiện đúng trình tự, thời gian giải quyết thủ tục cấp Giấy chứng nhận; chịu trách nhiệm trước Ủy ban nhân dân tỉnh về kết quả thực hiện cấp Giấy chứng nhận thuộc thẩm quyền .\n5. Ủy ban nhân dân cấp xã có trách nhiệm sau đây:\na) Tổ chức việc đăng ký đất đai; hướng dẫn, tuyên truyền người sử dụng đất thực hiện việc đăng ký đất đai, cấp Giấy chứng nhận; kiểm tra, xử lý các trường hợp không đăng ký đất đai theo quy định của pháp luật;\nb) Chủ tịch Ủy ban nhân dân cấp xã chịu trách nhiệm trước pháp luật về các nội dung xác nhận tại hồ sơ cấp Giấy chứng nhận theo thẩm quyền và quy định.",
+      "after_text": "Điều 5. Trách nhiệm của các sở, ngành và Ủy ban nhân dân cấp xã\n1. Sở Nông nghiệp và Môi trường:\na) Hướng dẫn các cơ quan chuyên môn thực hiện việc tuyên truyền và tổ chức thực hiện đăng ký đất đai, tài sản gắn liền với đất, cấp Giấy chứng nhận và lập, cập nhật, chỉnh lý và quản lý hồ sơ địa chính, cơ sở dữ liệu đất đai.\nb) Tổ chức kiểm tra việc đăng ký đất đai, cấp Giấy chứng nhận, đăng ký biến động.\nc) Thực hiện đúng trình tự, thời gian giải quyết thủ tục cấp Giấy chứng nhận; chịu trách nhiệm trước Ủy ban nhân dân, Chủ tịch Ủy ban nhân dân thành phố về kết quả thực hiện cấp Giấy chứng nhận.\n2. Sở Xây dựng:\na) Phối hợp tham gia ý kiến trong công tác xử lý việc đăng ký, cấp Giấy chứng nhận, đăng ký biến động đối với các trường hợp xây dựng không phép, sai phép, không đúng theo quy hoạch và dự án đầu tư đối với các công trình thuộc thẩm quyền cấp phép xây dựng của Sở Xây dựng theo phân cấp khi Sở Nông nghiệp và Môi trường có văn bản đề nghị.\nb) Phối hợp cung cấp thông tin về phạm vi hành lang bảo vệ các công trình hạ tầng kỹ thuật thuộc thẩm quyền đã được Ủy ban nhân dân thành phố phân công, phân cấp quản lý; không thuộc phạm vi hành lang bảo vệ các công trình hạ tầng kỹ thuật do Ủy ban nhân dân cấp xã, Ban Quản lý Khu kinh tế, công nghiệp thành phố và Ban Quản lý Khu vực phát triển đô thị thành phố quản lý; trong thời gian 05 ngày kể từ ngày nhận được văn bản đề nghị của Ủy ban nhân dân cấp xã hoặc Văn phòng Đăng ký đất đai.\n3. Thuế thành phố Huế:\na) Hướng dẫn mức nộp nghĩa vụ tài chính về lệ phí đăng ký cấp Giấy chứng nhận, lệ phí trước bạ, tiền sử dụng đất, tiền thuê đất, thuế thu nhập từ việc chuyển quyền sử dụng đất, chuyển quyền sở hữu tài sản gắn liền với đất, miễn giảm tiền sử dụng đất, tiền thuê đất khi cấp Giấy chứng nhận, đăng ký biến động;\nb) Chỉ đạo Thuế cơ sở tổ chức thu các khoản nghĩa vụ tài chính khi cấp Giấy chứng nhận, đăng ký biến động.\n4. Ủy ban nhân dân cấp xã:\na) Tổ chức việc đăng ký đất đai; hướng dẫn, tuyên truyền người sử dụng đất thực hiện việc đăng ký đất đai, cấp Giấy chứng nhận; kiểm tra, xử lý các trường hợp không đăng ký đất đai theo quy định của pháp luật;\nb) Thực hiện đúng trình tự, thời gian giải quyết thủ tục cấp Giấy chứng nhận; chịu trách nhiệm trước Ủy ban nhân dân thành phố về kết quả thực hiện cấp Giấy chứng nhận thuộc thẩm quyền.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:30",
+            "block:31",
+            "block:32",
+            "block:33",
+            "block:34",
+            "block:35",
+            "block:36",
+            "block:37",
+            "block:38",
+            "block:39",
+            "block:40",
+            "block:41",
+            "block:42",
+            "block:43",
+            "block:44"
+          ],
+          "quote": "1. Sửa đổi, bổ sung Điều 5 như sau:\n\" Điều 5. Trách nhiệm của các sở, ngành và Ủy ban nhân dân cấp xã\n1. Sở Nông nghiệp và Môi trường:\na) Hướng dẫn các cơ quan chuyên môn thực hiện việc tuyên truyền và tổ chức thực hiện đăng ký đất đai, tài sản gắn liền với đất, cấp Giấy chứng nhận và lập, cập nhật, chỉnh lý và quản lý hồ sơ địa chính, cơ sở dữ liệu đất đai.\nb) Tổ chức kiểm tra việc đăng ký đất đai, cấp Giấy chứng nhận, đăng ký biến động.\nc) Thực hiện đúng trình tự, thời gian giải quyết thủ tục cấp Giấy chứng nhận; chịu trách nhiệm trước Ủy ban nhân dân, Chủ tịch Ủy ban nhân dân thành phố về kết quả thực hiện cấp Giấy chứng nhận.\n2. Sở Xây dựng:\na) Phối hợp tham gia ý kiến trong công tác xử lý việc đăng ký, cấp Giấy chứng nhận, đăng ký biến động đối với các trường hợp xây dựng không phép, sai phép, không đúng theo quy hoạch và dự án đầu tư đối với các công trình thuộc thẩm quyền cấp phép xây dựng của Sở Xây dựng theo phân cấp khi Sở Nông nghiệp và Môi trường có văn bản đề nghị.\nb) Phối hợp cung cấp thông tin về phạm vi hành lang bảo vệ các công trình hạ tầng kỹ thuật thuộc thẩm quyền đã được Ủy ban nhân dân thành phố phân công, phân cấp quản lý; không thuộc phạm vi hành lang bảo vệ các công trình hạ tầng kỹ thuật do Ủy ban nhân dân cấp xã, Ban Quản lý Khu kinh tế, công nghiệp thành phố và Ban Quản lý Khu vực phát triển đô thị thành phố quản lý; trong thời gian 05 ngày kể từ ngày nhận được văn bản đề nghị của Ủy ban nhân dân cấp xã hoặc Văn phòng Đăng ký đất đai.\n3. Thuế thành phố Huế:\na) Hướng dẫn mức nộp nghĩa vụ tài chính về lệ phí đăng ký cấp Giấy chứng nhận, lệ phí trước bạ, tiền sử dụng đất, tiền thuê đất, thuế thu nhập từ việc chuyển quyền sử dụng đất, chuyển quyền sở hữu tài sản gắn liền với đất, miễn giảm tiền sử dụng đất, tiền thuê đất khi cấp Giấy chứng nhận, đăng ký biến động;\nb) Chỉ đạo Thuế cơ sở tổ chức thu các khoản nghĩa vụ tài chính khi cấp Giấy chứng nhận, đăng ký biến động.\n4. Ủy ban nhân dân cấp xã:\na) Tổ chức việc đăng ký đất đai; hướng dẫn, tuyên truyền người sử dụng đất thực hiện việc đăng ký đất đai, cấp Giấy chứng nhận; kiểm tra, xử lý các trường hợp không đăng ký đất đai theo quy định của pháp luật;\nb) Thực hiện đúng trình tự, thời gian giải quyết thủ tục cấp Giấy chứng nhận; chịu trách nhiệm trước Ủy ban nhân dân thành phố về kết quả thực hiện cấp Giấy chứng nhận thuộc thẩm quyền.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:48",
+            "block:49",
+            "block:50",
+            "block:51",
+            "block:52",
+            "block:53",
+            "block:54",
+            "block:55",
+            "block:56",
+            "block:57",
+            "block:58",
+            "block:59",
+            "block:60",
+            "block:61",
+            "block:62",
+            "block:63",
+            "block:64"
+          ],
+          "quote": "Điều 5. Trách nhiệm của các sở, ngành và Ủy ban nhân dân các cấp\n1. Sở Tài nguyên và Môi trường:\na) Hướng dẫn các cơ quan chuyên môn thực hiện việc tuyên truyền và tổ chức thực hiện đăng ký đất đai, tài sản gắn liền với đất, cấp Giấy chứng nhận và lập, cập nhật, chỉnh lý và quản lý hồ sơ địa chính, cơ sở dữ liệu đất đai.\nb) Tổ chức kiểm tra, thanh tra việc đăng ký đất đai, cấp Giấy chứng nhận, đăng ký biến động.\nc) Thực hiện đúng trình tự, thời gian giải quyết thủ tục cấp Giấy chứng nhận; chịu trách nhiệm trước Ủy ban nhân dân tỉnh về kết quả thực hiện cấp Giấy chứng nhận.\n2. Sở Xây dựng:\na) Phối hợp tham gia ý kiến trong công tác xử lý việc đăng ký, cấp Giấy chứng nhận, đăng ký biến động đối với các trường hợp xây dựng không phép, sai phép, không đúng theo quy hoạch và dự án đầu tư đối với các công trình thuộc thẩm quyền cấp phép xây dựng của Sở Xây dựng theo phân cấp khi Sở Tài nguyên và Môi trường có văn bản đề nghị.\nb) Phối hợp cung cấp thông tin về phạm vi hành lang bảo vệ các công trình hạ tầng kỹ thuật thuộc thẩm quyền đã được Ủy ban nhân dân tỉnh phân công, phân cấp quản lý; không thuộc phạm vi hành lang bảo vệ các công trình hạ tầng kỹ thuật do Ủy ban nhân dân cấp huyện, Ban Quản lý Khu kinh tế, công nghiệp và Ban Quản lý dự án Đầu tư xây dựng và Phát triển đô thị quản lý; trong thời gian 05 ngày kể từ ngày nhận được văn bản đề nghị của Ủy ban nhân dân cấp huyện hoặc Văn phòng Đăng ký đất đai.\n3. Cục Thuế tỉnh:\na) Hướng dẫn mức nộp nghĩa vụ tài chính về lệ phí đăng ký cấp Giấy chứng nhận, lệ phí trước bạ, tiền sử dụng đất, tiền thuê đất, thuế thu nhập từ việc chuyển quyền sử dụng đất, chuyển quyền sở hữu tài sản gắn liền với đất, miễn giảm tiền sử dụng đất, tiền thuê đất khi cấp Giấy chứng nhận, đăng ký biến động;\nb) Chỉ đạo Chi cục Thuế tổ chức thu các khoản nghĩa vụ tài chính khi cấp Giấy chứng nhận, đăng ký biến động.\n4. Ủy ban nhân dân các huyện, thị xã, thành phố Huế:\na) Triển khai, hướng dẫn và tổ chức thực hiện đăng ký đất đai, cấp Giấy chứng nhận; chỉ đạo việc kiểm tra, xử lý các trường hợp không đăng ký đất đai theo quy định của pháp luật.\nb) Thực hiện đúng trình tự, thời gian giải quyết thủ tục cấp Giấy chứng nhận; chịu trách nhiệm trước Ủy ban nhân dân tỉnh về kết quả thực hiện cấp Giấy chứng nhận thuộc thẩm quyền .\n5. Ủy ban nhân dân cấp xã có trách nhiệm sau đây:\na) Tổ chức việc đăng ký đất đai; hướng dẫn, tuyên truyền người sử dụng đất thực hiện việc đăng ký đất đai, cấp Giấy chứng nhận; kiểm tra, xử lý các trường hợp không đăng ký đất đai theo quy định của pháp luật;\nb) Chủ tịch Ủy ban nhân dân cấp xã chịu trách nhiệm trước pháp luật về các nội dung xác nhận tại hồ sơ cấp Giấy chứng nhận theo thẩm quyền và quy định."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_038:2",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:45"
+        ],
+        "quote": "2. Bãi bỏ Điều 3."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 3",
+      "target_unit_ids": [
+        "v1:n6"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 3. Thẩm quyền cấp Giấy chứng nhận\n1. Thẩm quyền cấp Giấy chứng nhận thực hiện theo quy định tại Điều 136 Luật Đất đai.\n2. Ủy ban nhân dân tỉnh ủy quyền cho Sở Tài nguyên và Môi trường cấp Giấy chứng nhận cho tổ chức trong nước; tổ chức tôn giáo, tổ chức tôn giáo trực thuộc; tổ chức nước ngoài có chức năng ngoại giao; người gốc Việt Nam định cư ở nước ngoài, tổ chức kinh tế có vốn đầu tư nước ngoài.",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:45"
+          ],
+          "quote": "2. Bãi bỏ Điều 3."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:23",
+            "block:24",
+            "block:25"
+          ],
+          "quote": "Điều 3. Thẩm quyền cấp Giấy chứng nhận\n1. Thẩm quyền cấp Giấy chứng nhận thực hiện theo quy định tại Điều 136 Luật Đất đai.\n2. Ủy ban nhân dân tỉnh ủy quyền cho Sở Tài nguyên và Môi trường cấp Giấy chứng nhận cho tổ chức trong nước; tổ chức tôn giáo, tổ chức tôn giáo trực thuộc; tổ chức nước ngoài có chức năng ngoại giao; người gốc Việt Nam định cư ở nước ngoài, tổ chức kinh tế có vốn đầu tư nước ngoài."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ]
+}
