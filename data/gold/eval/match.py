@@ -155,10 +155,17 @@ def classify(case, gold, found, diagnostics):
                 emit('MATCH', d, p, rec['errors'], exact, normalized)
                 del remaining[j], pending[i]
                 break
+    # A held prediction that shares an S block with an unmatched gold directive
+    # means the instruction was found but withheld. Otherwise it is an abstention
+    # on text that the gold does not score (often another target document).
+    missed_blocks = {ref for d in remaining.values() for ref in d['instruction']['source_refs']}
     for p in pending.values():
         held = p['applicability'] != 'APPLIES'
         errors = by_pred.get(p['amendment_id']) or ['UNRESOLVED_TARGET' if held else 'EXTRA_PREDICTION']
         emit('HELD' if held else 'WRONG', p=p, errors=errors)
+        if held:
+            rows[-1]['held_kind'] = ('ON_GOLD' if missed_blocks & set(p['instruction']['source_refs'])
+                                     else 'NO_GOLD')
     for d in remaining.values():
         emit('MISSED', d=d, errors=by_id.get(d['amendment_id']) or ['MISSING_TARGET'])
     return rows

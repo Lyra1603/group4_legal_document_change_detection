@@ -17,6 +17,8 @@ def scores(rows, legacy_matches):
                 strict=METRICS['prf'](strict, predicted, expected),
                 normalized=METRICS['prf'](normalized, predicted, expected),
                 held=counts['HELD'], held_rate=counts['HELD']/total if total else None,
+                held_on_gold=sum(r.get('held_kind') == 'ON_GOLD' for r in rows),
+                held_no_gold=sum(r.get('held_kind') == 'NO_GOLD' for r in rows),
                 wrong=counts['WRONG'], missed=counts['MISSED'])
 
 

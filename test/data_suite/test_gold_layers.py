@@ -37,6 +37,13 @@ def config():
 
 
 class MetricsTests(unittest.TestCase):
+    def test_over_alerting_keeps_recall_but_loses_precision(self):
+        rows = [dict(r, system_level='HIGH') for r in example()[:3]]
+        c = measure_layers({'a': rows}, config(), ['C'])['C']['overall']['conditional']
+        self.assertEqual(c['recall'], 1)
+        self.assertAlmostEqual(c['precision'], 2/3)
+        self.assertEqual(c['false_alarms'], 1)
+
     def test_expected_values(self):
         rows = example()
         result = measure_layers({'a': rows[:2], 'b': rows[2:]}, config(), ['B', 'C'])
@@ -53,6 +60,9 @@ class MetricsTests(unittest.TestCase):
         self.assertAlmostEqual(c['end_to_end']['recall'], 1/3)
         self.assertEqual(result['C']['by_case']['b']['conditional']['recall'], None)
         self.assertIn('conditional.recall', result['C']['ci95']['intervals'])
+        self.assertIn('conditional.precision', result['C']['ci95']['intervals'])
+        self.assertEqual((c['end_to_end']['alerts'], c['end_to_end']['false_alarms']), (1, 0))
+        self.assertEqual(c['end_to_end']['precision'], 1)
         lines = []
         add_layers(lines, dict(result, agreement=[], annotation_status=dict(
             complete_cases=2, total_cases=2, missing_labels=[], missing_reports=[])))

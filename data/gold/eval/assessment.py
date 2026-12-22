@@ -8,7 +8,7 @@ from data.gold.eval.layers.semantic import semantic
 from data.gold.eval.metrics import bootstrap
 
 LAYERS = {'B': (semantic, ('accuracy', 'macro_f1', 'micro_f1')),
-          'C': (critical, ('recall',))}
+          'C': (critical, ('recall', 'precision'))}
 
 
 def report_outputs(path, folder, number, predictions, cfg):

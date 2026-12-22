@@ -41,6 +41,23 @@ class DetectionTests(unittest.TestCase):
         self.assertEqual(scores(rows, 1)['loose']['f1'], 1)
         self.assertEqual(scores(rows, 1)['strict']['f1'], 0)
 
+    def test_held_kind_separates_withheld_gold_from_abstention(self):
+        other = dict(item('o', 'x', 'UNRESOLVED'), instruction={'source_refs': ['block:9']})
+        rows = run_case([item('g', 'a')], [item('p', 'a', 'UNRESOLVED'), other])
+        kinds = {r['prediction']: r.get('held_kind') for r in rows if r['group'] == 'HELD'}
+        self.assertEqual(kinds, {'p': 'ON_GOLD', 'o': 'NO_GOLD'})
+        summary = scores(rows, 0)
+        self.assertEqual((summary['held_on_gold'], summary['held_no_gold']), (1, 1))
+
+    def test_error_table_counts_lost_rows_only(self):
+        from data.gold.eval.report import add_errors
+        rows = run_case([item('1', 'a'), item('2', 'b')], [item('p', 'a'), item('q', 'z', locator='B')])
+        lines = []
+        add_errors(lines, rows)
+        table = '\n'.join(lines)
+        self.assertIn('| WRONG_TARGET |', table)
+        self.assertNotIn('| WRONG_AFTER |', table)
+
     def test_no_denominator(self):
         self.assertIsNone(scores([], 0)['strict']['f1'])
         self.assertIsNone(scores([], 0)['held_rate'])

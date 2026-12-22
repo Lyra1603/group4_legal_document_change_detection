@@ -74,3 +74,9 @@ python data/gold/evaluate.py --reviewed-preview --split dev --layers A,B,C --rep
 - C lấy significance cao nhất có giá trị trong scoring. Không dùng proposed_significance. Recall lấy số mục trọng yếu đạt ngưỡng chia cho số mục trọng yếu gold.
 - Bản có điều kiện chỉ tính MATCH theo A lỏng. Bản đầu cuối tính mọi ID gold, kể cả MISSED. Thiếu đầu ra trên mục đã khớp được tính như không dự đoán. Nhãn dự đoán dư trên đúng mục bị tính FP ở B. Các dự đoán không ghép được với gold được theo dõi tại A.
 - Xem dev.json, items.csv và summary.md trong runtime/eval/abc. Báo cáo có khoảng 95% theo ca. Không dùng kết quả dev để công bố điểm test độc lập. Chưa có xác nhận chuyên gia thì chỉ dùng reviewed-preview.
+
+## Đọc thêm trong summary.md
+
+- HELD được tách hai loại. `ON_GOLD`: hệ thống thấy chỉ dẫn ở đúng khối S của một chỉ dẫn gold bị thiếu nhưng giữ lại, đây là recall bị mất. `NO_GOLD`: khối S không có chỉ dẫn gold nào, thường là chỉ dẫn cho văn bản khác, đây là từ chối đúng phạm vi. Cột `held_kind` trong items.csv ghi loại của từng mục.
+- Bảng "Phân loại lỗi" đếm mã lỗi trên mục bị thiếu, mục khẳng định sai và mục khớp vị trí nhưng lệch nội dung, kèm số mục theo ca. Dùng bảng này để chọn việc sửa tiếp.
+- Tầng C báo cả precision và số cảnh báo thừa. Recall một mình có thể đạt 100% nếu hệ thống gắn HIGH cho mọi mục, nên luôn đọc recall cùng precision.

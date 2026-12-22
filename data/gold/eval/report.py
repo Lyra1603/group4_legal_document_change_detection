@@ -10,7 +10,7 @@ def write_tables(folder, layer, baseline=None, report=None):
     rows = layer['items']
     with (folder/'items.csv').open('w', encoding='utf-8-sig', newline='') as out:
         writer = csv.DictWriter(out, fieldnames=['case', 'gold_id', 'prediction', 'group',
-                                'operation', 'locator', 'strict', 'normalized', 'errors', 'reason', 'gold_groups',
+                                'operation', 'locator', 'strict', 'normalized', 'errors', 'reason', 'held_kind', 'gold_groups',
                                 'system_groups', 'gold_level', 'system_level', 'gold_critical'])
         writer.writeheader()
         for row in rows:
@@ -36,7 +36,9 @@ def write_tables(folder, layer, baseline=None, report=None):
         delta = '—' if None in (old, m['f1']) else f"{100*(m['f1']-old):+.2f} pp"
         lines.append(f"| {name} | {m['tp']} | {m['predicted']} | {m['expected']} | "
                      f"{percent(m['precision'])} | {percent(m['recall'])} | {percent(m['f1'])} | {delta} |")
-    lines.extend(['', f"HELD {scores['held']}/{scores['legacy']['predicted']} ({percent(scores['held_rate'])})",
+    lines.extend(['', f"HELD {scores['held']}/{scores['legacy']['predicted']} ({percent(scores['held_rate'])}): "
+                  f"{scores['held_on_gold']} mục giữ lại trùng khối S của chỉ dẫn gold bị thiếu, "
+                  f"{scores['held_no_gold']} mục không có chỉ dẫn gold tương ứng.",
                   '', '| Ca | Khớp | Sai | Giữ lại | Thiếu | F1 lỏng | F1 chặt | F1 chuẩn hóa |',
                   '|---|---:|---:|---:|---:|---:|---:|---:|'])
     for case, m in layer['by_case'].items():
@@ -46,6 +48,7 @@ def write_tables(folder, layer, baseline=None, report=None):
                   'Chỉ chuẩn hóa Unicode NFC, vị trí dấu thanh ở cuối âm tiết oa/oe/uy, '
                   'dấu chấm hoặc chấm phẩy cuối đoạn và dấu hai chấm trước (i) sau chữ cái. '
                   'Chỉ số này không xác nhận tương đương pháp lý.'])
+    add_errors(lines, rows)
     ci = layer['ci95']
     lines.extend(['', f"## Khoảng tin cậy 95% trên {len(layer['by_case'])} ca",
                   '', f"Bootstrap theo ca, {ci['samples']} lần, seed {ci['seed']}.",
@@ -57,6 +60,40 @@ def write_tables(folder, layer, baseline=None, report=None):
     if report and 'annotation_status' in report:
         add_layers(lines, report)
     (folder/'summary.md').write_text('\n'.join(lines)+'\n', encoding='utf8')
+
+
+ERROR_LABELS = {
+    'UNRESOLVED_TARGET': 'Thấy chỉ dẫn nhưng chưa xác định được đích',
+    'MISSING_TARGET': 'Không có dự đoán nào cho chỉ dẫn trong khối S',
+    'MISSED_INSTRUCTION': 'Không nhận ra chỉ dẫn',
+    'WRONG_TARGET': 'Sai vị trí đích',
+    'WRONG_OPERATION': 'Sai loại thao tác',
+    'WRONG_BEFORE': 'Sai nội dung trước sửa đổi',
+    'WRONG_AFTER': 'Sai nội dung sau sửa đổi',
+    'EXTRA_PREDICTION': 'Dự đoán không có trong gold',
+}
+
+
+def add_errors(lines, rows):
+    """Count error codes on rows that cost precision or recall, plus strict misses."""
+    from collections import Counter, defaultdict
+    totals, cases = Counter(), defaultdict(Counter)
+    for row in rows:
+        lost = row['group'] in ('MISSED', 'WRONG') or (row['group'] == 'MATCH' and not row['strict'])
+        if not lost:
+            continue
+        for code in filter(None, row['errors'].split('|')):
+            totals[code] += 1
+            cases[code][row['case']] += 1
+    lines.extend(['', '## Phân loại lỗi', '',
+                  'Đếm trên mục bị thiếu, mục khẳng định sai và mục khớp vị trí nhưng lệch nội dung. '
+                  'Một mục có thể mang nhiều mã.', '',
+                  '| Mã lỗi | Ý nghĩa | Số mục | Ca |', '|---|---|---:|---|'])
+    for code, count in totals.most_common():
+        where = ', '.join(f'{c} ({n})' for c, n in sorted(cases[code].items()))
+        lines.append(f"| {code} | {ERROR_LABELS.get(code, '—')} | {count} | {where} |")
+    if not totals:
+        lines.append('| — | Không có lỗi | 0 | — |')
 
 
 def add_layers(lines, report):
@@ -87,7 +124,9 @@ def add_layers(lines, report):
                              f"micro-F1 {percent(m['micro_f1'])} "
                              f"(TP {micro['tp']}, dự đoán {micro['predicted']}, gold {micro['expected']}).")
             else:
-                lines.append(f"- {label} · Recall {percent(m['recall'])} ({m['hits']}/{m['n']}).")
+                lines.append(f"- {label} · Recall {percent(m['recall'])} ({m['hits']}/{m['n']}), "
+                             f"precision {percent(m['precision'])} ({m['hits']}/{m['alerts']} cảnh báo, "
+                             f"{m['false_alarms']} cảnh báo thừa).")
         for metric, ci in layer['ci95']['intervals'].items():
             lines.append(f"- {metric} · 95% {percent(ci['low'])} – {percent(ci['high'])} "
                          f"({ci['defined']}/{layer['ci95']['samples']}).")
