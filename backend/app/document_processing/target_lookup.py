@@ -9,7 +9,7 @@ import re
 import unicodedata
 
 from ..pipeline import PipelineInputError
-from .amendment_linker import DOC_CODE, QUOTED_TEXT, analyze_target_hint, base_document_numbers, iter_directives
+from .amendment_linker import DOC_CODE, QUOTED_TEXT, analyze_target_hint, base_document_numbers, instruction_ref, iter_directives
 from .document_number import identify_document_number, normalize_document_number
 
 # The repository's previously exercised pair. These digests identify the exact
@@ -577,7 +577,7 @@ def discover_targets(parsed, catalog, *, by_number=None):
     groups, prior_by_target, unresolved = {}, {}, []
     for block, text, scope, _, scope_block in iter_directives(parsed.tree['source_blocks'], with_scope=True):
         codes, names, prior_codes, used_scope = analyze_target_hint(text, scope)
-        source = dict(document_id='s', source_refs=[block['source_ref']], quote=block['text'])
+        source = instruction_ref(block)
         if used_scope and scope_block and scope_block is not block:
             source['scope_ref'] = scope_block['source_ref']
             source['scope_quote'] = scope_block['text']

@@ -21,7 +21,7 @@ from .app.context.related_provisions import analyze_related_provisions
 from .app.document_processing.effect_extractor import extract_effect_info
 from .app.document_processing.target_lookup import base_document_numbers, discover_targets, file_digest, index_candidates
 from .app.pipeline import PipelineInputError, run_comparison
-from .app.s_analysis import Analysis, AnalysisStore, PersistentAnalysisStore, instruction_id, snapshot_id, source_binding
+from .app.s_analysis import Analysis, AnalysisStore, PersistentAnalysisStore, snapshot_id, source_binding
 from .main import DEADLINE_SECONDS, MAX_REFERENCE_FILES, _comparison_lock, _save_upload
 from .app.context.version_history import check_versions, describe_v1, provision_history, reconstruct_provision
 from .app.s_scope import check_scope, civil_metadata
@@ -217,7 +217,7 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
                             if graph is not None:
                                 grouped = {}
                                 for instruction in target['instructions']:
-                                    grouped.setdefault(tuple(instruction['source_refs']), []).append(instruction)
+                                    grouped.setdefault(instruction_id(instruction), []).append(instruction)
                                 instructions = {key: values[0] for key, values in grouped.items()
                                                 if all(row == values[0] for row in values)}
                                 analysis.related_reviews[target_id] = analyze_related_provisions(

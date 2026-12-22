@@ -538,10 +538,21 @@ def _split_merged_commands(blocks):
         if len(edges) == 2:
             parts.append(block)
             continue
-        for start, end in zip(edges, edges[1:]):
+        for number, (start, end) in enumerate(zip(edges, edges[1:]), 1):
             # The newline between two parts comes back when they are joined.
-            parts.append(dict(block, text=text[start:end].removesuffix('\n')))
+            part = dict(block, text=text[start:end].removesuffix('\n'))
+            if number > 1:
+                part['part'] = number
+            parts.append(part)
     return parts
+
+
+def instruction_ref(block):
+    """The source of a command, as both target lookup and linking cite it."""
+    ref = {'document_id': 's', 'source_refs': [block['source_ref']], 'quote': block['text']}
+    if 'part' in block:
+        ref['part'] = block['part']
+    return ref
 
 
 def iter_directives(blocks, *, with_scope=False, with_parent=False):
@@ -552,6 +563,7 @@ def iter_directives(blocks, *, with_scope=False, with_parent=False):
     inside_clause = False
     phrase_group = False
     consumed = -1
+    title = title_target(blocks)
     blocks = _split_merged_commands(blocks)
     for index, block in enumerate(blocks):
         raw, text = block['text'], _body(block['text'])
@@ -605,6 +617,9 @@ def iter_directives(blocks, *, with_scope=False, with_parent=False):
             if listed and POINT_HEADING.match(child) and _points_all_have_commands(listed, blocks, index):
                 parent = (listed, block)
                 continue
+        if title and not any(_document_hint(text)[:3]) and not any(_document_hint(scope)[:3]):
+            # Neither the command nor its heading names a document; the title does.
+            scope, scope_block = title
         directive = block, text, scope, quote
         if with_parent:
             nested = _nested_target(parent, text) if point else None
@@ -616,7 +631,7 @@ def iter_directives(blocks, *, with_scope=False, with_parent=False):
 def _link_whole_phrase(boundary, block, text, scope, base_header, base_numbers, start):
     phrase = WHOLE_PHRASE.fullmatch(text)
     applicability, document, identity_reason = _target_document(text, scope, base_header, base_numbers)
-    instruction = dict(document_id='s',source_refs=[block['source_ref']],quote=block['text'])
+    instruction = instruction_ref(block)
     matches = []
     match_limit_reached = False
     if applicability == 'APPLIES':
@@ -1079,16 +1094,13 @@ def link_amendments(boundary, *, verified_base_number=None):
     if not base_numbers and verified_base_number:
         base_numbers = [verified_base_number]
     items, warnings = [], []
-    title = title_target(documents['s']['blocks'])
 
     def validate_amendment(item, *_):
         _hold_unsourced(item, documents, boundary.clauses, warnings)
 
     for block, text, scope, quote, scope_block, parent in iter_directives(documents['s']['blocks'], with_parent=True):
-        if title and not any(_document_hint(text)[:3]) and not any(_document_hint(scope)[:3]):
-            scope, scope_block = title
         raw = block['text']
-        instruction = {'document_id': 's', 'source_refs': [block['source_ref']], 'quote': raw}
+        instruction = instruction_ref(block)
         scope_evidence = []
         if scope_block is not None and scope_block is not block and analyze_target_hint(text, scope)[3]:
             scope_evidence.append(dict(document_id='s', source_refs=[scope_block['source_ref']],

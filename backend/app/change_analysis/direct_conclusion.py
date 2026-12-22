@@ -7,6 +7,7 @@ from time import monotonic
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .semantic_provider import ModelError
+from ..schemas.contracts import instruction_id
 
 
 class Selection(BaseModel):
@@ -27,7 +28,7 @@ def _rows(report, instructions):
     for row in report['results']:
         item = row['amendment']
         if (item['applicability'] != 'OTHER_DOCUMENT'
-                and tuple(item['instruction']['source_refs']) in instructions):
+                and instruction_id(item['instruction']) in instructions):
             yield row
 
 
@@ -169,7 +170,7 @@ def _select(claims, model, limit, deadline, transport):
 
 
 def conclude_target(target_id, report, instructions, model=None, *, deadline, transport=None):
-    rows = list(_rows(report, {tuple(instruction['source_refs']) for instruction in instructions}))
+    rows = list(_rows(report, {instruction_id(instruction) for instruction in instructions}))
     claims = _claims(target_id, rows)
     return dict(target_id=target_id, statistics=_summary(rows),
                 **_select(claims, model, 4, deadline, transport))
