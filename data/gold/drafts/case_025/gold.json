@@ -1,0 +1,167 @@
+{
+  "case_id": "case_025",
+  "revision": "draft",
+  "sources": {
+    "v1": {
+      "number": "45/2011/QĐ-UBND"
+    },
+    "s": {
+      "number": "21/2014/QĐ-UBND"
+    },
+    "vbhn": {
+      "number": null
+    }
+  },
+  "scope_note": "Thủ tục đất đai tỉnh An Giang. V1 là quyết định kèm Quy định dài; cả ba chỉ dẫn đều bổ sung Điều mới sau Điều 90 của Quy định kèm theo.",
+  "directives": [
+    {
+      "amendment_id": "case_025:1",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:12",
+          "block:13",
+          "block:14",
+          "block:15",
+          "block:16",
+          "block:17",
+          "block:18"
+        ],
+        "quote": "1. Bổ sung Điều 90a như sau:\n\"Điều 90a. Xác định đối tượng sử dụng đất đối với giấy chứng nhận đất nông nghiệp chỉ ghi tên một người sử dụng đất\nĐối với giấy chứng nhận quyền sử dụng đất nông nghiệp chỉ ghi tên một người sử dụng đất, chưa xác định được là cấp cho hộ gia đình, cá nhân hoặc vợ chồng thì xác định như sau:\n1. Cấp cho cá nhân hoặc vợ chồng: Đối với các trường hợp nguồn gốc đất do đối tượng này nhận tặng cho, nhận thừa kế, nhận chuyển nhượng, do bồi thường hoặc sang nhượng thành quả lao động từ người khác; do đối tượng này được sử dụng theo bản án hoặc quyết định của Tòa án nhân dân, quyết định thi hành án của cơ quan thi hành án, quyết định giải quyết tranh chấp đất đai đã có hiệu lực, thực hiện văn bản công nhận kết quả đấu giá đất, tài sản gắn liền với đất phù hợp pháp luật.\n2. Cấp cho hộ gia đình: Đối với các trường hợp nguồn gốc đất do Nhà nước cấp, Tập đoàn cấp; do thực hiện các chính sách quản lý đất đai của Nhà nước; do khai hoang, khai mở.\n3. Giao Sở Tài nguyên và Môi trường hướng dẫn cụ thể để thực hiện các trường hợp vướng mắc phát sinh trong việc xác định đối tượng.\n4. Văn phòng đăng ký quyền sử dụng đất cấp huyện căn cứ vào hồ sơ địa chính, nguồn gốc đất để xác nhận đối tượng sử dụng đất.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 90a",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "Điều 90a. Xác định đối tượng sử dụng đất đối với giấy chứng nhận đất nông nghiệp chỉ ghi tên một người sử dụng đất\nĐối với giấy chứng nhận quyền sử dụng đất nông nghiệp chỉ ghi tên một người sử dụng đất, chưa xác định được là cấp cho hộ gia đình, cá nhân hoặc vợ chồng thì xác định như sau:\n1. Cấp cho cá nhân hoặc vợ chồng: Đối với các trường hợp nguồn gốc đất do đối tượng này nhận tặng cho, nhận thừa kế, nhận chuyển nhượng, do bồi thường hoặc sang nhượng thành quả lao động từ người khác; do đối tượng này được sử dụng theo bản án hoặc quyết định của Tòa án nhân dân, quyết định thi hành án của cơ quan thi hành án, quyết định giải quyết tranh chấp đất đai đã có hiệu lực, thực hiện văn bản công nhận kết quả đấu giá đất, tài sản gắn liền với đất phù hợp pháp luật.\n2. Cấp cho hộ gia đình: Đối với các trường hợp nguồn gốc đất do Nhà nước cấp, Tập đoàn cấp; do thực hiện các chính sách quản lý đất đai của Nhà nước; do khai hoang, khai mở.\n3. Giao Sở Tài nguyên và Môi trường hướng dẫn cụ thể để thực hiện các trường hợp vướng mắc phát sinh trong việc xác định đối tượng.\n4. Văn phòng đăng ký quyền sử dụng đất cấp huyện căn cứ vào hồ sơ địa chính, nguồn gốc đất để xác nhận đối tượng sử dụng đất.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:12",
+            "block:13",
+            "block:14",
+            "block:15",
+            "block:16",
+            "block:17",
+            "block:18"
+          ],
+          "quote": "1. Bổ sung Điều 90a như sau:\n\"Điều 90a. Xác định đối tượng sử dụng đất đối với giấy chứng nhận đất nông nghiệp chỉ ghi tên một người sử dụng đất\nĐối với giấy chứng nhận quyền sử dụng đất nông nghiệp chỉ ghi tên một người sử dụng đất, chưa xác định được là cấp cho hộ gia đình, cá nhân hoặc vợ chồng thì xác định như sau:\n1. Cấp cho cá nhân hoặc vợ chồng: Đối với các trường hợp nguồn gốc đất do đối tượng này nhận tặng cho, nhận thừa kế, nhận chuyển nhượng, do bồi thường hoặc sang nhượng thành quả lao động từ người khác; do đối tượng này được sử dụng theo bản án hoặc quyết định của Tòa án nhân dân, quyết định thi hành án của cơ quan thi hành án, quyết định giải quyết tranh chấp đất đai đã có hiệu lực, thực hiện văn bản công nhận kết quả đấu giá đất, tài sản gắn liền với đất phù hợp pháp luật.\n2. Cấp cho hộ gia đình: Đối với các trường hợp nguồn gốc đất do Nhà nước cấp, Tập đoàn cấp; do thực hiện các chính sách quản lý đất đai của Nhà nước; do khai hoang, khai mở.\n3. Giao Sở Tài nguyên và Môi trường hướng dẫn cụ thể để thực hiện các trường hợp vướng mắc phát sinh trong việc xác định đối tượng.\n4. Văn phòng đăng ký quyền sử dụng đất cấp huyện căn cứ vào hồ sơ địa chính, nguồn gốc đất để xác nhận đối tượng sử dụng đất.\""
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_025:2",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:19",
+          "block:20",
+          "block:21",
+          "block:22"
+        ],
+        "quote": "2. Bổ sung Điều 90b như sau:\n\"Điều 90b. Thủ tục chuyển đổi người sử dụng đất nông nghiệp từ hộ gia đình sang cá nhân hoặc vợ chồng khi có nhu cầu trên địa bàn xã đang thực hiện công tác cấp đổi giấy chứng nhận quyền sử dụng đất nông nghiệp\n1. Đối với các địa bàn đang thực hiện công tác cấp đổi giấy chứng nhận quyền sử dụng đất nông nghiệp thì hộ gia đình có nhu cầu chuyển đổi sang cá nhân, vợ chồng thì nộp văn bản thỏa thuận chuyển đổi người sử dụng đất cùng với quá trình đăng ký cấp đổi giấy chứng nhận quyền sử dụng đất.\n2. Văn bản thỏa thuận phải được tất cả các thành viên từ đủ 15 tuổi trở lên (tính theo sổ hộ khẩu hiện nay) ký tên và được Ủy ban nhân dân xã, phường, thị trấn nơi có đất chứng thực. Trước khi chứng thực, Ủy ban nhân dân xã, phường, thị trấn phải niêm yết văn bản thỏa thuận tại trụ sở trong thời hạn 15 ngày để xác định tình trạng tranh chấp, khiếu nại đối với thửa đất.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 90b",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "Điều 90b. Thủ tục chuyển đổi người sử dụng đất nông nghiệp từ hộ gia đình sang cá nhân hoặc vợ chồng khi có nhu cầu trên địa bàn xã đang thực hiện công tác cấp đổi giấy chứng nhận quyền sử dụng đất nông nghiệp\n1. Đối với các địa bàn đang thực hiện công tác cấp đổi giấy chứng nhận quyền sử dụng đất nông nghiệp thì hộ gia đình có nhu cầu chuyển đổi sang cá nhân, vợ chồng thì nộp văn bản thỏa thuận chuyển đổi người sử dụng đất cùng với quá trình đăng ký cấp đổi giấy chứng nhận quyền sử dụng đất.\n2. Văn bản thỏa thuận phải được tất cả các thành viên từ đủ 15 tuổi trở lên (tính theo sổ hộ khẩu hiện nay) ký tên và được Ủy ban nhân dân xã, phường, thị trấn nơi có đất chứng thực. Trước khi chứng thực, Ủy ban nhân dân xã, phường, thị trấn phải niêm yết văn bản thỏa thuận tại trụ sở trong thời hạn 15 ngày để xác định tình trạng tranh chấp, khiếu nại đối với thửa đất.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:19",
+            "block:20",
+            "block:21",
+            "block:22"
+          ],
+          "quote": "2. Bổ sung Điều 90b như sau:\n\"Điều 90b. Thủ tục chuyển đổi người sử dụng đất nông nghiệp từ hộ gia đình sang cá nhân hoặc vợ chồng khi có nhu cầu trên địa bàn xã đang thực hiện công tác cấp đổi giấy chứng nhận quyền sử dụng đất nông nghiệp\n1. Đối với các địa bàn đang thực hiện công tác cấp đổi giấy chứng nhận quyền sử dụng đất nông nghiệp thì hộ gia đình có nhu cầu chuyển đổi sang cá nhân, vợ chồng thì nộp văn bản thỏa thuận chuyển đổi người sử dụng đất cùng với quá trình đăng ký cấp đổi giấy chứng nhận quyền sử dụng đất.\n2. Văn bản thỏa thuận phải được tất cả các thành viên từ đủ 15 tuổi trở lên (tính theo sổ hộ khẩu hiện nay) ký tên và được Ủy ban nhân dân xã, phường, thị trấn nơi có đất chứng thực. Trước khi chứng thực, Ủy ban nhân dân xã, phường, thị trấn phải niêm yết văn bản thỏa thuận tại trụ sở trong thời hạn 15 ngày để xác định tình trạng tranh chấp, khiếu nại đối với thửa đất.\""
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_025:3",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:23",
+          "block:24",
+          "block:25",
+          "block:26",
+          "block:27",
+          "block:28",
+          "block:29",
+          "block:30",
+          "block:31",
+          "block:32",
+          "block:33",
+          "block:34",
+          "block:35",
+          "block:36"
+        ],
+        "quote": "3. Bổ sung Điều 90c như sau:\n\"Điều 90c. Thủ tục chuyển đổi người sử dụng đất nông nghiệp từ hộ gia đình sang cá nhân hoặc vợ chồng khi có nhu cầu không thuộc địa bàn xã đang thực hiện công tác cấp đổi giấy chứng nhận quyền sử dụng đất nông nghiệp\n1. Thành phần và số lượng hồ sơ:\na) Đơn đề nghị đăng ký biến động (theo mẫu ban hành kèm theo Quyết định này);\nb) Văn bản thỏa thuận chuyển đổi người sử dụng đất của tất cả các thành viên trong hộ từ đủ 15 tuổi trở lên (tính theo sổ hộ khẩu hiện nay) đã được công chứng;\nc) Giấy chứng nhận quyền sử dụng đất (bản chính).\n2. Trình tự và thời gian thực hiện:\nSau khi tiếp nhận hồ sơ, bộ phận tiếp nhận và trả kết quả luân chuyển hồ sơ cho Văn phòng Đăng ký quyền sử dụng đất cấp huyện ghi nội dung thay đổi trên trang 4 của giấy chứng nhận, trình Phòng Tài nguyên và Môi trường ký xác nhận; chỉnh lý hồ sơ địa chính; thu phí, lệ phí đăng ký biến động và trả kết quả trong thời hạn 02 ngày làm việc kể từ ngày nộp đủ hồ sơ hợp lệ.\nNội dung điều chỉnh viết trên giấy chứng nhận như sau: \"Điều chỉnh người sử dụng đất từ hộ ông (bà) …… năm sinh …… số giấy chứng minh nhân dân …… thành ông ……, năm sinh ……., số giấy chứng minh nhân dân …… và bà ……, năm sinh ……., số giấy chứng minh nhân dân……\"\nTrường hợp người sử dụng đất có nhu cầu cấp mới giấy chứng nhận hoặc trên giấy chứng nhận không còn chỗ để xác nhận thì Văn phòng Đăng ký quyền sử dụng đất, Phòng Tài nguyên và Môi trường hoàn chỉnh các thủ tục, trình Ủy ban nhân dân cấp huyện ký giấy chứng nhận và trả kết quả trong thời hạn 05 ngày làm việc kể từ ngày nộp đủ hồ sơ hợp lệ.\n3. Quy định về việc lập văn bản thỏa thuận chuyển đổi người sử dụng đất:\nTrước khi công chứng, tổ chức hành nghề công chứng phải niêm yết văn bản thỏa thuận tại trụ sở Ủy ban nhân dân cấp xã nơi có đất trong thời hạn 15 ngày (kể cả ngày lễ, ngày nghỉ) để xác định tình trạng tranh chấp, khiếu nại đối với thửa đất.\nỦy ban nhân dân cấp xã nơi có đất có trách nhiệm phối hợp với tổ chức hành nghề công chứng thực hiện việc niêm yết, có văn bản xác nhận kết quả niêm yết trong thời hạn 01 ngày làm việc sau khi kết thúc thời hạn niêm yết.\nKhi tiếp nhận hồ sơ đề nghị công chứng văn bản thỏa thuận, nếu chưa xác định được đối tượng sử dụng đất là hộ gia đình, cá nhân hay vợ chồng thì tổ chức hành nghề công chứng lấy ý kiến của Văn phòng Đăng ký quyền sử dụng đất cấp huyện. Văn phòng Đăng ký quyền sử dụng đất cấp huyện thực hiện việc xác nhận đối tượng sử dụng đất trong thời hạn 05 ngày làm việc.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 90c",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "Điều 90c. Thủ tục chuyển đổi người sử dụng đất nông nghiệp từ hộ gia đình sang cá nhân hoặc vợ chồng khi có nhu cầu không thuộc địa bàn xã đang thực hiện công tác cấp đổi giấy chứng nhận quyền sử dụng đất nông nghiệp\n1. Thành phần và số lượng hồ sơ:\na) Đơn đề nghị đăng ký biến động (theo mẫu ban hành kèm theo Quyết định này);\nb) Văn bản thỏa thuận chuyển đổi người sử dụng đất của tất cả các thành viên trong hộ từ đủ 15 tuổi trở lên (tính theo sổ hộ khẩu hiện nay) đã được công chứng;\nc) Giấy chứng nhận quyền sử dụng đất (bản chính).\n2. Trình tự và thời gian thực hiện:\nSau khi tiếp nhận hồ sơ, bộ phận tiếp nhận và trả kết quả luân chuyển hồ sơ cho Văn phòng Đăng ký quyền sử dụng đất cấp huyện ghi nội dung thay đổi trên trang 4 của giấy chứng nhận, trình Phòng Tài nguyên và Môi trường ký xác nhận; chỉnh lý hồ sơ địa chính; thu phí, lệ phí đăng ký biến động và trả kết quả trong thời hạn 02 ngày làm việc kể từ ngày nộp đủ hồ sơ hợp lệ.\nNội dung điều chỉnh viết trên giấy chứng nhận như sau: \"Điều chỉnh người sử dụng đất từ hộ ông (bà) …… năm sinh …… số giấy chứng minh nhân dân …… thành ông ……, năm sinh ……., số giấy chứng minh nhân dân …… và bà ……, năm sinh ……., số giấy chứng minh nhân dân……\"\nTrường hợp người sử dụng đất có nhu cầu cấp mới giấy chứng nhận hoặc trên giấy chứng nhận không còn chỗ để xác nhận thì Văn phòng Đăng ký quyền sử dụng đất, Phòng Tài nguyên và Môi trường hoàn chỉnh các thủ tục, trình Ủy ban nhân dân cấp huyện ký giấy chứng nhận và trả kết quả trong thời hạn 05 ngày làm việc kể từ ngày nộp đủ hồ sơ hợp lệ.\n3. Quy định về việc lập văn bản thỏa thuận chuyển đổi người sử dụng đất:\nTrước khi công chứng, tổ chức hành nghề công chứng phải niêm yết văn bản thỏa thuận tại trụ sở Ủy ban nhân dân cấp xã nơi có đất trong thời hạn 15 ngày (kể cả ngày lễ, ngày nghỉ) để xác định tình trạng tranh chấp, khiếu nại đối với thửa đất.\nỦy ban nhân dân cấp xã nơi có đất có trách nhiệm phối hợp với tổ chức hành nghề công chứng thực hiện việc niêm yết, có văn bản xác nhận kết quả niêm yết trong thời hạn 01 ngày làm việc sau khi kết thúc thời hạn niêm yết.\nKhi tiếp nhận hồ sơ đề nghị công chứng văn bản thỏa thuận, nếu chưa xác định được đối tượng sử dụng đất là hộ gia đình, cá nhân hay vợ chồng thì tổ chức hành nghề công chứng lấy ý kiến của Văn phòng Đăng ký quyền sử dụng đất cấp huyện. Văn phòng Đăng ký quyền sử dụng đất cấp huyện thực hiện việc xác nhận đối tượng sử dụng đất trong thời hạn 05 ngày làm việc.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:23",
+            "block:24",
+            "block:25",
+            "block:26",
+            "block:27",
+            "block:28",
+            "block:29",
+            "block:30",
+            "block:31",
+            "block:32",
+            "block:33",
+            "block:34",
+            "block:35",
+            "block:36"
+          ],
+          "quote": "3. Bổ sung Điều 90c như sau:\n\"Điều 90c. Thủ tục chuyển đổi người sử dụng đất nông nghiệp từ hộ gia đình sang cá nhân hoặc vợ chồng khi có nhu cầu không thuộc địa bàn xã đang thực hiện công tác cấp đổi giấy chứng nhận quyền sử dụng đất nông nghiệp\n1. Thành phần và số lượng hồ sơ:\na) Đơn đề nghị đăng ký biến động (theo mẫu ban hành kèm theo Quyết định này);\nb) Văn bản thỏa thuận chuyển đổi người sử dụng đất của tất cả các thành viên trong hộ từ đủ 15 tuổi trở lên (tính theo sổ hộ khẩu hiện nay) đã được công chứng;\nc) Giấy chứng nhận quyền sử dụng đất (bản chính).\n2. Trình tự và thời gian thực hiện:\nSau khi tiếp nhận hồ sơ, bộ phận tiếp nhận và trả kết quả luân chuyển hồ sơ cho Văn phòng Đăng ký quyền sử dụng đất cấp huyện ghi nội dung thay đổi trên trang 4 của giấy chứng nhận, trình Phòng Tài nguyên và Môi trường ký xác nhận; chỉnh lý hồ sơ địa chính; thu phí, lệ phí đăng ký biến động và trả kết quả trong thời hạn 02 ngày làm việc kể từ ngày nộp đủ hồ sơ hợp lệ.\nNội dung điều chỉnh viết trên giấy chứng nhận như sau: \"Điều chỉnh người sử dụng đất từ hộ ông (bà) …… năm sinh …… số giấy chứng minh nhân dân …… thành ông ……, năm sinh ……., số giấy chứng minh nhân dân …… và bà ……, năm sinh ……., số giấy chứng minh nhân dân……\"\nTrường hợp người sử dụng đất có nhu cầu cấp mới giấy chứng nhận hoặc trên giấy chứng nhận không còn chỗ để xác nhận thì Văn phòng Đăng ký quyền sử dụng đất, Phòng Tài nguyên và Môi trường hoàn chỉnh các thủ tục, trình Ủy ban nhân dân cấp huyện ký giấy chứng nhận và trả kết quả trong thời hạn 05 ngày làm việc kể từ ngày nộp đủ hồ sơ hợp lệ.\n3. Quy định về việc lập văn bản thỏa thuận chuyển đổi người sử dụng đất:\nTrước khi công chứng, tổ chức hành nghề công chứng phải niêm yết văn bản thỏa thuận tại trụ sở Ủy ban nhân dân cấp xã nơi có đất trong thời hạn 15 ngày (kể cả ngày lễ, ngày nghỉ) để xác định tình trạng tranh chấp, khiếu nại đối với thửa đất.\nỦy ban nhân dân cấp xã nơi có đất có trách nhiệm phối hợp với tổ chức hành nghề công chứng thực hiện việc niêm yết, có văn bản xác nhận kết quả niêm yết trong thời hạn 01 ngày làm việc sau khi kết thúc thời hạn niêm yết.\nKhi tiếp nhận hồ sơ đề nghị công chứng văn bản thỏa thuận, nếu chưa xác định được đối tượng sử dụng đất là hộ gia đình, cá nhân hay vợ chồng thì tổ chức hành nghề công chứng lấy ý kiến của Văn phòng Đăng ký quyền sử dụng đất cấp huyện. Văn phòng Đăng ký quyền sử dụng đất cấp huyện thực hiện việc xác nhận đối tượng sử dụng đất trong thời hạn 05 ngày làm việc.\""
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ]
+}

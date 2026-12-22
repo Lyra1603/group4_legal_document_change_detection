@@ -1,0 +1,805 @@
+{
+  "case_id": "case_024",
+  "revision": "draft",
+  "sources": {
+    "v1": {
+      "number": "19/2011/NĐ-CP"
+    },
+    "s": {
+      "number": "24/2019/NĐ-CP"
+    },
+    "vbhn": {
+      "number": null
+    }
+  },
+  "scope_note": "Nuôi con nuôi. Khoản 1 Điều 2 của S thay cụm từ “…đã được đăng ký…” tại khoản 2 Điều 1 và Mục 6 Chương II, nhưng khoản 2 Điều 1 của V1 viết “đã đăng ký”, không có nguyên văn cụm từ; chưa gán nhãn, chờ người duyệt chốt. Nội dung mới của Điều 16 trong S không có dòng tiêu đề Điều; giữ nguyên văn S.",
+  "directives": [
+    {
+      "amendment_id": "case_024:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:22",
+          "block:23"
+        ],
+        "quote": "1. Sửa đổi khoản 1 Điều 2 như sau:\n\"1. Đối với việc nuôi con nuôi trong nước, trường hợp cha dượng hoặc mẹ kế nhận con riêng của vợ hoặc chồng làm con nuôi; cô, cậu, dì, chú, bác ruột nhận cháu làm con nuôi thì Ủy ban nhân dân cấp xã nơi cư trú của người nhận con nuôi hoặc của người được nhận làm con nuôi thực hiện đăng ký việc nuôi con nuôi. Trường hợp trẻ em bị bỏ rơi chưa chuyển vào cơ sở nuôi dưỡng được nhận làm con nuôi, thì Ủy ban nhân dân cấp xã nơi lập biên bản xác nhận tình trạng trẻ em bị bỏ rơi thực hiện đăng ký việc nuôi con nuôi; trường hợp trẻ em ở cơ sở nuôi dưỡng được nhận làm con nuôi, thì Ủy ban nhân dân cấp xã nơi có trụ sở của cơ sở nuôi dưỡng thực hiện đăng ký việc nuôi con nuôi.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 2 / khoản 1",
+      "target_unit_ids": [
+        "v1:n6"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "1. Đối với việc nuôi con nuôi trong nước, thì Ủy ban nhân dân xã, phường, thị trấn (sau đây gọi là Ủy ban nhân dân cấp xã), nơi thường trú của người được nhận làm con nuôi thực hiện đăng ký việc nuôi con nuôi.\nTrường hợp cha dượng hoặc mẹ kế nhận con riêng của vợ hoặc chồng làm con nuôi; cô, cậu, dì, chú, bác ruột nhận cháu làm con nuôi hoặc có sự thỏa thuận giữa người nhận con nuôi với cha mẹ đẻ hoặc người giám hộ của trẻ em được nhận làm con nuôi, thì Ủy ban nhân dân cấp xã thường trú của người nhận con nuôi thực hiện đăng ký việc nuôi con nuôi.\nTrường hợp trẻ em bị bỏ rơi chưa chuyển vào cơ sở nuôi dưỡng được nhận làm con nuôi, thì Ủy ban nhân dân cấp xã nơi lập biên bản xác nhận tình trạng trẻ em bị bỏ rơi thực hiện đăng ký việc nuôi con nuôi; trường hợp trẻ em ở cơ sở nuôi dưỡng được nhận làm con nuôi, thì Ủy ban nhân dân cấp xã nơi có trụ sở của cơ sở nuôi dưỡng thực hiện đăng ký việc nuôi con nuôi.",
+      "after_text": "1. Đối với việc nuôi con nuôi trong nước, trường hợp cha dượng hoặc mẹ kế nhận con riêng của vợ hoặc chồng làm con nuôi; cô, cậu, dì, chú, bác ruột nhận cháu làm con nuôi thì Ủy ban nhân dân cấp xã nơi cư trú của người nhận con nuôi hoặc của người được nhận làm con nuôi thực hiện đăng ký việc nuôi con nuôi. Trường hợp trẻ em bị bỏ rơi chưa chuyển vào cơ sở nuôi dưỡng được nhận làm con nuôi, thì Ủy ban nhân dân cấp xã nơi lập biên bản xác nhận tình trạng trẻ em bị bỏ rơi thực hiện đăng ký việc nuôi con nuôi; trường hợp trẻ em ở cơ sở nuôi dưỡng được nhận làm con nuôi, thì Ủy ban nhân dân cấp xã nơi có trụ sở của cơ sở nuôi dưỡng thực hiện đăng ký việc nuôi con nuôi.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:22",
+            "block:23"
+          ],
+          "quote": "1. Sửa đổi khoản 1 Điều 2 như sau:\n\"1. Đối với việc nuôi con nuôi trong nước, trường hợp cha dượng hoặc mẹ kế nhận con riêng của vợ hoặc chồng làm con nuôi; cô, cậu, dì, chú, bác ruột nhận cháu làm con nuôi thì Ủy ban nhân dân cấp xã nơi cư trú của người nhận con nuôi hoặc của người được nhận làm con nuôi thực hiện đăng ký việc nuôi con nuôi. Trường hợp trẻ em bị bỏ rơi chưa chuyển vào cơ sở nuôi dưỡng được nhận làm con nuôi, thì Ủy ban nhân dân cấp xã nơi lập biên bản xác nhận tình trạng trẻ em bị bỏ rơi thực hiện đăng ký việc nuôi con nuôi; trường hợp trẻ em ở cơ sở nuôi dưỡng được nhận làm con nuôi, thì Ủy ban nhân dân cấp xã nơi có trụ sở của cơ sở nuôi dưỡng thực hiện đăng ký việc nuôi con nuôi.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:15",
+            "block:16",
+            "block:17"
+          ],
+          "quote": "1. Đối với việc nuôi con nuôi trong nước, thì Ủy ban nhân dân xã, phường, thị trấn (sau đây gọi là Ủy ban nhân dân cấp xã), nơi thường trú của người được nhận làm con nuôi thực hiện đăng ký việc nuôi con nuôi.\nTrường hợp cha dượng hoặc mẹ kế nhận con riêng của vợ hoặc chồng làm con nuôi; cô, cậu, dì, chú, bác ruột nhận cháu làm con nuôi hoặc có sự thỏa thuận giữa người nhận con nuôi với cha mẹ đẻ hoặc người giám hộ của trẻ em được nhận làm con nuôi, thì Ủy ban nhân dân cấp xã thường trú của người nhận con nuôi thực hiện đăng ký việc nuôi con nuôi.\nTrường hợp trẻ em bị bỏ rơi chưa chuyển vào cơ sở nuôi dưỡng được nhận làm con nuôi, thì Ủy ban nhân dân cấp xã nơi lập biên bản xác nhận tình trạng trẻ em bị bỏ rơi thực hiện đăng ký việc nuôi con nuôi; trường hợp trẻ em ở cơ sở nuôi dưỡng được nhận làm con nuôi, thì Ủy ban nhân dân cấp xã nơi có trụ sở của cơ sở nuôi dưỡng thực hiện đăng ký việc nuôi con nuôi."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_024:2",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:24",
+          "block:25"
+        ],
+        "quote": "2. Sửa đổi, bổ sung khoản 1 Điều 3 như sau:\n\"1.Trẻ em khuyết tật, trẻ em mắc bệnh hiểm nghèo được nhận đích danh làm con nuôi theo quy định tại điểm d khoản 2 Điều 28 của Luật nuôi con nuôi, gồm trẻ em bị sứt môi hở hàm ếch; trẻ em bị mù một hoặc cả hai mắt; trẻ em bị câm, điếc; trẻ em bị khoèo chân, tay; trẻ em không có ngón hoặc bàn chân, tay; trẻ em nhiễm HIV; trẻ em mắc các bệnh về tim; trẻ em không có hậu môn hoặc bộ phận sinh dục; trẻ em mắc các bệnh về máu; trẻ em bị khuyết tật khác hoặc mắc bệnh hiểm nghèo khác cần điều trị khẩn cấp hoặc cả đời.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 3 / khoản 1",
+      "target_unit_ids": [
+        "v1:n10"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "1. Trẻ em khuyết tật, trẻ em mắc bệnh hiểm nghèo được nhận đích danh làm con nuôi theo quy định tại điểm d khoản 2 Điều 28 của Luật Nuôi con nuôi gồm trẻ em bị sứt môi hở hàm ếch; trẻ em bị mù một hoặc cả hai mắt; trẻ em bị câm, điếc; trẻ em bị khoèo chân, tay; trẻ em không có ngón hoặc bàn chân, tay; trẻ em nhiễm HIV; trẻ em mắc các bệnh về tim; trẻ em bị thoát vị rốn, bẹn, bụng; trẻ em không có hậu môn hoặc bộ phận sinh dục; trẻ em bị các bệnh về máu; trẻ em mắc bệnh cần điều trị cả đời; trẻ em bị khuyết tật khác hoặc mắc bệnh hiểm nghèo khác mà cơ hội được nhận làm con nuôi bị hạn chế.",
+      "after_text": "1.Trẻ em khuyết tật, trẻ em mắc bệnh hiểm nghèo được nhận đích danh làm con nuôi theo quy định tại điểm d khoản 2 Điều 28 của Luật nuôi con nuôi, gồm trẻ em bị sứt môi hở hàm ếch; trẻ em bị mù một hoặc cả hai mắt; trẻ em bị câm, điếc; trẻ em bị khoèo chân, tay; trẻ em không có ngón hoặc bàn chân, tay; trẻ em nhiễm HIV; trẻ em mắc các bệnh về tim; trẻ em không có hậu môn hoặc bộ phận sinh dục; trẻ em mắc các bệnh về máu; trẻ em bị khuyết tật khác hoặc mắc bệnh hiểm nghèo khác cần điều trị khẩn cấp hoặc cả đời.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:24",
+            "block:25"
+          ],
+          "quote": "2. Sửa đổi, bổ sung khoản 1 Điều 3 như sau:\n\"1.Trẻ em khuyết tật, trẻ em mắc bệnh hiểm nghèo được nhận đích danh làm con nuôi theo quy định tại điểm d khoản 2 Điều 28 của Luật nuôi con nuôi, gồm trẻ em bị sứt môi hở hàm ếch; trẻ em bị mù một hoặc cả hai mắt; trẻ em bị câm, điếc; trẻ em bị khoèo chân, tay; trẻ em không có ngón hoặc bàn chân, tay; trẻ em nhiễm HIV; trẻ em mắc các bệnh về tim; trẻ em không có hậu môn hoặc bộ phận sinh dục; trẻ em mắc các bệnh về máu; trẻ em bị khuyết tật khác hoặc mắc bệnh hiểm nghèo khác cần điều trị khẩn cấp hoặc cả đời.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:22"
+          ],
+          "quote": "1. Trẻ em khuyết tật, trẻ em mắc bệnh hiểm nghèo được nhận đích danh làm con nuôi theo quy định tại điểm d khoản 2 Điều 28 của Luật Nuôi con nuôi gồm trẻ em bị sứt môi hở hàm ếch; trẻ em bị mù một hoặc cả hai mắt; trẻ em bị câm, điếc; trẻ em bị khoèo chân, tay; trẻ em không có ngón hoặc bàn chân, tay; trẻ em nhiễm HIV; trẻ em mắc các bệnh về tim; trẻ em bị thoát vị rốn, bẹn, bụng; trẻ em không có hậu môn hoặc bộ phận sinh dục; trẻ em bị các bệnh về máu; trẻ em mắc bệnh cần điều trị cả đời; trẻ em bị khuyết tật khác hoặc mắc bệnh hiểm nghèo khác mà cơ hội được nhận làm con nuôi bị hạn chế."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_024:3",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:26",
+          "block:27",
+          "block:28"
+        ],
+        "quote": "3. Sửa đổi, bổ sung Điều 4 như sau:\n\"Điều 4. Hỗ trợ, tiếp nhận, quản lý, sử dụng hỗ trợ nhân đạo ở cơ sở nuôi dưỡng\nViệc hỗ trợ, tiếp nhận, quản lý, sử dụng hỗ trợ nhân đạo nhằm mục đích nuôi dưỡng, chăm sóc, giáo dục trẻ em và tăng cường năng lực cho đội ngũ cán bộ, nhân viên chăm sóc, nuôi dưỡng trẻ em ở cơ sở nuôi dưỡng được thực hiện theo quy định tại Điều 7 của Luật nuôi con nuôi, pháp luật về tiếp nhận, quản lý và sử dụng các khoản viện trợ, tài trợ cho các cơ sở nuôi dưỡng công lập và ngoài công lập và quy định cụ thể sau đây:\n1. Cá nhân, tổ chức trong và ngoài nước hỗ trợ nhân đạo thông qua chương trình, dự án, viện trợ phi dự án hoặc tài trợ cho Quỹ bảo trợ trẻ em.\n2. Khi hỗ trợ nhân đạo, cá nhân, tổ chức không được yêu cầu cơ sở nuôi dưỡng cho trẻ em làm con nuôi; cơ sở nuôi dưỡng không được cam kết cho trẻ em làm con nuôi vì lý do đã nhận hỗ trợ nhân đạo. Trường hợp cá nhân, tổ chức hỗ trợ nhân đạo bằng tiền thì phải thực hiện thông qua tài khoản của cơ sở nuôi dưỡng.\n3. Khi hỗ trợ, tiếp nhận hỗ trợ nhân đạo, ngoài việc thực hiện theo quy định tại khoản 1 và khoản 2 Điều này, cha mẹ nuôi nước ngoài, tổ chức con nuôi nước ngoài được cấp phép hoạt động tại Việt Nam và cơ sở nuôi dưỡng có trách nhiệm như sau:\na) Cha mẹ nuôi nước ngoài thông tin cho tổ chức con nuôi nước ngoài về các khoản hỗ trợ nhân đạo đã thực hiện ở Việt Nam;\nb) Định kỳ 06 tháng và hằng năm hoặc theo yêu cầu, tổ chức con nuôi nước ngoài báo cáo Cục Con nuôi thuộc Bộ Tư pháp (sau đây gọi là Cục Con nuôi) các khoản hỗ trợ nhân đạo của cha mẹ nuôi và của tổ chức;c) Định kỳ 06 tháng và hằng năm hoặc theo yêu cầu, cơ sở nuôi dưỡng báo cáo việc tiếp nhận, sử dụng và quản lý các khoản hỗ trợ nhân đạo theo quy định của pháp luật và báo cáo Cục Con nuôi về việc tiếp nhận, quản lý và sử dụng các khoản hỗ trợ nhân đạo của cha mẹ nuôi và tổ chức con nuôi nước ngoài được cấp phép hoạt động tại Việt Nam.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 4",
+      "target_unit_ids": [
+        "v1:n13"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 4. Tiếp nhận, quản lý, sử dụng hỗ trợ nhân đạo cho việc nuôi dưỡng, chăm sóc, giáo dục trẻ em có hoàn cảnh đặc biệt\nViệc hỗ trợ nhân đạo cho việc nuôi dưỡng, chăm sóc, giáo dục trẻ em có hoàn cảnh đặc biệt được thực hiện theo quy định tại Điều 7 của Luật Nuôi con nuôi và quy định cụ thể sau đây:\n1. Cá nhân, tổ chức trong và ngoài nước được khuyến khích hỗ trợ nhân đạo cho việc nuôi dưỡng, chăm sóc, giáo dục trẻ em có hoàn cảnh đặc biệt tại Việt Nam thông qua chương trình, dự án bảo vệ, chăm sóc, nuôi dưỡng trẻ em tại cộng đồng, cơ sở nuôi dưỡng trẻ em; tài trợ cho Quỹ bảo trợ trẻ em hoặc hình thức khác theo quy định của pháp luật Việt Nam.\nKhi hỗ trợ nhân đạo, cá nhân, tổ chức không được yêu cầu cơ sở nuôi dưỡng cho trẻ em làm con nuôi; cơ sở nuôi dưỡng không được cam kết cho trẻ em làm con nuôi vì lý do đã nhận hỗ trợ nhân đạo.\n2. Bộ Lao động - Thương binh và Xã hội hướng dẫn, chỉ đạo, kiểm tra việc tiếp nhận, quản lý và sử dụng hỗ trợ nhân đạo để nuôi dưỡng, chăm sóc, giáo dục trẻ em có hoàn cảnh đặc biệt.\n3. Tổ chức con nuôi nước ngoài được cấp phép hoạt động tại Việt Nam không được hỗ trợ trực tiếp cho cơ sở nuôi dưỡng được chỉ định cho trẻ em làm con nuôi ở nước ngoài.",
+      "after_text": "Điều 4. Hỗ trợ, tiếp nhận, quản lý, sử dụng hỗ trợ nhân đạo ở cơ sở nuôi dưỡng\nViệc hỗ trợ, tiếp nhận, quản lý, sử dụng hỗ trợ nhân đạo nhằm mục đích nuôi dưỡng, chăm sóc, giáo dục trẻ em và tăng cường năng lực cho đội ngũ cán bộ, nhân viên chăm sóc, nuôi dưỡng trẻ em ở cơ sở nuôi dưỡng được thực hiện theo quy định tại Điều 7 của Luật nuôi con nuôi, pháp luật về tiếp nhận, quản lý và sử dụng các khoản viện trợ, tài trợ cho các cơ sở nuôi dưỡng công lập và ngoài công lập và quy định cụ thể sau đây:\n1. Cá nhân, tổ chức trong và ngoài nước hỗ trợ nhân đạo thông qua chương trình, dự án, viện trợ phi dự án hoặc tài trợ cho Quỹ bảo trợ trẻ em.\n2. Khi hỗ trợ nhân đạo, cá nhân, tổ chức không được yêu cầu cơ sở nuôi dưỡng cho trẻ em làm con nuôi; cơ sở nuôi dưỡng không được cam kết cho trẻ em làm con nuôi vì lý do đã nhận hỗ trợ nhân đạo. Trường hợp cá nhân, tổ chức hỗ trợ nhân đạo bằng tiền thì phải thực hiện thông qua tài khoản của cơ sở nuôi dưỡng.\n3. Khi hỗ trợ, tiếp nhận hỗ trợ nhân đạo, ngoài việc thực hiện theo quy định tại khoản 1 và khoản 2 Điều này, cha mẹ nuôi nước ngoài, tổ chức con nuôi nước ngoài được cấp phép hoạt động tại Việt Nam và cơ sở nuôi dưỡng có trách nhiệm như sau:\na) Cha mẹ nuôi nước ngoài thông tin cho tổ chức con nuôi nước ngoài về các khoản hỗ trợ nhân đạo đã thực hiện ở Việt Nam;\nb) Định kỳ 06 tháng và hằng năm hoặc theo yêu cầu, tổ chức con nuôi nước ngoài báo cáo Cục Con nuôi thuộc Bộ Tư pháp (sau đây gọi là Cục Con nuôi) các khoản hỗ trợ nhân đạo của cha mẹ nuôi và của tổ chức;c) Định kỳ 06 tháng và hằng năm hoặc theo yêu cầu, cơ sở nuôi dưỡng báo cáo việc tiếp nhận, sử dụng và quản lý các khoản hỗ trợ nhân đạo theo quy định của pháp luật và báo cáo Cục Con nuôi về việc tiếp nhận, quản lý và sử dụng các khoản hỗ trợ nhân đạo của cha mẹ nuôi và tổ chức con nuôi nước ngoài được cấp phép hoạt động tại Việt Nam.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:26",
+            "block:27",
+            "block:28"
+          ],
+          "quote": "3. Sửa đổi, bổ sung Điều 4 như sau:\n\"Điều 4. Hỗ trợ, tiếp nhận, quản lý, sử dụng hỗ trợ nhân đạo ở cơ sở nuôi dưỡng\nViệc hỗ trợ, tiếp nhận, quản lý, sử dụng hỗ trợ nhân đạo nhằm mục đích nuôi dưỡng, chăm sóc, giáo dục trẻ em và tăng cường năng lực cho đội ngũ cán bộ, nhân viên chăm sóc, nuôi dưỡng trẻ em ở cơ sở nuôi dưỡng được thực hiện theo quy định tại Điều 7 của Luật nuôi con nuôi, pháp luật về tiếp nhận, quản lý và sử dụng các khoản viện trợ, tài trợ cho các cơ sở nuôi dưỡng công lập và ngoài công lập và quy định cụ thể sau đây:\n1. Cá nhân, tổ chức trong và ngoài nước hỗ trợ nhân đạo thông qua chương trình, dự án, viện trợ phi dự án hoặc tài trợ cho Quỹ bảo trợ trẻ em.\n2. Khi hỗ trợ nhân đạo, cá nhân, tổ chức không được yêu cầu cơ sở nuôi dưỡng cho trẻ em làm con nuôi; cơ sở nuôi dưỡng không được cam kết cho trẻ em làm con nuôi vì lý do đã nhận hỗ trợ nhân đạo. Trường hợp cá nhân, tổ chức hỗ trợ nhân đạo bằng tiền thì phải thực hiện thông qua tài khoản của cơ sở nuôi dưỡng.\n3. Khi hỗ trợ, tiếp nhận hỗ trợ nhân đạo, ngoài việc thực hiện theo quy định tại khoản 1 và khoản 2 Điều này, cha mẹ nuôi nước ngoài, tổ chức con nuôi nước ngoài được cấp phép hoạt động tại Việt Nam và cơ sở nuôi dưỡng có trách nhiệm như sau:\na) Cha mẹ nuôi nước ngoài thông tin cho tổ chức con nuôi nước ngoài về các khoản hỗ trợ nhân đạo đã thực hiện ở Việt Nam;\nb) Định kỳ 06 tháng và hằng năm hoặc theo yêu cầu, tổ chức con nuôi nước ngoài báo cáo Cục Con nuôi thuộc Bộ Tư pháp (sau đây gọi là Cục Con nuôi) các khoản hỗ trợ nhân đạo của cha mẹ nuôi và của tổ chức;c) Định kỳ 06 tháng và hằng năm hoặc theo yêu cầu, cơ sở nuôi dưỡng báo cáo việc tiếp nhận, sử dụng và quản lý các khoản hỗ trợ nhân đạo theo quy định của pháp luật và báo cáo Cục Con nuôi về việc tiếp nhận, quản lý và sử dụng các khoản hỗ trợ nhân đạo của cha mẹ nuôi và tổ chức con nuôi nước ngoài được cấp phép hoạt động tại Việt Nam.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:25",
+            "block:26",
+            "block:27",
+            "block:28",
+            "block:29",
+            "block:30"
+          ],
+          "quote": "Điều 4. Tiếp nhận, quản lý, sử dụng hỗ trợ nhân đạo cho việc nuôi dưỡng, chăm sóc, giáo dục trẻ em có hoàn cảnh đặc biệt\nViệc hỗ trợ nhân đạo cho việc nuôi dưỡng, chăm sóc, giáo dục trẻ em có hoàn cảnh đặc biệt được thực hiện theo quy định tại Điều 7 của Luật Nuôi con nuôi và quy định cụ thể sau đây:\n1. Cá nhân, tổ chức trong và ngoài nước được khuyến khích hỗ trợ nhân đạo cho việc nuôi dưỡng, chăm sóc, giáo dục trẻ em có hoàn cảnh đặc biệt tại Việt Nam thông qua chương trình, dự án bảo vệ, chăm sóc, nuôi dưỡng trẻ em tại cộng đồng, cơ sở nuôi dưỡng trẻ em; tài trợ cho Quỹ bảo trợ trẻ em hoặc hình thức khác theo quy định của pháp luật Việt Nam.\nKhi hỗ trợ nhân đạo, cá nhân, tổ chức không được yêu cầu cơ sở nuôi dưỡng cho trẻ em làm con nuôi; cơ sở nuôi dưỡng không được cam kết cho trẻ em làm con nuôi vì lý do đã nhận hỗ trợ nhân đạo.\n2. Bộ Lao động - Thương binh và Xã hội hướng dẫn, chỉ đạo, kiểm tra việc tiếp nhận, quản lý và sử dụng hỗ trợ nhân đạo để nuôi dưỡng, chăm sóc, giáo dục trẻ em có hoàn cảnh đặc biệt.\n3. Tổ chức con nuôi nước ngoài được cấp phép hoạt động tại Việt Nam không được hỗ trợ trực tiếp cho cơ sở nuôi dưỡng được chỉ định cho trẻ em làm con nuôi ở nước ngoài."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_024:4",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:29",
+          "block:30",
+          "block:31",
+          "block:32",
+          "block:33",
+          "block:34",
+          "block:35"
+        ],
+        "quote": "4. Sửa đổi, bổ sung Điều 6 như sau:\n\"Điều 6. Rà soát, tìm người nhận trẻ em làm con nuôi\n1. Trường hợp trẻ em bị bỏ rơi, trẻ em mồ côi cả cha và mẹ, trẻ em không nơi nương tựa đang được cá nhân, gia đình, tổ chức tạm thời nuôi dưỡng hoặc chăm sóc thay thế theo quy định của pháp luật, Ủy ban nhân dân cấp xã hàng tháng rà soát, đánh giá việc trẻ em cần được nhận làm con nuôi. Nếu có công dân Việt Nam thường trú ở trong nước nhận trẻ em làm con nuôi thì Ủy ban nhân dân cấp xã xem xét, giải quyết hoặc hướng dẫn giải quyết việc nuôi con nuôi theo quy định của pháp luật.\n2. Trường hợp tiếp nhận trẻ em bị bỏ rơi, trẻ em mồ côi cả cha và mẹ, trẻ em không nơi nương tựa vào sống ở cơ sở nuôi dưỡng, cơ sở nuôi dưỡng đánh giá việc trẻ em cần được nhận làm con nuôi. Nếu có công dân Việt Nam thường trú ở trong nước nhận trẻ em làm con nuôi thì cơ sở nuôi dưỡng giao 01 bộ hồ sơ trẻ em cho người nhận con nuôi để thực hiện đăng ký việc nuôi con nuôi.\nNếu không có công dân Việt Nam thường trú ở trong nước nhận trẻ em làm con nuôi thì cơ sở nuôi dưỡng lập hồ sơ trẻ em bao gồm các giấy tờ, tài liệu theo quy định tại điểm a và điểm b khoản 1 Điều 32 của Luật nuôi con nuôi, xin ý kiến của cơ quan chủ quản. Trong thời hạn 05 ngày làm việc kể từ ngày nhận được đầy đủ hồ sơ, cơ quan chủ quản có ý kiến gửi Sở Tư pháp kèm theo hồ sơ trẻ em để thông báo tìm người nhận con nuôi.\n3. Việc tìm người nhận trẻ em làm con nuôi được thực hiện như sau:\na) Khi tiếp nhận hồ sơ trẻ em theo quy định tại khoản 2 Điều này, nếu có công dân Việt Nam thường trú ở trong nước đăng ký nhu cầu nhận con nuôi theo quy định tại Điều 16 của Luật nuôi con nuôi thì Sở Tư pháp giao 01 bộ hồ sơ trẻ em cho người nhận con nuôi và giới thiệu người nhận con nuôi đến Ủy ban nhân dân cấp xã nơi có trụ sở của cơ sở nuôi dưỡng để xem xét, giải quyết theo quy định của pháp luật;\nb) Trường hợp không có công dân Việt Nam thường trú ở trong nước đăng ký nhu cầu nhận con nuôi, đối với trẻ em không thuộc diện quy định tại khoản 1 Điều 3 của Nghị định này thì Sở Tư pháp thông báo tìm người nhận trẻ em làm con nuôi. Sau khi hết thời hạn thông báo theo quy định tại điểm c khoản 2 Điều 15 của Luật nuôi con nuôi, nếu không có công dân Việt Nam thường trú ở trong nước nhận trẻ em làm con nuôi thì Sở Tư pháp gửi 01 bộ hồ sơ trẻ em bao gồm các giấy tờ, tài liệu theo quy định tại khoản 1 Điều 32 của Luật nuôi con nuôi cho Cục Con nuôi để thông báo tìm người nhận con nuôi theo quy định tại điểm d khoản 2 Điều 15 của Luật nuôi con nuôi.\nĐối với trẻ em thuộc diện quy định tại khoản 1 Điều 3 của Nghị định này thì Sở Tư pháp xác nhận trẻ em đủ điều kiện được cho làm con nuôi và gửi Cục Con nuôi 01 bộ hồ sơ trẻ em bao gồm các giấy tờ, tài liệu theo quy định tại điểm a và điểm b khoản 1 Điều 32 của Luật nuôi con nuôi và khoản 3 Điều 16 của Nghị định này để tìm người nhận con nuôi đích danh có điều kiện phù hợp với việc chăm sóc và nuôi dưỡng trẻ em.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 6",
+      "target_unit_ids": [
+        "v1:n21"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 6. Lập hồ sơ và danh sách trẻ em cần tìm gia đình thay thế\n1. Trường hợp trẻ em ở cơ sở nuôi dưỡng cần tìm gia đình thay thế mà không phải là trẻ em khuyết tật, mắc bệnh hiểm nghèo, cơ sở nuôi dưỡng lập hồ sơ và danh sách trẻ em (sau đây gọi là Danh sách 1) xin ý kiến Sở Lao động - Thương binh và Xã hội trước khi gửi cho Sở Tư pháp để thông báo tìm gia đình thay thế cho trẻ em trong phạm vi địa bàn tỉnh theo quy định tại điểm c khoản 2 Điều 15 của Luật Nuôi con nuôi.\n2. Trường hợp trẻ em khuyết tật, trẻ em mắc bệnh hiểm nghèo và trẻ em từ 5 tuổi trở lên hoặc có hai trẻ em trở lên là anh chị em ruột cần tìm gia đình thay thế, cơ sở nuôi dưỡng lập hồ sơ và danh sách riêng (sau đây gọi là Danh sách 2) xin ý kiến Sở Lao động - Thương binh và Xã hội trước khi gửi cho Sở Tư pháp.\nNếu trẻ em có đủ điều kiện cho làm con nuôi, Sở Tư pháp xác nhận theo quy định tại khoản 1 và khoản 2 Điều 16 của Nghị định này và gửi hồ sơ kèm theo Danh sách 2 cho Cục Con nuôi để thông báo cho người nhận đích danh trẻ em làm con nuôi.\n3. Trường hợp trẻ em ở cơ sở nuôi dưỡng được công dân Việt Nam thường trú ở trong nước nhận làm con nuôi, thì cơ sở nuôi dưỡng có trách nhiệm cấp 01 bộ hồ sơ của trẻ em cho người nhận con nuôi và xóa tên trẻ em trong Danh sách quy định tại khoản 1 hoặc khoản 2 Điều này.",
+      "after_text": "Điều 6. Rà soát, tìm người nhận trẻ em làm con nuôi\n1. Trường hợp trẻ em bị bỏ rơi, trẻ em mồ côi cả cha và mẹ, trẻ em không nơi nương tựa đang được cá nhân, gia đình, tổ chức tạm thời nuôi dưỡng hoặc chăm sóc thay thế theo quy định của pháp luật, Ủy ban nhân dân cấp xã hàng tháng rà soát, đánh giá việc trẻ em cần được nhận làm con nuôi. Nếu có công dân Việt Nam thường trú ở trong nước nhận trẻ em làm con nuôi thì Ủy ban nhân dân cấp xã xem xét, giải quyết hoặc hướng dẫn giải quyết việc nuôi con nuôi theo quy định của pháp luật.\n2. Trường hợp tiếp nhận trẻ em bị bỏ rơi, trẻ em mồ côi cả cha và mẹ, trẻ em không nơi nương tựa vào sống ở cơ sở nuôi dưỡng, cơ sở nuôi dưỡng đánh giá việc trẻ em cần được nhận làm con nuôi. Nếu có công dân Việt Nam thường trú ở trong nước nhận trẻ em làm con nuôi thì cơ sở nuôi dưỡng giao 01 bộ hồ sơ trẻ em cho người nhận con nuôi để thực hiện đăng ký việc nuôi con nuôi.\nNếu không có công dân Việt Nam thường trú ở trong nước nhận trẻ em làm con nuôi thì cơ sở nuôi dưỡng lập hồ sơ trẻ em bao gồm các giấy tờ, tài liệu theo quy định tại điểm a và điểm b khoản 1 Điều 32 của Luật nuôi con nuôi, xin ý kiến của cơ quan chủ quản. Trong thời hạn 05 ngày làm việc kể từ ngày nhận được đầy đủ hồ sơ, cơ quan chủ quản có ý kiến gửi Sở Tư pháp kèm theo hồ sơ trẻ em để thông báo tìm người nhận con nuôi.\n3. Việc tìm người nhận trẻ em làm con nuôi được thực hiện như sau:\na) Khi tiếp nhận hồ sơ trẻ em theo quy định tại khoản 2 Điều này, nếu có công dân Việt Nam thường trú ở trong nước đăng ký nhu cầu nhận con nuôi theo quy định tại Điều 16 của Luật nuôi con nuôi thì Sở Tư pháp giao 01 bộ hồ sơ trẻ em cho người nhận con nuôi và giới thiệu người nhận con nuôi đến Ủy ban nhân dân cấp xã nơi có trụ sở của cơ sở nuôi dưỡng để xem xét, giải quyết theo quy định của pháp luật;\nb) Trường hợp không có công dân Việt Nam thường trú ở trong nước đăng ký nhu cầu nhận con nuôi, đối với trẻ em không thuộc diện quy định tại khoản 1 Điều 3 của Nghị định này thì Sở Tư pháp thông báo tìm người nhận trẻ em làm con nuôi. Sau khi hết thời hạn thông báo theo quy định tại điểm c khoản 2 Điều 15 của Luật nuôi con nuôi, nếu không có công dân Việt Nam thường trú ở trong nước nhận trẻ em làm con nuôi thì Sở Tư pháp gửi 01 bộ hồ sơ trẻ em bao gồm các giấy tờ, tài liệu theo quy định tại khoản 1 Điều 32 của Luật nuôi con nuôi cho Cục Con nuôi để thông báo tìm người nhận con nuôi theo quy định tại điểm d khoản 2 Điều 15 của Luật nuôi con nuôi.\nĐối với trẻ em thuộc diện quy định tại khoản 1 Điều 3 của Nghị định này thì Sở Tư pháp xác nhận trẻ em đủ điều kiện được cho làm con nuôi và gửi Cục Con nuôi 01 bộ hồ sơ trẻ em bao gồm các giấy tờ, tài liệu theo quy định tại điểm a và điểm b khoản 1 Điều 32 của Luật nuôi con nuôi và khoản 3 Điều 16 của Nghị định này để tìm người nhận con nuôi đích danh có điều kiện phù hợp với việc chăm sóc và nuôi dưỡng trẻ em.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:29",
+            "block:30",
+            "block:31",
+            "block:32",
+            "block:33",
+            "block:34",
+            "block:35"
+          ],
+          "quote": "4. Sửa đổi, bổ sung Điều 6 như sau:\n\"Điều 6. Rà soát, tìm người nhận trẻ em làm con nuôi\n1. Trường hợp trẻ em bị bỏ rơi, trẻ em mồ côi cả cha và mẹ, trẻ em không nơi nương tựa đang được cá nhân, gia đình, tổ chức tạm thời nuôi dưỡng hoặc chăm sóc thay thế theo quy định của pháp luật, Ủy ban nhân dân cấp xã hàng tháng rà soát, đánh giá việc trẻ em cần được nhận làm con nuôi. Nếu có công dân Việt Nam thường trú ở trong nước nhận trẻ em làm con nuôi thì Ủy ban nhân dân cấp xã xem xét, giải quyết hoặc hướng dẫn giải quyết việc nuôi con nuôi theo quy định của pháp luật.\n2. Trường hợp tiếp nhận trẻ em bị bỏ rơi, trẻ em mồ côi cả cha và mẹ, trẻ em không nơi nương tựa vào sống ở cơ sở nuôi dưỡng, cơ sở nuôi dưỡng đánh giá việc trẻ em cần được nhận làm con nuôi. Nếu có công dân Việt Nam thường trú ở trong nước nhận trẻ em làm con nuôi thì cơ sở nuôi dưỡng giao 01 bộ hồ sơ trẻ em cho người nhận con nuôi để thực hiện đăng ký việc nuôi con nuôi.\nNếu không có công dân Việt Nam thường trú ở trong nước nhận trẻ em làm con nuôi thì cơ sở nuôi dưỡng lập hồ sơ trẻ em bao gồm các giấy tờ, tài liệu theo quy định tại điểm a và điểm b khoản 1 Điều 32 của Luật nuôi con nuôi, xin ý kiến của cơ quan chủ quản. Trong thời hạn 05 ngày làm việc kể từ ngày nhận được đầy đủ hồ sơ, cơ quan chủ quản có ý kiến gửi Sở Tư pháp kèm theo hồ sơ trẻ em để thông báo tìm người nhận con nuôi.\n3. Việc tìm người nhận trẻ em làm con nuôi được thực hiện như sau:\na) Khi tiếp nhận hồ sơ trẻ em theo quy định tại khoản 2 Điều này, nếu có công dân Việt Nam thường trú ở trong nước đăng ký nhu cầu nhận con nuôi theo quy định tại Điều 16 của Luật nuôi con nuôi thì Sở Tư pháp giao 01 bộ hồ sơ trẻ em cho người nhận con nuôi và giới thiệu người nhận con nuôi đến Ủy ban nhân dân cấp xã nơi có trụ sở của cơ sở nuôi dưỡng để xem xét, giải quyết theo quy định của pháp luật;\nb) Trường hợp không có công dân Việt Nam thường trú ở trong nước đăng ký nhu cầu nhận con nuôi, đối với trẻ em không thuộc diện quy định tại khoản 1 Điều 3 của Nghị định này thì Sở Tư pháp thông báo tìm người nhận trẻ em làm con nuôi. Sau khi hết thời hạn thông báo theo quy định tại điểm c khoản 2 Điều 15 của Luật nuôi con nuôi, nếu không có công dân Việt Nam thường trú ở trong nước nhận trẻ em làm con nuôi thì Sở Tư pháp gửi 01 bộ hồ sơ trẻ em bao gồm các giấy tờ, tài liệu theo quy định tại khoản 1 Điều 32 của Luật nuôi con nuôi cho Cục Con nuôi để thông báo tìm người nhận con nuôi theo quy định tại điểm d khoản 2 Điều 15 của Luật nuôi con nuôi.\nĐối với trẻ em thuộc diện quy định tại khoản 1 Điều 3 của Nghị định này thì Sở Tư pháp xác nhận trẻ em đủ điều kiện được cho làm con nuôi và gửi Cục Con nuôi 01 bộ hồ sơ trẻ em bao gồm các giấy tờ, tài liệu theo quy định tại điểm a và điểm b khoản 1 Điều 32 của Luật nuôi con nuôi và khoản 3 Điều 16 của Nghị định này để tìm người nhận con nuôi đích danh có điều kiện phù hợp với việc chăm sóc và nuôi dưỡng trẻ em.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:37",
+            "block:38",
+            "block:39",
+            "block:40",
+            "block:41"
+          ],
+          "quote": "Điều 6. Lập hồ sơ và danh sách trẻ em cần tìm gia đình thay thế\n1. Trường hợp trẻ em ở cơ sở nuôi dưỡng cần tìm gia đình thay thế mà không phải là trẻ em khuyết tật, mắc bệnh hiểm nghèo, cơ sở nuôi dưỡng lập hồ sơ và danh sách trẻ em (sau đây gọi là Danh sách 1) xin ý kiến Sở Lao động - Thương binh và Xã hội trước khi gửi cho Sở Tư pháp để thông báo tìm gia đình thay thế cho trẻ em trong phạm vi địa bàn tỉnh theo quy định tại điểm c khoản 2 Điều 15 của Luật Nuôi con nuôi.\n2. Trường hợp trẻ em khuyết tật, trẻ em mắc bệnh hiểm nghèo và trẻ em từ 5 tuổi trở lên hoặc có hai trẻ em trở lên là anh chị em ruột cần tìm gia đình thay thế, cơ sở nuôi dưỡng lập hồ sơ và danh sách riêng (sau đây gọi là Danh sách 2) xin ý kiến Sở Lao động - Thương binh và Xã hội trước khi gửi cho Sở Tư pháp.\nNếu trẻ em có đủ điều kiện cho làm con nuôi, Sở Tư pháp xác nhận theo quy định tại khoản 1 và khoản 2 Điều 16 của Nghị định này và gửi hồ sơ kèm theo Danh sách 2 cho Cục Con nuôi để thông báo cho người nhận đích danh trẻ em làm con nuôi.\n3. Trường hợp trẻ em ở cơ sở nuôi dưỡng được công dân Việt Nam thường trú ở trong nước nhận làm con nuôi, thì cơ sở nuôi dưỡng có trách nhiệm cấp 01 bộ hồ sơ của trẻ em cho người nhận con nuôi và xóa tên trẻ em trong Danh sách quy định tại khoản 1 hoặc khoản 2 Điều này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_024:5",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:36",
+          "block:37"
+        ],
+        "quote": "5. Sửa đổi, bổ sung khoản 2, khoản 3 Điều 10 như sau:\n\"2. Căn cứ vào Giấy chứng nhận nuôi con nuôi, theo yêu cầu của cha mẹ nuôi và sự đồng ý của con nuôi từ đủ chín tuổi trở lên, cơ quan đăng ký hộ tịch có thẩm quyền thực hiện việc thay đổi họ, chữ đệm và tên của con nuôi theo quy định của pháp luật dân sự và pháp luật về hộ tịch.3. Việc bổ sung, thay đổi thông tin về cha, mẹ trong Giấy khai sinh của con nuôi được thực hiện theo quy định của pháp luật về hộ tịch.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 10 / khoản 2",
+      "target_unit_ids": [
+        "v1:n40"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "2. Trường hợp con nuôi là trẻ em bị bỏ rơi mà phần khai về cha mẹ trong Giấy khai sinh và Sổ đăng ký khai sinh đang lưu giữ tại Ủy ban nhân dân cấp xã còn để trống, thì căn cứ vào Giấy chứng nhận nuôi con nuôi, công chức tư pháp – hộ tịch ghi bổ sung các thông tin của cha mẹ nuôi vào phần khai về cha mẹ trong Giấy khai sinh và Sổ đăng ký khai sinh của con nuôi; tại cột ghi chú trong Sổ đăng ký khai sinh phải ghi rõ là cha mẹ nuôi.",
+      "after_text": "2. Căn cứ vào Giấy chứng nhận nuôi con nuôi, theo yêu cầu của cha mẹ nuôi và sự đồng ý của con nuôi từ đủ chín tuổi trở lên, cơ quan đăng ký hộ tịch có thẩm quyền thực hiện việc thay đổi họ, chữ đệm và tên của con nuôi theo quy định của pháp luật dân sự và pháp luật về hộ tịch.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:36",
+            "block:37"
+          ],
+          "quote": "5. Sửa đổi, bổ sung khoản 2, khoản 3 Điều 10 như sau:\n\"2. Căn cứ vào Giấy chứng nhận nuôi con nuôi, theo yêu cầu của cha mẹ nuôi và sự đồng ý của con nuôi từ đủ chín tuổi trở lên, cơ quan đăng ký hộ tịch có thẩm quyền thực hiện việc thay đổi họ, chữ đệm và tên của con nuôi theo quy định của pháp luật dân sự và pháp luật về hộ tịch.3. Việc bổ sung, thay đổi thông tin về cha, mẹ trong Giấy khai sinh của con nuôi được thực hiện theo quy định của pháp luật về hộ tịch.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:61"
+          ],
+          "quote": "2. Trường hợp con nuôi là trẻ em bị bỏ rơi mà phần khai về cha mẹ trong Giấy khai sinh và Sổ đăng ký khai sinh đang lưu giữ tại Ủy ban nhân dân cấp xã còn để trống, thì căn cứ vào Giấy chứng nhận nuôi con nuôi, công chức tư pháp – hộ tịch ghi bổ sung các thông tin của cha mẹ nuôi vào phần khai về cha mẹ trong Giấy khai sinh và Sổ đăng ký khai sinh của con nuôi; tại cột ghi chú trong Sổ đăng ký khai sinh phải ghi rõ là cha mẹ nuôi."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_024:6",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:36",
+          "block:37"
+        ],
+        "quote": "5. Sửa đổi, bổ sung khoản 2, khoản 3 Điều 10 như sau:\n\"2. Căn cứ vào Giấy chứng nhận nuôi con nuôi, theo yêu cầu của cha mẹ nuôi và sự đồng ý của con nuôi từ đủ chín tuổi trở lên, cơ quan đăng ký hộ tịch có thẩm quyền thực hiện việc thay đổi họ, chữ đệm và tên của con nuôi theo quy định của pháp luật dân sự và pháp luật về hộ tịch.3. Việc bổ sung, thay đổi thông tin về cha, mẹ trong Giấy khai sinh của con nuôi được thực hiện theo quy định của pháp luật về hộ tịch.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 10 / khoản 3",
+      "target_unit_ids": [
+        "v1:n41"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "3. Trường hợp có sự thỏa thuận giữa cha mẹ đẻ và cha mẹ nuôi, sự đồng ý của con nuôi từ 9 tuổi trở lên về việc thay đổi phần khai về cha mẹ trong Giấy khai sinh và Sổ đăng ký khai sinh của con nuôi; thì Ủy ban nhân dân cấp xã nơi đã đăng ký khai sinh cho trẻ em đăng ký khai sinh lại cho con nuôi và thu hồi Giấy khai sinh cũ; tại cột ghi chú của Sổ đăng ký khai sinh phải ghi rõ là cha mẹ nuôi.",
+      "after_text": "3. Việc bổ sung, thay đổi thông tin về cha, mẹ trong Giấy khai sinh của con nuôi được thực hiện theo quy định của pháp luật về hộ tịch.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:36",
+            "block:37"
+          ],
+          "quote": "5. Sửa đổi, bổ sung khoản 2, khoản 3 Điều 10 như sau:\n\"2. Căn cứ vào Giấy chứng nhận nuôi con nuôi, theo yêu cầu của cha mẹ nuôi và sự đồng ý của con nuôi từ đủ chín tuổi trở lên, cơ quan đăng ký hộ tịch có thẩm quyền thực hiện việc thay đổi họ, chữ đệm và tên của con nuôi theo quy định của pháp luật dân sự và pháp luật về hộ tịch.3. Việc bổ sung, thay đổi thông tin về cha, mẹ trong Giấy khai sinh của con nuôi được thực hiện theo quy định của pháp luật về hộ tịch.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:62"
+          ],
+          "quote": "3. Trường hợp có sự thỏa thuận giữa cha mẹ đẻ và cha mẹ nuôi, sự đồng ý của con nuôi từ 9 tuổi trở lên về việc thay đổi phần khai về cha mẹ trong Giấy khai sinh và Sổ đăng ký khai sinh của con nuôi; thì Ủy ban nhân dân cấp xã nơi đã đăng ký khai sinh cho trẻ em đăng ký khai sinh lại cho con nuôi và thu hồi Giấy khai sinh cũ; tại cột ghi chú của Sổ đăng ký khai sinh phải ghi rõ là cha mẹ nuôi."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_024:7",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:38",
+          "block:39",
+          "block:40",
+          "block:41"
+        ],
+        "quote": "6. Sửa đổi khoản 2 và bổ sung khoản 3 Điều 14 như sau:\n\"2. Đối với trẻ em thuộc diện thông qua thủ tục giới thiệu, thì phải có các văn bản sau đây:\na) Văn bản của Sở Tư pháp kèm theo giấy tờ, tài liệu về việc đã thông báo tìm gia đình thay thế trong nước cho trẻ em theo quy định tại điểm c khoản 2 Điều 15 của Luật nuôi con nuôi;\nb) Văn bản xác nhận của Cục Con nuôi về việc đã hết thời hạn thông báo theo quy định tại điểm d khoản 2 Điều 15 của Luật nuôi con nuôi nhưng không có người trong nước nhận trẻ em làm con nuôi.\n3. Tại lễ giao nhận con nuôi, Sở Tư pháp giao cho cha, mẹ nuôi 01 bộ hồ sơ trẻ em gồm các giấy tờ quy định tại khoản 1 Điều 32 của Luật nuôi con nuôi và văn bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ và ý kiến của trẻ em từ đủ chín tuổi trở lên về việc đồng ý cho trẻ em làm con nuôi; trường hợp trẻ em đang sống tại cơ sở nuôi dưỡng thì phải có văn bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 14 / khoản 2",
+      "target_unit_ids": [
+        "v1:n55"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "2. Đối với trẻ em thuộc Danh sách 1, thì phải có các văn bản sau đây:\na) Văn bản của Sở Tư pháp kèm theo giấy tờ, tài liệu về việc đã thông báo tìm gia đình thay thế trong nước cho trẻ em theo quy định tại điểm c khoản 2 Điều 15 của Luật Nuôi con nuôi;\nb) Văn bản xác nhận của Cục Con nuôi về việc đã hết thời hạn thông báo theo quy định tại điểm d khoản 2 Điều 15 của Luật Nuôi con nuôi nhưng không có người trong nước nhận trẻ em làm con nuôi.",
+      "after_text": "2. Đối với trẻ em thuộc diện thông qua thủ tục giới thiệu, thì phải có các văn bản sau đây:\na) Văn bản của Sở Tư pháp kèm theo giấy tờ, tài liệu về việc đã thông báo tìm gia đình thay thế trong nước cho trẻ em theo quy định tại điểm c khoản 2 Điều 15 của Luật nuôi con nuôi;\nb) Văn bản xác nhận của Cục Con nuôi về việc đã hết thời hạn thông báo theo quy định tại điểm d khoản 2 Điều 15 của Luật nuôi con nuôi nhưng không có người trong nước nhận trẻ em làm con nuôi.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:38",
+            "block:39",
+            "block:40",
+            "block:41"
+          ],
+          "quote": "6. Sửa đổi khoản 2 và bổ sung khoản 3 Điều 14 như sau:\n\"2. Đối với trẻ em thuộc diện thông qua thủ tục giới thiệu, thì phải có các văn bản sau đây:\na) Văn bản của Sở Tư pháp kèm theo giấy tờ, tài liệu về việc đã thông báo tìm gia đình thay thế trong nước cho trẻ em theo quy định tại điểm c khoản 2 Điều 15 của Luật nuôi con nuôi;\nb) Văn bản xác nhận của Cục Con nuôi về việc đã hết thời hạn thông báo theo quy định tại điểm d khoản 2 Điều 15 của Luật nuôi con nuôi nhưng không có người trong nước nhận trẻ em làm con nuôi.\n3. Tại lễ giao nhận con nuôi, Sở Tư pháp giao cho cha, mẹ nuôi 01 bộ hồ sơ trẻ em gồm các giấy tờ quy định tại khoản 1 Điều 32 của Luật nuôi con nuôi và văn bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ và ý kiến của trẻ em từ đủ chín tuổi trở lên về việc đồng ý cho trẻ em làm con nuôi; trường hợp trẻ em đang sống tại cơ sở nuôi dưỡng thì phải có văn bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:82",
+            "block:83",
+            "block:84"
+          ],
+          "quote": "2. Đối với trẻ em thuộc Danh sách 1, thì phải có các văn bản sau đây:\na) Văn bản của Sở Tư pháp kèm theo giấy tờ, tài liệu về việc đã thông báo tìm gia đình thay thế trong nước cho trẻ em theo quy định tại điểm c khoản 2 Điều 15 của Luật Nuôi con nuôi;\nb) Văn bản xác nhận của Cục Con nuôi về việc đã hết thời hạn thông báo theo quy định tại điểm d khoản 2 Điều 15 của Luật Nuôi con nuôi nhưng không có người trong nước nhận trẻ em làm con nuôi."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_024:8",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:38",
+          "block:39",
+          "block:40",
+          "block:41"
+        ],
+        "quote": "6. Sửa đổi khoản 2 và bổ sung khoản 3 Điều 14 như sau:\n\"2. Đối với trẻ em thuộc diện thông qua thủ tục giới thiệu, thì phải có các văn bản sau đây:\na) Văn bản của Sở Tư pháp kèm theo giấy tờ, tài liệu về việc đã thông báo tìm gia đình thay thế trong nước cho trẻ em theo quy định tại điểm c khoản 2 Điều 15 của Luật nuôi con nuôi;\nb) Văn bản xác nhận của Cục Con nuôi về việc đã hết thời hạn thông báo theo quy định tại điểm d khoản 2 Điều 15 của Luật nuôi con nuôi nhưng không có người trong nước nhận trẻ em làm con nuôi.\n3. Tại lễ giao nhận con nuôi, Sở Tư pháp giao cho cha, mẹ nuôi 01 bộ hồ sơ trẻ em gồm các giấy tờ quy định tại khoản 1 Điều 32 của Luật nuôi con nuôi và văn bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ và ý kiến của trẻ em từ đủ chín tuổi trở lên về việc đồng ý cho trẻ em làm con nuôi; trường hợp trẻ em đang sống tại cơ sở nuôi dưỡng thì phải có văn bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 14 / khoản 3",
+      "target_unit_ids": [
+        "v1:n53"
+      ],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "3. Tại lễ giao nhận con nuôi, Sở Tư pháp giao cho cha, mẹ nuôi 01 bộ hồ sơ trẻ em gồm các giấy tờ quy định tại khoản 1 Điều 32 của Luật nuôi con nuôi và văn bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ và ý kiến của trẻ em từ đủ chín tuổi trở lên về việc đồng ý cho trẻ em làm con nuôi; trường hợp trẻ em đang sống tại cơ sở nuôi dưỡng thì phải có văn bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:38",
+            "block:39",
+            "block:40",
+            "block:41"
+          ],
+          "quote": "6. Sửa đổi khoản 2 và bổ sung khoản 3 Điều 14 như sau:\n\"2. Đối với trẻ em thuộc diện thông qua thủ tục giới thiệu, thì phải có các văn bản sau đây:\na) Văn bản của Sở Tư pháp kèm theo giấy tờ, tài liệu về việc đã thông báo tìm gia đình thay thế trong nước cho trẻ em theo quy định tại điểm c khoản 2 Điều 15 của Luật nuôi con nuôi;\nb) Văn bản xác nhận của Cục Con nuôi về việc đã hết thời hạn thông báo theo quy định tại điểm d khoản 2 Điều 15 của Luật nuôi con nuôi nhưng không có người trong nước nhận trẻ em làm con nuôi.\n3. Tại lễ giao nhận con nuôi, Sở Tư pháp giao cho cha, mẹ nuôi 01 bộ hồ sơ trẻ em gồm các giấy tờ quy định tại khoản 1 Điều 32 của Luật nuôi con nuôi và văn bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ và ý kiến của trẻ em từ đủ chín tuổi trở lên về việc đồng ý cho trẻ em làm con nuôi; trường hợp trẻ em đang sống tại cơ sở nuôi dưỡng thì phải có văn bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi.\""
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_024:9",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:42",
+          "block:43",
+          "block:44",
+          "block:45",
+          "block:46",
+          "block:47",
+          "block:48",
+          "block:49"
+        ],
+        "quote": "7. Sửa đổi, bổ sung Điều 16 như sau:\n\"1.Trước khi xác nhận trẻ em có đủ điều kiện làm con nuôi ở nước ngoài theo quy định tại khoản 2 Điều 33 của Luật nuôi con nuôi, Sở Tư pháp kiểm tra, thẩm định hồ sơ trẻ em và đối chiếu với các quy định về đối tượng, độ tuổi của trẻ em được nhận làm con nuôi, trường hợp được nhận đích danh, trường hợp phải thông qua thủ tục giới thiệu.\nTrường hợp trẻ em bị bỏ rơi được cho làm con nuôi ở nước ngoài, thì phải có văn bản xác minh và kết luận rõ ràng của Công an cấp tỉnh về nguồn gốc trẻ em bị bỏ rơi, không xác định được cha mẹ đẻ.\nTrường hợp trẻ em bị bỏ rơi mà Công an cấp tỉnh xác minh được thông tin về cha, mẹ đẻ và Sở Tư pháp liên hệ được với cha, mẹ đẻ thì Sở Tư pháp tiến hành lấy ý kiến của cha, mẹ đẻ trước khi xác nhận trẻ em đủ điều kiện làm con nuôi.\nTrường hợp không thể liên hệ được với cha, mẹ đẻ, Sở Tư pháp niêm yết tại trụ sở Sở Tư pháp trong thời hạn 60 ngày kể từ ngày nhận được kết quả xác minh, đồng thời có văn bản đề nghị Ủy ban nhân dân cấp xã nơi cư trú cuối cùng của cha, mẹ đẻ niêm yết tại trụ sở Ủy ban nhân dân cấp xã về việc cho trẻ em làm con nuôi. Thời hạn niêm yết là 60 ngày kể từ ngày Ủy ban nhân dân cấp xã nhận được văn bản đề nghị của Sở Tư pháp.\n2. Việc xác nhận trẻ em có đủ điều kiện làm con nuôi phải bảo đảm trẻ em đáp ứng đủ các yêu cầu về độ tuổi, đối tượng được nhận đích danh, đối tượng phải thông qua thủ tục giới thiệu; hồ sơ phải có đủ các giấy tờ hợp lệ.\nTrường hợp trẻ em có đủ điều kiện làm con nuôi, Sở Tư pháp phải có văn bản xác nhận đối với từng trường hợp cụ thể.\n3. Sau khi xác nhận trẻ em đủ điều kiện được cho làm con nuôi ở nước ngoài, Sở Tư pháp gửi Cục Con nuôi văn bản xác nhận trẻ em đủ điều kiện được cho làm con nuôi, văn bản xác minh của Công an cấp tỉnh đối với trường hợp trẻ em bị bỏ rơi, văn bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ và ý kiến của trẻ em từ đủ chín tuổi trở lên về việc đồng ý cho trẻ em làm con nuôi; trường hợp trẻ em đang sống tại cơ sở nuôi dưỡng thì phải có văn bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 16",
+      "target_unit_ids": [
+        "v1:n61"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 16. Yêu cầu về xác nhận trẻ em có đủ điều kiện làm con nuôi ở nước ngoài\n1. Trước khi xác nhận trẻ em có đủ điều kiện làm con nuôi ở nước ngoài theo quy định tại khoản 2 Điều 33 của Luật Nuôi con nuôi, Sở Tư pháp phải thẩm định hồ sơ của trẻ em và đối chiếu với các quy định về đối tượng, độ tuổi của trẻ em được nhận làm con nuôi, trường hợp được nhận đích danh, trường hợp phải thông qua thủ tục giới thiệu.\nTrường hợp trẻ em bị bỏ rơi được cho làm con nuôi ở nước ngoài, thì phải có văn bản xác minh và kết luận rõ ràng của Công an cấp tỉnh về nguồn gốc trẻ em bị bỏ rơi, không xác định được cha mẹ đẻ.\n2. Việc xác nhận trẻ em có đủ điều kiện làm con nuôi phải bảo đảm trẻ em đáp ứng đủ các yêu cầu về độ tuổi, đối tượng được nhận đích danh, đối tượng phải thông qua thủ tục giới thiệu; hồ sơ phải có đủ các giấy tờ hợp lệ.\n3. Trường hợp trẻ em thuộc Danh sách 1 có đủ điều kiện làm con nuôi, Sở Tư pháp phải có văn bản xác nhận đối với từng trường hợp cụ thể.",
+      "after_text": "1.Trước khi xác nhận trẻ em có đủ điều kiện làm con nuôi ở nước ngoài theo quy định tại khoản 2 Điều 33 của Luật nuôi con nuôi, Sở Tư pháp kiểm tra, thẩm định hồ sơ trẻ em và đối chiếu với các quy định về đối tượng, độ tuổi của trẻ em được nhận làm con nuôi, trường hợp được nhận đích danh, trường hợp phải thông qua thủ tục giới thiệu.\nTrường hợp trẻ em bị bỏ rơi được cho làm con nuôi ở nước ngoài, thì phải có văn bản xác minh và kết luận rõ ràng của Công an cấp tỉnh về nguồn gốc trẻ em bị bỏ rơi, không xác định được cha mẹ đẻ.\nTrường hợp trẻ em bị bỏ rơi mà Công an cấp tỉnh xác minh được thông tin về cha, mẹ đẻ và Sở Tư pháp liên hệ được với cha, mẹ đẻ thì Sở Tư pháp tiến hành lấy ý kiến của cha, mẹ đẻ trước khi xác nhận trẻ em đủ điều kiện làm con nuôi.\nTrường hợp không thể liên hệ được với cha, mẹ đẻ, Sở Tư pháp niêm yết tại trụ sở Sở Tư pháp trong thời hạn 60 ngày kể từ ngày nhận được kết quả xác minh, đồng thời có văn bản đề nghị Ủy ban nhân dân cấp xã nơi cư trú cuối cùng của cha, mẹ đẻ niêm yết tại trụ sở Ủy ban nhân dân cấp xã về việc cho trẻ em làm con nuôi. Thời hạn niêm yết là 60 ngày kể từ ngày Ủy ban nhân dân cấp xã nhận được văn bản đề nghị của Sở Tư pháp.\n2. Việc xác nhận trẻ em có đủ điều kiện làm con nuôi phải bảo đảm trẻ em đáp ứng đủ các yêu cầu về độ tuổi, đối tượng được nhận đích danh, đối tượng phải thông qua thủ tục giới thiệu; hồ sơ phải có đủ các giấy tờ hợp lệ.\nTrường hợp trẻ em có đủ điều kiện làm con nuôi, Sở Tư pháp phải có văn bản xác nhận đối với từng trường hợp cụ thể.\n3. Sau khi xác nhận trẻ em đủ điều kiện được cho làm con nuôi ở nước ngoài, Sở Tư pháp gửi Cục Con nuôi văn bản xác nhận trẻ em đủ điều kiện được cho làm con nuôi, văn bản xác minh của Công an cấp tỉnh đối với trường hợp trẻ em bị bỏ rơi, văn bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ và ý kiến của trẻ em từ đủ chín tuổi trở lên về việc đồng ý cho trẻ em làm con nuôi; trường hợp trẻ em đang sống tại cơ sở nuôi dưỡng thì phải có văn bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:42",
+            "block:43",
+            "block:44",
+            "block:45",
+            "block:46",
+            "block:47",
+            "block:48",
+            "block:49"
+          ],
+          "quote": "7. Sửa đổi, bổ sung Điều 16 như sau:\n\"1.Trước khi xác nhận trẻ em có đủ điều kiện làm con nuôi ở nước ngoài theo quy định tại khoản 2 Điều 33 của Luật nuôi con nuôi, Sở Tư pháp kiểm tra, thẩm định hồ sơ trẻ em và đối chiếu với các quy định về đối tượng, độ tuổi của trẻ em được nhận làm con nuôi, trường hợp được nhận đích danh, trường hợp phải thông qua thủ tục giới thiệu.\nTrường hợp trẻ em bị bỏ rơi được cho làm con nuôi ở nước ngoài, thì phải có văn bản xác minh và kết luận rõ ràng của Công an cấp tỉnh về nguồn gốc trẻ em bị bỏ rơi, không xác định được cha mẹ đẻ.\nTrường hợp trẻ em bị bỏ rơi mà Công an cấp tỉnh xác minh được thông tin về cha, mẹ đẻ và Sở Tư pháp liên hệ được với cha, mẹ đẻ thì Sở Tư pháp tiến hành lấy ý kiến của cha, mẹ đẻ trước khi xác nhận trẻ em đủ điều kiện làm con nuôi.\nTrường hợp không thể liên hệ được với cha, mẹ đẻ, Sở Tư pháp niêm yết tại trụ sở Sở Tư pháp trong thời hạn 60 ngày kể từ ngày nhận được kết quả xác minh, đồng thời có văn bản đề nghị Ủy ban nhân dân cấp xã nơi cư trú cuối cùng của cha, mẹ đẻ niêm yết tại trụ sở Ủy ban nhân dân cấp xã về việc cho trẻ em làm con nuôi. Thời hạn niêm yết là 60 ngày kể từ ngày Ủy ban nhân dân cấp xã nhận được văn bản đề nghị của Sở Tư pháp.\n2. Việc xác nhận trẻ em có đủ điều kiện làm con nuôi phải bảo đảm trẻ em đáp ứng đủ các yêu cầu về độ tuổi, đối tượng được nhận đích danh, đối tượng phải thông qua thủ tục giới thiệu; hồ sơ phải có đủ các giấy tờ hợp lệ.\nTrường hợp trẻ em có đủ điều kiện làm con nuôi, Sở Tư pháp phải có văn bản xác nhận đối với từng trường hợp cụ thể.\n3. Sau khi xác nhận trẻ em đủ điều kiện được cho làm con nuôi ở nước ngoài, Sở Tư pháp gửi Cục Con nuôi văn bản xác nhận trẻ em đủ điều kiện được cho làm con nuôi, văn bản xác minh của Công an cấp tỉnh đối với trường hợp trẻ em bị bỏ rơi, văn bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ và ý kiến của trẻ em từ đủ chín tuổi trở lên về việc đồng ý cho trẻ em làm con nuôi; trường hợp trẻ em đang sống tại cơ sở nuôi dưỡng thì phải có văn bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:89",
+            "block:90",
+            "block:91",
+            "block:92",
+            "block:93"
+          ],
+          "quote": "Điều 16. Yêu cầu về xác nhận trẻ em có đủ điều kiện làm con nuôi ở nước ngoài\n1. Trước khi xác nhận trẻ em có đủ điều kiện làm con nuôi ở nước ngoài theo quy định tại khoản 2 Điều 33 của Luật Nuôi con nuôi, Sở Tư pháp phải thẩm định hồ sơ của trẻ em và đối chiếu với các quy định về đối tượng, độ tuổi của trẻ em được nhận làm con nuôi, trường hợp được nhận đích danh, trường hợp phải thông qua thủ tục giới thiệu.\nTrường hợp trẻ em bị bỏ rơi được cho làm con nuôi ở nước ngoài, thì phải có văn bản xác minh và kết luận rõ ràng của Công an cấp tỉnh về nguồn gốc trẻ em bị bỏ rơi, không xác định được cha mẹ đẻ.\n2. Việc xác nhận trẻ em có đủ điều kiện làm con nuôi phải bảo đảm trẻ em đáp ứng đủ các yêu cầu về độ tuổi, đối tượng được nhận đích danh, đối tượng phải thông qua thủ tục giới thiệu; hồ sơ phải có đủ các giấy tờ hợp lệ.\n3. Trường hợp trẻ em thuộc Danh sách 1 có đủ điều kiện làm con nuôi, Sở Tư pháp phải có văn bản xác nhận đối với từng trường hợp cụ thể."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_024:10",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:50",
+          "block:51"
+        ],
+        "quote": "8. Sửa đổi, bổ sung khoản 3 Điều 20 như sau:\n\"3. Trong khi kiểm tra kết quả giải quyết việc nuôi con nuôi theo quy định tại khoản 2 Điều 28 và khoản 2 Điều 36 của Luật nuôi con nuôi, Cục Con nuôi có thể lấy ý kiến của chuyên gia tâm lý, y tế, gia đình, xã hội. Nếu trẻ em có đủ điều kiện để cho làm con nuôi ở nước ngoài, việc giải quyết cho trẻ em làm con nuôi bảo đảm đúng trình tự, thủ tục quy định và đáp ứng lợi ích tốt nhất của trẻ em, thì Cục Con nuôi thông báo bằng văn bản cho người nhận con nuôi, Cơ quan Trung ương về nuôi con nuôi của nước ngoài hữu quan kèm theo báo cáo đánh giá về trẻ em đủ điều kiện cho làm con nuôi ở nước ngoài và văn bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ và ý kiến của trẻ em từ đủ chín tuổi trở lên về việc đồng ý cho trẻ em làm con nuôi; trường hợp trẻ em đang sống tại cơ sở nuôi dưỡng thì phải có văn bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi. Trường hợp trẻ em không đủ điều kiện để cho làm con nuôi, việc giải quyết cho trẻ em làm con nuôi không bảo đảm đúng trình tự, thủ tục quy định và không đáp ứng lợi ích tốt nhất của trẻ em, thì Cục Con nuôi thông báo cho Sở Tư pháp.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 20 / khoản 3",
+      "target_unit_ids": [
+        "v1:n79"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "3. Trong khi kiểm tra kết quả giới thiệu trẻ em làm con nuôi, Cục Con nuôi có thể lấy ý kiến của chuyên gia tâm lý, y tế, gia đình, xã hội để thẩm định kết quả giới thiệu trẻ em làm con nuôi. Nếu trẻ em có đủ điều kiện để cho làm con nuôi, việc giới thiệu trẻ em làm con nuôi bảo đảm đúng trình tự, thủ tục quy định và đáp ứng lợi ích tốt nhất của trẻ em, Cục Con nuôi thông báo bằng văn bản cho người nhận con nuôi. Trường hợp trẻ em không đủ điều kiện để cho làm con nuôi, việc giới thiệu trẻ em làm con nuôi không bảo đảm đúng trình tự, thủ tục quy định và không đáp ứng lợi ích tốt nhất của trẻ em, thì Cục Con nuôi báo cáo Bộ trưởng Bộ Tư pháp để thông báo cho Ủy ban nhân dân cấp tỉnh và Sở Tư pháp.",
+      "after_text": "3. Trong khi kiểm tra kết quả giải quyết việc nuôi con nuôi theo quy định tại khoản 2 Điều 28 và khoản 2 Điều 36 của Luật nuôi con nuôi, Cục Con nuôi có thể lấy ý kiến của chuyên gia tâm lý, y tế, gia đình, xã hội. Nếu trẻ em có đủ điều kiện để cho làm con nuôi ở nước ngoài, việc giải quyết cho trẻ em làm con nuôi bảo đảm đúng trình tự, thủ tục quy định và đáp ứng lợi ích tốt nhất của trẻ em, thì Cục Con nuôi thông báo bằng văn bản cho người nhận con nuôi, Cơ quan Trung ương về nuôi con nuôi của nước ngoài hữu quan kèm theo báo cáo đánh giá về trẻ em đủ điều kiện cho làm con nuôi ở nước ngoài và văn bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ và ý kiến của trẻ em từ đủ chín tuổi trở lên về việc đồng ý cho trẻ em làm con nuôi; trường hợp trẻ em đang sống tại cơ sở nuôi dưỡng thì phải có văn bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi. Trường hợp trẻ em không đủ điều kiện để cho làm con nuôi, việc giải quyết cho trẻ em làm con nuôi không bảo đảm đúng trình tự, thủ tục quy định và không đáp ứng lợi ích tốt nhất của trẻ em, thì Cục Con nuôi thông báo cho Sở Tư pháp.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:50",
+            "block:51"
+          ],
+          "quote": "8. Sửa đổi, bổ sung khoản 3 Điều 20 như sau:\n\"3. Trong khi kiểm tra kết quả giải quyết việc nuôi con nuôi theo quy định tại khoản 2 Điều 28 và khoản 2 Điều 36 của Luật nuôi con nuôi, Cục Con nuôi có thể lấy ý kiến của chuyên gia tâm lý, y tế, gia đình, xã hội. Nếu trẻ em có đủ điều kiện để cho làm con nuôi ở nước ngoài, việc giải quyết cho trẻ em làm con nuôi bảo đảm đúng trình tự, thủ tục quy định và đáp ứng lợi ích tốt nhất của trẻ em, thì Cục Con nuôi thông báo bằng văn bản cho người nhận con nuôi, Cơ quan Trung ương về nuôi con nuôi của nước ngoài hữu quan kèm theo báo cáo đánh giá về trẻ em đủ điều kiện cho làm con nuôi ở nước ngoài và văn bản lấy ý kiến của cha, mẹ đẻ hoặc người giám hộ và ý kiến của trẻ em từ đủ chín tuổi trở lên về việc đồng ý cho trẻ em làm con nuôi; trường hợp trẻ em đang sống tại cơ sở nuôi dưỡng thì phải có văn bản lấy ý kiến của Giám đốc cơ sở nuôi dưỡng về việc cho trẻ em làm con nuôi. Trường hợp trẻ em không đủ điều kiện để cho làm con nuôi, việc giải quyết cho trẻ em làm con nuôi không bảo đảm đúng trình tự, thủ tục quy định và không đáp ứng lợi ích tốt nhất của trẻ em, thì Cục Con nuôi thông báo cho Sở Tư pháp.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:112"
+          ],
+          "quote": "3. Trong khi kiểm tra kết quả giới thiệu trẻ em làm con nuôi, Cục Con nuôi có thể lấy ý kiến của chuyên gia tâm lý, y tế, gia đình, xã hội để thẩm định kết quả giới thiệu trẻ em làm con nuôi. Nếu trẻ em có đủ điều kiện để cho làm con nuôi, việc giới thiệu trẻ em làm con nuôi bảo đảm đúng trình tự, thủ tục quy định và đáp ứng lợi ích tốt nhất của trẻ em, Cục Con nuôi thông báo bằng văn bản cho người nhận con nuôi. Trường hợp trẻ em không đủ điều kiện để cho làm con nuôi, việc giới thiệu trẻ em làm con nuôi không bảo đảm đúng trình tự, thủ tục quy định và không đáp ứng lợi ích tốt nhất của trẻ em, thì Cục Con nuôi báo cáo Bộ trưởng Bộ Tư pháp để thông báo cho Ủy ban nhân dân cấp tỉnh và Sở Tư pháp."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_024:11",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:52",
+          "block:53",
+          "block:54",
+          "block:55",
+          "block:56",
+          "block:57",
+          "block:58",
+          "block:59"
+        ],
+        "quote": "9. Sửa đổi Điều 30 như sau:\n\"Điều 30. Ghi vào Sổ đăng ký nuôi con nuôi việc nuôi con nuôi đã được giải quyết tại cơ quan có thẩm quyền của nước ngoài\n1. Việc nuôi con nuôi giữa công dân Việt Nam với nhau hoặc giữa công dân Việt Nam với người nước ngoài đã được giải quyết tại cơ quan có thẩm quyền của nước ngoài thì được ghi vào Sổ đăng ký nuôi con nuôi trong các trường hợp sau:\na) Việc nuôi con nuôi đã được giải quyết theo quy định của điều ước quốc tế mà Việt Nam và nước nơi giải quyết việc nuôi con nuôi cùng là thành viên;\nb) Việc nuôi con nuôi đã được giải quyết theo quy định pháp luật của nước ngoài, trừ trường hợp vi phạm những nguyên tắc cơ bản của pháp luật nước Cộng hòa xã hội chủ nghĩa Việt Nam.\n2. Thẩm quyền, thủ tục ghi vào Sổ đăng ký nuôi con nuôi việc nuôi con nuôi đã được giải quyết tại cơ quan có thẩm quyền của nước ngoài được thực hiện theo quy định của pháp luật về hộ tịch.\nĐối với trường hợp nuôi con nuôi được giải quyết theo quy định tại điểm a khoản 1 Điều này, thì ngoài các giấy tờ quy định tại khoản 1 Điều 49 của Luật hộ tịch, hồ sơ còn phải có văn bản chứng nhận việc nuôi con nuôi đã được thực hiện phù hợp với điều ước quốc tế của cơ quan có thẩm quyền của nước ngoài.\n3. Cục Con nuôi đăng tải trên Cổng thông tin điện tử của Bộ Tư pháp danh sách các nước có quan hệ hợp tác với Việt Nam theo điều ước quốc tế về nuôi con nuôi.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 30",
+      "target_unit_ids": [
+        "v1:n125"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 30. Ghi chú việc nuôi con nuôi đã đăng ký tại cơ quan có thẩm quyền của nước ngoài\n1. Việc công dân Việt Nam nhận trẻ em Việt Nam hoặc trẻ em nước ngoài làm con nuôi đã đăng ký tại cơ quan có thẩm quyền của nước ngoài, được công nhận tại Việt Nam và ghi chú vào Sổ đăng ký nuôi con nuôi, trừ trường hợp vi phạm quy định tại Điều 13 của Luật Nuôi con nuôi.\n2. Việc ghi chú vào Sổ đăng ký nuôi con nuôi được thực hiện tại Sở Tư pháp, nơi cha mẹ nuôi và con nuôi thường trú.\n3. Người có yêu cầu ghi chú việc nuôi con nuôi phải xuất trình với Sở Tư pháp bản chính giấy tờ đăng ký việc nuôi con nuôi do cơ quan có thẩm quyền của nước ngoài cấp.\n4. Sở Tư pháp ghi chú việc nuôi con nuôi vào Sổ đăng ký nuôi con nuôi và cấp cho đương sự Giấy xác nhận đã ghi chú việc nuôi con nuôi đó.",
+      "after_text": "Điều 30. Ghi vào Sổ đăng ký nuôi con nuôi việc nuôi con nuôi đã được giải quyết tại cơ quan có thẩm quyền của nước ngoài\n1. Việc nuôi con nuôi giữa công dân Việt Nam với nhau hoặc giữa công dân Việt Nam với người nước ngoài đã được giải quyết tại cơ quan có thẩm quyền của nước ngoài thì được ghi vào Sổ đăng ký nuôi con nuôi trong các trường hợp sau:\na) Việc nuôi con nuôi đã được giải quyết theo quy định của điều ước quốc tế mà Việt Nam và nước nơi giải quyết việc nuôi con nuôi cùng là thành viên;\nb) Việc nuôi con nuôi đã được giải quyết theo quy định pháp luật của nước ngoài, trừ trường hợp vi phạm những nguyên tắc cơ bản của pháp luật nước Cộng hòa xã hội chủ nghĩa Việt Nam.\n2. Thẩm quyền, thủ tục ghi vào Sổ đăng ký nuôi con nuôi việc nuôi con nuôi đã được giải quyết tại cơ quan có thẩm quyền của nước ngoài được thực hiện theo quy định của pháp luật về hộ tịch.\nĐối với trường hợp nuôi con nuôi được giải quyết theo quy định tại điểm a khoản 1 Điều này, thì ngoài các giấy tờ quy định tại khoản 1 Điều 49 của Luật hộ tịch, hồ sơ còn phải có văn bản chứng nhận việc nuôi con nuôi đã được thực hiện phù hợp với điều ước quốc tế của cơ quan có thẩm quyền của nước ngoài.\n3. Cục Con nuôi đăng tải trên Cổng thông tin điện tử của Bộ Tư pháp danh sách các nước có quan hệ hợp tác với Việt Nam theo điều ước quốc tế về nuôi con nuôi.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:52",
+            "block:53",
+            "block:54",
+            "block:55",
+            "block:56",
+            "block:57",
+            "block:58",
+            "block:59"
+          ],
+          "quote": "9. Sửa đổi Điều 30 như sau:\n\"Điều 30. Ghi vào Sổ đăng ký nuôi con nuôi việc nuôi con nuôi đã được giải quyết tại cơ quan có thẩm quyền của nước ngoài\n1. Việc nuôi con nuôi giữa công dân Việt Nam với nhau hoặc giữa công dân Việt Nam với người nước ngoài đã được giải quyết tại cơ quan có thẩm quyền của nước ngoài thì được ghi vào Sổ đăng ký nuôi con nuôi trong các trường hợp sau:\na) Việc nuôi con nuôi đã được giải quyết theo quy định của điều ước quốc tế mà Việt Nam và nước nơi giải quyết việc nuôi con nuôi cùng là thành viên;\nb) Việc nuôi con nuôi đã được giải quyết theo quy định pháp luật của nước ngoài, trừ trường hợp vi phạm những nguyên tắc cơ bản của pháp luật nước Cộng hòa xã hội chủ nghĩa Việt Nam.\n2. Thẩm quyền, thủ tục ghi vào Sổ đăng ký nuôi con nuôi việc nuôi con nuôi đã được giải quyết tại cơ quan có thẩm quyền của nước ngoài được thực hiện theo quy định của pháp luật về hộ tịch.\nĐối với trường hợp nuôi con nuôi được giải quyết theo quy định tại điểm a khoản 1 Điều này, thì ngoài các giấy tờ quy định tại khoản 1 Điều 49 của Luật hộ tịch, hồ sơ còn phải có văn bản chứng nhận việc nuôi con nuôi đã được thực hiện phù hợp với điều ước quốc tế của cơ quan có thẩm quyền của nước ngoài.\n3. Cục Con nuôi đăng tải trên Cổng thông tin điện tử của Bộ Tư pháp danh sách các nước có quan hệ hợp tác với Việt Nam theo điều ước quốc tế về nuôi con nuôi.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:168",
+            "block:169",
+            "block:170",
+            "block:171",
+            "block:172"
+          ],
+          "quote": "Điều 30. Ghi chú việc nuôi con nuôi đã đăng ký tại cơ quan có thẩm quyền của nước ngoài\n1. Việc công dân Việt Nam nhận trẻ em Việt Nam hoặc trẻ em nước ngoài làm con nuôi đã đăng ký tại cơ quan có thẩm quyền của nước ngoài, được công nhận tại Việt Nam và ghi chú vào Sổ đăng ký nuôi con nuôi, trừ trường hợp vi phạm quy định tại Điều 13 của Luật Nuôi con nuôi.\n2. Việc ghi chú vào Sổ đăng ký nuôi con nuôi được thực hiện tại Sở Tư pháp, nơi cha mẹ nuôi và con nuôi thường trú.\n3. Người có yêu cầu ghi chú việc nuôi con nuôi phải xuất trình với Sở Tư pháp bản chính giấy tờ đăng ký việc nuôi con nuôi do cơ quan có thẩm quyền của nước ngoài cấp.\n4. Sở Tư pháp ghi chú việc nuôi con nuôi vào Sổ đăng ký nuôi con nuôi và cấp cho đương sự Giấy xác nhận đã ghi chú việc nuôi con nuôi đó."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_024:12",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:62"
+        ],
+        "quote": "2. Bỏ cụm từ \"của người đứng đầu tổ chức con nuôi nước ngoài theo quy định tại điểm e và\" tại khoản 3 Điều 5."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 5 / khoản 3",
+      "target_unit_ids": [
+        "v1:n20"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "3. Phiếu lý lịch tư pháp của người đứng đầu tổ chức con nuôi nước ngoài theo quy định tại điểm e và của người dự kiến đứng đầu Văn phòng con nuôi nước ngoài tại Việt Nam theo quy định tại điểm g khoản 1 Điều 31 của Nghị định này có giá trị sử dụng nếu được cấp chưa quá 06 tháng, tính đến ngày nộp hồ sơ tại Cục Con nuôi.",
+      "after_text": "3. Phiếu lý lịch tư pháp của người dự kiến đứng đầu Văn phòng con nuôi nước ngoài tại Việt Nam theo quy định tại điểm g khoản 1 Điều 31 của Nghị định này có giá trị sử dụng nếu được cấp chưa quá 06 tháng, tính đến ngày nộp hồ sơ tại Cục Con nuôi.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:62"
+          ],
+          "quote": "2. Bỏ cụm từ \"của người đứng đầu tổ chức con nuôi nước ngoài theo quy định tại điểm e và\" tại khoản 3 Điều 5."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:34"
+          ],
+          "quote": "3. Phiếu lý lịch tư pháp của người đứng đầu tổ chức con nuôi nước ngoài theo quy định tại điểm e và của người dự kiến đứng đầu Văn phòng con nuôi nước ngoài tại Việt Nam theo quy định tại điểm g khoản 1 Điều 31 của Nghị định này có giá trị sử dụng nếu được cấp chưa quá 06 tháng, tính đến ngày nộp hồ sơ tại Cục Con nuôi."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_024:13",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:63"
+        ],
+        "quote": "3. Bãi bỏ khoản 3 Điều 3, Điều 11, điểm đ và điểm e khoản 1 Điều 31."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 3 / khoản 3",
+      "target_unit_ids": [
+        "v1:n12"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "3. Trong trường hợp không có đủ căn cứ để xác định trẻ em thuộc diện quy định tại khoản 1 Điều này, Cục Con nuôi thuộc Bộ Tư pháp (sau đây gọi là Cục Con nuôi) lấy ý kiến của cơ quan có thẩm quyền theo quy định của Luật Người Khuyết tật đối với trẻ em khuyết tật hoặc của chuyên gia y tế đối với trẻ em mắc bệnh hiểm nghèo.",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:63"
+          ],
+          "quote": "3. Bãi bỏ khoản 3 Điều 3, Điều 11, điểm đ và điểm e khoản 1 Điều 31."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:24"
+          ],
+          "quote": "3. Trong trường hợp không có đủ căn cứ để xác định trẻ em thuộc diện quy định tại khoản 1 Điều này, Cục Con nuôi thuộc Bộ Tư pháp (sau đây gọi là Cục Con nuôi) lấy ý kiến của cơ quan có thẩm quyền theo quy định của Luật Người Khuyết tật đối với trẻ em khuyết tật hoặc của chuyên gia y tế đối với trẻ em mắc bệnh hiểm nghèo."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_024:14",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:63"
+        ],
+        "quote": "3. Bãi bỏ khoản 3 Điều 3, Điều 11, điểm đ và điểm e khoản 1 Điều 31."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 11",
+      "target_unit_ids": [
+        "v1:n42"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 11. Cơ sở nuôi dưỡng được cho trẻ em làm con nuôi nước ngoài\n1. Cơ sở nuôi dưỡng được cho trẻ em làm con nuôi ở nước ngoài là cơ sở nuôi dưỡng được thành lập và hoạt động hợp pháp tại Việt Nam; có đủ điều kiện chăm sóc, nuôi dưỡng, giáo dục trẻ em theo quy định của pháp luật; có đội ngũ nhân viên đủ tiêu chuẩn về đạo đức, chuyên môn trong lĩnh vực chăm sóc, nuôi dưỡng, giáo dục trẻ em và am hiểu về lĩnh vực nuôi con nuôi nước ngoài; được Ủy ban nhân dân cấp tỉnh chỉ định cho trẻ em làm con nuôi ở nước ngoài.\n2. Sở Lao động - Thương binh và Xã hội chủ trì, phối hợp với Sở Tư pháp và cơ quan, tổ chức thành lập cơ sở nuôi dưỡng kiểm tra, đánh giá và báo cáo Ủy ban nhân dân cấp tỉnh xem xét, chỉ định cơ sở nuôi dưỡng được cho trẻ em làm con nuôi ở nước ngoài theo quy định tại khoản 1 Điều này.\n3. Sở Tư pháp thông báo cho Cục Con nuôi về danh sách cơ sở nuôi dưỡng được cho trẻ em làm con nuôi ở nước ngoài do Ủy ban nhân dân cấp tỉnh chỉ định để theo dõi và phối hợp quản lý.",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:63"
+          ],
+          "quote": "3. Bãi bỏ khoản 3 Điều 3, Điều 11, điểm đ và điểm e khoản 1 Điều 31."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:64",
+            "block:65",
+            "block:66",
+            "block:67"
+          ],
+          "quote": "Điều 11. Cơ sở nuôi dưỡng được cho trẻ em làm con nuôi nước ngoài\n1. Cơ sở nuôi dưỡng được cho trẻ em làm con nuôi ở nước ngoài là cơ sở nuôi dưỡng được thành lập và hoạt động hợp pháp tại Việt Nam; có đủ điều kiện chăm sóc, nuôi dưỡng, giáo dục trẻ em theo quy định của pháp luật; có đội ngũ nhân viên đủ tiêu chuẩn về đạo đức, chuyên môn trong lĩnh vực chăm sóc, nuôi dưỡng, giáo dục trẻ em và am hiểu về lĩnh vực nuôi con nuôi nước ngoài; được Ủy ban nhân dân cấp tỉnh chỉ định cho trẻ em làm con nuôi ở nước ngoài.\n2. Sở Lao động - Thương binh và Xã hội chủ trì, phối hợp với Sở Tư pháp và cơ quan, tổ chức thành lập cơ sở nuôi dưỡng kiểm tra, đánh giá và báo cáo Ủy ban nhân dân cấp tỉnh xem xét, chỉ định cơ sở nuôi dưỡng được cho trẻ em làm con nuôi ở nước ngoài theo quy định tại khoản 1 Điều này.\n3. Sở Tư pháp thông báo cho Cục Con nuôi về danh sách cơ sở nuôi dưỡng được cho trẻ em làm con nuôi ở nước ngoài do Ủy ban nhân dân cấp tỉnh chỉ định để theo dõi và phối hợp quản lý."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_024:15",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:63"
+        ],
+        "quote": "3. Bãi bỏ khoản 3 Điều 3, Điều 11, điểm đ và điểm e khoản 1 Điều 31."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 31 / khoản 1 / điểm đ",
+      "target_unit_ids": [
+        "v1:n136"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "đ) Báo cáo đánh giá về sự hiểu biết của các nhân viên xã hội và nhân viên pháp lý làm việc tại tổ chức con nuôi nước ngoài về các lĩnh vực pháp luật, văn hóa, xã hội của Việt Nam và pháp luật quốc tế về nuôi con nuôi;",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:63"
+          ],
+          "quote": "3. Bãi bỏ khoản 3 Điều 3, Điều 11, điểm đ và điểm e khoản 1 Điều 31."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:180"
+          ],
+          "quote": "đ) Báo cáo đánh giá về sự hiểu biết của các nhân viên xã hội và nhân viên pháp lý làm việc tại tổ chức con nuôi nước ngoài về các lĩnh vực pháp luật, văn hóa, xã hội của Việt Nam và pháp luật quốc tế về nuôi con nuôi;"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_024:16",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:63"
+        ],
+        "quote": "3. Bãi bỏ khoản 3 Điều 3, Điều 11, điểm đ và điểm e khoản 1 Điều 31."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 31 / khoản 1 / điểm e",
+      "target_unit_ids": [
+        "v1:n137"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "e) Lý lịch cá nhân, phiếu lý lịch tư pháp, bản sao văn bằng, chứng chỉ về trình độ chuyên môn của người đứng đầu tổ chức con nuôi nước ngoài;",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:63"
+          ],
+          "quote": "3. Bãi bỏ khoản 3 Điều 3, Điều 11, điểm đ và điểm e khoản 1 Điều 31."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:181"
+          ],
+          "quote": "e) Lý lịch cá nhân, phiếu lý lịch tư pháp, bản sao văn bằng, chứng chỉ về trình độ chuyên môn của người đứng đầu tổ chức con nuôi nước ngoài;"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ]
+}
