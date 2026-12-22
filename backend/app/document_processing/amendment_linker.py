@@ -304,6 +304,42 @@ def _misprints(scope, title):
     return not codes and not names and bool(re.search(rf'(?<![\d/]){serial}\s*/\s*{year}\s+{re.escape(symbol)}(?!\w)', scope, re.I))
 
 
+ENACTED_TARGET = re.compile(
+    rf'\bban\s+hành\s+{TITLE_KIND}\s+(?:sửa\s+đổi|bổ\s+sung)[^.;]*?\bmột\s+số\s+điều\s+của\s+'
+    rf'(?P<name>{TITLE_KIND}\s+[^.;,/\d]+?)\s+số\s+(?P<code>\d+/[^\s.,;]+)\s*(?:[.;,]|$)', re.I)
+
+
+def enacted_target(blocks):
+    """(name, text, block) of the document the enacting clause of S numbers, or None.
+
+    "Quốc hội ban hành Luật sửa đổi, bổ sung một số điều của Luật Tổ chức Tòa án
+    nhân dân số 34/2024/QH15." gives the number its own Điều 1 leaves out. The
+    clause is often broken over several paragraphs; block is the one that prints
+    the number.
+    """
+    text, starts = '', []
+    for block in blocks[:60]:
+        line = ' '.join(unicodedata.normalize('NFC', block['text']).split())
+        if re.match(r'Điều\s+\d', line, re.I):
+            break
+        starts.append((len(text), block))
+        text += line + ' '
+    found = [m for m in ENACTED_TARGET.finditer(text) if DOC_CODE.fullmatch(m['code'])]
+    if len(found) != 1:
+        return None
+    match = found[0]
+    block = [b for start, b in starts if start <= match.start('code')][-1]
+    return _normalize_identity(match['name']), match.group(), block
+
+
+def _names_enacted(scope, enacted):
+    """True when a heading ends with exactly the name the enacting clause numbers."""
+    if not enacted or DOC_CODE.search(scope):
+        return False
+    head = _normalize_identity(re.sub(r'\s+như\s+sau\s*:?\s*$', '', scope, flags=re.I))
+    return bool(re.search(rf'\bmột số điều của {re.escape(enacted[0])}$', head))
+
+
 def analyze_target_hint(text, scope):
     codes, names, explicit, prior_codes = _document_hint(text)
     used_scope = False
@@ -999,7 +1035,7 @@ def iter_directives(blocks, *, with_scope=False, with_parent=False):
     phrase_group = False
     consumed = -1
     grouped = {}
-    title = title_target(blocks)
+    title, enacted = title_target(blocks), enacted_target(blocks)
     blocks = _split_merged_commands(blocks)
     # The title of S ("Sửa đổi Điều 2 Nghị quyết số …") stands before the recitals
     # and repeats what the articles after them command.
@@ -1062,6 +1098,8 @@ def iter_directives(blocks, *, with_scope=False, with_parent=False):
                 not any(_document_hint(scope)[:3]) or _misprints(scope, title[0])):
             # Neither the command nor its heading names a document; the title does.
             scope, scope_block = title
+        elif not any(_document_hint(text)[:3]) and _names_enacted(scope, enacted):
+            _, scope, scope_block = enacted
         directive = block, text, scope, quote
         if with_parent:
             nested = grouped.get(index) or (_nested_target(parent, text) if point else None)
