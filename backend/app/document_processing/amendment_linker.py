@@ -185,37 +185,52 @@ RUNNING_HEADER = re.compile(r'^(?:\d+\s+)?CÔNG BÁO/Số\b[^\n]*$|^CÔNG BÁO/S
 PAGE_NUMBER = re.compile(r'^\d{1,4}$')
 
 
-def _page_furniture(blocks, position):
-    """A running header, or a bare page number printed beside one.
+HEADER_PAGE = re.compile(r'^(\d{1,4})\s+CÔNG BÁO/Số\b|^CÔNG BÁO/Số\b[^\n]*\s(\d{1,4})$')
 
-    A block of digits alone is payload ("30" days, an amount, a year) unless
-    the nearest non-empty neighbour is the gazette's running header.
+
+def _text(blocks, i):
+    return unicodedata.normalize('NFC', blocks[i]['text'].strip())
+
+
+def _header_pages(blocks, position):
+    """Page numbers printed in the running headers next to a block.
+
+    None when no neighbour is a running header; an empty set when a header is
+    there but prints no page number to check against.
     """
-    def text(i):
-        return unicodedata.normalize('NFC', blocks[i]['text'].strip())
+    pages = None
+    for step in (-1, 1):
+        i = position + step
+        while 0 <= i < len(blocks) and not _text(blocks, i):
+            i += step
+        if 0 <= i < len(blocks) and RUNNING_HEADER.fullmatch(_text(blocks, i)):
+            match = HEADER_PAGE.search(_text(blocks, i))
+            pages = (pages or set()) | ({match[1] or match[2]} if match else set())
+    return pages
 
-    current = text(position)
+
+def _page_furniture(blocks, position):
+    """A running header, or a bare page number confirmed by one.
+
+    Digits alone are payload ("30" days, a year) unless a neighbouring running
+    header prints that same page number. A different number, or a header with
+    no page number, keeps the block.
+    """
+    current = _text(blocks, position)
     if RUNNING_HEADER.fullmatch(current):
         return True
     if not PAGE_NUMBER.fullmatch(current):
         return False
-    for step in (-1, 1):
-        i = position + step
-        while 0 <= i < len(blocks) and not text(i):
-            i += step
-        if 0 <= i < len(blocks) and RUNNING_HEADER.fullmatch(text(i)):
-            return True
-    return False
+    pages = _header_pages(blocks, position)
+    return bool(pages) and str(int(current)) in {str(int(p)) for p in pages}
 
 
-def _skipped_page_numbers(blocks, refs):
-    """Bare digits between the cited blocks that were read as page numbers."""
+def _unverified_page_numbers(blocks, refs):
+    """Cited bare digits beside a header that prints no page number."""
     positions = {b['source_ref']: i for i, b in enumerate(blocks)}
-    cited = sorted(positions[r] for r in refs if r in positions)
-    if not cited:
-        return []
-    return [blocks[i]['text'].strip() for i in range(cited[0], cited[-1])
-            if blocks[i]['source_ref'] not in refs and PAGE_NUMBER.fullmatch(blocks[i]['text'].strip())]
+    return [_text(blocks, positions[r]) for r in refs if r in positions
+            and PAGE_NUMBER.fullmatch(_text(blocks, positions[r]))
+            and _header_pages(blocks, positions[r]) == set()]
 
 
 def _quoted(blocks, index):
@@ -895,11 +910,11 @@ def link_amendments(boundary, *, verified_base_number=None):
                 warnings.append(issue(*reason, aid))
             else:
                 warnings.append(issue('CONTEXT_NOT_CONFIRMED', item['review_reason'], aid))
-            skipped = _skipped_page_numbers(documents['s']['blocks'], quote[1]) if quote else []
-            if skipped:
-                warnings.append(issue('PAGE_NUMBER_SKIPPED',
-                                      f"Đã bỏ {', '.join(skipped)} vì nằm cạnh tiêu đề Công báo (coi là số trang); "
-                                      'kiểm tra lại nếu đó là nội dung.', aid))
+            unverified = _unverified_page_numbers(documents['s']['blocks'], quote[1]) if quote else []
+            if unverified:
+                warnings.append(issue('PAGE_NUMBER_UNVERIFIED',
+                                      f"Giữ {', '.join(unverified)} trong nội dung: nằm cạnh tiêu đề Công báo "
+                                      'nhưng tiêu đề không in số trang để đối chiếu; cần rà soát.', aid))
             validate_amendment(item, documents, boundary.clauses)
             items.append(item)
     if not items:

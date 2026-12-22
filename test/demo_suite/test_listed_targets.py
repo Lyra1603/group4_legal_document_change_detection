@@ -120,14 +120,29 @@ class ListedTargetApiTests(unittest.TestCase):
                 result, = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.'),
                                        'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Thời hạn là', value, 'ngày.”')
                 self.assertEqual(result['after_text'], f'1. Thời hạn là\n{value}\nngày.')
-                self.assertNotIn('PAGE_NUMBER_SKIPPED', self.warning_codes())
+                self.assertNotIn('PAGE_NUMBER_UNVERIFIED', self.warning_codes())
 
-    def test_page_number_beside_a_running_header_is_skipped(self):
-        result, = self.compare(base_docx('Điều 3. Phí', '1. Cũ.'),
-                               'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Phần đầu của câu', '74', '',
-                               'CÔNG BÁO/Số 695 + 696/Ngày 18-5-2025', 'và phần sau.”')
-        self.assertEqual(result['after_text'], '1. Phần đầu của câu\nvà phần sau.')
-        self.assertIn('PAGE_NUMBER_SKIPPED', self.warning_codes())
+    def page_break(self, number, header):
+        result, = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.'),
+                               'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Thời hạn là', number, '', header, 'ngày.”')
+        return result['after_text']
+
+    def test_number_confirmed_by_the_header_page_is_dropped(self):
+        self.assertEqual(self.page_break('73', 'CÔNG BÁO/Số 695 + 696/Ngày 18-5-2025\t73'),
+                         '1. Thời hạn là\nngày.')
+        self.assertEqual(self.page_break('74', '74\tCÔNG BÁO/Số 695 + 696/Ngày 18-5-2025'),
+                         '1. Thời hạn là\nngày.')
+        self.assertNotIn('PAGE_NUMBER_UNVERIFIED', self.warning_codes())
+
+    def test_number_that_differs_from_the_header_page_is_payload(self):
+        self.assertEqual(self.page_break('30', 'CÔNG BÁO/Số 695 + 696/Ngày 18-5-2025\t73'),
+                         '1. Thời hạn là\n30\nngày.')
+        self.assertNotIn('PAGE_NUMBER_UNVERIFIED', self.warning_codes())
+
+    def test_number_beside_a_header_without_page_is_kept_for_review(self):
+        self.assertEqual(self.page_break('30', 'CÔNG BÁO/Số 695 + 696/Ngày 18-5-2025'),
+                         '1. Thời hạn là\n30\nngày.')
+        self.assertIn('PAGE_NUMBER_UNVERIFIED', self.warning_codes())
 
     def test_article_said_to_be_supplemented_gains_the_quoted_clause(self):
         values = self.compare(base_docx('Điều 7. Sổ', '1. Có.', '6. Sáu.'),
