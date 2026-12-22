@@ -7,8 +7,16 @@ from data.gold.eval.layers.critical import critical
 from data.gold.eval.layers.semantic import semantic
 from data.gold.eval.metrics import bootstrap
 
+
+
+def critical_with_proposals(rows, config):
+    """Diagnostic only: C as if every model proposal were confirmed."""
+    return critical([dict(r, system_level=r.get('system_proposed_level')) for r in rows], config)
+
+
 LAYERS = {'B': (semantic, ('accuracy', 'macro_f1', 'micro_f1')),
-          'C': (critical, ('recall', 'precision'))}
+          'C': (critical, ('recall', 'precision')),
+          'C_PROPOSED': (critical_with_proposals, ('recall', 'precision'))}
 
 
 def report_outputs(path, folder, number, predictions, cfg):
@@ -37,10 +45,13 @@ def report_outputs(path, folder, number, predictions, cfg):
             raise ValueError(f'{path}: prediction differs from A at {aid}')
         changes = (result.get('semantic_diff') or {}).get('changes', [])
         groups = {a['field_group'] for change in changes for a in change['aspects'] if a['field_group']}
-        levels = [s['significance'] for s in result.get('scoring') or [] if s['significance']]
-        if not groups <= set(cfg['groups']) or not set(levels) <= set(cfg['levels']):
+        scoring = result.get('scoring') or []
+        levels = [s['significance'] for s in scoring if s['significance']]
+        proposed = levels + [s['proposed_significance'] for s in scoring if s.get('proposed_significance')]
+        if not groups <= set(cfg['groups']) or not set(proposed) <= set(cfg['levels']):
             raise ValueError(f'{path}: unexpected prediction taxonomy')
-        outputs[aid] = (sorted(groups) or None, max(levels, key=cfg['levels'].index, default=None))
+        highest = lambda values: max(values, key=cfg['levels'].index, default=None)
+        outputs[aid] = (sorted(groups) or None, highest(levels), highest(proposed))
     if outputs.keys() != expected.keys():
         raise ValueError(f'{path}: prediction set differs from A')
     return outputs
@@ -66,6 +77,8 @@ def measure_layers(data, cfg, layers):
 
 
 def assess(report, inputs, cfg, layers, reports):
+    # Official C reads significance only; proposals are scored beside it, never in it.
+    layers = [*layers, 'C_PROPOSED'] if 'C' in layers else list(layers)
     raters, data = {}, {}
     missing_labels, missing_reports = [], []
     if not cfg['critical_levels'] or not set(cfg['critical_levels']) <= set(cfg['levels']):
@@ -85,8 +98,8 @@ def assess(report, inputs, cfg, layers, reports):
             continue
         data[case] = []
         for row in items:
-            groups, level = outputs.get(row['prediction'], (None, None))
-            row.update(system_groups=groups, system_level=level)
+            groups, level, proposed = outputs.get(row['prediction'], (None, None, None))
+            row.update(system_groups=groups, system_level=level, system_proposed_level=proposed)
             if not row['gold_id']:
                 continue
             label = labels[row['gold_id']]

@@ -82,7 +82,7 @@ python data/gold/evaluate.py --reviewed-preview --split dev --layers A,B,C --rep
 
 - Thiếu bất kỳ phiếu cuối hoặc báo cáo nào thì B/C báo NOT_READY. Xem annotation_status trong JSON để biết ca còn thiếu. Có thể chạy trước khi có báo cáo để kiểm tra nhãn và đồng thuận.
 - B lấy hợp các field_group trong các aspects của mỗi chỉ dẫn. Accuracy yêu cầu trùng cả tập. Micro-F1 cộng TP, FP, FN theo nhãn. Macro-F1 lấy trung bình các nhóm xuất hiện trong gold hoặc dự đoán. Nhóm không xuất hiện ở cả hai phía có mẫu số bằng 0 và được loại khỏi trung bình.
-- C lấy significance cao nhất có giá trị trong scoring. Không dùng proposed_significance. Recall lấy số mục trọng yếu đạt ngưỡng chia cho số mục trọng yếu gold.
+- C lấy significance cao nhất có giá trị trong scoring. Không dùng proposed_significance. Khi chọn C, báo cáo có thêm mục `C_PROPOSED` chấm cùng cách nhưng tính cả proposed_significance của model. Mục này chỉ để chẩn đoán model, không phải điểm chính thức, vì đề xuất chưa được luật xác nhận. Recall lấy số mục trọng yếu đạt ngưỡng chia cho số mục trọng yếu gold.
 - Bản có điều kiện chỉ tính MATCH theo A lỏng. Bản đầu cuối tính mọi ID gold, kể cả MISSED. Thiếu đầu ra trên mục đã khớp được tính như không dự đoán. Nhãn dự đoán dư trên đúng mục bị tính FP ở B. Các dự đoán không ghép được với gold được theo dõi tại A.
 - Xem dev.json, items.csv và summary.md trong runtime/eval/abc. Báo cáo có khoảng 95% theo ca. Không dùng kết quả dev để công bố điểm test độc lập. Chưa có xác nhận chuyên gia thì chỉ dùng reviewed-preview.
 

@@ -125,6 +125,7 @@ class AnnotationTests(unittest.TestCase):
         assess(result, inputs, self.cfg, ['B', 'C'], self.base)
         self.assertEqual(result['B']['status'], 'NOT_READY')
         self.assertEqual(result['C']['status'], 'NOT_READY')
+        self.assertEqual(result['C_PROPOSED']['status'], 'NOT_READY')
 
     @patch('backend.app.schemas.s_report_validation.validate_s_report')
     def test_target_join_and_proposal_exclusion(self, validate):
@@ -148,6 +149,8 @@ class AnnotationTests(unittest.TestCase):
         validate.assert_called_once()
         self.assertEqual(result['B']['overall']['conditional']['accuracy'], 1)
         self.assertEqual(result['C']['overall']['conditional']['recall'], 0)
+        self.assertEqual(result['C_PROPOSED']['overall']['conditional']['recall'], 1)
+        self.assertEqual(items[0]['system_proposed_level'], 'CRITICAL')
         strict_cfg = dict(self.cfg, critical_levels=['CRITICAL'])
         assess(result, inputs, strict_cfg, ['C'], self.base)
         self.assertIsNone(result['C']['overall']['conditional']['recall'])
