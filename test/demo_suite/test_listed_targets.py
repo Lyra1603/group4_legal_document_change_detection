@@ -152,6 +152,20 @@ class ListedTargetApiTests(unittest.TestCase):
         self.assertEqual(result['after_text'], '1. Thời hạn là\nba mươi\nngày.')
         self.assertNotIn('PAGE_NUMBER_UNVERIFIED', self.warning_codes())
 
+    def test_numbers_around_one_header_do_not_confirm_each_other(self):
+        header = 'CÔNG BÁO/Số 695 + 696/Ngày 18-5-2025'
+        for lines, kept in [
+                (('30', header, '31'), '30\n31'),
+                # Another header confirms 31 only; 30 stays for review.
+                (('30', header, '31', 'hoặc', header, '32'), '30\nhoặc'),
+                # Either side could be the page: keep both.
+                ((header, '29', 'và', '30', header, '31', 'hoặc', header, '32'), '30\n31\nhoặc')]:
+            with self.subTest(lines=lines):
+                result, = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.'),
+                                       'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Thời hạn là', *lines, 'ngày.”')
+                self.assertIn(kept, result['after_text'])
+                self.assertIn('PAGE_NUMBER_UNVERIFIED', self.warning_codes())
+
     def test_number_that_breaks_the_page_run_is_kept_for_review(self):
         header = 'CÔNG BÁO/Số 295 + 296/Ngày 05-3-2015'
         result, = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.'),

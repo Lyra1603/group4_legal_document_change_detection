@@ -231,26 +231,41 @@ def _page_sequence(blocks):
     """Bare numbers beside page-less headers that continue the page count.
 
     Some gazettes print the page number on its own line next to a header that
-    has none. Such a number is a page only when the page numbers around it run
-    on by one (56, 57, 58); "30" between them stays payload.
+    has none. Such a number is a page only when the previous or next header
+    carries the adjacent page (56, 57, 58). Two numbers around one header
+    prove nothing about each other, and one header has one page: when both
+    sides could be it, neither is dropped.
     """
     # Computed per call and never cached across requests: it is reached only
     # for digits beside a page-less header, which is rare.
-    found = []
+    headers = []  # one {position: number} per running header, in order
     for i in range(len(blocks)):
         text = _text(blocks, i)
-        if RUNNING_HEADER.fullmatch(text):
-            match = HEADER_PAGE.search(text)
-            if match:
-                found.append((i, int(match[1] or match[2]), False))
-        elif PAGE_NUMBER.fullmatch(text) and _header_pages(blocks, i) == set():
-            found.append((i, int(text), True))
+        if not RUNNING_HEADER.fullmatch(text):
+            continue
+        match = HEADER_PAGE.search(text)
+        if match:
+            headers.append({i: int(match[1] or match[2])})
+            continue
+        beside = {}
+        for step in (-1, 1):
+            j = i + step
+            while 0 <= j < len(blocks) and not _text(blocks, j):
+                j += step
+            if 0 <= j < len(blocks) and PAGE_NUMBER.fullmatch(_text(blocks, j)):
+                beside[j] = int(_text(blocks, j))
+        headers.append(beside)
     pages = set()
-    for k, (i, number, bare) in enumerate(found):
-        before = found[k - 1][1] if k else None
-        after = found[k + 1][1] if k + 1 < len(found) else None
-        if bare and number - 1 == before or bare and after == number + 1:
-            pages.add(i)
+    for k, own in enumerate(headers):
+        confirmed = set()
+        for step in (-1, 1):
+            if not 0 <= k + step < len(headers):
+                continue
+            # A number standing between two headers is not independent evidence.
+            other = {n for j, n in headers[k + step].items() if j not in own}
+            confirmed |= {i for i, number in own.items() if number + step in other}
+        if len(confirmed) == 1:
+            pages |= confirmed
     return pages
 
 
