@@ -1,0 +1,93 @@
+"""Instructions that name several units, and target numbers inside a title."""
+import unittest
+from fastapi.testclient import TestClient
+from backend.demo import app
+from backend.app.schemas.report_validation import validate_report
+from backend.app.document_processing.amendment_linker import _named_codes, _split_payload, locator_list
+from test.demo_suite.test_web_demo import base_docx, amendment_docx
+
+
+class TitleNumberTests(unittest.TestCase):
+    def test_number_inside_the_target_title_is_not_a_second_target(self):
+        text = ('Bãi bỏ Điều 7 của Nghị định số 77/2001/NĐ-CP ngày 22 tháng 10 năm 2001 của Chính phủ '
+                'quy định chi tiết về đăng ký kết hôn theo Nghị quyết số 35/2000/QH10 của Quốc hội')
+        self.assertEqual(_named_codes(text), ['77/2001/NĐ-CP'])
+
+    def test_coordinated_targets_stay_separate(self):
+        self.assertEqual(len(_named_codes('Luật Đất đai số 31/2024/QH15, Luật Nhà ở số 27/2023/QH15')), 2)
+        self.assertEqual(len(_named_codes('Luật A số 1/2020/QH14 quy định về x và Luật B số 2/2021/QH15')), 2)
+
+    def test_prior_amending_number_without_title_words_is_kept(self):
+        self.assertEqual(len(_named_codes('Nghị định số 1/2020/NĐ-CP, Nghị định số 2/2021/NĐ-CP')), 2)
+
+
+class LocatorListTests(unittest.TestCase):
+    def test_smaller_units_bind_to_the_next_larger_one(self):
+        self.assertEqual(locator_list('Bãi bỏ điểm b khoản 7 Điều 6, khoản 2 Điều 12 của Thông tư số 8/2018/TT-BTP'),
+                         [('6', '7', 'b'), ('12', '2', None)])
+        self.assertEqual(locator_list('Bãi bỏ quy định tại điểm b khoản 1 Điều 1 và Điều 7 của Nghị định'),
+                         [('1', '1', 'b'), ('7', None, None)])
+        self.assertEqual(locator_list('Sửa đổi, bổ sung điểm a, điểm b khoản 4 Điều 17 như sau:'),
+                         [('17', '4', 'a'), ('17', '4', 'b')])
+
+    def test_bare_labels_repeat_the_level_before_them(self):
+        self.assertEqual(locator_list('Sửa đổi, bổ sung các khoản 5, 6, 7 Điều 34 như sau:'),
+                         [('34', '5', None), ('34', '6', None), ('34', '7', None)])
+
+    def test_unreadable_lists_are_not_guessed(self):
+        for text in ('Sửa đổi khoản 1 đến khoản 3 Điều 2', 'Sửa đổi điểm a Điều 3',
+                     'Sửa đổi khoản 1, điểm a khoản 2 Điều 3', 'Sửa đổi khoản 2 Điều 3 Mục 2'):
+            with self.subTest(text=text):
+                self.assertIsNone(locator_list(text))
+
+    def test_payload_splits_only_on_exactly_the_listed_labels(self):
+        keys = [('34', '5', None), ('34', '6', None)]
+        parts = _split_payload('Điều 34. Tên\n5. Năm.\ntiếp\n6. Sáu.', keys)
+        self.assertEqual(parts, {keys[0]: '5. Năm.\ntiếp', keys[1]: '6. Sáu.'})
+        self.assertIsNone(_split_payload('5. Năm.\n7. Bảy.', keys))
+        self.assertIsNone(_split_payload('Lời dẫn\n5. Năm.\n6. Sáu.', keys))
+
+
+class ListedTargetApiTests(unittest.TestCase):
+    def compare(self, base, *s):
+        with TestClient(app) as client:
+            response = client.post('/api/compare', files={'doc_v1': ('v1.docx', base),
+                                                          'doc_s': ('s.docx', amendment_docx(*s))})
+        self.assertEqual(response.status_code, 200, response.text[:500])
+        report = response.json(); validate_report(report)
+        return [r['amendment'] for r in report['results']]
+
+    def test_one_instruction_over_existing_and_new_clauses(self):
+        values = self.compare(base_docx('Điều 3. Phí', '5. Cũ năm.'),
+                              'Sửa đổi, bổ sung các khoản 5, 6 Điều 3 như sau:',
+                              '“Điều 3. Phí', '5. Mới năm.', '6. Mới sáu.”')
+        self.assertEqual([(v['operation'], v['target_locator'].split(' (')[0]) for v in values],
+                         [('AMEND', 'Điều 3 / khoản 5'), ('ADD', 'Điều 3 / khoản 6')])
+        self.assertEqual([v['after_text'] for v in values], ['5. Mới năm.', '6. Mới sáu.'])
+        self.assertEqual(values[0]['before_text'], '5. Cũ năm.')
+        self.assertEqual(len({v['amendment_id'] for v in values}), 2)
+        self.assertTrue(all(v['needs_review'] for v in values))
+
+    def test_mislabelled_shared_payload_keeps_every_unit_for_review(self):
+        values = self.compare(base_docx('Điều 3. Phí', '5. Cũ năm.', '6. Cũ sáu.'),
+                              'Sửa đổi các khoản 5, 6 Điều 3 như sau:', '“5. Mới năm.', '7. Lạ.”')
+        self.assertEqual(len(values), 2)
+        self.assertTrue(all(v['after_text'] is None for v in values))
+
+    def test_points_across_articles_are_listed_separately(self):
+        values = self.compare(base_docx('Điều 1. Một', '1. Khoản.', 'a) A.', 'b) B.', 'Điều 2. Hai', 'Nội dung.'),
+                              'Bãi bỏ điểm b khoản 1 Điều 1 và Điều 2 của Văn bản mẫu A.')
+        self.assertEqual([v['target_locator'] for v in values], ['Điều 1 / khoản 1 / điểm b', 'Điều 2'])
+        self.assertTrue(all(v['operation'] == 'REPEAL' for v in values))
+
+    def test_article_said_to_be_supplemented_gains_the_quoted_clause(self):
+        values = self.compare(base_docx('Điều 7. Sổ', '1. Có.', '6. Sáu.'),
+                              'Điều 7 được bổ sung như sau:', '“7. Bảy mới.”')
+        value, = values
+        self.assertEqual(value['operation'], 'ADD')
+        self.assertTrue(value['target_locator'].startswith('Điều 7 / khoản 7'))
+        self.assertEqual(value['after_text'], '7. Bảy mới.')
+
+
+if __name__ == '__main__':
+    unittest.main()

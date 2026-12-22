@@ -74,6 +74,29 @@ def _split_target_and_prior(target):
     return target, []
 
 
+# A target document is named by its number, then its date, issuer and title.
+# A number that appears only after the title has started belongs to that title
+# ("... quy định chi tiết ... thi hành Nghị quyết số 35/2000/QH10") and is not a
+# second target. Coordinated targets ("Luật A số X, Luật B số Y") have no title
+# words between them and stay separate, so they still block a single target.
+TITLE_WORDS = re.compile(r'\b(?:quy\s+định|hướng\s+dẫn|về\s+việc|thi\s+hành|theo)\b', re.I)
+COORDINATED_TARGET = re.compile(
+    r'(?:,|\bvà\b)\s*(?:Bộ\s+luật|Luật|Pháp\s+lệnh|Nghị\s+định|Nghị\s+quyết|Thông\s+tư(?:\s+liên\s+tịch)?|'
+    r'Quyết\s+định)\b[^,;]{0,80}?\bsố\s*$', re.I)
+
+
+def _named_codes(target):
+    matches = list(DOC_CODE.finditer(target))
+    if not matches:
+        return []
+    kept = [matches[0]]
+    for match in matches[1:]:
+        between = target[kept[-1].end():match.start()]
+        if not TITLE_WORDS.search(between) or COORDINATED_TARGET.search(between):
+            kept.append(match)
+    return [match.group() for match in kept]
+
+
 def _document_hint(text):
     """Read only the target part of a phrase command, not its quoted payload."""
     phrase = PHRASE.search(text)
@@ -82,7 +105,7 @@ def _document_hint(text):
     raw_target = re.split(r'\bnhư sau\s*:', raw_target, maxsplit=1, flags=re.I)[0]
     target, prior_codes = _split_target_and_prior(raw_target)
     target = REFERENCE_CLAUSE.split(target, maxsplit=1)[0]
-    codes = list(dict.fromkeys(normalize_document_number(code) for code in DOC_CODE.findall(target)))
+    codes = list(dict.fromkeys(normalize_document_number(code) for code in _named_codes(target)))
     prior_codes = [code for code in prior_codes if code not in codes]
     names = list(dict.fromkeys(_normalize_identity(m.group()) for m in DOCUMENT_NAME.finditer(target)))
     return codes, names, bool(DOCUMENT_REFERENCE.search(target)), prior_codes
@@ -515,6 +538,202 @@ def _article_body(content, article):
     return content
 
 
+LOCATOR_TOKEN = re.compile(r'\b(?:(?P<kind>Điều|khoản|điểm)\s+)?(?P<label>\d+[a-zđ]?|[a-zđ])(?=$|[\s,.;:])', re.I)
+LOCATOR_GAP = re.compile(r'\s*(?:,|\bvà\b)?\s*(?:các\s+)?', re.I)
+LOCATOR_END = re.compile(
+    r'\s+(?:(?:của|tại)\s+)?(?:Bộ\s+luật|Luật|Pháp\s+lệnh|Nghị\s+định|Nghị\s+quyết|Thông\s+tư|Quyết\s+định|văn\s+bản)\b'
+    r'|\s+(?:như\s+sau|vào)\b|\s*[.;:]\s*$', re.I)
+RANK = {'điểm': 0, 'khoản': 1, 'điều': 2}
+
+
+def locator_list(text):
+    """Read an explicit list of addresses, e.g. "điểm b khoản 7 Điều 6, khoản 2 Điều 12".
+
+    Vietnamese names a unit from the smallest level up, so a point binds to the
+    next khoản and every khoản to the next Điều. A bare label repeats the level
+    before it ("các khoản 5, 6, 7 Điều 34"). Anything else between addresses
+    (a range "đến", a Mục, a Phụ lục, free text) makes the list unreadable, and
+    the caller keeps the instruction for review instead of guessing.
+    """
+    start = re.search(r'\b(?:Điều|khoản|điểm)\s+(?:\d|[a-zđ]\b)', text, re.I)
+    if not start:
+        return None
+    tail = text[start.start():]
+    end = LOCATOR_END.search(tail)
+    tail = tail[:end.start()] if end else tail
+    keys, points, clauses, kind, position = [], [], [], None, 0
+    while position < len(tail):
+        gap = LOCATOR_GAP.match(tail, position)
+        position = gap.end()
+        if position >= len(tail):
+            break
+        token = LOCATOR_TOKEN.match(tail, position)
+        if not token:
+            return None
+        if token['kind']:
+            kind = token['kind'].casefold()
+        if kind is None:
+            return None
+        label = token['label'].casefold()
+        if (kind == 'điểm') != bool(re.fullmatch(r'[a-zđ]', label)):
+            return None
+        if kind == 'điểm':
+            if clauses:
+                return None  # a point after a khoản would bind to a later khoản: ambiguous
+            points.append(label)
+        elif kind == 'khoản':
+            clauses.append((label, points))
+            points = []
+        else:
+            if points:
+                return None  # "điểm a Điều 3" has no khoản to hold the point
+            for clause, clause_points in clauses or [(None, [])]:
+                keys.extend((label, clause, point) for point in clause_points or [None])
+            clauses = []
+        position = token.end()
+    if points or clauses or not keys:
+        return None
+    return list(dict.fromkeys(keys))
+
+
+def _split_payload(value, keys):
+    """Give each listed unit its own labelled part of one quoted payload."""
+    level = 2 if all(k[2] for k in keys) else 1 if all(k[1] and not k[2] for k in keys) else None
+    if level is None or len({k[:level] for k in keys}) != 1:
+        return None
+    lines = value.strip().splitlines()
+    if lines and re.match(rf'^Điều\s+{re.escape(keys[0][0])}\s*[.:]', lines[0], re.I):
+        lines = lines[1:]  # the payload may repeat the article title for context
+    if level == 2 and lines and re.match(rf'^{re.escape(keys[0][1])}\s*[.)]\s', lines[0]):
+        lines = lines[1:]
+    label = re.compile(r'^([a-zđ])\)\s' if level == 2 else r'^(\d+[a-zđ]?)\s*[.]\s', re.I)
+    parts = []
+    for line in lines:
+        found = label.match(line.strip())
+        if found:
+            parts.append([found[1].casefold(), line])
+        elif parts:
+            parts[-1][1] += '\n' + line
+        else:
+            return None
+    if [part[0] for part in parts] != [k[level] for k in keys]:
+        return None
+    return {key: text for key, (_, text) in zip(keys, parts)}
+
+
+def _added_clauses(key, text, quote, v1_units):
+    """"Điều 7 được bổ sung như sau: “7. …”" adds clause 7 to an existing Điều 7."""
+    if key[1] or not quote or len(v1_units.get(key, [])) != 1:
+        return None
+    if not re.fullmatch(rf'(?:Điều\s+{re.escape(key[0])}\s+được\s+bổ\s+sung|Bổ\s+sung\s+Điều\s+{re.escape(key[0])})'
+                        r'\s+như\s+sau\s*:', text, re.I):
+        return None
+    labels = re.findall(r'(?m)^\s*(\d+[a-zđ]?)\s*[.]\s', quote[0])
+    keys = [(key[0], label.casefold(), None) for label in labels]
+    if not keys or not re.match(r'^\s*\d', quote[0]) or any(v1_units.get(k) for k in keys):
+        return None
+    return keys
+
+
+def _link_target(item, key, text, quote, phrase, supported_operation, v1_units, identified=False):
+    """Link one resolved address of V1; return the reason it stays unapplied, if any."""
+    reason = None
+    locators = [key[0]]
+    clauses = [key[1]] if key[1] else []
+    points = [key[2]] if key[2] else []
+    targets = v1_units.get(key, [])
+    if item['operation'] == 'ADD' and not targets and not phrase:
+        reason = _link_new_unit(item, key, clauses, points, text, quote, v1_units)
+    elif len(targets) != 1:
+        reason = _target_location_issue(targets)
+    else:
+        target = targets[0]
+        item.update(applicability='APPLIES', target_locator=target['id'], target_unit_ids=[target['unit_id']])
+        item['evidence'].append({'document_id': 'v1', 'source_refs': target['source_refs'],
+                                 'quote': target['content']})
+        # A plain repeal whose target document is named by number removes the whole
+        # addressed unit. Any condition, date or exception may narrow it, so
+        # those stay unapplied.
+        if (item['operation'] == 'REPEAL'
+                and re.match(r'^Bãi bỏ\s+(?:quy định tại\s+)?(?:các\s+)?(?:Điều|khoản|điểm)\s', text, re.I)
+                and identified
+                and not re.search(r'\b(?:trừ|ngoại trừ|riêng|một phần|kể từ|nếu|trong trường hợp|từ ngày|nhưng)\b', text, re.I)):
+            item.update(before_text=target['content'], after_basis='ABSENT')
+        elif not supported_operation:
+            reason = ('UNSUPPORTED_OPERATION', 'Demo chưa hỗ trợ thao tác này; giữ chỉ dẫn và đích, không tự chuyển thành AMEND.')
+        else:
+            if phrase and target['content'].count(phrase['old']) == 1:
+                item.update(before_text=target['content'], after_text=target['content'].replace(phrase['old'], phrase['new'], 1), after_basis='DERIVED')
+            elif phrase:
+                reason = ('PHRASE_NOT_UNIQUE', 'Cụm từ cũ không xuất hiện đúng một lần ở đích; chưa áp dụng sửa đổi.')
+            elif quote:
+                value, refs, _ = quote
+                if clauses and not points:
+                    value = _aligned_clause(value, locators[0], clauses[0])
+                prefix = rf'^{re.escape(points[0])}\)' if points else rf'^{re.escape(clauses[0])}\.' if clauses else rf'^Điều\s+{re.escape(locators[0])}\s*[.:]'
+                labelled = re.search(prefix, value.strip(), re.I)
+                clause_led_article = (not clauses and not points
+                    and (_article_replacement_without_heading(text, locators[0], value)
+                         or (re.fullmatch(r'Sửa đổi Điều\s+' + re.escape(locators[0]) + r'\s+như sau\s*:', text, re.I)
+                             and not re.search(r'(?m)^Điều\s+\d+', value)
+                             and not re.match(r'^\d+[.)]', value.strip()))))
+                # A single unnumbered sentence may replace a numbered clause.
+                # Retain only the verified V1 label, never invent a source quotation.
+                old_label = re.match(r'^(\d+[a-zđ]?\.\s+)', target['content'], re.I)
+                if (clauses and not points and old_label
+                        and old_label[1].strip() == clauses[0] + '.'
+                        and re.fullmatch(r'Sửa đổi khoản\s+\d+[a-zđ]?\s+Điều\s+\d+[a-zđ]?\s+như sau:', text, re.I)
+                        and not ACTION.search(value) and not LOCATOR.search(value)
+                        and value[:1].isupper() and re.fullmatch(r'[^.\n]+[.]', value)
+                        and not re.match(r'(?i)(?:Điều|Khoản|Điểm|Mục|Chương)\b|[a-zđ]\)', value)):
+                    item.update(before_text=target['content'], after_text=old_label[1]+value,
+                                after_basis='DERIVED')
+                    item['evidence'].append({'document_id': 's', 'source_refs': refs, 'quote': value})
+                elif not labelled and not clause_led_article:
+                    reason = ('QUOTED_TARGET_MISMATCH', 'Nhãn của nội dung trích dẫn không khớp đơn vị đích; chưa hỗ trợ đánh lại số.')
+                else:
+                    before = target['content']
+                    if clause_led_article and _article_replacement_without_heading(text, locators[0], value):
+                        before = _article_body(before, locators[0])
+                    item.update(before_text=before, after_text=value, after_basis='QUOTED')
+                    item['evidence'].append({'document_id': 's', 'source_refs': refs, 'quote': value})
+            else:
+                reason = ('UNSUPPORTED_INSTRUCTION', 'Chưa nhận được một lệnh thay cụm từ hoặc đoạn thay thế trích nguyên văn đóng/mở đầy đủ.')
+    return reason
+
+
+def _link_listed(item, keys, text, quote, supported_operation, v1_units, identified=False):
+    """One instruction naming several units yields one reviewed item per unit.
+
+    A shared quoted payload is split only when its labels are exactly the listed
+    units, in order; otherwise every unit stays visible with the mismatch.
+    "Sửa đổi, bổ sung" covers both kinds of unit, so a listed unit that V1 has is
+    amended and one V1 lacks is added. A repeal needs no payload.
+    """
+    payload = _split_payload(quote[0], keys) if quote else None
+    combined = re.match(r'^Sửa đổi,\s*bổ sung\b', text, re.I)
+    outputs = []
+    for key in keys:
+        part = dict(item, instruction=dict(item['instruction']), evidence=list(item['evidence']),
+                    context=dict(item['context']))
+        operation, supported = item['operation'], supported_operation
+        if combined and not v1_units.get(key):
+            operation = 'ADD'
+        elif combined:
+            operation = 'AMEND'
+        part['operation'] = operation
+        if operation != 'REPEAL' and quote and payload is None:
+            outputs.append((part, ('QUOTED_TARGET_MISMATCH',
+                                   'Nội dung trích dẫn không tách đúng theo từng đơn vị được liệt kê.')))
+            continue
+        unit_quote = (payload[key], quote[1], quote[2]) if payload else quote
+        if operation == 'ADD' and v1_units.get(key):
+            outputs.append((part, ('ADD_TARGET_EXISTS', 'V1 đã có đơn vị được chỉ dẫn bổ sung.')))
+            continue
+        outputs.append((part, _link_target(part, key, text, unit_quote, None, supported, v1_units, identified)))
+    return outputs
+
+
 def link_amendments(boundary, *, verified_base_number=None):
     documents, units = boundary.documents, boundary.units
     base_header, base_numbers = base_document_numbers(documents['v1']['blocks'])
@@ -573,6 +792,8 @@ def link_amendments(boundary, *, verified_base_number=None):
                 'after_basis': 'UNRESOLVED', 'evidence': [instruction, *scope_evidence], 'effect_info': [],
                 'context': {'general_context': '', 'evidence': [], 'references': []},
                 'needs_review': True, 'review_reason': 'Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.'}
+        outputs = None
+        identified = applicability == 'APPLIES' and len(target_hint(text, scope)[0]) == 1
         locator_text = QUOTED_TEXT.sub(' ', phrase['locator'] if phrase else text)
         locator_text = re.split(r'\bnhư sau\s*:', locator_text, maxsplit=1, flags=re.I)[0]
         if re.match(r'^Bổ sung\b', text, re.I):
@@ -594,71 +815,28 @@ def link_amendments(boundary, *, verified_base_number=None):
         elif (len(locators) != 1 or len(clauses) > 1 or len(points) > 1 or (points and not clauses)
               or LOCATOR_LIST.search(locator_text)
               or re.search(r'\b(?:Phụ lục|Mẫu số|Tiểu mục|Mục)\s+\w', locator_text, re.I)):
-            reason = ('UNSUPPORTED_LOCATOR', 'Demo cần đúng một Điều, tùy chọn một khoản và một điểm; chưa hỗ trợ nhiều đích.')
+            keys = None if phrase or re.search(r'\b(?:Phụ lục|Mẫu số|Tiểu mục|Mục)\s+\w', locator_text, re.I) \
+                else locator_list(locator_text)
+            if keys and len(keys) > 1:
+                outputs = _link_listed(item, keys, text, quote, supported_operation, units['v1'], identified)
+            else:
+                reason = ('UNSUPPORTED_LOCATOR', 'Demo cần đúng một Điều, tùy chọn một khoản và một điểm; chưa hỗ trợ nhiều đích.')
         else:
             key = (locators[0].casefold(), clauses[0].casefold() if clauses else None, points[0].casefold() if points else None)
-            targets = units['v1'].get(key, [])
-            if item['operation'] == 'ADD' and not targets and not phrase:
-                reason = _link_new_unit(item, key, clauses, points, text, quote, units['v1'])
-            elif len(targets) != 1:
-                reason = _target_location_issue(targets)
+            added = None if phrase or item['operation'] != 'ADD' else _added_clauses(key, text, quote, units['v1'])
+            if added:
+                outputs = _link_listed(item, added, text, quote, supported_operation, units['v1'], identified)
             else:
-                target = targets[0]
-                item.update(applicability='APPLIES', target_locator=target['id'], target_unit_ids=[target['unit_id']])
-                item['evidence'].append({'document_id': 'v1', 'source_refs': target['source_refs'],
-                                         'quote': target['content']})
-                if (item['operation'] == 'REPEAL' and not clauses and not points
-                        and re.fullmatch(r'Bãi bỏ Điều\s+\d+[a-zđ]?\s+của\s+(?:Thông tư|Nghị định|Luật)\s+số\s+.+', text, re.I)
-                        and len(DOC_CODE.findall(text)) == 1
-                        and not re.search(r'\b(?:trừ|ngoại trừ|riêng|một phần|kể từ|nếu|trong trường hợp|từ ngày|nhưng)\b', text, re.I)):
-                    item.update(before_text=target['content'], after_basis='ABSENT')
-                elif not supported_operation:
-                    reason = ('UNSUPPORTED_OPERATION', 'Demo chưa hỗ trợ thao tác này; giữ chỉ dẫn và đích, không tự chuyển thành AMEND.')
-                else:
-                    if phrase and target['content'].count(phrase['old']) == 1:
-                        item.update(before_text=target['content'], after_text=target['content'].replace(phrase['old'], phrase['new'], 1), after_basis='DERIVED')
-                    elif phrase:
-                        reason = ('PHRASE_NOT_UNIQUE', 'Cụm từ cũ không xuất hiện đúng một lần ở đích; chưa áp dụng sửa đổi.')
-                    elif quote:
-                        value, refs, _ = quote
-                        if clauses and not points:
-                            value = _aligned_clause(value, locators[0], clauses[0])
-                        prefix = rf'^{re.escape(points[0])}\)' if points else rf'^{re.escape(clauses[0])}\.' if clauses else rf'^Điều\s+{re.escape(locators[0])}\s*[.:]'
-                        labelled = re.search(prefix, value.strip(), re.I)
-                        clause_led_article = (not clauses and not points
-                            and (_article_replacement_without_heading(text, locators[0], value)
-                                 or (re.fullmatch(r'Sửa đổi Điều\s+' + re.escape(locators[0]) + r'\s+như sau\s*:', text, re.I)
-                                     and not re.search(r'(?m)^Điều\s+\d+', value)
-                                     and not re.match(r'^\d+[.)]', value.strip()))))
-                        # A single unnumbered sentence may replace a numbered clause.
-                        # Retain only the verified V1 label, never invent a source quotation.
-                        old_label = re.match(r'^(\d+[a-zđ]?\.\s+)', target['content'], re.I)
-                        if (clauses and not points and old_label
-                                and old_label[1].strip() == clauses[0] + '.'
-                                and re.fullmatch(r'Sửa đổi khoản\s+\d+[a-zđ]?\s+Điều\s+\d+[a-zđ]?\s+như sau:', text, re.I)
-                                and not ACTION.search(value) and not LOCATOR.search(value)
-                                and value[:1].isupper() and re.fullmatch(r'[^.\n]+[.]', value)
-                                and not re.match(r'(?i)(?:Điều|Khoản|Điểm|Mục|Chương)\b|[a-zđ]\)', value)):
-                            item.update(before_text=target['content'], after_text=old_label[1]+value,
-                                        after_basis='DERIVED')
-                            item['evidence'].append({'document_id': 's', 'source_refs': refs, 'quote': value})
-                        elif not labelled and not clause_led_article:
-                            reason = ('QUOTED_TARGET_MISMATCH', 'Nhãn của nội dung trích dẫn không khớp đơn vị đích; chưa hỗ trợ đánh lại số.')
-                        else:
-                            before = target['content']
-                            if clause_led_article and _article_replacement_without_heading(text, locators[0], value):
-                                before = _article_body(before, locators[0])
-                            item.update(before_text=before, after_text=value, after_basis='QUOTED')
-                            item['evidence'].append({'document_id': 's', 'source_refs': refs, 'quote': value})
-                    else:
-                        reason = ('UNSUPPORTED_INSTRUCTION', 'Chưa nhận được một lệnh thay cụm từ hoặc đoạn thay thế trích nguyên văn đóng/mở đầy đủ.')
-        if reason:
-            item['review_reason'] = reason[1]
-            warnings.append(issue(*reason, aid))
-        else:
-            warnings.append(issue('CONTEXT_NOT_CONFIRMED', item['review_reason'], aid))
-        validate_amendment(item, documents, boundary.clauses)
-        items.append(item)
+                reason = _link_target(item, key, text, quote, phrase, supported_operation, units['v1'], identified)
+        for offset, (item, reason) in enumerate(outputs or [(item, reason)]):
+            aid = item['amendment_id'] = f"s:amendment_{len(items)+1}"
+            if reason:
+                item['review_reason'] = reason[1]
+                warnings.append(issue(*reason, aid))
+            else:
+                warnings.append(issue('CONTEXT_NOT_CONFIRMED', item['review_reason'], aid))
+            validate_amendment(item, documents, boundary.clauses)
+            items.append(item)
     if not items:
         warnings.append(issue('INSTRUCTIONS_NOT_RECOGNIZED', 'Chưa nhận diện được chỉ dẫn thuộc mẫu hỗ trợ; không được kết luận văn bản không có thay đổi.'))
     return items, warnings
