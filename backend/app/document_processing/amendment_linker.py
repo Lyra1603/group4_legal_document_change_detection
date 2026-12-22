@@ -211,8 +211,49 @@ def _article_replacement_without_heading(text, article, value):
     return all(left < right for left, right in zip(labels, labels[1:]))
 
 
-def iter_directives(blocks, *, with_scope=False):
+# Only a numbered grouping command can supply the missing article of a
+# lettered child. The article heading of S is never itself a target.
+CLAUSE_LIST = (r'(?:các\s+)?khoản\s+(\d+[a-zđ]?'
+               r'(?:\s*(?:,|và)\s*(?:khoản\s+)?\d+[a-zđ]?)*)')
+PARENT_ARTICLE = re.compile(
+    r'(?:Điều\s+(?P<passive>\d+[a-zđ]?)\s+được\s+sửa đổi(?:,\s*bổ sung)?|'
+    r'Sửa đổi(?:,\s*bổ sung)?\s+(?:(?:một số (?:điểm, )?khoản của|'
+    rf'{CLAUSE_LIST}\s+và bổ sung {CLAUSE_LIST}\s+vào)\s+)?'
+    r'Điều\s+(?P<active>\d+[a-zđ]?))\s+như sau\s*:', re.I)
+CHILD_COMMAND = re.compile(
+    rf'(?:(?:Sửa đổi(?:,\s*bổ sung)?|Bổ sung)\s+{CLAUSE_LIST}|'
+    r'(?:Điểm\s+[a-zđ]\s+)?khoản\s+(\d+[a-zđ]?)\s+được sửa đổi(?:,\s*bổ sung)?)'
+    r'\s+như sau\s*:', re.I)
+
+
+def _nested_target(parent, text):
+    child = CHILD_COMMAND.fullmatch(text)
+    if not parent or not child:
+        return None
+    heading, block = parent
+    if heading[2]:
+        # An explicit parent list constrains both the action and its clause numbers.
+        allowed = heading[3] if _operation(text)[0] == 'ADD' else heading[2]
+        labels = re.compile(r'\d+[a-zđ]?', re.I)
+        if not set(labels.findall(child[1] or child[2])) <= set(labels.findall(allowed)):
+            return None
+    return heading['active'] or heading['passive'], block
+
+
+def _planning_text(text, parent):
+    if parent:
+        head = re.split(r'\s+như sau\s*:', text, flags=re.I)[0]
+        text = f'{head} Điều {parent[0]} như sau:'
+    # Restrict the combined verb to nested clauses and explicit point lists.
+    # Clause lists outside a parent can mix existing and new clauses.
+    if parent or re.match(r'^Sửa đổi,\s*bổ sung\s+(?:các\s+)?điểm\s+', text, re.I):
+        return re.sub(r'^Sửa đổi,\s*bổ sung\s+', 'Sửa đổi ', text, flags=re.I)
+    return text
+
+
+def iter_directives(blocks, *, with_scope=False, with_parent=False):
     """Yield the same source-bound directives for lookup and pairwise linking."""
+    parent = None
     article_scope = None
     clause_scope = None
     inside_clause = False
@@ -223,6 +264,8 @@ def iter_directives(blocks, *, with_scope=False):
         if index <= consumed:
             continue
         point = POINT_HEADING.match(raw)
+        if not point and raw.strip():
+            parent = None
         if ARTICLE_HEADING.match(raw):
             article_scope = (text, block) if ACTION.search(text) else None
             clause_scope = None
@@ -247,7 +290,17 @@ def iter_directives(blocks, *, with_scope=False):
             clause_scope = (text, block)
         if (re.search(r'một số điều', text, re.I) and not LOCATOR.search(text)) or phrase_group and not point:
             continue
+        if CLAUSE_HEADING.match(raw) and not quote and index + 1 < len(blocks):
+            match = PARENT_ARTICLE.fullmatch(text)
+            child = blocks[index + 1]['text']
+            if match and POINT_HEADING.match(child) and _nested_target((match, block), _body(child)):
+                parent = (match, block)
+                continue
         directive = block, text, scope, quote
+        if with_parent:
+            nested = _nested_target(parent, text) if point else None
+            yield (*directive, scope_block, nested)
+            continue
         yield (*directive, scope_block) if with_scope else directive
 
 
@@ -432,13 +485,17 @@ def link_amendments(boundary, *, verified_base_number=None):
     if not base_numbers and verified_base_number:
         base_numbers = [verified_base_number]
     items, warnings = [], []
-    for block, text, scope, quote, scope_block in iter_directives(documents['s']['blocks'], with_scope=True):
+    for block, text, scope, quote, scope_block, parent in iter_directives(documents['s']['blocks'], with_parent=True):
         raw = block['text']
         instruction = {'document_id': 's', 'source_refs': [block['source_ref']], 'quote': raw}
         scope_evidence = []
         if scope_block is not None and scope_block is not block and analyze_target_hint(text, scope)[3]:
             scope_evidence.append(dict(document_id='s', source_refs=[scope_block['source_ref']],
                                        quote=scope_block['text']))
+        if parent:
+            article, header = parent
+            scope_evidence.append(dict(document_id='s', source_refs=[header['source_ref']],
+                                       quote=header['text']))
         if WHOLE_PHRASE.fullmatch(text):
             planned, issues = _link_whole_phrase(boundary,block,text,scope,base_header,base_numbers,len(items))
             for value in planned:
@@ -461,7 +518,8 @@ def link_amendments(boundary, *, verified_base_number=None):
                 continue
         atomic, article_issue = plan_article_addition(text, quote)
         if atomic is None and article_issue is None:
-            atomic = plan(text, quote)
+            planning_text = _planning_text(text, parent) if applicability == 'APPLIES' else text
+            atomic = plan(planning_text, quote)
         if atomic is not None:
             planned, issues = link_plans(atomic, instruction=instruction,
                 applicability=applicability, document=document, identity_reason=reason,
@@ -484,7 +542,7 @@ def link_amendments(boundary, *, verified_base_number=None):
         if re.match(r'^Bổ sung\b', text, re.I):
             # "sau Điều 10" says where the new unit goes; it is not a second target.
             locator_text = ADD_ANCHOR.sub(' ', locator_text)
-        locators = LOCATOR.findall(locator_text)
+        locators = LOCATOR.findall(locator_text) or ([article] if parent else [])
         clauses, points = CLAUSE.findall(locator_text), POINT.findall(locator_text)
         item['target_document'] = document
         item['operation'], supported_operation = _operation(text)
