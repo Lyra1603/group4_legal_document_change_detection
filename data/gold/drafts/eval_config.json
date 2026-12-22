@@ -1,0 +1,40 @@
+{
+  "splits": {
+    "dev": [
+      "case_017",
+      "case_018",
+      "case_019",
+      "case_020"
+    ],
+    "test": []
+  },
+  "bootstrap": {
+    "samples": 1000,
+    "seed": 20261222
+  },
+  "taxonomy_version": "groups-v1",
+  "groups": [
+    "SUBJECT_OBJECT",
+    "RIGHTS_DUTIES_ACTIONS",
+    "CONDITIONS_EXCEPTIONS",
+    "TIME_QUANTITY",
+    "PROCEDURE_AUTHORITY",
+    "CONSEQUENCES_SANCTIONS",
+    "DEFINITIONS_REFERENCES",
+    "SCOPE_EFFECT_TRANSITION"
+  ],
+  "levels": [
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "CRITICAL"
+  ],
+  "critical_levels": [
+    "HIGH",
+    "CRITICAL"
+  ],
+  "annotation_critical_levels": [
+    "HIGH",
+    "CRITICAL"
+  ]
+}

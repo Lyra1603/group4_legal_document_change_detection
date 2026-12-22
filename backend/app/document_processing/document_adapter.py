@@ -1,4 +1,5 @@
 """Chuyển ParsedDocument (runner) hoặc dict của parse_docx sang BoundaryData theo schemas."""
+import re
 from dataclasses import dataclass
 
 from ..schemas.contracts import Clause
@@ -65,6 +66,32 @@ def _extracted(n):
     }
 
 
+def _source_text(blocks, positions, content, refs):
+    """A unit of V1 as printed, without running headers and page numbers.
+
+    The remaining text must still be found in the remaining blocks; otherwise
+    the unit is returned untouched, so evidence always resolves.
+    """
+    from .amendment_linker import _page_furniture
+    kept, text = [], content
+    for ref in refs:
+        block = blocks[positions[ref]]
+        if block["text"].strip() and _page_furniture(blocks, positions[ref]) and text.count("\n" + block["text"]) == 1:
+            text = text.replace("\n" + block["text"], "")
+        else:
+            kept.append(ref)
+    source = "\n".join(blocks[positions[r]]["text"] for r in kept)
+    if text not in source:
+        # The parser trims blank lines inside a block. Quote the block as
+        # printed; only whitespace may differ.
+        found = re.search(r"\s+".join(map(re.escape, text.split())), source)
+        if found:
+            return found.group(), kept
+    if text == content or text not in source:
+        return content, refs
+    return text, kept
+
+
 def adapt_documents(parsed_list, roles=None) -> BoundaryData:
     """parsed_list: [v1, s, ref_1, ...]. Role lấy từ object; nếu thiếu thì theo vị trí:
     đầu là BASE, thứ hai là AMENDMENT, còn lại là REFERENCE. roles (nếu truyền) ghi đè."""
@@ -82,6 +109,7 @@ def adapt_documents(parsed_list, roles=None) -> BoundaryData:
         validate_extracted_document(document)
         documents[did] = document
         clauses[did], units[did] = [], {}
+        positions = {b["source_ref"]: i for i, b in enumerate(document["blocks"])}
 
         def walk(node, article=None, clause=None):
             kind, label = node["kind"], node.get("label")
@@ -90,6 +118,9 @@ def adapt_documents(parsed_list, roles=None) -> BoundaryData:
             elif kind == "CLAUSE":
                 clause = label
             if kind in {"ARTICLE", "CLAUSE", "POINT"}:
+                content, refs = node["full_text"], list(node["source_refs"])
+                if n["role"] == "BASE":
+                    content, refs = _source_text(document["blocks"], positions, content, refs)
                 point = label if kind == "POINT" else None
                 key = tuple(str(v).casefold() if v is not None else None for v in (article, clause, point))
                 value = {
@@ -100,8 +131,8 @@ def adapt_documents(parsed_list, roles=None) -> BoundaryData:
                         f"điểm {point}" if point else "",
                     ])),
                     "title": node.get("heading") or "",
-                    "content": node["full_text"],
-                    "source_refs": list(node["source_refs"]),
+                    "content": content,
+                    "source_refs": refs,
                 }
                 validate_payload(Clause, value)
                 clauses[did].append(value)

@@ -10,6 +10,7 @@ from .civil_semantic_graph import sets_registration_event, verify_change
 from .document_graph import CORPUS_DIR, _CITATION, _CITES, _number
 from ..document_processing.document_adapter import adapt_documents
 from ..document_processing.parser.legal_structure_parser import parse_docx
+from ..schemas.contracts import instruction_id
 
 
 _LABEL = r'\d+[a-zđ]?'
@@ -441,7 +442,7 @@ def analyze_related_provisions(graph, root, number, report, bindings, instructio
     seen = set()
     for result in report['results']:
         item = result['amendment']
-        instruction = instructions.get(tuple(item['instruction']['source_refs']))
+        instruction = instructions.get(instruction_id(item['instruction']))
         if instruction is None or item['applicability'] == 'OTHER_DOCUMENT':
             continue
         if not _usable_change(result):

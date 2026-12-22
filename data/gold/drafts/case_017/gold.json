@@ -1,0 +1,267 @@
+{
+ "case_id": "case_017",
+ "revision": "draft",
+ "sources": {
+  "v1": {
+   "number": "51/2021/TT-BTC"
+  },
+  "s": {
+   "number": "20/2025/TT-BTC"
+  },
+  "vbhn": {
+   "number": null
+  }
+ },
+ "scope_note": "Nghĩa vụ nhà đầu tư nước ngoài trên TTCK. Điều 1 S sửa 5 đơn vị của V1; Phụ lục I (mẫu thông báo) không gán nhãn.",
+ "directives": [
+  {
+   "amendment_id": "case_017:1",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:20",
+     "block:21",
+     "block:25"
+    ],
+    "quote": "1. Sửa đổi, bổ sung khoản 1, khoản 3, khoản 4 Điều 3 như sau: \n“1. Nhà đầu tư nước ngoài thuộc trường hợp mở tài khoản vốn đầu tư gián tiếp theo quy định của pháp luật về quản lý ngoại hối mở tài khoản vốn đầu tư gián tiếp tại 01 ngân hàng lưu ký được phép kinh doanh ngoại hối để thực hiện hoạt động đầu tư trên thị trường chứng khoán Việt Nam. Tổ chức phát hành chứng chỉ lưu ký \ntại nước ngoài mở tài khoản vốn đầu tư gián tiếp tại 01 ngân hàng lưu ký được phép kinh doanh ngoại hối để thực hiện hoạt động phát hành, hủy chứng chỉ lưu ký và các hoạt động khác có liên quan theo quy định của pháp luật. "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 3 / khoản 1",
+   "target_unit_ids": [
+    "v1:n24"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "1. Nhà đầu tư nước ngoài mở 01 tài khoản vốn đầu tư gián tiếp tại 01 ngân hàng lưu ký được phép kinh doanh ngoại hối để thực hiện hoạt động đầu tư trên thị trường chứng khoán Việt Nam. Tổ chức phát hành chứng chỉ lưu ký tại nước ngoài mở 01 tài khoản vốn đầu tư gián tiếp tại 01 ngân hàng lưu ký được phép kinh doanh ngoại hối để thực hiện hoạt động phát hành, hủy chứng chỉ lưu ký và các hoạt động khác có liên quan theo quy định của pháp luật.",
+   "after_text": "1. Nhà đầu tư nước ngoài thuộc trường hợp mở tài khoản vốn đầu tư gián tiếp theo quy định của pháp luật về quản lý ngoại hối mở tài khoản vốn đầu tư gián tiếp tại 01 ngân hàng lưu ký được phép kinh doanh ngoại hối để thực hiện hoạt động đầu tư trên thị trường chứng khoán Việt Nam. Tổ chức phát hành chứng chỉ lưu ký\ntại nước ngoài mở tài khoản vốn đầu tư gián tiếp tại 01 ngân hàng lưu ký được phép kinh doanh ngoại hối để thực hiện hoạt động phát hành, hủy chứng chỉ lưu ký và các hoạt động khác có liên quan theo quy định của pháp luật.",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:20",
+      "block:21",
+      "block:25"
+     ],
+     "quote": "1. Sửa đổi, bổ sung khoản 1, khoản 3, khoản 4 Điều 3 như sau: \n“1. Nhà đầu tư nước ngoài thuộc trường hợp mở tài khoản vốn đầu tư gián tiếp theo quy định của pháp luật về quản lý ngoại hối mở tài khoản vốn đầu tư gián tiếp tại 01 ngân hàng lưu ký được phép kinh doanh ngoại hối để thực hiện hoạt động đầu tư trên thị trường chứng khoán Việt Nam. Tổ chức phát hành chứng chỉ lưu ký \ntại nước ngoài mở tài khoản vốn đầu tư gián tiếp tại 01 ngân hàng lưu ký được phép kinh doanh ngoại hối để thực hiện hoạt động phát hành, hủy chứng chỉ lưu ký và các hoạt động khác có liên quan theo quy định của pháp luật. "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:49"
+     ],
+     "quote": "1. Nhà đầu tư nước ngoài mở 01 tài khoản vốn đầu tư gián tiếp tại 01 ngân hàng lưu ký được phép kinh doanh ngoại hối để thực hiện hoạt động đầu tư trên thị trường chứng khoán Việt Nam. Tổ chức phát hành chứng chỉ lưu ký tại nước ngoài mở 01 tài khoản vốn đầu tư gián tiếp tại 01 ngân hàng lưu ký được phép kinh doanh ngoại hối để thực hiện hoạt động phát hành, hủy chứng chỉ lưu ký và các hoạt động khác có liên quan theo quy định của pháp luật. "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_017:2",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:20",
+     "block:21",
+     "block:25",
+     "block:26"
+    ],
+    "quote": "1. Sửa đổi, bổ sung khoản 1, khoản 3, khoản 4 Điều 3 như sau: \n“1. Nhà đầu tư nước ngoài thuộc trường hợp mở tài khoản vốn đầu tư gián tiếp theo quy định của pháp luật về quản lý ngoại hối mở tài khoản vốn đầu tư gián tiếp tại 01 ngân hàng lưu ký được phép kinh doanh ngoại hối để thực hiện hoạt động đầu tư trên thị trường chứng khoán Việt Nam. Tổ chức phát hành chứng chỉ lưu ký \ntại nước ngoài mở tài khoản vốn đầu tư gián tiếp tại 01 ngân hàng lưu ký được phép kinh doanh ngoại hối để thực hiện hoạt động phát hành, hủy chứng chỉ lưu ký và các hoạt động khác có liên quan theo quy định của pháp luật. \n3. Mọi hoạt động chuyển tiền để thực hiện các giao dịch, đầu tư, các thanh toán khác liên quan đến hoạt động đầu tư chứng khoán của nhà đầu tư nước ngoài thuộc trường hợp mở tài khoản vốn đầu tư gián tiếp theo quy định của pháp luật về quản lý ngoại hối và hoạt động của tổ chức phát hành chứng chỉ lưu ký tại nước ngoài, nhận và sử dụng cổ tức, lãi được chia, mua ngoại tệ để chuyển ra nước ngoài (nếu có) và các giao dịch khác có liên quan đều phải thực hiện thông qua tài khoản vốn đầu tư gián tiếp. "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 3 / khoản 3",
+   "target_unit_ids": [
+    "v1:n26"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "3. Mọi hoạt động chuyển tiền để thực hiện các giao dịch, đầu tư, các thanh toán khác liên quan đến hoạt động đầu tư chứng khoán của nhà đầu tư nước ngoài và hoạt động của tổ chức phát hành chứng chỉ lưu ký tại nước ngoài, nhận và sử dụng cổ tức, lãi được chia, mua ngoại tệ để chuyển ra nước ngoài (nếu có) và các\ngiao dịch khác có liên quan đều phải thực hiện thông qua tài khoản vốn đầu tư gián tiếp.",
+   "after_text": "3. Mọi hoạt động chuyển tiền để thực hiện các giao dịch, đầu tư, các thanh toán khác liên quan đến hoạt động đầu tư chứng khoán của nhà đầu tư nước ngoài thuộc trường hợp mở tài khoản vốn đầu tư gián tiếp theo quy định của pháp luật về quản lý ngoại hối và hoạt động của tổ chức phát hành chứng chỉ lưu ký tại nước ngoài, nhận và sử dụng cổ tức, lãi được chia, mua ngoại tệ để chuyển ra nước ngoài (nếu có) và các giao dịch khác có liên quan đều phải thực hiện thông qua tài khoản vốn đầu tư gián tiếp.",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:20",
+      "block:21",
+      "block:25",
+      "block:26"
+     ],
+     "quote": "1. Sửa đổi, bổ sung khoản 1, khoản 3, khoản 4 Điều 3 như sau: \n“1. Nhà đầu tư nước ngoài thuộc trường hợp mở tài khoản vốn đầu tư gián tiếp theo quy định của pháp luật về quản lý ngoại hối mở tài khoản vốn đầu tư gián tiếp tại 01 ngân hàng lưu ký được phép kinh doanh ngoại hối để thực hiện hoạt động đầu tư trên thị trường chứng khoán Việt Nam. Tổ chức phát hành chứng chỉ lưu ký \ntại nước ngoài mở tài khoản vốn đầu tư gián tiếp tại 01 ngân hàng lưu ký được phép kinh doanh ngoại hối để thực hiện hoạt động phát hành, hủy chứng chỉ lưu ký và các hoạt động khác có liên quan theo quy định của pháp luật. \n3. Mọi hoạt động chuyển tiền để thực hiện các giao dịch, đầu tư, các thanh toán khác liên quan đến hoạt động đầu tư chứng khoán của nhà đầu tư nước ngoài thuộc trường hợp mở tài khoản vốn đầu tư gián tiếp theo quy định của pháp luật về quản lý ngoại hối và hoạt động của tổ chức phát hành chứng chỉ lưu ký tại nước ngoài, nhận và sử dụng cổ tức, lãi được chia, mua ngoại tệ để chuyển ra nước ngoài (nếu có) và các giao dịch khác có liên quan đều phải thực hiện thông qua tài khoản vốn đầu tư gián tiếp. "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:51",
+      "block:54",
+      "block:55"
+     ],
+     "quote": "3. Mọi hoạt động chuyển tiền để thực hiện các giao dịch, đầu tư, các thanh toán khác liên quan đến hoạt động đầu tư chứng khoán của nhà đầu tư nước ngoài và hoạt động của tổ chức phát hành chứng chỉ lưu ký tại nước ngoài, nhận và sử dụng cổ tức, lãi được chia, mua ngoại tệ để chuyển ra nước ngoài (nếu có) và các \n56\tCÔNG BÁO/Số 663 + 664/Ngày 11-7-2021\ngiao dịch khác có liên quan đều phải thực hiện thông qua tài khoản vốn đầu tư gián tiếp. "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_017:3",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:20",
+     "block:21",
+     "block:25",
+     "block:26",
+     "block:27"
+    ],
+    "quote": "1. Sửa đổi, bổ sung khoản 1, khoản 3, khoản 4 Điều 3 như sau: \n“1. Nhà đầu tư nước ngoài thuộc trường hợp mở tài khoản vốn đầu tư gián tiếp theo quy định của pháp luật về quản lý ngoại hối mở tài khoản vốn đầu tư gián tiếp tại 01 ngân hàng lưu ký được phép kinh doanh ngoại hối để thực hiện hoạt động đầu tư trên thị trường chứng khoán Việt Nam. Tổ chức phát hành chứng chỉ lưu ký \ntại nước ngoài mở tài khoản vốn đầu tư gián tiếp tại 01 ngân hàng lưu ký được phép kinh doanh ngoại hối để thực hiện hoạt động phát hành, hủy chứng chỉ lưu ký và các hoạt động khác có liên quan theo quy định của pháp luật. \n3. Mọi hoạt động chuyển tiền để thực hiện các giao dịch, đầu tư, các thanh toán khác liên quan đến hoạt động đầu tư chứng khoán của nhà đầu tư nước ngoài thuộc trường hợp mở tài khoản vốn đầu tư gián tiếp theo quy định của pháp luật về quản lý ngoại hối và hoạt động của tổ chức phát hành chứng chỉ lưu ký tại nước ngoài, nhận và sử dụng cổ tức, lãi được chia, mua ngoại tệ để chuyển ra nước ngoài (nếu có) và các giao dịch khác có liên quan đều phải thực hiện thông qua tài khoản vốn đầu tư gián tiếp. \n\t\t4. Việc mở, đóng, sử dụng, thay đổi tên gọi và quản lý tài khoản vốn đầu tư gián tiếp thực hiện theo pháp luật về quản lý ngoại hối.”. "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 3 / khoản 4",
+   "target_unit_ids": [
+    "v1:n27"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "4. Việc mở, đóng, sử dụng và quản lý tài khoản vốn đầu tư gián tiếp thực hiện theo pháp luật về quản lý ngoại hối.",
+   "after_text": "4. Việc mở, đóng, sử dụng, thay đổi tên gọi và quản lý tài khoản vốn đầu tư gián tiếp thực hiện theo pháp luật về quản lý ngoại hối.",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:20",
+      "block:21",
+      "block:25",
+      "block:26",
+      "block:27"
+     ],
+     "quote": "1. Sửa đổi, bổ sung khoản 1, khoản 3, khoản 4 Điều 3 như sau: \n“1. Nhà đầu tư nước ngoài thuộc trường hợp mở tài khoản vốn đầu tư gián tiếp theo quy định của pháp luật về quản lý ngoại hối mở tài khoản vốn đầu tư gián tiếp tại 01 ngân hàng lưu ký được phép kinh doanh ngoại hối để thực hiện hoạt động đầu tư trên thị trường chứng khoán Việt Nam. Tổ chức phát hành chứng chỉ lưu ký \ntại nước ngoài mở tài khoản vốn đầu tư gián tiếp tại 01 ngân hàng lưu ký được phép kinh doanh ngoại hối để thực hiện hoạt động phát hành, hủy chứng chỉ lưu ký và các hoạt động khác có liên quan theo quy định của pháp luật. \n3. Mọi hoạt động chuyển tiền để thực hiện các giao dịch, đầu tư, các thanh toán khác liên quan đến hoạt động đầu tư chứng khoán của nhà đầu tư nước ngoài thuộc trường hợp mở tài khoản vốn đầu tư gián tiếp theo quy định của pháp luật về quản lý ngoại hối và hoạt động của tổ chức phát hành chứng chỉ lưu ký tại nước ngoài, nhận và sử dụng cổ tức, lãi được chia, mua ngoại tệ để chuyển ra nước ngoài (nếu có) và các giao dịch khác có liên quan đều phải thực hiện thông qua tài khoản vốn đầu tư gián tiếp. \n\t\t4. Việc mở, đóng, sử dụng, thay đổi tên gọi và quản lý tài khoản vốn đầu tư gián tiếp thực hiện theo pháp luật về quản lý ngoại hối.”. "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:56"
+     ],
+     "quote": "\t\t4. Việc mở, đóng, sử dụng và quản lý tài khoản vốn đầu tư gián tiếp thực hiện theo pháp luật về quản lý ngoại hối. "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_017:4",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:28",
+     "block:29",
+     "block:30"
+    ],
+    "quote": "2. Sửa đổi, bổ sung điểm b khoản 3 Điều 5 như sau: \n“b) Nhóm nhà đầu tư nước ngoài có liên quan có trách nhiệm chỉ định 01 thành viên lưu ký hoặc 01 công ty chứng khoán hoặc 01 công ty quản lý quỹ đầu tư chứng khoán hoặc văn phòng đại diện của mình (nếu có) hoặc 01 tổ chức khác hoặc ủy quyền cho 01 cá nhân thực hiện nghĩa vụ báo cáo sở hữu, công bố thông tin theo quy định của pháp luật về công bố thông tin trên thị trường chứng khoán; \nThông báo về việc chỉ định hoặc thay đổi tổ chức, cá nhân thực hiện nghĩa vụ báo cáo sở hữu, công bố thông tin được lập theo mẫu quy định tại Phụ lục I ban hành kèm theo Thông tư này phải gửi Ủy ban Chứng khoán Nhà nước, công ty con của Sở giao dịch chứng khoán Việt Nam trong thời hạn 24 giờ kể từ khi việc chỉ định hoặc ủy quyền có hiệu lực kèm theo bản sao hợp lệ Giấy phép thành lập và hoạt động hoặc Giấy chứng nhận đăng ký doanh nghiệp hoặc Giấy chứng nhận đăng ký lập quỹ hoặc giấy tờ pháp lý có giá trị tương đương của tổ chức được chỉ định; hoặc kèm theo bản sao hợp lệ hộ chiếu còn hiệu lực hoặc chứng thực cá nhân hợp pháp khác đối với trường hợp cá nhân nước ngoài được ủy quyền.”. "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 5 / khoản 3 / điểm b",
+   "target_unit_ids": [
+    "v1:n37"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "b) Nhóm nhà đầu tư nước ngoài có liên quan có trách nhiệm chỉ định 01 thành viên lưu ký hoặc 01 công ty chứng khoán hoặc 01 công ty quản lý quỹ đầu tư chứng khoán hoặc văn phòng đại diện của mình (nếu có) hoặc 01 tổ chức khác hoặc ủy quyền cho 01 cá nhân thực hiện nghĩa vụ báo cáo sở hữu, công bố thông tin theo quy định của pháp luật về công bố thông tin trên thị trường chứng khoán;\nThông báo về việc chỉ định hoặc thay đổi tổ chức, cá nhân thực hiện nghĩa vụ báo cáo sở hữu, công bố thông tin được lập theo mẫu quy định tại Phụ lục I ban hành kèm theo Thông tư này phải gửi Ủy ban Chứng khoán Nhà nước, công ty con của Sở giao dịch chứng khoán Việt Nam trong thời hạn 24 giờ kể từ khi việc chỉ định hoặc ủy quyền có hiệu lực kèm theo bản sao hợp lệ Giấy phép thành lập và hoạt động hoặc Giấy chứng nhận đăng ký kinh doanh hoặc Giấy chứng nhận đăng ký lập quỹ hoặc tài liệu tương đương của tổ chức được chỉ định; hoặc kèm theo bản sao hợp lệ chứng minh nhân dân hoặc thẻ căn cước công dân hoặc hộ chiếu còn hiệu lực hoặc chứng thực cá nhân hợp pháp khác của cá nhân được ủy quyền.",
+   "after_text": "b) Nhóm nhà đầu tư nước ngoài có liên quan có trách nhiệm chỉ định 01 thành viên lưu ký hoặc 01 công ty chứng khoán hoặc 01 công ty quản lý quỹ đầu tư chứng khoán hoặc văn phòng đại diện của mình (nếu có) hoặc 01 tổ chức khác hoặc ủy quyền cho 01 cá nhân thực hiện nghĩa vụ báo cáo sở hữu, công bố thông tin theo quy định của pháp luật về công bố thông tin trên thị trường chứng khoán;\nThông báo về việc chỉ định hoặc thay đổi tổ chức, cá nhân thực hiện nghĩa vụ báo cáo sở hữu, công bố thông tin được lập theo mẫu quy định tại Phụ lục I ban hành kèm theo Thông tư này phải gửi Ủy ban Chứng khoán Nhà nước, công ty con của Sở giao dịch chứng khoán Việt Nam trong thời hạn 24 giờ kể từ khi việc chỉ định hoặc ủy quyền có hiệu lực kèm theo bản sao hợp lệ Giấy phép thành lập và hoạt động hoặc Giấy chứng nhận đăng ký doanh nghiệp hoặc Giấy chứng nhận đăng ký lập quỹ hoặc giấy tờ pháp lý có giá trị tương đương của tổ chức được chỉ định; hoặc kèm theo bản sao hợp lệ hộ chiếu còn hiệu lực hoặc chứng thực cá nhân hợp pháp khác đối với trường hợp cá nhân nước ngoài được ủy quyền.",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:28",
+      "block:29",
+      "block:30"
+     ],
+     "quote": "2. Sửa đổi, bổ sung điểm b khoản 3 Điều 5 như sau: \n“b) Nhóm nhà đầu tư nước ngoài có liên quan có trách nhiệm chỉ định 01 thành viên lưu ký hoặc 01 công ty chứng khoán hoặc 01 công ty quản lý quỹ đầu tư chứng khoán hoặc văn phòng đại diện của mình (nếu có) hoặc 01 tổ chức khác hoặc ủy quyền cho 01 cá nhân thực hiện nghĩa vụ báo cáo sở hữu, công bố thông tin theo quy định của pháp luật về công bố thông tin trên thị trường chứng khoán; \nThông báo về việc chỉ định hoặc thay đổi tổ chức, cá nhân thực hiện nghĩa vụ báo cáo sở hữu, công bố thông tin được lập theo mẫu quy định tại Phụ lục I ban hành kèm theo Thông tư này phải gửi Ủy ban Chứng khoán Nhà nước, công ty con của Sở giao dịch chứng khoán Việt Nam trong thời hạn 24 giờ kể từ khi việc chỉ định hoặc ủy quyền có hiệu lực kèm theo bản sao hợp lệ Giấy phép thành lập và hoạt động hoặc Giấy chứng nhận đăng ký doanh nghiệp hoặc Giấy chứng nhận đăng ký lập quỹ hoặc giấy tờ pháp lý có giá trị tương đương của tổ chức được chỉ định; hoặc kèm theo bản sao hợp lệ hộ chiếu còn hiệu lực hoặc chứng thực cá nhân hợp pháp khác đối với trường hợp cá nhân nước ngoài được ủy quyền.”. "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:71",
+      "block:72"
+     ],
+     "quote": " b) Nhóm nhà đầu tư nước ngoài có liên quan có trách nhiệm chỉ định 01 thành viên lưu ký hoặc 01 công ty chứng khoán hoặc 01 công ty quản lý quỹ đầu tư chứng khoán hoặc văn phòng đại diện của mình (nếu có) hoặc 01 tổ chức khác hoặc ủy quyền cho 01 cá nhân thực hiện nghĩa vụ báo cáo sở hữu, công bố thông tin theo quy định của pháp luật về công bố thông tin trên thị trường chứng khoán; \nThông báo về việc chỉ định hoặc thay đổi tổ chức, cá nhân thực hiện nghĩa vụ báo cáo sở hữu, công bố thông tin được lập theo mẫu quy định tại Phụ lục I ban hành kèm theo Thông tư này phải gửi Ủy ban Chứng khoán Nhà nước, công ty con của Sở giao dịch chứng khoán Việt Nam trong thời hạn 24 giờ kể từ khi việc chỉ định hoặc ủy quyền có hiệu lực kèm theo bản sao hợp lệ Giấy phép thành lập và hoạt động hoặc Giấy chứng nhận đăng ký kinh doanh hoặc Giấy chứng nhận đăng ký lập quỹ hoặc tài liệu tương đương của tổ chức được chỉ định; hoặc kèm theo bản sao hợp lệ chứng minh nhân dân hoặc thẻ căn cước công dân hoặc hộ chiếu còn hiệu lực hoặc chứng thực cá nhân hợp pháp khác của cá nhân được ủy quyền. "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_017:5",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:31",
+     "block:32",
+     "block:36"
+    ],
+    "quote": "3. Sửa đổi, bổ sung khoản 10 Điều 7 như sau: \n“10. Các báo cáo theo quy định tại các khoản 1, 2, 3, 4, 5, 6, 7 Điều này được thực hiện bằng phương thức điện tử trên hệ thống quản lý hoạt động nhà đầu tư nước ngoài của Ủy ban Chứng khoán Nhà nước và phải được lưu trữ trong thời gian tối thiểu là 05 năm. \nTrường hợp không thể gửi báo cáo qua hệ thống quản lý hoạt động nhà đầu tư nước ngoài của Ủy ban Chứng khoán Nhà nước vì lý do bất khả kháng như hệ thống mạng, máy chủ gặp sự cố, không thể sử dụng chứng thư số và các lý do bất khả kháng khác, các đối tượng báo cáo có trách nhiệm gửi báo cáo dưới hình thức văn bản giấy kèm theo tệp dữ liệu điện tử và thông báo cho Ủy ban Chứng khoán Nhà nước lý do không thể thực hiện gửi báo cáo qua hệ thống. Ngay sau khi đã khắc phục được tình trạng bất khả kháng, đối tượng báo cáo có trách nhiệm báo cáo đầy đủ trên hệ thống quản lý hoạt động nhà đầu tư nước ngoài của Ủy ban Chứng khoán Nhà nước.”. "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 7 / khoản 10",
+   "target_unit_ids": [
+    "v1:n74"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "10. Các báo cáo theo quy định tại các khoản 1, 2, 3, 4, 5, 6, 7 Điều này được thể hiện dưới hình thức văn bản giấy kèm theo tệp dữ liệu điện tử hoặc trên hệ thống quản lý hoạt động nhà đầu tư nước ngoài của Ủy ban Chứng khoán Nhà nước và phải được lưu trữ trong thời gian tối thiểu là 05 năm.",
+   "after_text": "10. Các báo cáo theo quy định tại các khoản 1, 2, 3, 4, 5, 6, 7 Điều này được thực hiện bằng phương thức điện tử trên hệ thống quản lý hoạt động nhà đầu tư nước ngoài của Ủy ban Chứng khoán Nhà nước và phải được lưu trữ trong thời gian tối thiểu là 05 năm.\nTrường hợp không thể gửi báo cáo qua hệ thống quản lý hoạt động nhà đầu tư nước ngoài của Ủy ban Chứng khoán Nhà nước vì lý do bất khả kháng như hệ thống mạng, máy chủ gặp sự cố, không thể sử dụng chứng thư số và các lý do bất khả kháng khác, các đối tượng báo cáo có trách nhiệm gửi báo cáo dưới hình thức văn bản giấy kèm theo tệp dữ liệu điện tử và thông báo cho Ủy ban Chứng khoán Nhà nước lý do không thể thực hiện gửi báo cáo qua hệ thống. Ngay sau khi đã khắc phục được tình trạng bất khả kháng, đối tượng báo cáo có trách nhiệm báo cáo đầy đủ trên hệ thống quản lý hoạt động nhà đầu tư nước ngoài của Ủy ban Chứng khoán Nhà nước.",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:31",
+      "block:32",
+      "block:36"
+     ],
+     "quote": "3. Sửa đổi, bổ sung khoản 10 Điều 7 như sau: \n“10. Các báo cáo theo quy định tại các khoản 1, 2, 3, 4, 5, 6, 7 Điều này được thực hiện bằng phương thức điện tử trên hệ thống quản lý hoạt động nhà đầu tư nước ngoài của Ủy ban Chứng khoán Nhà nước và phải được lưu trữ trong thời gian tối thiểu là 05 năm. \nTrường hợp không thể gửi báo cáo qua hệ thống quản lý hoạt động nhà đầu tư nước ngoài của Ủy ban Chứng khoán Nhà nước vì lý do bất khả kháng như hệ thống mạng, máy chủ gặp sự cố, không thể sử dụng chứng thư số và các lý do bất khả kháng khác, các đối tượng báo cáo có trách nhiệm gửi báo cáo dưới hình thức văn bản giấy kèm theo tệp dữ liệu điện tử và thông báo cho Ủy ban Chứng khoán Nhà nước lý do không thể thực hiện gửi báo cáo qua hệ thống. Ngay sau khi đã khắc phục được tình trạng bất khả kháng, đối tượng báo cáo có trách nhiệm báo cáo đầy đủ trên hệ thống quản lý hoạt động nhà đầu tư nước ngoài của Ủy ban Chứng khoán Nhà nước.”. "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:129"
+     ],
+     "quote": " 10. Các báo cáo theo quy định tại các khoản 1, 2, 3, 4, 5, 6, 7 Điều này được thể hiện dưới hình thức văn bản giấy kèm theo tệp dữ liệu điện tử hoặc trên hệ thống quản lý hoạt động nhà đầu tư nước ngoài của Ủy ban Chứng khoán Nhà nước và phải được lưu trữ trong thời gian tối thiểu là 05 năm. "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  }
+ ]
+}

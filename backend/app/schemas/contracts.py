@@ -26,6 +26,18 @@ class EvidenceRef(TypedDict):
     quote: str
 
 
+class InstructionRef(EvidenceRef):
+    # Position inside the source block when it holds several commands. Absent
+    # for the first (usually only) one; source_refs always name the real block.
+    part: NotRequired[int]
+
+
+def instruction_id(instruction: InstructionRef) -> str:
+    """Identify one command of S, also when several share a source block."""
+    part = instruction.get('part')
+    return 's:' + '+'.join(instruction['source_refs']) + (f'#{part}' if part else '')
+
+
 class ReferenceRequirement(TypedDict):
     reference_id: str
     document_label: str
@@ -54,7 +66,7 @@ class AnalysisContext(TypedDict):
 class AmendmentItem(TypedDict):
     amendment_id: str
     operation: Literal['AMEND', 'ADD', 'REPEAL', 'UNRESOLVED']
-    instruction: EvidenceRef
+    instruction: InstructionRef
     target_document: str
     target_locator: str
     target_unit_ids: list[str]
