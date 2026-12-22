@@ -116,6 +116,9 @@ def add_layers(lines, report):
         if layer.get('status') == 'NOT_READY':
             lines.append('Chưa đủ dữ liệu để chấm toàn tập.')
             continue
+        if layer.get('status') == 'PARTIAL':
+            lines.extend([f"**Tạm tính trên {len(layer['cases'])}/{status['total_cases']} ca** "
+                          f"({', '.join(layer['cases'])}). Không phải điểm toàn tập.", ''])
         for mode, label in [('conditional', 'Đã khớp A'), ('end_to_end', 'Đầu cuối')]:
             m = layer['overall'][mode]
             if key == 'B':

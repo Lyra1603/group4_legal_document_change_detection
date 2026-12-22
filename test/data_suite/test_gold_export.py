@@ -3,7 +3,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from data.gold.export_reports import ExportError, export_case, summarize
+from unittest.mock import patch
+
+from data.gold.export_reports import ExportError, export, export_case, summarize
 
 
 class Response:
@@ -67,6 +69,19 @@ class ExportTests(unittest.TestCase):
         client = Client(['32/2002/NĐ-CP'], None, dict(code='V1_IDENTITY_MISMATCH', message='no number'))
         with self.assertRaisesRegex(ExportError, 'V1_IDENTITY_MISMATCH no number'):
             export_case(client, self.folder, '32/2002/NĐ-CP')
+
+    def test_failed_rerun_says_an_older_report_is_still_there(self):
+        out = self.folder/'out'
+        out.mkdir()
+        (out/'case_901.json').write_text('{}')
+        rows = {'case_901': [dict(document_id='v1', document_number='32/2002/NĐ-CP')]}
+        with patch('data.gold.export_reports.load_groups', return_value=rows), \
+                patch('data.gold.export_reports.readiness', return_value=dict(reviewed_case_ids=['case_901'])), \
+                patch('data.gold.export_reports.export_case', side_effect=ExportError('refused')):
+            summary = export(self.folder, out, None)
+        self.assertEqual(summary['case_901'],
+                         dict(status='FAILED', reason='refused', previous_report_kept=True))
+        self.assertTrue((out/'case_901.json').is_file())
 
     def test_http_failure_is_an_export_error(self):
         class Broken(Client):

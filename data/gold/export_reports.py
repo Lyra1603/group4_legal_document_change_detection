@@ -97,6 +97,8 @@ def export(gold_dir, out, client, cases=None, split=None):
             report, target = export_case(client, gold_dir/case, number)
         except ExportError as exc:
             summary[case] = dict(status='FAILED', reason=str(exc))
+            if (out/f'{case}.json').is_file():
+                summary[case]['previous_report_kept'] = True
             continue
         (out/f'{case}.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
         summary[case] = dict(status='EXPORTED', **summarize(report, target))

@@ -8,7 +8,6 @@ from data.gold.eval.layers.semantic import semantic
 from data.gold.eval.metrics import bootstrap
 
 
-
 def critical_with_proposals(rows, config):
     """Diagnostic only: C as if every model proposal were confirmed."""
     return critical([dict(r, system_level=r.get('system_proposed_level')) for r in rows], config)
@@ -109,7 +108,13 @@ def assess(report, inputs, cfg, layers, reports):
     report['agreement'] = agreement(raters, cfg['groups'])
     report['annotation_status'] = dict(missing_labels=missing_labels, missing_reports=missing_reports,
                                        complete_cases=len(data), total_cases=len(inputs))
-    if missing_labels or missing_reports:
+    incomplete = missing_labels or missing_reports
+    if not data or incomplete and report.get('mode') == 'official':
         report.update({k: {'status': 'NOT_READY'} for k in layers})
-    else:
-        report.update(measure_layers(data, cfg, layers))
+        return
+    report.update(measure_layers(data, cfg, layers))
+    if incomplete:
+        # One case the app refuses must not hide the others, but a subset is
+        # never presented as the score of the whole set.
+        for name in layers:
+            report[name].update(status='PARTIAL', cases=list(data))

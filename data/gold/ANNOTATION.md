@@ -74,13 +74,15 @@ python data/gold/export_reports.py --split dev --out runtime/eval/reports
 ```
 
 - V1 không có dòng "Số:" ở đầu file chỉ xác minh được khi bản trong kho LFS trùng SHA-256. Thiếu LFS thì các ca này báo V1_IDENTITY_MISMATCH. Có LFS, 10/11 ca reviewed xuất được. case_016 (77/2001/NĐ-CP) không có trong kho nên vẫn bị ứng dụng từ chối.
+- Mỗi đích có giới hạn 300 giây. Với model live, ca nhiều chỉ dẫn có thể hết giờ; đặt `$env:LEGAL_DEADLINE_SECONDS = "900"` trước khi chạy.
+- Chạy lại mà ca bị FAILED thì file cũ, nếu có, vẫn được giữ và script ghi `previous_report_kept`. Kiểm tra file đó có đúng model muốn báo cáo không.
 - Chế độ mặc định `local` không sinh semantic_diff hay significance. Script cảnh báo khi không ca nào có nhóm hoặc mức độ, vì khi đó B/C không có gì để chấm.
 
 ```powershell
 python data/gold/evaluate.py --reviewed-preview --split dev --layers A,B,C --reports-dir runtime/eval/reports --report runtime/eval/abc/dev.json
 ```
 
-- Thiếu bất kỳ phiếu cuối hoặc báo cáo nào thì B/C báo NOT_READY. Xem annotation_status trong JSON để biết ca còn thiếu. Có thể chạy trước khi có báo cáo để kiểm tra nhãn và đồng thuận.
+- Ở chế độ preview, B/C chấm các ca đã đủ phiếu cuối và báo cáo. Nếu còn ca thiếu thì trạng thái là PARTIAL, kèm danh sách ca đã chấm; không báo cáo số này như điểm toàn tập. Chưa ca nào đủ, hoặc chế độ chính thức còn thiếu ca, thì báo NOT_READY. Xem annotation_status trong JSON để biết ca còn thiếu. Có thể chạy trước khi có báo cáo để kiểm tra nhãn và đồng thuận.
 - B lấy hợp các field_group trong các aspects của mỗi chỉ dẫn. Accuracy yêu cầu trùng cả tập. Micro-F1 cộng TP, FP, FN theo nhãn. Macro-F1 lấy trung bình các nhóm xuất hiện trong gold hoặc dự đoán. Nhóm không xuất hiện ở cả hai phía có mẫu số bằng 0 và được loại khỏi trung bình.
 - C lấy significance cao nhất có giá trị trong scoring. Không dùng proposed_significance. Khi chọn C, báo cáo có thêm mục `C_PROPOSED` chấm cùng cách nhưng tính cả proposed_significance của model. Mục này chỉ để chẩn đoán model, không phải điểm chính thức, vì đề xuất chưa được luật xác nhận. Recall lấy số mục trọng yếu đạt ngưỡng chia cho số mục trọng yếu gold.
 - Bản có điều kiện chỉ tính MATCH theo A lỏng. Bản đầu cuối tính mọi ID gold, kể cả MISSED. Thiếu đầu ra trên mục đã khớp được tính như không dự đoán. Nhãn dự đoán dư trên đúng mục bị tính FP ở B. Các dự đoán không ghép được với gold được theo dõi tại A.
