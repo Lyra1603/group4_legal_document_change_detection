@@ -71,13 +71,15 @@ def plan(text, quote):
     operations = {'sửa đổi': 'AMEND', 'bổ sung': 'ADD', 'bãi bỏ': 'REPEAL'}
     specs = []
     pending = []
+    after = {}  # added point -> the point it follows
     for index, action in enumerate(actions):
         end = actions[index + 1].start() if index + 1 < len(actions) else len(head)
         tail = head[action.end():end].strip().rstrip(',;').strip()
-        tail = re.sub(r'\s+và$', '', tail, flags=re.I).strip()
+        tail = re.sub(r'\s+(?:và|vào)$', '', tail, flags=re.I).strip()
         operation = operations[action.group(1).casefold()]
         clause_list = re.fullmatch(rf'(?:các\s+)?khoản\s+({LABEL}(?:\s*(?:,|và)\s*(?:khoản\s+)?{LABEL})*)', tail, re.I)
-        points = re.fullmatch(rf'(?:các\s+)?điểm\s+({point_label}(?:\s*(?:,|và)\s*(?:điểm\s+)?{point_label})*)(?:\s+khoản\s+({LABEL}))?', tail, re.I)
+        points = re.fullmatch(rf'(?:các\s+)?điểm\s+({point_label}\b(?:\s*(?:,\s*và\b|,|\bvà\b)\s*(?:điểm\s+)?{point_label}\b)*)'
+                              rf'(?:\s+(?:vào\s+)?sau\s+điểm\s+({point_label}))?(?:\s+(?:vào\s+)?khoản\s+({LABEL}))?', tail, re.I)
         clause_range = re.fullmatch(r'từ\s+khoản\s+(\d+)\s+đến\s+(?:khoản\s+)?(\d+)', tail, re.I)
         if clause_range and not pending:
             first, last = map(int, clause_range.groups())
@@ -85,10 +87,14 @@ def plan(text, quote):
                 return None
             specs.extend((operation, (article.casefold(), str(label), None)) for label in range(first, last + 1))
         elif points:
+            if points[2] and operation != 'ADD':
+                return None  # only an added point has a place to follow
             labels = re.findall(point_label, re.sub(r'\b(?:điểm|và)\b', '', points[1], flags=re.I), re.I)
             pending.extend((operation, label.casefold()) for label in labels)
             if points[2]:
-                clause = points[2].casefold()
+                after.update((label.casefold(), points[2].casefold()) for label in labels)
+            if points[3]:
+                clause = points[3].casefold()
                 if any('.' in label and label.split('.')[0] != clause for _, label in pending):
                     return None
                 specs.extend((op, (article.casefold(), clause, label)) for op, label in pending)
@@ -144,7 +150,8 @@ def plan(text, quote):
             payloads[start[1].casefold()] = value[start.start():end].rstrip()
     elif quote:
         return None
-    return [(op, key, (key[0], key[1] if key[2] else None, None) if op == 'ADD' else None,
+    # A point S places after another one needs that other point in V1.
+    return [(op, key, (key[0], key[1] if key[2] else None, after.get(key[2])) if op == 'ADD' else None,
              payloads.get(key[2] or key[1])) for op, key in specs]
 
 
