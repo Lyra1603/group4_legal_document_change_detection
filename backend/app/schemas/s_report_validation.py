@@ -1,6 +1,7 @@
 """Cross-target invariants for the persisted S report."""
 import re
 
+from .contracts import instruction_id
 from .report_validation import validate_report
 from ..change_analysis.direct_conclusion import _summary, direct_report
 
@@ -29,7 +30,8 @@ def validate_s_report(report):
     for target in targets:
         tid = target['target_id']
         require(tid == target['document_number'], 'Target identity mismatch')
-        refs = {'s:' + '+'.join(row['source_refs']): row for row in target['instructions']}
+        refs = {instruction_id(row): row for row in target['instructions']}
+        require(len(refs) == len(target['instructions']), 'Duplicate instruction ID')
         instructions[tid] = refs
         pair = target['report']
         mapping = target['instruction_results']
@@ -53,7 +55,7 @@ def validate_s_report(report):
         expected = {}
         for aid, row in rows.items():
             item = row['amendment']
-            iid = 's:' + '+'.join(item['instruction']['source_refs'])
+            iid = instruction_id(item['instruction'])
             if item['applicability'] != 'OTHER_DOCUMENT' and iid in refs:
                 expected.setdefault(iid, []).append(aid)
         require(mapping == expected, 'Instruction mapping does not match target results')

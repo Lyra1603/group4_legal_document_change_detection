@@ -17,7 +17,7 @@ LOCATOR = re.compile(r'\bĐiều\s+(\d+[a-zđ]?)\b', re.I)
 CLAUSE = re.compile(r'\bkhoản\s+(\d+[a-zđ]?)\b', re.I)
 POINT = re.compile(r'\bđiểm\s+(\d+\.\d+|[a-zđ]\d*)\b', re.I)
 ACTION = re.compile(r'^(?:Sửa đổi|Bổ sung|Bãi bỏ|Thay thế|Đánh lại số|Chuyển|Tách|Hợp nhất|Thay\s+(?:cụm\s+)?từ)\b|^(?:Điểm|Khoản|Điều)\s+.+?\bđược\s+(?:sửa đổi|thay thế|bãi bỏ|bổ sung|chuyển|tách|hợp nhất|đánh lại số)', re.I)
-PHRASE = re.compile(r'^(?:Thay(?:\s+thế)?\s+)?(?:cụm\s+)?từ\s+[“"](?P<old>[^”"]+)[”"]\s+bằng\s+(?:cụm\s+từ\s+|từ\s+)?[“"](?P<new>[^”"]+)[”"]\s+tại\s+(?P<locator>.+?)\.?$', re.I)
+PHRASE = re.compile(r'^(?:(?:Thay(?:\s+thế)?|Sửa đổi)\s+)?(?:cụm\s+)?từ\s+[“"](?P<old>[^”"]+)[”"]\s+(?:bằng|thành)\s+(?:cụm\s+từ\s+|từ\s+)?[“"](?P<new>[^”"]+)[”"]\s+tại\s+(?P<locator>.+?)\.?$', re.I)
 WHOLE_PHRASE = re.compile(r'Thay\s+(?:cụm\s+)?từ\s+[“"](?P<old>[^”"]+)[”"]\s+bằng\s+(?:cụm\s+từ\s+|từ\s+)?[“"](?P<new>[^”"]+)[”"]\s*[.;]?$', re.I)
 ARTICLE_HEADING = re.compile(r'^\s*Điều\s+\d+[a-zđ]?\s*[.:]', re.I)
 CLAUSE_HEADING = re.compile(r'^\s*\d+[a-zđ]?\s*[.)]\s+', re.I)
@@ -48,7 +48,20 @@ def issue(code, message, aid=None):
     return {'stage': 'linker', 'code': code, 'message': message, 'amendment_id': aid}
 
 
+PASSIVE_WITHOUT_DUOC = re.compile(
+    r'^((?:Điều|Khoản|Điểm)\s[^“”"\n:]{1,120}?)(?<!được)\s+(sửa đổi(?:,\s*bổ sung)?\s+như sau\s*:)', re.I)
+
+
 def _body(text):
+    """The wording of a command without its label, spelled for matching only.
+
+    Non-breaking spaces become plain spaces and "Điều 44 sửa đổi như sau:" gets
+    its usual "được". Evidence always quotes the block itself, never this text.
+    """
+    return PASSIVE_WITHOUT_DUOC.sub(r'\1 được \2', _unlabelled(text.replace('\xa0', ' ')))
+
+
+def _unlabelled(text):
     for label in (ARTICLE_HEADING, CLAUSE_HEADING, POINT_HEADING):
         if match := label.match(text):
             return text[match.end():].strip()
@@ -114,6 +127,29 @@ def _document_hint(text):
     prior_codes = [code for code in prior_codes if code not in codes]
     names = list(dict.fromkeys(_normalize_identity(m.group()) for m in DOCUMENT_NAME.finditer(target)))
     return codes, names, bool(DOCUMENT_REFERENCE.search(target)), prior_codes
+
+
+TITLE_KIND = r'(?:Bộ\s+luật|Luật|Pháp\s+lệnh|Nghị\s+định|Nghị\s+quyết|Thông\s+tư|Quyết\s+định)'
+TITLE_END = re.compile(r'^(?:Căn\s+cứ|Theo\s+đề\s+nghị|Xét\s+đề\s+nghị|Điều\s+\d+)', re.I)
+
+
+def title_target(blocks):
+    """(text, block) of the one document the title of S says it amends, or None.
+
+    "Thông tư sửa đổi, bổ sung một số điều của Thông tư số 32/2014/TT-BCT" names
+    the target of commands that name none. A title naming two documents, or
+    none by number, proves nothing.
+    """
+    found = []
+    for block in blocks[:40]:
+        text = ' '.join(unicodedata.normalize('NFC', block['text']).split())
+        if TITLE_END.match(text):
+            break
+        match = re.search(rf'\b(?:sửa\s+đổi|bổ\s+sung|bãi\s+bỏ)\b.*?\b{TITLE_KIND}\b.*$', text, re.I)
+        if match and DOC_CODE.search(match.group()):
+            found.append((match.group(), block))
+    codes = {normalize_document_number(code) for text, _ in found for code in DOC_CODE.findall(text)}
+    return found[0] if len(codes) == 1 else None
 
 
 def analyze_target_hint(text, scope):
@@ -300,7 +336,7 @@ def _quoted(blocks, index):
         text = blocks[position]['text'].strip()
         if not text:
             continue
-        if selected and _page_furniture(blocks, position):
+        if (selected or not chunks) and _page_furniture(blocks, position):
             continue
         if position == index + 1 and re.fullmatch(r'như sau\s*:', text, re.I):
             continue
@@ -326,6 +362,12 @@ def _quoted(blocks, index):
             # Some DOCX sources encode a closing double quote as two apostrophes.
             end_quote = r"''\s*[.;]\s*$"
         closing = re.search(end_quote, text)
+        # A line ending in “nhân tạo”. closes that inner quotation, not the
+        # payload, as long as the payload has a closing mark of its own later.
+        if (closing and '”' in closing[0] and joined.lstrip().startswith('“')
+                and joined.count('“') > joined.count('”')
+                and not _never_closes(blocks, blocks.index(selected[0]))):
+            continue
         if closing:
             value = joined.strip()
             if value.startswith(('“', '"')):
@@ -344,7 +386,7 @@ def _quoted(blocks, index):
         return None
     # Cite only the blocks the payload was read from, so the quote is found in
     # them even when empty paragraphs or a page header sit in between.
-    return '\n'.join(chunks), used, last
+    return '\n'.join(chunks), list(dict.fromkeys(used)), last
 
 
 def _article_replacement_without_heading(text, article, value):
@@ -377,35 +419,140 @@ PARENT_ARTICLE = re.compile(
     r'Sửa đổi(?:,\s*bổ sung)?\s+(?:(?:một số (?:điểm, )?khoản của|'
     rf'{CLAUSE_LIST}\s+và bổ sung {CLAUSE_LIST}\s+vào)\s+)?'
     r'Điều\s+(?P<active>\d+[a-zđ]?))\s+như sau\s*:', re.I)
+CHILD_UNIT = re.compile(
+    r'(?:Sửa đổi(?:,\s*bổ sung)?|Bổ sung)\s+(?:điểm\s+[a-zđ]\d*\s+(?:(?:vào\s+)?sau\s+điểm\s+[a-zđ]\d*\s+)?)?khoản\s+\d+[a-zđ]?'
+    r'(?:\s+vào)?(?:\s+sau\s+(?:khoản\s+\d+[a-zđ]?|điểm\s+[a-zđ]\d*(?:\s+khoản\s+\d+[a-zđ]?)?))?\s+như sau\s*:', re.I)
 CHILD_COMMAND = re.compile(
     rf'(?:(?:Sửa đổi(?:,\s*bổ sung)?|Bổ sung)\s+{CLAUSE_LIST}|'
     r'(?:Điểm\s+[a-zđ]\s+)?khoản\s+(\d+[a-zđ]?)\s+được sửa đổi(?:,\s*bổ sung)?)'
     r'\s+như sau\s*:', re.I)
 
 
+POINT_CHILD = re.compile(
+    r'(?P<verb>Sửa đổi(?:,\s*bổ sung)?|Bổ sung)\s+điểm\s+(?P<label>[a-zđ])\s+như sau\s*:', re.I)
+
+
+def _listed_points(text):
+    """Read "Sửa đổi, bổ sung điểm d, điểm k và bổ sung điểm m khoản 2 Điều 5 như sau:".
+
+    Returns (article, clause, {point: must be added}) for points of one clause.
+    """
+    head = re.fullmatch(r'(Sửa đổi(?:,\s*bổ sung)?|Bổ sung)\s+(.+?)\s+như sau\s*:', text, re.I)
+    if not head:
+        return None
+    parts = re.split(r'(?:\s*[,;]|\s+và)\s*bổ sung\s+(?=(?:các\s+)?điểm\s)', head[2], flags=re.I)
+    keys = locator_list(', '.join(parts))
+    if len(parts) > 2 or not keys or any(not key[2] for key in keys) or len({key[:2] for key in keys}) != 1:
+        return None
+    added = {key[2] for key in locator_list(parts[1]) or []} if len(parts) == 2 else set()
+    if re.match('Bổ sung', head[1], re.I):
+        added = {key[2] for key in keys}
+    return keys[0][0], keys[0][1], {key[2]: key[2] in added for key in keys}
+
+
+def _points_all_have_commands(listed, blocks, index):
+    """Every listed point has its own command below, so no unit is lost."""
+    found = []
+    for block in blocks[index + 1:]:
+        if ARTICLE_HEADING.match(block['text']) or (CLAUSE_HEADING.match(block['text'])
+                                                    and ACTION.search(_body(block['text']))):
+            break
+        if POINT_HEADING.match(block['text']) and (child := POINT_CHILD.fullmatch(_body(block['text']))):
+            found.append(child['label'].casefold())
+    return sorted(found) == sorted(listed[2])
+
+
 def _nested_target(parent, text):
+    """Return (article, parent block, clause) that a lettered command inherits."""
+    if parent and isinstance(parent[0], tuple):
+        (article, clause, points), block = parent
+        child = POINT_CHILD.fullmatch(text)
+        label = child['label'].casefold() if child else None
+        if label not in points or points[label] != child['verb'].casefold().startswith('bổ sung'):
+            return None
+        return article, block, clause
     child = CHILD_COMMAND.fullmatch(text)
-    if not parent or not child:
+    if not parent:
         return None
     heading, block = parent
+    if not child:
+        # Under "Sửa đổi, bổ sung Điều 2 như sau:" a child may address any one
+        # khoản or điểm of that Điều. A parent that lists units stays strict.
+        if heading[2] or not CHILD_UNIT.fullmatch(text):
+            return None
+        return heading['active'] or heading['passive'], block, None
     if heading[2]:
         # An explicit parent list constrains both the action and its clause numbers.
         allowed = heading[3] if _operation(text)[0] == 'ADD' else heading[2]
         labels = re.compile(r'\d+[a-zđ]?', re.I)
         if not set(labels.findall(child[1] or child[2])) <= set(labels.findall(allowed)):
             return None
-    return heading['active'] or heading['passive'], block
+    return heading['active'] or heading['passive'], block, None
 
 
 def _planning_text(text, parent):
     if parent:
         head = re.split(r'\s+như sau\s*:', text, flags=re.I)[0]
-        text = f'{head} Điều {parent[0]} như sau:'
+        clause = f' khoản {parent[2]}' if parent[2] else ''
+        text = f'{head}{clause} Điều {parent[0]} như sau:'
+    # "Sửa đổi, bổ sung khoản 3; bổ sung khoản 8 Điều 12" names each verb's units.
+    if re.match(r'^Sửa đổi,\s*bổ sung\s+[^;“"]+;\s*bổ sung\s+(?:các\s+)?(?:khoản|điểm)\s', text, re.I):
+        return re.sub(r'^Sửa đổi,\s*bổ sung\s+', 'Sửa đổi ', text, flags=re.I)
     # Restrict the combined verb to nested clauses and explicit point lists.
     # Clause lists outside a parent can mix existing and new clauses.
     if parent or re.match(r'^Sửa đổi,\s*bổ sung\s+(?:các\s+)?điểm\s+', text, re.I):
         return re.sub(r'^Sửa đổi,\s*bổ sung\s+', 'Sửa đổi ', text, flags=re.I)
     return text
+
+
+# PDF conversion can merge "…”; 2. Sửa đổi, bổ sung Điều 2 / “Điều 2. …" into
+# one block. Only a labelled command on its own line, followed by an opening
+# quote, marks a boundary.
+MERGED_COMMAND = re.compile(
+    r'(?:^|(?<=[\n\t]))[ \t]*\d+\.\s+(?:Sửa đổi|Bổ sung|Thay thế)\b[^\n“”"]*\n(?=[ \t]*“)', re.I)
+
+
+# "1. Sửa đổi khoản 2 Điều 3 như sau: “2. …”" in one paragraph.
+INLINE_PAYLOAD = re.compile(r'[^“”"]*?\bnhư sau\s*:\s*(?=[“"])', re.I)
+
+
+def _split_merged_commands(blocks):
+    """Give each command merged into a block, and its payload, a block of its own.
+
+    Parts are exact slices that keep the source_ref, so every quote is still
+    found in S. A command inside an open quotation is payload: a boundary needs
+    a closed quote, a colon or nothing before it.
+    """
+    parts = []
+    for block in blocks:
+        text, cuts = block['text'], set()
+        for match in MERGED_COMMAND.finditer(text):
+            before = text[:match.start()].rstrip()
+            if before and not re.search(r'(?:”\s*[.;]?|:)$', before):
+                continue
+            cuts |= {match.start(), match.end()}
+        inline = INLINE_PAYLOAD.match(text)
+        if inline and ACTION.search(_body(text)):
+            cuts.add(inline.end())
+        edges = [0, *sorted(cuts - {0}), len(text)]
+        if len(edges) == 2:
+            parts.append(block)
+            continue
+        for number, (start, end) in enumerate(zip(edges, edges[1:]), 1):
+            # The newline between two parts comes back when they are joined.
+            part = dict(block, text=text[start:end].removesuffix('\n'))
+            if number > 1:
+                part['part'] = number
+            parts.append(part)
+    return parts
+
+
+def instruction_ref(block):
+    """The source of a command, as both target lookup and linking cite it."""
+    ref = {'document_id': 's', 'source_refs': [block['source_ref']], 'quote': block['text']}
+    if 'part' in block:
+        ref['part'] = block['part']
+    return ref
 
 
 def iter_directives(blocks, *, with_scope=False, with_parent=False):
@@ -416,6 +563,8 @@ def iter_directives(blocks, *, with_scope=False, with_parent=False):
     inside_clause = False
     phrase_group = False
     consumed = -1
+    title = title_target(blocks)
+    blocks = _split_merged_commands(blocks)
     for index, block in enumerate(blocks):
         raw, text = block['text'], _body(block['text'])
         if index <= consumed:
@@ -447,7 +596,9 @@ def iter_directives(blocks, *, with_scope=False, with_parent=False):
         # A generic amendment article heading scopes concrete child directives.
         if text.casefold() in {'sửa đổi', 'sửa đổi, bổ sung'}:
             continue
-        quote = None if PHRASE.search(text) else _quoted(blocks, index)
+        # A plain repeal has no payload; a quotation under it is something else.
+        plain_repeal = _operation(text)[0] == 'REPEAL' and not text.endswith(':')
+        quote = None if PHRASE.search(text) or plain_repeal else _quoted(blocks, index)
         if quote:
             consumed = quote[2]
         if (CLAUSE_HEADING.match(raw) and text.endswith(':') and not quote
@@ -462,6 +613,13 @@ def iter_directives(blocks, *, with_scope=False, with_parent=False):
             if match and POINT_HEADING.match(child) and _nested_target((match, block), _body(child)):
                 parent = (match, block)
                 continue
+            listed = _listed_points(text)
+            if listed and POINT_HEADING.match(child) and _points_all_have_commands(listed, blocks, index):
+                parent = (listed, block)
+                continue
+        if title and not any(_document_hint(text)[:3]) and not any(_document_hint(scope)[:3]):
+            # Neither the command nor its heading names a document; the title does.
+            scope, scope_block = title
         directive = block, text, scope, quote
         if with_parent:
             nested = _nested_target(parent, text) if point else None
@@ -473,7 +631,7 @@ def iter_directives(blocks, *, with_scope=False, with_parent=False):
 def _link_whole_phrase(boundary, block, text, scope, base_header, base_numbers, start):
     phrase = WHOLE_PHRASE.fullmatch(text)
     applicability, document, identity_reason = _target_document(text, scope, base_header, base_numbers)
-    instruction = dict(document_id='s',source_refs=[block['source_ref']],quote=block['text'])
+    instruction = instruction_ref(block)
     matches = []
     match_limit_reached = False
     if applicability == 'APPLIES':
@@ -647,7 +805,8 @@ def _target_location_issue(targets):
 
 def _aligned_clause(value, article, clause):
     """Strip a contextual article title only for one explicitly matching clause."""
-    title, _, body = value.partition('\n')
+    # PDF conversion can leave a tab, not a newline, between title and clause.
+    title, body = (re.split(r'\n|\t(?=\d+[a-zđ]?[.)]\s)', value, maxsplit=1, flags=re.I) + [''])[:2]
     if not re.fullmatch(rf'Điều\s+{re.escape(article)}\s*[.:]\s*.*', title, re.I):
         return value
     labels = re.findall(r'(?im)^\s*(\d+[a-zđ]?)[.)]\s+', body)
@@ -667,7 +826,7 @@ def _article_body(content, article):
 
 
 LOCATOR_TOKEN = re.compile(r'\b(?:(?P<kind>Điều|khoản|điểm)\s+)?(?P<label>\d+[a-zđ]?|[a-zđ])(?=$|[\s,.;:])', re.I)
-LOCATOR_GAP = re.compile(r'\s*(?:,|\bvà\b)?\s*(?:các\s+)?', re.I)
+LOCATOR_GAP = re.compile(r'\s*(?:[,;]|\bvà\b)?\s*(?:các\s+)?', re.I)
 LOCATOR_END = re.compile(
     r'\s+(?:(?:của|tại)\s+)?(?:Bộ\s+luật|Luật|Pháp\s+lệnh|Nghị\s+định|Nghị\s+quyết|Thông\s+tư|Quyết\s+định|văn\s+bản)\b'
     r'|\s+(?:như\s+sau|vào)\b|\s*[.;:]\s*$', re.I)
@@ -732,7 +891,7 @@ def _split_payload(value, keys):
     lines = value.strip().splitlines()
     if lines and re.match(rf'^Điều\s+{re.escape(keys[0][0])}\s*[.:]', lines[0], re.I):
         lines = lines[1:]  # the payload may repeat the article title for context
-    if level == 2 and lines and re.match(rf'^{re.escape(keys[0][1])}\s*[.)]\s', lines[0]):
+    if level == 2 and lines and re.match(rf'^\s*{re.escape(keys[0][1])}\s*[.)]\s', lines[0]):
         lines = lines[1:]
     label = re.compile(r'^([a-zđ])\)\s' if level == 2 else r'^(\d+[a-zđ]?)\s*[.]\s', re.I)
     parts = []
@@ -763,6 +922,14 @@ def _added_clauses(key, text, quote, v1_units):
     return keys
 
 
+# What a command changes inside the unit it addresses. "Sửa đổi tên Điều 4"
+# replaces a title and "Sửa đổi đoạn 2 khoản 1 Điều 3" one paragraph: neither
+# payload stands for the whole unit.
+UNIT_PART = re.compile(
+    r'^(?:Sửa đổi(?:,\s*bổ sung)?|Bổ sung|Thay thế)\s+(?:(?P<title>tên(?:\s+gọi)?|tiêu đề)(?:\s+của)?\s+(?=Điều\s)'
+    r'|(?:nội dung\s+(?:của\s+)?)?(?P<part>đoạn|câu|gạch đầu dòng|dòng|ý|phần|cụm từ|từ|tên|tiêu đề)\b)', re.I)
+
+
 def _link_target(item, key, text, quote, phrase, supported_operation, v1_units, identified=False):
     """Link one resolved address of V1; return the reason it stays unapplied, if any."""
     reason = None
@@ -770,6 +937,15 @@ def _link_target(item, key, text, quote, phrase, supported_operation, v1_units, 
     clauses = [key[1]] if key[1] else []
     points = [key[2]] if key[2] else []
     targets = v1_units.get(key, [])
+    part = None if phrase else UNIT_PART.match(text)
+    if part and (part['part'] or not quote or '\n' in quote[0].strip() or clauses or len(targets) != 1):
+        if len(targets) == 1:  # The place is known; only the new text is not.
+            target = targets[0]
+            item.update(applicability='APPLIES', target_locator=target['id'], target_unit_ids=[target['unit_id']])
+            item['evidence'].append({'document_id': 'v1', 'source_refs': target['source_refs'],
+                                     'quote': target['content']})
+        return ('UNSUPPORTED_UNIT_PART',
+                'Chỉ dẫn chỉ sửa một phần của đơn vị (tên, đoạn, câu…); chưa dựng, không coi là thay cả đơn vị.')
     if item['operation'] == 'ADD' and not targets and not phrase:
         reason = _link_new_unit(item, key, clauses, points, text, quote, v1_units)
     elif len(targets) != 1:
@@ -821,6 +997,8 @@ def _link_target(item, key, text, quote, phrase, supported_operation, v1_units, 
                     reason = ('QUOTED_TARGET_MISMATCH', 'Nhãn của nội dung trích dẫn không khớp đơn vị đích; chưa hỗ trợ đánh lại số.')
                 else:
                     before = target['content']
+                    if part:  # only the title line changes
+                        before = before.partition('\n')[0]
                     if clause_led_article and _article_replacement_without_heading(text, locators[0], value):
                         before = _article_body(before, locators[0])
                     item.update(before_text=before, after_text=value, after_basis='QUOTED')
@@ -828,6 +1006,36 @@ def _link_target(item, key, text, quote, phrase, supported_operation, v1_units, 
             else:
                 reason = ('UNSUPPORTED_INSTRUCTION', 'Chưa nhận được một lệnh thay cụm từ hoặc đoạn thay thế trích nguyên văn đóng/mở đầy đủ.')
     return reason
+
+
+PHRASE_REPEAL = re.compile(
+    r'^Bãi bỏ\s+(?:(?:cụm\s+)?từ|nội dung)\s+[“"‘«](?P<old>[^“”"‘’«»]+)[”"’»]\s+(?:quy định\s+)?tại\s+(?P<locator>.+)$',
+    re.I | re.S)
+
+
+def _link_phrase_repeal(item, keys, old, v1_units):
+    """Remove one quoted phrase from each listed unit; the units themselves stay.
+
+    A unit without the exact phrase is held: S and V1 then disagree on wording.
+    """
+    pattern = re.compile(rf'[ \t]?(?<!\w){re.escape(old.strip())}(?!\w)')
+    outputs = []
+    for key in keys:
+        part = dict(item, operation='AMEND', instruction=dict(item['instruction']), evidence=list(item['evidence']),
+                    context=dict(item['context']))
+        part['target_locator'] = ' / '.join(f'{kind} {label}' for kind, label in zip(('Điều', 'khoản', 'điểm'), key) if label)
+        targets, reason = v1_units.get(key, []), None
+        if len(targets) != 1:
+            reason = _target_location_issue(targets)
+        elif not pattern.search(targets[0]['content']):
+            reason = ('PHRASE_NOT_FOUND', 'Không tìm thấy nguyên văn cụm từ bị bãi bỏ ở đơn vị này của V1; cần đối chiếu.')
+        else:
+            target = targets[0]
+            part.update(applicability='APPLIES', target_unit_ids=[target['unit_id']], before_text=target['content'],
+                        after_text=pattern.sub('', target['content']), after_basis='DERIVED')
+            part['evidence'].append({'document_id': 'v1', 'source_refs': target['source_refs'], 'quote': target['content']})
+        outputs.append((part, reason))
+    return outputs
 
 
 def _link_listed(item, keys, text, quote, supported_operation, v1_units, identified=False):
@@ -862,21 +1070,43 @@ def _link_listed(item, keys, text, quote, supported_operation, v1_units, identif
     return outputs
 
 
+def _hold_unsourced(item, documents, clauses, warnings):
+    """Validate one item; a quote not found verbatim holds that item only.
+
+    Without this, one unreadable payload rejects the report of the whole document.
+    """
+    try:
+        validate_amendment(item, documents, clauses)
+        return
+    except ValueError as error:
+        if 'quote does not match' not in str(error):
+            raise
+    message = 'Nội dung trích chưa khớp nguyên văn văn bản nguồn; giữ chỉ dẫn để kiểm tra.'
+    item.update(applicability='UNRESOLVED', target_unit_ids=[], before_text=None, after_text=None,
+                after_basis='UNRESOLVED', evidence=[item['instruction']], needs_review=True, review_reason=message)
+    warnings.append(issue('EVIDENCE_NOT_VERBATIM', message, item['amendment_id']))
+    validate_amendment(item, documents, clauses)
+
+
 def link_amendments(boundary, *, verified_base_number=None):
     documents, units = boundary.documents, boundary.units
     base_header, base_numbers = base_document_numbers(documents['v1']['blocks'])
     if not base_numbers and verified_base_number:
         base_numbers = [verified_base_number]
     items, warnings = [], []
+
+    def validate_amendment(item, *_):
+        _hold_unsourced(item, documents, boundary.clauses, warnings)
+
     for block, text, scope, quote, scope_block, parent in iter_directives(documents['s']['blocks'], with_parent=True):
         raw = block['text']
-        instruction = {'document_id': 's', 'source_refs': [block['source_ref']], 'quote': raw}
+        instruction = instruction_ref(block)
         scope_evidence = []
         if scope_block is not None and scope_block is not block and analyze_target_hint(text, scope)[3]:
             scope_evidence.append(dict(document_id='s', source_refs=[scope_block['source_ref']],
                                        quote=scope_block['text']))
         if parent:
-            article, header = parent
+            article, header, parent_clause = parent
             scope_evidence.append(dict(document_id='s', source_refs=[header['source_ref']],
                                        quote=header['text']))
         if WHOLE_PHRASE.fullmatch(text):
@@ -929,6 +1159,8 @@ def link_amendments(boundary, *, verified_base_number=None):
             locator_text = ADD_ANCHOR.sub(' ', locator_text)
         locators = LOCATOR.findall(locator_text) or ([article] if parent else [])
         clauses, points = CLAUSE.findall(locator_text), POINT.findall(locator_text)
+        if parent and parent_clause and not clauses:
+            clauses = [parent_clause]
         item['target_document'] = document
         item['operation'], supported_operation = _operation(text)
         if phrase:
@@ -940,6 +1172,9 @@ def link_amendments(boundary, *, verified_base_number=None):
             item['applicability'] = applicability
         elif article_issue:
             reason = article_issue
+        elif (partial_repeal and (removed := PHRASE_REPEAL.match(text))
+              and (keys := locator_list(removed['locator']))):
+            outputs = _link_phrase_repeal(item, keys, removed['old'], units['v1'])
         elif partial_repeal:
             reason = ('UNSUPPORTED_PARTIAL_REPEAL',
                       'Lệnh bãi bỏ một phần nội dung (cụm từ, câu, đoạn) chưa được dựng; '

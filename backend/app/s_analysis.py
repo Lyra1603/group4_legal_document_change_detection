@@ -14,6 +14,7 @@ from fastapi import HTTPException
 from .change_analysis.direct_conclusion import direct_report
 from .context.version_history import version_warnings
 from .s_scope import scope_warnings
+from .schemas.contracts import instruction_id
 from .schemas.report_validation import validate_report
 from .schemas.s_report_validation import SReportValidationError, validate_s_report
 
@@ -26,10 +27,6 @@ def source_binding(document, digest, source=None):
         'content_sha256': digest,
         'source_url': source if source and source.startswith('https://') else None,
     }
-
-
-def instruction_id(instruction):
-    return 's:' + '+'.join(instruction['source_refs'])
 
 
 @dataclass
