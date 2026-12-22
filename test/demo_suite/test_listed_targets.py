@@ -80,6 +80,19 @@ class ListedTargetApiTests(unittest.TestCase):
         self.assertEqual([v['target_locator'] for v in values], ['Điều 1 / khoản 1 / điểm b', 'Điều 2'])
         self.assertTrue(all(v['operation'] == 'REPEAL' for v in values))
 
+    def test_phrase_removed_from_listed_units_is_not_a_unit_repeal(self):
+        values = self.compare(base_docx('Điều 7. Cũ', '3. Giao hoặc đấu thầu.', '4. Đặt hoặc đấu thầu.'),
+                              'Bãi bỏ cụm từ “hoặc đấu thầu” tại khoản 3, 4 Điều 7 của Văn bản mẫu A.')
+        self.assertTrue(values)
+        self.assertFalse(any(v['operation'] == 'REPEAL' and v['applicability'] == 'APPLIES' for v in values))
+
+    def test_quote_across_a_printed_page_break_cites_only_its_own_blocks(self):
+        values = self.compare(base_docx('Điều 3. Phí', '1. Cũ.'),
+                              'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Phần đầu của câu', '',
+                              'CÔNG BÁO/Số 695 + 696/Ngày 18-5-2025\t73', 'và phần sau.”')
+        value, = values
+        self.assertEqual(value['after_text'], '1. Phần đầu của câu\nvà phần sau.')
+
     def test_article_said_to_be_supplemented_gains_the_quoted_clause(self):
         values = self.compare(base_docx('Điều 7. Sổ', '1. Có.', '6. Sáu.'),
                               'Điều 7 được bổ sung như sau:', '“7. Bảy mới.”')
