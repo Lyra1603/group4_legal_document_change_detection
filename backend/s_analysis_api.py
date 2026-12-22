@@ -22,6 +22,7 @@ from .app.document_processing.effect_extractor import extract_effect_info
 from .app.document_processing.target_lookup import base_document_numbers, discover_targets, file_digest, index_candidates
 from .app.pipeline import PipelineInputError, run_comparison
 from .app.s_analysis import Analysis, AnalysisStore, PersistentAnalysisStore, snapshot_id, source_binding
+from .app.schemas.contracts import instruction_id
 from .main import DEADLINE_SECONDS, MAX_REFERENCE_FILES, _comparison_lock, _save_upload
 from .app.context.version_history import check_versions, describe_v1, provision_history, reconstruct_provision
 from .app.s_scope import check_scope, civil_metadata
