@@ -174,13 +174,21 @@ def _operation(text):
     return 'UNRESOLVED', False
 
 
+# A printed page break inside a quote leaves the gazette's running header (or a
+# bare page number) between two halves of one sentence. It is not payload.
+RUNNING_HEADER = re.compile(r'^(?:\d+\s+)?CÔNG BÁO/Số\b[^\n]*$|^CÔNG BÁO/Số\b[^\n]*\s\d+$|^\d{1,4}$')
+
+
 def _quoted(blocks, index):
     selected = []
     chunks = []
+    used = []
     last = index
     for position in range(index + 1, min(index + 81, len(blocks))):
         text = blocks[position]['text'].strip()
         if not text:
+            continue
+        if selected and RUNNING_HEADER.fullmatch(unicodedata.normalize('NFC', text)):
             continue
         if position == index + 1 and re.fullmatch(r'như sau\s*:', text, re.I):
             continue
@@ -192,6 +200,7 @@ def _quoted(blocks, index):
         if chunks and not selected and not text.startswith(('“', '"')) and not re.match(r'^\d+(?:\.\d+)?[.)]\s+', text):
             break
         selected.append(blocks[position])
+        used.append(blocks[position]['source_ref'])
         joined = '\n'.join(b['text'] for b in selected)
         if len(joined) > 30000:
             return None
@@ -216,7 +225,9 @@ def _quoted(blocks, index):
                 break
     if not chunks or selected:
         return None
-    return '\n'.join(chunks), [b['source_ref'] for b in blocks[index + 1:last + 1]], last
+    # Cite only the blocks the payload was read from, so the quote is found in
+    # them even when empty paragraphs or a page header sit in between.
+    return '\n'.join(chunks), used, last
 
 
 def _article_replacement_without_heading(text, article, value):
@@ -815,7 +826,10 @@ def link_amendments(boundary, *, verified_base_number=None):
         elif (len(locators) != 1 or len(clauses) > 1 or len(points) > 1 or (points and not clauses)
               or LOCATOR_LIST.search(locator_text)
               or re.search(r'\b(?:Phụ lục|Mẫu số|Tiểu mục|Mục)\s+\w', locator_text, re.I)):
-            keys = None if phrase or re.search(r'\b(?:Phụ lục|Mẫu số|Tiểu mục|Mục)\s+\w', locator_text, re.I) \
+            # "Bãi bỏ cụm từ “…” tại khoản 3, 4 Điều 7" acts on a phrase inside
+            # those units, never on the units themselves.
+            keys = None if (phrase or re.search(r'\b(?:Phụ lục|Mẫu số|Tiểu mục|Mục)\s+\w', locator_text, re.I)
+                            or re.search(r'\b(?:cụm\s+)?từ\s*[“"]', text, re.I)) \
                 else locator_list(locator_text)
             if keys and len(keys) > 1:
                 outputs = _link_listed(item, keys, text, quote, supported_operation, units['v1'], identified)

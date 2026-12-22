@@ -1,0 +1,691 @@
+{
+ "case_id": "case_019",
+ "revision": "draft",
+ "sources": {
+  "v1": {
+   "number": "43/2017/NĐ-CP"
+  },
+  "s": {
+   "number": "111/2021/NĐ-CP"
+  },
+  "vbhn": {
+   "number": null
+  }
+ },
+ "scope_note": "Nhãn hàng hóa. S chuyển từ PDF Công báo, nhiều chỉ dẫn dính chung một khối. Phụ lục I, IV, V không gán nhãn. Mục 9 (Điều 24) trong bản Công báo chỉ có khoản 1, 4, 5 và thiếu ngoặc đóng; nhãn nháp coi đây là thay cả Điều 24, người duyệt cần chốt.",
+ "directives": [
+  {
+   "amendment_id": "case_019:1",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:13",
+     "block:14",
+     "block:18",
+     "block:19"
+    ],
+    "quote": "\t\tĐiều 1. Sửa đổi, bổ sung một số điều Nghị định số 43/2017/NĐ-CP ngày 14 tháng 4 năm 2017 của Chính phủ về nhãn hàng hóa như sau: \n\t1. Sửa đổi, bổ sung Điều 1 \n\t“Điều 1. Phạm vi điều chỉnh \n\t1. Nghị định này quy định nội dung, cách ghi và quản lý nhà nước về nhãn đối với hàng hóa lưu thông tại Việt Nam, hàng hóa xuất khẩu, nhập khẩu. \n\t\t2. Những loại hàng hóa sau đây không thuộc phạm vi điều chỉnh của Nghị định này: \n\ta) Bất động sản; \n\tb) Hàng hóa tạm nhập tái xuất; hàng hóa quá cảnh, hàng hóa chuyển khẩu; hàng hóa trung chuyển; hàng hóa nhập khẩu gửi kho ngoại quan để xuất khẩu sang nước thứ ba; \n\t\tc) Hành lý của người xuất cảnh, nhập cảnh; tài sản di chuyển; \n\td) Hàng hóa bị tịch thu bán đấu giá; \n\tđ) Hàng hóa là thực phẩm tươi, sống, thực phẩm chế biến không có bao bì và bán trực tiếp cho người tiêu dùng; \n\te) Hàng hóa là nhiên liệu, nguyên liệu (nông sản, thủy sản, khoáng sản), phế liệu (trong sản xuất, kinh doanh), vật liệu xây dựng không có bao bì và được bán trực tiếp cho người tiêu dùng; \n\tg) Hàng hóa là xăng dầu, khí (LPG, CNG, LNG) chất lỏng, không có bao bì thương phẩm đựng trong container, xi tec; \n\th) Hàng hóa đã qua sử dụng; \n\ti) Hàng hóa thuộc lĩnh vực an ninh, quốc phòng; hàng hóa là chất phóng xạ, hàng hóa sử dụng trong trường hợp khẩn cấp nhằm khắc phục thiên tai, dịch bệnh; phương tiện giao thông đường sắt, đường thủy, đường không. \n\t\t3. Trường hợp điều ước quốc tế mà Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên có quy định khác với quy định của Nghị định này thì áp dụng quy định của điều ước quốc tế đó.”; \n\t2. Sửa đổi, bổ sung Điều 2 \n\t“Điều 2. Đối tượng áp dụng \n\tNghị định này áp dụng đối với tổ chức, cá nhân sản xuất, kinh doanh hàng hóa tại Việt Nam; tổ chức, cá nhân xuất khẩu, nhập khẩu hàng hóa; cơ quan nhà nước; tổ chức, cá nhân liên quan.”; \n\t3. Sửa đổi, bổ sung khoản 1 Điều 7 \n\t“Điều 7. Ngôn ngữ trình bày nhãn hàng hóa \n\t1. Những nội dung bắt buộc phải thể hiện trên nhãn hàng hóa lưu thông tại thị trường Việt Nam phải ghi bằng tiếng Việt, trừ hàng hóa xuất khẩu không tiêu thụ trong nước và trừ trường hợp quy định tại khoản 4 Điều này.”; "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 1",
+   "target_unit_ids": [
+    "v1:n2"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "Điều 1. Phạm vi điều chỉnh\n1. Nghị định này quy định nội dung, cách ghi và quản lý nhà nước về nhãn đối với hàng hóa lưu thông tại Việt Nam, hàng hóa nhập khẩu.\n2. Những hàng hóa sau đây không thuộc phạm vi điều chỉnh của Nghị định này:\na) Bất động sản;\nb) Hàng hóa tạm nhập tái xuất; hàng hóa tạm nhập để tham gia hội chợ, triển lãm sau đó tái xuất; hàng hóa quá cảnh, hàng hóa chuyển khẩu; hàng hóa trung chuyển;\nc) Hành lý của người xuất cảnh, nhập cảnh; tài sản di chuyển;\nd) Hàng hóa bị tịch thu bán đấu giá;\nđ) Hàng hóa là thực phẩm tươi, sống, thực phẩm chế biến không có bao bì và bán trực tiếp cho người tiêu dùng;\ne) Hàng hóa là nhiên liệu, nguyên liệu (nông sản, thủy sản, khoáng sản), vật liệu xây dựng (gạch, ngói, vôi, cát, đá, sỏi, xi măng, đất màu, vữa, hỗn hợp bê tông thương phẩm), phế liệu (trong sản xuất, kinh doanh) không có bao bì và bán trực tiếp cho người tiêu dùng;\ng) Hàng hóa là xăng dầu, khí (LPG, CNG, LNG) chất lỏng, xi măng rời không có bao bì thương phẩm đựng trong container, xi tec;\nh) Hàng hóa đã qua sử dụng;\ni) Hàng hóa xuất khẩu không tiêu thụ nội địa;\nk) Hàng hóa thuộc lĩnh vực an ninh, quốc phòng; hàng hóa là chất phóng xạ, hàng hóa sử dụng trong trường hợp khẩn cấp nhằm khắc phục thiên tai, dịch bệnh; phương tiện giao thông đường sắt, đường thủy, đường không.",
+   "after_text": "Điều 1. Phạm vi điều chỉnh\n1. Nghị định này quy định nội dung, cách ghi và quản lý nhà nước về nhãn đối với hàng hóa lưu thông tại Việt Nam, hàng hóa xuất khẩu, nhập khẩu.\n2. Những loại hàng hóa sau đây không thuộc phạm vi điều chỉnh của Nghị định này:\na) Bất động sản;\nb) Hàng hóa tạm nhập tái xuất; hàng hóa quá cảnh, hàng hóa chuyển khẩu; hàng hóa trung chuyển; hàng hóa nhập khẩu gửi kho ngoại quan để xuất khẩu sang nước thứ ba;\nc) Hành lý của người xuất cảnh, nhập cảnh; tài sản di chuyển;\nd) Hàng hóa bị tịch thu bán đấu giá;\nđ) Hàng hóa là thực phẩm tươi, sống, thực phẩm chế biến không có bao bì và bán trực tiếp cho người tiêu dùng;\ne) Hàng hóa là nhiên liệu, nguyên liệu (nông sản, thủy sản, khoáng sản), phế liệu (trong sản xuất, kinh doanh), vật liệu xây dựng không có bao bì và được bán trực tiếp cho người tiêu dùng;\ng) Hàng hóa là xăng dầu, khí (LPG, CNG, LNG) chất lỏng, không có bao bì thương phẩm đựng trong container, xi tec;\nh) Hàng hóa đã qua sử dụng;\ni) Hàng hóa thuộc lĩnh vực an ninh, quốc phòng; hàng hóa là chất phóng xạ, hàng hóa sử dụng trong trường hợp khẩn cấp nhằm khắc phục thiên tai, dịch bệnh; phương tiện giao thông đường sắt, đường thủy, đường không.\n3. Trường hợp điều ước quốc tế mà Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên có quy định khác với quy định của Nghị định này thì áp dụng quy định của điều ước quốc tế đó.",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:13",
+      "block:14",
+      "block:18",
+      "block:19"
+     ],
+     "quote": "\t\tĐiều 1. Sửa đổi, bổ sung một số điều Nghị định số 43/2017/NĐ-CP ngày 14 tháng 4 năm 2017 của Chính phủ về nhãn hàng hóa như sau: \n\t1. Sửa đổi, bổ sung Điều 1 \n\t“Điều 1. Phạm vi điều chỉnh \n\t1. Nghị định này quy định nội dung, cách ghi và quản lý nhà nước về nhãn đối với hàng hóa lưu thông tại Việt Nam, hàng hóa xuất khẩu, nhập khẩu. \n\t\t2. Những loại hàng hóa sau đây không thuộc phạm vi điều chỉnh của Nghị định này: \n\ta) Bất động sản; \n\tb) Hàng hóa tạm nhập tái xuất; hàng hóa quá cảnh, hàng hóa chuyển khẩu; hàng hóa trung chuyển; hàng hóa nhập khẩu gửi kho ngoại quan để xuất khẩu sang nước thứ ba; \n\t\tc) Hành lý của người xuất cảnh, nhập cảnh; tài sản di chuyển; \n\td) Hàng hóa bị tịch thu bán đấu giá; \n\tđ) Hàng hóa là thực phẩm tươi, sống, thực phẩm chế biến không có bao bì và bán trực tiếp cho người tiêu dùng; \n\te) Hàng hóa là nhiên liệu, nguyên liệu (nông sản, thủy sản, khoáng sản), phế liệu (trong sản xuất, kinh doanh), vật liệu xây dựng không có bao bì và được bán trực tiếp cho người tiêu dùng; \n\tg) Hàng hóa là xăng dầu, khí (LPG, CNG, LNG) chất lỏng, không có bao bì thương phẩm đựng trong container, xi tec; \n\th) Hàng hóa đã qua sử dụng; \n\ti) Hàng hóa thuộc lĩnh vực an ninh, quốc phòng; hàng hóa là chất phóng xạ, hàng hóa sử dụng trong trường hợp khẩn cấp nhằm khắc phục thiên tai, dịch bệnh; phương tiện giao thông đường sắt, đường thủy, đường không. \n\t\t3. Trường hợp điều ước quốc tế mà Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên có quy định khác với quy định của Nghị định này thì áp dụng quy định của điều ước quốc tế đó.”; \n\t2. Sửa đổi, bổ sung Điều 2 \n\t“Điều 2. Đối tượng áp dụng \n\tNghị định này áp dụng đối với tổ chức, cá nhân sản xuất, kinh doanh hàng hóa tại Việt Nam; tổ chức, cá nhân xuất khẩu, nhập khẩu hàng hóa; cơ quan nhà nước; tổ chức, cá nhân liên quan.”; \n\t3. Sửa đổi, bổ sung khoản 1 Điều 7 \n\t“Điều 7. Ngôn ngữ trình bày nhãn hàng hóa \n\t1. Những nội dung bắt buộc phải thể hiện trên nhãn hàng hóa lưu thông tại thị trường Việt Nam phải ghi bằng tiếng Việt, trừ hàng hóa xuất khẩu không tiêu thụ trong nước và trừ trường hợp quy định tại khoản 4 Điều này.”; "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:14",
+      "block:15",
+      "block:18",
+      "block:19",
+      "block:20",
+      "block:21",
+      "block:22"
+     ],
+     "quote": "\t\tĐiều 1. Phạm vi điều chỉnh \n\t1. Nghị định này quy định nội dung, cách ghi và quản lý nhà nước về nhãn đối với hàng hóa lưu thông tại Việt Nam, hàng hóa nhập khẩu. \n\t\t2. Những hàng hóa sau đây không thuộc phạm vi điều chỉnh của Nghị định này: \ta) Bất động sản; \n\tb) Hàng hóa tạm nhập tái xuất; hàng hóa tạm nhập để tham gia hội chợ, triển lãm sau đó tái xuất; hàng hóa quá cảnh, hàng hóa chuyển khẩu; hàng hóa trung chuyển; \tc) Hành lý của người xuất cảnh, nhập cảnh; tài sản di chuyển; \n\td) Hàng hóa bị tịch thu bán đấu giá; \n\tđ) Hàng hóa là thực phẩm tươi, sống, thực phẩm chế biến không có bao bì và bán trực tiếp cho người tiêu dùng; \n\te) Hàng hóa là nhiên liệu, nguyên liệu (nông sản, thủy sản, khoáng sản), vật liệu xây dựng (gạch, ngói, vôi, cát, đá, sỏi, xi măng, đất màu, vữa, hỗn hợp bê tông thương phẩm), phế liệu (trong sản xuất, kinh doanh) không có bao bì và bán trực tiếp cho người tiêu dùng; \nCÔNG BÁO/Số 295 + 296/Ngày 27-4-2017\t3\n\t\tg) Hàng hóa là xăng dầu, khí (LPG, CNG, LNG) chất lỏng, xi măng rời không có bao bì thương phẩm đựng trong container, xi tec; \nh) Hàng hóa đã qua sử dụng; \ni) Hàng hóa xuất khẩu không tiêu thụ nội địa; \nk) Hàng hóa thuộc lĩnh vực an ninh, quốc phòng; hàng hóa là chất phóng xạ, hàng hóa sử dụng trong trường hợp khẩn cấp nhằm khắc phục thiên tai, dịch bệnh; phương tiện giao thông đường sắt, đường thủy, đường không. "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_019:2",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:19"
+    ],
+    "quote": "\t\t3. Trường hợp điều ước quốc tế mà Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên có quy định khác với quy định của Nghị định này thì áp dụng quy định của điều ước quốc tế đó.”; \n\t2. Sửa đổi, bổ sung Điều 2 \n\t“Điều 2. Đối tượng áp dụng \n\tNghị định này áp dụng đối với tổ chức, cá nhân sản xuất, kinh doanh hàng hóa tại Việt Nam; tổ chức, cá nhân xuất khẩu, nhập khẩu hàng hóa; cơ quan nhà nước; tổ chức, cá nhân liên quan.”; \n\t3. Sửa đổi, bổ sung khoản 1 Điều 7 \n\t“Điều 7. Ngôn ngữ trình bày nhãn hàng hóa \n\t1. Những nội dung bắt buộc phải thể hiện trên nhãn hàng hóa lưu thông tại thị trường Việt Nam phải ghi bằng tiếng Việt, trừ hàng hóa xuất khẩu không tiêu thụ trong nước và trừ trường hợp quy định tại khoản 4 Điều này.”; "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 2",
+   "target_unit_ids": [
+    "v1:n13"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "Điều 2. Đối tượng áp dụng\nNghị định này áp dụng đối với tổ chức, cá nhân sản xuất, kinh doanh hàng hóa tại Việt Nam; tổ chức, cá nhân nhập khẩu hàng hóa; cơ quan nhà nước; tổ chức, cá nhân có liên quan.",
+   "after_text": "Điều 2. Đối tượng áp dụng\nNghị định này áp dụng đối với tổ chức, cá nhân sản xuất, kinh doanh hàng hóa tại Việt Nam; tổ chức, cá nhân xuất khẩu, nhập khẩu hàng hóa; cơ quan nhà nước; tổ chức, cá nhân liên quan.",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:19"
+     ],
+     "quote": "\t\t3. Trường hợp điều ước quốc tế mà Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên có quy định khác với quy định của Nghị định này thì áp dụng quy định của điều ước quốc tế đó.”; \n\t2. Sửa đổi, bổ sung Điều 2 \n\t“Điều 2. Đối tượng áp dụng \n\tNghị định này áp dụng đối với tổ chức, cá nhân sản xuất, kinh doanh hàng hóa tại Việt Nam; tổ chức, cá nhân xuất khẩu, nhập khẩu hàng hóa; cơ quan nhà nước; tổ chức, cá nhân liên quan.”; \n\t3. Sửa đổi, bổ sung khoản 1 Điều 7 \n\t“Điều 7. Ngôn ngữ trình bày nhãn hàng hóa \n\t1. Những nội dung bắt buộc phải thể hiện trên nhãn hàng hóa lưu thông tại thị trường Việt Nam phải ghi bằng tiếng Việt, trừ hàng hóa xuất khẩu không tiêu thụ trong nước và trừ trường hợp quy định tại khoản 4 Điều này.”; "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:23",
+      "block:24"
+     ],
+     "quote": "Điều 2. Đối tượng áp dụng \nNghị định này áp dụng đối với tổ chức, cá nhân sản xuất, kinh doanh hàng hóa tại Việt Nam; tổ chức, cá nhân nhập khẩu hàng hóa; cơ quan nhà nước; tổ chức, cá nhân có liên quan. "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_019:3",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:19"
+    ],
+    "quote": "\t\t3. Trường hợp điều ước quốc tế mà Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên có quy định khác với quy định của Nghị định này thì áp dụng quy định của điều ước quốc tế đó.”; \n\t2. Sửa đổi, bổ sung Điều 2 \n\t“Điều 2. Đối tượng áp dụng \n\tNghị định này áp dụng đối với tổ chức, cá nhân sản xuất, kinh doanh hàng hóa tại Việt Nam; tổ chức, cá nhân xuất khẩu, nhập khẩu hàng hóa; cơ quan nhà nước; tổ chức, cá nhân liên quan.”; \n\t3. Sửa đổi, bổ sung khoản 1 Điều 7 \n\t“Điều 7. Ngôn ngữ trình bày nhãn hàng hóa \n\t1. Những nội dung bắt buộc phải thể hiện trên nhãn hàng hóa lưu thông tại thị trường Việt Nam phải ghi bằng tiếng Việt, trừ hàng hóa xuất khẩu không tiêu thụ trong nước và trừ trường hợp quy định tại khoản 4 Điều này.”; "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 7 / khoản 1",
+   "target_unit_ids": [
+    "v1:n43"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "1. Những nội dung bắt buộc thể hiện trên nhãn hàng hóa phải được ghi bằng tiếng Việt, trừ trường hợp quy định tại khoản 4 Điều này.",
+   "after_text": "1. Những nội dung bắt buộc phải thể hiện trên nhãn hàng hóa lưu thông tại thị trường Việt Nam phải ghi bằng tiếng Việt, trừ hàng hóa xuất khẩu không tiêu thụ trong nước và trừ trường hợp quy định tại khoản 4 Điều này.",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:19"
+     ],
+     "quote": "\t\t3. Trường hợp điều ước quốc tế mà Cộng hòa xã hội chủ nghĩa Việt Nam là thành viên có quy định khác với quy định của Nghị định này thì áp dụng quy định của điều ước quốc tế đó.”; \n\t2. Sửa đổi, bổ sung Điều 2 \n\t“Điều 2. Đối tượng áp dụng \n\tNghị định này áp dụng đối với tổ chức, cá nhân sản xuất, kinh doanh hàng hóa tại Việt Nam; tổ chức, cá nhân xuất khẩu, nhập khẩu hàng hóa; cơ quan nhà nước; tổ chức, cá nhân liên quan.”; \n\t3. Sửa đổi, bổ sung khoản 1 Điều 7 \n\t“Điều 7. Ngôn ngữ trình bày nhãn hàng hóa \n\t1. Những nội dung bắt buộc phải thể hiện trên nhãn hàng hóa lưu thông tại thị trường Việt Nam phải ghi bằng tiếng Việt, trừ hàng hóa xuất khẩu không tiêu thụ trong nước và trừ trường hợp quy định tại khoản 4 Điều này.”; "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:57"
+     ],
+     "quote": "\t\tĐiều 7. Ngôn ngữ trình bày nhãn hàng hóa \n\t1. Những nội dung bắt buộc thể hiện trên nhãn hàng hóa phải được ghi bằng tiếng Việt, trừ trường hợp quy định tại khoản 4 Điều này. "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_019:4",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:23"
+    ],
+    "quote": "\t\t4. Sửa đổi, bổ sung khoản 4 Điều 9 \n\t“Điều 9. Trách nhiệm ghi nhãn hàng hóa \n\t4. Tổ chức, cá nhân nhập khẩu hàng hóa vào Việt Nam phải ghi nhãn theo quy định về nội dung bắt buộc thể hiện trên nhãn hàng hóa nhập khẩu tại Nghị định này.”; \t5. Sửa đổi, bổ sung Điều 10 \n\t“Điều 10. Nội dung bắt buộc thể hiện trên nhãn hàng hóa \n\t1. Nhãn hàng hóa của các loại hàng hóa đang lưu thông tại Việt Nam bắt buộc phải thể hiện các nội dung sau bằng tiếng Việt: \n\ta) Tên hàng hóa; \n\tb) Tên và địa chỉ của tổ chức, cá nhân chịu trách nhiệm về hàng hóa; \n\tc) Xuất xứ hàng hóa. "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 9 / khoản 4",
+   "target_unit_ids": [
+    "v1:n62"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "4. Hàng hóa nhập khẩu vào Việt Nam mà nhãn gốc không phù hợp với quy định của Nghị định này thì tổ chức, cá nhân nhập khẩu phải ghi nhãn phụ theo quy định tại khoản 3 Điều 7 và các khoản 3, 4 Điều 8 của Nghị định này khi đưa ra lưu thông và phải giữ nguyên nhãn gốc.",
+   "after_text": "4. Tổ chức, cá nhân nhập khẩu hàng hóa vào Việt Nam phải ghi nhãn theo quy định về nội dung bắt buộc thể hiện trên nhãn hàng hóa nhập khẩu tại Nghị định này.",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:23"
+     ],
+     "quote": "\t\t4. Sửa đổi, bổ sung khoản 4 Điều 9 \n\t“Điều 9. Trách nhiệm ghi nhãn hàng hóa \n\t4. Tổ chức, cá nhân nhập khẩu hàng hóa vào Việt Nam phải ghi nhãn theo quy định về nội dung bắt buộc thể hiện trên nhãn hàng hóa nhập khẩu tại Nghị định này.”; \t5. Sửa đổi, bổ sung Điều 10 \n\t“Điều 10. Nội dung bắt buộc thể hiện trên nhãn hàng hóa \n\t1. Nhãn hàng hóa của các loại hàng hóa đang lưu thông tại Việt Nam bắt buộc phải thể hiện các nội dung sau bằng tiếng Việt: \n\ta) Tên hàng hóa; \n\tb) Tên và địa chỉ của tổ chức, cá nhân chịu trách nhiệm về hàng hóa; \n\tc) Xuất xứ hàng hóa. "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:78"
+     ],
+     "quote": "4. Hàng hóa nhập khẩu vào Việt Nam mà nhãn gốc không phù hợp với quy định của Nghị định này thì tổ chức, cá nhân nhập khẩu phải ghi nhãn phụ theo quy định tại khoản 3 Điều 7 và các khoản 3, 4 Điều 8 của Nghị định này khi đưa ra lưu thông và phải giữ nguyên nhãn gốc. "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_019:5",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:23",
+     "block:24",
+     "block:25",
+     "block:26",
+     "block:27",
+     "block:31",
+     "block:32",
+     "block:33",
+     "block:34",
+     "block:35",
+     "block:36",
+     "block:37"
+    ],
+    "quote": "\t\t4. Sửa đổi, bổ sung khoản 4 Điều 9 \n\t“Điều 9. Trách nhiệm ghi nhãn hàng hóa \n\t4. Tổ chức, cá nhân nhập khẩu hàng hóa vào Việt Nam phải ghi nhãn theo quy định về nội dung bắt buộc thể hiện trên nhãn hàng hóa nhập khẩu tại Nghị định này.”; \t5. Sửa đổi, bổ sung Điều 10 \n\t“Điều 10. Nội dung bắt buộc thể hiện trên nhãn hàng hóa \n\t1. Nhãn hàng hóa của các loại hàng hóa đang lưu thông tại Việt Nam bắt buộc phải thể hiện các nội dung sau bằng tiếng Việt: \n\ta) Tên hàng hóa; \n\tb) Tên và địa chỉ của tổ chức, cá nhân chịu trách nhiệm về hàng hóa; \n\tc) Xuất xứ hàng hóa. \n\t\tTrường hợp không xác định được xuất xứ thì ghi nơi thực hiện công đoạn cuối cùng để hoàn thiện hàng hóa theo quy định tại khoản 3 Điều 15 Nghị định này; \td) Các nội dung bắt buộc khác phải thể hiện trên nhãn theo tính chất của mỗi loại hàng hóa quy định tại Phụ lục I ban hành kèm theo Nghị định này và quy định pháp luật liên quan. \nTrường hợp hàng hóa có tính chất thuộc nhiều nhóm quy định tại Phụ lục I ban hành kèm theo Nghị định này và chưa quy định tại văn bản quy phạm pháp luật khác liên quan, tổ chức, cá nhân chịu trách nhiệm về hàng hóa căn cứ vào công dụng chính của hàng hóa tự xác định nhóm của hàng hóa để ghi các nội dung theo quy định tại điểm này. \nTrường hợp do kích thước của hàng hóa không đủ để thể hiện tất cả các nội dung bắt buộc trên nhãn thì phải ghi những nội dung quy định tại các điểm a, b và c khoản 1 Điều này trên nhãn hàng hóa, những nội dung quy định tại điểm d khoản 1 Điều này được ghi trong tài liệu kèm theo hàng hóa và trên nhãn phải chỉ ra nơi ghi các nội dung đó. \n\t\t2. Nhãn gốc của hàng hóa nhập khẩu vào Việt Nam bắt buộc phải thể hiện các nội dung sau bằng tiếng nước ngoài hoặc tiếng Việt khi làm thủ tục thông quan: \ta) Tên hàng hóa; \nb) Xuất xứ hàng hóa. \n\t\tTrường hợp không xác định được xuất xứ thì ghi nơi thực hiện công đoạn cuối cùng để hoàn thiện hàng hóa theo quy định tại khoản 3 Điều 15 Nghị định này; \tc) Tên hoặc tên viết tắt của tổ chức, cá nhân sản xuất hoặc tổ chức, cá nhân chịu trách nhiệm về hàng hóa ở nước ngoài. \n\t\tc1) Trường hợp trên nhãn gốc hàng hóa chưa thể hiện tên đầy đủ và địa chỉ của tổ chức, cá nhân sản xuất hoặc tổ chức, cá nhân chịu trách nhiệm về hàng hóa ở nước ngoài thì các nội dung này phải thể hiện đầy đủ trong tài liệu kèm theo hàng hóa; \n\tc2) Đối với hàng hóa nhập khẩu vào Việt Nam có nhãn gốc tiếng nước ngoài theo quy định tại các điểm a, b, c khoản 2 Điều này, sau khi thực hiện thủ tục thông quan và chuyển về kho lưu giữ, tổ chức, cá nhân nhập khẩu phải thực hiện việc bổ sung nhãn hàng hóa ghi bằng tiếng Việt theo quy định tại khoản 1 Điều này trước khi đưa hàng hóa vào lưu thông tại thị thường Việt Nam. \n\t\t3. Nhãn của hàng hóa xuất khẩu thực hiện ghi nhãn hàng hóa theo quy định pháp luật của nước nhập khẩu. \n\t\ta) Trường hợp thể hiện xuất xứ hàng hóa trên nhãn hàng hóa xuất khẩu, nội dung ghi xuất xứ hàng hóa tuân thủ quy định tại khoản 1 Điều 15 Nghị định này. \n\t\tb) Nội dung nhãn hàng hóa xuất khẩu tuân thủ quy định tại khoản 2 Điều 18 Nghị định này. \n\t\t4. Bộ trưởng Bộ Khoa học và Công nghệ quy định chi tiết một số nội dung bắt buộc thể hiện trên nhãn hàng hóa quy định tại điểm d khoản 1 Điều này bằng phương thức điện tử.”; \n\t6. Sửa đổi, bổ sung khoản 3 Điều 12 \n\t“Điều 12. Tên và địa chỉ của tổ chức, cá nhân chịu trách nhiệm về hàng hóa \t3. Hàng hóa nhập khẩu để lưu thông tại Việt Nam ghi tên và địa chỉ của tổ chức, cá nhân sản xuất và ghi tên, địa chỉ của tổ chức, cá nhân nhập khẩu trên nhãn hàng hóa. "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 10",
+   "target_unit_ids": [
+    "v1:n63"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "Điều 10. Nội dung bắt buộc phải thể hiện trên nhãn hàng hóa\n1. Nhãn hàng hóa bắt buộc phải thể hiện các nội dung sau:\na) Tên hàng hóa;\nb) Tên và địa chỉ của tổ chức, cá nhân chịu trách nhiệm về hàng hóa;\nc) Xuất xứ hàng hóa;\nd) Các nội dung khác theo tính chất của mỗi loại hàng hóa được quy định tại Phụ lục I của Nghị định này và văn bản quy phạm pháp luật liên quan.\n2. Trường hợp hàng hóa có tính chất thuộc nhiều nhóm tại Phụ lục I hoặc chưa được quy định trong văn bản quy phạm pháp luật, căn cứ vào công dụng chính của hàng hóa, tổ chức, cá nhân chịu trách nhiệm về hàng hóa tự xác định nhóm của hàng hóa để ghi các nội dung quy định tại điểm d khoản 1 Điều này.\n3. Trường hợp do kích thước của hàng hóa không đủ để thể hiện tất cả các nội dung bắt buộc trên nhãn thì phải ghi những nội dung quy định tại các điểm a, b và c khoản 1 Điều này trên nhãn hàng hóa, những nội dung quy định tại điểm d khoản 1 Điều này được ghi trong tài liệu kèm theo hàng hóa và trên nhãn phải chỉ ra nơi ghi các nội dung đó.\nĐối với hàng hóa là trang thiết bị y tế thì việc thể hiện những nội dung quy định tại điểm d khoản 1 Điều này được thực hiện theo quy định tại Phụ lục I của Nghị định này.",
+   "after_text": "Điều 10. Nội dung bắt buộc thể hiện trên nhãn hàng hóa\n1. Nhãn hàng hóa của các loại hàng hóa đang lưu thông tại Việt Nam bắt buộc phải thể hiện các nội dung sau bằng tiếng Việt:\na) Tên hàng hóa;\nb) Tên và địa chỉ của tổ chức, cá nhân chịu trách nhiệm về hàng hóa;\nc) Xuất xứ hàng hóa.\nTrường hợp không xác định được xuất xứ thì ghi nơi thực hiện công đoạn cuối cùng để hoàn thiện hàng hóa theo quy định tại khoản 3 Điều 15 Nghị định này;\nd) Các nội dung bắt buộc khác phải thể hiện trên nhãn theo tính chất của mỗi loại hàng hóa quy định tại Phụ lục I ban hành kèm theo Nghị định này và quy định pháp luật liên quan.\nTrường hợp hàng hóa có tính chất thuộc nhiều nhóm quy định tại Phụ lục I ban hành kèm theo Nghị định này và chưa quy định tại văn bản quy phạm pháp luật khác liên quan, tổ chức, cá nhân chịu trách nhiệm về hàng hóa căn cứ vào công dụng chính của hàng hóa tự xác định nhóm của hàng hóa để ghi các nội dung theo quy định tại điểm này.\nTrường hợp do kích thước của hàng hóa không đủ để thể hiện tất cả các nội dung bắt buộc trên nhãn thì phải ghi những nội dung quy định tại các điểm a, b và c khoản 1 Điều này trên nhãn hàng hóa, những nội dung quy định tại điểm d khoản 1 Điều này được ghi trong tài liệu kèm theo hàng hóa và trên nhãn phải chỉ ra nơi ghi các nội dung đó.\n2. Nhãn gốc của hàng hóa nhập khẩu vào Việt Nam bắt buộc phải thể hiện các nội dung sau bằng tiếng nước ngoài hoặc tiếng Việt khi làm thủ tục thông quan:\na) Tên hàng hóa;\nb) Xuất xứ hàng hóa.\nTrường hợp không xác định được xuất xứ thì ghi nơi thực hiện công đoạn cuối cùng để hoàn thiện hàng hóa theo quy định tại khoản 3 Điều 15 Nghị định này;\nc) Tên hoặc tên viết tắt của tổ chức, cá nhân sản xuất hoặc tổ chức, cá nhân chịu trách nhiệm về hàng hóa ở nước ngoài.\nc1) Trường hợp trên nhãn gốc hàng hóa chưa thể hiện tên đầy đủ và địa chỉ của tổ chức, cá nhân sản xuất hoặc tổ chức, cá nhân chịu trách nhiệm về hàng hóa ở nước ngoài thì các nội dung này phải thể hiện đầy đủ trong tài liệu kèm theo hàng hóa;\nc2) Đối với hàng hóa nhập khẩu vào Việt Nam có nhãn gốc tiếng nước ngoài theo quy định tại các điểm a, b, c khoản 2 Điều này, sau khi thực hiện thủ tục thông quan và chuyển về kho lưu giữ, tổ chức, cá nhân nhập khẩu phải thực hiện việc bổ sung nhãn hàng hóa ghi bằng tiếng Việt theo quy định tại khoản 1 Điều này trước khi đưa hàng hóa vào lưu thông tại thị thường Việt Nam.\n3. Nhãn của hàng hóa xuất khẩu thực hiện ghi nhãn hàng hóa theo quy định pháp luật của nước nhập khẩu.\na) Trường hợp thể hiện xuất xứ hàng hóa trên nhãn hàng hóa xuất khẩu, nội dung ghi xuất xứ hàng hóa tuân thủ quy định tại khoản 1 Điều 15 Nghị định này.\nb) Nội dung nhãn hàng hóa xuất khẩu tuân thủ quy định tại khoản 2 Điều 18 Nghị định này.\n4. Bộ trưởng Bộ Khoa học và Công nghệ quy định chi tiết một số nội dung bắt buộc thể hiện trên nhãn hàng hóa quy định tại điểm d khoản 1 Điều này bằng phương thức điện tử.",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:23",
+      "block:24",
+      "block:25",
+      "block:26",
+      "block:27",
+      "block:31",
+      "block:32",
+      "block:33",
+      "block:34",
+      "block:35",
+      "block:36",
+      "block:37"
+     ],
+     "quote": "\t\t4. Sửa đổi, bổ sung khoản 4 Điều 9 \n\t“Điều 9. Trách nhiệm ghi nhãn hàng hóa \n\t4. Tổ chức, cá nhân nhập khẩu hàng hóa vào Việt Nam phải ghi nhãn theo quy định về nội dung bắt buộc thể hiện trên nhãn hàng hóa nhập khẩu tại Nghị định này.”; \t5. Sửa đổi, bổ sung Điều 10 \n\t“Điều 10. Nội dung bắt buộc thể hiện trên nhãn hàng hóa \n\t1. Nhãn hàng hóa của các loại hàng hóa đang lưu thông tại Việt Nam bắt buộc phải thể hiện các nội dung sau bằng tiếng Việt: \n\ta) Tên hàng hóa; \n\tb) Tên và địa chỉ của tổ chức, cá nhân chịu trách nhiệm về hàng hóa; \n\tc) Xuất xứ hàng hóa. \n\t\tTrường hợp không xác định được xuất xứ thì ghi nơi thực hiện công đoạn cuối cùng để hoàn thiện hàng hóa theo quy định tại khoản 3 Điều 15 Nghị định này; \td) Các nội dung bắt buộc khác phải thể hiện trên nhãn theo tính chất của mỗi loại hàng hóa quy định tại Phụ lục I ban hành kèm theo Nghị định này và quy định pháp luật liên quan. \nTrường hợp hàng hóa có tính chất thuộc nhiều nhóm quy định tại Phụ lục I ban hành kèm theo Nghị định này và chưa quy định tại văn bản quy phạm pháp luật khác liên quan, tổ chức, cá nhân chịu trách nhiệm về hàng hóa căn cứ vào công dụng chính của hàng hóa tự xác định nhóm của hàng hóa để ghi các nội dung theo quy định tại điểm này. \nTrường hợp do kích thước của hàng hóa không đủ để thể hiện tất cả các nội dung bắt buộc trên nhãn thì phải ghi những nội dung quy định tại các điểm a, b và c khoản 1 Điều này trên nhãn hàng hóa, những nội dung quy định tại điểm d khoản 1 Điều này được ghi trong tài liệu kèm theo hàng hóa và trên nhãn phải chỉ ra nơi ghi các nội dung đó. \n\t\t2. Nhãn gốc của hàng hóa nhập khẩu vào Việt Nam bắt buộc phải thể hiện các nội dung sau bằng tiếng nước ngoài hoặc tiếng Việt khi làm thủ tục thông quan: \ta) Tên hàng hóa; \nb) Xuất xứ hàng hóa. \n\t\tTrường hợp không xác định được xuất xứ thì ghi nơi thực hiện công đoạn cuối cùng để hoàn thiện hàng hóa theo quy định tại khoản 3 Điều 15 Nghị định này; \tc) Tên hoặc tên viết tắt của tổ chức, cá nhân sản xuất hoặc tổ chức, cá nhân chịu trách nhiệm về hàng hóa ở nước ngoài. \n\t\tc1) Trường hợp trên nhãn gốc hàng hóa chưa thể hiện tên đầy đủ và địa chỉ của tổ chức, cá nhân sản xuất hoặc tổ chức, cá nhân chịu trách nhiệm về hàng hóa ở nước ngoài thì các nội dung này phải thể hiện đầy đủ trong tài liệu kèm theo hàng hóa; \n\tc2) Đối với hàng hóa nhập khẩu vào Việt Nam có nhãn gốc tiếng nước ngoài theo quy định tại các điểm a, b, c khoản 2 Điều này, sau khi thực hiện thủ tục thông quan và chuyển về kho lưu giữ, tổ chức, cá nhân nhập khẩu phải thực hiện việc bổ sung nhãn hàng hóa ghi bằng tiếng Việt theo quy định tại khoản 1 Điều này trước khi đưa hàng hóa vào lưu thông tại thị thường Việt Nam. \n\t\t3. Nhãn của hàng hóa xuất khẩu thực hiện ghi nhãn hàng hóa theo quy định pháp luật của nước nhập khẩu. \n\t\ta) Trường hợp thể hiện xuất xứ hàng hóa trên nhãn hàng hóa xuất khẩu, nội dung ghi xuất xứ hàng hóa tuân thủ quy định tại khoản 1 Điều 15 Nghị định này. \n\t\tb) Nội dung nhãn hàng hóa xuất khẩu tuân thủ quy định tại khoản 2 Điều 18 Nghị định này. \n\t\t4. Bộ trưởng Bộ Khoa học và Công nghệ quy định chi tiết một số nội dung bắt buộc thể hiện trên nhãn hàng hóa quy định tại điểm d khoản 1 Điều này bằng phương thức điện tử.”; \n\t6. Sửa đổi, bổ sung khoản 3 Điều 12 \n\t“Điều 12. Tên và địa chỉ của tổ chức, cá nhân chịu trách nhiệm về hàng hóa \t3. Hàng hóa nhập khẩu để lưu thông tại Việt Nam ghi tên và địa chỉ của tổ chức, cá nhân sản xuất và ghi tên, địa chỉ của tổ chức, cá nhân nhập khẩu trên nhãn hàng hóa. "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:80",
+      "block:81",
+      "block:82",
+      "block:83",
+      "block:84",
+      "block:85",
+      "block:86",
+      "block:87",
+      "block:88"
+     ],
+     "quote": "Điều 10. Nội dung bắt buộc phải thể hiện trên nhãn hàng hóa \n1. Nhãn hàng hóa bắt buộc phải thể hiện các nội dung sau: \na) Tên hàng hóa; \nb) Tên và địa chỉ của tổ chức, cá nhân chịu trách nhiệm về hàng hóa; \nc) Xuất xứ hàng hóa; \n\t\td) Các nội dung khác theo tính chất của mỗi loại hàng hóa được quy định tại Phụ lục I của Nghị định này và văn bản quy phạm pháp luật liên quan. \n2. Trường hợp hàng hóa có tính chất thuộc nhiều nhóm tại Phụ lục I hoặc chưa được quy định trong văn bản quy phạm pháp luật, căn cứ vào công dụng chính của hàng hóa, tổ chức, cá nhân chịu trách nhiệm về hàng hóa tự xác định nhóm của hàng hóa để ghi các nội dung quy định tại điểm d khoản 1 Điều này. \n3. Trường hợp do kích thước của hàng hóa không đủ để thể hiện tất cả các nội dung bắt buộc trên nhãn thì phải ghi những nội dung quy định tại các điểm a, b và c khoản 1 Điều này trên nhãn hàng hóa, những nội dung quy định tại điểm d khoản 1 Điều này được ghi trong tài liệu kèm theo hàng hóa và trên nhãn phải chỉ ra nơi ghi các nội dung đó. \nĐối với hàng hóa là trang thiết bị y tế thì việc thể hiện những nội dung quy định tại điểm d khoản 1 Điều này được thực hiện theo quy định tại Phụ lục I của Nghị định này. "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_019:6",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:37",
+     "block:41"
+    ],
+    "quote": "\t\t4. Bộ trưởng Bộ Khoa học và Công nghệ quy định chi tiết một số nội dung bắt buộc thể hiện trên nhãn hàng hóa quy định tại điểm d khoản 1 Điều này bằng phương thức điện tử.”; \n\t6. Sửa đổi, bổ sung khoản 3 Điều 12 \n\t“Điều 12. Tên và địa chỉ của tổ chức, cá nhân chịu trách nhiệm về hàng hóa \t3. Hàng hóa nhập khẩu để lưu thông tại Việt Nam ghi tên và địa chỉ của tổ chức, cá nhân sản xuất và ghi tên, địa chỉ của tổ chức, cá nhân nhập khẩu trên nhãn hàng hóa. \nHàng hóa là trang thiết bị y tế được sản xuất trong nước hoặc nhập khẩu để lưu thông tại Việt Nam thì ghi tên, địa chỉ của chủ sở hữu trang thiết bị y tế và tên, địa chỉ của chủ sở hữu số lưu hành. Trường hợp trang thiết bị y tế chưa có số lưu hành thì ghi tên, địa chỉ của chủ sở hữu trang thiết bị y tế và tên, địa chỉ của tổ chức, cá nhân trên giấy phép nhập khẩu.”; "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 12 / khoản 3",
+   "target_unit_ids": [
+    "v1:n77"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "3. Hàng hóa được nhập khẩu để lưu thông tại Việt Nam thì ghi tên và địa chỉ của tổ chức, cá nhân sản xuất và ghi tên, địa chỉ của tổ chức, cá nhân nhập khẩu.\nĐối với hàng hóa là trang thiết bị y tế được nhập khẩu để lưu thông tại Việt Nam thì ghi tên và địa chỉ của tổ chức, cá nhân sản xuất gắn với xuất xứ của hàng hóa đó và ghi tên, địa chỉ của chủ sở hữu số đăng ký lưu hành trang thiết bị y tế.",
+   "after_text": "3. Hàng hóa nhập khẩu để lưu thông tại Việt Nam ghi tên và địa chỉ của tổ chức, cá nhân sản xuất và ghi tên, địa chỉ của tổ chức, cá nhân nhập khẩu trên nhãn hàng hóa.\nHàng hóa là trang thiết bị y tế được sản xuất trong nước hoặc nhập khẩu để lưu thông tại Việt Nam thì ghi tên, địa chỉ của chủ sở hữu trang thiết bị y tế và tên, địa chỉ của chủ sở hữu số lưu hành. Trường hợp trang thiết bị y tế chưa có số lưu hành thì ghi tên, địa chỉ của chủ sở hữu trang thiết bị y tế và tên, địa chỉ của tổ chức, cá nhân trên giấy phép nhập khẩu.",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:37",
+      "block:41"
+     ],
+     "quote": "\t\t4. Bộ trưởng Bộ Khoa học và Công nghệ quy định chi tiết một số nội dung bắt buộc thể hiện trên nhãn hàng hóa quy định tại điểm d khoản 1 Điều này bằng phương thức điện tử.”; \n\t6. Sửa đổi, bổ sung khoản 3 Điều 12 \n\t“Điều 12. Tên và địa chỉ của tổ chức, cá nhân chịu trách nhiệm về hàng hóa \t3. Hàng hóa nhập khẩu để lưu thông tại Việt Nam ghi tên và địa chỉ của tổ chức, cá nhân sản xuất và ghi tên, địa chỉ của tổ chức, cá nhân nhập khẩu trên nhãn hàng hóa. \nHàng hóa là trang thiết bị y tế được sản xuất trong nước hoặc nhập khẩu để lưu thông tại Việt Nam thì ghi tên, địa chỉ của chủ sở hữu trang thiết bị y tế và tên, địa chỉ của chủ sở hữu số lưu hành. Trường hợp trang thiết bị y tế chưa có số lưu hành thì ghi tên, địa chỉ của chủ sở hữu trang thiết bị y tế và tên, địa chỉ của tổ chức, cá nhân trên giấy phép nhập khẩu.”; "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:101",
+      "block:102"
+     ],
+     "quote": "\t\t3. Hàng hóa được nhập khẩu để lưu thông tại Việt Nam thì ghi tên và địa chỉ của tổ chức, cá nhân sản xuất và ghi tên, địa chỉ của tổ chức, cá nhân nhập khẩu. \nĐối với hàng hóa là trang thiết bị y tế được nhập khẩu để lưu thông tại Việt Nam thì ghi tên và địa chỉ của tổ chức, cá nhân sản xuất gắn với xuất xứ của hàng hóa đó và ghi tên, địa chỉ của chủ sở hữu số đăng ký lưu hành trang thiết bị y tế. "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_019:7",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:42",
+     "block:43",
+     "block:44",
+     "block:45",
+     "block:46",
+     "block:47"
+    ],
+    "quote": "7. Sửa đổi, bổ sung Điều 15 \n“Điều 15. Xuất xứ hàng hóa\n1. Tổ chức, cá nhân sản xuất, xuất khẩu, nhập khẩu tự xác định và ghi xuất xứ hàng hóa của mình bảo đảm trung thực, chính xác, tuân thủ các quy định pháp luật về xuất xứ hàng hóa xuất khẩu, nhập khẩu, hàng hóa sản xuất tại Việt Nam hoặc các cam kết quốc tế mà Việt Nam tham gia. \n2. Xuất xứ hàng hóa ghi trên nhãn thể hiện bằng một trong các cụm từ sau: “sản xuất tại”; “chế tạo tại”; “nước sản xuất”; “xuất xứ”; “sản xuất bởi”; “sản phẩm của” kèm tên nước hoặc vùng lãnh thổ sản xuất ra hàng hóa hoặc ghi theo quy định pháp luật về xuất xứ hàng hóa. \n3. Trường hợp hàng hóa không xác định được xuất xứ theo quy định tại khoản 1 Điều này thì ghi nơi thực hiện công đoạn cuối cùng để hoàn thiện hàng hóa. Thể hiện bằng một trong các cụm hoặc kết hợp các cụm từ thể hiện công đoạn hoàn thiện hàng hóa như sau: “lắp ráp tại”; “đóng chai tại”; “phối trộn tại”; “hoàn tất tại”; “đóng gói tại”; “dán nhãn tại” kèm tên nước hoặc vùng lãnh thổ nơi thực hiện công đoạn cuối cùng để hoàn thiện hàng hóa.\n\t\t4. Tên nước hoặc vùng lãnh thổ sản xuất ra hàng hóa hoặc nơi thực hiện công đoạn cuối cùng để hoàn thiện hàng hóa không được viết tắt.”; "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 15",
+   "target_unit_ids": [
+    "v1:n93"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "Điều 15. Xuất xứ hàng hóa\n1. Tổ chức, cá nhân sản xuất, nhập khẩu tự xác định và ghi xuất xứ đối với hàng hóa của mình nhưng phải bảo đảm trung thực, chính xác, tuân thủ các quy định của pháp luật về xuất xứ hàng hóa hoặc các Hiệp định mà Việt Nam đã tham gia hoặc ký kết.\n2. Cách ghi xuất xứ hàng hóa được quy định như sau: Ghi cụm từ “sản xuất tại” hoặc \"chế tạo tại\", “nước sản xuất”, “xuất xứ” hoặc “sản xuất bởi” kèm tên nước hoặc vùng lãnh thổ sản xuất ra hàng hóa đó.\nTên nước hoặc vùng lãnh thổ sản xuất ra hàng hóa đó không được viết tắt.",
+   "after_text": "Điều 15. Xuất xứ hàng hóa\n1. Tổ chức, cá nhân sản xuất, xuất khẩu, nhập khẩu tự xác định và ghi xuất xứ hàng hóa của mình bảo đảm trung thực, chính xác, tuân thủ các quy định pháp luật về xuất xứ hàng hóa xuất khẩu, nhập khẩu, hàng hóa sản xuất tại Việt Nam hoặc các cam kết quốc tế mà Việt Nam tham gia.\n2. Xuất xứ hàng hóa ghi trên nhãn thể hiện bằng một trong các cụm từ sau: “sản xuất tại”; “chế tạo tại”; “nước sản xuất”; “xuất xứ”; “sản xuất bởi”; “sản phẩm của” kèm tên nước hoặc vùng lãnh thổ sản xuất ra hàng hóa hoặc ghi theo quy định pháp luật về xuất xứ hàng hóa.\n3. Trường hợp hàng hóa không xác định được xuất xứ theo quy định tại khoản 1 Điều này thì ghi nơi thực hiện công đoạn cuối cùng để hoàn thiện hàng hóa. Thể hiện bằng một trong các cụm hoặc kết hợp các cụm từ thể hiện công đoạn hoàn thiện hàng hóa như sau: “lắp ráp tại”; “đóng chai tại”; “phối trộn tại”; “hoàn tất tại”; “đóng gói tại”; “dán nhãn tại” kèm tên nước hoặc vùng lãnh thổ nơi thực hiện công đoạn cuối cùng để hoàn thiện hàng hóa.\n4. Tên nước hoặc vùng lãnh thổ sản xuất ra hàng hóa hoặc nơi thực hiện công đoạn cuối cùng để hoàn thiện hàng hóa không được viết tắt.",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:42",
+      "block:43",
+      "block:44",
+      "block:45",
+      "block:46",
+      "block:47"
+     ],
+     "quote": "7. Sửa đổi, bổ sung Điều 15 \n“Điều 15. Xuất xứ hàng hóa\n1. Tổ chức, cá nhân sản xuất, xuất khẩu, nhập khẩu tự xác định và ghi xuất xứ hàng hóa của mình bảo đảm trung thực, chính xác, tuân thủ các quy định pháp luật về xuất xứ hàng hóa xuất khẩu, nhập khẩu, hàng hóa sản xuất tại Việt Nam hoặc các cam kết quốc tế mà Việt Nam tham gia. \n2. Xuất xứ hàng hóa ghi trên nhãn thể hiện bằng một trong các cụm từ sau: “sản xuất tại”; “chế tạo tại”; “nước sản xuất”; “xuất xứ”; “sản xuất bởi”; “sản phẩm của” kèm tên nước hoặc vùng lãnh thổ sản xuất ra hàng hóa hoặc ghi theo quy định pháp luật về xuất xứ hàng hóa. \n3. Trường hợp hàng hóa không xác định được xuất xứ theo quy định tại khoản 1 Điều này thì ghi nơi thực hiện công đoạn cuối cùng để hoàn thiện hàng hóa. Thể hiện bằng một trong các cụm hoặc kết hợp các cụm từ thể hiện công đoạn hoàn thiện hàng hóa như sau: “lắp ráp tại”; “đóng chai tại”; “phối trộn tại”; “hoàn tất tại”; “đóng gói tại”; “dán nhãn tại” kèm tên nước hoặc vùng lãnh thổ nơi thực hiện công đoạn cuối cùng để hoàn thiện hàng hóa.\n\t\t4. Tên nước hoặc vùng lãnh thổ sản xuất ra hàng hóa hoặc nơi thực hiện công đoạn cuối cùng để hoàn thiện hàng hóa không được viết tắt.”; "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:125",
+      "block:128",
+      "block:129",
+      "block:130"
+     ],
+     "quote": "\t\tĐiều 15. Xuất xứ hàng hóa \n\t1. Tổ chức, cá nhân sản xuất, nhập khẩu tự xác định và ghi xuất xứ đối với hàng hóa của mình nhưng phải bảo đảm trung thực, chính xác, tuân thủ các quy định của pháp luật về xuất xứ hàng hóa hoặc các Hiệp định mà Việt Nam đã tham gia hoặc ký kết. \n10\tCÔNG BÁO/Số 295 + 296/Ngày 27-4-2017\n2. Cách ghi xuất xứ hàng hóa được quy định như sau: Ghi cụm từ “sản xuất tại” hoặc \"chế tạo tại\", “nước sản xuất”, “xuất xứ” hoặc “sản xuất bởi” kèm tên nước hoặc vùng lãnh thổ sản xuất ra hàng hóa đó. \nTên nước hoặc vùng lãnh thổ sản xuất ra hàng hóa đó không được viết tắt. "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_019:8",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:48",
+     "block:49",
+     "block:50",
+     "block:51",
+     "block:52",
+     "block:56",
+     "block:57",
+     "block:58"
+    ],
+    "quote": "8. Sửa đổi, bổ sung điểm a, b khoản 3 Điều 16 \n“Điều 16. Thành phần, thành phần định lượng \n\t\t3. Đối với một số loại hàng hóa, việc ghi thành phần, thành phần định lượng thực hiện như sau: \na) Đối với thực phẩm ghi thành phần theo thứ tự từ cao đến thấp về khối lượng \n\t\ta1) Nếu thành phần là chất phụ gia ghi tên nhóm chất phụ gia, tên chất phụ gia hoặc mã số quốc tế INS (nếu có);\na2) Trường hợp chất phụ gia là chất tạo ngọt, chất tạo màu ghi tên nhóm chất tạo ngọt, chất tạo màu, ghi tên chất hoặc mã số quốc tế INS (nếu có) và ghi thêm chất đó là chất “tự nhiên”, “giống tự nhiên”, “tổng hợp” hay “nhân tạo”.\na3) Trường hợp chất phụ gia là hương liệu ghi “hương liệu” kèm theo một hoặc một số các cụm từ sau đây để làm rõ nghĩa: \"tự nhiên\", \"giống tự nhiên\", “tổng hợp”; \"nhân tạo\". \n\t\ta4) Đối với trường hợp mã số phụ gia của quốc gia trùng với mã số quốc tế (INS) thì có thể ghi mã số quốc gia thay cho mã số quốc tế (INS); "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 16 / khoản 3 / điểm a",
+   "target_unit_ids": [
+    "v1:n100"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "a) Đối với thực phẩm phải ghi thành phần theo thứ tự từ cao đến thấp về khối lượng.\nNếu thành phần là chất phụ gia, phải ghi tên nhóm chất phụ gia, tên chất phụ gia hoặc mã số quốc tế INS (nếu có); trường hợp chất phụ gia là hương liệu, chất tạo ngọt, chất tạo màu thì phải ghi tên nhóm hương liệu, chất tạo ngọt, chất tạo màu, ghi tên chất (nếu có) và ghi thêm chất đó là chất \"tự nhiên\", \"giống tự nhiên\", \"tổng hợp\" hay \"nhân tạo\";",
+   "after_text": "a) Đối với thực phẩm ghi thành phần theo thứ tự từ cao đến thấp về khối lượng\na1) Nếu thành phần là chất phụ gia ghi tên nhóm chất phụ gia, tên chất phụ gia hoặc mã số quốc tế INS (nếu có);\na2) Trường hợp chất phụ gia là chất tạo ngọt, chất tạo màu ghi tên nhóm chất tạo ngọt, chất tạo màu, ghi tên chất hoặc mã số quốc tế INS (nếu có) và ghi thêm chất đó là chất “tự nhiên”, “giống tự nhiên”, “tổng hợp” hay “nhân tạo”.\na3) Trường hợp chất phụ gia là hương liệu ghi “hương liệu” kèm theo một hoặc một số các cụm từ sau đây để làm rõ nghĩa: \"tự nhiên\", \"giống tự nhiên\", “tổng hợp”; \"nhân tạo\".\na4) Đối với trường hợp mã số phụ gia của quốc gia trùng với mã số quốc tế (INS) thì có thể ghi mã số quốc gia thay cho mã số quốc tế (INS);",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:48",
+      "block:49",
+      "block:50",
+      "block:51",
+      "block:52",
+      "block:56",
+      "block:57",
+      "block:58"
+     ],
+     "quote": "8. Sửa đổi, bổ sung điểm a, b khoản 3 Điều 16 \n“Điều 16. Thành phần, thành phần định lượng \n\t\t3. Đối với một số loại hàng hóa, việc ghi thành phần, thành phần định lượng thực hiện như sau: \na) Đối với thực phẩm ghi thành phần theo thứ tự từ cao đến thấp về khối lượng \n\t\ta1) Nếu thành phần là chất phụ gia ghi tên nhóm chất phụ gia, tên chất phụ gia hoặc mã số quốc tế INS (nếu có);\na2) Trường hợp chất phụ gia là chất tạo ngọt, chất tạo màu ghi tên nhóm chất tạo ngọt, chất tạo màu, ghi tên chất hoặc mã số quốc tế INS (nếu có) và ghi thêm chất đó là chất “tự nhiên”, “giống tự nhiên”, “tổng hợp” hay “nhân tạo”.\na3) Trường hợp chất phụ gia là hương liệu ghi “hương liệu” kèm theo một hoặc một số các cụm từ sau đây để làm rõ nghĩa: \"tự nhiên\", \"giống tự nhiên\", “tổng hợp”; \"nhân tạo\". \n\t\ta4) Đối với trường hợp mã số phụ gia của quốc gia trùng với mã số quốc tế (INS) thì có thể ghi mã số quốc gia thay cho mã số quốc tế (INS); "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:137",
+      "block:138"
+     ],
+     "quote": "\t\ta) Đối với thực phẩm phải ghi thành phần theo thứ tự từ cao đến thấp về khối lượng. \nNếu thành phần là chất phụ gia, phải ghi tên nhóm chất phụ gia, tên chất phụ gia hoặc mã số quốc tế INS (nếu có); trường hợp chất phụ gia là hương liệu, chất tạo ngọt, chất tạo màu thì phải ghi tên nhóm hương liệu, chất tạo ngọt, chất tạo màu, ghi tên chất (nếu có) và ghi thêm chất đó là chất \"tự nhiên\", \"giống tự nhiên\", \"tổng hợp\" hay \"nhân tạo\"; "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_019:9",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:48",
+     "block:49",
+     "block:50",
+     "block:51",
+     "block:52",
+     "block:56",
+     "block:57",
+     "block:58",
+     "block:59"
+    ],
+    "quote": "8. Sửa đổi, bổ sung điểm a, b khoản 3 Điều 16 \n“Điều 16. Thành phần, thành phần định lượng \n\t\t3. Đối với một số loại hàng hóa, việc ghi thành phần, thành phần định lượng thực hiện như sau: \na) Đối với thực phẩm ghi thành phần theo thứ tự từ cao đến thấp về khối lượng \n\t\ta1) Nếu thành phần là chất phụ gia ghi tên nhóm chất phụ gia, tên chất phụ gia hoặc mã số quốc tế INS (nếu có);\na2) Trường hợp chất phụ gia là chất tạo ngọt, chất tạo màu ghi tên nhóm chất tạo ngọt, chất tạo màu, ghi tên chất hoặc mã số quốc tế INS (nếu có) và ghi thêm chất đó là chất “tự nhiên”, “giống tự nhiên”, “tổng hợp” hay “nhân tạo”.\na3) Trường hợp chất phụ gia là hương liệu ghi “hương liệu” kèm theo một hoặc một số các cụm từ sau đây để làm rõ nghĩa: \"tự nhiên\", \"giống tự nhiên\", “tổng hợp”; \"nhân tạo\". \n\t\ta4) Đối với trường hợp mã số phụ gia của quốc gia trùng với mã số quốc tế (INS) thì có thể ghi mã số quốc gia thay cho mã số quốc tế (INS); \nb) Đối với thuốc dùng cho người, thuốc thú y, thuốc bảo vệ thực vật, chế phẩm diệt côn trùng, diệt khuẩn dùng trong lĩnh vực gia dụng và y tế ghi thành phần và hàm lượng các hoạt chất.”; "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 16 / khoản 3 / điểm b",
+   "target_unit_ids": [
+    "v1:n101"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "b) Đối với thuốc dùng cho người, vắc xin, sinh phẩm y tế, chế phẩm sinh học, thuốc thú y, thuốc bảo vệ thực vật, phải ghi thành phần và hàm lượng các hoạt chất;",
+   "after_text": "b) Đối với thuốc dùng cho người, thuốc thú y, thuốc bảo vệ thực vật, chế phẩm diệt côn trùng, diệt khuẩn dùng trong lĩnh vực gia dụng và y tế ghi thành phần và hàm lượng các hoạt chất.",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:48",
+      "block:49",
+      "block:50",
+      "block:51",
+      "block:52",
+      "block:56",
+      "block:57",
+      "block:58",
+      "block:59"
+     ],
+     "quote": "8. Sửa đổi, bổ sung điểm a, b khoản 3 Điều 16 \n“Điều 16. Thành phần, thành phần định lượng \n\t\t3. Đối với một số loại hàng hóa, việc ghi thành phần, thành phần định lượng thực hiện như sau: \na) Đối với thực phẩm ghi thành phần theo thứ tự từ cao đến thấp về khối lượng \n\t\ta1) Nếu thành phần là chất phụ gia ghi tên nhóm chất phụ gia, tên chất phụ gia hoặc mã số quốc tế INS (nếu có);\na2) Trường hợp chất phụ gia là chất tạo ngọt, chất tạo màu ghi tên nhóm chất tạo ngọt, chất tạo màu, ghi tên chất hoặc mã số quốc tế INS (nếu có) và ghi thêm chất đó là chất “tự nhiên”, “giống tự nhiên”, “tổng hợp” hay “nhân tạo”.\na3) Trường hợp chất phụ gia là hương liệu ghi “hương liệu” kèm theo một hoặc một số các cụm từ sau đây để làm rõ nghĩa: \"tự nhiên\", \"giống tự nhiên\", “tổng hợp”; \"nhân tạo\". \n\t\ta4) Đối với trường hợp mã số phụ gia của quốc gia trùng với mã số quốc tế (INS) thì có thể ghi mã số quốc gia thay cho mã số quốc tế (INS); \nb) Đối với thuốc dùng cho người, thuốc thú y, thuốc bảo vệ thực vật, chế phẩm diệt côn trùng, diệt khuẩn dùng trong lĩnh vực gia dụng và y tế ghi thành phần và hàm lượng các hoạt chất.”; "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:139"
+     ],
+     "quote": "\t\tb) Đối với thuốc dùng cho người, vắc xin, sinh phẩm y tế, chế phẩm sinh học, thuốc thú y, thuốc bảo vệ thực vật, phải ghi thành phần và hàm lượng các hoạt chất; "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_019:10",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:60",
+     "block:61",
+     "block:62",
+     "block:63",
+     "block:64"
+    ],
+    "quote": "9. Sửa đổi, bổ sung Điều 24 \n“Điều 24. Điều khoản chuyển tiếp \n1. Hàng hóa có nhãn đúng quy định tại Nghị định số 43/2017/NĐ-CP đã sản xuất, nhập khẩu, lưu thông trước thời điểm Nghị định này có hiệu lực thi hành tiếp tục được lưu thông, sử dụng đến hết hạn sử dụng ghi trên nhãn hàng hóa. \n4. Hàng hóa có nhãn đúng quy định tại Nghị định số 43/2017/NĐ-CP đã sản xuất, nhập khẩu, lưu thông tại Việt Nam trước thời điểm Nghị định này có hiệu lực thi hành mà không bắt buộc phải ghi hạn sử dụng trên nhãn hàng hóa được tiếp tục lưu thông, sử dụng. \n5. Nhãn hàng hóa, bao bì thương phẩm gắn nhãn hàng hóa đúng quy định tại Nghị định số 43/2017/NĐ-CP đã sản xuất, in ấn trước thời điểm Nghị định này có hiệu lực thi hành được tiếp tục sử dụng để sản xuất hàng hóa, nhưng không quá 02 năm kể từ ngày Nghị định này có hiệu lực thi hành. "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 24",
+   "target_unit_ids": [
+    "v1:n140"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "Điều 24. Điều khoản chuyển tiếp\n1. Hàng hóa có nhãn đúng quy định tại Nghị định số 89/2006/NĐ-CP ngày 30 tháng 8 năm 2006 của Chính phủ quy định về nhãn hàng hóa đã được sản xuất, nhập khẩu, lưu thông, sử dụng trước thời điểm Nghị định này có hiệu lực thì được tiếp tục lưu thông, sử dụng cho đến hết hạn sử dụng ghi trên nhãn hàng hóa đó.\n2. Nhãn hàng hóa, bao bì thương phẩm gắn nhãn hàng hóa đúng quy định tại Nghị định số 89/2006/NĐ-CP đã được sản xuất, in ấn trước thời điểm Nghị định này có hiệu lực được tiếp tục sử dụng, nhưng không quá 02 năm kể từ ngày Nghị định này có hiệu lực thi hành.",
+   "after_text": "Điều 24. Điều khoản chuyển tiếp\n1. Hàng hóa có nhãn đúng quy định tại Nghị định số 43/2017/NĐ-CP đã sản xuất, nhập khẩu, lưu thông trước thời điểm Nghị định này có hiệu lực thi hành tiếp tục được lưu thông, sử dụng đến hết hạn sử dụng ghi trên nhãn hàng hóa.\n4. Hàng hóa có nhãn đúng quy định tại Nghị định số 43/2017/NĐ-CP đã sản xuất, nhập khẩu, lưu thông tại Việt Nam trước thời điểm Nghị định này có hiệu lực thi hành mà không bắt buộc phải ghi hạn sử dụng trên nhãn hàng hóa được tiếp tục lưu thông, sử dụng.\n5. Nhãn hàng hóa, bao bì thương phẩm gắn nhãn hàng hóa đúng quy định tại Nghị định số 43/2017/NĐ-CP đã sản xuất, in ấn trước thời điểm Nghị định này có hiệu lực thi hành được tiếp tục sử dụng để sản xuất hàng hóa, nhưng không quá 02 năm kể từ ngày Nghị định này có hiệu lực thi hành.",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:60",
+      "block:61",
+      "block:62",
+      "block:63",
+      "block:64"
+     ],
+     "quote": "9. Sửa đổi, bổ sung Điều 24 \n“Điều 24. Điều khoản chuyển tiếp \n1. Hàng hóa có nhãn đúng quy định tại Nghị định số 43/2017/NĐ-CP đã sản xuất, nhập khẩu, lưu thông trước thời điểm Nghị định này có hiệu lực thi hành tiếp tục được lưu thông, sử dụng đến hết hạn sử dụng ghi trên nhãn hàng hóa. \n4. Hàng hóa có nhãn đúng quy định tại Nghị định số 43/2017/NĐ-CP đã sản xuất, nhập khẩu, lưu thông tại Việt Nam trước thời điểm Nghị định này có hiệu lực thi hành mà không bắt buộc phải ghi hạn sử dụng trên nhãn hàng hóa được tiếp tục lưu thông, sử dụng. \n5. Nhãn hàng hóa, bao bì thương phẩm gắn nhãn hàng hóa đúng quy định tại Nghị định số 43/2017/NĐ-CP đã sản xuất, in ấn trước thời điểm Nghị định này có hiệu lực thi hành được tiếp tục sử dụng để sản xuất hàng hóa, nhưng không quá 02 năm kể từ ngày Nghị định này có hiệu lực thi hành. "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:192",
+      "block:193",
+      "block:194"
+     ],
+     "quote": "Điều 24. Điều khoản chuyển tiếp \n1. Hàng hóa có nhãn đúng quy định tại Nghị định số 89/2006/NĐ-CP ngày 30 tháng 8 năm 2006 của Chính phủ quy định về nhãn hàng hóa đã được sản xuất, nhập khẩu, lưu thông, sử dụng trước thời điểm Nghị định này có hiệu lực thì được tiếp tục lưu thông, sử dụng cho đến hết hạn sử dụng ghi trên nhãn hàng hóa đó. \n2. Nhãn hàng hóa, bao bì thương phẩm gắn nhãn hàng hóa đúng quy định tại Nghị định số 89/2006/NĐ-CP đã được sản xuất, in ấn trước thời điểm Nghị định này có hiệu lực được tiếp tục sử dụng, nhưng không quá 02 năm kể từ ngày Nghị định này có hiệu lực thi hành. "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_019:11",
+   "operation": "REPEAL",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:66"
+    ],
+    "quote": "1. Bãi bỏ khoản 2 Điều 8; điểm b khoản 2 Điều 5 Nghị định số 43/2017/NĐ-CP. "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 8 / khoản 2",
+   "target_unit_ids": [
+    "v1:n52"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "2. Nhãn phụ được sử dụng đối với hàng hóa không xuất khẩu được hoặc bị trả lại, đưa ra lưu thông trên thị trường.",
+   "after_text": null,
+   "after_basis": "ABSENT",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:66"
+     ],
+     "quote": "1. Bãi bỏ khoản 2 Điều 8; điểm b khoản 2 Điều 5 Nghị định số 43/2017/NĐ-CP. "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:66"
+     ],
+     "quote": "\t\t2. Nhãn phụ được sử dụng đối với hàng hóa không xuất khẩu được hoặc bị trả lại, đưa ra lưu thông trên thị trường. "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_019:12",
+   "operation": "REPEAL",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:66"
+    ],
+    "quote": "1. Bãi bỏ khoản 2 Điều 8; điểm b khoản 2 Điều 5 Nghị định số 43/2017/NĐ-CP. "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 5 / khoản 2 / điểm b",
+   "target_unit_ids": [
+    "v1:n40"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "b) Trường hợp hàng hóa là thực phẩm, phụ gia thực phẩm, chất hỗ trợ chế biến thực phẩm bao gói sẵn thì chiều cao chữ của các nội dung bắt buộc trên nhãn không được thấp hơn 1,2 mm. Đối với trường hợp một mặt của bao gói dùng để ghi nhãn (không tính phần biên giáp mí) nhỏ hơn 80 cm2 thì chiều cao chữ không được thấp hơn 0,9 mm.",
+   "after_text": null,
+   "after_basis": "ABSENT",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:66"
+     ],
+     "quote": "1. Bãi bỏ khoản 2 Điều 8; điểm b khoản 2 Điều 5 Nghị định số 43/2017/NĐ-CP. "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:55"
+     ],
+     "quote": "\t\t2. Kích thước của chữ và số phải bảo đảm đủ để đọc bằng mắt thường và đáp ứng các yêu cầu sau đây: \n\ta) Kích thước của chữ và số thể hiện đại lượng đo lường thì phải tuân thủ quy định của pháp luật về đo lường; \n\tb) Trường hợp hàng hóa là thực phẩm, phụ gia thực phẩm, chất hỗ trợ chế biến thực phẩm bao gói sẵn thì chiều cao chữ của các nội dung bắt buộc trên nhãn không được thấp hơn 1,2 mm. Đối với trường hợp một mặt của bao gói dùng để ghi nhãn (không tính phần biên giáp mí) nhỏ hơn 80 cm2 thì chiều cao chữ không được thấp hơn 0,9 mm. "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_019:13",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:67"
+    ],
+    "quote": "2. Bãi bỏ nội dung quy định: Đối với hàng hóa không xuất khẩu được hoặc bị trả lại, đưa ra lưu thông trên thị trường thì trên nhãn phụ phải có dòng chữ in đậm "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 8 / khoản 4",
+   "target_unit_ids": [
+    "v1:n54"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "4. Nội dung ghi trên nhãn phụ là nội dung dịch nguyên ra tiếng Việt từ các nội dung bắt buộc ghi trên nhãn gốc và bổ sung các nội dung bắt buộc khác còn thiếu theo tính chất của hàng hóa theo quy định tại Nghị định này. Tổ chức, cá nhân ghi nhãn phải chịu trách nhiệm về tính chính xác, trung thực của nội dung ghi. Nội dung ghi trên nhãn phụ gồm cả nội dung được ghi bổ sung không làm hiểu sai nội dung trên nhãn gốc và phải phản ánh đúng bản chất và nguồn gốc của hàng hóa.\nĐối với hàng hóa không xuất khẩu được hoặc bị trả lại, đưa ra lưu thông trên thị trường thì trên nhãn phụ phải có dòng chữ in đậm “Được sản xuất tại Việt Nam”.",
+   "after_text": "4. Nội dung ghi trên nhãn phụ là nội dung dịch nguyên ra tiếng Việt từ các nội dung bắt buộc ghi trên nhãn gốc và bổ sung các nội dung bắt buộc khác còn thiếu theo tính chất của hàng hóa theo quy định tại Nghị định này. Tổ chức, cá nhân ghi nhãn phải chịu trách nhiệm về tính chính xác, trung thực của nội dung ghi. Nội dung ghi trên nhãn phụ gồm cả nội dung được ghi bổ sung không làm hiểu sai nội dung trên nhãn gốc và phải phản ánh đúng bản chất và nguồn gốc của hàng hóa.",
+   "after_basis": "DERIVED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:67"
+     ],
+     "quote": "2. Bãi bỏ nội dung quy định: Đối với hàng hóa không xuất khẩu được hoặc bị trả lại, đưa ra lưu thông trên thị trường thì trên nhãn phụ phải có dòng chữ in đậm "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:68",
+      "block:69"
+     ],
+     "quote": "4. Nội dung ghi trên nhãn phụ là nội dung dịch nguyên ra tiếng Việt từ các nội dung bắt buộc ghi trên nhãn gốc và bổ sung các nội dung bắt buộc khác còn thiếu theo tính chất của hàng hóa theo quy định tại Nghị định này. Tổ chức, cá nhân ghi nhãn phải chịu trách nhiệm về tính chính xác, trung thực của nội dung ghi. Nội dung ghi trên nhãn phụ gồm cả nội dung được ghi bổ sung không làm hiểu sai nội dung trên nhãn gốc và phải phản ánh đúng bản chất và nguồn gốc của hàng hóa. \n\t\tĐối với hàng hóa không xuất khẩu được hoặc bị trả lại, đưa ra lưu thông trên thị trường thì trên nhãn phụ phải có dòng chữ in đậm “Được sản xuất tại Việt Nam”. "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  }
+ ]
+}

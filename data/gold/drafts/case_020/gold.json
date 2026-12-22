@@ -1,0 +1,209 @@
+{
+ "case_id": "case_020",
+ "revision": "draft",
+ "sources": {
+  "v1": {
+   "number": "132/2020/NĐ-CP"
+  },
+  "s": {
+   "number": "20/2025/NĐ-CP"
+  },
+  "vbhn": {
+   "number": null
+  }
+ },
+ "scope_note": "Quản lý thuế giao dịch liên kết. Gán nhãn Điều 1 (4 đơn vị). Điều 2 thay Phụ lục I không gán nhãn.",
+ "directives": [
+  {
+   "amendment_id": "case_020:1",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:22",
+     "block:23",
+     "block:28",
+     "block:29",
+     "block:30",
+     "block:31"
+    ],
+    "quote": "a) Sửa đổi, bổ sung điểm d như sau:\n“d) Một doanh nghiệp bảo lãnh hoặc cho một doanh nghiệp khác vay vốn dưới bất kỳ hình thức nào (bao gồm cả các khoản vay từ bên thứ ba được đảm bảo từ \nnguồn tài chính của bên liên kết và các giao dịch tài chính có bản chất tương tự) với điều kiện tổng dư nợ các khoản vốn vay của doanh nghiệp đi vay với doanh nghiệp cho vay hoặc bảo lãnh ít nhất bằng 25% vốn góp của chủ sở hữu của doanh nghiệp đi vay và chiếm trên 50% tổng dư nợ tất cả các khoản nợ trung và dài hạn của doanh nghiệp đi vay. \nQuy định tại điểm d khoản này không áp dụng với các trường hợp sau: \nd.1) Bên bảo lãnh hoặc cho vay là các tổ chức kinh tế hoạt động theo quy định của Luật các tổ chức tín dụng không tham gia trực tiếp, gián tiếp điều hành, kiểm soát, góp vốn, đầu tư vào doanh nghiệp đi vay hoặc doanh nghiệp được bảo lãnh theo quy định tại các điểm a, c, đ, e, g, h, k, l và m khoản này.\nd.2) Bên bảo lãnh hoặc cho vay là các tổ chức kinh tế hoạt động theo quy định của Luật các tổ chức tín dụng và doanh nghiệp đi vay hoặc được bảo lãnh không trực tiếp, gián tiếp cùng chịu sự điều hành, kiểm soát, góp vốn, đầu tư của một bên khác theo quy định tại các điểm b, e và i khoản này.” "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 5 / khoản 2 / điểm d",
+   "target_unit_ids": [],
+   "applicability": "APPLIES",
+   "before_text": "d) Một doanh nghiệp bảo lãnh hoặc cho một doanh nghiệp khác vay vốn dưới bất kỳ hình thức nào (bao gồm cả các khoản vay từ bên thứ ba được đảm bảo từ nguồn tài chính của bên liên kết và các giao dịch tài chính có bản chất tương tự) với điều kiện khoản vốn vay ít nhất bằng 25% vốn góp của chủ sở hữu của doanh nghiệp đi vay và chiếm trên 50% tổng giá trị các khoản nợ trung và dài hạn của doanh nghiệp đi vay;",
+   "after_text": "d) Một doanh nghiệp bảo lãnh hoặc cho một doanh nghiệp khác vay vốn dưới bất kỳ hình thức nào (bao gồm cả các khoản vay từ bên thứ ba được đảm bảo từ\nnguồn tài chính của bên liên kết và các giao dịch tài chính có bản chất tương tự) với điều kiện tổng dư nợ các khoản vốn vay của doanh nghiệp đi vay với doanh nghiệp cho vay hoặc bảo lãnh ít nhất bằng 25% vốn góp của chủ sở hữu của doanh nghiệp đi vay và chiếm trên 50% tổng dư nợ tất cả các khoản nợ trung và dài hạn của doanh nghiệp đi vay.\nQuy định tại điểm d khoản này không áp dụng với các trường hợp sau:\nd.1) Bên bảo lãnh hoặc cho vay là các tổ chức kinh tế hoạt động theo quy định của Luật các tổ chức tín dụng không tham gia trực tiếp, gián tiếp điều hành, kiểm soát, góp vốn, đầu tư vào doanh nghiệp đi vay hoặc doanh nghiệp được bảo lãnh theo quy định tại các điểm a, c, đ, e, g, h, k, l và m khoản này.\nd.2) Bên bảo lãnh hoặc cho vay là các tổ chức kinh tế hoạt động theo quy định của Luật các tổ chức tín dụng và doanh nghiệp đi vay hoặc được bảo lãnh không trực tiếp, gián tiếp cùng chịu sự điều hành, kiểm soát, góp vốn, đầu tư của một bên khác theo quy định tại các điểm b, e và i khoản này.",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:22",
+      "block:23",
+      "block:28",
+      "block:29",
+      "block:30",
+      "block:31"
+     ],
+     "quote": "a) Sửa đổi, bổ sung điểm d như sau:\n“d) Một doanh nghiệp bảo lãnh hoặc cho một doanh nghiệp khác vay vốn dưới bất kỳ hình thức nào (bao gồm cả các khoản vay từ bên thứ ba được đảm bảo từ \nnguồn tài chính của bên liên kết và các giao dịch tài chính có bản chất tương tự) với điều kiện tổng dư nợ các khoản vốn vay của doanh nghiệp đi vay với doanh nghiệp cho vay hoặc bảo lãnh ít nhất bằng 25% vốn góp của chủ sở hữu của doanh nghiệp đi vay và chiếm trên 50% tổng dư nợ tất cả các khoản nợ trung và dài hạn của doanh nghiệp đi vay. \nQuy định tại điểm d khoản này không áp dụng với các trường hợp sau: \nd.1) Bên bảo lãnh hoặc cho vay là các tổ chức kinh tế hoạt động theo quy định của Luật các tổ chức tín dụng không tham gia trực tiếp, gián tiếp điều hành, kiểm soát, góp vốn, đầu tư vào doanh nghiệp đi vay hoặc doanh nghiệp được bảo lãnh theo quy định tại các điểm a, c, đ, e, g, h, k, l và m khoản này.\nd.2) Bên bảo lãnh hoặc cho vay là các tổ chức kinh tế hoạt động theo quy định của Luật các tổ chức tín dụng và doanh nghiệp đi vay hoặc được bảo lãnh không trực tiếp, gián tiếp cùng chịu sự điều hành, kiểm soát, góp vốn, đầu tư của một bên khác theo quy định tại các điểm b, e và i khoản này.” "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:53"
+     ],
+     "quote": "\t\t2. Các bên liên kết tại khoản 1 Điều này được quy định cụ thể như sau: \ta) Một doanh nghiệp nắm giữ trực tiếp hoặc gián tiếp ít nhất 25% vốn góp của chủ sở hữu của doanh nghiệp kia; \n\tb) Cả hai doanh nghiệp đều có ít nhất 25% vốn góp của chủ sở hữu do một bên thứ ba nắm giữ trực tiếp hoặc gián tiếp; \n\tc) Một doanh nghiệp là cổ đông lớn nhất về vốn góp của chủ sở hữu và nắm giữ trực tiếp hoặc gián tiếp ít nhất 10% tổng số cổ phần của doanh nghiệp kia; \td) Một doanh nghiệp bảo lãnh hoặc cho một doanh nghiệp khác vay vốn dưới bất kỳ hình thức nào (bao gồm cả các khoản vay từ bên thứ ba được đảm bảo từ nguồn tài chính của bên liên kết và các giao dịch tài chính có bản chất tương tự) với điều kiện khoản vốn vay ít nhất bằng 25% vốn góp của chủ sở hữu của doanh nghiệp đi vay và chiếm trên 50% tổng giá trị các khoản nợ trung và dài hạn của doanh nghiệp đi vay; "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_020:2",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:32",
+     "block:33"
+    ],
+    "quote": "b) Sửa đổi, bổ sung điểm k như sau:\n“k) Các trường hợp khác trong đó doanh nghiệp (bao gồm cả chi nhánh hạch toán độc lập thực hiện kê khai, nộp thuế thu nhập doanh nghiệp) chịu sự điều hành, kiểm soát, quyết định trên thực tế đối với hoạt động sản xuất kinh doanh của doanh nghiệp kia;” "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 5 / khoản 2 / điểm k",
+   "target_unit_ids": [
+    "v1:n35"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "k) Các trường hợp khác trong đó doanh nghiệp chịu sự điều hành, kiểm soát, quyết định trên thực tế đối với hoạt động sản xuất kinh doanh của doanh nghiệp kia;",
+   "after_text": "k) Các trường hợp khác trong đó doanh nghiệp (bao gồm cả chi nhánh hạch toán độc lập thực hiện kê khai, nộp thuế thu nhập doanh nghiệp) chịu sự điều hành, kiểm soát, quyết định trên thực tế đối với hoạt động sản xuất kinh doanh của doanh nghiệp kia;",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:32",
+      "block:33"
+     ],
+     "quote": "b) Sửa đổi, bổ sung điểm k như sau:\n“k) Các trường hợp khác trong đó doanh nghiệp (bao gồm cả chi nhánh hạch toán độc lập thực hiện kê khai, nộp thuế thu nhập doanh nghiệp) chịu sự điều hành, kiểm soát, quyết định trên thực tế đối với hoạt động sản xuất kinh doanh của doanh nghiệp kia;” "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:62"
+     ],
+     "quote": "k) Các trường hợp khác trong đó doanh nghiệp chịu sự điều hành, kiểm soát, quyết định trên thực tế đối với hoạt động sản xuất kinh doanh của doanh nghiệp kia; "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_020:3",
+   "operation": "ADD",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:34",
+     "block:35"
+    ],
+    "quote": "c) Bổ sung điểm m như sau: \n“m) Tổ chức tín dụng với Công ty con hoặc với Công ty kiểm soát hoặc với Công ty liên kết của tổ chức tín dụng theo quy định tại Luật Các tổ chức tín dụng và các văn bản sửa đổi, bổ sung hoặc thay thế (nếu có);” "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 5 / khoản 2 / điểm m",
+   "target_unit_ids": [
+    "v1:n27"
+   ],
+   "applicability": "APPLIES",
+   "before_text": null,
+   "after_text": "m) Tổ chức tín dụng với Công ty con hoặc với Công ty kiểm soát hoặc với Công ty liên kết của tổ chức tín dụng theo quy định tại Luật Các tổ chức tín dụng và các văn bản sửa đổi, bổ sung hoặc thay thế (nếu có);",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:34",
+      "block:35"
+     ],
+     "quote": "c) Bổ sung điểm m như sau: \n“m) Tổ chức tín dụng với Công ty con hoặc với Công ty kiểm soát hoặc với Công ty liên kết của tổ chức tín dụng theo quy định tại Luật Các tổ chức tín dụng và các văn bản sửa đổi, bổ sung hoặc thay thế (nếu có);” "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  },
+  {
+   "amendment_id": "case_020:4",
+   "operation": "AMEND",
+   "instruction": {
+    "document_id": "s",
+    "source_refs": [
+     "block:36",
+     "block:37",
+     "block:38",
+     "block:39",
+     "block:40",
+     "block:44"
+    ],
+    "quote": "2. Sửa đổi, bổ sung khoản 2 Điều 21 như sau: \n\t\t“2. Ngân hàng Nhà nước trong phạm vi nhiệm vụ, quyền hạn của mình có trách nhiệm: \nPhối hợp cung cấp thông tin, số liệu về các khoản vay, trả nợ nước ngoài của từng doanh nghiệp cụ thể có giao dịch liên kết trên cơ sở danh sách do Cơ quan thuế yêu cầu, bao gồm dữ liệu về kim ngạch khoản vay, lãi suất, kỳ trả lãi, trả gốc, thực tế rút vốn, trả nợ (gốc, lãi) và các thông tin liên quan khác (nếu có). \nPhối hợp cung cấp thông tin được báo cáo theo quy định pháp luật về người có \nliên quan của thành viên Hội đồng quản trị, thành viên Hội đồng thành viên, thành \nviên Ban kiểm soát, Tổng giám đốc (Giám đốc), Phó Tổng giám đốc (Phó giám đốc) và chức danh tương đương theo quy định tại Điều lệ của tổ chức tín dụng; người có liên quan của cổ đông sở hữu từ 01% vốn điều lệ trở lên của tổ chức tín dụng; Công ty liên kết của tổ chức tín dụng theo hệ thống thông tin dữ liệu quản lý của Ngân hàng Nhà nước khi cơ quan thuế đề nghị.” "
+   },
+   "target_document": "v1",
+   "target_locator": "Điều 21 / khoản 2",
+   "target_unit_ids": [
+    "v1:n204"
+   ],
+   "applicability": "APPLIES",
+   "before_text": "2. Ngân hàng Nhà nước trong phạm vi nhiệm vụ, quyền hạn của mình có trách nhiệm:\nPhối hợp cung cấp thông tin, số liệu về các khoản vay, trả nợ nước ngoài của từng doanh nghiệp cụ thể có giao dịch liên kết trên cơ sở danh sách do Cơ quan thuế yêu cầu, bao gồm dữ liệu về kim ngạch khoản vay, lãi suất, kỳ trả lãi, trả gốc, thực tế rút vốn, trả nợ (gốc, lãi) và các thông tin liên quan khác (nếu có).",
+   "after_text": "2. Ngân hàng Nhà nước trong phạm vi nhiệm vụ, quyền hạn của mình có trách nhiệm:\nPhối hợp cung cấp thông tin, số liệu về các khoản vay, trả nợ nước ngoài của từng doanh nghiệp cụ thể có giao dịch liên kết trên cơ sở danh sách do Cơ quan thuế yêu cầu, bao gồm dữ liệu về kim ngạch khoản vay, lãi suất, kỳ trả lãi, trả gốc, thực tế rút vốn, trả nợ (gốc, lãi) và các thông tin liên quan khác (nếu có).\nPhối hợp cung cấp thông tin được báo cáo theo quy định pháp luật về người có\nliên quan của thành viên Hội đồng quản trị, thành viên Hội đồng thành viên, thành\nviên Ban kiểm soát, Tổng giám đốc (Giám đốc), Phó Tổng giám đốc (Phó giám đốc) và chức danh tương đương theo quy định tại Điều lệ của tổ chức tín dụng; người có liên quan của cổ đông sở hữu từ 01% vốn điều lệ trở lên của tổ chức tín dụng; Công ty liên kết của tổ chức tín dụng theo hệ thống thông tin dữ liệu quản lý của Ngân hàng Nhà nước khi cơ quan thuế đề nghị.",
+   "after_basis": "QUOTED",
+   "evidence": [
+    {
+     "document_id": "s",
+     "source_refs": [
+      "block:36",
+      "block:37",
+      "block:38",
+      "block:39",
+      "block:40",
+      "block:44"
+     ],
+     "quote": "2. Sửa đổi, bổ sung khoản 2 Điều 21 như sau: \n\t\t“2. Ngân hàng Nhà nước trong phạm vi nhiệm vụ, quyền hạn của mình có trách nhiệm: \nPhối hợp cung cấp thông tin, số liệu về các khoản vay, trả nợ nước ngoài của từng doanh nghiệp cụ thể có giao dịch liên kết trên cơ sở danh sách do Cơ quan thuế yêu cầu, bao gồm dữ liệu về kim ngạch khoản vay, lãi suất, kỳ trả lãi, trả gốc, thực tế rút vốn, trả nợ (gốc, lãi) và các thông tin liên quan khác (nếu có). \nPhối hợp cung cấp thông tin được báo cáo theo quy định pháp luật về người có \nliên quan của thành viên Hội đồng quản trị, thành viên Hội đồng thành viên, thành \nviên Ban kiểm soát, Tổng giám đốc (Giám đốc), Phó Tổng giám đốc (Phó giám đốc) và chức danh tương đương theo quy định tại Điều lệ của tổ chức tín dụng; người có liên quan của cổ đông sở hữu từ 01% vốn điều lệ trở lên của tổ chức tín dụng; Công ty liên kết của tổ chức tín dụng theo hệ thống thông tin dữ liệu quản lý của Ngân hàng Nhà nước khi cơ quan thuế đề nghị.” "
+    },
+    {
+     "document_id": "v1",
+     "source_refs": [
+      "block:380"
+     ],
+     "quote": "\t\t2. Ngân hàng Nhà nước trong phạm vi nhiệm vụ, quyền hạn của mình có trách nhiệm: \n\tPhối hợp cung cấp thông tin, số liệu về các khoản vay, trả nợ nước ngoài của từng doanh nghiệp cụ thể có giao dịch liên kết trên cơ sở danh sách do Cơ quan thuế yêu cầu, bao gồm dữ liệu về kim ngạch khoản vay, lãi suất, kỳ trả lãi, trả gốc, thực tế rút vốn, trả nợ (gốc, lãi) và các thông tin liên quan khác (nếu có). "
+    }
+   ],
+   "effect_info": [],
+   "context": {
+    "general_context": "",
+    "evidence": [],
+    "references": []
+   },
+   "needs_review": false,
+   "review_reason": ""
+  }
+ ]
+}
