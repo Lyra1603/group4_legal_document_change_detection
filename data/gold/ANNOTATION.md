@@ -65,13 +65,27 @@ Người thứ ba đọc nguồn, đối chiếu hai phiếu, tạo `labels/adju
 
 Lưu báo cáo cấp S đã xuất của mỗi ca thành `runtime/eval/reports/case_XXX.json`. Chọn đúng V1 và chạy cùng phiên bản linker với evaluator. Lệnh dưới đây đọc file offline, kiểm tra báo cáo, số hiệu đích, SHA-256 của S/V1 và các thao tác đối chiếu. Không dùng báo cáo cặp đơn lẻ thay báo cáo cấp S.
 
+`export_reports.py` xuất các báo cáo này qua đúng API của demo: nộp S, chọn đích trùng số hiệu V1 đã review, nộp V1 của ca. Script không chấm điểm và không bỏ qua bước xác minh V1 của ứng dụng. Ca nào ứng dụng từ chối thì ghi FAILED kèm mã lỗi.
+
+```powershell
+git lfs pull --include="data/legal-dataset-study/data/lightrag/*"
+$env:POCS_SEMANTIC_MODE = "live"   # cùng cấu hình model muốn báo cáo
+python data/gold/export_reports.py --split dev --out runtime/eval/reports
+```
+
+- V1 không có dòng "Số:" ở đầu file chỉ xác minh được khi bản trong kho LFS trùng SHA-256. Thiếu LFS thì các ca này báo V1_IDENTITY_MISMATCH. Có LFS, 10/11 ca reviewed xuất được. case_016 (77/2001/NĐ-CP) không có trong kho nên vẫn bị ứng dụng từ chối.
+- Mỗi đích có giới hạn 300 giây. Với model live, ca nhiều chỉ dẫn có thể hết giờ; đặt `$env:LEGAL_DEADLINE_SECONDS = "900"` trước khi chạy.
+- Nếu nhà cung cấp model từ chối hoặc lỗi (hết hạn mức, sai khóa) ở bất kỳ mục nào, ca đó ghi INCOMPLETE, lưu thành `case_XXX.incomplete.json` và không được chấm. Hết giờ của từng mục vẫn được chấm như không có kết quả, số lượng nằm trong `model_errors`.
+- Khi ca chạy lại bị FAILED hoặc INCOMPLETE, báo cáo cũ được đổi tên thành `case_XXX.previous.json` để không bị chấm nhầm. Tên model của từng ca nằm trong `export_summary.json`.
+- Chế độ mặc định `local` không sinh semantic_diff hay significance. Script cảnh báo khi không ca nào có nhóm hoặc mức độ, vì khi đó B/C không có gì để chấm.
+
 ```powershell
 python data/gold/evaluate.py --reviewed-preview --split dev --layers A,B,C --reports-dir runtime/eval/reports --report runtime/eval/abc/dev.json
 ```
 
-- Thiếu bất kỳ phiếu cuối hoặc báo cáo nào thì B/C báo NOT_READY. Xem annotation_status trong JSON để biết ca còn thiếu. Có thể chạy trước khi có báo cáo để kiểm tra nhãn và đồng thuận.
+- Ở chế độ preview, B/C chấm các ca đã đủ phiếu cuối và báo cáo. Nếu còn ca thiếu thì trạng thái là PARTIAL, kèm danh sách ca đã chấm; không báo cáo số này như điểm toàn tập. Chưa ca nào đủ, hoặc chế độ chính thức còn thiếu ca, thì báo NOT_READY. Xem annotation_status trong JSON để biết ca còn thiếu. Có thể chạy trước khi có báo cáo để kiểm tra nhãn và đồng thuận.
 - B lấy hợp các field_group trong các aspects của mỗi chỉ dẫn. Accuracy yêu cầu trùng cả tập. Micro-F1 cộng TP, FP, FN theo nhãn. Macro-F1 lấy trung bình các nhóm xuất hiện trong gold hoặc dự đoán. Nhóm không xuất hiện ở cả hai phía có mẫu số bằng 0 và được loại khỏi trung bình.
-- C lấy significance cao nhất có giá trị trong scoring. Không dùng proposed_significance. Recall lấy số mục trọng yếu đạt ngưỡng chia cho số mục trọng yếu gold.
+- C lấy significance cao nhất có giá trị trong scoring. Không dùng proposed_significance. Khi chọn C, báo cáo có thêm mục `C_PROPOSED` chấm cùng cách nhưng tính cả proposed_significance của model. Mục này chỉ để chẩn đoán model, không phải điểm chính thức, vì đề xuất chưa được luật xác nhận. Recall lấy số mục trọng yếu đạt ngưỡng chia cho số mục trọng yếu gold.
 - Bản có điều kiện chỉ tính MATCH theo A lỏng. Bản đầu cuối tính mọi ID gold, kể cả MISSED. Thiếu đầu ra trên mục đã khớp được tính như không dự đoán. Nhãn dự đoán dư trên đúng mục bị tính FP ở B. Các dự đoán không ghép được với gold được theo dõi tại A.
 - Xem dev.json, items.csv và summary.md trong runtime/eval/abc. Báo cáo có khoảng 95% theo ca. Không dùng kết quả dev để công bố điểm test độc lập. Chưa có xác nhận chuyên gia thì chỉ dùng reviewed-preview.
 

@@ -11,7 +11,7 @@ def write_tables(folder, layer, baseline=None, report=None):
     with (folder/'items.csv').open('w', encoding='utf-8-sig', newline='') as out:
         writer = csv.DictWriter(out, fieldnames=['case', 'gold_id', 'prediction', 'group',
                                 'operation', 'locator', 'strict', 'normalized', 'errors', 'reason', 'held_kind', 'gold_groups',
-                                'system_groups', 'gold_level', 'system_level', 'gold_critical'])
+                                'system_groups', 'gold_level', 'system_level', 'system_proposed_level', 'gold_critical'])
         writer.writeheader()
         for row in rows:
             writer.writerow({k: '|'.join(v) if isinstance(v, list) else v for k, v in row.items()})
@@ -107,7 +107,8 @@ def add_layers(lines, report):
             return '—' if v is None else f'{v:.3f}'
         lines.append(f"- {' / '.join(pair['annotators'])} (n={pair['n']}) · "
                      f"κ tập nhóm {fmt(pair['groups'])} · κ trọng yếu {fmt(pair['critical'])}")
-    for key, title in [('B', 'Phân loại ngữ nghĩa'), ('C', 'Phát hiện thay đổi trọng yếu')]:
+    for key, title in [('B', 'Phân loại ngữ nghĩa'), ('C', 'Phát hiện thay đổi trọng yếu'),
+                       ('C_PROPOSED', 'Chẩn đoán: trọng yếu kể cả mức model đề xuất (không phải điểm chính thức)')]:
         if key not in report:
             continue
         layer = report[key]
@@ -115,6 +116,9 @@ def add_layers(lines, report):
         if layer.get('status') == 'NOT_READY':
             lines.append('Chưa đủ dữ liệu để chấm toàn tập.')
             continue
+        if layer.get('status') == 'PARTIAL':
+            lines.extend([f"**Tạm tính trên {len(layer['cases'])}/{status['total_cases']} ca** "
+                          f"({', '.join(layer['cases'])}). Không phải điểm toàn tập.", ''])
         for mode, label in [('conditional', 'Đã khớp A'), ('end_to_end', 'Đầu cuối')]:
             m = layer['overall'][mode]
             if key == 'B':
