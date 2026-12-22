@@ -11,7 +11,7 @@ import httpx
 
 from backend.app.change_analysis.semantic_provider import SemanticModel
 from backend.app.context.lightrag_client import RetrievalError
-from backend.app.context.owned_server import OwnedLightRAG, index_limits
+from backend.app.context.owned_server import OwnedLightRAG, index_concurrency, index_limits
 from backend.app.context.provider_settings import JINA_URL, check_custom, provider_environment
 from backend.app.context.shared_service import pack_context_blocks
 
@@ -68,6 +68,9 @@ class CustomLightRAGProfileTests(unittest.TestCase):
                 self.assertEqual(config['LLM_BINDING_HOST'], 'https://llm.example.test/v1')
                 self.assertEqual(config['LLM_BINDING_API_KEY'], 'llm-test-key')
                 self.assertNotIn('unrelated-key', config.values())
+                for name in ('MAX_ASYNC_LLM', 'EXTRACT_MAX_ASYNC_LLM', 'MAX_PARALLEL_INSERT'):
+                    self.assertEqual(config[name], '4')
+                self.assertEqual(config['EMBEDDING_FUNC_MAX_ASYNC'], '1')
             return '127.0.0.1:29999' if args[0] == 'port' else 'sha256:fake-image'
 
         with (TemporaryDirectory() as temp,
@@ -98,6 +101,14 @@ class CustomLightRAGProfileTests(unittest.TestCase):
         for value in ('0', '-1', 'x', '401'):
             with self.subTest(value=value), self.assertRaises(RetrievalError):
                 index_limits({'POCS_CONTEXT_MAX_CHUNKS': value}, False)
+
+    def test_indexing_runs_in_parallel_except_on_rate_limited_profiles(self):
+        self.assertEqual([index_concurrency({}, p) for p in ('custom', 'openai', 'gemini', 'groq-jina')],
+                         [4, 4, 1, 1])
+        self.assertEqual(index_concurrency({'POCS_CONTEXT_CONCURRENCY': '2'}, 'groq-jina'), 2)
+        for value in ('0', '-1', 'x', '17'):
+            with self.subTest(value=value), self.assertRaises(RetrievalError):
+                index_concurrency({'POCS_CONTEXT_CONCURRENCY': value}, 'custom')
 
     def test_packing_is_opt_in_outside_groq_jina(self):
         self.assertTrue(pack_context_blocks({'LEGAL_AI_PROVIDER': 'groq-jina'}))
