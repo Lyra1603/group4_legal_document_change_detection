@@ -227,9 +227,6 @@ def _page_furniture(blocks, position):
     return pages is not None and position in _page_sequence(blocks)
 
 
-_SEQUENCE_CACHE = {}
-
-
 def _page_sequence(blocks):
     """Bare numbers beside page-less headers that continue the page count.
 
@@ -237,26 +234,24 @@ def _page_sequence(blocks):
     has none. Such a number is a page only when the page numbers around it run
     on by one (56, 57, 58); "30" between them stays payload.
     """
-    key = (id(blocks), len(blocks), blocks[0]['source_ref'] if blocks else None)
-    if key not in _SEQUENCE_CACHE:
-        found = []
-        for i in range(len(blocks)):
-            text = _text(blocks, i)
-            if RUNNING_HEADER.fullmatch(text):
-                match = HEADER_PAGE.search(text)
-                if match:
-                    found.append((i, int(match[1] or match[2]), False))
-            elif PAGE_NUMBER.fullmatch(text) and _header_pages(blocks, i) == set():
-                found.append((i, int(text), True))
-        pages = set()
-        for k, (i, number, bare) in enumerate(found):
-            before = found[k - 1][1] if k else None
-            after = found[k + 1][1] if k + 1 < len(found) else None
-            if bare and number - 1 == before or bare and after == number + 1:
-                pages.add(i)
-        _SEQUENCE_CACHE.clear()
-        _SEQUENCE_CACHE[key] = pages
-    return _SEQUENCE_CACHE[key]
+    # Computed per call and never cached across requests: it is reached only
+    # for digits beside a page-less header, which is rare.
+    found = []
+    for i in range(len(blocks)):
+        text = _text(blocks, i)
+        if RUNNING_HEADER.fullmatch(text):
+            match = HEADER_PAGE.search(text)
+            if match:
+                found.append((i, int(match[1] or match[2]), False))
+        elif PAGE_NUMBER.fullmatch(text) and _header_pages(blocks, i) == set():
+            found.append((i, int(text), True))
+    pages = set()
+    for k, (i, number, bare) in enumerate(found):
+        before = found[k - 1][1] if k else None
+        after = found[k + 1][1] if k + 1 < len(found) else None
+        if bare and number - 1 == before or bare and after == number + 1:
+            pages.add(i)
+    return pages
 
 
 def _unverified_page_numbers(blocks, refs):
