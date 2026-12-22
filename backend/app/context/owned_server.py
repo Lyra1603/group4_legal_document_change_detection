@@ -56,6 +56,21 @@ def index_limits(settings, mixed):
     return tuple(values)
 
 
+def index_concurrency(settings, provider):
+    """LLM calls LightRAG may run at once while indexing one comparison.
+
+    Embedding calls stay serial: they are short, and Jina refuses a third concurrent
+    request, which fails the whole index.
+    Groq and Gemini profiles stay serial: their free tiers allow few calls a minute.
+    """
+    raw = str(settings.get('POCS_CONTEXT_CONCURRENCY', '')).strip()
+    if not raw:
+        return 1 if provider in ('groq-jina', 'gemini') else 4
+    if not raw.isascii() or not raw.isdecimal() or not 1 <= int(raw) <= 16:
+        raise RetrievalError('REAL_SERVICE_CONFIGURATION_REQUIRED')
+    return int(raw)
+
+
 def docker(args, timeout=60):
     try:
         result=subprocess.run(['docker',*args],capture_output=True,timeout=timeout,
@@ -96,6 +111,7 @@ class OwnedLightRAG:
         mixed = provider == 'groq-jina'
         # Checked before docker run, so a bad bound never leaves a container behind.
         max_chunks, max_chunk_chars = index_limits(settings, mixed)
+        parallel = str(index_concurrency(settings, provider))
         server_key=secrets.token_urlsafe(32)
         workspace='context_'+self.session_id
         self.image_id=docker(['image','inspect',IMAGE,'--format','{{.Id}}'])
@@ -103,8 +119,8 @@ class OwnedLightRAG:
              'LIGHTRAG_API_KEY':server_key, **provider_env,
              'WORKING_DIR':'/app/data/rag_storage','INPUT_DIR':'/app/data/inputs',
              'PROMPT_DIR':'/app/data/prompts','LOG_DIR':'/app/data/logs',
-             'SUMMARY_LANGUAGE':'Vietnamese','MAX_ASYNC_LLM':'1','EXTRACT_MAX_ASYNC_LLM':'1',
-             'KEYWORD_MAX_ASYNC_LLM':'1','EMBEDDING_FUNC_MAX_ASYNC':'1','MAX_PARALLEL_INSERT':'1',
+             'SUMMARY_LANGUAGE':'Vietnamese','MAX_ASYNC_LLM':parallel,'EXTRACT_MAX_ASYNC_LLM':parallel,
+             'KEYWORD_MAX_ASYNC_LLM':'1','EMBEDDING_FUNC_MAX_ASYNC':'1','MAX_PARALLEL_INSERT':parallel,
              'CHUNK_SIZE':'3000','CHUNK_OVERLAP_SIZE':'0','LOG_LEVEL':'WARNING',
              'LLM_TIMEOUT':'180','EMBEDDING_TIMEOUT':'180',
              'LIGHTRAG_KV_STORAGE':'JsonKVStorage','LIGHTRAG_DOC_STATUS_STORAGE':'JsonDocStatusStorage',
