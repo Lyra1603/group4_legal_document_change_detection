@@ -29,7 +29,7 @@ def _commit_sha(ref, *, optional=False):
     return result.stdout.strip()
 
 
-def evaluate(gold_dir=HERE, include_drafts=False, *, reviewed_preview=False, predict=predictions, check=readiness, split=None, detailed=False, layers=(), reports=None):
+def evaluate(gold_dir=HERE, include_drafts=False, *, reviewed_preview=False, predict=predictions, check=readiness, split=None, detailed=False, layers=(), reports=None, manifest_numbers=False):
     if include_drafts and reviewed_preview:
         raise ValueError("Choose one preview mode")
     gold_dir = Path(gold_dir)
@@ -68,10 +68,10 @@ def evaluate(gold_dir=HERE, include_drafts=False, *, reviewed_preview=False, pre
         # Mirror the demo after V1 confirmation. Never use the expected target
         # or the operation to filter predictions, including unresolved ones.
         number = None
-        if not include_drafts:
+        if not include_drafts or manifest_numbers:
             number = next(r['document_number'] for r in groups[case] if r['document_id'] == 'v1')
             if not number.strip():
-                raise ValueError(f'Missing reviewed V1 number for {case}')
+                raise ValueError(f'Missing V1 number for {case}')
         found = list(predict(folder, verified_base_number=number))
         actual.extend((case, p['operation'], p['locator']) for p in found)
         records, extras = diagnose(gold, found)
@@ -90,7 +90,7 @@ def evaluate(gold_dir=HERE, include_drafts=False, *, reviewed_preview=False, pre
     report = dict(main_sha=_commit_sha('refs/remotes/origin/main', optional=True),
                 evaluated_sha=_commit_sha('HEAD'), include_drafts=include_drafts,
                 official=not (include_drafts or reviewed_preview),
-                base_number_source=None if include_drafts else "reviewed_v1_manifest",
+                base_number_source=("draft_v1_manifest" if manifest_numbers else None) if include_drafts else "reviewed_v1_manifest",
                 mode='all_drafts_preview' if include_drafts else (
                     'reviewed_preview' if reviewed_preview else 'official'),
                 cases=cases, **measure(expected, actual), content_by_operation=summarize(diagnostics),
@@ -119,6 +119,8 @@ def main(argv=None):
     parser.add_argument('--reports-dir', type=Path, help='Exported S reports named case_XXX.json')
     parser.add_argument('--split', choices=['dev', 'test'])
     parser.add_argument('--compare', type=Path)
+    parser.add_argument('--manifest-numbers', action='store_true',
+                        help='With --include-drafts: give the linker the V1 number of the manifest, as the app does with the catalogue')
     parser.add_argument('--legacy', action='store_true')
     args = parser.parse_args(argv)
     selected = [name.strip().upper() for name in args.layers.split(',')]
@@ -128,7 +130,8 @@ def main(argv=None):
         result = readiness(args.gold_dir) if args.check_readiness else evaluate(
             args.gold_dir, args.include_drafts, reviewed_preview=args.reviewed_preview,
             detailed=not args.legacy, split=args.split,
-            layers=[k for k in selected if k != 'A'], reports=args.reports_dir)
+            layers=[k for k in selected if k != 'A'], reports=args.reports_dir,
+            manifest_numbers=args.manifest_numbers)
         if 'A' in result:
             folder = args.output.parent if args.output else ROOT/'runtime/eval'
             folder.mkdir(parents=True, exist_ok=True)

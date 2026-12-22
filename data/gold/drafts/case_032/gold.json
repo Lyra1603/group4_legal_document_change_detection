@@ -1,0 +1,428 @@
+{
+  "case_id": "case_032",
+  "revision": "draft",
+  "sources": {
+    "v1": {
+      "number": "81/2014/QĐ-UBND"
+    },
+    "s": {
+      "number": "32/2019/QĐ-UBND"
+    },
+    "vbhn": {
+      "number": null
+    }
+  },
+  "scope_note": "Đăng ký đất đai, tỉnh Nghệ An. Các đơn vị nằm trong Quy định kèm theo V1. Phần “sửa đổi địa điểm nộp hồ sơ” ở khoản 1 và khoản 3 Điều 1 của S thay một phần câu dẫn khoản 1 của Điều 5 và Điều 6 mà không nói rõ chữ nào bị thay; không gán nhãn.",
+  "directives": [
+    {
+      "amendment_id": "case_032:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:12",
+          "block:13",
+          "block:14",
+          "block:15"
+        ],
+        "quote": "1. Sửa đổi địa điểm nộp hồ sơ; sửa đổi Điểm i và bổ sung Điểm k vào Khoản 1 Điều 5 như sau:\n“Nơi nộp hồ sơ: Tại Bộ phận tiếp nhận và trả kết quả thuộc Sở Tài nguyên và Môi trường (sau khi Trung tâm Phục vụ hành chính công tỉnh Nghệ An được thành lập và đi vào hoạt động thì hồ sơ nộp tại Trung tâm).\ni) Quyết định của cơ quan nhà nước có thẩm quyền về việc xử lý, sắp xếp nhà, đất theo quy định của pháp luật.\nk) Bản mô tả ranh giới, mốc giới của thửa đất (trừ các trường hợp quy định tại Điểm 2.1 Khoản 2 Điều 11 Thông tư số 25/2014/TT-BTNMT ngày 19/5/2014 của Bộ trưởng Bộ Tài nguyên và Môi trường quy định về bản đồ địa chính)”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 5 / khoản 1 / điểm i",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": "i) Quyết định của cơ quan nhà nước có thẩm quyền về việc xử lý, sắp xếp nhà, đất theo Quyết định số 09/2007/QĐ-TTg ngày 19/01/2007 của Thủ tướng Chính phủ (nếu có).",
+      "after_text": "i) Quyết định của cơ quan nhà nước có thẩm quyền về việc xử lý, sắp xếp nhà, đất theo quy định của pháp luật.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:12",
+            "block:13",
+            "block:14",
+            "block:15"
+          ],
+          "quote": "1. Sửa đổi địa điểm nộp hồ sơ; sửa đổi Điểm i và bổ sung Điểm k vào Khoản 1 Điều 5 như sau:\n“Nơi nộp hồ sơ: Tại Bộ phận tiếp nhận và trả kết quả thuộc Sở Tài nguyên và Môi trường (sau khi Trung tâm Phục vụ hành chính công tỉnh Nghệ An được thành lập và đi vào hoạt động thì hồ sơ nộp tại Trung tâm).\ni) Quyết định của cơ quan nhà nước có thẩm quyền về việc xử lý, sắp xếp nhà, đất theo quy định của pháp luật.\nk) Bản mô tả ranh giới, mốc giới của thửa đất (trừ các trường hợp quy định tại Điểm 2.1 Khoản 2 Điều 11 Thông tư số 25/2014/TT-BTNMT ngày 19/5/2014 của Bộ trưởng Bộ Tài nguyên và Môi trường quy định về bản đồ địa chính)”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:56"
+          ],
+          "quote": "i) Quyết định của cơ quan nhà nước có thẩm quyền về việc xử lý, sắp xếp nhà, đất theo Quyết định số 09/2007/QĐ-TTg ngày 19/01/2007 của Thủ tướng Chính phủ (nếu có)."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": true,
+      "review_reason": "Đơn vị nằm trong Quy định kèm theo V1; parser tại thời điểm gán nhãn chưa tách phần này nên chưa có unit_id để gắn."
+    },
+    {
+      "amendment_id": "case_032:2",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:12",
+          "block:13",
+          "block:14",
+          "block:15"
+        ],
+        "quote": "1. Sửa đổi địa điểm nộp hồ sơ; sửa đổi Điểm i và bổ sung Điểm k vào Khoản 1 Điều 5 như sau:\n“Nơi nộp hồ sơ: Tại Bộ phận tiếp nhận và trả kết quả thuộc Sở Tài nguyên và Môi trường (sau khi Trung tâm Phục vụ hành chính công tỉnh Nghệ An được thành lập và đi vào hoạt động thì hồ sơ nộp tại Trung tâm).\ni) Quyết định của cơ quan nhà nước có thẩm quyền về việc xử lý, sắp xếp nhà, đất theo quy định của pháp luật.\nk) Bản mô tả ranh giới, mốc giới của thửa đất (trừ các trường hợp quy định tại Điểm 2.1 Khoản 2 Điều 11 Thông tư số 25/2014/TT-BTNMT ngày 19/5/2014 của Bộ trưởng Bộ Tài nguyên và Môi trường quy định về bản đồ địa chính)”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 5 / khoản 1 / điểm k",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "k) Bản mô tả ranh giới, mốc giới của thửa đất (trừ các trường hợp quy định tại Điểm 2.1 Khoản 2 Điều 11 Thông tư số 25/2014/TT-BTNMT ngày 19/5/2014 của Bộ trưởng Bộ Tài nguyên và Môi trường quy định về bản đồ địa chính)",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:12",
+            "block:13",
+            "block:14",
+            "block:15"
+          ],
+          "quote": "1. Sửa đổi địa điểm nộp hồ sơ; sửa đổi Điểm i và bổ sung Điểm k vào Khoản 1 Điều 5 như sau:\n“Nơi nộp hồ sơ: Tại Bộ phận tiếp nhận và trả kết quả thuộc Sở Tài nguyên và Môi trường (sau khi Trung tâm Phục vụ hành chính công tỉnh Nghệ An được thành lập và đi vào hoạt động thì hồ sơ nộp tại Trung tâm).\ni) Quyết định của cơ quan nhà nước có thẩm quyền về việc xử lý, sắp xếp nhà, đất theo quy định của pháp luật.\nk) Bản mô tả ranh giới, mốc giới của thửa đất (trừ các trường hợp quy định tại Điểm 2.1 Khoản 2 Điều 11 Thông tư số 25/2014/TT-BTNMT ngày 19/5/2014 của Bộ trưởng Bộ Tài nguyên và Môi trường quy định về bản đồ địa chính)”."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_032:3",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:16",
+          "block:17",
+          "block:18",
+          "block:19",
+          "block:20",
+          "block:21",
+          "block:22",
+          "block:23",
+          "block:24"
+        ],
+        "quote": "2. Sửa đổi, bổ sung Khoản 2 Điều 5 như sau:\n“2. Về trình tự thực hiện:\na) Sau khi nhận đủ hồ sơ hợp lệ, trong ngày tiếp nhận, Bộ phận Tiếp nhận và Trả kết quả của Sở Tài nguyên và Môi trường (hoặc Trung tâm Phục vụ hành chính công tỉnh Nghệ An khi được thành lập) chuyển hồ sơ cho Văn phòng Đăng ký quyền sử dụng đất tỉnh (hoặc Văn phòng Đăng ký đất đai sau khi được thành lập);\nb) Trong thời hạn 05 ngày làm việc kể từ ngày nhận được hồ sơ, Văn phòng Đăng ký quyền sử dụng đất tỉnh chủ trì, phối hợp với UBND cấp huyện, cấp xã nơi có đất và các cơ quan, đơn vị có liên quan tiến hành kiểm tra thực địa khu đất, lập biên bản kiểm tra hiện trạng sử dụng đất và chuyển hồ sơ đến Sở Tài nguyên và Môi trường để thẩm định theo quy định.\nc) Trong thời hạn 05 ngày làm việc kể từ ngày nhận được hồ sơ do Văn phòng Đăng ký quyền sử dụng đất tỉnh chuyển đến, Sở Tài nguyên và Môi trường thẩm định, báo cáo kết quả kiểm tra hiện trạng sử dụng đất và các nội dung khác có liên quan (kèm theo hồ sơ), tham mưu trình UBND tỉnh xem xét, quyết định công nhận quyền sử dụng đất, thời hạn sử dụng đất;\nd) Trong thời hạn 05 ngày làm việc kể từ ngày nhận đủ hồ sơ do Sở Tài nguyên và Môi trường chuyển đến, UBND tỉnh ban hành Quyết định về việc công nhận quyền sử dụng đất, thời hạn sử dụng đất và gửi cho các Sở, ban, ngành và các tổ chức, đơn vị có liên quan;\nđ) Trong thời hạn 03 ngày làm việc kể từ ngày nhận được Quyết định công nhận quyền sử dụng đất của UBND tỉnh, Sở Tài nguyên và Môi trường chuyển toàn bộ hồ sơ đã xử lý cho Văn phòng Đăng ký quyền sử dụng đất tỉnh để thực hiện việc đăng ký đất đai, cấp Giấy chứng nhận theo quy định;\nTrong thời hạn 20 ngày làm việc kể từ ngày nhận được hồ sơ do Sở Tài nguyên và Môi trường chuyển đến, Văn phòng Đăng ký quyền sử dụng đất tỉnh tổ chức thực hiện việc đăng ký đất đai, tài sản gắn liền với đất và trình Giám đốc Sở Tài nguyên và Môi trường cấp giấy chứng nhận quyền sử dụng đất cho tổ chức theo quy định tại Điều 70 Nghị định số 43/2014/NĐ-CP ngày 15/5/2014 của Chính phủ quy định chi tiết thi hành một số điều của Luật Đất đai.\nVăn phòng Đăng ký quyền sử dụng đất tỉnh thông báo, tổ chức phát giấy chứng nhận cho tổ chức theo quy định (hoặc chuyển kết quả cấp giấy chứng nhận cho Trung tâm Phục vụ hành chính công tỉnh Nghệ An sau khi được thành lập và đi vào hoạt động).”"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 5 / khoản 2",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": "2. Về trình tự thực hiện:\nSau khi nhận được hồ sơ, Sở Tài nguyên và Môi trường thực hiện các nội dung sau:\na) Chủ trì, phối hợp với UBND cấp huyện, cấp xã nơi có đất và các cơ quan, đơn vị có liên quan tiến hành kiểm tra thực địa khu đất (nếu thấy cần thiết), lập biên bản kiểm tra hiện trạng sử dụng đất.\nb) Thẩm định, báo cáo kết quả kiểm tra hiện trạng sử dụng đất và các nội dung khác có liên quan (kèm theo hồ sơ), tham mưu trình UBND tỉnh xem xét, quyết định công nhận quyền sử dụng đất, thời hạn sử dụng đất.\nThời gian thực hiện các nội dung nêu tại điểm a, điểm b khoản 2 điều này không quá 15 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.\nUBND tỉnh ban hành Quyết định về việc công nhận quyền sử dụng đất, thời hạn sử dụng đất, đồng thời gửi Quyết định cho các Sở, ban, ngành và các tổ chức có liên quan để thực hiện các bước tiếp theo. Thời gian thực hiện không quá 05 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ do Sở Tài nguyên và Môi trường chuyển đến.\nc) Chuyển toàn bộ hồ sơ của tổ chức đã xử lý cho Văn phòng đăng ký đất đai ở tỉnh để thực hiện việc đăng ký đất đai, cấp Giấy chứng nhận theo quy định (sau khi nhận được Quyết định công nhận quyền sử dụng đất của UBND tỉnh). Thời gian thực hiện không quá 03 ngày làm việc.\nSau khi nhận được hồ sơ do Sở Tài nguyên và Môi trường chuyển đến Văn phòng đăng ký đất đai tổ chức thực hiện việc đăng ký đất đai, tài sản gắn liền với đất, cấp giấy chứng nhận cho tổ chức theo quy định tại Điều 70 Nghị định số 43/2014/NĐ-CP của Chính phủ. Thời gian thực hiện và hoàn thành các công việc không quá 20 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ.\nd) Cấp Giấy chứng nhận cho tổ chức đối với trường hợp người sử dụng đất đề nghị cấp Giấy chứng nhận và chuyển hồ sơ đã giải quyết cho Văn phòng đăng ký đất đai theo quy định tại khoản 4 Điều 70 Nghị định số 43/2014/NĐ-CP. Thời gian thực hiện không quá 05 ngày làm việc, kể từ ngày nhận được hồ sơ hợp lệ.",
+      "after_text": "2. Về trình tự thực hiện:\na) Sau khi nhận đủ hồ sơ hợp lệ, trong ngày tiếp nhận, Bộ phận Tiếp nhận và Trả kết quả của Sở Tài nguyên và Môi trường (hoặc Trung tâm Phục vụ hành chính công tỉnh Nghệ An khi được thành lập) chuyển hồ sơ cho Văn phòng Đăng ký quyền sử dụng đất tỉnh (hoặc Văn phòng Đăng ký đất đai sau khi được thành lập);\nb) Trong thời hạn 05 ngày làm việc kể từ ngày nhận được hồ sơ, Văn phòng Đăng ký quyền sử dụng đất tỉnh chủ trì, phối hợp với UBND cấp huyện, cấp xã nơi có đất và các cơ quan, đơn vị có liên quan tiến hành kiểm tra thực địa khu đất, lập biên bản kiểm tra hiện trạng sử dụng đất và chuyển hồ sơ đến Sở Tài nguyên và Môi trường để thẩm định theo quy định.\nc) Trong thời hạn 05 ngày làm việc kể từ ngày nhận được hồ sơ do Văn phòng Đăng ký quyền sử dụng đất tỉnh chuyển đến, Sở Tài nguyên và Môi trường thẩm định, báo cáo kết quả kiểm tra hiện trạng sử dụng đất và các nội dung khác có liên quan (kèm theo hồ sơ), tham mưu trình UBND tỉnh xem xét, quyết định công nhận quyền sử dụng đất, thời hạn sử dụng đất;\nd) Trong thời hạn 05 ngày làm việc kể từ ngày nhận đủ hồ sơ do Sở Tài nguyên và Môi trường chuyển đến, UBND tỉnh ban hành Quyết định về việc công nhận quyền sử dụng đất, thời hạn sử dụng đất và gửi cho các Sở, ban, ngành và các tổ chức, đơn vị có liên quan;\nđ) Trong thời hạn 03 ngày làm việc kể từ ngày nhận được Quyết định công nhận quyền sử dụng đất của UBND tỉnh, Sở Tài nguyên và Môi trường chuyển toàn bộ hồ sơ đã xử lý cho Văn phòng Đăng ký quyền sử dụng đất tỉnh để thực hiện việc đăng ký đất đai, cấp Giấy chứng nhận theo quy định;\nTrong thời hạn 20 ngày làm việc kể từ ngày nhận được hồ sơ do Sở Tài nguyên và Môi trường chuyển đến, Văn phòng Đăng ký quyền sử dụng đất tỉnh tổ chức thực hiện việc đăng ký đất đai, tài sản gắn liền với đất và trình Giám đốc Sở Tài nguyên và Môi trường cấp giấy chứng nhận quyền sử dụng đất cho tổ chức theo quy định tại Điều 70 Nghị định số 43/2014/NĐ-CP ngày 15/5/2014 của Chính phủ quy định chi tiết thi hành một số điều của Luật Đất đai.\nVăn phòng Đăng ký quyền sử dụng đất tỉnh thông báo, tổ chức phát giấy chứng nhận cho tổ chức theo quy định (hoặc chuyển kết quả cấp giấy chứng nhận cho Trung tâm Phục vụ hành chính công tỉnh Nghệ An sau khi được thành lập và đi vào hoạt động).",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:16",
+            "block:17",
+            "block:18",
+            "block:19",
+            "block:20",
+            "block:21",
+            "block:22",
+            "block:23",
+            "block:24"
+          ],
+          "quote": "2. Sửa đổi, bổ sung Khoản 2 Điều 5 như sau:\n“2. Về trình tự thực hiện:\na) Sau khi nhận đủ hồ sơ hợp lệ, trong ngày tiếp nhận, Bộ phận Tiếp nhận và Trả kết quả của Sở Tài nguyên và Môi trường (hoặc Trung tâm Phục vụ hành chính công tỉnh Nghệ An khi được thành lập) chuyển hồ sơ cho Văn phòng Đăng ký quyền sử dụng đất tỉnh (hoặc Văn phòng Đăng ký đất đai sau khi được thành lập);\nb) Trong thời hạn 05 ngày làm việc kể từ ngày nhận được hồ sơ, Văn phòng Đăng ký quyền sử dụng đất tỉnh chủ trì, phối hợp với UBND cấp huyện, cấp xã nơi có đất và các cơ quan, đơn vị có liên quan tiến hành kiểm tra thực địa khu đất, lập biên bản kiểm tra hiện trạng sử dụng đất và chuyển hồ sơ đến Sở Tài nguyên và Môi trường để thẩm định theo quy định.\nc) Trong thời hạn 05 ngày làm việc kể từ ngày nhận được hồ sơ do Văn phòng Đăng ký quyền sử dụng đất tỉnh chuyển đến, Sở Tài nguyên và Môi trường thẩm định, báo cáo kết quả kiểm tra hiện trạng sử dụng đất và các nội dung khác có liên quan (kèm theo hồ sơ), tham mưu trình UBND tỉnh xem xét, quyết định công nhận quyền sử dụng đất, thời hạn sử dụng đất;\nd) Trong thời hạn 05 ngày làm việc kể từ ngày nhận đủ hồ sơ do Sở Tài nguyên và Môi trường chuyển đến, UBND tỉnh ban hành Quyết định về việc công nhận quyền sử dụng đất, thời hạn sử dụng đất và gửi cho các Sở, ban, ngành và các tổ chức, đơn vị có liên quan;\nđ) Trong thời hạn 03 ngày làm việc kể từ ngày nhận được Quyết định công nhận quyền sử dụng đất của UBND tỉnh, Sở Tài nguyên và Môi trường chuyển toàn bộ hồ sơ đã xử lý cho Văn phòng Đăng ký quyền sử dụng đất tỉnh để thực hiện việc đăng ký đất đai, cấp Giấy chứng nhận theo quy định;\nTrong thời hạn 20 ngày làm việc kể từ ngày nhận được hồ sơ do Sở Tài nguyên và Môi trường chuyển đến, Văn phòng Đăng ký quyền sử dụng đất tỉnh tổ chức thực hiện việc đăng ký đất đai, tài sản gắn liền với đất và trình Giám đốc Sở Tài nguyên và Môi trường cấp giấy chứng nhận quyền sử dụng đất cho tổ chức theo quy định tại Điều 70 Nghị định số 43/2014/NĐ-CP ngày 15/5/2014 của Chính phủ quy định chi tiết thi hành một số điều của Luật Đất đai.\nVăn phòng Đăng ký quyền sử dụng đất tỉnh thông báo, tổ chức phát giấy chứng nhận cho tổ chức theo quy định (hoặc chuyển kết quả cấp giấy chứng nhận cho Trung tâm Phục vụ hành chính công tỉnh Nghệ An sau khi được thành lập và đi vào hoạt động).”"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:57",
+            "block:58",
+            "block:59",
+            "block:60",
+            "block:61",
+            "block:62",
+            "block:63",
+            "block:64",
+            "block:65"
+          ],
+          "quote": "2. Về trình tự thực hiện:\nSau khi nhận được hồ sơ, Sở Tài nguyên và Môi trường thực hiện các nội dung sau:\na) Chủ trì, phối hợp với UBND cấp huyện, cấp xã nơi có đất và các cơ quan, đơn vị có liên quan tiến hành kiểm tra thực địa khu đất (nếu thấy cần thiết), lập biên bản kiểm tra hiện trạng sử dụng đất.\nb) Thẩm định, báo cáo kết quả kiểm tra hiện trạng sử dụng đất và các nội dung khác có liên quan (kèm theo hồ sơ), tham mưu trình UBND tỉnh xem xét, quyết định công nhận quyền sử dụng đất, thời hạn sử dụng đất.\nThời gian thực hiện các nội dung nêu tại điểm a, điểm b khoản 2 điều này không quá 15 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.\nUBND tỉnh ban hành Quyết định về việc công nhận quyền sử dụng đất, thời hạn sử dụng đất, đồng thời gửi Quyết định cho các Sở, ban, ngành và các tổ chức có liên quan để thực hiện các bước tiếp theo. Thời gian thực hiện không quá 05 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ do Sở Tài nguyên và Môi trường chuyển đến.\nc) Chuyển toàn bộ hồ sơ của tổ chức đã xử lý cho Văn phòng đăng ký đất đai ở tỉnh để thực hiện việc đăng ký đất đai, cấp Giấy chứng nhận theo quy định (sau khi nhận được Quyết định công nhận quyền sử dụng đất của UBND tỉnh). Thời gian thực hiện không quá 03 ngày làm việc.\nSau khi nhận được hồ sơ do Sở Tài nguyên và Môi trường chuyển đến Văn phòng đăng ký đất đai tổ chức thực hiện việc đăng ký đất đai, tài sản gắn liền với đất, cấp giấy chứng nhận cho tổ chức theo quy định tại Điều 70 Nghị định số 43/2014/NĐ-CP của Chính phủ. Thời gian thực hiện và hoàn thành các công việc không quá 20 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ.\nd) Cấp Giấy chứng nhận cho tổ chức đối với trường hợp người sử dụng đất đề nghị cấp Giấy chứng nhận và chuyển hồ sơ đã giải quyết cho Văn phòng đăng ký đất đai theo quy định tại khoản 4 Điều 70 Nghị định số 43/2014/NĐ-CP. Thời gian thực hiện không quá 05 ngày làm việc, kể từ ngày nhận được hồ sơ hợp lệ."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": true,
+      "review_reason": "Đơn vị nằm trong Quy định kèm theo V1; parser tại thời điểm gán nhãn chưa tách phần này nên chưa có unit_id để gắn."
+    },
+    {
+      "amendment_id": "case_032:4",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:25",
+          "block:26",
+          "block:27",
+          "block:28",
+          "block:29"
+        ],
+        "quote": "3. Sửa đổi địa điểm nộp hồ sơ và bổ sung các Điểm i, k và l vào Khoản 1 Điều 6 như sau:\n“Nơi nộp hồ sơ: Tại Bộ phận tiếp nhận và trả kết quả thuộc Sở Tài nguyên và Môi trường (sau khi Trung tâm Phục vụ hành chính công tỉnh Nghệ An đi vào hoạt động thì hồ sơ nộp tại Trung tâm).\ni) Quyết định của cơ quan nhà nước có thẩm quyền về việc xử lý, sắp xếp nhà, đất theo quy định của pháp luật (áp dụng đối với các tổ chức thuộc đối tượng phải xử lý, sắp xếp nhà, đất theo quy định của pháp luật);\nk) Bản mô tả ranh giới, mốc giới khu đất (trừ các trường hợp quy định tại Điểm 2.1 Khoản 2 Điều 11 Thông tư số 25/2014/TT-BTNMT ngày 19/5/2014 của Bộ trưởng Bộ Tài nguyên và Môi trường quy định về bản đồ địa chính);\nl) Văn bản xác nhận đã hoàn thành nghĩa vụ tài chính của cơ quan thuế đối với tổ chức lập hồ sơ xin thuê đất”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 6 / khoản 1 / điểm i",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "i) Quyết định của cơ quan nhà nước có thẩm quyền về việc xử lý, sắp xếp nhà, đất theo quy định của pháp luật (áp dụng đối với các tổ chức thuộc đối tượng phải xử lý, sắp xếp nhà, đất theo quy định của pháp luật);",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:25",
+            "block:26",
+            "block:27",
+            "block:28",
+            "block:29"
+          ],
+          "quote": "3. Sửa đổi địa điểm nộp hồ sơ và bổ sung các Điểm i, k và l vào Khoản 1 Điều 6 như sau:\n“Nơi nộp hồ sơ: Tại Bộ phận tiếp nhận và trả kết quả thuộc Sở Tài nguyên và Môi trường (sau khi Trung tâm Phục vụ hành chính công tỉnh Nghệ An đi vào hoạt động thì hồ sơ nộp tại Trung tâm).\ni) Quyết định của cơ quan nhà nước có thẩm quyền về việc xử lý, sắp xếp nhà, đất theo quy định của pháp luật (áp dụng đối với các tổ chức thuộc đối tượng phải xử lý, sắp xếp nhà, đất theo quy định của pháp luật);\nk) Bản mô tả ranh giới, mốc giới khu đất (trừ các trường hợp quy định tại Điểm 2.1 Khoản 2 Điều 11 Thông tư số 25/2014/TT-BTNMT ngày 19/5/2014 của Bộ trưởng Bộ Tài nguyên và Môi trường quy định về bản đồ địa chính);\nl) Văn bản xác nhận đã hoàn thành nghĩa vụ tài chính của cơ quan thuế đối với tổ chức lập hồ sơ xin thuê đất”."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_032:5",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:25",
+          "block:26",
+          "block:27",
+          "block:28",
+          "block:29"
+        ],
+        "quote": "3. Sửa đổi địa điểm nộp hồ sơ và bổ sung các Điểm i, k và l vào Khoản 1 Điều 6 như sau:\n“Nơi nộp hồ sơ: Tại Bộ phận tiếp nhận và trả kết quả thuộc Sở Tài nguyên và Môi trường (sau khi Trung tâm Phục vụ hành chính công tỉnh Nghệ An đi vào hoạt động thì hồ sơ nộp tại Trung tâm).\ni) Quyết định của cơ quan nhà nước có thẩm quyền về việc xử lý, sắp xếp nhà, đất theo quy định của pháp luật (áp dụng đối với các tổ chức thuộc đối tượng phải xử lý, sắp xếp nhà, đất theo quy định của pháp luật);\nk) Bản mô tả ranh giới, mốc giới khu đất (trừ các trường hợp quy định tại Điểm 2.1 Khoản 2 Điều 11 Thông tư số 25/2014/TT-BTNMT ngày 19/5/2014 của Bộ trưởng Bộ Tài nguyên và Môi trường quy định về bản đồ địa chính);\nl) Văn bản xác nhận đã hoàn thành nghĩa vụ tài chính của cơ quan thuế đối với tổ chức lập hồ sơ xin thuê đất”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 6 / khoản 1 / điểm k",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "k) Bản mô tả ranh giới, mốc giới khu đất (trừ các trường hợp quy định tại Điểm 2.1 Khoản 2 Điều 11 Thông tư số 25/2014/TT-BTNMT ngày 19/5/2014 của Bộ trưởng Bộ Tài nguyên và Môi trường quy định về bản đồ địa chính);",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:25",
+            "block:26",
+            "block:27",
+            "block:28",
+            "block:29"
+          ],
+          "quote": "3. Sửa đổi địa điểm nộp hồ sơ và bổ sung các Điểm i, k và l vào Khoản 1 Điều 6 như sau:\n“Nơi nộp hồ sơ: Tại Bộ phận tiếp nhận và trả kết quả thuộc Sở Tài nguyên và Môi trường (sau khi Trung tâm Phục vụ hành chính công tỉnh Nghệ An đi vào hoạt động thì hồ sơ nộp tại Trung tâm).\ni) Quyết định của cơ quan nhà nước có thẩm quyền về việc xử lý, sắp xếp nhà, đất theo quy định của pháp luật (áp dụng đối với các tổ chức thuộc đối tượng phải xử lý, sắp xếp nhà, đất theo quy định của pháp luật);\nk) Bản mô tả ranh giới, mốc giới khu đất (trừ các trường hợp quy định tại Điểm 2.1 Khoản 2 Điều 11 Thông tư số 25/2014/TT-BTNMT ngày 19/5/2014 của Bộ trưởng Bộ Tài nguyên và Môi trường quy định về bản đồ địa chính);\nl) Văn bản xác nhận đã hoàn thành nghĩa vụ tài chính của cơ quan thuế đối với tổ chức lập hồ sơ xin thuê đất”."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_032:6",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:25",
+          "block:26",
+          "block:27",
+          "block:28",
+          "block:29"
+        ],
+        "quote": "3. Sửa đổi địa điểm nộp hồ sơ và bổ sung các Điểm i, k và l vào Khoản 1 Điều 6 như sau:\n“Nơi nộp hồ sơ: Tại Bộ phận tiếp nhận và trả kết quả thuộc Sở Tài nguyên và Môi trường (sau khi Trung tâm Phục vụ hành chính công tỉnh Nghệ An đi vào hoạt động thì hồ sơ nộp tại Trung tâm).\ni) Quyết định của cơ quan nhà nước có thẩm quyền về việc xử lý, sắp xếp nhà, đất theo quy định của pháp luật (áp dụng đối với các tổ chức thuộc đối tượng phải xử lý, sắp xếp nhà, đất theo quy định của pháp luật);\nk) Bản mô tả ranh giới, mốc giới khu đất (trừ các trường hợp quy định tại Điểm 2.1 Khoản 2 Điều 11 Thông tư số 25/2014/TT-BTNMT ngày 19/5/2014 của Bộ trưởng Bộ Tài nguyên và Môi trường quy định về bản đồ địa chính);\nl) Văn bản xác nhận đã hoàn thành nghĩa vụ tài chính của cơ quan thuế đối với tổ chức lập hồ sơ xin thuê đất”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 6 / khoản 1 / điểm l",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "l) Văn bản xác nhận đã hoàn thành nghĩa vụ tài chính của cơ quan thuế đối với tổ chức lập hồ sơ xin thuê đất",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:25",
+            "block:26",
+            "block:27",
+            "block:28",
+            "block:29"
+          ],
+          "quote": "3. Sửa đổi địa điểm nộp hồ sơ và bổ sung các Điểm i, k và l vào Khoản 1 Điều 6 như sau:\n“Nơi nộp hồ sơ: Tại Bộ phận tiếp nhận và trả kết quả thuộc Sở Tài nguyên và Môi trường (sau khi Trung tâm Phục vụ hành chính công tỉnh Nghệ An đi vào hoạt động thì hồ sơ nộp tại Trung tâm).\ni) Quyết định của cơ quan nhà nước có thẩm quyền về việc xử lý, sắp xếp nhà, đất theo quy định của pháp luật (áp dụng đối với các tổ chức thuộc đối tượng phải xử lý, sắp xếp nhà, đất theo quy định của pháp luật);\nk) Bản mô tả ranh giới, mốc giới khu đất (trừ các trường hợp quy định tại Điểm 2.1 Khoản 2 Điều 11 Thông tư số 25/2014/TT-BTNMT ngày 19/5/2014 của Bộ trưởng Bộ Tài nguyên và Môi trường quy định về bản đồ địa chính);\nl) Văn bản xác nhận đã hoàn thành nghĩa vụ tài chính của cơ quan thuế đối với tổ chức lập hồ sơ xin thuê đất”."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_032:7",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:30",
+          "block:31",
+          "block:32",
+          "block:33",
+          "block:34",
+          "block:35",
+          "block:36",
+          "block:37",
+          "block:38",
+          "block:39",
+          "block:40",
+          "block:41",
+          "block:42",
+          "block:43"
+        ],
+        "quote": "4. Sửa đổi Khoản 2 Điều 6 như sau:\n“2. Về trình tự thực hiện.\na) Sau khi nhận đủ hồ sơ hợp lệ, trong ngày tiếp nhận, Bộ phận Tiếp nhận và Trả kết quả của Sở Tài nguyên và Môi trường (hoặc Trung tâm Phục vụ hành chính công tỉnh Nghệ An được thành lập) chuyển hồ sơ cho Văn phòng Đăng ký quyền sử dụng đất tỉnh;\nb) Trong thời hạn 05 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ, Văn phòng Đăng ký quyền sử dụng đất tỉnh chủ trì, phối hợp với UBND cấp huyện, cấp xã nơi có đất và các cơ quan, đơn vị có liên quan tiến hành kiểm tra thực địa khu đất, lập biên bản kiểm tra hiện trạng sử dụng đất và chuyển hồ sơ đến Sở Tài nguyên và Môi trường để thẩm định theo quy định.\nc) Trong thời hạn không quá 05 ngày làm việc kể từ ngày nhận được hồ sơ do Văn phòng Đăng ký quyền sử dụng đất tỉnh chuyển đến, Sở Tài nguyên và Môi trường thẩm định hồ sơ, tham mưu trình UBND tỉnh xem xét, quyết định cho tổ chức thuê đất theo quy định;\nd) Trong thời hạn 05 ngày làm việc kể từ ngày nhận được hồ sơ do Sở Tài nguyên và Môi trường trình, UBND tỉnh xem xét ban hành Quyết định cho thuê đất và gửi cho các Sở, ban, ngành và tổ chức có liên quan;\nđ) Sau khi nhận được Quyết định cho thuê đất, Sở Tài nguyên và Môi trường chủ trì hoặc phối hợp với các cơ quan, đơn vị có liên quan xác định giá đất cụ thể để cho tổ chức thuê đất như sau:\nĐối với thửa đất có giá trị dưới 20 tỷ đồng (tính theo giá đất trong Bảng giá đất do UBND tỉnh ban hành), Sở Tài nguyên và Môi trường chuyển hồ sơ địa chính cho Cục Thuế. Trong thời hạn 03 ngày làm việc kể từ ngày nhận đủ hồ sơ, Cục Thuế căn cứ bảng giá đất và hệ số điều chỉnh giá đất do UBND tỉnh ban hành để xác định giá đất cụ thể của khu đất và chuyển cho Sở Tài nguyên và Môi trường;\nĐối với trường hợp thửa đất có giá trị từ 20 tỷ đồng trở lên (tính theo giá đất trong Bảng giá đất do UBND tỉnh ban hành), trong thời hạn 10 ngày làm việc kể từ ngày nhận được Quyết định cho thuê đất, Sở Tài nguyên và Môi trường xem xét, tiến hành xác định mục đích sử dụng đất, định giá đất cụ thể; điều tra, tổng hợp, phân tích thông tin về thửa đất, giá đất thị trường; áp dụng phương pháp định giá đất; xây dựng phương án giá đất trình Hội đồng thẩm định giá đất tỉnh và UBND tỉnh xem xét quyết định.\ne) Trong thời hạn 03 ngày làm việc kể từ ngày nhận được quyết định phê duyệt giá đất cụ thể của UBND tỉnh, Sở Tài nguyên và Môi trường chuyển hồ sơ địa chính đến Cục thuế để xác định đơn giá thuê đất.\nTrong thời hạn không quá 03 ngày làm việc kể từ ngày nhận được hồ sơ, Cục Thuế có trách nhiệm xác định đơn giá thuê đất, gửi cho Sở Tài nguyên và Môi trường và các tổ chức có liên quan;\nh) Trong thời hạn 03 ngày làm việc kể từ ngày nhận được văn bản xác định đơn giá thuê đất của Cục Thuế, Sở Tài nguyên và Môi trường ký hợp đồng thuê đất với các tổ chức được thuê đất và chuyển hồ sơ cho Văn phòng Đăng ký quyền sử dụng đất tỉnh.\ni) Trong thời hạn 20 ngày làm việc kể từ ngày nhận được hồ sơ do Sở Tài nguyên và Môi trường chuyển đến, Văn phòng Đăng ký quyền sử dụng đất tỉnh tổ chức thực hiện việc đăng ký đất đai, tài sản gắn liền với đất và trình Giám đốc Sở Tài nguyên và Môi trường cấp giấy chứng nhận quyền sử dụng đất cho tổ chức theo quy định tại Điều 70 Nghị định số 43/2014/NĐ-CP ngày 15/5/2014 của Chính phủ quy định chi tiết thi hành một số điều của Luật Đất đai.\nVăn phòng Đăng ký quyền sử dụng đất tỉnh thông báo, tổ chức phát giấy chứng nhận cho tổ chức theo quy định (hoặc chuyển kết quả cấp giấy chứng nhận cho Trung tâm Phục vụ hành chính công tỉnh Nghệ An sau khi được thành lập và đi vào hoạt động).”"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 6 / khoản 2",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": "2. Trình tự thực hiện:\nSau khi nhận hồ sơ, Sở Tài nguyên và Môi trường thực hiện các nội dung sau:\na) Chủ trì, phối hợp với UBND cấp huyện, cấp xã nơi có đất và các cơ quan, đơn vị có liên quan tiến hành kiểm tra thực địa khu đất (nếu thấy cần thiết), lập biên bản kiểm tra hiện trạng sử dụng đất. Thời gian thực hiện nội dung này không quá 05 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.\nb) Chủ trì, phối hợp với các cơ quan, đơn vị có liên quan xác định giá đất cụ thể để cho thuê đất; trong đó:\n- Đối với thửa đất có giá trị (tính theo giá đất trong Bảng giá đất do UBND tỉnh ban hành) dưới 20 tỷ đồng: Sở Tài nguyên và Môi trường chuyển hồ sơ địa chính cho Cục Thuế. Cục Thuế căn cứ bảng giá đất và hệ số điều chỉnh giá đất do UBND tỉnh ban hành để xác định giá đất cụ thể của khu đất và chuyển cho Sở Tài nguyên và Môi trường. Thời gian thực hiện không quá 03 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.\n- Đối với các trường hợp còn lại, Sở Tài nguyên và Môi trường xem xét, tiến hành xác định mục đích định giá đất cụ thể; điều tra, tổng hợp, phân tích thông tin về thửa đất, giá đất thị trường; áp dụng phương pháp định giá đất; xây dựng phương án giá đất trình Hội đồng thẩm định giá đất tỉnh và UBND tỉnh. Thời gian thực hiện không quá 10 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.\nc) Thẩm định hồ sơ, tham mưu trình UBND tỉnh xem xét, quyết định cho các tổ chức thuê đất theo quy định. Thời gian thực hiện nội dung này không quá 05 ngày làm việc.\nUBND tỉnh ban hành Quyết định cho thuê đất đối với các tổ chức sau khi nhận được hồ sơ do Sở Tài nguyên và Môi trường chuyển đến, đồng thời gửi Quyết định cho thuê đất cho các Sở, ban, ngành và tổ chức có liên quan để thực hiện các bước tiếp theo. Thời gian thực hiện không quá 05 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ.\nd) Chuyển hồ sơ địa chính đến Cục Thuế để xác định đơn giá thuê đất. Thời gian thực hiện không quá 03 ngày làm việc, kể từ ngày nhận được Quyết định cho thuê đất của UBND tỉnh.\nCục Thuế có trách nhiệm xác định đơn giá thuê đất để gửi cho Sở Tài nguyên và Môi trường và các tổ chức có liên quan. Thời gian thực hiện không quá 03 ngày kể từ ngày nhận được hồ sơ do Sở Tài nguyên và Môi trường chuyển đến.\nđ) Ký hợp đồng thuê đất với các tổ chức được thuê đất trong thời gian không quá 03 ngày làm việc kể từ ngày nhận được văn bản xác định đơn giá thuê đất của Cục Thuế.\ne) Chuyển toàn bộ hồ sơ của tổ chức đã xử lý cho Văn phòng đăng ký đất đai ở tỉnh để thực hiện việc đăng ký đất đai, cấp Giấy chứng nhận theo quy định.\nVăn phòng đăng ký đất đai tổ chức thực hiện việc đăng ký đất đai, tài sản gắn liền với đất, cấp Giấy chứng nhận cho tổ chức theo quy định tại Điều 70 Nghị định số 43/2014/NĐ-CP. Thời gian thực hiện và hoàn thành các công việc tại điểm e khoản 2 Điều này không quá 20 ngày làm việc kể từ ngày nhận được hồ sơ do Sở Tài nguyên và Môi trường chuyển đến.\ng) Cấp Giấy chứng nhận cho tổ chức đối với trường hợp người sử dụng đất đề nghị cấp Giấy chứng nhận và chuyển hồ sơ đã giải quyết cho Văn phòng đăng ký đất đai theo quy định tại khoản 4 Điều 70 Nghị định số 43/2014/NĐ-CP. Thời gian thực hiện không quá 05 ngày làm việc, kể từ ngày nhận được hồ sơ hợp lệ.",
+      "after_text": "2. Về trình tự thực hiện.\na) Sau khi nhận đủ hồ sơ hợp lệ, trong ngày tiếp nhận, Bộ phận Tiếp nhận và Trả kết quả của Sở Tài nguyên và Môi trường (hoặc Trung tâm Phục vụ hành chính công tỉnh Nghệ An được thành lập) chuyển hồ sơ cho Văn phòng Đăng ký quyền sử dụng đất tỉnh;\nb) Trong thời hạn 05 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ, Văn phòng Đăng ký quyền sử dụng đất tỉnh chủ trì, phối hợp với UBND cấp huyện, cấp xã nơi có đất và các cơ quan, đơn vị có liên quan tiến hành kiểm tra thực địa khu đất, lập biên bản kiểm tra hiện trạng sử dụng đất và chuyển hồ sơ đến Sở Tài nguyên và Môi trường để thẩm định theo quy định.\nc) Trong thời hạn không quá 05 ngày làm việc kể từ ngày nhận được hồ sơ do Văn phòng Đăng ký quyền sử dụng đất tỉnh chuyển đến, Sở Tài nguyên và Môi trường thẩm định hồ sơ, tham mưu trình UBND tỉnh xem xét, quyết định cho tổ chức thuê đất theo quy định;\nd) Trong thời hạn 05 ngày làm việc kể từ ngày nhận được hồ sơ do Sở Tài nguyên và Môi trường trình, UBND tỉnh xem xét ban hành Quyết định cho thuê đất và gửi cho các Sở, ban, ngành và tổ chức có liên quan;\nđ) Sau khi nhận được Quyết định cho thuê đất, Sở Tài nguyên và Môi trường chủ trì hoặc phối hợp với các cơ quan, đơn vị có liên quan xác định giá đất cụ thể để cho tổ chức thuê đất như sau:\nĐối với thửa đất có giá trị dưới 20 tỷ đồng (tính theo giá đất trong Bảng giá đất do UBND tỉnh ban hành), Sở Tài nguyên và Môi trường chuyển hồ sơ địa chính cho Cục Thuế. Trong thời hạn 03 ngày làm việc kể từ ngày nhận đủ hồ sơ, Cục Thuế căn cứ bảng giá đất và hệ số điều chỉnh giá đất do UBND tỉnh ban hành để xác định giá đất cụ thể của khu đất và chuyển cho Sở Tài nguyên và Môi trường;\nĐối với trường hợp thửa đất có giá trị từ 20 tỷ đồng trở lên (tính theo giá đất trong Bảng giá đất do UBND tỉnh ban hành), trong thời hạn 10 ngày làm việc kể từ ngày nhận được Quyết định cho thuê đất, Sở Tài nguyên và Môi trường xem xét, tiến hành xác định mục đích sử dụng đất, định giá đất cụ thể; điều tra, tổng hợp, phân tích thông tin về thửa đất, giá đất thị trường; áp dụng phương pháp định giá đất; xây dựng phương án giá đất trình Hội đồng thẩm định giá đất tỉnh và UBND tỉnh xem xét quyết định.\ne) Trong thời hạn 03 ngày làm việc kể từ ngày nhận được quyết định phê duyệt giá đất cụ thể của UBND tỉnh, Sở Tài nguyên và Môi trường chuyển hồ sơ địa chính đến Cục thuế để xác định đơn giá thuê đất.\nTrong thời hạn không quá 03 ngày làm việc kể từ ngày nhận được hồ sơ, Cục Thuế có trách nhiệm xác định đơn giá thuê đất, gửi cho Sở Tài nguyên và Môi trường và các tổ chức có liên quan;\nh) Trong thời hạn 03 ngày làm việc kể từ ngày nhận được văn bản xác định đơn giá thuê đất của Cục Thuế, Sở Tài nguyên và Môi trường ký hợp đồng thuê đất với các tổ chức được thuê đất và chuyển hồ sơ cho Văn phòng Đăng ký quyền sử dụng đất tỉnh.\ni) Trong thời hạn 20 ngày làm việc kể từ ngày nhận được hồ sơ do Sở Tài nguyên và Môi trường chuyển đến, Văn phòng Đăng ký quyền sử dụng đất tỉnh tổ chức thực hiện việc đăng ký đất đai, tài sản gắn liền với đất và trình Giám đốc Sở Tài nguyên và Môi trường cấp giấy chứng nhận quyền sử dụng đất cho tổ chức theo quy định tại Điều 70 Nghị định số 43/2014/NĐ-CP ngày 15/5/2014 của Chính phủ quy định chi tiết thi hành một số điều của Luật Đất đai.\nVăn phòng Đăng ký quyền sử dụng đất tỉnh thông báo, tổ chức phát giấy chứng nhận cho tổ chức theo quy định (hoặc chuyển kết quả cấp giấy chứng nhận cho Trung tâm Phục vụ hành chính công tỉnh Nghệ An sau khi được thành lập và đi vào hoạt động).",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:30",
+            "block:31",
+            "block:32",
+            "block:33",
+            "block:34",
+            "block:35",
+            "block:36",
+            "block:37",
+            "block:38",
+            "block:39",
+            "block:40",
+            "block:41",
+            "block:42",
+            "block:43"
+          ],
+          "quote": "4. Sửa đổi Khoản 2 Điều 6 như sau:\n“2. Về trình tự thực hiện.\na) Sau khi nhận đủ hồ sơ hợp lệ, trong ngày tiếp nhận, Bộ phận Tiếp nhận và Trả kết quả của Sở Tài nguyên và Môi trường (hoặc Trung tâm Phục vụ hành chính công tỉnh Nghệ An được thành lập) chuyển hồ sơ cho Văn phòng Đăng ký quyền sử dụng đất tỉnh;\nb) Trong thời hạn 05 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ, Văn phòng Đăng ký quyền sử dụng đất tỉnh chủ trì, phối hợp với UBND cấp huyện, cấp xã nơi có đất và các cơ quan, đơn vị có liên quan tiến hành kiểm tra thực địa khu đất, lập biên bản kiểm tra hiện trạng sử dụng đất và chuyển hồ sơ đến Sở Tài nguyên và Môi trường để thẩm định theo quy định.\nc) Trong thời hạn không quá 05 ngày làm việc kể từ ngày nhận được hồ sơ do Văn phòng Đăng ký quyền sử dụng đất tỉnh chuyển đến, Sở Tài nguyên và Môi trường thẩm định hồ sơ, tham mưu trình UBND tỉnh xem xét, quyết định cho tổ chức thuê đất theo quy định;\nd) Trong thời hạn 05 ngày làm việc kể từ ngày nhận được hồ sơ do Sở Tài nguyên và Môi trường trình, UBND tỉnh xem xét ban hành Quyết định cho thuê đất và gửi cho các Sở, ban, ngành và tổ chức có liên quan;\nđ) Sau khi nhận được Quyết định cho thuê đất, Sở Tài nguyên và Môi trường chủ trì hoặc phối hợp với các cơ quan, đơn vị có liên quan xác định giá đất cụ thể để cho tổ chức thuê đất như sau:\nĐối với thửa đất có giá trị dưới 20 tỷ đồng (tính theo giá đất trong Bảng giá đất do UBND tỉnh ban hành), Sở Tài nguyên và Môi trường chuyển hồ sơ địa chính cho Cục Thuế. Trong thời hạn 03 ngày làm việc kể từ ngày nhận đủ hồ sơ, Cục Thuế căn cứ bảng giá đất và hệ số điều chỉnh giá đất do UBND tỉnh ban hành để xác định giá đất cụ thể của khu đất và chuyển cho Sở Tài nguyên và Môi trường;\nĐối với trường hợp thửa đất có giá trị từ 20 tỷ đồng trở lên (tính theo giá đất trong Bảng giá đất do UBND tỉnh ban hành), trong thời hạn 10 ngày làm việc kể từ ngày nhận được Quyết định cho thuê đất, Sở Tài nguyên và Môi trường xem xét, tiến hành xác định mục đích sử dụng đất, định giá đất cụ thể; điều tra, tổng hợp, phân tích thông tin về thửa đất, giá đất thị trường; áp dụng phương pháp định giá đất; xây dựng phương án giá đất trình Hội đồng thẩm định giá đất tỉnh và UBND tỉnh xem xét quyết định.\ne) Trong thời hạn 03 ngày làm việc kể từ ngày nhận được quyết định phê duyệt giá đất cụ thể của UBND tỉnh, Sở Tài nguyên và Môi trường chuyển hồ sơ địa chính đến Cục thuế để xác định đơn giá thuê đất.\nTrong thời hạn không quá 03 ngày làm việc kể từ ngày nhận được hồ sơ, Cục Thuế có trách nhiệm xác định đơn giá thuê đất, gửi cho Sở Tài nguyên và Môi trường và các tổ chức có liên quan;\nh) Trong thời hạn 03 ngày làm việc kể từ ngày nhận được văn bản xác định đơn giá thuê đất của Cục Thuế, Sở Tài nguyên và Môi trường ký hợp đồng thuê đất với các tổ chức được thuê đất và chuyển hồ sơ cho Văn phòng Đăng ký quyền sử dụng đất tỉnh.\ni) Trong thời hạn 20 ngày làm việc kể từ ngày nhận được hồ sơ do Sở Tài nguyên và Môi trường chuyển đến, Văn phòng Đăng ký quyền sử dụng đất tỉnh tổ chức thực hiện việc đăng ký đất đai, tài sản gắn liền với đất và trình Giám đốc Sở Tài nguyên và Môi trường cấp giấy chứng nhận quyền sử dụng đất cho tổ chức theo quy định tại Điều 70 Nghị định số 43/2014/NĐ-CP ngày 15/5/2014 của Chính phủ quy định chi tiết thi hành một số điều của Luật Đất đai.\nVăn phòng Đăng ký quyền sử dụng đất tỉnh thông báo, tổ chức phát giấy chứng nhận cho tổ chức theo quy định (hoặc chuyển kết quả cấp giấy chứng nhận cho Trung tâm Phục vụ hành chính công tỉnh Nghệ An sau khi được thành lập và đi vào hoạt động).”"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:77",
+            "block:78",
+            "block:79",
+            "block:80",
+            "block:81",
+            "block:82",
+            "block:83",
+            "block:84",
+            "block:85",
+            "block:86",
+            "block:87",
+            "block:88",
+            "block:89",
+            "block:90"
+          ],
+          "quote": "2. Trình tự thực hiện:\nSau khi nhận hồ sơ, Sở Tài nguyên và Môi trường thực hiện các nội dung sau:\na) Chủ trì, phối hợp với UBND cấp huyện, cấp xã nơi có đất và các cơ quan, đơn vị có liên quan tiến hành kiểm tra thực địa khu đất (nếu thấy cần thiết), lập biên bản kiểm tra hiện trạng sử dụng đất. Thời gian thực hiện nội dung này không quá 05 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.\nb) Chủ trì, phối hợp với các cơ quan, đơn vị có liên quan xác định giá đất cụ thể để cho thuê đất; trong đó:\n- Đối với thửa đất có giá trị (tính theo giá đất trong Bảng giá đất do UBND tỉnh ban hành) dưới 20 tỷ đồng: Sở Tài nguyên và Môi trường chuyển hồ sơ địa chính cho Cục Thuế. Cục Thuế căn cứ bảng giá đất và hệ số điều chỉnh giá đất do UBND tỉnh ban hành để xác định giá đất cụ thể của khu đất và chuyển cho Sở Tài nguyên và Môi trường. Thời gian thực hiện không quá 03 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.\n- Đối với các trường hợp còn lại, Sở Tài nguyên và Môi trường xem xét, tiến hành xác định mục đích định giá đất cụ thể; điều tra, tổng hợp, phân tích thông tin về thửa đất, giá đất thị trường; áp dụng phương pháp định giá đất; xây dựng phương án giá đất trình Hội đồng thẩm định giá đất tỉnh và UBND tỉnh. Thời gian thực hiện không quá 10 ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ.\nc) Thẩm định hồ sơ, tham mưu trình UBND tỉnh xem xét, quyết định cho các tổ chức thuê đất theo quy định. Thời gian thực hiện nội dung này không quá 05 ngày làm việc.\nUBND tỉnh ban hành Quyết định cho thuê đất đối với các tổ chức sau khi nhận được hồ sơ do Sở Tài nguyên và Môi trường chuyển đến, đồng thời gửi Quyết định cho thuê đất cho các Sở, ban, ngành và tổ chức có liên quan để thực hiện các bước tiếp theo. Thời gian thực hiện không quá 05 ngày làm việc kể từ ngày nhận được hồ sơ hợp lệ.\nd) Chuyển hồ sơ địa chính đến Cục Thuế để xác định đơn giá thuê đất. Thời gian thực hiện không quá 03 ngày làm việc, kể từ ngày nhận được Quyết định cho thuê đất của UBND tỉnh.\nCục Thuế có trách nhiệm xác định đơn giá thuê đất để gửi cho Sở Tài nguyên và Môi trường và các tổ chức có liên quan. Thời gian thực hiện không quá 03 ngày kể từ ngày nhận được hồ sơ do Sở Tài nguyên và Môi trường chuyển đến.\nđ) Ký hợp đồng thuê đất với các tổ chức được thuê đất trong thời gian không quá 03 ngày làm việc kể từ ngày nhận được văn bản xác định đơn giá thuê đất của Cục Thuế.\ne) Chuyển toàn bộ hồ sơ của tổ chức đã xử lý cho Văn phòng đăng ký đất đai ở tỉnh để thực hiện việc đăng ký đất đai, cấp Giấy chứng nhận theo quy định.\nVăn phòng đăng ký đất đai tổ chức thực hiện việc đăng ký đất đai, tài sản gắn liền với đất, cấp Giấy chứng nhận cho tổ chức theo quy định tại Điều 70 Nghị định số 43/2014/NĐ-CP. Thời gian thực hiện và hoàn thành các công việc tại điểm e khoản 2 Điều này không quá 20 ngày làm việc kể từ ngày nhận được hồ sơ do Sở Tài nguyên và Môi trường chuyển đến.\ng) Cấp Giấy chứng nhận cho tổ chức đối với trường hợp người sử dụng đất đề nghị cấp Giấy chứng nhận và chuyển hồ sơ đã giải quyết cho Văn phòng đăng ký đất đai theo quy định tại khoản 4 Điều 70 Nghị định số 43/2014/NĐ-CP. Thời gian thực hiện không quá 05 ngày làm việc, kể từ ngày nhận được hồ sơ hợp lệ."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": true,
+      "review_reason": "Đơn vị nằm trong Quy định kèm theo V1; parser tại thời điểm gán nhãn chưa tách phần này nên chưa có unit_id để gắn."
+    },
+    {
+      "amendment_id": "case_032:8",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:44"
+        ],
+        "quote": "5. Bãi bỏ Điều 7."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 7",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": "Điều 7. Xử lý các hồ sơ đã lập trước ngày 01 tháng 7 năm 2014\nCác trường hợp đang sử dụng đất không phải lập lại hồ sơ rà soát, kê khai hiện trạng sử dụng đất; đăng ký, cấp Giấy chứng nhận theo quy định này nhưng trình tự được thực hiện theo Quy định này bao gồm:\n1. Các tổ chức đã lập hồ sơ rà soát, kê khai hiện trạng sử dụng đất, đề nghị cấp Giấy chứng nhận theo quy định tại các Quyết định của UBND tỉnh: số 108/ 2010/QĐ-UBND ngày 27/12/2010 quy định về trình tự, thủ tục rà soát, kê khai cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất của các tổ chức đang sử dụng đất trên địa bàn tỉnh, số 56/2012/QĐ-UBND ngày 10/8/2012 về sửa đổi, bổ sung một số điều của Quyết định số 108/ 2010/QĐ-UBND mà đã được cơ quan nhà nước có thẩm quyền xác nhận trong báo cáo rà soát, kê khai hiện trạng sử dụng đất;\n2. Các tổ chức đã lập hồ sơ rà soát, kê khai hiện trạng sử dụng đất, đề nghị cấp Giấy chứng nhận theo Hướng dẫn của Sở Tài nguyên và Môi trường tại các Công văn: số 1014/STNMT-QLĐĐ ngày 25/4/2013 và số 2270/STNMT-QLĐĐ ngày 01/8/2013 khi thực hiện Chỉ thị số 14/2013/CT-UBND ngày 22/4/2013 của UBND tỉnh về việc tập trung chỉ đạo và tăng cường biện pháp thực hiện để trong năm 2013 hoàn thành cơ bản việc cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất trên địa bàn tỉnh mà đã được cơ quan nhà nước có thẩm quyền xác nhận trong báo cáo rà soát, kê khai hiện trạng sử dụng đất.",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:44"
+          ],
+          "quote": "5. Bãi bỏ Điều 7."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:93",
+            "block:94",
+            "block:95",
+            "block:96"
+          ],
+          "quote": "Điều 7. Xử lý các hồ sơ đã lập trước ngày 01 tháng 7 năm 2014\nCác trường hợp đang sử dụng đất không phải lập lại hồ sơ rà soát, kê khai hiện trạng sử dụng đất; đăng ký, cấp Giấy chứng nhận theo quy định này nhưng trình tự được thực hiện theo Quy định này bao gồm:\n1. Các tổ chức đã lập hồ sơ rà soát, kê khai hiện trạng sử dụng đất, đề nghị cấp Giấy chứng nhận theo quy định tại các Quyết định của UBND tỉnh: số 108/ 2010/QĐ-UBND ngày 27/12/2010 quy định về trình tự, thủ tục rà soát, kê khai cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất của các tổ chức đang sử dụng đất trên địa bàn tỉnh, số 56/2012/QĐ-UBND ngày 10/8/2012 về sửa đổi, bổ sung một số điều của Quyết định số 108/ 2010/QĐ-UBND mà đã được cơ quan nhà nước có thẩm quyền xác nhận trong báo cáo rà soát, kê khai hiện trạng sử dụng đất;\n2. Các tổ chức đã lập hồ sơ rà soát, kê khai hiện trạng sử dụng đất, đề nghị cấp Giấy chứng nhận theo Hướng dẫn của Sở Tài nguyên và Môi trường tại các Công văn: số 1014/STNMT-QLĐĐ ngày 25/4/2013 và số 2270/STNMT-QLĐĐ ngày 01/8/2013 khi thực hiện Chỉ thị số 14/2013/CT-UBND ngày 22/4/2013 của UBND tỉnh về việc tập trung chỉ đạo và tăng cường biện pháp thực hiện để trong năm 2013 hoàn thành cơ bản việc cấp Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất trên địa bàn tỉnh mà đã được cơ quan nhà nước có thẩm quyền xác nhận trong báo cáo rà soát, kê khai hiện trạng sử dụng đất."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": true,
+      "review_reason": "Đơn vị nằm trong Quy định kèm theo V1; parser tại thời điểm gán nhãn chưa tách phần này nên chưa có unit_id để gắn."
+    }
+  ]
+}

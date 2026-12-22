@@ -1,0 +1,427 @@
+{
+  "case_id": "case_026",
+  "revision": "draft",
+  "sources": {
+    "v1": {
+      "number": "63/2011/NĐ-CP"
+    },
+    "s": {
+      "number": "124/2018/NĐ-CP"
+    },
+    "vbhn": {
+      "number": null
+    }
+  },
+  "scope_note": "Trọng tài thương mại. Gán nhãn đủ các chỉ dẫn của Điều 1.",
+  "directives": [
+    {
+      "amendment_id": "case_026:1",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:9"
+        ],
+        "quote": "1. Bãi bỏ điểm d khoản 1 Điều 8."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 8 / khoản 1 / điểm d",
+      "target_unit_ids": [
+        "v1:n48"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "d) Bản chính hoặc bản sao có chứng thực Giấy tờ chứng minh về trụ sở hoạt động của Trung tâm trọng tài.",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:9"
+          ],
+          "quote": "1. Bãi bỏ điểm d khoản 1 Điều 8."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:73"
+          ],
+          "quote": "d) Bản chính hoặc bản sao có chứng thực Giấy tờ chứng minh về trụ sở hoạt động của Trung tâm trọng tài."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_026:2",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:10"
+        ],
+        "quote": "2. Bãi bỏ điểm đ khoản 1 Điều 10."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 10 / khoản 1 / điểm đ",
+      "target_unit_ids": [
+        "v1:n60"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "đ) Bản chính hoặc bản sao có chứng thực Giấy tờ chứng minh về trụ sở của Chi nhánh.",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:10"
+          ],
+          "quote": "2. Bãi bỏ điểm đ khoản 1 Điều 10."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:88"
+          ],
+          "quote": "đ) Bản chính hoặc bản sao có chứng thực Giấy tờ chứng minh về trụ sở của Chi nhánh."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_026:3",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:12",
+          "block:13"
+        ],
+        "quote": "a) Điểm đ khoản 2 Điều 21 được sửa đổi, bổ sung như sau:\n“đ) Giấy tờ chứng minh Trưởng Chi nhánh thường trú tại Việt Nam;”"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 21 / khoản 2 / điểm đ",
+      "target_unit_ids": [
+        "v1:n126"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "đ) Bản sao có chứng thực Quyết định cử trọng tài viên làm Trưởng Chi nhánh; Trưởng Chi nhánh phải là người thường trú tại Việt Nam;",
+      "after_text": "đ) Giấy tờ chứng minh Trưởng Chi nhánh thường trú tại Việt Nam;",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:12",
+            "block:13"
+          ],
+          "quote": "a) Điểm đ khoản 2 Điều 21 được sửa đổi, bổ sung như sau:\n“đ) Giấy tờ chứng minh Trưởng Chi nhánh thường trú tại Việt Nam;”"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:173"
+          ],
+          "quote": "đ) Bản sao có chứng thực Quyết định cử trọng tài viên làm Trưởng Chi nhánh; Trưởng Chi nhánh phải là người thường trú tại Việt Nam;"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_026:4",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:14"
+        ],
+        "quote": "b) Bãi bỏ điểm b, c và e khoản 2 Điều 21;"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 21 / khoản 2 / điểm b",
+      "target_unit_ids": [
+        "v1:n123"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "b) Bản sao có chứng thực giấy tờ chứng minh việc thành lập hợp pháp của Tổ chức trọng tài nước ngoài do cơ quan, tổ chức có thẩm quyền của nước ngoài cấp;",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:14"
+          ],
+          "quote": "b) Bãi bỏ điểm b, c và e khoản 2 Điều 21;"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:170"
+          ],
+          "quote": "b) Bản sao có chứng thực giấy tờ chứng minh việc thành lập hợp pháp của Tổ chức trọng tài nước ngoài do cơ quan, tổ chức có thẩm quyền của nước ngoài cấp;"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_026:5",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:14"
+        ],
+        "quote": "b) Bãi bỏ điểm b, c và e khoản 2 Điều 21;"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 21 / khoản 2 / điểm c",
+      "target_unit_ids": [
+        "v1:n124"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "c) Bản giới thiệu về hoạt động của Tổ chức trọng tài nước ngoài;",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:14"
+          ],
+          "quote": "b) Bãi bỏ điểm b, c và e khoản 2 Điều 21;"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:171"
+          ],
+          "quote": "c) Bản giới thiệu về hoạt động của Tổ chức trọng tài nước ngoài;"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_026:6",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:14"
+        ],
+        "quote": "b) Bãi bỏ điểm b, c và e khoản 2 Điều 21;"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 21 / khoản 2 / điểm e",
+      "target_unit_ids": [
+        "v1:n127"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "e) Danh sách trọng tài viên, nhân viên dự kiến làm việc tại Chi nhánh.",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:14"
+          ],
+          "quote": "b) Bãi bỏ điểm b, c và e khoản 2 Điều 21;"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:174"
+          ],
+          "quote": "e) Danh sách trọng tài viên, nhân viên dự kiến làm việc tại Chi nhánh."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_026:7",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:15",
+          "block:16",
+          "block:17",
+          "block:18"
+        ],
+        "quote": "c) Khoản 3 Điều 21 được sửa đổi, bổ sung như sau:\n“3. Hồ sơ thành lập Văn phòng đại diện gồm 01 bộ giấy tờ sau đây:\na) Đơn đề nghị thành lập Văn phòng đại diện;\nb) Bản sao có chứng thực Điều lệ của Tổ chức trọng tài nước ngoài.”"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 21 / khoản 3",
+      "target_unit_ids": [
+        "v1:n128"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "3. Hồ sơ thành lập Văn phòng đại diện gồm 01 bộ giấy tờ sau đây:\na) Đơn đề nghị thành lập Văn phòng đại diện;\nb) Bản sao có chứng thực giấy tờ chứng minh việc thành lập hợp pháp của Tổ chức trọng tài nước ngoài;\nc) Bản giới thiệu về hoạt động của Tổ chức trọng tài nước ngoài;\nd) Bản sao có chứng thực Quyết định cử Trưởng Văn phòng đại diện;\nđ) Danh sách người nước ngoài, nhân viên Việt Nam dự kiến làm việc tại Văn phòng đại diện.",
+      "after_text": "3. Hồ sơ thành lập Văn phòng đại diện gồm 01 bộ giấy tờ sau đây:\na) Đơn đề nghị thành lập Văn phòng đại diện;\nb) Bản sao có chứng thực Điều lệ của Tổ chức trọng tài nước ngoài.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:15",
+            "block:16",
+            "block:17",
+            "block:18"
+          ],
+          "quote": "c) Khoản 3 Điều 21 được sửa đổi, bổ sung như sau:\n“3. Hồ sơ thành lập Văn phòng đại diện gồm 01 bộ giấy tờ sau đây:\na) Đơn đề nghị thành lập Văn phòng đại diện;\nb) Bản sao có chứng thực Điều lệ của Tổ chức trọng tài nước ngoài.”"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:175",
+            "block:176",
+            "block:177",
+            "block:178",
+            "block:179",
+            "block:180"
+          ],
+          "quote": "3. Hồ sơ thành lập Văn phòng đại diện gồm 01 bộ giấy tờ sau đây:\na) Đơn đề nghị thành lập Văn phòng đại diện;\nb) Bản sao có chứng thực giấy tờ chứng minh việc thành lập hợp pháp của Tổ chức trọng tài nước ngoài;\nc) Bản giới thiệu về hoạt động của Tổ chức trọng tài nước ngoài;\nd) Bản sao có chứng thực Quyết định cử Trưởng Văn phòng đại diện;\nđ) Danh sách người nước ngoài, nhân viên Việt Nam dự kiến làm việc tại Văn phòng đại diện."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_026:8",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:19"
+        ],
+        "quote": "4. Bãi bỏ điểm b, điểm d khoản 2 Điều 22."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 22 / khoản 2 / điểm b",
+      "target_unit_ids": [
+        "v1:n139"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "b) Bản chính hoặc bản sao có chứng thực Giấy tờ chứng minh về trụ sở của Chi nhánh;",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:19"
+          ],
+          "quote": "4. Bãi bỏ điểm b, điểm d khoản 2 Điều 22."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:187"
+          ],
+          "quote": "b) Bản chính hoặc bản sao có chứng thực Giấy tờ chứng minh về trụ sở của Chi nhánh;"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_026:9",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:19"
+        ],
+        "quote": "4. Bãi bỏ điểm b, điểm d khoản 2 Điều 22."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 22 / khoản 2 / điểm d",
+      "target_unit_ids": [
+        "v1:n141"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "d) Bản sao có chứng thực quyết định về việc cử Trưởng Chi nhánh.",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:19"
+          ],
+          "quote": "4. Bãi bỏ điểm b, điểm d khoản 2 Điều 22."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:189"
+          ],
+          "quote": "d) Bản sao có chứng thực quyết định về việc cử Trưởng Chi nhánh."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ]
+}
