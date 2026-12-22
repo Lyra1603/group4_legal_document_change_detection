@@ -208,6 +208,16 @@ def _page_furniture(blocks, position):
     return False
 
 
+def _skipped_page_numbers(blocks, refs):
+    """Bare digits between the cited blocks that were read as page numbers."""
+    positions = {b['source_ref']: i for i, b in enumerate(blocks)}
+    cited = sorted(positions[r] for r in refs if r in positions)
+    if not cited:
+        return []
+    return [blocks[i]['text'].strip() for i in range(cited[0], cited[-1])
+            if blocks[i]['source_ref'] not in refs and PAGE_NUMBER.fullmatch(blocks[i]['text'].strip())]
+
+
 def _quoted(blocks, index):
     selected = []
     chunks = []
@@ -885,6 +895,11 @@ def link_amendments(boundary, *, verified_base_number=None):
                 warnings.append(issue(*reason, aid))
             else:
                 warnings.append(issue('CONTEXT_NOT_CONFIRMED', item['review_reason'], aid))
+            skipped = _skipped_page_numbers(documents['s']['blocks'], quote[1]) if quote else []
+            if skipped:
+                warnings.append(issue('PAGE_NUMBER_SKIPPED',
+                                      f"Đã bỏ {', '.join(skipped)} vì nằm cạnh tiêu đề Công báo (coi là số trang); "
+                                      'kiểm tra lại nếu đó là nội dung.', aid))
             validate_amendment(item, documents, boundary.clauses)
             items.append(item)
     if not items:

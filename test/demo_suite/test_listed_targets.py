@@ -55,7 +55,11 @@ class ListedTargetApiTests(unittest.TestCase):
                                                           'doc_s': ('s.docx', amendment_docx(*s))})
         self.assertEqual(response.status_code, 200, response.text[:500])
         report = response.json(); validate_report(report)
+        self.report = report
         return [r['amendment'] for r in report['results']]
+
+    def warning_codes(self):
+        return {w['code'] for w in self.report.get('warnings', [])}
 
     def test_one_instruction_over_existing_and_new_clauses(self):
         values = self.compare(base_docx('Điều 3. Phí', '5. Cũ năm.'),
@@ -116,12 +120,14 @@ class ListedTargetApiTests(unittest.TestCase):
                 result, = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.'),
                                        'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Thời hạn là', value, 'ngày.”')
                 self.assertEqual(result['after_text'], f'1. Thời hạn là\n{value}\nngày.')
+                self.assertNotIn('PAGE_NUMBER_SKIPPED', self.warning_codes())
 
     def test_page_number_beside_a_running_header_is_skipped(self):
         result, = self.compare(base_docx('Điều 3. Phí', '1. Cũ.'),
                                'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Phần đầu của câu', '74', '',
                                'CÔNG BÁO/Số 695 + 696/Ngày 18-5-2025', 'và phần sau.”')
         self.assertEqual(result['after_text'], '1. Phần đầu của câu\nvà phần sau.')
+        self.assertIn('PAGE_NUMBER_SKIPPED', self.warning_codes())
 
     def test_article_said_to_be_supplemented_gains_the_quoted_clause(self):
         values = self.compare(base_docx('Điều 7. Sổ', '1. Có.', '6. Sáu.'),
