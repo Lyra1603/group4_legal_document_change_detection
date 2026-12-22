@@ -28,6 +28,7 @@ class PrintedPayloadTests(unittest.TestCase):
         self.assertIsNone(quoted('1. Sửa đổi Điều 6 như sau:', 'Điều 6. Mới', 'không có dòng kết thúc'))
 
     def test_text_that_is_not_the_new_wording(self):
+        self.assertIsNone(quoted('1. Sửa đổi khoản 1 Điều 6 như sau:', '1. Mới.', 'Điều 9. Khác”.', '2. Bãi bỏ Điều 7.'))
         self.assertIsNone(quoted('1. Sửa đổi khoản 1 Điều 6 như sau:', '(Theo Phụ lục kèm theo)', '2. Bãi bỏ Điều 7.'))
         self.assertIsNone(quoted('1. Sửa đổi khoản 1 Điều 6 như sau:', '3. Khoản khác.', '2. Bãi bỏ Điều 7.'))
         self.assertIsNone(quoted('1. Sửa đổi Điều 6 như sau:', 'Một câu không nhãn.', '2. Bãi bỏ Điều 7.'))
@@ -58,6 +59,7 @@ class CommandReadingTests(unittest.TestCase):
     def test_points_followed_by_a_whole_clause(self):
         keys = [('15', '3', 'c'), ('15', '6', None)]
         self.assertEqual(_split_payload('c) Mới c.\n6. Sáu:\na) Một.', keys), {keys[0]: 'c) Mới c.', keys[1]: '6. Sáu:\na) Một.'})
+        self.assertIsNone(_split_payload('c) Mới c.\n6. Sáu.\nĐiều 16. Khác', keys))
         self.assertIsNone(_split_payload('c) Mới c.\nd) Lạ.\n6. Sáu.', keys))
 
 

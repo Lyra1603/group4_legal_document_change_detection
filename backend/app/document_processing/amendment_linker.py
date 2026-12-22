@@ -489,6 +489,8 @@ def _printed(blocks, index):
         if used and ACTION.search(_body(text)) and re.match(r'^\s*(?:Điều\s+\d+|\d+[.)])', text) and re.search(r'như sau\s*:', text):
             return None  # a command out of sequence: where the payload stopped is unknown
         used.append(i)
+        if heading and clause and len(used) > 1:
+            return None  # another Điều is outside a command that replaces khoản or điểm
         articles += [int(heading[1])] if heading else []
         numbers += [number] if number is not None else []
         joined = '\n'.join(blocks[k]['text'] for k in used)
@@ -1293,6 +1295,9 @@ def _split_levels(value, keys):
 
 def _split_payload(value, keys):
     """Give each listed unit its own labelled part of one quoted payload."""
+    headings = list(QUOTED_ARTICLE_HEADING.finditer(value.strip()))
+    if any(heading.start() or article_heading_label(heading) != keys[0][0] for heading in headings):
+        return None  # another Điều in the payload is outside the command
     if len({bool(k[2]) for k in keys}) > 1:
         return _split_levels(value, keys)
     level = 2 if all(k[2] for k in keys) else 1 if all(k[1] and not k[2] for k in keys) else None
