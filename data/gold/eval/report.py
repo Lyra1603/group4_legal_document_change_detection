@@ -6,13 +6,15 @@ def percent(value):
     return '—' if value is None else f'{value:.2%}'
 
 
-def write_tables(folder, layer, baseline=None):
+def write_tables(folder, layer, baseline=None, report=None):
     rows = layer['items']
     with (folder/'items.csv').open('w', encoding='utf-8-sig', newline='') as out:
         writer = csv.DictWriter(out, fieldnames=['case', 'gold_id', 'prediction', 'group',
-                                'operation', 'locator', 'strict', 'normalized', 'errors', 'reason'])
+                                'operation', 'locator', 'strict', 'normalized', 'errors', 'reason', 'gold_groups',
+                                'system_groups', 'gold_level', 'system_level', 'gold_critical'])
         writer.writeheader()
-        writer.writerows(rows)
+        for row in rows:
+            writer.writerow({k: '|'.join(v) if isinstance(v, list) else v for k, v in row.items()})
     scores = layer['overall']
     lines = ['# Phát hiện thay đổi · kết quả thử nghiệm', '',
              '| Cách chấm | Khớp | Dự đoán | Gold | Precision | Recall | F1 | Δ F1 |',
@@ -52,4 +54,40 @@ def write_tables(folder, layer, baseline=None):
     for key, interval in ci['intervals'].items():
         lines.append(f"| {key} | {percent(interval['low'])} | {percent(interval['high'])} | "
                      f"{interval['defined']}/{ci['samples']} |")
+    if report and 'annotation_status' in report:
+        add_layers(lines, report)
     (folder/'summary.md').write_text('\n'.join(lines)+'\n', encoding='utf8')
+
+
+def add_layers(lines, report):
+    status = report['annotation_status']
+    lines.extend(['', '## Nhãn và báo cáo cấp S', '',
+                  f"Đủ đầu vào {status['complete_cases']}/{status['total_cases']} ca. "
+                  f"Thiếu nhãn cuối ở {len(status['missing_labels'])} ca, "
+                  f"thiếu báo cáo ở {len(status['missing_reports'])} ca."])
+    for pair in report['agreement']:
+        def fmt(v):
+            return '—' if v is None else f'{v:.3f}'
+        lines.append(f"- {' / '.join(pair['annotators'])} (n={pair['n']}) · "
+                     f"κ tập nhóm {fmt(pair['groups'])} · κ trọng yếu {fmt(pair['critical'])}")
+    for key, title in [('B', 'Phân loại ngữ nghĩa'), ('C', 'Phát hiện thay đổi trọng yếu')]:
+        if key not in report:
+            continue
+        layer = report[key]
+        lines.extend(['', f'## {key} · {title}', ''])
+        if layer.get('status') == 'NOT_READY':
+            lines.append('Chưa đủ dữ liệu để chấm toàn tập.')
+            continue
+        for mode, label in [('conditional', 'Đã khớp A'), ('end_to_end', 'Đầu cuối')]:
+            m = layer['overall'][mode]
+            if key == 'B':
+                micro = m['micro']
+                lines.append(f"- {label} · Accuracy {percent(m['accuracy'])} ({m['correct']}/{m['n']}), "
+                             f"macro-F1 {percent(m['macro_f1'])} ({m['active_groups']} nhóm), "
+                             f"micro-F1 {percent(m['micro_f1'])} "
+                             f"(TP {micro['tp']}, dự đoán {micro['predicted']}, gold {micro['expected']}).")
+            else:
+                lines.append(f"- {label} · Recall {percent(m['recall'])} ({m['hits']}/{m['n']}).")
+        for metric, ci in layer['ci95']['intervals'].items():
+            lines.append(f"- {metric} · 95% {percent(ci['low'])} – {percent(ci['high'])} "
+                         f"({ci['defined']}/{layer['ci95']['samples']}).")

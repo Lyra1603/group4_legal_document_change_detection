@@ -9,6 +9,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 
+from data.gold.eval.assessment import assess
 from data.gold.eval.loader import load_groups, readiness, predictions, MIN_REVIEWED_CASES
 from data.gold.eval.match import diagnose, classify
 from data.gold.eval.layers.detection import aggregate, scores
@@ -16,7 +17,7 @@ from data.gold.eval.report import write_tables
 from data.gold.eval.metrics import bootstrap, measure, summarize
 
 
-def evaluate(gold_dir=HERE, include_drafts=False, *, reviewed_preview=False, predict=predictions, check=readiness, split=None, detailed=False):
+def evaluate(gold_dir=HERE, include_drafts=False, *, reviewed_preview=False, predict=predictions, check=readiness, split=None, detailed=False, layers=(), reports=None):
     if include_drafts and reviewed_preview:
         raise ValueError("Choose one preview mode")
     gold_dir = Path(gold_dir)
@@ -43,6 +44,9 @@ def evaluate(gold_dir=HERE, include_drafts=False, *, reviewed_preview=False, pre
         if not splits[split] or set(splits[split]) - set(eligible):
             raise ValueError(f'Empty or ineligible split {split}')
         eligible = [case for case in eligible if case in splits[split]]
+    inputs = {}
+    if layers and (not detailed or include_drafts):
+        raise ValueError('B/C require reviewed cases and detailed scoring')
     rows, per_case = [], {}
     for case in eligible:
         folder = gold_dir/case
@@ -63,6 +67,8 @@ def evaluate(gold_dir=HERE, include_drafts=False, *, reviewed_preview=False, pre
         if detailed:
             items = classify(case, gold, found, records)
             rows.extend(items)
+            if layers:
+                inputs[case] = folder, gold, number, found, items
             matches = Counter(k for k in expected if k[0] == case) & Counter(k for k in actual if k[0] == case)
             per_case[case] = scores(items, sum(matches.values()))
         diagnostics.extend(dict(case=case, **r) for r in records)
@@ -83,6 +89,8 @@ def evaluate(gold_dir=HERE, include_drafts=False, *, reviewed_preview=False, pre
         report['A'] = dict(mode=report['mode'], split=split, overall=scores(rows, total),
                            by_case=per_case, items=rows,
                            ci95=bootstrap(per_case, aggregate, **config['bootstrap']))
+    if layers:
+        assess(report, inputs, config, layers, reports)
     return report
 
 
@@ -95,20 +103,25 @@ def main(argv=None):
     mode.add_argument('--check-readiness', action='store_true', help='Check review/integrity without scoring')
     parser.add_argument('--gold-dir', type=Path, default=HERE)
     parser.add_argument('--report', '--output', dest='output', type=Path)
-    parser.add_argument('--layers', choices=['A'], default='A')
+    parser.add_argument('--layers', default='A', help='A or A,B,C (A always runs)')
+    parser.add_argument('--reports-dir', type=Path, help='Exported S reports named case_XXX.json')
     parser.add_argument('--split', choices=['dev', 'test'])
     parser.add_argument('--compare', type=Path)
     parser.add_argument('--legacy', action='store_true')
     args = parser.parse_args(argv)
+    selected = [name.strip().upper() for name in args.layers.split(',')]
+    if not set(selected) <= {'A', 'B', 'C'} or len(set(selected)) != len(selected):
+        parser.error('Select distinct layers A,B,C')
     try:
         result = readiness(args.gold_dir) if args.check_readiness else evaluate(
             args.gold_dir, args.include_drafts, reviewed_preview=args.reviewed_preview,
-            detailed=not args.legacy, split=args.split)
+            detailed=not args.legacy, split=args.split,
+            layers=[k for k in selected if k != 'A'], reports=args.reports_dir)
         if 'A' in result:
             folder = args.output.parent if args.output else ROOT/'runtime/eval'
             folder.mkdir(parents=True, exist_ok=True)
-            write_tables(folder, result['A'], args.compare)
-    except (ValueError, KeyError, OSError) as exc:
+            write_tables(folder, result['A'], args.compare, result)
+    except (ValueError, KeyError, TypeError, OSError) as exc:
         parser.exit(2, str(exc) + '\n')
     if args.check_readiness:
         print(json.dumps(result, ensure_ascii=False, indent=2))
