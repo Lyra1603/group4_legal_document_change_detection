@@ -144,7 +144,8 @@ def run():
     names = {Path(r['download_path']).name: k for k,r in candidates.items() if r['download_path']}
     records = []
     for p in sorted((DATA/'lightrag').glob('*.docx')):
-        identity = parse_dataset_id(p.name) or names.get(p.name, '')
+        identity = (parse_dataset_id(p.name, candidates) or parse_dataset_id(p.name)
+                    or names.get(p.name, ''))
         row = candidates.get(identity, {})
         try:
             report = check(p, row, prior.get(identity, {}))

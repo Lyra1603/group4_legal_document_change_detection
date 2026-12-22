@@ -1,8 +1,8 @@
-"""Corpus DOCX naming and exact suffix lookup for numeric IDs and UUIDs."""
+"""Corpus DOCX naming and exact suffix lookup for numeric IDs, UUIDs and hhtquyetdinh IDs."""
 from pathlib import Path
 import re
 
-_ID = re.compile(r'-(\d+|[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12})$', re.I)
+_ID = re.compile(r'-(\d+|hhtquyetdinh_\d+|[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12})$', re.I)
 
 
 def parse_dataset_id(filename, known_ids=None):

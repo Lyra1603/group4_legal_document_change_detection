@@ -51,10 +51,10 @@ Mở http://127.0.0.1:8000 và chọn V1, S, tham chiếu tùy chọn. `backend.
 Xem số test pass, fail, skip và expected failure riêng biệt; bộ test xanh không thay thế chạy trình duyệt trên dữ liệu và provider thật.
 - [Luồng phân tích và rà soát](docs/review-workflow.md)
 
-## Git LFS và kho DOCX
+## Git LFS cho metadata.csv và kho DOCX
 
 Cài Git LFS rồi chạy `git lfs install` và `git lfs pull` tại gốc repo.
-Nếu DOCX bắt đầu bằng `version https://git-lfs.github.com/spec/v1`, bạn đang có
+Nếu metadata.csv hoặc DOCX bắt đầu bằng `version https://git-lfs.github.com/spec/v1`, bạn đang có
 con trỏ. Kiểm tra quyền truy cập, hạn mức LFS và tải lại trước khi chạy demo.
 Việc chuyển sang LFS không viết lại lịch sử. Các bản DOCX Git cũ vẫn nằm trong
 lịch sử của bản clone đầy đủ.
