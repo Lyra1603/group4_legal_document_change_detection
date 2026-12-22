@@ -7,9 +7,12 @@ from collections import OrderedDict
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 from pathlib import Path
-from threading import Lock
+from threading import Lock, Timer
+import logging
 import time
 import uuid
+
+from ..analysis_progress import notify, session
 
 from ..demo_runner import run_demo_analysis
 from ..change_analysis.semantic_provider import SemanticModel
@@ -77,6 +80,14 @@ def pack_context_blocks(settings):
     return str(settings.get('POCS_CONTEXT_PACK_BLOCKS', '')).strip().lower() in ('1', 'true', 'yes')
 
 
+INDEX_IDLE_SECONDS = 600
+CONTEXT_MESSAGES = {
+    'REAL_SERVICE_CONFIGURATION_REQUIRED': 'Chưa cấu hình đủ thông tin kết nối LightRAG.',
+    'DEMO_BUSY': 'Dịch vụ đang xử lý lượt khác. Hãy thử lại sau.',
+    'DOCKER_UNAVAILABLE': 'Không thể khởi động LightRAG vì Docker chưa sẵn sàng.',
+}
+
+
 class SharedContextService:
     def __init__(self, root, runtime, settings, *, server_factory=OwnedLightRAG):
         self.root, self.runtime = Path(root), Path(runtime)
@@ -91,6 +102,43 @@ class SharedContextService:
                            full_text_indexed=False, sources={}, graph=None, evidence=[])
         self.comparisons = OrderedDict()
         self.groq_relay = None
+        self._warm = None
+
+    def _expire(self, server, expiry):
+        with self.gate:
+            # An old timer may already be waiting on the gate during a hit.
+            if self._warm and self._warm[1] is server and self._warm[2] == expiry:
+                issues = self._discard()
+                if issues:
+                    logging.getLogger(__name__).warning("Index cleanup pending: %s", issues)
+
+    def _discard(self):
+        if not self._warm:
+            return []
+        _, server, _, timer = self._warm
+        self._warm = None
+        timer.cancel()
+        return server.finish()
+
+    def _retain(self, key, server):
+        expiry = time.monotonic() + INDEX_IDLE_SECONDS
+        timer = Timer(INDEX_IDLE_SECONDS, self._expire, (server, expiry))
+        timer.daemon = True
+        self._warm = key, server, expiry, timer
+        timer.start()
+
+    def _take(self, key, deadline):
+        if not self._warm or self._warm[0] != key or time.monotonic() >= self._warm[2]:
+            return None
+        _, server, _, timer = self._warm
+        server.client.deadline = deadline
+        try:
+            server.client.verify_identity()
+        except RetrievalError:
+            return None
+        self._warm = None
+        timer.cancel()
+        return server
 
     @property
     def configured(self):
@@ -200,18 +248,42 @@ class SharedContextService:
         artifact = dict(state='FAILED', issues=[], items=[], graph=None,
                         index_scope='CITED_AMENDMENT_BLOCKS_AND_UPLOADED_REFERENCES', retrieval_attempted=False)
         acquired = self.gate.acquire(blocking=False)
-        try:
-            if not acquired:
-                raise RetrievalError('DEMO_BUSY')
-            server = self._server(uuid.uuid4().hex, max(30, min(600, int(deadline - time.monotonic()))))
-            server.deadline = min(server.deadline, deadline - 42)
-            server.comparison_id = comparison_id
-            client = server.start()
-            artifact["retrieval_attempted"] = True
-        except RetrievalError as exc:
-            artifact['issues'].append(exc.code)
-        except (ValueError, OSError):
-            artifact['issues'].append('REAL_SERVICE_CONFIGURATION_REQUIRED')
+        key = None
+        # One short-lived index per service. Never share across tabs, document
+        # versions, target numbers or changed reference files. The client checks
+        # acknowledged track IDs and exact source IDs again before querying.
+        tab = session.get()
+        # Progress and index reuse must not change the input segmentation.
+        packing = pack_context_blocks(self.settings)
+
+        def open_index():
+            nonlocal server, client, key
+            try:
+                if not acquired:
+                    raise RetrievalError('DEMO_BUSY')
+                notify('STARTING')
+                if tab:
+                    sources = tuple((p.document.document_id, p.document.role, file_hash(p.document.path))
+                                    for p in parsed)
+                    key = (tab, expected_base_number, sources, packing, tuple(sorted(priority)))
+                    server = self._take(key, deadline - 42)
+                if server:
+                    client = server.client
+                    artifact['index_reused'] = True
+                    notify('REUSE', reused=True)
+                else:
+                    artifact['issues'].extend(self._discard())
+                    server = self._server(uuid.uuid4().hex, max(30, min(600, int(deadline - time.monotonic()))))
+                    server.deadline = min(server.deadline, deadline - 42)
+                    server.comparison_id = comparison_id
+                    client = server.start()
+                artifact["retrieval_attempted"] = True
+            except RetrievalError as exc:
+                artifact['issues'].append(exc.code)
+            except (ValueError, OSError):
+                artifact['issues'].append('REAL_SERVICE_CONFIGURATION_REQUIRED')
+            return client
+
         outcome = None
         try:
             def capture(context, text, registry):
@@ -228,8 +300,8 @@ class SharedContextService:
             catalog = catalog if catalog is not None else lambda: load_catalog(self.root)
             outcome = run_demo_analysis(parsed, comparison_id, deadline,
                 priority_articles=priority,
-                context_client=client, context_sink=capture, graph_sink=finish_graph,
-                pack_context_blocks=pack_context_blocks(self.settings),
+                open_index=open_index, context_sink=capture, graph_sink=finish_graph,
+                pack_context_blocks=packing,
                 base_catalog=catalog, expected_base_number=expected_base_number, semantic_model=self.semantic_model)
             attempted_ids = {item['amendment_id'] for item in artifact['items']}
             if client is not None:
@@ -244,10 +316,21 @@ class SharedContextService:
                                  'amendment_id': aid}]))
             artifact['state'] = 'READY' if artifact['items'] and all(x['verified'] for x in artifact['items']) and not artifact['issues'] else 'PARTIAL'
             for code in artifact['issues']:
-                outcome.warnings.append(issue('context', code, 'LightRAG chưa xác minh được; xem trạng thái Context.'))
+                message = CONTEXT_MESSAGES.get(code, 'LightRAG chưa xác minh được; xem trạng thái Context.')
+                outcome.warnings.append(issue('context', code, message))
+            if any(w['code'] == 'RETRIEVAL_NO_ELIGIBLE_AMENDMENT' for w in outcome.warnings):
+                artifact['state'] = 'NOT_RUN'
+                artifact['issues'].append('RETRIEVAL_NO_ELIGIBLE_AMENDMENT')
             return outcome
         finally:
-            if server:
+            if (server and key and outcome is not None and client and client.ready
+                    and client.tracks and all(t['phase'] == 'READY' for t in client.tracks)
+                    and not artifact['issues'] and any(x['evidence'] for x in artifact['items'])
+                    and not any(issue['code'].startswith(('INDEX_', 'RETRIEVAL_SOURCE_REJECTED'))
+                                for x in artifact['items'] for issue in x['issues'])):
+                self._retain(key, server)
+            elif server:
+                notify('CLEANUP')
                 cleanup_issues = server.finish()
                 artifact['issues'].extend(cleanup_issues)
                 if outcome is not None:
@@ -267,7 +350,9 @@ class SharedContextService:
     def close(self):
         self.executor.shutdown(wait=True, cancel_futures=True)
         try:
-            return self.corpus_server.finish() if self.corpus_server else []
+            with self.gate:
+                issues = self._discard()
+            return issues + (self.corpus_server.finish() if self.corpus_server else [])
         finally:
             if self.groq_relay:
                 self.groq_relay.close()

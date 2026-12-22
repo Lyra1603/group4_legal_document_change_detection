@@ -9,6 +9,7 @@ from .document_processing.document_adapter import adapt_documents
 from .document_processing.amendment_linker import link_amendments
 from .change_analysis.text_diff import compute_text_diff
 from .change_analysis.llm_semantic import SemanticRun
+from .analysis_progress import notify, listener
 from .change_analysis.semantic_diff import detect_semantic_changes
 from .change_analysis.scorer import score_changes
 from .context.context_builder import ContextBuild, _failure, build_context, prepare_index
@@ -68,13 +69,14 @@ def analysis_order(items, priority_articles):
 
 def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, context_sink=None, graph_sink=None, pack_context_blocks=False,
                       priority_articles=(),
-                      before_long_batch=None, context_provider=None,
+                      before_long_batch=None, context_provider=None, open_index=None,
                       verified_base_number=None, base_catalog=None, expected_base_number=None, semantic_model=None):
     base = next(document for document in parsed if document.document.role == 'BASE')
     amendment = next(document for document in parsed if document.document.role == 'AMENDMENT')
     base_number = verify_comparison_base(base, amendment, base_catalog,
                                          expected_number=expected_base_number,
                                          verified_number=verified_base_number)
+    notify('LINKING')
     boundary = adapt_documents(parsed)
     check_deadline(deadline)
     items, warnings = link_amendments(boundary, verified_base_number=base_number)
@@ -86,7 +88,33 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
         warnings.append(issue('effect','EFFECT_INFO_NOT_EXTRACTED','Chưa trích được điều khoản hiệu lực/chuyển tiếp theo mẫu hỗ trợ; không kết luận văn bản không có quy định này.'))
     context_only_review_ids = {w['amendment_id'] for w in warnings
                                if w['code'] == 'CONTEXT_NOT_CONFIRMED'}
-    if context_client is None and context_provider is None:
+    max_chars = int(os.getenv('POCS_DEMO_MAX_UNIT_CHARS', '12000'))
+    if max_chars < 1:
+        raise ValueError('POCS_DEMO_MAX_UNIT_CHARS must be positive')
+    notify('TEXT')
+    diffs = {}
+    preview = []
+    for item in items:
+        if item['applicability'] != 'APPLIES' or not _known_sides(item):
+            continue
+        check_deadline(deadline)
+        before, after = item['before_text'] or '', item['after_text'] or ''
+        if max(len(before), len(after)) > max_chars:
+            continue
+        key = item['amendment_id']
+        diffs[key] = compute_text_diff({**item, 'before_text': before, 'after_text': after})
+        if listener.get() and len(preview) < 10:
+            preview.append(dict(id=key, before=item['before_text'], after=item['after_text'],
+                                changes=[{k: c[k] for k in ('old_start', 'old_end', 'new_start', 'new_end')}
+                                         for c in diffs[key]['changes']]))
+    notify('TEXT_READY', preview=preview, diff_count=len(diffs))
+    if open_index is not None:
+        if any(i['operation'] == 'AMEND' and i['amendment_id'] in diffs for i in items):
+            context_client = open_index()
+        else:
+            warnings.append(issue('context', 'RETRIEVAL_NO_ELIGIBLE_AMENDMENT',
+                                  'Không có mục sửa đổi (AMEND) đủ điều kiện tính Text Diff để truy xuất.'))
+    elif context_client is None and context_provider is None:
         warnings.append(issue('context', 'LIGHTRAG_DISABLED', 'LightRAG chưa bật; đang dùng nguồn cục bộ, không giả lập retrieval.'))
     if semantic_model is None or semantic_model.mode == 'LOCAL_BASELINE':
         warnings.append(issue('semantic', 'LOCAL_BASELINE_ONLY', 'Demo quy tắc cục bộ; model chưa bật, ngữ cảnh và mức tác động có thể cần review.'))
@@ -94,7 +122,9 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
         warnings.append(issue('context', 'REFERENCES_NOT_ANALYZED', 'Đã đọc tài liệu tham chiếu nhưng chưa truy xuất/đối chiếu đầy đủ; không tự xác nhận đủ ngữ cảnh.'))
     # Version labels here mean uploaded content identity only, not legal effect.
     versions = {d: 'uploaded-source' for d in boundary.documents}
-    chunks = build_chunks(comparison_id, list(boundary.documents.values()), versions,
+    # Only the private index has a reusable ID. Reports always keep their fresh ID.
+    index_id = context_client.comparison_id if open_index and context_client else comparison_id
+    chunks = build_chunks(index_id, list(boundary.documents.values()), versions,
                           max_chunks=5000, max_chars=100000)
     by_item = {}
     if context_client is not None and items:
@@ -137,6 +167,8 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
             return prepare_index(value, registry, None)
         if index_error is not None:
             return with_index_failure(value, index_error)
+        if not indexed or (batched and not item_chunks[value['amendment_id']] <= indexed):
+            notify('INDEX', indexed=len(indexed), chunks=len(chunks), batch_done=0)
         if not batched:
             if not indexed:
                 prepared = prepare_index(value, registry, context_client)
@@ -157,6 +189,7 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
                         before_long_batch()
                     size = 1 if before_long_batch is not None else min(3, context_client.config.max_chunks)
                     batch = remaining[:size]
+                    notify('INDEX', indexed=len(indexed), chunks=len(chunks), batch_done=0)
                     context_client.index_batch([ordered[key] for key in batch])
                     indexed.update(batch)
             except RetrievalError as exc:
@@ -165,6 +198,7 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
         return ContextBuild(value, [], None)
 
     def retrieve(value, diff):
+        notify('RETRIEVE', indexed=len(indexed), chunks=len(chunks))
         context = build_context(value, registry, context_client, text_diff=diff, accepted_sources=indexed)
         error = partial_index.get(value['amendment_id'])
         if error is None:
@@ -185,10 +219,7 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
 
     results = []
     model_run = SemanticRun(semantic_model, deadline)
-    max_chars = int(os.getenv('POCS_DEMO_MAX_UNIT_CHARS', '12000'))
-    if max_chars < 1:
-        raise ValueError('POCS_DEMO_MAX_UNIT_CHARS must be positive')
-    for position in analysis_order(items, priority_articles):
+    for step, position in enumerate(analysis_order(items, priority_articles), 1):
         item = items[position]
         check_deadline(deadline)
         if item['applicability'] != 'APPLIES' or not _known_sides(item):
@@ -196,7 +227,7 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
             continue
         if item['operation'] in {'ADD','REPEAL'}:
             if max(len(item['before_text'] or ''),len(item['after_text'] or '')) <= max_chars:
-                diff=compute_text_diff({**item,'before_text':item['before_text'] or '', 'after_text':item['after_text'] or ''})
+                diff = diffs[item['amendment_id']]
             else:
                 diff=None
                 warnings.append(issue('text_diff','DEMO_UNIT_TOO_LONG','Đơn vị vượt giới hạn demo; giữ thao tác chưa tính diff.'))
@@ -208,10 +239,11 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
                              'amendment_id': item['amendment_id']})
             results.append({'amendment': item, 'text_diff': None, 'semantic_diff': None, 'scoring': None})
             continue
+        notify('CONTEXT', step=step, total=len(items))
         context, text, semantic = run_semantic_stage(item,
             context_prepare=prepare,
             context_work=retrieve,
-            text_diff=compute_text_diff,
+            text_diff=lambda row: diffs[row['amendment_id']],
             semantic_diff=lambda enriched, diff: detect_semantic_changes(
                 enriched, diff, review_is_context_only=(
                     item['amendment_id'] in context_only_review_ids
@@ -223,12 +255,15 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
         warnings.extend(context.issues)
         results.append(result)
     # Spend model budget in priority order, then restore canonical report order.
+    notify('MEANING')
     model_run.analyze_rows(results, boundary.documents, warnings)
+    notify('SCORING')
     for row in results:
         semantic = row['semantic_diff']
         row['scoring'] = score_changes(semantic) if semantic is not None else None
         validate_sources(row, boundary.documents)
     if graph_sink is not None and indexed:
+        notify('GRAPH')
         graph_sink(SourceRegistry([chunk for key, chunk in registry.chunks.items() if key in indexed],
                                   list(registry.documents.values())))
     if priority_articles:

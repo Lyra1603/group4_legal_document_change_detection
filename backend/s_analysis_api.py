@@ -176,6 +176,8 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
             with store.access(analysis_id) as analysis:
                 target = analysis.target(target_id)
                 try:
+                    from .app.analysis_progress import notify
+                    notify('READING')
                     report, bindings, selection, source_blocks, deadline = compare_target(
                         analysis, target, doc_v1, doc_s, references, candidate_id, catalog, app.state.analysis_runner,
                         capture_sources=bool(impact_model and impact_model.mode in {'LLM_LIVE', 'LLM_MOCK'}))
@@ -201,6 +203,7 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
                                 for row in report['results']
                                 if row.get('text_diff') and row['amendment'].get('target_locator')
                             }
+                        notify("SUMMARY")
                         summary_deadline = min(deadline, monotonic() + 20)
                         analysis.comparisons[target_id]['direct_conclusion'] = conclude_target(
                             target_id, report, target['instructions'], direct_model, deadline=summary_deadline)
@@ -208,6 +211,7 @@ def add_analysis_routes(app, catalog, inspect_upload, get_context=None, get_grap
                             [comparison['direct_conclusion'] for comparison in analysis.comparisons.values()
                              if 'direct_conclusion' in comparison], direct_model, deadline=summary_deadline)
                         if get_graph is not None:
+                            notify("INDIRECT")
                             graph = get_graph()
                             analysis.indirect[target_id] = analyze_indirect(graph, target_id, report, bindings)
                             if graph is not None:

@@ -43,6 +43,7 @@ from .app.context.owned_server import read_provider_env
 from .app.context.semantic_neighbors import find_semantic_neighbors, status as semantic_b_status
 from .app.context.shared_service import SharedContextService
 from .app.change_analysis.llm_semantic import semantic_progress
+from .app.analysis_progress import session, listener
 from .app.context.lightrag_client import MAX_QUERY_CHARS, RetrievalError
 from .app.context.provider_settings import check_custom, check_groq_jina
 
@@ -171,19 +172,43 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
                 if active_progress.get(token) is record:
                     record.update(phase='SEMANTIC', **counts)
 
+        # Legacy clients receive counts only. Require a second per-tab
+        # capability on both POST and GET before returning source text.
+        key = request.headers.get('X-POCS-Session', '')
+        if not re.fullmatch('[0-9a-f]{32}', key):
+            key = None
+
+        def stage(phase, **data):
+            with progress_lock:
+                if active_progress.get(token) is record:
+                    record.update(phase=phase, **data)
+
+        if key:
+            with progress_lock:
+                record['_session'] = key
+        scope = session.set(key)
+        hook = listener.set(stage if key else None)
         context = semantic_progress.set(update)
         try:
             return await call_next(request)
         finally:
+            listener.reset(hook)
+            session.reset(scope)
             semantic_progress.reset(context)
             with progress_lock:
                 active_progress.pop(token, None)
 
     @app.get('/api/demo/semantic-progress/{token}')
-    def read_semantic_progress(token: str, response: Response):
+    def read_semantic_progress(token: str, response: Response, request: Request):
         response.headers['Cache-Control'] = 'no-store'
         with progress_lock:
-            return dict(active_progress.get(token, {'phase': 'INACTIVE'}))
+            result = dict(active_progress.get(token, {'phase': 'INACTIVE'}))
+            key = result.pop('_session', None)
+            if key and request.headers.get('X-POCS-Session') != key:
+                return {'phase': 'INACTIVE'}
+            if request.headers.get('X-POCS-Preview') == 'received':
+                result.pop('preview', None)
+            return result
 
     # Reuse upload/validation and sample/static routes. Shared health/config/index
     # are explicit overrides; the old local-rules demo remains unchanged.
@@ -244,7 +269,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         return {**demo.demo_config(), 'mode': 'SHARED_CONTEXT', 'lightrag_enabled': True,
                 'provider_configured': service.configured, 'model_selected': semantic_mode == 'LLM_LIVE',
                 'semantic_mode': semantic_mode, 'server_key_required_in_browser': False,
-                'semantic_progress_enabled': semantic_mode in ('LLM_LIVE', 'LLM_MOCK'),
+                'semantic_progress_enabled': True,
                 'target_lookup_enabled': True, 's_analysis_enabled': True,
                 'indexed_docx_enabled': indexed_corpus is not None or corpus_reader is not None,
                 'graph_retrieval_enabled': corpus_reader is not None,

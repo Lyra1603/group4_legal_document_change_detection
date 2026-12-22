@@ -1,4 +1,4 @@
-import {downloadReviewBrief} from './review-brief.js';
+import {directChangeSources, downloadReviewBrief, evidenceKey} from './review-brief.js';
 import {mountReviewerWorkbench} from './reviewer-workbench.js';
 
 // Small same-origin demo UI. All document text is rendered as text nodes, never HTML.
@@ -451,14 +451,24 @@ function renderItem(result, warnings, identities, index) {
   }
   card.append(conclusion);
 
-  // The report retains the full source, diagnostic codes and review reasons.
-  // Show one expandable evidence area, with each exact source quoted once.
-  const all = [item.instruction, ...(item.evidence || []), ...(item.context?.evidence || []),
+  // Display the direct source beside the diff even if retrieval is unavailable.
+  const direct = directChangeSources(item);
+  const pinned = new Set(direct.map(evidenceKey));
+  const supporting = [...(item.context?.evidence || []),
     ...changes.flatMap(change => [...(change.evidence || []), ...(change.aspects || []).flatMap(aspect => aspect.evidence || [])]),
     ...(item.effect_info || []).flatMap(effect => effect.evidence || [])].filter(Boolean);
-  const unique = [...new Map(all.map(e => [JSON.stringify([e.document_id, e.source_refs, e.quote]), e])).values()];
+  const extra = [...new Map(supporting.filter(e => !pinned.has(evidenceKey(e)))
+    .map(e => [evidenceKey(e), e])).values()];
   const details = node('details', undefined, 'item-evidence');
-  details.append(node('summary', `Bằng chứng · ${unique.length} nguồn`));
+  details.open = result.text_diff !== null && direct.length > 0;
+  details.append(node('summary', `Bằng chứng · ${direct.length} nguồn trực tiếp, ${extra.length} bổ sung`));
+  const primary = node('section', undefined, 'direct-change-sources');
+  primary.append(node('h4', 'Nguồn đối chiếu trực tiếp'),
+    node('p', 'Chỉ dẫn trong S và đoạn nguồn đối chiếu, không phụ thuộc vào truy xuất LightRAG.', 'source'));
+  if (!direct.length) primary.append(node('p', 'Chưa có đoạn nguồn trực tiếp để hiển thị.', 'review-reason'));
+  direct.forEach(evidence => renderEvidence(primary, evidence, identities));
+  details.append(primary);
+  renderEvidenceDetails(details, 'Nguồn bổ sung và phân tích', extra, identities);
   if (needsReview) {
     const reasons = new Set([item.review_reason, semantic?.review_reason,
       ...(result.scoring || []).map(score => score.review_reason)].filter(Boolean));
@@ -469,8 +479,7 @@ function renderItem(result, warnings, identities, index) {
       details.append(review);
     }
   }
-  unique.forEach(evidence => renderEvidence(details, evidence, identities));
-  card.append(details);
+  card.insertBefore(details, conclusion);
   return card;
 }
 
@@ -828,21 +837,65 @@ async function requestJson(path, options) {
   throw error;
 }
 
+const analysisSession = globalThis.crypto?.randomUUID?.().replaceAll('-', '');
+const stages = {
+  PREPARING: 'Kiểm tra hồ sơ', READING: 'Đọc S và V1', LINKING: 'Xác định điều khoản',
+  TEXT: 'So sánh chữ', TEXT_READY: 'Đã so sánh chữ', STARTING: 'Chuẩn bị LightRAG',
+  REUSE: 'Kiểm tra chỉ mục đã có', INDEX: 'Lập chỉ mục LightRAG', CONTEXT: 'Chuẩn bị ngữ cảnh',
+  RETRIEVE: 'Truy xuất nguồn', MEANING: 'Phân tích ngữ nghĩa', SCORING: 'Đánh giá mức tác động',
+  GRAPH: 'Đối chiếu nguồn đồ thị', CLEANUP: 'Dọn chỉ mục tạm', SUMMARY: 'Tổng hợp thay đổi trực tiếp',
+  INDIRECT: 'Kiểm tra tác động gián tiếp'
+};
+
+function showEarlyDiff(panel, status) {
+  panel.append(node('h3', 'Xem trước đối chiếu chữ · ' + status.preview.length + '/' + status.diff_count + ' mục'));
+  panel.append(node('p', 'Phân tích vẫn đang chạy. Kết luận và bằng chứng sẽ có trong báo cáo cuối.', 'stage-note'));
+  status.preview.forEach((item, index) => {
+    const row = node('details');
+    row.open = index === 0;
+    const grid = node('div', undefined, 'diff-grid');
+    grid.append(pane('V1 · Trước sửa đổi', item.before ?? 'Bổ sung mới', item.changes, 'old'),
+      pane('Sau sửa đổi · Theo chỉ dẫn S', item.after ?? 'Bãi bỏ', item.changes, 'new'));
+    row.append(node('summary', item.id + ' · ' + item.changes.length + ' vùng thay đổi'), grid);
+    panel.append(row);
+  });
+}
+
 async function comparisonRequest(path, options) {
   if (!state.config?.semantic_progress_enabled || !globalThis.crypto?.randomUUID) {
     return requestJson(path, options);
   }
   const token = crypto.randomUUID().replaceAll('-', '');
   const initialText = $('#processing-stage')?.textContent || '';
+  const panel = node('section', undefined, 'early-diff');
+  panel.hidden = true;
+  $('#processing').after(panel);
+  const start = performance.now();
+  const headers = {'X-POCS-Session': analysisSession};
   let stopped = false, timer;
   const poll = async () => {
     if (stopped || options.signal.aborted) return;
     try {
-      const response = await fetch(`/api/demo/semantic-progress/${token}`, {signal: options.signal});
+      const response = await fetch(`/api/demo/semantic-progress/${token}`, {signal: options.signal, headers});
       if (response.ok && !stopped) {
         const status = await response.json();
-        if (status.phase === 'SEMANTIC' && !stopped) {
-          processStage(` LLM: ${status.finished}/${status.scheduled} mục đã xử lý · ${status.eligible} mục đủ điều kiện · ${status.verified} có giải thích kèm trích dẫn khớp nguồn · `
+        if (stopped || options.signal.aborted) return;
+        if (status.preview?.length && panel.hidden) {
+          showEarlyDiff(panel, status);
+          panel.hidden = false;
+          headers['X-POCS-Preview'] = 'received';
+          $('#processing').scrollIntoView({block:'nearest'});
+        }
+        const elapsed = Math.floor((performance.now() - start) / 1000) + ' giây · ';
+        const reuse = status.reused ? 'Dùng lại chỉ mục · ' : '';
+        if (stages[status.phase]) {
+          const detail = status.phase === 'INDEX' ? ' · ' + (status.indexed + (status.batch_done || 0)) + '/' + status.chunks + ' đoạn đã xác nhận'
+            : status.phase === 'RETRIEVE' ? ' · mục ' + status.step + '/' + status.total : '';
+          const label = status.reused && status.phase === 'INDEX' ? stages.REUSE : stages[status.phase];
+          processStage(elapsed + reuse + label + detail);
+        }
+        if (status.phase === 'SEMANTIC') {
+          processStage(elapsed + reuse + ` LLM: ${status.finished}/${status.scheduled} mục đã xử lý · ${status.eligible} mục đủ điều kiện · ${status.verified} có giải thích kèm trích dẫn khớp nguồn · `
             + (status.retry_total ? ` Đang thử lại ${status.retried}/${status.retry_total} mục.` : ''));
         }
       }
@@ -850,11 +903,12 @@ async function comparisonRequest(path, options) {
     if (!stopped && !options.signal.aborted) timer = setTimeout(poll, 1000);
   };
   try {
-    const pending = requestJson(path, {...options, headers: {'X-POCS-Progress-ID': token}});
-    timer = setTimeout(poll, 1000);
+    const pending = requestJson(path, {...options, headers: {...headers, 'X-POCS-Progress-ID': token}});
+    timer = setTimeout(poll, 300);
     return await pending;
   } finally {
     stopped = true;
+    panel.remove();
     clearTimeout(timer);
     processStage(initialText);
   }
@@ -1610,6 +1664,12 @@ function renderTargets() {
       section.append(node('summary','Ngữ cảnh và đoạn nguồn của đích này'));
       if (!retrieval?.retrieval_attempted) {
         section.append(node('p','Chưa truy xuất được ngữ cảnh. Báo cáo trước–sau vẫn có thể xem.'));
+        const codes = new Set(['LIGHTRAG_DISABLED', ...(retrieval?.issues || [])]);
+        for (const warning of target.report.warnings || []) {
+          if (codes.has(warning.code) && warning.message) {
+            section.append(node('p', warning.message, 'review-reason'));
+          }
+        }
       } else {
         section.append(node('p','Trạng thái truy xuất: ' + retrieval.state));
         if (retrieval.index_scope === 'SELECTED_DOCX_BLOCKS_ONLY') section.append(node('p','Đã kiểm tra nguồn theo snapshot; chưa xác nhận độ liên quan hoặc đủ ngữ cảnh toàn văn.','review-reason'));

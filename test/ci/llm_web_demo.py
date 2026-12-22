@@ -69,9 +69,9 @@ def run(output, env_file, channel):
                     assert semantic['changes'][0]['is_meaningful_change'] is True
                     assert semantic['changes'][0]['aspects'][0]['field_group'] == 'TIME_QUANTITY'
                     assert not semantic['coverage']['unexplained_indices']
-                    evidence = items.locator('details.item-evidence > summary').first
-                    evidence.click()
-                    expect(evidence.locator('..')).to_contain_text('15 ngày')
+                    evidence = items.locator('.item-evidence[open] .direct-change-sources').first
+                    expect(evidence).to_be_visible()
+                    expect(evidence).to_contain_text('15 ngày')
                 else:
                     expect(items).to_contain_text('Cần kiểm tra')
                     expect(items).to_contain_text('hồ sơ đầy đủ')

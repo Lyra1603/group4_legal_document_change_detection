@@ -72,6 +72,33 @@ def _table(document, claims, decisions):
         label_cell.text = label
 
 
+def _append_direct_sources(document, target):
+    """Pin the linker evidence, not the model's chosen claims or retrieved top-k."""
+    items = []
+    for row in (target.get('report') or {}).get('results', []):
+        amendment = row.get('amendment') or {}
+        if row.get('text_diff') is None or amendment.get('applicability') != 'APPLIES':
+            continue
+        sources = {}
+        for item in [amendment.get('instruction'), *(amendment.get('evidence') or [])]:
+            if not item or not (item.get('quote') or '').strip():
+                continue
+            key = item.get('document_id'), tuple(item.get('source_refs') or ()), item['quote']
+            sources.setdefault(key, None)
+        items.append((amendment.get('target_locator') or amendment.get('amendment_id'), sources))
+    if not items:
+        return
+    document.add_heading('Nguồn đối chiếu trực tiếp', level=2)
+    document.add_paragraph('Chỉ dẫn trong S và đoạn nguồn đối chiếu; không phụ thuộc vào truy xuất LightRAG.')
+    for locator, sources in items:
+        document.add_heading(locator or 'Vị trí chưa xác định', level=3)
+        if not sources:
+            document.add_paragraph('Chưa có đoạn nguồn trực tiếp để hiển thị.')
+        for source_id, refs, quote in sources:
+            document.add_paragraph(' · '.join([source_id or 'Nguồn', *refs]))
+            document.add_paragraph(quote, style='Quote')
+
+
 def build_direct_report_docx(report):
     document = Document()
     section = document.sections[0]
@@ -99,6 +126,12 @@ def build_direct_report_docx(report):
         if index:
             document.add_page_break()
         document.add_heading(target['target_id'], level=1)
+        retrieval = target.get('retrieval') or {}
+        if not retrieval.get('retrieval_attempted'):
+            reasons = {'LIGHTRAG_DISABLED', *(retrieval.get('issues') or [])}
+            for warning in (target.get('report') or {}).get('warnings', []):
+                if warning.get('code') in reasons and warning.get('message'):
+                    document.add_paragraph('Ngữ cảnh truy xuất — ' + warning['message'])
         summary = summaries.get(target['target_id'])
         if not summary or not summary['statistics']['compared']:
             document.add_paragraph('Chưa có kết quả đối chiếu văn bản này.')
@@ -114,6 +147,7 @@ def build_direct_report_docx(report):
             for claim in wording:
                 document.add_paragraph(f"{claim.get('locator') or ''} · {compact_statement(claim)}")
                 document.add_paragraph(DECISION_LABELS[decisions.get(claim['claim_id'], 'PENDING')])
+        _append_direct_sources(document, target)
     output = BytesIO()
     document.save(output)
     return output.getvalue()

@@ -19,6 +19,12 @@ assert.match(html,/Đơn vị mới chưa tồn tại trong V1/);
 assert.match(html,/Bằng chứng được xác minh/);
 assert.match(html,/chưa có báo cáo đối chiếu/);
 assert.match(html,/s:block:1/);
+const noRetrieval = renderReviewBrief({...data, targets: [{...data.targets[0],
+  retrieval: {state:'PARTIAL', items:[]},
+}]});
+assert.match(noRetrieval, /Nguồn đối chiếu trực tiếp/);
+assert.match(noRetrieval, /Đoạn trích thật &amp; nguyên văn/);
+assert.doesNotMatch(noRetrieval, /Bằng chứng được xác minh/);
 assert.match(html,/&lt;img/);
 assert.match(html,/&amp; nguyên văn/);
 assert.doesNotMatch(html,/<script>|<img|Nguồn không được xác minh/);

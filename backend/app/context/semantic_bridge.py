@@ -5,6 +5,7 @@ both; Semantic Diff receives the enriched amendment and the same Text Diff.
 """
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
+from contextvars import copy_context
 
 from ..schemas.contracts import AmendmentItem, SemanticDiffResult
 from ..schemas.report_validation import validate_payload
@@ -21,7 +22,7 @@ def run_semantic_stage(item, *, context_prepare, context_work, text_diff, semant
     The enclosing runner owns the client and cleanup in a finally block.
     """
     with ThreadPoolExecutor(max_workers=2) as pool:
-        context_future = pool.submit(context_prepare, deepcopy(item))
+        context_future = pool.submit(copy_context().run, context_prepare, deepcopy(item))
         text_future = pool.submit(text_diff, deepcopy(item))
         context = context_future.result()
         text = text_future.result()

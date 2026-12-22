@@ -4,6 +4,17 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({
 })[char]);
 const array = value => Array.isArray(value) ? value : [];
 const display = value => esc(value || 'Chưa có');
+
+export function evidenceKey(source) {
+  return JSON.stringify([source.document_id, source.source_refs, source.quote]);
+}
+
+export function directChangeSources(amendment) {
+  // These fields come from the source-validated comparison, not retrieval or the LLM summary.
+  const rows = [amendment?.instruction, ...array(amendment?.evidence)]
+    .filter(row => row && typeof row.quote === 'string' && row.quote.trim());
+  return [...new Map(rows.map(row => [evidenceKey(row), row])).values()];
+}
 const titles = {
   SUCCESS:'Hoàn thành trong phạm vi kiểm tra', COMPLETE:'Hoàn thành trong phạm vi kiểm tra',
   PARTIAL:'Cần rà soát thêm', FAILED:'Chưa phân tích được', READY:'Có bằng chứng đã xác minh',
@@ -104,11 +115,12 @@ function renderChange(result) {
   const before = (a.before_text === '' || a.before_text == null) && a.operation === 'ADD'
     ? '<span class="hint">Đơn vị mới chưa tồn tại trong V1.</span>' : display(a.before_text);
   return `<article class="change"><h3>${label(operations[a.operation] ?? a.operation)} · ${display(a.target_locator)}</h3>
-    ${a.instruction?.quote ? '<p class="hint">Chỉ dẫn trong S</p>' + evidence([a.instruction]) : ''}
     ${hasDiff ? '<div class="columns"><div><h4>Trước · V1</h4><pre>' + before + '</pre></div><div><h4>Sau · kết quả đối chiếu</h4><pre>' + display(a.after_text) + '</pre></div></div>' : '<p>Chưa có kết quả trước–sau cho mục này.</p>'}
+    <section aria-label="Nguồn đối chiếu trực tiếp"><h4>Nguồn đối chiếu trực tiếp</h4>
+    <p class="hint">Chỉ dẫn trong S và đoạn nguồn đối chiếu; không phụ thuộc vào truy xuất LightRAG.</p>
+    ${evidence(directChangeSources(a))}</section>
     ${a.review_reason ? '<p class="review">' + esc(a.review_reason) + '</p>' : ''}
     ${hasDiff ? semanticResults(result) : ""}
-    <h4>Căn cứ đối chiếu trực tiếp</h4>${evidence(a.evidence)}
     </article>`;
 }
 function renderTarget(target, index) {

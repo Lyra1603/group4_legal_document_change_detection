@@ -18,7 +18,7 @@ from backend.app.context.shared_service import SharedContextService, graph_view
 from backend.app.context.metadata_corpus import load_metadata
 from backend.app.schemas.report_validation import validate_report
 from test.context_suite.support import ContractServer
-from test.demo_suite.test_web_demo import base_docx, amendment_docx
+from test.demo_suite.test_web_demo import base_docx, amendment_docx, docx
 
 SETTINGS = dict(LEGAL_AI_PROVIDER='gemini', GEMINI_API_KEY='provider-secret-not-for-browser',
                 GEMINI_MODEL='contract-model', GEMINI_EMBEDDING_MODEL='contract-embedding', GEMINI_EMBEDDING_DIM='3072')
@@ -77,6 +77,118 @@ class SharedDemoTests(unittest.TestCase):
         self.assertEqual(response.status_code,200,response.text)
         validate_report(response.json())
         return response.json()
+
+    def test_early_diff_is_private_and_ready_before_server_start(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Event
+        from unittest.mock import patch
+        from uuid import uuid4
+
+        started, release = Event(), Event()
+        original = DoubleOwnedServer.start
+        def blocked(server):
+            started.set()
+            release.wait(10)
+            return original(server)
+
+        token, tab = uuid4().hex, uuid4().hex
+        path = '/api/demo/semantic-progress/' + token
+        headers = {'X-POCS-Session': tab, 'X-POCS-Progress-ID': token}
+        with patch.object(DoubleOwnedServer, 'start', blocked), ThreadPoolExecutor(1) as pool:
+            pending = pool.submit(self.client.post, '/api/compare', headers=headers, files={
+                'doc_v1': ('v1.docx', base_docx('Điều 2. Thời hạn', 'Phải báo cáo trong 30 ngày.')),
+                'doc_s': ('s.docx', amendment_docx('Thay cụm từ “30 ngày” bằng “15 ngày” tại Điều 2.'))})
+            try:
+                self.assertTrue(started.wait(10))
+                self.assertEqual(self.client.get(path).json(), {'phase': 'INACTIVE'})
+                status = self.client.get(path, headers=headers).json()
+                self.assertEqual(status['phase'], 'STARTING')
+                row = status['preview'][0]
+                self.assertIn('30 ngày', row['before'])
+                self.assertIn('15 ngày', row['after'])
+                self.assertTrue(row['changes'])
+                self.assertNotIn('preview', self.client.get(path, headers={
+                    **headers, 'X-POCS-Preview': 'received'}).json())
+            finally:
+                release.set()
+            validate_report(pending.result().json())
+            self.assertEqual(self.client.get(path, headers=headers).json(), {'phase': 'INACTIVE'})
+
+    def test_warm_index_rechecks_sources_and_isolates_tabs(self):
+        from uuid import uuid4
+        def submit(tab, days='30'):
+            response = self.client.post('/api/compare', headers={
+                'X-POCS-Session': tab, 'X-POCS-Progress-ID': uuid4().hex}, files={
+                'doc_v1': ('v1.docx', original if days == '30' else changed),
+                'doc_s': ('s.docx', amendment)})
+            self.assertEqual(response.status_code, 200)
+            validate_report(response.json())
+            return response.json()['comparison_id']
+
+        original = base_docx('Điều 2. Thời hạn', 'Phải báo cáo trong 30 ngày.')
+        changed = base_docx('Điều 2. Thời hạn', 'Phải báo cáo trong 30 ngày. Câu mới.')
+        amendment = amendment_docx('Thay cụm từ “30 ngày” bằng “15 ngày” tại Điều 2.')
+        tab = uuid4().hex
+        first = submit(tab)
+        server = DoubleOwnedServer.instances[0]
+        second = submit(tab)
+        self.assertNotEqual(first, second)
+        self.assertEqual(len(DoubleOwnedServer.instances), 1)
+        self.assertEqual(server.backend.track_counter, 1)
+        self.assertEqual(server.backend.calls.count(('POST', '/query/data')), 2)
+        self.assertTrue(self.service.context(second)['index_reused'])
+        self.assertEqual(self.service.context(first)['items'], self.service.context(second)['items'])
+        submit(uuid4().hex)
+        self.assertTrue(server.finished)
+        self.assertEqual(len(DoubleOwnedServer.instances), 2)
+        submit(tab)
+        submit(tab, '31')
+        self.assertEqual(len(DoubleOwnedServer.instances), 4)
+        expiry = self.service._warm[2]
+        self.service._expire(DoubleOwnedServer.instances[-1], expiry - 1)
+        self.assertFalse(DoubleOwnedServer.instances[-1].finished)
+        self.service._expire(DoubleOwnedServer.instances[-1], expiry)
+        self.assertTrue(DoubleOwnedServer.instances[-1].finished)
+
+    def test_custom_progress_reuses_same_unpacked_evidence_as_legacy_request(self):
+        from uuid import uuid4
+
+        self.service.settings.update(
+            LEGAL_AI_PROVIDER='custom', AI_LLM_BASE_URL='https://contract.invalid/v1',
+            AI_LLM_API_KEY='test-only', AI_LLM_MODEL='contract-model',
+            AI_EMBEDDING_MODEL='contract-embedding', AI_EMBEDDING_DIM='2048',
+        )
+        files = [
+            ('doc_v1', ('v1.docx', base_docx('Điều 2. Thời hạn', 'Phải báo cáo trong 30 ngày.'))),
+            ('doc_s', ('s.docx', amendment_docx('Thay cụm từ “30 ngày” bằng “15 ngày” tại Điều 2.'))),
+            ('reference_files', ('ref.docx', docx('Điều 1. Phạm vi',
+                                                 'Mốc nộp báo cáo.', 'Mốc xử lý báo cáo.'))),
+        ]
+
+        def compare(headers):
+            response = self.client.post('/api/compare', headers=headers, files=files)
+            self.assertEqual(response.status_code, 200, response.text)
+            report = response.json()
+            validate_report(report)
+            return report, self.service.context(report['comparison_id'])
+
+        tab = uuid4().hex
+        legacy, legacy_context = compare({})
+        cold, cold_context = compare({'X-POCS-Session': tab, 'X-POCS-Progress-ID': uuid4().hex})
+        warm, warm_context = compare({'X-POCS-Session': tab, 'X-POCS-Progress-ID': uuid4().hex})
+        for report, context in ((cold, cold_context), (warm, warm_context)):
+            self.assertEqual(report['status'], legacy['status'])
+            self.assertEqual([row['text_diff'] for row in report['results']],
+                             [row['text_diff'] for row in legacy['results']])
+            self.assertEqual(context['state'], legacy_context['state'])
+            self.assertEqual(context['items'], legacy_context['items'])
+        self.assertEqual(cold_context['graph'], legacy_context['graph'])
+        self.assertEqual(warm_context['graph'], cold_context['graph'])
+        self.assertEqual(len(DoubleOwnedServer.instances), 2)
+        cached = DoubleOwnedServer.instances[-1].backend
+        self.assertEqual(cached.calls.count(('POST', '/documents/texts')), 1)
+        self.assertEqual(cached.calls.count(('POST', '/query/data')), 2)
+        self.assertTrue(warm_context['index_reused'])
 
     def test_browsers_need_no_server_key_and_receive_no_secrets(self):
         for path in ('/','/health','/api/demo/config','/api/demo/corpus'):
@@ -144,12 +256,52 @@ class SharedDemoTests(unittest.TestCase):
         self.assertEqual(DoubleOwnedServer.instances[-1].client.state['comparison_id'],report['comparison_id'])
         self.assertEqual(self.client.post('/api/demo/corpus/query',json={'query':'test'}).status_code,200)
 
+    def test_no_eligible_change_skips_retrieval_without_claiming_disabled(self):
+        for operation, paragraphs in [
+            ('REPEAL', ('Bãi bỏ Điều 2.',)),
+            ('ADD', ('Bổ sung Điều 2a vào sau Điều 2:', '“Điều 2a. Mới', '1. Quy định mới.”')),
+        ]:
+            with self.subTest(operation=operation):
+                response = self.client.post('/api/compare', files={
+                    'doc_v1': ('v1.docx', base_docx('Điều 2. Thời hạn', 'Phải báo cáo trong 30 ngày.')),
+                    'doc_s': ('s.docx', amendment_docx(*paragraphs))})
+                self.assertEqual(response.status_code, 200, response.text)
+                report = response.json()
+                validate_report(report)
+                self.assertEqual(report['results'][0]['amendment']['operation'], operation)
+                codes = {w['code'] for w in report['warnings']}
+                self.assertIn('RETRIEVAL_NO_ELIGIBLE_AMENDMENT', codes)
+                self.assertNotIn('LIGHTRAG_DISABLED', codes)
+                context = self.service.context(report['comparison_id'])
+                self.assertFalse(context['retrieval_attempted'])
+                self.assertEqual(context['state'], 'NOT_RUN')
+                self.assertIn('RETRIEVAL_NO_ELIGIBLE_AMENDMENT', context['issues'])
+                self.assertEqual(DoubleOwnedServer.instances, [])
+
+    def test_configuration_and_busy_are_not_disabled(self):
+        for code in ('REAL_SERVICE_CONFIGURATION_REQUIRED', 'DEMO_BUSY'):
+            with self.subTest(code=code):
+                if code == 'DEMO_BUSY':
+                    self.service.gate.acquire()
+                else:
+                    self.service.settings = {}
+                try:
+                    report = self.compare()
+                finally:
+                    if code == 'DEMO_BUSY':
+                        self.service.gate.release()
+                codes = {w['code'] for w in report['warnings']}
+                self.assertIn(code, codes)
+                self.assertNotIn('LIGHTRAG_DISABLED', codes)
+                self.assertIsNotNone(report['results'][0]['text_diff'])
+
     def test_provider_failure_keeps_text_diff_and_reports_issue(self):
         DoubleOwnedServer.startup_failure='DOCKER_UNAVAILABLE'
         report=self.compare()
         self.assertEqual(report['status'],'PARTIAL')
         self.assertIsNotNone(report['results'][0]['text_diff'])
         self.assertIn('DOCKER_UNAVAILABLE',{v['code'] for v in report['warnings']})
+        self.assertNotIn('LIGHTRAG_DISABLED',{v['code'] for v in report['warnings']})
         state=self.client.get('/api/demo/contexts/'+report['comparison_id']).json()
         self.assertFalse(state['items'][0]['verified'])
         self.assertEqual(state['state'],'PARTIAL')

@@ -162,7 +162,20 @@ jobs:
             requirements.txt
             requirements-lightrag-client.txt
       - run: python -m pip install -r requirements-ci-web.txt
-      - run: python -m playwright install --with-deps --only-shell chromium
+      - name: Install Chromium using Ubuntu repositories
+        shell: bash
+        run: |
+          # The hosted runner also configures unrelated feeds (Microsoft returned 403).
+          # Limit apt to Ubuntu for this step and restore its configuration on exit.
+          if [[ ! -s /etc/apt/sources.list.d/ubuntu.sources ]]; then
+            python -m playwright install --with-deps --only-shell chromium
+            exit 0
+          fi
+          config=$(sudo mktemp /etc/apt/apt.conf.d/99-pocs-XXXXXX)
+          trap 'sudo rm -f -- "$config"' EXIT
+          printf '%s\n' 'Dir::Etc::sourcelist "/etc/apt/sources.list.d/ubuntu.sources";' \
+            'Dir::Etc::sourceparts "-";' | sudo tee "$config" >/dev/null
+          python -m playwright install --with-deps --only-shell chromium
       - name: Build a small graph from real DOCX
         run: python -m backend.document_graph_cli --mode graph --output-dir "$RUNNER_TEMP/graph-pilot"
       - name: Open web demo and verify graph and DOCX upload
