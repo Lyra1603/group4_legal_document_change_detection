@@ -34,6 +34,33 @@ def scored_sides(operation):
     return {'ADD': ('after',), 'REPEAL': ('before',)}.get(operation, ('before', 'after'))
 
 
+def compare_sides(gold, d, pred, rec):
+    errors = rec["errors"]
+    review = gold.get('after_review', {}).get(d['amendment_id'])
+    if review:
+        rec['after_review'] = review
+    if not errors:
+        for side in scored_sides(d['operation']):
+            key = side+'_text'
+            notes = gold.get('editorial_notes', {}).get(d['amendment_id'], []) if side=='after' else []
+            expected = d[key]
+            if side == 'after' and review:
+                if review['basis'] == 'CONFLICT':
+                    continue
+                if review['basis'] != 'S':
+                    raise ValueError('Unknown comparison basis')
+                quote = d['instruction']['quote']
+                start, end = review['start'], review['end']
+                if not 0 <= start < end <= len(quote):
+                    raise ValueError('Invalid instruction span')
+                expected = quote[start:end]
+                notes = ()
+                rec['vbhn_comparison'] = compare_text(d[key], pred[key])
+            rec[side] = compare_text(expected, pred[key], notes)
+            if not rec[side]['match']:
+                errors.append('WRONG_'+side.upper())
+
+
 def diagnose(gold, predictions):
     """Use the S block to distinguish missed instructions from unresolved targets."""
     remaining = set(range(len(predictions)))
@@ -77,29 +104,7 @@ def diagnose(gold, predictions):
                 if pred['locator'] != d['target_locator']:
                     errors.append('UNRESOLVED_TARGET' if pred['applicability']=='UNRESOLVED'
                                   else 'WRONG_TARGET')
-                review = gold.get('after_review', {}).get(d['amendment_id'])
-                if review:
-                    rec['after_review'] = review
-                if not errors:
-                    for side in scored_sides(d['operation']):
-                        key = side+'_text'
-                        notes = gold.get('editorial_notes', {}).get(d['amendment_id'], []) if side=='after' else []
-                        expected = d[key]
-                        if side == 'after' and review:
-                            if review['basis'] == 'CONFLICT':
-                                continue
-                            if review['basis'] != 'S':
-                                raise ValueError('Unknown comparison basis')
-                            quote = d['instruction']['quote']
-                            start, end = review['start'], review['end']
-                            if not 0 <= start < end <= len(quote):
-                                raise ValueError('Invalid instruction span')
-                            expected = quote[start:end]
-                            notes = ()
-                            rec['vbhn_comparison'] = compare_text(d[key], pred[key])
-                        rec[side] = compare_text(expected, pred[key], notes)
-                        if not rec[side]['match']:
-                            errors.append('WRONG_'+side.upper())
+                compare_sides(gold, d, pred, rec)
                 records.append(rec)
         for d in pending:
             records.append(dict(id=d['amendment_id'], block=block, operation=d['operation'],
@@ -109,3 +114,42 @@ def diagnose(gold, predictions):
                    operation=predictions[i]['operation'], locator=predictions[i]['locator'],
                    reason=predictions[i]['review_reason']) for i in sorted(remaining)]
     return records, extras
+
+
+def classify(case, gold, found, diagnostics):
+    """Reserve exact text matches before pairing remaining duplicate locators."""
+    remaining = dict(enumerate(gold['directives']))
+    pending = dict(enumerate(found))
+    by_id = {r['id']: r['errors'] for r in diagnostics}
+    by_pred = {r['prediction']: r['errors'] for r in diagnostics if 'prediction' in r}
+    rows = []
+
+    def emit(group, d=None, p=None, errors=(), strict=False):
+        rows.append(dict(case=case, group=group, gold_id=d['amendment_id'] if d else '',
+                         prediction=p['amendment_id'] if p else '', strict=strict,
+                         operation=(d or p)['operation'], errors='|'.join(errors),
+                         locator=d['target_locator'] if d else p['locator'],
+                         reason=p.get('review_reason') if p else ''))
+
+    for require_text in (True, False):
+        for i, p in list(pending.items()):
+            if p['applicability'] != 'APPLIES':
+                continue
+            for j, d in remaining.items():
+                if (p['operation'], p['locator']) != (d['operation'], d['target_locator']):
+                    continue
+                rec = {'errors': []}
+                compare_sides(gold, d, p, rec)
+                exact = all(rec.get(side, {}).get('match') for side in scored_sides(d['operation']))
+                if require_text and not exact:
+                    continue
+                emit('MATCH', d, p, rec['errors'], exact)
+                del remaining[j], pending[i]
+                break
+    for p in pending.values():
+        held = p['applicability'] != 'APPLIES'
+        errors = by_pred.get(p['amendment_id']) or ['UNRESOLVED_TARGET' if held else 'EXTRA_PREDICTION']
+        emit('HELD' if held else 'WRONG', p=p, errors=errors)
+    for d in remaining.values():
+        emit('MISSED', d=d, errors=by_id.get(d['amendment_id']) or ['MISSING_TARGET'])
+    return rows

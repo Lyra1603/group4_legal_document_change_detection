@@ -22,4 +22,4 @@ def readiness(gold_dir=HERE, groups=None):
 
 
 if __name__ == '__main__':
-    main([*sys.argv[1:], '--layers', 'A'])
+    main([*sys.argv[1:], '--layers', 'A', '--legacy'])

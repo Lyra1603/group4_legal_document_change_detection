@@ -1,0 +1,43 @@
+import csv
+import json
+
+
+def percent(value):
+    return '—' if value is None else f'{value:.2%}'
+
+
+def write_tables(folder, layer, baseline=None):
+    rows = layer['items']
+    with (folder/'items.csv').open('w', encoding='utf-8-sig', newline='') as out:
+        writer = csv.DictWriter(out, fieldnames=['case', 'gold_id', 'prediction', 'group',
+                                'operation', 'locator', 'strict', 'errors', 'reason'])
+        writer.writeheader()
+        writer.writerows(rows)
+    scores = layer['overall']
+    lines = ['# Phát hiện thay đổi · kết quả thử nghiệm', '',
+             '| Cách chấm | Khớp | Dự đoán | Gold | Precision | Recall | F1 | Δ F1 |',
+             '|---|---:|---:|---:|---:|---:|---:|---:|']
+    previous = {}
+    if baseline:
+        data = json.loads(baseline.read_bytes())
+        if data['cases'] != list(layer['by_case']) or data['mode'] != layer['mode']:
+            raise ValueError('Incompatible baseline cases or mode')
+        if 'A' in data:
+            previous = data['A']['overall']
+        else:
+            ops = list(data['by_operation'].values())
+            den = sum(o['predicted'] + o['expected'] for o in ops)
+            previous['legacy'] = {'f1': 2*sum(o['matches'] for o in ops)/den if den else None}
+    for name in ('legacy', 'loose', 'strict'):
+        m = scores[name]
+        old = previous.get(name, {}).get('f1')
+        delta = '—' if None in (old, m['f1']) else f"{100*(m['f1']-old):+.2f} pp"
+        lines.append(f"| {name} | {m['tp']} | {m['predicted']} | {m['expected']} | "
+                     f"{percent(m['precision'])} | {percent(m['recall'])} | {percent(m['f1'])} | {delta} |")
+    lines.extend(['', f"HELD {scores['held']}/{scores['legacy']['predicted']} ({percent(scores['held_rate'])})",
+                  '', '| Ca | Khớp | Sai | Giữ lại | Thiếu | F1 lỏng | F1 chặt |',
+                  '|---|---:|---:|---:|---:|---:|---:|'])
+    for case, m in layer['by_case'].items():
+        lines.append(f"| {case} | {m['loose']['tp']} | {m['wrong']} | {m['held']} | "
+                     f"{m['missed']} | {percent(m['loose']['f1'])} | {percent(m['strict']['f1'])} |")
+    (folder/'summary.md').write_text('\n'.join(lines)+'\n', encoding='utf8')

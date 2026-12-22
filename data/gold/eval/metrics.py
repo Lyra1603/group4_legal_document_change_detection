@@ -29,3 +29,14 @@ def measure(expected, actual):
                                   recall=tp/total if total else None)
     return dict(by_operation=metrics, missed=list((gold-found).elements()),
                 extra=list((found-gold).elements()))
+
+
+def prf(tp, predicted, expected):
+    total = predicted + expected
+    return dict(tp=tp, predicted=predicted, expected=expected,
+                precision=tp/predicted if predicted else None,
+                recall=tp/expected if expected else None,
+                f1=2*tp/total if total else None)
+
+
+METRICS = {'prf': prf}
