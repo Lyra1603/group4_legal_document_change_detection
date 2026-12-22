@@ -32,7 +32,7 @@ W = "{" + NS["w"] + "}"
 LETTERS = "aăâbcdđeêghiklmnoôơpqrstuưvxy"
 SUFFIX = f"[{LETTERS}]"
 ARTICLE = re.compile(rf"^Điều\s+([0-9]+{SUFFIX}*)\s*[.:]\s*(.*)$", re.IGNORECASE)
-CLAUSE = re.compile(rf"^([0-9]+{SUFFIX}*)\.\s+(.*)$", re.IGNORECASE)
+CLAUSE = re.compile(rf"^([0-9]+{SUFFIX}*)\.(?:\s+|(?=[^\W\d]))(.*)$", re.IGNORECASE)
 POINT = re.compile(rf"^([{LETTERS}][0-9]*)\)\s*(.*)$", re.IGNORECASE)
 NUMERIC_POINT = re.compile(r"^(\d+\.\d+)\.\s+(.*)$")
 SECTION = re.compile(r"^(?:Phần|Chương|Mục|Tiểu mục)\s+(?:[IVXLCDM]+|[0-9]+|thứ\s+\S+)(?:\s|[.:]|$)", re.IGNORECASE)
@@ -224,6 +224,10 @@ def _cut_at_annex(blocks):
     return blocks, []
 
 
+# PDF conversion may print "như sau: \ta) Một…" on one line: the tab stood for a new paragraph.
+TABBED_UNIT = re.compile(rf"(?<=[.:;])( *\t\s*)(?=(?:[{LETTERS}]\)|\d+\.)\s)", re.IGNORECASE)
+
+
 def _lines(blocks):
     lines = []
     for block in blocks:
@@ -231,11 +235,17 @@ def _lines(blocks):
             lines.append({"source_ref": block["source_ref"], "start": 0, "end": len(block["text"]), "text": block["text"], "kind": block["kind"]})
             continue
         offset = 0
-        for line in block["text"].splitlines(keepends=True) or [""]:
+        pieces = [part for line in block["text"].splitlines(keepends=True) for part in _at_tabbed_units(line)]
+        for line in pieces or [""]:
             end = offset + len(line.rstrip("\r\n"))
             lines.append({"source_ref": block["source_ref"], "start": offset, "end": end, "text": block["text"][offset:end], "kind": "PARAGRAPH"})
             offset += len(line)
     return lines
+
+
+def _at_tabbed_units(line):
+    cuts = [0, *(found.end() for found in TABBED_UNIT.finditer(line)), len(line)]
+    return [line[a:b] for a, b in zip(cuts, cuts[1:])]
 
 
 def _trim(line):
