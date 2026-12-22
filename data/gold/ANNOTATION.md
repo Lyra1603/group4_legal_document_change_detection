@@ -65,6 +65,17 @@ Người thứ ba đọc nguồn, đối chiếu hai phiếu, tạo `labels/adju
 
 Lưu báo cáo cấp S đã xuất của mỗi ca thành `runtime/eval/reports/case_XXX.json`. Chọn đúng V1 và chạy cùng phiên bản linker với evaluator. Lệnh dưới đây đọc file offline, kiểm tra báo cáo, số hiệu đích, SHA-256 của S/V1 và các thao tác đối chiếu. Không dùng báo cáo cặp đơn lẻ thay báo cáo cấp S.
 
+`export_reports.py` xuất các báo cáo này qua đúng API của demo: nộp S, chọn đích trùng số hiệu V1 đã review, nộp V1 của ca. Script không chấm điểm và không bỏ qua bước xác minh V1 của ứng dụng. Ca nào ứng dụng từ chối thì ghi FAILED kèm mã lỗi.
+
+```powershell
+git lfs pull --include="data/legal-dataset-study/data/lightrag/*"
+$env:POCS_SEMANTIC_MODE = "live"   # cùng cấu hình model muốn báo cáo
+python data/gold/export_reports.py --split dev --out runtime/eval/reports
+```
+
+- V1 không có dòng "Số:" ở đầu file chỉ xác minh được khi bản trong kho LFS trùng SHA-256. Thiếu LFS thì các ca này báo V1_IDENTITY_MISMATCH. Có LFS, 10/11 ca reviewed xuất được. case_016 (77/2001/NĐ-CP) không có trong kho nên vẫn bị ứng dụng từ chối.
+- Chế độ mặc định `local` không sinh semantic_diff hay significance. Script cảnh báo khi không ca nào có nhóm hoặc mức độ, vì khi đó B/C không có gì để chấm.
+
 ```powershell
 python data/gold/evaluate.py --reviewed-preview --split dev --layers A,B,C --reports-dir runtime/eval/reports --report runtime/eval/abc/dev.json
 ```
