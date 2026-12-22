@@ -1,0 +1,750 @@
+{
+  "case_id": "case_022",
+  "revision": "draft",
+  "sources": {
+    "v1": {
+      "number": "44/2015/TT-BCT"
+    },
+    "s": {
+      "number": "16/2020/TT-BCT"
+    },
+    "vbhn": {
+      "number": null
+    }
+  },
+  "scope_note": "Dự án điện sinh khối. Không gán nhãn: tên Chương III (mục 3 Điều 1), Phụ lục I, II, III (không có trong bản V1), khoản 4 Điều 2 (bãi bỏ một thông tư khác). Khoản 2 Điều 2 thay cụm từ “Tổng cục Năng lượng” trên toàn văn bản mà không nêu Điều; chưa gán nhãn từng đơn vị, chờ người duyệt chốt quy ước.",
+  "directives": [
+    {
+      "amendment_id": "case_022:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:13",
+          "block:14",
+          "block:15"
+        ],
+        "quote": "1. Điều 1 được sửa đổi như sau:\n\"Điều 1. Phạm vi điều chỉnh\nThông tư này quy định về phát triển dự án điện sinh khối và Hợp đồng mua bán điện mẫu áp dụng cho các dự án điện sinh khối nối lưới (sau đây gọi là Hợp đồng mua bán điện mẫu).\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 1",
+      "target_unit_ids": [
+        "v1:n2"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 1. Phạm vi điều chỉnh\nThông tư này quy định về phát triển dự án điện sinh khối, Biểu giá chi phí tránh được áp dụng cho các dự án điện sinh khối và Hợp đồng mua bán điện mẫu cho các dự án điện sinh khối (sau đây gọi là Hợp đồng mua bán điện mẫu).",
+      "after_text": "Điều 1. Phạm vi điều chỉnh\nThông tư này quy định về phát triển dự án điện sinh khối và Hợp đồng mua bán điện mẫu áp dụng cho các dự án điện sinh khối nối lưới (sau đây gọi là Hợp đồng mua bán điện mẫu).",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:13",
+            "block:14",
+            "block:15"
+          ],
+          "quote": "1. Điều 1 được sửa đổi như sau:\n\"Điều 1. Phạm vi điều chỉnh\nThông tư này quy định về phát triển dự án điện sinh khối và Hợp đồng mua bán điện mẫu áp dụng cho các dự án điện sinh khối nối lưới (sau đây gọi là Hợp đồng mua bán điện mẫu).\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:16",
+            "block:17"
+          ],
+          "quote": "Điều 1. Phạm vi điều chỉnh\nThông tư này quy định về phát triển dự án điện sinh khối, Biểu giá chi phí tránh được áp dụng cho các dự án điện sinh khối và Hợp đồng mua bán điện mẫu cho các dự án điện sinh khối (sau đây gọi là Hợp đồng mua bán điện mẫu)."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_022:2",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:16",
+          "block:17"
+        ],
+        "quote": "2. Khoản 1 Điều 5 được sửa đổi như sau:\n\"1. Chủ đầu tư chỉ được lập dự án đầu tư điện sinh khối nối lưới có trong các Quy hoạch: Quy hoạch phát triển điện lực hoặc Quy hoạch tỉnh được phê duyệt. Nội dung dự án đầu tư điện sinh khối được lập theo các quy định hiện hành về quản lý đầu tư xây dựng công trình và theo quy định tại khoản 3 Điều này.''"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 5 / khoản 1",
+      "target_unit_ids": [
+        "v1:n25"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "1. Chủ đầu tư chỉ được lập dự án đầu tư điện sinh khối thuộc quy hoạch phát triển và sử dụng năng lượng sinh khối và quy hoạch phát triển điện lực. Nội dung dự án đầu tư điện sinh khối được lập theo các quy định hiện hành về quản lý đầu tư xây dựng công trình và theo quy định tại khoản 3 Điều này.",
+      "after_text": "1. Chủ đầu tư chỉ được lập dự án đầu tư điện sinh khối nối lưới có trong các Quy hoạch: Quy hoạch phát triển điện lực hoặc Quy hoạch tỉnh được phê duyệt. Nội dung dự án đầu tư điện sinh khối được lập theo các quy định hiện hành về quản lý đầu tư xây dựng công trình và theo quy định tại khoản 3 Điều này.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:16",
+            "block:17"
+          ],
+          "quote": "2. Khoản 1 Điều 5 được sửa đổi như sau:\n\"1. Chủ đầu tư chỉ được lập dự án đầu tư điện sinh khối nối lưới có trong các Quy hoạch: Quy hoạch phát triển điện lực hoặc Quy hoạch tỉnh được phê duyệt. Nội dung dự án đầu tư điện sinh khối được lập theo các quy định hiện hành về quản lý đầu tư xây dựng công trình và theo quy định tại khoản 3 Điều này.''"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:44"
+          ],
+          "quote": "1. Chủ đầu tư chỉ được lập dự án đầu tư điện sinh khối thuộc quy hoạch phát triển và sử dụng năng lượng sinh khối và quy hoạch phát triển điện lực. Nội dung dự án đầu tư điện sinh khối được lập theo các quy định hiện hành về quản lý đầu tư xây dựng công trình và theo quy định tại khoản 3 Điều này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_022:3",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:19",
+          "block:20",
+          "block:21"
+        ],
+        "quote": "4. Điều 9 được sửa đổi như sau:\n\"Điều 9. Áp dụng giá điện đối với dự án điện sinh khối\nGiá bán điện áp dụng cho các dự án điện sinh khối nối lưới được thực hiện theo Quyết định số 08/2020/QĐ-TTg ngày 05 tháng 3 năm 2020 của Thủ tướng Chính phủ về sửa đổi, bổ sung một số điều của Quyết định số 24/2014/QĐ-TTg ngày 24 tháng 3 năm 2014 của Thủ tướng chính phủ về cơ chế hỗ trợ phát triển các dự án điện sinh khối tại Việt Nam.''"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 9",
+      "target_unit_ids": [
+        "v1:n52"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 9. Áp dụng biểu giá chi phí tránh được cho các dự án điện sinh khối\nBiểu giá chi phí tránh được áp dụng cho các dự án điện sinh khối nối lưới trừ các trường hợp sau:\n1. Dự án đồng phát nhiệt điện.\n2. Dự án phát điện sử dụng bã mía có trích hơi cho nhà máy đường.",
+      "after_text": "Điều 9. Áp dụng giá điện đối với dự án điện sinh khối\nGiá bán điện áp dụng cho các dự án điện sinh khối nối lưới được thực hiện theo Quyết định số 08/2020/QĐ-TTg ngày 05 tháng 3 năm 2020 của Thủ tướng Chính phủ về sửa đổi, bổ sung một số điều của Quyết định số 24/2014/QĐ-TTg ngày 24 tháng 3 năm 2014 của Thủ tướng chính phủ về cơ chế hỗ trợ phát triển các dự án điện sinh khối tại Việt Nam.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:19",
+            "block:20",
+            "block:21"
+          ],
+          "quote": "4. Điều 9 được sửa đổi như sau:\n\"Điều 9. Áp dụng giá điện đối với dự án điện sinh khối\nGiá bán điện áp dụng cho các dự án điện sinh khối nối lưới được thực hiện theo Quyết định số 08/2020/QĐ-TTg ngày 05 tháng 3 năm 2020 của Thủ tướng Chính phủ về sửa đổi, bổ sung một số điều của Quyết định số 24/2014/QĐ-TTg ngày 24 tháng 3 năm 2014 của Thủ tướng chính phủ về cơ chế hỗ trợ phát triển các dự án điện sinh khối tại Việt Nam.''"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:78",
+            "block:79",
+            "block:80",
+            "block:81"
+          ],
+          "quote": "Điều 9. Áp dụng biểu giá chi phí tránh được cho các dự án điện sinh khối\nBiểu giá chi phí tránh được áp dụng cho các dự án điện sinh khối nối lưới trừ các trường hợp sau:\n1. Dự án đồng phát nhiệt điện.\n2. Dự án phát điện sử dụng bã mía có trích hơi cho nhà máy đường."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_022:4",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:22",
+          "block:23"
+        ],
+        "quote": "5. Khoản 1 Điều 10 được sửa đổi như sau:\n''1. Việc sử dụng Hợp đồng mua bán điện mẫu cho các dự án điện sinh khối nối lưới là bắt buộc trong mua bán điện giữa Bên bán điện và Bên mua điện.''"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 10 / khoản 1",
+      "target_unit_ids": [
+        "v1:n56"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "1. Việc sử dụng Hợp đồng mua bán điện mẫu áp dụng cho các dự án điện sinh khối là bắt buộc trong mua bán điện giữa dự án điện sinh khối nối lưới và Bên mua điện.",
+      "after_text": "1. Việc sử dụng Hợp đồng mua bán điện mẫu cho các dự án điện sinh khối nối lưới là bắt buộc trong mua bán điện giữa Bên bán điện và Bên mua điện.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:22",
+            "block:23"
+          ],
+          "quote": "5. Khoản 1 Điều 10 được sửa đổi như sau:\n''1. Việc sử dụng Hợp đồng mua bán điện mẫu cho các dự án điện sinh khối nối lưới là bắt buộc trong mua bán điện giữa Bên bán điện và Bên mua điện.''"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:83"
+          ],
+          "quote": "1. Việc sử dụng Hợp đồng mua bán điện mẫu áp dụng cho các dự án điện sinh khối là bắt buộc trong mua bán điện giữa dự án điện sinh khối nối lưới và Bên mua điện."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_022:5",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:24",
+          "block:25",
+          "block:26",
+          "block:27",
+          "block:28",
+          "block:29"
+        ],
+        "quote": "6. Điều 11 được sửa đổi, bổ sung như sau:\n\"Điều 11. Tổ chức thực hiện\n1. Cục Điện lực và Năng lượng tái tạo có trách nhiệm:\na) Phổ biến, hướng dẫn và kiểm tra việc thực hiện Thông tư này;\nb) Trong quá trình thực hiện nếu có vướng mắc, phối hợp với các đơn vị, địa phương có liên quan xem xét và đề xuất Bộ trưởng Bộ Công Thương sửa đổi, bổ sung Thông tư.\n2. Hằng năm, trước ngày 15 tháng 01, Ủy ban nhân dân cấp tỉnh có các dự án điện sinh khối báo cáo bằng văn bản theo mẫu đến Bộ Công Thương (Cục Điện lực và Năng lượng tái tạo) về hoạt động đăng ký đầu tư, tình hình triển khai thực hiện dự án trên địa bàn tỉnh để theo dõi và quản lý.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 11",
+      "target_unit_ids": [
+        "v1:n59"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 11. Trách nhiệm của cơ quan quản lý nhà nước\n1. Trách nhiệm của Tổng cục Năng lượng:\na) Phổ biến, hướng dẫn và kiểm tra việc thực hiện Thông tư này;\nb) Hỗ trợ Bên mua điện và Bên bán điện giải quyết vướng mắc trong hợp đồng mua bán điện mẫu theo đề nghị của một hoặc các Bên.\n2. Cục Điều tiết điện lực có trách nhiệm chỉ đạo, hướng dẫn Đơn vị vận hành hệ thống điện và thị trường điện tính toán Chi phí tránh được theo quy định tại Phụ lục II ban hành kèm theo Thông tư này.\n3. UBND cấp tỉnh theo dõi, giám sát, kiểm tra việc hoạt động phát triển các dự án điện sinh khối tại địa phương theo quy hoạch phát triển và sử dụng năng lượng sinh khối được phê duyệt, phù hợp với các quy định tại Thông tư này.",
+      "after_text": "Điều 11. Tổ chức thực hiện\n1. Cục Điện lực và Năng lượng tái tạo có trách nhiệm:\na) Phổ biến, hướng dẫn và kiểm tra việc thực hiện Thông tư này;\nb) Trong quá trình thực hiện nếu có vướng mắc, phối hợp với các đơn vị, địa phương có liên quan xem xét và đề xuất Bộ trưởng Bộ Công Thương sửa đổi, bổ sung Thông tư.\n2. Hằng năm, trước ngày 15 tháng 01, Ủy ban nhân dân cấp tỉnh có các dự án điện sinh khối báo cáo bằng văn bản theo mẫu đến Bộ Công Thương (Cục Điện lực và Năng lượng tái tạo) về hoạt động đăng ký đầu tư, tình hình triển khai thực hiện dự án trên địa bàn tỉnh để theo dõi và quản lý.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:24",
+            "block:25",
+            "block:26",
+            "block:27",
+            "block:28",
+            "block:29"
+          ],
+          "quote": "6. Điều 11 được sửa đổi, bổ sung như sau:\n\"Điều 11. Tổ chức thực hiện\n1. Cục Điện lực và Năng lượng tái tạo có trách nhiệm:\na) Phổ biến, hướng dẫn và kiểm tra việc thực hiện Thông tư này;\nb) Trong quá trình thực hiện nếu có vướng mắc, phối hợp với các đơn vị, địa phương có liên quan xem xét và đề xuất Bộ trưởng Bộ Công Thương sửa đổi, bổ sung Thông tư.\n2. Hằng năm, trước ngày 15 tháng 01, Ủy ban nhân dân cấp tỉnh có các dự án điện sinh khối báo cáo bằng văn bản theo mẫu đến Bộ Công Thương (Cục Điện lực và Năng lượng tái tạo) về hoạt động đăng ký đầu tư, tình hình triển khai thực hiện dự án trên địa bàn tỉnh để theo dõi và quản lý.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:88",
+            "block:89",
+            "block:90",
+            "block:91",
+            "block:92",
+            "block:93"
+          ],
+          "quote": "Điều 11. Trách nhiệm của cơ quan quản lý nhà nước\n1. Trách nhiệm của Tổng cục Năng lượng:\na) Phổ biến, hướng dẫn và kiểm tra việc thực hiện Thông tư này;\nb) Hỗ trợ Bên mua điện và Bên bán điện giải quyết vướng mắc trong hợp đồng mua bán điện mẫu theo đề nghị của một hoặc các Bên.\n2. Cục Điều tiết điện lực có trách nhiệm chỉ đạo, hướng dẫn Đơn vị vận hành hệ thống điện và thị trường điện tính toán Chi phí tránh được theo quy định tại Phụ lục II ban hành kèm theo Thông tư này.\n3. UBND cấp tỉnh theo dõi, giám sát, kiểm tra việc hoạt động phát triển các dự án điện sinh khối tại địa phương theo quy hoạch phát triển và sử dụng năng lượng sinh khối được phê duyệt, phù hợp với các quy định tại Thông tư này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_022:6",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:30",
+          "block:31",
+          "block:32",
+          "block:33"
+        ],
+        "quote": "7. Điểm a khoản 2, điểm a khoản 3 Điều 12 được sửa đổi, bổ sung như sau:\n\"Điều 12. Trách nhiệm của các tổ chức, cá nhân có liên quan\n2. Bên bán điện có trách nhiệm:\na) Thỏa thuận, ký kết hợp đồng với Bên mua điện theo Hợp đồng mua bán điện mẫu và giá bán điện theo Quyết định số 08/2020/QĐ-TTg ngày 05 tháng 3 năm 2020 của Thủ tướng Chính phủ về sửa đổi, bổ sung một số điều của Quyết định số 24/2014/QĐ-TTg ngày 24 tháng 3 năm 2014 của Thủ tướng chính phủ về cơ chế hỗ trợ phát triển các dự án điện sinh khối tại Việt Nam;"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 12 / khoản 2 / điểm a",
+      "target_unit_ids": [
+        "v1:n68"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "a) Thỏa thuận, ký kết hợp đồng với Bên mua theo Hợp đồng mua bán điện mẫu và theo Biểu giá chi phí tránh được;",
+      "after_text": "a) Thỏa thuận, ký kết hợp đồng với Bên mua điện theo Hợp đồng mua bán điện mẫu và giá bán điện theo Quyết định số 08/2020/QĐ-TTg ngày 05 tháng 3 năm 2020 của Thủ tướng Chính phủ về sửa đổi, bổ sung một số điều của Quyết định số 24/2014/QĐ-TTg ngày 24 tháng 3 năm 2014 của Thủ tướng chính phủ về cơ chế hỗ trợ phát triển các dự án điện sinh khối tại Việt Nam;",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:30",
+            "block:31",
+            "block:32",
+            "block:33"
+          ],
+          "quote": "7. Điểm a khoản 2, điểm a khoản 3 Điều 12 được sửa đổi, bổ sung như sau:\n\"Điều 12. Trách nhiệm của các tổ chức, cá nhân có liên quan\n2. Bên bán điện có trách nhiệm:\na) Thỏa thuận, ký kết hợp đồng với Bên mua điện theo Hợp đồng mua bán điện mẫu và giá bán điện theo Quyết định số 08/2020/QĐ-TTg ngày 05 tháng 3 năm 2020 của Thủ tướng Chính phủ về sửa đổi, bổ sung một số điều của Quyết định số 24/2014/QĐ-TTg ngày 24 tháng 3 năm 2014 của Thủ tướng chính phủ về cơ chế hỗ trợ phát triển các dự án điện sinh khối tại Việt Nam;"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:97"
+          ],
+          "quote": "a) Thỏa thuận, ký kết hợp đồng với Bên mua theo Hợp đồng mua bán điện mẫu và theo Biểu giá chi phí tránh được;"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_022:7",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:30",
+          "block:31",
+          "block:32",
+          "block:33",
+          "block:34",
+          "block:35"
+        ],
+        "quote": "7. Điểm a khoản 2, điểm a khoản 3 Điều 12 được sửa đổi, bổ sung như sau:\n\"Điều 12. Trách nhiệm của các tổ chức, cá nhân có liên quan\n2. Bên bán điện có trách nhiệm:\na) Thỏa thuận, ký kết hợp đồng với Bên mua điện theo Hợp đồng mua bán điện mẫu và giá bán điện theo Quyết định số 08/2020/QĐ-TTg ngày 05 tháng 3 năm 2020 của Thủ tướng Chính phủ về sửa đổi, bổ sung một số điều của Quyết định số 24/2014/QĐ-TTg ngày 24 tháng 3 năm 2014 của Thủ tướng chính phủ về cơ chế hỗ trợ phát triển các dự án điện sinh khối tại Việt Nam;\n3. Bên mua điện có trách nhiệm:\na) Thỏa thuận, ký kết hợp đồng với Bên bán điện theo Hợp đồng mua bán điện mẫu và giá mua điện theo Quyết định số 08/2020/QĐ-TTg ngày 05 tháng 3 năm 2020 của Thủ tướng Chính phủ về sửa đổi, bổ sung một số điều của Quyết định số 24/2014/QĐ-TTg ngày 24 tháng 3 năm 2014 của Thủ tướng chính phủ về cơ chế hỗ trợ phát triển các dự án điện sinh khối tại Việt Nam.''"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 12 / khoản 3 / điểm a",
+      "target_unit_ids": [
+        "v1:n74"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "a) Thỏa thuận, ký kết hợp đồng với Bên bán theo Hợp đồng mua bán điện mẫu và theo Biểu giá chi phí tránh được nếu Bên bán đáp ứng các điều kiện quy định tại Điều 5 Thông tư này và các quy định pháp luật có liên quan khác;",
+      "after_text": "a) Thỏa thuận, ký kết hợp đồng với Bên bán điện theo Hợp đồng mua bán điện mẫu và giá mua điện theo Quyết định số 08/2020/QĐ-TTg ngày 05 tháng 3 năm 2020 của Thủ tướng Chính phủ về sửa đổi, bổ sung một số điều của Quyết định số 24/2014/QĐ-TTg ngày 24 tháng 3 năm 2014 của Thủ tướng chính phủ về cơ chế hỗ trợ phát triển các dự án điện sinh khối tại Việt Nam.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:30",
+            "block:31",
+            "block:32",
+            "block:33",
+            "block:34",
+            "block:35"
+          ],
+          "quote": "7. Điểm a khoản 2, điểm a khoản 3 Điều 12 được sửa đổi, bổ sung như sau:\n\"Điều 12. Trách nhiệm của các tổ chức, cá nhân có liên quan\n2. Bên bán điện có trách nhiệm:\na) Thỏa thuận, ký kết hợp đồng với Bên mua điện theo Hợp đồng mua bán điện mẫu và giá bán điện theo Quyết định số 08/2020/QĐ-TTg ngày 05 tháng 3 năm 2020 của Thủ tướng Chính phủ về sửa đổi, bổ sung một số điều của Quyết định số 24/2014/QĐ-TTg ngày 24 tháng 3 năm 2014 của Thủ tướng chính phủ về cơ chế hỗ trợ phát triển các dự án điện sinh khối tại Việt Nam;\n3. Bên mua điện có trách nhiệm:\na) Thỏa thuận, ký kết hợp đồng với Bên bán điện theo Hợp đồng mua bán điện mẫu và giá mua điện theo Quyết định số 08/2020/QĐ-TTg ngày 05 tháng 3 năm 2020 của Thủ tướng Chính phủ về sửa đổi, bổ sung một số điều của Quyết định số 24/2014/QĐ-TTg ngày 24 tháng 3 năm 2014 của Thủ tướng chính phủ về cơ chế hỗ trợ phát triển các dự án điện sinh khối tại Việt Nam.''"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:103"
+          ],
+          "quote": "a) Thỏa thuận, ký kết hợp đồng với Bên bán theo Hợp đồng mua bán điện mẫu và theo Biểu giá chi phí tránh được nếu Bên bán đáp ứng các điều kiện quy định tại Điều 5 Thông tư này và các quy định pháp luật có liên quan khác;"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_022:8",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:36",
+          "block:37",
+          "block:38"
+        ],
+        "quote": "8. Điều 13 được sửa đổi như sau:\n''Điều 13. Quy định về chuyển tiếp\nCác dự án  điện sinh khối đã vận hành phát điện trước ngày 25 tháng 4 năm 2020 được ký lại Hợp đồng mua bán điện với Bên mua điện để được áp dụng giá mua bán điện quy định tại khoản 9 Điều 1 Quyết định số 08/2020/QĐ-TTg kể từ ngày 25 tháng 4 năm 2020 đến hết thời hạn còn lại của Hợp đồng mua bán điện đã ký.''"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 13",
+      "target_unit_ids": [
+        "v1:n77"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 13. Điều khoản chuyển tiếp\nĐối với các hợp đồng mua bán điện được ký trước thời điểm Thông tư này có hiệu lực, hai bên có trách nhiệm thỏa thuận, ký kết phụ lục sửa đổi theo quy định của Thông tư này.",
+      "after_text": "Điều 13. Quy định về chuyển tiếp\nCác dự án  điện sinh khối đã vận hành phát điện trước ngày 25 tháng 4 năm 2020 được ký lại Hợp đồng mua bán điện với Bên mua điện để được áp dụng giá mua bán điện quy định tại khoản 9 Điều 1 Quyết định số 08/2020/QĐ-TTg kể từ ngày 25 tháng 4 năm 2020 đến hết thời hạn còn lại của Hợp đồng mua bán điện đã ký.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:36",
+            "block:37",
+            "block:38"
+          ],
+          "quote": "8. Điều 13 được sửa đổi như sau:\n''Điều 13. Quy định về chuyển tiếp\nCác dự án  điện sinh khối đã vận hành phát điện trước ngày 25 tháng 4 năm 2020 được ký lại Hợp đồng mua bán điện với Bên mua điện để được áp dụng giá mua bán điện quy định tại khoản 9 Điều 1 Quyết định số 08/2020/QĐ-TTg kể từ ngày 25 tháng 4 năm 2020 đến hết thời hạn còn lại của Hợp đồng mua bán điện đã ký.''"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:106",
+            "block:107"
+          ],
+          "quote": "Điều 13. Điều khoản chuyển tiếp\nĐối với các hợp đồng mua bán điện được ký trước thời điểm Thông tư này có hiệu lực, hai bên có trách nhiệm thỏa thuận, ký kết phụ lục sửa đổi theo quy định của Thông tư này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_022:9",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:43"
+        ],
+        "quote": "3. Bãi bỏ khoản 4 Điều 2, Điều 3, Điều 4, khoản 2 Điều 5, Điều 8, điểm c khoản 2, khoản 4 Điều 12, Phụ lục I, Phụ lục II tại Thông tư số 44/2015/TT-BCT ngày 09 tháng 12 năm 2015;"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 2 / khoản 4",
+      "target_unit_ids": [
+        "v1:n7"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "4. Các tổ chức phát triển dự án điện sinh khối để kinh doanh điện.",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:43"
+          ],
+          "quote": "3. Bãi bỏ khoản 4 Điều 2, Điều 3, Điều 4, khoản 2 Điều 5, Điều 8, điểm c khoản 2, khoản 4 Điều 12, Phụ lục I, Phụ lục II tại Thông tư số 44/2015/TT-BCT ngày 09 tháng 12 năm 2015;"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:23"
+          ],
+          "quote": "4. Các tổ chức phát triển dự án điện sinh khối để kinh doanh điện."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_022:10",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:43"
+        ],
+        "quote": "3. Bãi bỏ khoản 4 Điều 2, Điều 3, Điều 4, khoản 2 Điều 5, Điều 8, điểm c khoản 2, khoản 4 Điều 12, Phụ lục I, Phụ lục II tại Thông tư số 44/2015/TT-BCT ngày 09 tháng 12 năm 2015;"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 3",
+      "target_unit_ids": [
+        "v1:n9"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 3. Bổ sung, điều chỉnh dự án điện sinh khối vào quy hoạch phát triển và sử dụng năng lượng sinh khối\n1. Chủ đầu tư dự án điện sinh khối lập hồ sơ đề xuất dự án điện sinh khối theo quy định của pháp luật về đầu tư xây dựng công trình gửi Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương (sau đây gọi là UBND cấp tỉnh) nơi đặt dự án. Trên cơ sở đề xuất dự án, UBND cấp tỉnh lập Hồ sơ đề nghị bổ sung dự án vào quy hoạch phát triển và sử dụng năng lượng sinh khối (sau đây gọi là Hồ sơ đề nghị bổ sung quy hoạch) theo quy định tại Điều 4 Thông tư này gửi Bộ Công Thương.\n2. Trường hợp hồ sơ chưa đầy đủ, hợp lệ, trong thời hạn 05 (năm) ngày làm việc kể từ khi nhận được hồ sơ, Bộ Công Thương (Tổng cục Năng lượng) có văn bản yêu cầu bổ sung Hồ sơ.\n3. Tổng cục Năng lượng chịu trách nhiệm tổ chức thẩm định Hồ sơ đề nghị bổ sung quy hoạch trong vòng 30 (ba mươi) ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ. Trong trường hợp cần thiết, Tổng cục Năng lượng được phép thuê tư vấn thẩm định, tư vấn phản biện phục vụ công tác thẩm định. Trên cơ sở kết quả thẩm định, Tổng cục Năng lượng báo cáo Bộ trưởng Bộ Công Thương xem xét, phê duyệt hoặc trình Thủ tướng Chính phủ phê duyệt.",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:43"
+          ],
+          "quote": "3. Bãi bỏ khoản 4 Điều 2, Điều 3, Điều 4, khoản 2 Điều 5, Điều 8, điểm c khoản 2, khoản 4 Điều 12, Phụ lục I, Phụ lục II tại Thông tư số 44/2015/TT-BCT ngày 09 tháng 12 năm 2015;"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:27",
+            "block:28",
+            "block:29",
+            "block:30"
+          ],
+          "quote": "Điều 3. Bổ sung, điều chỉnh dự án điện sinh khối vào quy hoạch phát triển và sử dụng năng lượng sinh khối\n1. Chủ đầu tư dự án điện sinh khối lập hồ sơ đề xuất dự án điện sinh khối theo quy định của pháp luật về đầu tư xây dựng công trình gửi Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương (sau đây gọi là UBND cấp tỉnh) nơi đặt dự án. Trên cơ sở đề xuất dự án, UBND cấp tỉnh lập Hồ sơ đề nghị bổ sung dự án vào quy hoạch phát triển và sử dụng năng lượng sinh khối (sau đây gọi là Hồ sơ đề nghị bổ sung quy hoạch) theo quy định tại Điều 4 Thông tư này gửi Bộ Công Thương.\n2. Trường hợp hồ sơ chưa đầy đủ, hợp lệ, trong thời hạn 05 (năm) ngày làm việc kể từ khi nhận được hồ sơ, Bộ Công Thương (Tổng cục Năng lượng) có văn bản yêu cầu bổ sung Hồ sơ.\n3. Tổng cục Năng lượng chịu trách nhiệm tổ chức thẩm định Hồ sơ đề nghị bổ sung quy hoạch trong vòng 30 (ba mươi) ngày làm việc kể từ ngày nhận đủ hồ sơ hợp lệ. Trong trường hợp cần thiết, Tổng cục Năng lượng được phép thuê tư vấn thẩm định, tư vấn phản biện phục vụ công tác thẩm định. Trên cơ sở kết quả thẩm định, Tổng cục Năng lượng báo cáo Bộ trưởng Bộ Công Thương xem xét, phê duyệt hoặc trình Thủ tướng Chính phủ phê duyệt."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_022:11",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:43"
+        ],
+        "quote": "3. Bãi bỏ khoản 4 Điều 2, Điều 3, Điều 4, khoản 2 Điều 5, Điều 8, điểm c khoản 2, khoản 4 Điều 12, Phụ lục I, Phụ lục II tại Thông tư số 44/2015/TT-BCT ngày 09 tháng 12 năm 2015;"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 4",
+      "target_unit_ids": [
+        "v1:n13"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 4. Hồ sơ đề nghị bổ sung dự án vào quy hoạch phát triển và sử dụng năng lượng sinh khối\nHồ sơ đề nghị bổ sung dự án vào quy hoạch phát triển và sử dụng năng lượng sinh khối bao gồm:\n1. Tờ trình của Chủ tịch UBND cấp tỉnh đề nghị bổ sung dự án vào quy hoạch phát triển và sử dụng năng lượng sinh khối.\n2. Thông tin cơ bản về chủ đầu tư: Các tài liệu về tư cách pháp lý, đăng ký kinh doanh, nhân sự chủ chốt, kinh nghiệm thực hiện dự án, năng lực tài chính, kỹ thuật, trong đó cần kê khai danh sách các dự án đã thực hiện (bao gồm các dự án công nghiệp và dự án điện, nếu có).\n3. Thông tin về dự án điện sinh khối đề xuất\na) Loại sinh khối và khả năng cung cấp;\nb) Sự cần thiết phải đầu tư xây dựng dự án, các điều kiện thuận lợi và khó khăn, chế độ khai thác và sử dụng tài nguyên quốc gia (nếu có);\nc) Mô tả dự án: vị trí, quy mô và diện tích xây dựng công trình, các hạng mục công trình thuộc dự án; các nội dung về quy hoạch ngành, quy hoạch xây dựng của địa phương;\nd) Sơ bộ các giải pháp thực hiện, bao gồm: phương án kỹ thuật, công nghệ và công suất; phương án đấu nối hạ tầng kỹ thuật; phương án lắp đặt thiết bị; tiến độ thực hiện và hình thức quản lý dự án; phương án chung về bồi thường tái định cư và phương án hỗ trợ xây dựng hạ tầng kỹ thuật (nếu có); kế hoạch và phương án chi phí;\nđ) Đánh giá tác động môi trường, các giải pháp phòng cháy, chữa cháy và các yêu cầu về an ninh, quốc phòng;\ne) Tổng mức đầu tư của dự án; khả năng thu xếp vốn, nguồn vốn và khả năng cấp vốn theo tiến độ; phân tích đánh giá hiệu quả kinh tế - tài chính, hiệu quả xã hội của dự án.\n4. Ý kiến của Tổng Công ty điện lực vùng hoặc đơn vị truyền tải điện (nếu đấu nối vào hệ thống điện truyền tải) về Hồ sơ đề nghị bổ sung quy hoạch.",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:43"
+          ],
+          "quote": "3. Bãi bỏ khoản 4 Điều 2, Điều 3, Điều 4, khoản 2 Điều 5, Điều 8, điểm c khoản 2, khoản 4 Điều 12, Phụ lục I, Phụ lục II tại Thông tư số 44/2015/TT-BCT ngày 09 tháng 12 năm 2015;"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:31",
+            "block:32",
+            "block:33",
+            "block:34",
+            "block:35",
+            "block:36",
+            "block:37",
+            "block:38",
+            "block:39",
+            "block:40",
+            "block:41",
+            "block:42"
+          ],
+          "quote": "Điều 4. Hồ sơ đề nghị bổ sung dự án vào quy hoạch phát triển và sử dụng năng lượng sinh khối\nHồ sơ đề nghị bổ sung dự án vào quy hoạch phát triển và sử dụng năng lượng sinh khối bao gồm:\n1. Tờ trình của Chủ tịch UBND cấp tỉnh đề nghị bổ sung dự án vào quy hoạch phát triển và sử dụng năng lượng sinh khối.\n2. Thông tin cơ bản về chủ đầu tư: Các tài liệu về tư cách pháp lý, đăng ký kinh doanh, nhân sự chủ chốt, kinh nghiệm thực hiện dự án, năng lực tài chính, kỹ thuật, trong đó cần kê khai danh sách các dự án đã thực hiện (bao gồm các dự án công nghiệp và dự án điện, nếu có).\n3. Thông tin về dự án điện sinh khối đề xuất\na) Loại sinh khối và khả năng cung cấp;\nb) Sự cần thiết phải đầu tư xây dựng dự án, các điều kiện thuận lợi và khó khăn, chế độ khai thác và sử dụng tài nguyên quốc gia (nếu có);\nc) Mô tả dự án: vị trí, quy mô và diện tích xây dựng công trình, các hạng mục công trình thuộc dự án; các nội dung về quy hoạch ngành, quy hoạch xây dựng của địa phương;\nd) Sơ bộ các giải pháp thực hiện, bao gồm: phương án kỹ thuật, công nghệ và công suất; phương án đấu nối hạ tầng kỹ thuật; phương án lắp đặt thiết bị; tiến độ thực hiện và hình thức quản lý dự án; phương án chung về bồi thường tái định cư và phương án hỗ trợ xây dựng hạ tầng kỹ thuật (nếu có); kế hoạch và phương án chi phí;\nđ) Đánh giá tác động môi trường, các giải pháp phòng cháy, chữa cháy và các yêu cầu về an ninh, quốc phòng;\ne) Tổng mức đầu tư của dự án; khả năng thu xếp vốn, nguồn vốn và khả năng cấp vốn theo tiến độ; phân tích đánh giá hiệu quả kinh tế - tài chính, hiệu quả xã hội của dự án.\n4. Ý kiến của Tổng Công ty điện lực vùng hoặc đơn vị truyền tải điện (nếu đấu nối vào hệ thống điện truyền tải) về Hồ sơ đề nghị bổ sung quy hoạch."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_022:12",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:43"
+        ],
+        "quote": "3. Bãi bỏ khoản 4 Điều 2, Điều 3, Điều 4, khoản 2 Điều 5, Điều 8, điểm c khoản 2, khoản 4 Điều 12, Phụ lục I, Phụ lục II tại Thông tư số 44/2015/TT-BCT ngày 09 tháng 12 năm 2015;"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 5 / khoản 2",
+      "target_unit_ids": [
+        "v1:n26"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "2. Đối với các dự án điện sinh khối được phân kỳ đầu tư theo các giai đoạn khác nhau, chủ đầu tư có trách nhiệm lập dự án đầu tư theo từng giai đoạn dự án. Trường hợp thời điểm vào vận hành của dự án dự kiến có sai lệch quá 06 (sáu) tháng so với tiến độ quy định trong quy hoạch phát triển và sử dụng năng lượng sinh khối, nhà đầu tư có trách nhiệm báo cáo UBND cấp tỉnh và Tổng cục Năng lượng - Bộ Công Thương.",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:43"
+          ],
+          "quote": "3. Bãi bỏ khoản 4 Điều 2, Điều 3, Điều 4, khoản 2 Điều 5, Điều 8, điểm c khoản 2, khoản 4 Điều 12, Phụ lục I, Phụ lục II tại Thông tư số 44/2015/TT-BCT ngày 09 tháng 12 năm 2015;"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:45"
+          ],
+          "quote": "2. Đối với các dự án điện sinh khối được phân kỳ đầu tư theo các giai đoạn khác nhau, chủ đầu tư có trách nhiệm lập dự án đầu tư theo từng giai đoạn dự án. Trường hợp thời điểm vào vận hành của dự án dự kiến có sai lệch quá 06 (sáu) tháng so với tiến độ quy định trong quy hoạch phát triển và sử dụng năng lượng sinh khối, nhà đầu tư có trách nhiệm báo cáo UBND cấp tỉnh và Tổng cục Năng lượng - Bộ Công Thương."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_022:13",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:43"
+        ],
+        "quote": "3. Bãi bỏ khoản 4 Điều 2, Điều 3, Điều 4, khoản 2 Điều 5, Điều 8, điểm c khoản 2, khoản 4 Điều 12, Phụ lục I, Phụ lục II tại Thông tư số 44/2015/TT-BCT ngày 09 tháng 12 năm 2015;"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 8",
+      "target_unit_ids": [
+        "v1:n45"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 8. Trình tự xây dựng, phê duyệt và công bố Biểu giá chi phí tránh được áp dụng cho các dự án điện sinh khối\n1. Trước ngày 31 tháng 10 hàng năm, Đơn vị vận hành hệ thống điện và thị trường điện có trách nhiệm chủ trì, phối hợp với Bên mua, Bên bán và các nhà máy điện khác để cập nhật cơ sở dữ liệu, thực hiện tính toán Chi phí tránh được của hệ thống điện quốc gia (Chi phí tránh được) được quy định tại Quyết định số 24/2014/QĐ-TTg ngày 24 tháng 03 năm 2014 của Thủ tướng Chính phủ về cơ chế hỗ trợ phát triển các dự án điện sinh khối tại Việt Nam cho năm kế tiếp theo phương pháp quy định tại Phụ lục II ban hành kèm theo Thông tư này, trình Cục Điều tiết điện lực.\n2. Trước ngày 30 tháng 11 hàng năm, Cục Điều tiết điện lực có trách nhiệm chủ trì phối hợp với Tổng cục Năng lượng thẩm định các thông số đầu vào, kết quả tính toán Chi phí tránh được hàng năm do Đơn vị vận hành hệ thống điện và thị trường điện lập để trình Bộ trưởng Bộ Công Thương xem xét, thông qua. Trường hợp cần thiết, Cục Điều tiết điện lực có thể tham vấn các tổ chức, cá nhân có liên quan trong quá trình thẩm định.\n3. Trước ngày 20 tháng 12 hàng năm, Tổng cục Năng lượng có trách nhiệm:\na) Nghiên cứu, đề xuất trình Bộ trưởng Bộ Công Thương xem xét, ban hành Biểu giá chi phí tránh được (xác định các hệ số k1, k2 trong Phụ lục I) áp dụng cho các dự án điện sinh khối ở mức hợp lý nhằm khuyến khích sản xuất điện từ năng lượng sinh khối, đồng thời đảm bảo phù hợp với điều kiện kinh tế - xã hội của đất nước trong từng giai đoạn;\nb) Trong thời hạn 02 (hai) ngày kể từ ngày Biểu giá áp dụng cho các dự án điện được ban hành, Tổng cục Năng lượng có trách nhiệm công bố cho năm tiếp theo trên trang thông tin điện tử của Tổng cục Năng lượng và của Bộ Công Thương.\n5. Trong trường hợp Biểu giá áp dụng cho các dự án điện sinh khối chưa được công bố, tạm thời áp dụng Biểu giá của năm trước cho đến khi Biểu giá áp dụng cho các dự án điện sinh khối mới được công bố. Phần chênh lệch do thanh toán theo Biểu giá cũ và Biểu giá mới sẽ được các bên hoàn lại cho nhau trong lần thanh toán đầu tiên khi áp dụng Biểu giá mới.",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:43"
+          ],
+          "quote": "3. Bãi bỏ khoản 4 Điều 2, Điều 3, Điều 4, khoản 2 Điều 5, Điều 8, điểm c khoản 2, khoản 4 Điều 12, Phụ lục I, Phụ lục II tại Thông tư số 44/2015/TT-BCT ngày 09 tháng 12 năm 2015;"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:71",
+            "block:72",
+            "block:73",
+            "block:74",
+            "block:75",
+            "block:76",
+            "block:77"
+          ],
+          "quote": "Điều 8. Trình tự xây dựng, phê duyệt và công bố Biểu giá chi phí tránh được áp dụng cho các dự án điện sinh khối\n1. Trước ngày 31 tháng 10 hàng năm, Đơn vị vận hành hệ thống điện và thị trường điện có trách nhiệm chủ trì, phối hợp với Bên mua, Bên bán và các nhà máy điện khác để cập nhật cơ sở dữ liệu, thực hiện tính toán Chi phí tránh được của hệ thống điện quốc gia (Chi phí tránh được) được quy định tại Quyết định số 24/2014/QĐ-TTg ngày 24 tháng 03 năm 2014 của Thủ tướng Chính phủ về cơ chế hỗ trợ phát triển các dự án điện sinh khối tại Việt Nam cho năm kế tiếp theo phương pháp quy định tại Phụ lục II ban hành kèm theo Thông tư này, trình Cục Điều tiết điện lực.\n2. Trước ngày 30 tháng 11 hàng năm, Cục Điều tiết điện lực có trách nhiệm chủ trì phối hợp với Tổng cục Năng lượng thẩm định các thông số đầu vào, kết quả tính toán Chi phí tránh được hàng năm do Đơn vị vận hành hệ thống điện và thị trường điện lập để trình Bộ trưởng Bộ Công Thương xem xét, thông qua. Trường hợp cần thiết, Cục Điều tiết điện lực có thể tham vấn các tổ chức, cá nhân có liên quan trong quá trình thẩm định.\n3. Trước ngày 20 tháng 12 hàng năm, Tổng cục Năng lượng có trách nhiệm:\na) Nghiên cứu, đề xuất trình Bộ trưởng Bộ Công Thương xem xét, ban hành Biểu giá chi phí tránh được (xác định các hệ số k1, k2 trong Phụ lục I) áp dụng cho các dự án điện sinh khối ở mức hợp lý nhằm khuyến khích sản xuất điện từ năng lượng sinh khối, đồng thời đảm bảo phù hợp với điều kiện kinh tế - xã hội của đất nước trong từng giai đoạn;\nb) Trong thời hạn 02 (hai) ngày kể từ ngày Biểu giá áp dụng cho các dự án điện được ban hành, Tổng cục Năng lượng có trách nhiệm công bố cho năm tiếp theo trên trang thông tin điện tử của Tổng cục Năng lượng và của Bộ Công Thương.\n5. Trong trường hợp Biểu giá áp dụng cho các dự án điện sinh khối chưa được công bố, tạm thời áp dụng Biểu giá của năm trước cho đến khi Biểu giá áp dụng cho các dự án điện sinh khối mới được công bố. Phần chênh lệch do thanh toán theo Biểu giá cũ và Biểu giá mới sẽ được các bên hoàn lại cho nhau trong lần thanh toán đầu tiên khi áp dụng Biểu giá mới."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_022:14",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:43"
+        ],
+        "quote": "3. Bãi bỏ khoản 4 Điều 2, Điều 3, Điều 4, khoản 2 Điều 5, Điều 8, điểm c khoản 2, khoản 4 Điều 12, Phụ lục I, Phụ lục II tại Thông tư số 44/2015/TT-BCT ngày 09 tháng 12 năm 2015;"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 12 / khoản 2 / điểm c",
+      "target_unit_ids": [
+        "v1:n70"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "c) Bán toàn bộ lượng điện năng trên thanh cái của nhà máy cho Bên mua khi áp dụng Biểu giá chi phí tránh được;",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:43"
+          ],
+          "quote": "3. Bãi bỏ khoản 4 Điều 2, Điều 3, Điều 4, khoản 2 Điều 5, Điều 8, điểm c khoản 2, khoản 4 Điều 12, Phụ lục I, Phụ lục II tại Thông tư số 44/2015/TT-BCT ngày 09 tháng 12 năm 2015;"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:99"
+          ],
+          "quote": "c) Bán toàn bộ lượng điện năng trên thanh cái của nhà máy cho Bên mua khi áp dụng Biểu giá chi phí tránh được;"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_022:15",
+      "operation": "REPEAL",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:43"
+        ],
+        "quote": "3. Bãi bỏ khoản 4 Điều 2, Điều 3, Điều 4, khoản 2 Điều 5, Điều 8, điểm c khoản 2, khoản 4 Điều 12, Phụ lục I, Phụ lục II tại Thông tư số 44/2015/TT-BCT ngày 09 tháng 12 năm 2015;"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 12 / khoản 4",
+      "target_unit_ids": [
+        "v1:n76"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "4. Đơn vị vận hành hệ thống điện và thị trường điện có trách nhiệm hàng năm, tính toán Chi phí tránh được, trình Cục Điều tiết điện lực.",
+      "after_text": null,
+      "after_basis": "ABSENT",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:43"
+          ],
+          "quote": "3. Bãi bỏ khoản 4 Điều 2, Điều 3, Điều 4, khoản 2 Điều 5, Điều 8, điểm c khoản 2, khoản 4 Điều 12, Phụ lục I, Phụ lục II tại Thông tư số 44/2015/TT-BCT ngày 09 tháng 12 năm 2015;"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:105"
+          ],
+          "quote": "4. Đơn vị vận hành hệ thống điện và thị trường điện có trách nhiệm hàng năm, tính toán Chi phí tránh được, trình Cục Điều tiết điện lực."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "case_id": "case_034",
+  "revision": "draft",
+  "sources": {
+    "v1": {
+      "number": "40/2017/QĐ-UBND"
+    },
+    "s": {
+      "number": "36/2020/QĐ-UBND"
+    },
+    "vbhn": {
+      "number": null
+    }
+  },
+  "scope_note": "Phí thẩm định hồ sơ, tỉnh Thừa Thiên Huế. Trong file nguồn của S, “Điều 2. Tổ chức thực hiện” dính vào cuối đoạn trích ở khối 15; nhãn chỉ lấy đến dấu ngoặc đóng. Điều 3 của S còn ghi bãi bỏ chính điểm b này, là hệ quả của việc thay thế nên không gán nhãn riêng.",
+  "directives": [
+    {
+      "amendment_id": "case_034:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:12",
+          "block:13",
+          "block:14",
+          "block:15"
+        ],
+        "quote": "Điều 1. Sửa đổi, bổ sung điểm b khoản 1 Điều 1 Quyết định số 40/2017/QĐ-UBND ngày 25 tháng 5 năm 2017 của Ủy ban nhân dân tỉnh về việc quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí thẩm định hồ sơ cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản gắn liền với đất trên địa bàn tỉnh Thừa Thiên Huế như sau:\n“b) Đối tượng miễn nộp phí:\n- Hộ nghèo, người cao tuổi (từ 60 tuổi trở lên), người khuyết tật, người có công với cách mạng, đồng bào dân tộc thiểu số ở các xã có điều kiện kinh tế - xã hội đặc biệt khó khăn.\n- Trường hợp bồi thường bằng đất, giao đất tái định cư khi Nhà nước thu hồi đất.”                                                                                                                                                                                                                                                                                                                                                                                                                                            Điều 2. Tổ chức thực hiện"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 1 / khoản 1 / điểm b",
+      "target_unit_ids": [
+        "v1:n5"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "b) Đối tượng miễn nộp phí:\n- Miễn nộp phí thẩm định hồ sơ cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản gắn liền với đất đối với những trường hợp tặng cho, thừa kế quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất; hộ nghèo, người cao tuổi (từ 60 tuổi trở lên), người khuyết tật, người có công với cách mạng, đồng bào dân tộc thiểu số ở các xã có điều kiện kinh tế - xã hội đặc biệt khó khăn.",
+      "after_text": "b) Đối tượng miễn nộp phí:\n- Hộ nghèo, người cao tuổi (từ 60 tuổi trở lên), người khuyết tật, người có công với cách mạng, đồng bào dân tộc thiểu số ở các xã có điều kiện kinh tế - xã hội đặc biệt khó khăn.\n- Trường hợp bồi thường bằng đất, giao đất tái định cư khi Nhà nước thu hồi đất.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:12",
+            "block:13",
+            "block:14",
+            "block:15"
+          ],
+          "quote": "Điều 1. Sửa đổi, bổ sung điểm b khoản 1 Điều 1 Quyết định số 40/2017/QĐ-UBND ngày 25 tháng 5 năm 2017 của Ủy ban nhân dân tỉnh về việc quy định mức thu, chế độ thu, nộp, quản lý và sử dụng phí thẩm định hồ sơ cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản gắn liền với đất trên địa bàn tỉnh Thừa Thiên Huế như sau:\n“b) Đối tượng miễn nộp phí:\n- Hộ nghèo, người cao tuổi (từ 60 tuổi trở lên), người khuyết tật, người có công với cách mạng, đồng bào dân tộc thiểu số ở các xã có điều kiện kinh tế - xã hội đặc biệt khó khăn.\n- Trường hợp bồi thường bằng đất, giao đất tái định cư khi Nhà nước thu hồi đất.”                                                                                                                                                                                                                                                                                                                                                                                                                                            Điều 2. Tổ chức thực hiện"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:19",
+            "block:20"
+          ],
+          "quote": "b) Đối tượng miễn nộp phí:\n- Miễn nộp phí thẩm định hồ sơ cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản gắn liền với đất đối với những trường hợp tặng cho, thừa kế quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất; hộ nghèo, người cao tuổi (từ 60 tuổi trở lên), người khuyết tật, người có công với cách mạng, đồng bào dân tộc thiểu số ở các xã có điều kiện kinh tế - xã hội đặc biệt khó khăn."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ]
+}

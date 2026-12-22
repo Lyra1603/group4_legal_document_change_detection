@@ -1,0 +1,103 @@
+{
+  "case_id": "case_021",
+  "revision": "draft",
+  "sources": {
+    "v1": {
+      "number": "18/2018/NQ-HĐND"
+    },
+    "s": {
+      "number": "12/2022/NQ-HĐND"
+    },
+    "vbhn": {
+      "number": null
+    }
+  },
+  "scope_note": "Hỗ trợ kinh phí thi hành án dân sự tỉnh Nghệ An. Gán nhãn đủ hai chỉ dẫn của Điều 1. Khoản 2 mới trong S không mang số khoản; giữ nguyên văn S.",
+  "directives": [
+    {
+      "amendment_id": "case_021:1",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:14",
+          "block:15"
+        ],
+        "quote": "1. Bổ sung điểm h vào khoản 1 Điều 2 như sau:\n“h. Công tác theo dõi thi hành án hành chính”"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 2 / khoản 1 / điểm h",
+      "target_unit_ids": [
+        "v1:n8"
+      ],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "h. Công tác theo dõi thi hành án hành chính",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:14",
+            "block:15"
+          ],
+          "quote": "1. Bổ sung điểm h vào khoản 1 Điều 2 như sau:\n“h. Công tác theo dõi thi hành án hành chính”"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_021:2",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:16",
+          "block:17"
+        ],
+        "quote": "2. Sửa đổi khoản 2 Điều 2 như sau:\n“Mức kinh phí hỗ trợ: 2.500.000.000 đồng/năm (Hai tỷ, năm trăm triệu đồng/năm)”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 2 / khoản 2",
+      "target_unit_ids": [
+        "v1:n16"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "2. Mức kinh phí hỗ trợ: 1.000.000.000 đồng/năm (Một tỷ đồng/năm).",
+      "after_text": "2. Mức kinh phí hỗ trợ: 2.500.000.000 đồng/năm (Hai tỷ, năm trăm triệu đồng/năm)",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:16",
+            "block:17"
+          ],
+          "quote": "2. Sửa đổi khoản 2 Điều 2 như sau:\n“Mức kinh phí hỗ trợ: 2.500.000.000 đồng/năm (Hai tỷ, năm trăm triệu đồng/năm)”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:29"
+          ],
+          "quote": "2. Mức kinh phí hỗ trợ: 1.000.000.000 đồng/năm (Một tỷ đồng/năm)."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ]
+}

@@ -1,0 +1,1041 @@
+{
+  "case_id": "case_029",
+  "revision": "draft",
+  "sources": {
+    "v1": {
+      "number": "61/2009/NĐ-CP"
+    },
+    "s": {
+      "number": "135/2013/NĐ-CP"
+    },
+    "vbhn": {
+      "number": null
+    }
+  },
+  "scope_note": "Thừa phát lại. Không gán nhãn: tên Nghị định (Điều 1 của S) và khoản 19 Điều 2 thay cụm từ “thành phố Hồ Chí Minh” trên toàn văn bản mà không nêu Điều.",
+  "directives": [
+    {
+      "amendment_id": "case_029:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:12",
+          "block:13",
+          "block:14"
+        ],
+        "quote": "1. Sửa đổi, bổ sung Điều 1 như sau:\n“Điều 1. Phạm vi điều chỉnh\nNghị định này quy định về Thừa phát lại, Văn phòng Thừa phát lại; phạm vi, thủ tục thực hiện công việc của Thừa phát lại; giải quyết khiếu nại, tố cáo và kiểm sát đối với hoạt động của Thừa phát lại thực hiện thí điểm tại một số tỉnh, thành phố trực thuộc Trung ương”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 1",
+      "target_unit_ids": [
+        "v1:n2"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 1. Phạm vi điều chỉnh\nNghị định này quy định về Thừa phát lại, văn phòng Thừa phát lại; phạm vi, thủ tục thực hiện công việc của Thừa phát lại; giải quyết khiếu nại, tố cáo và kiểm sát đối với hoạt động của Thừa phát lại thực hiện thí điểm tại thành phố Hồ Chí Minh.",
+      "after_text": "Điều 1. Phạm vi điều chỉnh\nNghị định này quy định về Thừa phát lại, Văn phòng Thừa phát lại; phạm vi, thủ tục thực hiện công việc của Thừa phát lại; giải quyết khiếu nại, tố cáo và kiểm sát đối với hoạt động của Thừa phát lại thực hiện thí điểm tại một số tỉnh, thành phố trực thuộc Trung ương",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:12",
+            "block:13",
+            "block:14"
+          ],
+          "quote": "1. Sửa đổi, bổ sung Điều 1 như sau:\n“Điều 1. Phạm vi điều chỉnh\nNghị định này quy định về Thừa phát lại, Văn phòng Thừa phát lại; phạm vi, thủ tục thực hiện công việc của Thừa phát lại; giải quyết khiếu nại, tố cáo và kiểm sát đối với hoạt động của Thừa phát lại thực hiện thí điểm tại một số tỉnh, thành phố trực thuộc Trung ương”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:11",
+            "block:12"
+          ],
+          "quote": "Điều 1. Phạm vi điều chỉnh\nNghị định này quy định về Thừa phát lại, văn phòng Thừa phát lại; phạm vi, thủ tục thực hiện công việc của Thừa phát lại; giải quyết khiếu nại, tố cáo và kiểm sát đối với hoạt động của Thừa phát lại thực hiện thí điểm tại thành phố Hồ Chí Minh."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_029:2",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:15",
+          "block:16",
+          "block:17"
+        ],
+        "quote": "2. Bổ sung Điều 2a như sau:\n“Điều 2a. Thừa phát lại\nThừa phát lại là người có các tiêu chuẩn, được Nhà nước bổ nhiệm và trao quyền để làm các công việc theo quy định của Nghị định này và pháp luật có liên quan”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 2a",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "Điều 2a. Thừa phát lại\nThừa phát lại là người có các tiêu chuẩn, được Nhà nước bổ nhiệm và trao quyền để làm các công việc theo quy định của Nghị định này và pháp luật có liên quan",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:15",
+            "block:16",
+            "block:17"
+          ],
+          "quote": "2. Bổ sung Điều 2a như sau:\n“Điều 2a. Thừa phát lại\nThừa phát lại là người có các tiêu chuẩn, được Nhà nước bổ nhiệm và trao quyền để làm các công việc theo quy định của Nghị định này và pháp luật có liên quan”."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_029:3",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:18",
+          "block:19",
+          "block:20",
+          "block:21",
+          "block:22"
+        ],
+        "quote": "3. Sửa đổi, bổ sung Điều 2 như sau:\n“Điều 2. Giải thích từ ngữ\nTrong Nghị định này, các từ ngữ dưới đây được hiểu như sau:\n1. Vi bằng là văn bản do Thừa phát lại lập, ghi nhận sự kiện, hành vi được dừng làm chứng cứ trong xét xử và trong các quan hệ pháp lý khác.\n2. Tống đạt là việc thông báo, giao nhận các văn bản của Tòa án và cơ quan thi hành án dân sự do Thừa phát lại thực hiện theo quy định của pháp luật”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 2",
+      "target_unit_ids": [
+        "v1:n3"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 2. Giải thích từ ngữ\nTrong Nghị định này, các từ ngữ dưới đây được hiểu như sau:\n1. Thừa phát lại là người được Nhà nước bổ nhiệm để làm các công việc về thi hành án dân sự, tống đạt giấy tờ, lập vi bằng và các công việc khác theo quy định của Nghị định và pháp luật có liên quan.\n2. Vi bằng là văn bản do Thừa phát lại lập, ghi nhận sự kiện, hành vi được dùng làm chứng cứ trong xét xử và trong các quan hệ pháp lý khác.\n3. Tống đạt là việc thông báo, giao nhận các văn bản của Tòa án và Cơ quan thi hành án dân sự do Thừa phát lại thực hiện theo quy định của pháp luật.",
+      "after_text": "Điều 2. Giải thích từ ngữ\nTrong Nghị định này, các từ ngữ dưới đây được hiểu như sau:\n1. Vi bằng là văn bản do Thừa phát lại lập, ghi nhận sự kiện, hành vi được dừng làm chứng cứ trong xét xử và trong các quan hệ pháp lý khác.\n2. Tống đạt là việc thông báo, giao nhận các văn bản của Tòa án và cơ quan thi hành án dân sự do Thừa phát lại thực hiện theo quy định của pháp luật",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:18",
+            "block:19",
+            "block:20",
+            "block:21",
+            "block:22"
+          ],
+          "quote": "3. Sửa đổi, bổ sung Điều 2 như sau:\n“Điều 2. Giải thích từ ngữ\nTrong Nghị định này, các từ ngữ dưới đây được hiểu như sau:\n1. Vi bằng là văn bản do Thừa phát lại lập, ghi nhận sự kiện, hành vi được dừng làm chứng cứ trong xét xử và trong các quan hệ pháp lý khác.\n2. Tống đạt là việc thông báo, giao nhận các văn bản của Tòa án và cơ quan thi hành án dân sự do Thừa phát lại thực hiện theo quy định của pháp luật”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:13",
+            "block:14",
+            "block:15",
+            "block:16",
+            "block:17"
+          ],
+          "quote": "Điều 2. Giải thích từ ngữ\nTrong Nghị định này, các từ ngữ dưới đây được hiểu như sau:\n1. Thừa phát lại là người được Nhà nước bổ nhiệm để làm các công việc về thi hành án dân sự, tống đạt giấy tờ, lập vi bằng và các công việc khác theo quy định của Nghị định và pháp luật có liên quan.\n2. Vi bằng là văn bản do Thừa phát lại lập, ghi nhận sự kiện, hành vi được dùng làm chứng cứ trong xét xử và trong các quan hệ pháp lý khác.\n3. Tống đạt là việc thông báo, giao nhận các văn bản của Tòa án và Cơ quan thi hành án dân sự do Thừa phát lại thực hiện theo quy định của pháp luật."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_029:4",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:23",
+          "block:24",
+          "block:25"
+        ],
+        "quote": "4. Sửa đổi, bổ sung khoản 2, Điều 7 như sau:\n“2. Chi phí lập vi bằng và xác minh điều kiện thi hành án do người yêu cầu và Văn phòng Thừa phát lại thỏa thuận theo công việc thực hiện hoặc theo giờ làm việc.\nVăn phòng Thừa phát lại và người yêu cầu có thể thỏa thuận thêm về các khoản chi phí thực tế phát sinh gồm: chi phí đi lại; phí dịch vụ cho các cơ quan cung cấp thông tin nếu có; chi phí cho người làm chứng, người tham gia hoặc chi phí khác nếu có”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 7 / khoản 2",
+      "target_unit_ids": [
+        "v1:n25"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "2. Chi phí lập vi bằng và xác minh điều kiện thi hành án do người yêu cầu và văn phòng Thừa phát lại thỏa thuận theo công việc thực hiện hoặc theo giờ làm việc.\nVăn phòng Thừa phát lại và người yêu cầu có thể thỏa thuận thêm về các khoản chi phí thực tế phát sinh gồm: chi phí đi lại; phí dịch vụ cho các cơ quan cung cấp thông tin nếu có; tiền bồi dưỡng người làm chứng, người tham gia hoặc chi phí khác nếu có.",
+      "after_text": "2. Chi phí lập vi bằng và xác minh điều kiện thi hành án do người yêu cầu và Văn phòng Thừa phát lại thỏa thuận theo công việc thực hiện hoặc theo giờ làm việc.\nVăn phòng Thừa phát lại và người yêu cầu có thể thỏa thuận thêm về các khoản chi phí thực tế phát sinh gồm: chi phí đi lại; phí dịch vụ cho các cơ quan cung cấp thông tin nếu có; chi phí cho người làm chứng, người tham gia hoặc chi phí khác nếu có",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:23",
+            "block:24",
+            "block:25"
+          ],
+          "quote": "4. Sửa đổi, bổ sung khoản 2, Điều 7 như sau:\n“2. Chi phí lập vi bằng và xác minh điều kiện thi hành án do người yêu cầu và Văn phòng Thừa phát lại thỏa thuận theo công việc thực hiện hoặc theo giờ làm việc.\nVăn phòng Thừa phát lại và người yêu cầu có thể thỏa thuận thêm về các khoản chi phí thực tế phát sinh gồm: chi phí đi lại; phí dịch vụ cho các cơ quan cung cấp thông tin nếu có; chi phí cho người làm chứng, người tham gia hoặc chi phí khác nếu có”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:36",
+            "block:37"
+          ],
+          "quote": "2. Chi phí lập vi bằng và xác minh điều kiện thi hành án do người yêu cầu và văn phòng Thừa phát lại thỏa thuận theo công việc thực hiện hoặc theo giờ làm việc.\nVăn phòng Thừa phát lại và người yêu cầu có thể thỏa thuận thêm về các khoản chi phí thực tế phát sinh gồm: chi phí đi lại; phí dịch vụ cho các cơ quan cung cấp thông tin nếu có; tiền bồi dưỡng người làm chứng, người tham gia hoặc chi phí khác nếu có."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_029:5",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:26",
+          "block:27",
+          "block:28",
+          "block:29",
+          "block:30",
+          "block:31",
+          "block:32",
+          "block:33",
+          "block:34"
+        ],
+        "quote": "5. Sửa đổi, bổ sung điểm c khoản 3 và khoản 6, Điều 15 như sau:\n“c) Thư ký nghiệp vụ Thừa phát lại là nhân viên Văn phòng Thừa phát lại giúp Thừa phát lại thực hiện các công việc nghiệp vụ pháp lý theo quy định. Thư ký nghiệp vụ Thừa phát lại phải có các tiêu chuẩn quy định tại khoản 1, khoản 2 và khoản 6, Điều 10 của Nghị định này và phải có trình độ từ trung cấp luật trở lên.\n6. Chế độ thông tin, báo cáo của Văn phòng Thừa phát lại được thực hiện như sau:\na) Định kỳ quý và hàng năm, Văn phòng Thừa phát lại báo cáo Sở Tư pháp và Tổng cục Thi hành án dân sự, Bộ Tư pháp về tổ chức và hoạt động của mình.\nĐịnh kỳ 6 tháng và hàng năm, Sở Tư pháp có trách nhiệm báo cáo Ủy ban nhân dân cấp tỉnh và Bộ Tư pháp về tổ chức và hoạt động của các Văn phòng Thừa phát lại tại địa phương.\nNgoài báo cáo định kỳ, Văn phòng Thừa phát lại báo cáo đột xuất theo yêu cầu của Sở Tư pháp và Tổng cục Thi hành án dân sự, Bộ Tư pháp; Sở Tư pháp thực hiện các báo cáo đột xuất theo yêu cầu của Ủy ban nhân dân cấp tỉnh và Bộ Tư pháp.\nHàng năm, Ủy ban nhân dân cấp tỉnh báo cáo Bộ Tư pháp về tình hình thực hiện thí điểm chế định Thừa phát lại tại địa phương.\nb) Ngoài báo cáo về tổ chức và hoạt động quy định tại điểm a khoản 6 của Điều này, Văn phòng Thừa phát lại thực hiện việc báo cáo để phục vụ cho công tác thanh tra, kiểm tra, kiểm sát, giám sát, quản lý tài chính, thuế theo quy định của pháp luật.\nc) Bộ Tư pháp quy định sổ sách, biểu mẫu nghiệp vụ, chế độ thông tin, báo cáo của Văn phòng Thừa phát lại”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 15 / khoản 3 / điểm c",
+      "target_unit_ids": [
+        "v1:n91"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "c) Thư ký nghiệp vụ Thừa phát lại là nhân viên văn phòng Thừa phát lại giúp Thừa phát lại thực hiện các công việc nghiệp vụ pháp lý. Thư ký nghiệp vụ Thừa phát lại phải có các tiêu chuẩn quy định tại khoản 1, khoản 2, khoản 3 và khoản 6 Điều 10 của Nghị định này.",
+      "after_text": "c) Thư ký nghiệp vụ Thừa phát lại là nhân viên Văn phòng Thừa phát lại giúp Thừa phát lại thực hiện các công việc nghiệp vụ pháp lý theo quy định. Thư ký nghiệp vụ Thừa phát lại phải có các tiêu chuẩn quy định tại khoản 1, khoản 2 và khoản 6, Điều 10 của Nghị định này và phải có trình độ từ trung cấp luật trở lên.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:26",
+            "block:27",
+            "block:28",
+            "block:29",
+            "block:30",
+            "block:31",
+            "block:32",
+            "block:33",
+            "block:34"
+          ],
+          "quote": "5. Sửa đổi, bổ sung điểm c khoản 3 và khoản 6, Điều 15 như sau:\n“c) Thư ký nghiệp vụ Thừa phát lại là nhân viên Văn phòng Thừa phát lại giúp Thừa phát lại thực hiện các công việc nghiệp vụ pháp lý theo quy định. Thư ký nghiệp vụ Thừa phát lại phải có các tiêu chuẩn quy định tại khoản 1, khoản 2 và khoản 6, Điều 10 của Nghị định này và phải có trình độ từ trung cấp luật trở lên.\n6. Chế độ thông tin, báo cáo của Văn phòng Thừa phát lại được thực hiện như sau:\na) Định kỳ quý và hàng năm, Văn phòng Thừa phát lại báo cáo Sở Tư pháp và Tổng cục Thi hành án dân sự, Bộ Tư pháp về tổ chức và hoạt động của mình.\nĐịnh kỳ 6 tháng và hàng năm, Sở Tư pháp có trách nhiệm báo cáo Ủy ban nhân dân cấp tỉnh và Bộ Tư pháp về tổ chức và hoạt động của các Văn phòng Thừa phát lại tại địa phương.\nNgoài báo cáo định kỳ, Văn phòng Thừa phát lại báo cáo đột xuất theo yêu cầu của Sở Tư pháp và Tổng cục Thi hành án dân sự, Bộ Tư pháp; Sở Tư pháp thực hiện các báo cáo đột xuất theo yêu cầu của Ủy ban nhân dân cấp tỉnh và Bộ Tư pháp.\nHàng năm, Ủy ban nhân dân cấp tỉnh báo cáo Bộ Tư pháp về tình hình thực hiện thí điểm chế định Thừa phát lại tại địa phương.\nb) Ngoài báo cáo về tổ chức và hoạt động quy định tại điểm a khoản 6 của Điều này, Văn phòng Thừa phát lại thực hiện việc báo cáo để phục vụ cho công tác thanh tra, kiểm tra, kiểm sát, giám sát, quản lý tài chính, thuế theo quy định của pháp luật.\nc) Bộ Tư pháp quy định sổ sách, biểu mẫu nghiệp vụ, chế độ thông tin, báo cáo của Văn phòng Thừa phát lại”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:115"
+          ],
+          "quote": "c) Thư ký nghiệp vụ Thừa phát lại là nhân viên văn phòng Thừa phát lại giúp Thừa phát lại thực hiện các công việc nghiệp vụ pháp lý. Thư ký nghiệp vụ Thừa phát lại phải có các tiêu chuẩn quy định tại khoản 1, khoản 2, khoản 3 và khoản 6 Điều 10 của Nghị định này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_029:6",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:26",
+          "block:27",
+          "block:28",
+          "block:29",
+          "block:30",
+          "block:31",
+          "block:32",
+          "block:33",
+          "block:34"
+        ],
+        "quote": "5. Sửa đổi, bổ sung điểm c khoản 3 và khoản 6, Điều 15 như sau:\n“c) Thư ký nghiệp vụ Thừa phát lại là nhân viên Văn phòng Thừa phát lại giúp Thừa phát lại thực hiện các công việc nghiệp vụ pháp lý theo quy định. Thư ký nghiệp vụ Thừa phát lại phải có các tiêu chuẩn quy định tại khoản 1, khoản 2 và khoản 6, Điều 10 của Nghị định này và phải có trình độ từ trung cấp luật trở lên.\n6. Chế độ thông tin, báo cáo của Văn phòng Thừa phát lại được thực hiện như sau:\na) Định kỳ quý và hàng năm, Văn phòng Thừa phát lại báo cáo Sở Tư pháp và Tổng cục Thi hành án dân sự, Bộ Tư pháp về tổ chức và hoạt động của mình.\nĐịnh kỳ 6 tháng và hàng năm, Sở Tư pháp có trách nhiệm báo cáo Ủy ban nhân dân cấp tỉnh và Bộ Tư pháp về tổ chức và hoạt động của các Văn phòng Thừa phát lại tại địa phương.\nNgoài báo cáo định kỳ, Văn phòng Thừa phát lại báo cáo đột xuất theo yêu cầu của Sở Tư pháp và Tổng cục Thi hành án dân sự, Bộ Tư pháp; Sở Tư pháp thực hiện các báo cáo đột xuất theo yêu cầu của Ủy ban nhân dân cấp tỉnh và Bộ Tư pháp.\nHàng năm, Ủy ban nhân dân cấp tỉnh báo cáo Bộ Tư pháp về tình hình thực hiện thí điểm chế định Thừa phát lại tại địa phương.\nb) Ngoài báo cáo về tổ chức và hoạt động quy định tại điểm a khoản 6 của Điều này, Văn phòng Thừa phát lại thực hiện việc báo cáo để phục vụ cho công tác thanh tra, kiểm tra, kiểm sát, giám sát, quản lý tài chính, thuế theo quy định của pháp luật.\nc) Bộ Tư pháp quy định sổ sách, biểu mẫu nghiệp vụ, chế độ thông tin, báo cáo của Văn phòng Thừa phát lại”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 15 / khoản 6",
+      "target_unit_ids": [
+        "v1:n96"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "6. Bộ Tư pháp quy định hệ thống sổ sách, biểu mẫu nghiệp vụ, chế độ thông tin, báo cáo của văn phòng Thừa phát lại.",
+      "after_text": "6. Chế độ thông tin, báo cáo của Văn phòng Thừa phát lại được thực hiện như sau:\na) Định kỳ quý và hàng năm, Văn phòng Thừa phát lại báo cáo Sở Tư pháp và Tổng cục Thi hành án dân sự, Bộ Tư pháp về tổ chức và hoạt động của mình.\nĐịnh kỳ 6 tháng và hàng năm, Sở Tư pháp có trách nhiệm báo cáo Ủy ban nhân dân cấp tỉnh và Bộ Tư pháp về tổ chức và hoạt động của các Văn phòng Thừa phát lại tại địa phương.\nNgoài báo cáo định kỳ, Văn phòng Thừa phát lại báo cáo đột xuất theo yêu cầu của Sở Tư pháp và Tổng cục Thi hành án dân sự, Bộ Tư pháp; Sở Tư pháp thực hiện các báo cáo đột xuất theo yêu cầu của Ủy ban nhân dân cấp tỉnh và Bộ Tư pháp.\nHàng năm, Ủy ban nhân dân cấp tỉnh báo cáo Bộ Tư pháp về tình hình thực hiện thí điểm chế định Thừa phát lại tại địa phương.\nb) Ngoài báo cáo về tổ chức và hoạt động quy định tại điểm a khoản 6 của Điều này, Văn phòng Thừa phát lại thực hiện việc báo cáo để phục vụ cho công tác thanh tra, kiểm tra, kiểm sát, giám sát, quản lý tài chính, thuế theo quy định của pháp luật.\nc) Bộ Tư pháp quy định sổ sách, biểu mẫu nghiệp vụ, chế độ thông tin, báo cáo của Văn phòng Thừa phát lại",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:26",
+            "block:27",
+            "block:28",
+            "block:29",
+            "block:30",
+            "block:31",
+            "block:32",
+            "block:33",
+            "block:34"
+          ],
+          "quote": "5. Sửa đổi, bổ sung điểm c khoản 3 và khoản 6, Điều 15 như sau:\n“c) Thư ký nghiệp vụ Thừa phát lại là nhân viên Văn phòng Thừa phát lại giúp Thừa phát lại thực hiện các công việc nghiệp vụ pháp lý theo quy định. Thư ký nghiệp vụ Thừa phát lại phải có các tiêu chuẩn quy định tại khoản 1, khoản 2 và khoản 6, Điều 10 của Nghị định này và phải có trình độ từ trung cấp luật trở lên.\n6. Chế độ thông tin, báo cáo của Văn phòng Thừa phát lại được thực hiện như sau:\na) Định kỳ quý và hàng năm, Văn phòng Thừa phát lại báo cáo Sở Tư pháp và Tổng cục Thi hành án dân sự, Bộ Tư pháp về tổ chức và hoạt động của mình.\nĐịnh kỳ 6 tháng và hàng năm, Sở Tư pháp có trách nhiệm báo cáo Ủy ban nhân dân cấp tỉnh và Bộ Tư pháp về tổ chức và hoạt động của các Văn phòng Thừa phát lại tại địa phương.\nNgoài báo cáo định kỳ, Văn phòng Thừa phát lại báo cáo đột xuất theo yêu cầu của Sở Tư pháp và Tổng cục Thi hành án dân sự, Bộ Tư pháp; Sở Tư pháp thực hiện các báo cáo đột xuất theo yêu cầu của Ủy ban nhân dân cấp tỉnh và Bộ Tư pháp.\nHàng năm, Ủy ban nhân dân cấp tỉnh báo cáo Bộ Tư pháp về tình hình thực hiện thí điểm chế định Thừa phát lại tại địa phương.\nb) Ngoài báo cáo về tổ chức và hoạt động quy định tại điểm a khoản 6 của Điều này, Văn phòng Thừa phát lại thực hiện việc báo cáo để phục vụ cho công tác thanh tra, kiểm tra, kiểm sát, giám sát, quản lý tài chính, thuế theo quy định của pháp luật.\nc) Bộ Tư pháp quy định sổ sách, biểu mẫu nghiệp vụ, chế độ thông tin, báo cáo của Văn phòng Thừa phát lại”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:120"
+          ],
+          "quote": "6. Bộ Tư pháp quy định hệ thống sổ sách, biểu mẫu nghiệp vụ, chế độ thông tin, báo cáo của văn phòng Thừa phát lại."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_029:7",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:35",
+          "block:36",
+          "block:37",
+          "block:38"
+        ],
+        "quote": "6. Sửa đổi, bổ sung Điều 21 như sau:\n“Điều 21. Thẩm quyền, phạm vi tống đạt\n1. Văn phòng Thừa phát lại được quyền thỏa thuận để tống đạt văn bản của Tòa án, Cơ quan thi hành án dân sự các cấp trên địa bàn tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại, bao gồm: Giấy báo, giấy triệu tập, giấy mời, quyết định đưa vụ án ra xét xử, bản án, quyết định trong trường hợp xét xử vắng mặt đương sự của Tòa án; quyết định về thi hành án, giấy báo, giấy triệu tập của Cơ quan thi hành án dân sự. Trong trường hợp cần thiết, trên cơ sở đề nghị của Tòa án, Cơ quan thi hành án dân sự, Văn phòng Thừa phát lại có thể thỏa thuận để tống đạt các loại văn bản, giấy tờ khác.\n2. Thừa phát lại có quyền thực hiện việc tống đạt các văn bản của Tòa án và Cơ quan thi hành án dân sự tại Khoản 1 của Điều này ngoài địa bàn tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 21",
+      "target_unit_ids": [
+        "v1:n129"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 21. Thẩm quyền, phạm vi tống đạt\n1. Văn phòng Thừa phát lại được quyền thỏa thuận để tống đạt các văn bản của Cơ quan thi hành án dân sự thành phố Hồ Chí Minh, Cơ quan thi hành án dân sự quận, huyện tại thành phố Hồ Chí Minh; Tòa án nhân dân thành phố Hồ Chí Minh và các Tòa án nhân dân quận, huyện tại thành phố Hồ Chí Minh.\n2. Thừa phát lại có quyền thực hiện việc tống đạt các văn bản của Tòa án và Cơ quan thi hành án dân sự tại khoản 1 của Điều này ngoài địa bàn thành phố Hồ Chí Minh.",
+      "after_text": "Điều 21. Thẩm quyền, phạm vi tống đạt\n1. Văn phòng Thừa phát lại được quyền thỏa thuận để tống đạt văn bản của Tòa án, Cơ quan thi hành án dân sự các cấp trên địa bàn tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại, bao gồm: Giấy báo, giấy triệu tập, giấy mời, quyết định đưa vụ án ra xét xử, bản án, quyết định trong trường hợp xét xử vắng mặt đương sự của Tòa án; quyết định về thi hành án, giấy báo, giấy triệu tập của Cơ quan thi hành án dân sự. Trong trường hợp cần thiết, trên cơ sở đề nghị của Tòa án, Cơ quan thi hành án dân sự, Văn phòng Thừa phát lại có thể thỏa thuận để tống đạt các loại văn bản, giấy tờ khác.\n2. Thừa phát lại có quyền thực hiện việc tống đạt các văn bản của Tòa án và Cơ quan thi hành án dân sự tại Khoản 1 của Điều này ngoài địa bàn tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:35",
+            "block:36",
+            "block:37",
+            "block:38"
+          ],
+          "quote": "6. Sửa đổi, bổ sung Điều 21 như sau:\n“Điều 21. Thẩm quyền, phạm vi tống đạt\n1. Văn phòng Thừa phát lại được quyền thỏa thuận để tống đạt văn bản của Tòa án, Cơ quan thi hành án dân sự các cấp trên địa bàn tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại, bao gồm: Giấy báo, giấy triệu tập, giấy mời, quyết định đưa vụ án ra xét xử, bản án, quyết định trong trường hợp xét xử vắng mặt đương sự của Tòa án; quyết định về thi hành án, giấy báo, giấy triệu tập của Cơ quan thi hành án dân sự. Trong trường hợp cần thiết, trên cơ sở đề nghị của Tòa án, Cơ quan thi hành án dân sự, Văn phòng Thừa phát lại có thể thỏa thuận để tống đạt các loại văn bản, giấy tờ khác.\n2. Thừa phát lại có quyền thực hiện việc tống đạt các văn bản của Tòa án và Cơ quan thi hành án dân sự tại Khoản 1 của Điều này ngoài địa bàn tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:162",
+            "block:163",
+            "block:164"
+          ],
+          "quote": "Điều 21. Thẩm quyền, phạm vi tống đạt\n1. Văn phòng Thừa phát lại được quyền thỏa thuận để tống đạt các văn bản của Cơ quan thi hành án dân sự thành phố Hồ Chí Minh, Cơ quan thi hành án dân sự quận, huyện tại thành phố Hồ Chí Minh; Tòa án nhân dân thành phố Hồ Chí Minh và các Tòa án nhân dân quận, huyện tại thành phố Hồ Chí Minh.\n2. Thừa phát lại có quyền thực hiện việc tống đạt các văn bản của Tòa án và Cơ quan thi hành án dân sự tại khoản 1 của Điều này ngoài địa bàn thành phố Hồ Chí Minh."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_029:8",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:39",
+          "block:40",
+          "block:41",
+          "block:42",
+          "block:43",
+          "block:44",
+          "block:45",
+          "block:46",
+          "block:47"
+        ],
+        "quote": "7. Sửa đổi, bổ sung Điều 24 như sau:\n“Điều 24. Thỏa thuận về việc tống đạt\n1. Thỏa thuận tống đạt được ký kết giữa Văn phòng Thừa phát lại với Cơ quan thi hành án dân sự hoặc Tòa án dưới hình thức hợp đồng theo phương thức Tòa án, Cơ quan thi hành án dân sự chuyển giao tất cả các loại văn bản đã thỏa thuận cho Văn phòng Thừa phát lại tống đạt và Văn phòng Thừa phát lại không được từ chối khi được yêu cầu tống đạt. Hợp đồng dịch vụ tống đạt gồm các nội dung chính sau:\na) Văn bản cần tống đạt;\nb) Thời gian thực hiện hợp đồng;\nc) Thủ tục việc tống đạt;\nd) Quyền, nghĩa vụ của các bên;\nđ) Phí thực hiện tống đạt.\n2. Một Cơ quan thi hành án dân sự hoặc một Tòa án chỉ được ký hợp đồng tống đạt với một Văn phòng Thừa phát lại. Một Văn phòng Thừa phát lại có quyền ký hợp đồng tống đạt với nhiều Cơ quan thi hành án dân sự hoặc nhiều Tòa án trên địa bàn tại tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 24",
+      "target_unit_ids": [
+        "v1:n139"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 24. Thỏa thuận về việc tống đạt\n1. Thỏa thuận tống đạt được ký kết giữa văn phòng Thừa phát lại với Cơ quan thi hành án dân sự hoặc Tòa án dưới hình thức hợp đồng và có các nội dung chính sau:\na) Văn bản cần tống đạt; công việc cần thông báo;\nb) Thời gian thực hiện hợp đồng;\nc) Thủ tục việc tống đạt hay thông báo;\nd) Quyền, nghĩa vụ của các bên;\nđ) Phí thực hiện tống đạt.\n2. Một Cơ quan thi hành án dân sự hoặc một Tòa án chỉ được ký hợp đồng với một văn phòng Thừa phát lại. Một văn phòng Thừa phát lại có quyền ký hợp đồng tống đạt với nhiều Cơ quan thi hành án dân sự hoặc nhiều Tòa án tại thành phố Hồ Chí Minh quy định tại Điều 21 của Nghị định này.",
+      "after_text": "Điều 24. Thỏa thuận về việc tống đạt\n1. Thỏa thuận tống đạt được ký kết giữa Văn phòng Thừa phát lại với Cơ quan thi hành án dân sự hoặc Tòa án dưới hình thức hợp đồng theo phương thức Tòa án, Cơ quan thi hành án dân sự chuyển giao tất cả các loại văn bản đã thỏa thuận cho Văn phòng Thừa phát lại tống đạt và Văn phòng Thừa phát lại không được từ chối khi được yêu cầu tống đạt. Hợp đồng dịch vụ tống đạt gồm các nội dung chính sau:\na) Văn bản cần tống đạt;\nb) Thời gian thực hiện hợp đồng;\nc) Thủ tục việc tống đạt;\nd) Quyền, nghĩa vụ của các bên;\nđ) Phí thực hiện tống đạt.\n2. Một Cơ quan thi hành án dân sự hoặc một Tòa án chỉ được ký hợp đồng tống đạt với một Văn phòng Thừa phát lại. Một Văn phòng Thừa phát lại có quyền ký hợp đồng tống đạt với nhiều Cơ quan thi hành án dân sự hoặc nhiều Tòa án trên địa bàn tại tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:39",
+            "block:40",
+            "block:41",
+            "block:42",
+            "block:43",
+            "block:44",
+            "block:45",
+            "block:46",
+            "block:47"
+          ],
+          "quote": "7. Sửa đổi, bổ sung Điều 24 như sau:\n“Điều 24. Thỏa thuận về việc tống đạt\n1. Thỏa thuận tống đạt được ký kết giữa Văn phòng Thừa phát lại với Cơ quan thi hành án dân sự hoặc Tòa án dưới hình thức hợp đồng theo phương thức Tòa án, Cơ quan thi hành án dân sự chuyển giao tất cả các loại văn bản đã thỏa thuận cho Văn phòng Thừa phát lại tống đạt và Văn phòng Thừa phát lại không được từ chối khi được yêu cầu tống đạt. Hợp đồng dịch vụ tống đạt gồm các nội dung chính sau:\na) Văn bản cần tống đạt;\nb) Thời gian thực hiện hợp đồng;\nc) Thủ tục việc tống đạt;\nd) Quyền, nghĩa vụ của các bên;\nđ) Phí thực hiện tống đạt.\n2. Một Cơ quan thi hành án dân sự hoặc một Tòa án chỉ được ký hợp đồng tống đạt với một Văn phòng Thừa phát lại. Một Văn phòng Thừa phát lại có quyền ký hợp đồng tống đạt với nhiều Cơ quan thi hành án dân sự hoặc nhiều Tòa án trên địa bàn tại tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:175",
+            "block:176",
+            "block:177",
+            "block:178",
+            "block:179",
+            "block:180",
+            "block:181",
+            "block:182"
+          ],
+          "quote": "Điều 24. Thỏa thuận về việc tống đạt\n1. Thỏa thuận tống đạt được ký kết giữa văn phòng Thừa phát lại với Cơ quan thi hành án dân sự hoặc Tòa án dưới hình thức hợp đồng và có các nội dung chính sau:\na) Văn bản cần tống đạt; công việc cần thông báo;\nb) Thời gian thực hiện hợp đồng;\nc) Thủ tục việc tống đạt hay thông báo;\nd) Quyền, nghĩa vụ của các bên;\nđ) Phí thực hiện tống đạt.\n2. Một Cơ quan thi hành án dân sự hoặc một Tòa án chỉ được ký hợp đồng với một văn phòng Thừa phát lại. Một văn phòng Thừa phát lại có quyền ký hợp đồng tống đạt với nhiều Cơ quan thi hành án dân sự hoặc nhiều Tòa án tại thành phố Hồ Chí Minh quy định tại Điều 21 của Nghị định này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_029:9",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:48",
+          "block:49",
+          "block:50",
+          "block:51"
+        ],
+        "quote": "8. Sửa đổi, bổ sung Điều 25 như sau:\n“Điều 25. Thẩm quyền, phạm vi lập vi bằng\n1. Thừa phát lại có quyền lập vi bằng đối với các sự kiện, hành vi theo yêu cầu của đương sự, trừ các trường hợp quy định tại Điều 6 của Nghị định này; các trường hợp vi phạm quy định về bảo đảm an ninh, quốc phòng; vi phạm bí mật đời tư theo quy định tại Điều 38 của Bộ luật Dân sự; các trường hợp thuộc thẩm quyền công chứng của tổ chức hành nghề công chứng hoặc thuộc thẩm quyền chứng thực của Ủy ban nhân dân các cấp và các trường hợp khác theo quy định của pháp luật.\n2. Thừa phát lại được lập vi bằng các sự kiện, hành vi xảy ra trên địa bàn tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 25",
+      "target_unit_ids": [
+        "v1:n147"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 25. Thẩm quyền, phạm vi lập vi bằng\n1. Thừa phát lại có quyền lập vi bằng đối với các sự kiện, hành vi theo yêu cầu của đương sự, trừ trường hợp quy định tại Điều 6 của Nghị định này, các trường hợp vi phạm quy định về bảo đảm an ninh, quốc phòng, đời tư, đạo đức xã hội và các trường hợp pháp luật cấm.\n2. Thừa phát lại được lập vi bằng các sự kiện, hành vi xảy ra trên địa bàn thành phố Hồ Chí Minh.",
+      "after_text": "Điều 25. Thẩm quyền, phạm vi lập vi bằng\n1. Thừa phát lại có quyền lập vi bằng đối với các sự kiện, hành vi theo yêu cầu của đương sự, trừ các trường hợp quy định tại Điều 6 của Nghị định này; các trường hợp vi phạm quy định về bảo đảm an ninh, quốc phòng; vi phạm bí mật đời tư theo quy định tại Điều 38 của Bộ luật Dân sự; các trường hợp thuộc thẩm quyền công chứng của tổ chức hành nghề công chứng hoặc thuộc thẩm quyền chứng thực của Ủy ban nhân dân các cấp và các trường hợp khác theo quy định của pháp luật.\n2. Thừa phát lại được lập vi bằng các sự kiện, hành vi xảy ra trên địa bàn tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:48",
+            "block:49",
+            "block:50",
+            "block:51"
+          ],
+          "quote": "8. Sửa đổi, bổ sung Điều 25 như sau:\n“Điều 25. Thẩm quyền, phạm vi lập vi bằng\n1. Thừa phát lại có quyền lập vi bằng đối với các sự kiện, hành vi theo yêu cầu của đương sự, trừ các trường hợp quy định tại Điều 6 của Nghị định này; các trường hợp vi phạm quy định về bảo đảm an ninh, quốc phòng; vi phạm bí mật đời tư theo quy định tại Điều 38 của Bộ luật Dân sự; các trường hợp thuộc thẩm quyền công chứng của tổ chức hành nghề công chứng hoặc thuộc thẩm quyền chứng thực của Ủy ban nhân dân các cấp và các trường hợp khác theo quy định của pháp luật.\n2. Thừa phát lại được lập vi bằng các sự kiện, hành vi xảy ra trên địa bàn tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:185",
+            "block:186",
+            "block:187"
+          ],
+          "quote": "Điều 25. Thẩm quyền, phạm vi lập vi bằng \n1. Thừa phát lại có quyền lập vi bằng đối với các sự kiện, hành vi theo yêu cầu của đương sự, trừ trường hợp quy định tại Điều 6 của Nghị định này, các trường hợp vi phạm quy định về bảo đảm an ninh, quốc phòng, đời tư, đạo đức xã hội và các trường hợp pháp luật cấm.\n2. Thừa phát lại được lập vi bằng các sự kiện, hành vi xảy ra trên địa bàn thành phố Hồ Chí Minh."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_029:10",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:52",
+          "block:53",
+          "block:54"
+        ],
+        "quote": "9. Sửa đổi, bổ sung khoản 5, Điều 26 như sau:\n“5. Trong thời hạn không quá 02 ngày làm việc kể từ ngày nhận được vi bằng, Sở Tư pháp phải vào sổ đăng ký vi bằng Thừa phát lại. Sở Tư pháp có quyền từ chối đăng ký nếu phát hiện thấy việc lập vi bằng không đúng thẩm quyền, không thuộc phạm vi lập vi bằng theo quy định tại Điều 25 của Nghị định này; vi bằng không được gửi đúng thời hạn để đăng ký theo quy định tại khoản 4, Điều 26 của Nghị định này. Việc từ chối phải được thông báo ngay bằng văn bản cho Văn phòng Thừa phát lại và người yêu cầu lập vi bằng trong đó nêu rõ lý do từ chối đăng ký.\nVi bằng được coi là hợp lệ khi được đăng ký tại Sở Tư pháp”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 26 / khoản 5",
+      "target_unit_ids": [
+        "v1:n155"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "5. Trong thời hạn không quá 02 ngày làm việc kể từ ngày nhận được vi bằng, Sở Tư pháp thành phố Hồ Chí Minh phải vào sổ đăng ký vi bằng Thừa phát lại.",
+      "after_text": "5. Trong thời hạn không quá 02 ngày làm việc kể từ ngày nhận được vi bằng, Sở Tư pháp phải vào sổ đăng ký vi bằng Thừa phát lại. Sở Tư pháp có quyền từ chối đăng ký nếu phát hiện thấy việc lập vi bằng không đúng thẩm quyền, không thuộc phạm vi lập vi bằng theo quy định tại Điều 25 của Nghị định này; vi bằng không được gửi đúng thời hạn để đăng ký theo quy định tại khoản 4, Điều 26 của Nghị định này. Việc từ chối phải được thông báo ngay bằng văn bản cho Văn phòng Thừa phát lại và người yêu cầu lập vi bằng trong đó nêu rõ lý do từ chối đăng ký.\nVi bằng được coi là hợp lệ khi được đăng ký tại Sở Tư pháp",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:52",
+            "block:53",
+            "block:54"
+          ],
+          "quote": "9. Sửa đổi, bổ sung khoản 5, Điều 26 như sau:\n“5. Trong thời hạn không quá 02 ngày làm việc kể từ ngày nhận được vi bằng, Sở Tư pháp phải vào sổ đăng ký vi bằng Thừa phát lại. Sở Tư pháp có quyền từ chối đăng ký nếu phát hiện thấy việc lập vi bằng không đúng thẩm quyền, không thuộc phạm vi lập vi bằng theo quy định tại Điều 25 của Nghị định này; vi bằng không được gửi đúng thời hạn để đăng ký theo quy định tại khoản 4, Điều 26 của Nghị định này. Việc từ chối phải được thông báo ngay bằng văn bản cho Văn phòng Thừa phát lại và người yêu cầu lập vi bằng trong đó nêu rõ lý do từ chối đăng ký.\nVi bằng được coi là hợp lệ khi được đăng ký tại Sở Tư pháp”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:193"
+          ],
+          "quote": "5. Trong thời hạn không quá 02 ngày làm việc kể từ ngày nhận được vi bằng, Sở Tư pháp thành phố Hồ Chí Minh phải vào sổ đăng ký vi bằng Thừa phát lại."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_029:11",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:55",
+          "block:56",
+          "block:57"
+        ],
+        "quote": "10. Sửa đổi, bổ sung Điều 30 như sau:\n“Điều 30. Thẩm quyền, phạm vi xác minh điều kiện thi hành án\nThừa phát lại có quyền xác minh điều kiện thi hành án liên quan đến việc thi hành án mà vụ việc đó thuộc thẩm quyền thi hành của các Cơ quan thi hành án dân sự trên địa bàn tỉnh, thành phố nơi đặt Văn phòng Thừa phát lại. Khi thực hiện việc xác minh, Thừa phát lại có quyền xác minh ngoài địa bàn tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại trong trường hợp đương sự cư trú, có tài sản tại địa phương đó”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 30",
+      "target_unit_ids": [
+        "v1:n177"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 30. Thẩm quyền, phạm vi xác minh điều kiện thi hành án\nThừa phát lại có quyền xác minh điều kiện thi hành án liên quan đến việc thi hành án mà vụ việc đó thuộc thẩm quyền thi hành của các cơ quan thi hành án dân sự tại thành phố Hồ Chí Minh.\nKhi thực hiện, Thừa phát lại có quyền xác minh ngoài địa bàn thành phố Hồ Chí Minh trong trường hợp đương sự cư trú, có tài sản hay có điều kiện thi hành án ngoài địa bàn thành phố Hồ Chí Minh.",
+      "after_text": "Điều 30. Thẩm quyền, phạm vi xác minh điều kiện thi hành án\nThừa phát lại có quyền xác minh điều kiện thi hành án liên quan đến việc thi hành án mà vụ việc đó thuộc thẩm quyền thi hành của các Cơ quan thi hành án dân sự trên địa bàn tỉnh, thành phố nơi đặt Văn phòng Thừa phát lại. Khi thực hiện việc xác minh, Thừa phát lại có quyền xác minh ngoài địa bàn tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại trong trường hợp đương sự cư trú, có tài sản tại địa phương đó",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:55",
+            "block:56",
+            "block:57"
+          ],
+          "quote": "10. Sửa đổi, bổ sung Điều 30 như sau:\n“Điều 30. Thẩm quyền, phạm vi xác minh điều kiện thi hành án\nThừa phát lại có quyền xác minh điều kiện thi hành án liên quan đến việc thi hành án mà vụ việc đó thuộc thẩm quyền thi hành của các Cơ quan thi hành án dân sự trên địa bàn tỉnh, thành phố nơi đặt Văn phòng Thừa phát lại. Khi thực hiện việc xác minh, Thừa phát lại có quyền xác minh ngoài địa bàn tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại trong trường hợp đương sự cư trú, có tài sản tại địa phương đó”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:218",
+            "block:219",
+            "block:220"
+          ],
+          "quote": "Điều 30. Thẩm quyền, phạm vi xác minh điều kiện thi hành án\nThừa phát lại có quyền xác minh điều kiện thi hành án liên quan đến việc thi hành án mà vụ việc đó thuộc thẩm quyền thi hành của các cơ quan thi hành án dân sự tại thành phố Hồ Chí Minh.\nKhi thực hiện, Thừa phát lại có quyền xác minh ngoài địa bàn thành phố Hồ Chí Minh trong trường hợp đương sự cư trú, có tài sản hay có điều kiện thi hành án ngoài địa bàn thành phố Hồ Chí Minh."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_029:12",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:58",
+          "block:59",
+          "block:60",
+          "block:61",
+          "block:62",
+          "block:63",
+          "block:64"
+        ],
+        "quote": "11. Sửa đổi, bổ sung Điều 31 như sau:\n“Điều 31. Thủ tục xác minh điều kiện thi hành án\n1. Trên cơ sở yêu cầu và thỏa thuận xác minh về điều kiện thi hành án, Trưởng Văn phòng Thừa phát lại ra quyết định xác minh; quyết định phải ghi rõ căn cứ, nội dung xác minh và được vào sổ thụ lý.\n2. Việc xác minh được tiến hành bằng văn bản yêu cầu hoặc trực tiếp. Khi trực tiếp xác minh, Thừa phát lại xuất trình Thẻ Thừa phát lại, công bố quyết định và phải lập biên bản về việc xác minh. Trong trường hợp cần thiết, Thừa phát lại có quyền mời cơ quan chuyên môn hoặc chuyên gia để làm rõ các nội dung cần xác minh.\nCác quy định khác của pháp luật về thi hành án dân sự cũng được áp dụng trong việc xác minh điều kiện thi hành án.\n3. Kho bạc Nhà nước, Bảo hiểm xã hội, cơ quan đăng ký quyền sử dụng đất, cơ quan đăng ký giao dịch bảo đảm, cơ quan đăng ký tài sản khác và các cơ quan, tổ chức, cá nhân có liên quan phải thực hiện yêu cầu của Thừa phát lại về xác minh điều kiện thi hành án và chịu trách nhiệm về nội dung thông tin đã cung cấp.\n4. Bộ Tư pháp chủ trì, phối hợp với Ngân hàng Nhà nước Việt Nam hướng dẫn việc xác minh điều kiện thi hành án của Thừa phát lại tại các tổ chức tín dụng”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 31",
+      "target_unit_ids": [
+        "v1:n178"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 31. Thủ tục xác minh điều kiện thi hành án\n1. Việc xác minh điều kiện thi hành án được tiến hành bằng văn bản yêu cầu hoặc trực tiếp xác minh. Khi trực tiếp xác minh điều kiện thi hành án của đương sự, Thừa phát lại phải lập biên bản.\nCác cơ quan, tổ chức, cá nhân có liên quan phải thực hiện yêu cầu của Thừa phát lại và chịu trách nhiệm về nội dung thông tin đã cung cấp.\n2. Trong trường hợp cần thiết, Thừa phát lại có quyền mời cơ quan chuyên môn hoặc chuyên gia để làm rõ các nội dung cần xác minh.\n3. Các quy định khác về thủ tục xác minh điều kiện thi hành án thực hiện theo quy định của pháp luật về thi hành án.",
+      "after_text": "Điều 31. Thủ tục xác minh điều kiện thi hành án\n1. Trên cơ sở yêu cầu và thỏa thuận xác minh về điều kiện thi hành án, Trưởng Văn phòng Thừa phát lại ra quyết định xác minh; quyết định phải ghi rõ căn cứ, nội dung xác minh và được vào sổ thụ lý.\n2. Việc xác minh được tiến hành bằng văn bản yêu cầu hoặc trực tiếp. Khi trực tiếp xác minh, Thừa phát lại xuất trình Thẻ Thừa phát lại, công bố quyết định và phải lập biên bản về việc xác minh. Trong trường hợp cần thiết, Thừa phát lại có quyền mời cơ quan chuyên môn hoặc chuyên gia để làm rõ các nội dung cần xác minh.\nCác quy định khác của pháp luật về thi hành án dân sự cũng được áp dụng trong việc xác minh điều kiện thi hành án.\n3. Kho bạc Nhà nước, Bảo hiểm xã hội, cơ quan đăng ký quyền sử dụng đất, cơ quan đăng ký giao dịch bảo đảm, cơ quan đăng ký tài sản khác và các cơ quan, tổ chức, cá nhân có liên quan phải thực hiện yêu cầu của Thừa phát lại về xác minh điều kiện thi hành án và chịu trách nhiệm về nội dung thông tin đã cung cấp.\n4. Bộ Tư pháp chủ trì, phối hợp với Ngân hàng Nhà nước Việt Nam hướng dẫn việc xác minh điều kiện thi hành án của Thừa phát lại tại các tổ chức tín dụng",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:58",
+            "block:59",
+            "block:60",
+            "block:61",
+            "block:62",
+            "block:63",
+            "block:64"
+          ],
+          "quote": "11. Sửa đổi, bổ sung Điều 31 như sau:\n“Điều 31. Thủ tục xác minh điều kiện thi hành án\n1. Trên cơ sở yêu cầu và thỏa thuận xác minh về điều kiện thi hành án, Trưởng Văn phòng Thừa phát lại ra quyết định xác minh; quyết định phải ghi rõ căn cứ, nội dung xác minh và được vào sổ thụ lý.\n2. Việc xác minh được tiến hành bằng văn bản yêu cầu hoặc trực tiếp. Khi trực tiếp xác minh, Thừa phát lại xuất trình Thẻ Thừa phát lại, công bố quyết định và phải lập biên bản về việc xác minh. Trong trường hợp cần thiết, Thừa phát lại có quyền mời cơ quan chuyên môn hoặc chuyên gia để làm rõ các nội dung cần xác minh.\nCác quy định khác của pháp luật về thi hành án dân sự cũng được áp dụng trong việc xác minh điều kiện thi hành án.\n3. Kho bạc Nhà nước, Bảo hiểm xã hội, cơ quan đăng ký quyền sử dụng đất, cơ quan đăng ký giao dịch bảo đảm, cơ quan đăng ký tài sản khác và các cơ quan, tổ chức, cá nhân có liên quan phải thực hiện yêu cầu của Thừa phát lại về xác minh điều kiện thi hành án và chịu trách nhiệm về nội dung thông tin đã cung cấp.\n4. Bộ Tư pháp chủ trì, phối hợp với Ngân hàng Nhà nước Việt Nam hướng dẫn việc xác minh điều kiện thi hành án của Thừa phát lại tại các tổ chức tín dụng”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:221",
+            "block:222",
+            "block:223",
+            "block:224",
+            "block:225"
+          ],
+          "quote": "Điều 31. Thủ tục xác minh điều kiện thi hành án\n1. Việc xác minh điều kiện thi hành án được tiến hành bằng văn bản yêu cầu hoặc trực tiếp xác minh. Khi trực tiếp xác minh điều kiện thi hành án của đương sự, Thừa phát lại phải lập biên bản.\nCác cơ quan, tổ chức, cá nhân có liên quan phải thực hiện yêu cầu của Thừa phát lại và chịu trách nhiệm về nội dung thông tin đã cung cấp.\n2. Trong trường hợp cần thiết, Thừa phát lại có quyền mời cơ quan chuyên môn hoặc chuyên gia để làm rõ các nội dung cần xác minh.\n3. Các quy định khác về thủ tục xác minh điều kiện thi hành án thực hiện theo quy định của pháp luật về thi hành án."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_029:13",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:65",
+          "block:66"
+        ],
+        "quote": "12. Sửa đổi, bổ sung khoản 2, Điều 34 như sau:\n“2. Thừa phát lại có thể tổ chức thi hành các vụ việc quy định tại khoản 1 Điều này ngoài địa bàn quận, huyện nơi đặt Văn phòng Thừa phát lại nếu đương sự có tài sản, cư trú hay có các điều kiện khác ngoài địa bàn quận, huyện nơi đặt Văn phòng Thừa phát lại. Bộ Tư pháp hướng dẫn thực hiện trong trường hợp Thừa phát lại thi hành án theo thẩm quyền liên quan đến tài sản phát sinh ngoài phạm vi tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 34 / khoản 2",
+      "target_unit_ids": [
+        "v1:n198"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "2. Thừa phát lại có thể tổ chức thi hành các vụ việc quy định tại khoản 1 Điều này ngoài địa bàn quận, huyện nơi đặt văn phòng Thừa phát lại nếu đương sự có tài sản, cư trú hay có các điều kiện khác ngoài địa bàn quận, huyện nơi đặt văn phòng Thừa phát lại.",
+      "after_text": "2. Thừa phát lại có thể tổ chức thi hành các vụ việc quy định tại khoản 1 Điều này ngoài địa bàn quận, huyện nơi đặt Văn phòng Thừa phát lại nếu đương sự có tài sản, cư trú hay có các điều kiện khác ngoài địa bàn quận, huyện nơi đặt Văn phòng Thừa phát lại. Bộ Tư pháp hướng dẫn thực hiện trong trường hợp Thừa phát lại thi hành án theo thẩm quyền liên quan đến tài sản phát sinh ngoài phạm vi tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:65",
+            "block:66"
+          ],
+          "quote": "12. Sửa đổi, bổ sung khoản 2, Điều 34 như sau:\n“2. Thừa phát lại có thể tổ chức thi hành các vụ việc quy định tại khoản 1 Điều này ngoài địa bàn quận, huyện nơi đặt Văn phòng Thừa phát lại nếu đương sự có tài sản, cư trú hay có các điều kiện khác ngoài địa bàn quận, huyện nơi đặt Văn phòng Thừa phát lại. Bộ Tư pháp hướng dẫn thực hiện trong trường hợp Thừa phát lại thi hành án theo thẩm quyền liên quan đến tài sản phát sinh ngoài phạm vi tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:244"
+          ],
+          "quote": "2. Thừa phát lại có thể tổ chức thi hành các vụ việc quy định tại khoản 1 Điều này ngoài địa bàn quận, huyện nơi đặt văn phòng Thừa phát lại nếu đương sự có tài sản, cư trú hay có các điều kiện khác ngoài địa bàn quận, huyện nơi đặt văn phòng Thừa phát lại."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_029:14",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:67",
+          "block:68",
+          "block:69",
+          "block:70",
+          "block:71",
+          "block:72",
+          "block:73",
+          "block:74"
+        ],
+        "quote": "13. Sửa đổi, bổ sung Điều 36 như sau:\n“Điều 36. Thủ tục chung về thi hành án của Thừa phát lại\n1. Thừa phát lại thực hiện các thủ tục về thi hành án theo quy định của Nghị định này. Trong trường hợp Nghị định này không quy định thì áp dụng theo quy định của pháp luật về thi hành án dân sự.\n2. Các Văn phòng Thừa phát lại, Cơ quan thi hành án dân sự phải phối hợp với nhau trong việc cung cấp thông tin, thông báo, xác minh điều kiện thi hành án, áp dụng các biện pháp bảo đảm, cưỡng chế thi hành án và thanh toán tiền thi hành án.\nTrường hợp người được thi hành án được thi hành nhiều khoản khác nhau trong cùng một bản án, quyết định do một người có nghĩa vụ thi hành thì cùng một thời điểm, người được thi hành án chỉ có quyền yêu cầu Cơ quan thi hành án dân sự hoặc một Văn phòng Thừa phát lại tổ chức thi hành. Nếu các khoản được thi hành do nhiều người khác nhau có nghĩa vụ thi hành thì người được thi hành án có quyền đồng thời yêu cầu Cơ quan thi hành án dân sự, Văn phòng Thừa phát lại thi hành riêng đối với từng khoản.\nNếu trong cùng một bản án, quyết định có nhiều người được thi hành án mà trong đó có người yêu cầu cơ quan thi hành án dân sự tổ chức thi hành, có người yêu cầu Văn phòng Thừa phát lại tổ chức thi hành thì Cơ quan thi hành án dân sự và Văn phòng Thừa phát lại phải phối hợp với nhau trong thi hành án.\nĐối với các vụ việc đã được tổ chức thi hành tại cơ quan thi hành án dân sự nhưng sau đó đương sự có văn bản yêu cầu Cơ quan thi hành án dân sự không tiếp tục việc thi hành án và yêu cầu Văn phòng Thừa phát lại tổ chức thi hành hoặc ngược lại thì nội dung yêu cầu phải nêu rõ kết quả thi hành trước đó, những nội dung yêu cầu tổ chức thi hành tiếp và nội dung bảo lưu kết quả thi hành trước đó (nếu có). Văn phòng Thừa phát lại, cơ quan thi hành án dân sự có thể chấp thuận đề nghị bảo lưu kết quả thi hành trước đó của đương sự để làm căn cứ tiếp tục tổ chức thi hành án.\n3. Cục trưởng Cục Thi hành án dân sự tỉnh, thành phố trực thuộc Trung ương nơi thực hiện thí điểm Thừa phát lại có trách nhiệm hướng dẫn việc phối hợp trong thi hành án giữa các Cơ quan thi hành án dân sự với Văn phòng Thừa phát lại và giữa các Văn phòng Thừa phát lại với nhau trên địa bàn”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 36",
+      "target_unit_ids": [
+        "v1:n202"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 36. Thủ tục chung về thi hành án của Thừa phát lại\nThừa phát lại thực hiện các thủ tục về thi hành án theo quy định của Nghị định này, trong trường hợp Nghị định này không quy định thì áp dụng theo quy định của pháp luật về thi hành án dân sự.",
+      "after_text": "Điều 36. Thủ tục chung về thi hành án của Thừa phát lại\n1. Thừa phát lại thực hiện các thủ tục về thi hành án theo quy định của Nghị định này. Trong trường hợp Nghị định này không quy định thì áp dụng theo quy định của pháp luật về thi hành án dân sự.\n2. Các Văn phòng Thừa phát lại, Cơ quan thi hành án dân sự phải phối hợp với nhau trong việc cung cấp thông tin, thông báo, xác minh điều kiện thi hành án, áp dụng các biện pháp bảo đảm, cưỡng chế thi hành án và thanh toán tiền thi hành án.\nTrường hợp người được thi hành án được thi hành nhiều khoản khác nhau trong cùng một bản án, quyết định do một người có nghĩa vụ thi hành thì cùng một thời điểm, người được thi hành án chỉ có quyền yêu cầu Cơ quan thi hành án dân sự hoặc một Văn phòng Thừa phát lại tổ chức thi hành. Nếu các khoản được thi hành do nhiều người khác nhau có nghĩa vụ thi hành thì người được thi hành án có quyền đồng thời yêu cầu Cơ quan thi hành án dân sự, Văn phòng Thừa phát lại thi hành riêng đối với từng khoản.\nNếu trong cùng một bản án, quyết định có nhiều người được thi hành án mà trong đó có người yêu cầu cơ quan thi hành án dân sự tổ chức thi hành, có người yêu cầu Văn phòng Thừa phát lại tổ chức thi hành thì Cơ quan thi hành án dân sự và Văn phòng Thừa phát lại phải phối hợp với nhau trong thi hành án.\nĐối với các vụ việc đã được tổ chức thi hành tại cơ quan thi hành án dân sự nhưng sau đó đương sự có văn bản yêu cầu Cơ quan thi hành án dân sự không tiếp tục việc thi hành án và yêu cầu Văn phòng Thừa phát lại tổ chức thi hành hoặc ngược lại thì nội dung yêu cầu phải nêu rõ kết quả thi hành trước đó, những nội dung yêu cầu tổ chức thi hành tiếp và nội dung bảo lưu kết quả thi hành trước đó (nếu có). Văn phòng Thừa phát lại, cơ quan thi hành án dân sự có thể chấp thuận đề nghị bảo lưu kết quả thi hành trước đó của đương sự để làm căn cứ tiếp tục tổ chức thi hành án.\n3. Cục trưởng Cục Thi hành án dân sự tỉnh, thành phố trực thuộc Trung ương nơi thực hiện thí điểm Thừa phát lại có trách nhiệm hướng dẫn việc phối hợp trong thi hành án giữa các Cơ quan thi hành án dân sự với Văn phòng Thừa phát lại và giữa các Văn phòng Thừa phát lại với nhau trên địa bàn",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:67",
+            "block:68",
+            "block:69",
+            "block:70",
+            "block:71",
+            "block:72",
+            "block:73",
+            "block:74"
+          ],
+          "quote": "13. Sửa đổi, bổ sung Điều 36 như sau:\n“Điều 36. Thủ tục chung về thi hành án của Thừa phát lại\n1. Thừa phát lại thực hiện các thủ tục về thi hành án theo quy định của Nghị định này. Trong trường hợp Nghị định này không quy định thì áp dụng theo quy định của pháp luật về thi hành án dân sự.\n2. Các Văn phòng Thừa phát lại, Cơ quan thi hành án dân sự phải phối hợp với nhau trong việc cung cấp thông tin, thông báo, xác minh điều kiện thi hành án, áp dụng các biện pháp bảo đảm, cưỡng chế thi hành án và thanh toán tiền thi hành án.\nTrường hợp người được thi hành án được thi hành nhiều khoản khác nhau trong cùng một bản án, quyết định do một người có nghĩa vụ thi hành thì cùng một thời điểm, người được thi hành án chỉ có quyền yêu cầu Cơ quan thi hành án dân sự hoặc một Văn phòng Thừa phát lại tổ chức thi hành. Nếu các khoản được thi hành do nhiều người khác nhau có nghĩa vụ thi hành thì người được thi hành án có quyền đồng thời yêu cầu Cơ quan thi hành án dân sự, Văn phòng Thừa phát lại thi hành riêng đối với từng khoản.\nNếu trong cùng một bản án, quyết định có nhiều người được thi hành án mà trong đó có người yêu cầu cơ quan thi hành án dân sự tổ chức thi hành, có người yêu cầu Văn phòng Thừa phát lại tổ chức thi hành thì Cơ quan thi hành án dân sự và Văn phòng Thừa phát lại phải phối hợp với nhau trong thi hành án.\nĐối với các vụ việc đã được tổ chức thi hành tại cơ quan thi hành án dân sự nhưng sau đó đương sự có văn bản yêu cầu Cơ quan thi hành án dân sự không tiếp tục việc thi hành án và yêu cầu Văn phòng Thừa phát lại tổ chức thi hành hoặc ngược lại thì nội dung yêu cầu phải nêu rõ kết quả thi hành trước đó, những nội dung yêu cầu tổ chức thi hành tiếp và nội dung bảo lưu kết quả thi hành trước đó (nếu có). Văn phòng Thừa phát lại, cơ quan thi hành án dân sự có thể chấp thuận đề nghị bảo lưu kết quả thi hành trước đó của đương sự để làm căn cứ tiếp tục tổ chức thi hành án.\n3. Cục trưởng Cục Thi hành án dân sự tỉnh, thành phố trực thuộc Trung ương nơi thực hiện thí điểm Thừa phát lại có trách nhiệm hướng dẫn việc phối hợp trong thi hành án giữa các Cơ quan thi hành án dân sự với Văn phòng Thừa phát lại và giữa các Văn phòng Thừa phát lại với nhau trên địa bàn”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:249",
+            "block:250"
+          ],
+          "quote": "Điều 36. Thủ tục chung về thi hành án của Thừa phát lại\nThừa phát lại thực hiện các thủ tục về thi hành án theo quy định của Nghị định này, trong trường hợp Nghị định này không quy định thì áp dụng theo quy định của pháp luật về thi hành án dân sự."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_029:15",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:75",
+          "block:76",
+          "block:77",
+          "block:78",
+          "block:79",
+          "block:80",
+          "block:81"
+        ],
+        "quote": "14. Sửa đổi, bổ sung Điều 40 như sau:\n“Điều 40. Áp dụng biện pháp cưỡng chế trong trường hợp huy động lực lượng bảo vệ\n1. Trong trường hợp cưỡng chế thi hành án cần huy động lực lượng bảo vệ, Văn phòng Thừa phát lại phải báo cáo, xin ý kiến của Trưởng Ban Chỉ đạo Thi hành án dân sự cấp huyện nơi đặt Văn phòng Thừa phát lại.\n2. Trên cơ sở ý kiến của Ban Chỉ đạo Thi hành án dân sự, Văn phòng Thừa phát lại lập kế hoạch cưỡng chế, báo cáo Cục trưởng Cục Thi hành án dân sự, kèm theo hồ sơ thi hành án để Cục trưởng Cục Thi hành án dân sự xem xét, phê duyệt kế hoạch cưỡng chế và ra quyết định cưỡng chế thi hành án.\nTrong thời hạn không quá 5 ngày làm việc, kể từ ngày nhận được đề nghị của Văn phòng Thừa phát lại, Cục trưởng Cục Thi hành án dân sự xem xét phê duyệt kế hoạch và ra quyết định cưỡng chế thi hành án; trường hợp cần phải áp dụng biện pháp cưỡng chế ngay thì Cục trưởng Cục Thi hành án dân sự có ý kiến trong thời hạn 1 ngày làm việc, kể từ ngày nhận được đề nghị của Văn phòng Thừa phát lại.\nTrường hợp không nhất trí thì có văn bản trả lời nêu rõ lý do.\n3. Sau khi được phê duyệt và ra quyết định cưỡng chế thi hành án, Thừa phát lại thực hiện việc cưỡng chế theo quy định của pháp luật thi hành án dân sự và quy định của Nghị định này về cưỡng chế thi hành án”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 40",
+      "target_unit_ids": [
+        "v1:n221"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 40. Áp dụng biện pháp cưỡng chế trong trường hợp huy động lực lượng bảo vệ\n1. Trong trường hợp cưỡng chế thi hành án cần huy động lực lượng bảo vệ, văn phòng Thừa phát lại phải lập kế hoạch cưỡng chế; có văn bản gửi Thủ trưởng Cơ quan thi hành án dân sự thành phố Hồ Chí Minh, kèm theo hồ sơ thi hành án để Thủ trưởng Cơ quan thi hành án dân sự thành phố Hồ Chí Minh xem xét, ra quyết định cưỡng chế thi hành án và phê duyệt kế hoạch cưỡng chế thi hành án.\n2. Trong thời hạn không quá 5 ngày làm việc, kể từ ngày nhận được văn bản đề nghị của văn phòng Thừa phát lại, Thủ trưởng Cơ quan thi hành án dân sự thành phố Hồ Chí Minh phải ra quyết định cưỡng chế và phê duyệt kế hoạch cưỡng chế thi hành án. Đối với đề nghị cần áp dụng biện pháp cưỡng chế ngay để bảo đảm thi hành án, thì Thủ trưởng Cơ quan thi hành án dân sự thành phố Hồ Chí Minh phải có ý kiến trong thời hạn 1 ngày làm việc, kể từ ngày nhận được văn bản đề nghị của văn phòng Thừa phát lại.\nTrường hợp không phê duyệt phải có văn bản trả lời nêu rõ lý do.\n3. Sau khi được phê duyệt, Thừa phát lại thực hiện việc cưỡng chế theo quy định của pháp luật thi hành án dân sự và quy định của Nghị định này về cưỡng chế thi hành án.",
+      "after_text": "Điều 40. Áp dụng biện pháp cưỡng chế trong trường hợp huy động lực lượng bảo vệ\n1. Trong trường hợp cưỡng chế thi hành án cần huy động lực lượng bảo vệ, Văn phòng Thừa phát lại phải báo cáo, xin ý kiến của Trưởng Ban Chỉ đạo Thi hành án dân sự cấp huyện nơi đặt Văn phòng Thừa phát lại.\n2. Trên cơ sở ý kiến của Ban Chỉ đạo Thi hành án dân sự, Văn phòng Thừa phát lại lập kế hoạch cưỡng chế, báo cáo Cục trưởng Cục Thi hành án dân sự, kèm theo hồ sơ thi hành án để Cục trưởng Cục Thi hành án dân sự xem xét, phê duyệt kế hoạch cưỡng chế và ra quyết định cưỡng chế thi hành án.\nTrong thời hạn không quá 5 ngày làm việc, kể từ ngày nhận được đề nghị của Văn phòng Thừa phát lại, Cục trưởng Cục Thi hành án dân sự xem xét phê duyệt kế hoạch và ra quyết định cưỡng chế thi hành án; trường hợp cần phải áp dụng biện pháp cưỡng chế ngay thì Cục trưởng Cục Thi hành án dân sự có ý kiến trong thời hạn 1 ngày làm việc, kể từ ngày nhận được đề nghị của Văn phòng Thừa phát lại.\nTrường hợp không nhất trí thì có văn bản trả lời nêu rõ lý do.\n3. Sau khi được phê duyệt và ra quyết định cưỡng chế thi hành án, Thừa phát lại thực hiện việc cưỡng chế theo quy định của pháp luật thi hành án dân sự và quy định của Nghị định này về cưỡng chế thi hành án",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:75",
+            "block:76",
+            "block:77",
+            "block:78",
+            "block:79",
+            "block:80",
+            "block:81"
+          ],
+          "quote": "14. Sửa đổi, bổ sung Điều 40 như sau:\n“Điều 40. Áp dụng biện pháp cưỡng chế trong trường hợp huy động lực lượng bảo vệ\n1. Trong trường hợp cưỡng chế thi hành án cần huy động lực lượng bảo vệ, Văn phòng Thừa phát lại phải báo cáo, xin ý kiến của Trưởng Ban Chỉ đạo Thi hành án dân sự cấp huyện nơi đặt Văn phòng Thừa phát lại.\n2. Trên cơ sở ý kiến của Ban Chỉ đạo Thi hành án dân sự, Văn phòng Thừa phát lại lập kế hoạch cưỡng chế, báo cáo Cục trưởng Cục Thi hành án dân sự, kèm theo hồ sơ thi hành án để Cục trưởng Cục Thi hành án dân sự xem xét, phê duyệt kế hoạch cưỡng chế và ra quyết định cưỡng chế thi hành án.\nTrong thời hạn không quá 5 ngày làm việc, kể từ ngày nhận được đề nghị của Văn phòng Thừa phát lại, Cục trưởng Cục Thi hành án dân sự xem xét phê duyệt kế hoạch và ra quyết định cưỡng chế thi hành án; trường hợp cần phải áp dụng biện pháp cưỡng chế ngay thì Cục trưởng Cục Thi hành án dân sự có ý kiến trong thời hạn 1 ngày làm việc, kể từ ngày nhận được đề nghị của Văn phòng Thừa phát lại.\nTrường hợp không nhất trí thì có văn bản trả lời nêu rõ lý do.\n3. Sau khi được phê duyệt và ra quyết định cưỡng chế thi hành án, Thừa phát lại thực hiện việc cưỡng chế theo quy định của pháp luật thi hành án dân sự và quy định của Nghị định này về cưỡng chế thi hành án”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:270",
+            "block:271",
+            "block:272",
+            "block:273",
+            "block:274"
+          ],
+          "quote": "Điều 40. Áp dụng biện pháp cưỡng chế trong trường hợp huy động lực lượng bảo vệ\n1. Trong trường hợp cưỡng chế thi hành án cần huy động lực lượng bảo vệ, văn phòng Thừa phát lại phải lập kế hoạch cưỡng chế; có văn bản gửi Thủ trưởng Cơ quan thi hành án dân sự thành phố Hồ Chí Minh, kèm theo hồ sơ thi hành án để Thủ trưởng Cơ quan thi hành án dân sự thành phố Hồ Chí Minh xem xét, ra quyết định cưỡng chế thi hành án và phê duyệt kế hoạch cưỡng chế thi hành án.\n2. Trong thời hạn không quá 5 ngày làm việc, kể từ ngày nhận được văn bản đề nghị của văn phòng Thừa phát lại, Thủ trưởng Cơ quan thi hành án dân sự thành phố Hồ Chí Minh phải ra quyết định cưỡng chế và phê duyệt kế hoạch cưỡng chế thi hành án. Đối với đề nghị cần áp dụng biện pháp cưỡng chế ngay để bảo đảm thi hành án, thì Thủ trưởng Cơ quan thi hành án dân sự thành phố Hồ Chí Minh phải có ý kiến trong thời hạn 1 ngày làm việc, kể từ ngày nhận được văn bản đề nghị của văn phòng Thừa phát lại.\nTrường hợp không phê duyệt phải có văn bản trả lời nêu rõ lý do.\n3. Sau khi được phê duyệt, Thừa phát lại thực hiện việc cưỡng chế theo quy định của pháp luật thi hành án dân sự và quy định của Nghị định này về cưỡng chế thi hành án."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_029:16",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:82",
+          "block:83",
+          "block:84",
+          "block:85"
+        ],
+        "quote": "15. Sửa đổi Điều 41 như sau:\n“Điều 41. Chi phí cưỡng chế thi hành án\n1. Người phải thi hành án, người được thi hành án chịu các chi phí cưỡng chế thi hành án quy định của pháp luật thi hành án dân sự.\n2. Thừa phát lại chịu chi phí cưỡng chế thi hành án nếu việc cưỡng chế phải thực hiện lại do lỗi của Thừa phát lại”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 41",
+      "target_unit_ids": [
+        "v1:n225"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 41. Chi phí cưỡng chế thi hành án\n1. Người phải thi hành án, người được thi hành án chịu các chi phí cưỡng chế thi hành án quy định của pháp luật thi hành án dân sự.\n2. Thừa phát lại chịu chi phí cưỡng chế thi hành án nếu việc cưỡng chế phải thực hiện lại do lỗi của Thừa phát lại.\n3. Người được thi hành án và Thừa phát lại có thể thỏa thuận về việc hỗ trợ thêm khoản chi phí cưỡng chế để tổ chức việc cưỡng chế thi hành án.",
+      "after_text": "Điều 41. Chi phí cưỡng chế thi hành án\n1. Người phải thi hành án, người được thi hành án chịu các chi phí cưỡng chế thi hành án quy định của pháp luật thi hành án dân sự.\n2. Thừa phát lại chịu chi phí cưỡng chế thi hành án nếu việc cưỡng chế phải thực hiện lại do lỗi của Thừa phát lại",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:82",
+            "block:83",
+            "block:84",
+            "block:85"
+          ],
+          "quote": "15. Sửa đổi Điều 41 như sau:\n“Điều 41. Chi phí cưỡng chế thi hành án\n1. Người phải thi hành án, người được thi hành án chịu các chi phí cưỡng chế thi hành án quy định của pháp luật thi hành án dân sự.\n2. Thừa phát lại chịu chi phí cưỡng chế thi hành án nếu việc cưỡng chế phải thực hiện lại do lỗi của Thừa phát lại”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:275",
+            "block:276",
+            "block:277",
+            "block:278"
+          ],
+          "quote": "Điều 41. Chi phí cưỡng chế thi hành án \n1. Người phải thi hành án, người được thi hành án chịu các chi phí cưỡng chế thi hành án quy định của pháp luật thi hành án dân sự.\n2. Thừa phát lại chịu chi phí cưỡng chế thi hành án nếu việc cưỡng chế phải thực hiện lại do lỗi của Thừa phát lại.\n3. Người được thi hành án và Thừa phát lại có thể thỏa thuận về việc hỗ trợ thêm khoản chi phí cưỡng chế để tổ chức việc cưỡng chế thi hành án."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_029:17",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:86",
+          "block:87"
+        ],
+        "quote": "16. Sửa đổi, bổ sung khoản 1, Điều 42 như sau:\n“1. Số tiền thi hành án thu được từ vụ việc nào thì Thừa phát lại chi trả cho người được thi hành án theo văn bản yêu cầu của vụ việc đó sau khi trừ chi phí thi hành án mà người phải thi hành án chịu theo quy định của pháp luật về thi hành án dân sự. Số tiền còn lại, Thừa phát lại phải trả lại cho người phải thi hành án”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 42 / khoản 1",
+      "target_unit_ids": [
+        "v1:n230"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "1. Số tiền thi hành án thu được từ vụ việc nào thì Thừa phát lại trả cho người được thi hành án theo văn bản yêu cầu thi hành án sau khi trừ chi phí Thừa phát lại theo quy định và theo thỏa thuận giữa Thừa phát lại và đương sự. Số tiền còn lại, nếu có, Thừa phát lại phải trả lại cho người phải thi hành án.",
+      "after_text": "1. Số tiền thi hành án thu được từ vụ việc nào thì Thừa phát lại chi trả cho người được thi hành án theo văn bản yêu cầu của vụ việc đó sau khi trừ chi phí thi hành án mà người phải thi hành án chịu theo quy định của pháp luật về thi hành án dân sự. Số tiền còn lại, Thừa phát lại phải trả lại cho người phải thi hành án",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:86",
+            "block:87"
+          ],
+          "quote": "16. Sửa đổi, bổ sung khoản 1, Điều 42 như sau:\n“1. Số tiền thi hành án thu được từ vụ việc nào thì Thừa phát lại chi trả cho người được thi hành án theo văn bản yêu cầu của vụ việc đó sau khi trừ chi phí thi hành án mà người phải thi hành án chịu theo quy định của pháp luật về thi hành án dân sự. Số tiền còn lại, Thừa phát lại phải trả lại cho người phải thi hành án”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:281"
+          ],
+          "quote": "1. Số tiền thi hành án thu được từ vụ việc nào thì Thừa phát lại trả cho người được thi hành án theo văn bản yêu cầu thi hành án sau khi trừ chi phí Thừa phát lại theo quy định và theo thỏa thuận giữa Thừa phát lại và đương sự. Số tiền còn lại, nếu có, Thừa phát lại phải trả lại cho người phải thi hành án."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_029:18",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:88",
+          "block:89",
+          "block:90",
+          "block:91",
+          "block:92",
+          "block:93",
+          "block:94",
+          "block:95",
+          "block:96",
+          "block:97",
+          "block:98"
+        ],
+        "quote": "17. Sửa đổi, bổ sung Điều 45 như sau:\n“Điều 45. Giải quyết khiếu nại, tranh chấp đối với hoạt động Thừa phát lại\n1. Đương sự và những người liên quan có quyền khiếu nại đối với quyết định, hành vi của Thừa phát lại, Trưởng Văn phòng Thừa phát lại trong việc thực hiện các công việc của Thừa phát lại.\n2. Việc giải quyết khiếu nại được thực hiện như sau:\na) Đối với khiếu nại về thi hành án dân sự, Trưởng Văn phòng Thừa phát lại giải quyết khiếu nại lần đầu đối với khiếu nại về hành vi, quyết định của Thừa phát lại thuộc Văn phòng mình trong thời hạn 15 ngày, kể từ ngày nhận được khiếu nại. Nếu không đồng ý với quyết định giải quyết của Trưởng Văn phòng Thừa phát lại, người khiếu nại có quyền khiếu nại đến Cục trưởng Cục Thi hành án dân sự tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại. Cục trưởng Cục Thi hành án dân sự giải quyết khiếu nại lần hai trong thời hạn 30 ngày, kể từ ngày nhận được khiếu nại. Quyết định giải quyết khiếu nại của Cục trưởng Cục Thi hành án dân sự có hiệu lực thi hành.\nCục trưởng Cục Thi hành án dân sự tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại giải quyết khiếu nại lần đầu đối với khiếu nại về hành vi, quyết định của Trưởng Văn phòng Thừa phát lại trong thời hạn 30 ngày, kể từ ngày nhận được khiếu nại. Trong trường hợp không đồng ý với quyết định giải quyết khiếu nại của Cục trưởng Cục Thi hành án dân sự, người khiếu nại có quyền khiếu nại đến Tổng cục trưởng Tổng cục Thi hành án dân sự - Bộ Tư pháp. Tổng cục trưởng Tổng cục Thi hành án dân sự, Bộ Tư pháp ra quyết định giải quyết khiếu nại lần hai trong thời hạn 45 ngày, kể từ ngày nhận khiếu nại. Quyết định giải quyết khiếu nại của Tổng cục trưởng Tổng cục Thi hành án dân sự, Bộ Tư pháp có hiệu lực thi hành.\nTrường hợp cần thiết, Bộ trưởng Bộ Tư pháp có quyền xem xét lại quyết định giải quyết khiếu nại về thi hành án đã có hiệu lực thi hành.\nCác quy định khác về giải quyết khiếu nại về thi hành án được thực hiện theo quy định của pháp luật về thi hành án dân sự.\nb) Việc giải quyết khiếu nại trong việc tống đạt văn bản của Tòa án thực hiện theo quy định của pháp luật tố tụng dân sự, hình sự, hành chính.\nc) Đối với các khiếu nại khác liên quan đến hoạt động của Thừa phát lại, Giám đốc Sở Tư pháp tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại ra quyết định giải quyết lần đầu trong thời hạn 30 ngày, kể từ ngày nhận được khiếu nại. Trong trường hợp không đồng ý với quyết định giải quyết khiếu nại của Giám đốc Sở Tư pháp thì người khiếu nại có quyền khiếu nại đến Bộ trưởng Bộ Tư pháp. Bộ trưởng Bộ Tư pháp giải quyết khiếu nại trong thời hạn 45 ngày, kể từ ngày nhận được khiếu nại. Quyết định giải quyết khiếu nại của Bộ trưởng Bộ Tư pháp có hiệu lực thi hành.\n3. Các tranh chấp về việc thực hiện hợp đồng và bồi thường thiệt hại ngoài hợp đồng liên quan đến việc thực hiện công việc của Thừa phát do cơ quan có thẩm quyền giải quyết theo quy định của pháp luật”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 45",
+      "target_unit_ids": [
+        "v1:n253"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 45. Giải quyết khiếu nại đối với việc thực hiện công việc tống đạt và thi hành án dân sự của Thừa phát lại\n1. Đương sự và những người liên quan có quyền khiếu nại đối với quyết định, hành vi của Thừa phát lại trong việc trực tiếp thi hành án dân sự và tống đạt, nếu có căn cứ cho rằng quyết định, hành vi đó là trái pháp luật, xâm phạm quyền, lợi ích của mình.\n2. Việc giải quyết khiếu nại được thực hiện như sau:\na) Giám đốc Sở Tư pháp thành phố Hồ Chí Minh ra quyết định giải quyết lần đầu đối với khiếu nại của đương sự trong thời hạn 30 ngày, kể từ ngày nhận được khiếu nại.\nb) Trong trường hợp không đồng ý với quyết định giải quyết khiếu nại của Giám đốc Sở Tư pháp thành phố Hồ Chí Minh thì người khiếu nại có quyền khiếu nại đến Bộ trưởng Bộ Tư pháp. Bộ trưởng Bộ Tư pháp giải quyết khiếu nại trong thời hạn 45 ngày, kể từ ngày nhận được khiếu nại. Quyết định giải quyết khiếu nại của Bộ trưởng Bộ Tư pháp là quyết định giải quyết cuối cùng và có hiệu lực thi hành.",
+      "after_text": "Điều 45. Giải quyết khiếu nại, tranh chấp đối với hoạt động Thừa phát lại\n1. Đương sự và những người liên quan có quyền khiếu nại đối với quyết định, hành vi của Thừa phát lại, Trưởng Văn phòng Thừa phát lại trong việc thực hiện các công việc của Thừa phát lại.\n2. Việc giải quyết khiếu nại được thực hiện như sau:\na) Đối với khiếu nại về thi hành án dân sự, Trưởng Văn phòng Thừa phát lại giải quyết khiếu nại lần đầu đối với khiếu nại về hành vi, quyết định của Thừa phát lại thuộc Văn phòng mình trong thời hạn 15 ngày, kể từ ngày nhận được khiếu nại. Nếu không đồng ý với quyết định giải quyết của Trưởng Văn phòng Thừa phát lại, người khiếu nại có quyền khiếu nại đến Cục trưởng Cục Thi hành án dân sự tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại. Cục trưởng Cục Thi hành án dân sự giải quyết khiếu nại lần hai trong thời hạn 30 ngày, kể từ ngày nhận được khiếu nại. Quyết định giải quyết khiếu nại của Cục trưởng Cục Thi hành án dân sự có hiệu lực thi hành.\nCục trưởng Cục Thi hành án dân sự tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại giải quyết khiếu nại lần đầu đối với khiếu nại về hành vi, quyết định của Trưởng Văn phòng Thừa phát lại trong thời hạn 30 ngày, kể từ ngày nhận được khiếu nại. Trong trường hợp không đồng ý với quyết định giải quyết khiếu nại của Cục trưởng Cục Thi hành án dân sự, người khiếu nại có quyền khiếu nại đến Tổng cục trưởng Tổng cục Thi hành án dân sự - Bộ Tư pháp. Tổng cục trưởng Tổng cục Thi hành án dân sự, Bộ Tư pháp ra quyết định giải quyết khiếu nại lần hai trong thời hạn 45 ngày, kể từ ngày nhận khiếu nại. Quyết định giải quyết khiếu nại của Tổng cục trưởng Tổng cục Thi hành án dân sự, Bộ Tư pháp có hiệu lực thi hành.\nTrường hợp cần thiết, Bộ trưởng Bộ Tư pháp có quyền xem xét lại quyết định giải quyết khiếu nại về thi hành án đã có hiệu lực thi hành.\nCác quy định khác về giải quyết khiếu nại về thi hành án được thực hiện theo quy định của pháp luật về thi hành án dân sự.\nb) Việc giải quyết khiếu nại trong việc tống đạt văn bản của Tòa án thực hiện theo quy định của pháp luật tố tụng dân sự, hình sự, hành chính.\nc) Đối với các khiếu nại khác liên quan đến hoạt động của Thừa phát lại, Giám đốc Sở Tư pháp tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại ra quyết định giải quyết lần đầu trong thời hạn 30 ngày, kể từ ngày nhận được khiếu nại. Trong trường hợp không đồng ý với quyết định giải quyết khiếu nại của Giám đốc Sở Tư pháp thì người khiếu nại có quyền khiếu nại đến Bộ trưởng Bộ Tư pháp. Bộ trưởng Bộ Tư pháp giải quyết khiếu nại trong thời hạn 45 ngày, kể từ ngày nhận được khiếu nại. Quyết định giải quyết khiếu nại của Bộ trưởng Bộ Tư pháp có hiệu lực thi hành.\n3. Các tranh chấp về việc thực hiện hợp đồng và bồi thường thiệt hại ngoài hợp đồng liên quan đến việc thực hiện công việc của Thừa phát do cơ quan có thẩm quyền giải quyết theo quy định của pháp luật",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:88",
+            "block:89",
+            "block:90",
+            "block:91",
+            "block:92",
+            "block:93",
+            "block:94",
+            "block:95",
+            "block:96",
+            "block:97",
+            "block:98"
+          ],
+          "quote": "17. Sửa đổi, bổ sung Điều 45 như sau:\n“Điều 45. Giải quyết khiếu nại, tranh chấp đối với hoạt động Thừa phát lại\n1. Đương sự và những người liên quan có quyền khiếu nại đối với quyết định, hành vi của Thừa phát lại, Trưởng Văn phòng Thừa phát lại trong việc thực hiện các công việc của Thừa phát lại.\n2. Việc giải quyết khiếu nại được thực hiện như sau:\na) Đối với khiếu nại về thi hành án dân sự, Trưởng Văn phòng Thừa phát lại giải quyết khiếu nại lần đầu đối với khiếu nại về hành vi, quyết định của Thừa phát lại thuộc Văn phòng mình trong thời hạn 15 ngày, kể từ ngày nhận được khiếu nại. Nếu không đồng ý với quyết định giải quyết của Trưởng Văn phòng Thừa phát lại, người khiếu nại có quyền khiếu nại đến Cục trưởng Cục Thi hành án dân sự tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại. Cục trưởng Cục Thi hành án dân sự giải quyết khiếu nại lần hai trong thời hạn 30 ngày, kể từ ngày nhận được khiếu nại. Quyết định giải quyết khiếu nại của Cục trưởng Cục Thi hành án dân sự có hiệu lực thi hành.\nCục trưởng Cục Thi hành án dân sự tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại giải quyết khiếu nại lần đầu đối với khiếu nại về hành vi, quyết định của Trưởng Văn phòng Thừa phát lại trong thời hạn 30 ngày, kể từ ngày nhận được khiếu nại. Trong trường hợp không đồng ý với quyết định giải quyết khiếu nại của Cục trưởng Cục Thi hành án dân sự, người khiếu nại có quyền khiếu nại đến Tổng cục trưởng Tổng cục Thi hành án dân sự - Bộ Tư pháp. Tổng cục trưởng Tổng cục Thi hành án dân sự, Bộ Tư pháp ra quyết định giải quyết khiếu nại lần hai trong thời hạn 45 ngày, kể từ ngày nhận khiếu nại. Quyết định giải quyết khiếu nại của Tổng cục trưởng Tổng cục Thi hành án dân sự, Bộ Tư pháp có hiệu lực thi hành.\nTrường hợp cần thiết, Bộ trưởng Bộ Tư pháp có quyền xem xét lại quyết định giải quyết khiếu nại về thi hành án đã có hiệu lực thi hành.\nCác quy định khác về giải quyết khiếu nại về thi hành án được thực hiện theo quy định của pháp luật về thi hành án dân sự.\nb) Việc giải quyết khiếu nại trong việc tống đạt văn bản của Tòa án thực hiện theo quy định của pháp luật tố tụng dân sự, hình sự, hành chính.\nc) Đối với các khiếu nại khác liên quan đến hoạt động của Thừa phát lại, Giám đốc Sở Tư pháp tỉnh, thành phố trực thuộc Trung ương nơi đặt Văn phòng Thừa phát lại ra quyết định giải quyết lần đầu trong thời hạn 30 ngày, kể từ ngày nhận được khiếu nại. Trong trường hợp không đồng ý với quyết định giải quyết khiếu nại của Giám đốc Sở Tư pháp thì người khiếu nại có quyền khiếu nại đến Bộ trưởng Bộ Tư pháp. Bộ trưởng Bộ Tư pháp giải quyết khiếu nại trong thời hạn 45 ngày, kể từ ngày nhận được khiếu nại. Quyết định giải quyết khiếu nại của Bộ trưởng Bộ Tư pháp có hiệu lực thi hành.\n3. Các tranh chấp về việc thực hiện hợp đồng và bồi thường thiệt hại ngoài hợp đồng liên quan đến việc thực hiện công việc của Thừa phát do cơ quan có thẩm quyền giải quyết theo quy định của pháp luật”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:308",
+            "block:309",
+            "block:310",
+            "block:311",
+            "block:312"
+          ],
+          "quote": "Điều 45. Giải quyết khiếu nại đối với việc thực hiện công việc tống đạt và thi hành án dân sự của Thừa phát lại\n1. Đương sự và những người liên quan có quyền khiếu nại đối với quyết định, hành vi của Thừa phát lại trong việc trực tiếp thi hành án dân sự và tống đạt, nếu có căn cứ cho rằng quyết định, hành vi đó là trái pháp luật, xâm phạm quyền, lợi ích của mình.\n2. Việc giải quyết khiếu nại được thực hiện như sau:\na) Giám đốc Sở Tư pháp thành phố Hồ Chí Minh ra quyết định giải quyết lần đầu đối với khiếu nại của đương sự trong thời hạn 30 ngày, kể từ ngày nhận được khiếu nại.\nb) Trong trường hợp không đồng ý với quyết định giải quyết khiếu nại của Giám đốc Sở Tư pháp thành phố Hồ Chí Minh thì người khiếu nại có quyền khiếu nại đến Bộ trưởng Bộ Tư pháp. Bộ trưởng Bộ Tư pháp giải quyết khiếu nại trong thời hạn 45 ngày, kể từ ngày nhận được khiếu nại. Quyết định giải quyết khiếu nại của Bộ trưởng Bộ Tư pháp là quyết định giải quyết cuối cùng và có hiệu lực thi hành."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_029:19",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:99",
+          "block:100",
+          "block:101"
+        ],
+        "quote": "18. Sửa đổi Điều 47 như sau:\n“Điều 47. Giải quyết tố cáo trong hoạt động của Thừa phát lại\nViệc tố cáo và giải quyết tố cáo trong hoạt động của Thừa phát lại thực hiện theo quy định của Luật Tố cáo và văn bản liên quan”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 47",
+      "target_unit_ids": [
+        "v1:n259"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 47. Giải quyết việc tố cáo hành vi trái pháp luật của Thừa phát lại\nViệc tố cáo hành vi trái pháp luật của Thừa phát lại của công dân, thực hiện theo quy định của Luật Khiếu nại, tố cáo và văn bản liên quan.",
+      "after_text": "Điều 47. Giải quyết tố cáo trong hoạt động của Thừa phát lại\nViệc tố cáo và giải quyết tố cáo trong hoạt động của Thừa phát lại thực hiện theo quy định của Luật Tố cáo và văn bản liên quan",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:99",
+            "block:100",
+            "block:101"
+          ],
+          "quote": "18. Sửa đổi Điều 47 như sau:\n“Điều 47. Giải quyết tố cáo trong hoạt động của Thừa phát lại\nViệc tố cáo và giải quyết tố cáo trong hoạt động của Thừa phát lại thực hiện theo quy định của Luật Tố cáo và văn bản liên quan”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:315",
+            "block:316"
+          ],
+          "quote": "Điều 47. Giải quyết việc tố cáo hành vi trái pháp luật của Thừa phát lại\nViệc tố cáo hành vi trái pháp luật của Thừa phát lại của công dân, thực hiện theo quy định của Luật Khiếu nại, tố cáo và văn bản liên quan."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ]
+}

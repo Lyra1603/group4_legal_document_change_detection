@@ -1,0 +1,110 @@
+{
+  "case_id": "case_027",
+  "revision": "draft",
+  "sources": {
+    "v1": {
+      "number": "04/2021/TT-BTC"
+    },
+    "s": {
+      "number": "14/2022/TT-BTC"
+    },
+    "vbhn": {
+      "number": null
+    }
+  },
+  "scope_note": "Bảo hiểm bắt buộc của chủ xe cơ giới. Điều 1 của S sửa Thông tư 50/2017/TT-BTC, là văn bản khác nên không gán nhãn.",
+  "directives": [
+    {
+      "amendment_id": "case_027:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:25",
+          "block:26",
+          "block:27",
+          "block:28",
+          "block:29"
+        ],
+        "quote": "1. Sửa đổi, bổ sung Điều 3 như sau:\n“Điều 3. Phí bảo hiểm\n1. Phí bảo hiểm của từng loại xe cơ giới được quy định tại Phụ lục I kèm theo Thông tư số 04/2021/TT-BTC.\n2. Chủ xe cơ giới và doanh nghiệp bảo hiểm có thể thỏa thuận kéo dài thời hạn bảo hiểm tương ứng thời gian xe cơ giới không tham gia giao thông, không hoạt động do áp dụng các biện pháp phòng, chống dịch COVID-19 đảm bảo phù hợp pháp luật kinh doanh bảo hiểm, pháp luật dân sự và quy định pháp luật có liên quan khi đáp ứng điều kiện sau đây:\nChủ xe cơ giới tại các địa phương áp dụng giãn cách xã hội theo quy định tại Chỉ thị số 15/CT-TTg, Chỉ thị số 16/CT-TTg hoặc các khu vực bị cách ly y tế, phong tỏa ổ dịch để kiểm soát dịch bệnh COVID-19 theo văn bản của cấp có thẩm quyền hoặc địa phương được xác định cấp độ dịch COVID-19 là nguy cơ rất cao, nguy cơ cao theo quy định tại Nghị quyết số 128/NQ-CP trong khoảng thời gian từ ngày 01 tháng 01 năm 2021 cho đến khi Thủ tướng Chính phủ công bố hết dịch COVID-19”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 3",
+      "target_unit_ids": [
+        "v1:n7"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 3. Phí bảo hiểm\nPhí bảo hiểm của từng loại xe cơ giới được quy định tại Phụ lục I kèm theo Thông tư này.",
+      "after_text": "Điều 3. Phí bảo hiểm\n1. Phí bảo hiểm của từng loại xe cơ giới được quy định tại Phụ lục I kèm theo Thông tư số 04/2021/TT-BTC.\n2. Chủ xe cơ giới và doanh nghiệp bảo hiểm có thể thỏa thuận kéo dài thời hạn bảo hiểm tương ứng thời gian xe cơ giới không tham gia giao thông, không hoạt động do áp dụng các biện pháp phòng, chống dịch COVID-19 đảm bảo phù hợp pháp luật kinh doanh bảo hiểm, pháp luật dân sự và quy định pháp luật có liên quan khi đáp ứng điều kiện sau đây:\nChủ xe cơ giới tại các địa phương áp dụng giãn cách xã hội theo quy định tại Chỉ thị số 15/CT-TTg, Chỉ thị số 16/CT-TTg hoặc các khu vực bị cách ly y tế, phong tỏa ổ dịch để kiểm soát dịch bệnh COVID-19 theo văn bản của cấp có thẩm quyền hoặc địa phương được xác định cấp độ dịch COVID-19 là nguy cơ rất cao, nguy cơ cao theo quy định tại Nghị quyết số 128/NQ-CP trong khoảng thời gian từ ngày 01 tháng 01 năm 2021 cho đến khi Thủ tướng Chính phủ công bố hết dịch COVID-19",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:25",
+            "block:26",
+            "block:27",
+            "block:28",
+            "block:29"
+          ],
+          "quote": "1. Sửa đổi, bổ sung Điều 3 như sau:\n“Điều 3. Phí bảo hiểm\n1. Phí bảo hiểm của từng loại xe cơ giới được quy định tại Phụ lục I kèm theo Thông tư số 04/2021/TT-BTC.\n2. Chủ xe cơ giới và doanh nghiệp bảo hiểm có thể thỏa thuận kéo dài thời hạn bảo hiểm tương ứng thời gian xe cơ giới không tham gia giao thông, không hoạt động do áp dụng các biện pháp phòng, chống dịch COVID-19 đảm bảo phù hợp pháp luật kinh doanh bảo hiểm, pháp luật dân sự và quy định pháp luật có liên quan khi đáp ứng điều kiện sau đây:\nChủ xe cơ giới tại các địa phương áp dụng giãn cách xã hội theo quy định tại Chỉ thị số 15/CT-TTg, Chỉ thị số 16/CT-TTg hoặc các khu vực bị cách ly y tế, phong tỏa ổ dịch để kiểm soát dịch bệnh COVID-19 theo văn bản của cấp có thẩm quyền hoặc địa phương được xác định cấp độ dịch COVID-19 là nguy cơ rất cao, nguy cơ cao theo quy định tại Nghị quyết số 128/NQ-CP trong khoảng thời gian từ ngày 01 tháng 01 năm 2021 cho đến khi Thủ tướng Chính phủ công bố hết dịch COVID-19”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:19",
+            "block:20"
+          ],
+          "quote": "Điều 3. Phí bảo hiểm\nPhí bảo hiểm của từng loại xe cơ giới được quy định tại Phụ lục I kèm theo Thông tư này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_027:2",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:30",
+          "block:31"
+        ],
+        "quote": "2. Bổ sung khoản 9 vào sau khoản 8 Điều 5 như sau:\n“9. Trong khoảng thời gian từ ngày 01 tháng 3 năm 2021 cho đến khi Thủ tướng Chính phủ công bố hết dịch COVID-19, Hội đồng Quản lý Quỹ có thể đề xuất Hiệp hội Bảo hiểm Việt Nam báo cáo Bộ Tài chính xem xét, cho phép sử dụng số dư Quỹ các năm trước cho các nội dung chi quy định tại khoản 4, khoản 5, khoản 6, khoản 7 và khoản 8 Điều này; mức chi của từng nội dung này không vượt quá tỷ lệ quy định tại khoản 4, khoản 5, khoản 6, khoản 7 và khoản 8 Điều này tương ứng với mức tối đa 1% theo quy định tại khoản 1 Điều 26 Nghị định số 03/2021/NĐ-CP”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 5 / khoản 9",
+      "target_unit_ids": [
+        "v1:n13"
+      ],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "9. Trong khoảng thời gian từ ngày 01 tháng 3 năm 2021 cho đến khi Thủ tướng Chính phủ công bố hết dịch COVID-19, Hội đồng Quản lý Quỹ có thể đề xuất Hiệp hội Bảo hiểm Việt Nam báo cáo Bộ Tài chính xem xét, cho phép sử dụng số dư Quỹ các năm trước cho các nội dung chi quy định tại khoản 4, khoản 5, khoản 6, khoản 7 và khoản 8 Điều này; mức chi của từng nội dung này không vượt quá tỷ lệ quy định tại khoản 4, khoản 5, khoản 6, khoản 7 và khoản 8 Điều này tương ứng với mức tối đa 1% theo quy định tại khoản 1 Điều 26 Nghị định số 03/2021/NĐ-CP",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:30",
+            "block:31"
+          ],
+          "quote": "2. Bổ sung khoản 9 vào sau khoản 8 Điều 5 như sau:\n“9. Trong khoảng thời gian từ ngày 01 tháng 3 năm 2021 cho đến khi Thủ tướng Chính phủ công bố hết dịch COVID-19, Hội đồng Quản lý Quỹ có thể đề xuất Hiệp hội Bảo hiểm Việt Nam báo cáo Bộ Tài chính xem xét, cho phép sử dụng số dư Quỹ các năm trước cho các nội dung chi quy định tại khoản 4, khoản 5, khoản 6, khoản 7 và khoản 8 Điều này; mức chi của từng nội dung này không vượt quá tỷ lệ quy định tại khoản 4, khoản 5, khoản 6, khoản 7 và khoản 8 Điều này tương ứng với mức tối đa 1% theo quy định tại khoản 1 Điều 26 Nghị định số 03/2021/NĐ-CP”."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ]
+}
