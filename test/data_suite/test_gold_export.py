@@ -70,18 +70,36 @@ class ExportTests(unittest.TestCase):
         with self.assertRaisesRegex(ExportError, 'V1_IDENTITY_MISMATCH no number'):
             export_case(client, self.folder, '32/2002/NĐ-CP')
 
-    def test_failed_rerun_says_an_older_report_is_still_there(self):
+    def export_one(self, **kw):
+        """Run export() for one case that already has an older report."""
         out = self.folder/'out'
-        out.mkdir()
-        (out/'case_901.json').write_text('{}')
+        out.mkdir(exist_ok=True)
+        (out/'case_901.json').write_text('"old"')
         rows = {'case_901': [dict(document_id='v1', document_number='32/2002/NĐ-CP')]}
         with patch('data.gold.export_reports.load_groups', return_value=rows), \
                 patch('data.gold.export_reports.readiness', return_value=dict(reviewed_case_ids=['case_901'])), \
-                patch('data.gold.export_reports.export_case', side_effect=ExportError('refused')):
+                patch('data.gold.export_reports.export_case', **kw):
             summary = export(self.folder, out, None)
-        self.assertEqual(summary['case_901'],
-                         dict(status='FAILED', reason='refused', previous_report_kept=True))
-        self.assertTrue((out/'case_901.json').is_file())
+        return summary['case_901'], {p.name for p in out.iterdir()}
+
+    def exported(self, *codes):
+        report = dict(results=[result('a')], warnings=[dict(code=c) for c in codes])
+        return dict(targets=[dict(document_number='V', report=report)]), 'V'
+
+    def test_failed_rerun_sets_the_older_report_aside(self):
+        row, files = self.export_one(side_effect=ExportError('refused'))
+        self.assertEqual(row, dict(status='FAILED', reason='refused', previous_report='case_901.previous.json'))
+        self.assertEqual(files, {'case_901.previous.json'})
+
+    def test_provider_outage_is_never_left_where_it_can_be_scored(self):
+        row, files = self.export_one(return_value=self.exported('LLM_ACCESS_DENIED', 'LLM_ACCESS_DENIED'))
+        self.assertEqual((row['status'], row['model_errors']), ('INCOMPLETE', {'LLM_ACCESS_DENIED': 2}))
+        self.assertEqual(files, {'case_901.previous.json', 'case_901.incomplete.json'})
+
+    def test_a_timeout_is_counted_and_still_scored(self):
+        row, files = self.export_one(return_value=self.exported('LLM_TIMEOUT', 'LLM_LIVE_RESULT'))
+        self.assertEqual((row['status'], row['model_errors']), ('EXPORTED', {'LLM_TIMEOUT': 1}))
+        self.assertEqual(files, {'case_901.json'})
 
     def test_http_failure_is_an_export_error(self):
         class Broken(Client):

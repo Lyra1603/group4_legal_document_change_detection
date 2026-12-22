@@ -75,7 +75,8 @@ python data/gold/export_reports.py --split dev --out runtime/eval/reports
 
 - V1 không có dòng "Số:" ở đầu file chỉ xác minh được khi bản trong kho LFS trùng SHA-256. Thiếu LFS thì các ca này báo V1_IDENTITY_MISMATCH. Có LFS, 10/11 ca reviewed xuất được. case_016 (77/2001/NĐ-CP) không có trong kho nên vẫn bị ứng dụng từ chối.
 - Mỗi đích có giới hạn 300 giây. Với model live, ca nhiều chỉ dẫn có thể hết giờ; đặt `$env:LEGAL_DEADLINE_SECONDS = "900"` trước khi chạy.
-- Chạy lại mà ca bị FAILED thì file cũ, nếu có, vẫn được giữ và script ghi `previous_report_kept`. Kiểm tra file đó có đúng model muốn báo cáo không.
+- Nếu nhà cung cấp model từ chối hoặc lỗi (hết hạn mức, sai khóa) ở bất kỳ mục nào, ca đó ghi INCOMPLETE, lưu thành `case_XXX.incomplete.json` và không được chấm. Hết giờ của từng mục vẫn được chấm như không có kết quả, số lượng nằm trong `model_errors`.
+- Khi ca chạy lại bị FAILED hoặc INCOMPLETE, báo cáo cũ được đổi tên thành `case_XXX.previous.json` để không bị chấm nhầm. Tên model của từng ca nằm trong `export_summary.json`.
 - Chế độ mặc định `local` không sinh semantic_diff hay significance. Script cảnh báo khi không ca nào có nhóm hoặc mức độ, vì khi đó B/C không có gì để chấm.
 
 ```powershell

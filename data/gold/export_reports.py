@@ -15,15 +15,25 @@ the model you want to report on, and the same linker commit as the evaluator.
         --reports-dir runtime/eval/reports --report runtime/eval/abc/dev.json
 """
 import argparse
+from collections import Counter
 import json
+import os
 from pathlib import Path
 import sys
+from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT))
 
 from data.gold.eval.loader import load_groups, readiness  # noqa: E402
+
+
+# The provider never answered for these items. A blank result then says nothing
+# about the model, so the case must not be scored.
+OUTAGES = {'LLM_ACCESS_DENIED', 'LLM_RATE_LIMITED', 'LLM_PROVIDER_ERROR', 'LLM_CONFIG_MISSING'}
+# The model was asked but gave nothing in time. Counted, and scored as blank.
+LIMITS = {'LLM_TIMEOUT', 'LLM_BUDGET_EXHAUSTED'}
 
 
 class ExportError(RuntimeError):
@@ -73,7 +83,17 @@ def summarize(report, number):
     grouped = sum(any(a.get('field_group') for c in (r.get('semantic_diff') or {}).get('changes', [])
                       for a in c.get('aspects', [])) for r in results)
     scored = sum(any(s.get('significance') for s in r.get('scoring') or []) for r in results)
-    return dict(results=len(results), with_semantic_group=grouped, with_significance=scored)
+    errors = Counter(w['code'] for w in row['report'].get('warnings', []) if w['code'] in OUTAGES | LIMITS)
+    return dict(results=len(results), with_semantic_group=grouped, with_significance=scored,
+                **({'model_errors': dict(errors)} if errors else {}))
+
+
+def _set_aside(path, summary):
+    """Keep an older report, under a name the evaluator does not read."""
+    if path.is_file():
+        previous = path.with_suffix('.previous.json')
+        path.replace(previous)
+        summary['previous_report'] = previous.name
 
 
 def export(gold_dir, out, client, cases=None, split=None):
@@ -97,11 +117,16 @@ def export(gold_dir, out, client, cases=None, split=None):
             report, target = export_case(client, gold_dir/case, number)
         except ExportError as exc:
             summary[case] = dict(status='FAILED', reason=str(exc))
-            if (out/f'{case}.json').is_file():
-                summary[case]['previous_report_kept'] = True
+            _set_aside(out/f'{case}.json', summary[case])
             continue
-        (out/f'{case}.json').write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
-        summary[case] = dict(status='EXPORTED', **summarize(report, target))
+        counts = summarize(report, target)
+        complete = not OUTAGES & counts.get('model_errors', {}).keys()
+        summary[case] = dict(status='EXPORTED' if complete else 'INCOMPLETE', **counts)
+        path = out/f'{case}.json'
+        if not complete:
+            _set_aside(path, summary[case])
+            path = path.with_suffix('.incomplete.json')
+        path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding='utf-8')
     return summary
 
 
@@ -113,18 +138,33 @@ def main(argv=None):
     parser.add_argument('--split', choices=['dev', 'test'])
     args = parser.parse_args(argv)
     from fastapi.testclient import TestClient
-    from backend.shared_demo import create_app
+    from backend.app.change_analysis.semantic_provider import SemanticModel
+    from backend.shared_demo import create_app, read_provider_env
 
-    with TestClient(create_app()) as client:
+    settings = read_provider_env(os.getenv('POCS_PROVIDER_ENV_FILE'))
+    model = SemanticModel.from_settings(settings)
+    # A private store keeps evaluation runs out of the demo's own history.
+    with TemporaryDirectory(ignore_cleanup_errors=True) as tmp, \
+            TestClient(create_app(settings=settings, analysis_store_path=Path(tmp)/'analysis.sqlite3')) as client:
         try:
             summary = export(args.gold_dir, args.out, client, args.cases, args.split)
         except ExportError as exc:
             parser.exit(2, str(exc) + '\n')
+    for row in summary.values():
+        row['model'] = ' '.join(filter(None, [model.mode, model.provider, model.model]))
+    # Partial reruns update their own cases only, so each case names its model.
+    record = args.out/'export_summary.json'
+    known = json.loads(record.read_text(encoding='utf-8')) if record.is_file() else {}
+    record.write_text(json.dumps({**known, **summary}, ensure_ascii=False, indent=2), encoding='utf-8')
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     exported = [v for v in summary.values() if v['status'] == 'EXPORTED']
     if exported and not any(v['with_semantic_group'] or v['with_significance'] for v in exported):
         print('warning: no result has a semantic group or significance; layers B and C will score '
               'nothing. Run with POCS_SEMANTIC_MODE=live and a configured model.', file=sys.stderr)
+    incomplete = [c for c, v in summary.items() if v['status'] == 'INCOMPLETE']
+    if incomplete:
+        print(f"warning: the model provider refused or failed in {', '.join(incomplete)}; these cases are "
+              'saved as .incomplete.json and will not be scored. Export them again.', file=sys.stderr)
     failed = [c for c, v in summary.items() if v['status'] != 'EXPORTED']
     raise SystemExit(1 if failed or not summary else 0)
 
