@@ -55,7 +55,11 @@ class ListedTargetApiTests(unittest.TestCase):
                                                           'doc_s': ('s.docx', amendment_docx(*s))})
         self.assertEqual(response.status_code, 200, response.text[:500])
         report = response.json(); validate_report(report)
+        self.report = report
         return [r['amendment'] for r in report['results']]
+
+    def warning_codes(self):
+        return {w['code'] for w in self.report.get('warnings', [])}
 
     def test_one_instruction_over_existing_and_new_clauses(self):
         values = self.compare(base_docx('Điều 3. Phí', '5. Cũ năm.'),
@@ -79,6 +83,114 @@ class ListedTargetApiTests(unittest.TestCase):
                               'Bãi bỏ điểm b khoản 1 Điều 1 và Điều 2 của Văn bản mẫu A.')
         self.assertEqual([v['target_locator'] for v in values], ['Điều 1 / khoản 1 / điểm b', 'Điều 2'])
         self.assertTrue(all(v['operation'] == 'REPEAL' for v in values))
+
+    def test_phrase_removed_from_listed_units_is_not_a_unit_repeal(self):
+        values = self.compare(base_docx('Điều 7. Cũ', '3. Giao hoặc đấu thầu.', '4. Đặt hoặc đấu thầu.'),
+                              'Bãi bỏ cụm từ “hoặc đấu thầu” tại khoản 3, 4 Điều 7 của Văn bản mẫu A.')
+        self.assertTrue(values)
+        self.assertFalse(any(v['operation'] == 'REPEAL' and v['applicability'] == 'APPLIES' for v in values))
+
+    def test_partial_repeal_in_any_quote_style_is_held_as_one_item(self):
+        base = base_docx('Điều 7. Cũ', '3. Theo mẫu A.', '4. Theo mẫu A.')
+        for command in ('Bãi bỏ cụm từ “mẫu A” tại khoản 3, 4 Điều 7 của Văn bản mẫu A.',
+                        'Bãi bỏ cụm từ "mẫu A" tại khoản 3, 4 Điều 7 của Văn bản mẫu A.',
+                        'Bãi bỏ cụm từ ‘mẫu A’ tại khoản 3, 4 Điều 7 của Văn bản mẫu A.',
+                        'Bãi bỏ cụm từ «mẫu A» tại khoản 3, 4 Điều 7 của Văn bản mẫu A.',
+                        'Bãi bỏ nội dung “mẫu A” tại khoản 3, 4 Điều 7 của Văn bản mẫu A.',
+                        'Bãi bỏ cụm từ “mẫu A” tại khoản 3 Điều 7 của Văn bản mẫu A.'):
+            with self.subTest(command=command):
+                value, = self.compare(base, command)
+                self.assertEqual((value['operation'], value['applicability']), ('UNRESOLVED', 'UNRESOLVED'))
+
+    def test_whole_unit_repeal_still_applies(self):
+        value, = self.compare(base_docx('Điều 7. Cũ', '3. Ba.', '4. Bốn.'),
+                              'Bãi bỏ khoản 3 Điều 7 của Văn bản mẫu A.')
+        self.assertEqual((value['operation'], value['applicability']), ('REPEAL', 'APPLIES'))
+
+    def test_quote_across_a_printed_page_break_cites_only_its_own_blocks(self):
+        values = self.compare(base_docx('Điều 3. Phí', '1. Cũ.'),
+                              'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Phần đầu của câu', '',
+                              'CÔNG BÁO/Số 695 + 696/Ngày 18-5-2025\t73', 'và phần sau.”')
+        value, = values
+        self.assertEqual(value['after_text'], '1. Phần đầu của câu\nvà phần sau.')
+
+    def test_a_number_alone_in_a_quote_is_payload(self):
+        for value in ('30', '2025', '15%', '5.000.000'):
+            with self.subTest(value=value):
+                result, = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.'),
+                                       'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Thời hạn là', value, 'ngày.”')
+                self.assertEqual(result['after_text'], f'1. Thời hạn là\n{value}\nngày.')
+                self.assertNotIn('PAGE_NUMBER_UNVERIFIED', self.warning_codes())
+
+    def page_break(self, number, header):
+        result, = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.'),
+                               'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Thời hạn là', number, '', header, 'ngày.”')
+        return result['after_text']
+
+    def test_number_confirmed_by_the_header_page_is_dropped(self):
+        self.assertEqual(self.page_break('73', 'CÔNG BÁO/Số 695 + 696/Ngày 18-5-2025\t73'),
+                         '1. Thời hạn là\nngày.')
+        self.assertEqual(self.page_break('74', '74\tCÔNG BÁO/Số 695 + 696/Ngày 18-5-2025'),
+                         '1. Thời hạn là\nngày.')
+        self.assertNotIn('PAGE_NUMBER_UNVERIFIED', self.warning_codes())
+
+    def test_number_that_differs_from_the_header_page_is_payload(self):
+        self.assertEqual(self.page_break('30', 'CÔNG BÁO/Số 695 + 696/Ngày 18-5-2025\t73'),
+                         '1. Thời hạn là\n30\nngày.')
+        self.assertNotIn('PAGE_NUMBER_UNVERIFIED', self.warning_codes())
+
+    def test_number_beside_a_header_without_page_is_kept_for_review(self):
+        self.assertEqual(self.page_break('30', 'CÔNG BÁO/Số 695 + 696/Ngày 18-5-2025'),
+                         '1. Thời hạn là\n30\nngày.')
+        self.assertIn('PAGE_NUMBER_UNVERIFIED', self.warning_codes())
+
+    def test_page_numbers_on_their_own_lines_are_dropped_when_they_run_on(self):
+        header = 'CÔNG BÁO/Số 295 + 296/Ngày 05-3-2015'
+        result, = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.'),
+                               'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Thời hạn là', header, '71',
+                               'ba mươi', header, '72', 'ngày.”')
+        self.assertEqual(result['after_text'], '1. Thời hạn là\nba mươi\nngày.')
+        self.assertNotIn('PAGE_NUMBER_UNVERIFIED', self.warning_codes())
+
+    def test_numbers_around_one_header_do_not_confirm_each_other(self):
+        header = 'CÔNG BÁO/Số 695 + 696/Ngày 18-5-2025'
+        for lines, kept in [
+                (('30', header, '31'), '30\n31'),
+                # Another header confirms 31 only; 30 stays for review.
+                (('30', header, '31', 'hoặc', header, '32'), '30\nhoặc'),
+                # Either side could be the page: keep both.
+                ((header, '29', 'và', '30', header, '31', 'hoặc', header, '32'), '30\n31\nhoặc')]:
+            with self.subTest(lines=lines):
+                result, = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.'),
+                                       'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Thời hạn là', *lines, 'ngày.”')
+                self.assertIn(kept, result['after_text'])
+                self.assertIn('PAGE_NUMBER_UNVERIFIED', self.warning_codes())
+
+    def test_unclosed_quote_does_not_swallow_the_commands_after_it(self):
+        values = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.', '2. Hai.'),
+                              '1. Sửa đổi, bổ sung khoản 1 Điều 3 như sau:', '“1. Mới, thiếu ngoặc đóng.',
+                              'Điều 2. Bãi bỏ một số quy định tại Thông tư số 22/2019/TT-NHNN',
+                              '1. Bãi bỏ khoản 2 Điều 3 Thông tư số 22/2019/TT-NHNN.',
+                              'Phụ lục', 'Ghi cụm từ: “Dùng cho thực phẩm”.')
+        self.assertFalse(any('Bãi bỏ' in (v['after_text'] or '') for v in values))
+        # The unit is located, but its new text stays unknown rather than guessed.
+        self.assertEqual([(v['after_text'], v['after_basis']) for v in values
+                          if v['target_locator'].startswith('Điều 3 / khoản 1')], [(None, 'UNRESOLVED')])
+        self.assertTrue(any(v['instruction']['quote'].startswith('1. Bãi bỏ khoản 2 Điều 3') for v in values))
+
+    def test_closed_quote_may_contain_a_command_naming_a_document(self):
+        value, = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.'),
+                              'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Hiệu lực:',
+                              '1. Bãi bỏ khoản 2 Điều 3 Thông tư số 22/2019/TT-NHNN.', 'Hết.”')
+        self.assertIn('Bãi bỏ khoản 2 Điều 3 Thông tư', value['after_text'])
+
+    def test_number_that_breaks_the_page_run_is_kept_for_review(self):
+        header = 'CÔNG BÁO/Số 295 + 296/Ngày 05-3-2015'
+        result, = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.'),
+                               'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Thời hạn là', '30', header, '71',
+                               'hoặc', header, '72', 'ngày.”')
+        self.assertEqual(result['after_text'], '1. Thời hạn là\n30\nhoặc\nngày.')
+        self.assertIn('PAGE_NUMBER_UNVERIFIED', self.warning_codes())
 
     def test_article_said_to_be_supplemented_gains_the_quoted_clause(self):
         values = self.compare(base_docx('Điều 7. Sổ', '1. Có.', '6. Sáu.'),
