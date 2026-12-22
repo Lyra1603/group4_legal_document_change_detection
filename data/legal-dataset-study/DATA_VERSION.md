@@ -1,6 +1,16 @@
 # Phiên bản dữ liệu dân sự
 
-Mốc `civil-data-2026.12.20-r5` được ghi tại DATA_VERSION.json. Phiên bản này gồm nội dung/tên 3.694 DOCX trong kho, 11 CSV nguồn và 29 tệp công cụ của luồng tải, chuyển đổi, audit, hàng đợi, nhập kho chờ duyệt, đồ thị và index. Số liệu danh mục: 4.093 ID, 3.689 success, 404 failed. Không đồng nhất trạng thái success với đã duyệt pháp lý.
+Mốc `civil-data-2026.12.23` được ghi tại DATA_VERSION.json. Phiên bản này gồm nội dung/tên 3.887 DOCX trong kho, 12 CSV nguồn và 29 tệp công cụ của luồng tải, chuyển đổi, audit, hàng đợi, nhập kho chờ duyệt, đồ thị và index. Số liệu danh mục: 4.223 ID, 3.882 success, 341 failed. Không đồng nhất trạng thái success với đã duyệt pháp lý.
+
+Bản 2026.12.23 thêm 193 DOCX của đợt 1:
+- 63 văn bản trước đây tải lỗi, đã phục hồi từ HTML snapshot hoặc PDF chính thức.
+- 130 văn bản sửa đổi, bổ sung hoặc hợp nhất lấy từ `relation_queue.csv`; 11 bản trong số này chuyển từ PDF chính thức vì HTML thiếu nội dung.
+- Nguồn PDF của 66 bản nằm ở `data/official_sources_batch_01.csv`. Bảng `fallback_sources.csv` của lô trước giữ nguyên.
+- 119 văn bản không nhập, kèm lý do ở [left-out-batch-01.csv](left-out-batch-01.csv).
+- Kết quả rà 586 bản REVIEW cũ và 58 bản REVIEW của đợt này ở [review-recheck-batch-01.csv](review-recheck-batch-01.csv). Đây là rà nội dung, chờ người duyệt, chưa phải duyệt pháp lý. Quy tắc audit giữ nguyên.
+- 3.694 DOCX cũ không đổi. Kiểm kê mới: 3.258 PASS, 623 REVIEW, 6 HOLD.
+
+Mốc trước là `civil-data-2026.12.20-r5` (3.694 DOCX, 11 CSV, 4.093 ID, 3.689 success, 404 failed).
 
 Bản r5 cập nhật cách đọc ID hhtquyetdinh và đối chiếu tên DOCX với danh mục. metadata.csv được chuyển sang Git LFS, giữ nguyên nội dung trong Git.
 
@@ -24,7 +34,7 @@ Lệnh đọc và băm lại đầu vào, trả MATCHED hoặc MISMATCH cùng da
 
 Mốc này không bao gồm credential, cache, chỉ mục runtime hoặc kết luận hiệu lực/phiên bản pháp lý. Snapshot và header nguồn vẫn dùng định dạng POCS. Các báo cáo kiểm tra, bộ fixture và tài liệu dự án có vòng đời riêng, không phải bản thay thế kho văn bản.
 
-## Kết quả kiểm tra trên kho
+## Kết quả kiểm tra trên kho (mốc 2026.12.20-r5)
 
 - 3.694 DOCX hiện diện; 3.689 bản được đưa vào đồ thị theo bản ghi success. Năm file chưa có ánh xạ success vẫn được nêu riêng.
 - Kiểm kê: 399 ID thiếu DOCX; 12 DOCX thiếu audit tổng hợp; 1.117 dòng có CONTENT_REVIEW; 2.688 dòng thiếu hash tải đã ghi. Đây là cờ rà soát, không phải tự động loại văn bản.
