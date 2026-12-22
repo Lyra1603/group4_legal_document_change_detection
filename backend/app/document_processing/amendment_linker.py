@@ -87,6 +87,82 @@ def _passive_phrases(text):
     return [(part['old'], match['new'], None, part['locator']) for part in parts]
 
 
+_SLOT = r'«\d+»'
+_PHRASE_SLOT = rf'(?:{_PHRASE_WORD}\s+)?{_SLOT}'
+SERIES_REPEAL = re.compile(
+    rf'(?:Bãi bỏ|(?:Lược\s+)?Bỏ)\s+(?:các\s+)?(?P<old>{_PHRASE_WORD}\s+{_SLOT}(?:\s*(?:,|và)\s*{_PHRASE_SLOT})*)\s+tại\s+(?P<place>[^«]+)', re.I)
+SERIES_REPLACE = re.compile(
+    rf'(?:Thay(?:\s+thế)?|Sửa đổi)\s+{_PHRASE_WORD}\s+(?P<old>{_SLOT})\s+(?:bằng|thành)\s+(?P<new>{_PHRASE_SLOT})\s+tại\s+(?P<place>[^«]+)', re.I)
+_BESIDE = rf'(?:vào\s+)?(?:phía\s+|ngay\s+)?(?P<side>trước|sau)\s+(?P<old>{_PHRASE_SLOT})\s+tại\s+(?P<place>[^«]+?)'
+SERIES_BESIDE = re.compile(rf'{_BESIDE}(?=(?:\s*,|\s+và)\s+(?:vào\s+)?(?:phía\s+|ngay\s+)?(?:trước|sau)\s+|$)', re.I)
+SERIES_INSERT = re.compile(rf'Bổ sung\s+(?:thêm\s+)?{_PHRASE_WORD}\s+(?P<new>{_SLOT})\s+(?P<rest>.+)', re.I)
+# Places smaller than a unit: its title, or its text before the first khoản or điểm.
+SPECIAL_PLACE = re.compile(
+    r'(?P<title>(?:tên(?:\s+gọi)?|tiêu đề)\s+(?:của\s+)?Điều\s+(?P<article>\d+[a-zđ]?)(?!\w))'
+    r'|(?P<division>(?:tên(?:\s+gọi)?|tiêu đề)\s+(?:của\s+)?(?:Mục|Chương|Phần)\s+\w+(?:\s+Chương\s+\w+)?)'
+    r'|đoạn\s+mở\s+đầu\s+(?:của\s+)?(?P<lead>(?:điểm\s+[a-zđ]\s+)?(?:khoản\s+\d+[a-zđ]?\s+)?Điều\s+\d+[a-zđ]?)(?!\w)', re.I)
+
+
+def _phrase_places(locator):
+    """[(key or None, "title"/"lead"/None, wording)] of the places a phrase command lists, or None."""
+    places, position = [], 0
+    for match in [*SPECIAL_PLACE.finditer(locator), None]:
+        between = locator[position:match.start() if match else len(locator)]
+        between = re.sub(r'^(?:[\s,;.]|và\b|tại\b)+|(?:[\s,;]|\bvà|\btại)+$', '', between, flags=re.I)
+        if between and not (position and re.match(r'(?:của|tại)\s', between, re.I) and not LOCATOR.search(between)):
+            keys = locator_list(between) if re.match(r'(?:các\s+)?(?:Điều|khoản|điểm)\s', between, re.I) else None
+            if not keys:
+                return None
+            places += [(key, None, None) for key in keys]
+        if match is None:
+            break
+        position = match.end()
+        if match['title']:
+            places.append(((match['article'].casefold(), None, None), 'title', None))
+        elif match['division']:
+            places.append((None, None, match['division']))
+        else:
+            places.append((locator_list(match['lead'])[0], 'lead', None))
+    return places or None
+
+
+def _phrase_series(text):
+    """[(old phrases, new, side, places)] of a command with several phrase edits, or None.
+
+    'Bãi bỏ cụm từ "A" tại khoản 1 Điều 3; bổ sung cụm từ "B" vào sau cụm từ "C"
+    tại khoản 4 Điều 3 và vào sau cụm từ "D" tại khoản 5 Điều 3'. new is None for
+    a removal. Every part must be readable, or the whole command stays held.
+    """
+    quotes = []
+
+    def slot(match):
+        quotes.append(match.group()[1:-1])
+        return f'«{len(quotes) - 1}»'
+
+    masked = QUOTED_TEXT.sub(slot, text)
+    said = lambda part: [quotes[int(n)] for n in re.findall(r'«(\d+)»', part)]
+    edits = []
+    for command in filter(None, (part.strip(' .\t\n') for part in masked.split(';'))):
+        if match := SERIES_REPEAL.fullmatch(command):
+            edits.append((said(match['old']), None, None, _phrase_places(match['place'])))
+        elif match := SERIES_REPLACE.fullmatch(command):
+            edits.append((said(match['old']), said(match['new'])[0], None, _phrase_places(match['place'])))
+        elif match := SERIES_INSERT.fullmatch(command):
+            found = list(SERIES_BESIDE.finditer(match['rest']))
+            if not found or re.sub(r'(?:[\s,]|\bvà\b)+', '', SERIES_BESIDE.sub('', match['rest'])):
+                return None
+            edits += [(said(one['old']), said(match['new'])[0], one['side'].casefold(), _phrase_places(one['place'])) for one in found]
+        else:
+            return None
+    return edits if edits and all(edit[3] for edit in edits) else None
+
+
+def _needs_series(series):
+    """Whether a command says more than one phrase edit over whole units."""
+    return bool(series) and (len(series) > 1 or len(series[0][0]) > 1
+                             or any(kind or key is None for key, kind, _ in series[0][3]))
+
+
 def issue(code, message, aid=None):
     return {'stage': 'linker', 'code': code, 'message': message, 'amendment_id': aid}
 
@@ -463,7 +539,7 @@ def _printed(blocks, index):
     first = blocks[rows[0]]['text'].strip()
     article, clause, point = keys[0]
     labels = [rf'Điều\s+{re.escape(article)}(?:\s+mới)?\s*[.:]']
-    labels += [rf'{re.escape(point)}\s*\)'] if point else [rf'{re.escape(clause)}\s*[.)]'] if clause else []
+    labels += [rf'{re.escape(point)}\s*[)/]'] if point else [rf'{re.escape(clause)}\s*[.)]'] if clause else []
     labelled = any(re.match(label, first, re.I) for label in labels)
     if first.startswith((*OPENING, '(')) or ACTION.search(_body(first)):
         return None
@@ -518,6 +594,8 @@ def _quoted(blocks, index):
 
 
 def _between_marks(blocks, index):
+    # A whole Mục or Chương is far longer than any Điều.
+    limit = 200000 if DIVISION.fullmatch(_body(blocks[index]['text'])) else 30000
     fallback = None  # the first line that may close a payload whose own mark is missing
     selected = []
     chunks = []
@@ -548,7 +626,7 @@ def _between_marks(blocks, index):
         selected.append(blocks[position])
         used.append(blocks[position]['source_ref'])
         joined = '\n'.join(b['text'] for b in selected)
-        if len(joined) > 30000:
+        if len(joined) > limit:
             break
         closing = END_QUOTE.search(text)
         if closing and _inner_quote_ends(joined):
@@ -711,19 +789,27 @@ def _without_verbs(text):
     return re.sub(r'\s*(?:(?:,|\bvà\b)\s*)*,\s*', ', ', HEADING_VERB.sub(', ', text), flags=re.I).strip(' ,')
 
 
+TITLE_AND_UNITS = re.compile(
+    r'^(?P<verb>Sửa đổi(?:,\s*bổ sung)?|Thay thế)\s+(?:tên(?:\s+gọi)?|tiêu đề)(?:\s+của)?\s+Điều\s+(?P<article>\d+[a-zđ]?)'
+    r'\s*(?:,|;|\bvà\b)\s*(?=(?:(?:sửa đổi|bổ sung|bãi bỏ|các)\b[\s,]*)*(?:khoản|điểm)\s[^“”"]*\bĐiều\s+(?P=article)(?!\w))', re.I)
+
+
 def _heading_units(text):
     """(article, units) of a heading over child commands, or None.
 
     "Sửa đổi tên Điều và một số điểm của Điều 3" leaves the units to its
     children: units is empty. "Sửa đổi, bổ sung khoản 1, điểm d khoản 2 Điều 8"
-    names them all.
+    names them all; a title listed with them is the unit (article, "tên", None).
     """
     if QUOTED_TEXT.search(text) or not ACTION.search(text):
         return None
     head = re.split(r'\s*\bnhư sau\b', text, maxsplit=1, flags=re.I)[0]
     head = re.sub(r'\s+được\s+(?:sửa đổi|bổ sung|thay thế).*$', '', head, flags=re.I | re.S)
+    # "tên Điều 17 và … khoản 1, khoản 13 Điều 17" names the article twice.
+    if title := TITLE_AND_UNITS.match(head):
+        head = title['verb'] + ' ' + head[title.end():]
     article = list(LOCATOR.finditer(head))
-    if len(article) != 1:
+    if len(article) != 1 or title and title['article'].casefold() != article[0][1].casefold():
         return None
     before = _without_verbs(head[:article[0].start()])
     label = article[0][1].casefold()
@@ -733,7 +819,9 @@ def _heading_units(text):
         return None
     before = re.sub(r'\s+(?:vào\s+)?sau\s+(?:khoản\s+\d+[a-zđ]?|điểm\s+[a-zđ]\d*)', '', before, flags=re.I)
     keys = locator_list(re.sub(r'\s+vào\s*$', ' ', before).strip(' ,;') + f' Điều {label}')
-    return (label, keys) if keys and len({key[0] for key in keys}) == 1 else None
+    if not keys or len({key[0] for key in keys}) != 1:
+        return None
+    return label, [*([(label, 'tên', None)] if title else []), *keys]
 
 
 def _child_units(text, article, clause):
@@ -777,7 +865,7 @@ def _grouped_children(blocks, index, text):
         return {}
     article, listed = found
     level = CLAUSE_HEADING if ARTICLE_HEADING.match(blocks[index]['text']) else POINT_HEADING
-    clauses = {key[1] for key in listed}
+    clauses = {key[1] for key in listed if key[1] != 'tên'}
     clause = next(iter(clauses)) if len(clauses) == 1 else None
     children, first, payload_end = {}, True, index
     for position in range(index + 1, len(blocks)):
@@ -795,7 +883,8 @@ def _grouped_children(blocks, index, text):
             quote = _quoted(blocks, position)
             payload_end = quote[2] if quote else position
     if listed:
-        units = [key for keys in children.values() for key in keys or [None]]
+        titled = [(article, 'tên', None)] if (article, 'tên', None) in listed else [None]
+        units = [key for keys in children.values() for key in (titled if keys == [] else keys or [None])]
         if (None in units or any(not any(_inside(key, outer) for outer in listed) for key in units)
                 or any(not any(_inside(key, outer) for key in units) for outer in listed)):
             return {}
@@ -1110,7 +1199,7 @@ def _link_new_unit(item, key, clauses, points, text, quote, v1_units):
         return ('UNSUPPORTED_INSTRUCTION',
                 'Chỉ dẫn bổ sung đơn vị mới nhưng chưa có đoạn trích nguyên văn nội dung mới.')
     value, refs, _ = quote
-    prefix = rf'^{re.escape(points[0])}(?:\)|\.\s)' if points else rf'^{re.escape(clauses[0])}\s*[.)]' if clauses else None
+    prefix = rf'^{re.escape(points[0])}(?:[)/]|\.\s)' if points else rf'^{re.escape(clauses[0])}\s*[.)]' if clauses else None
     heading = QUOTED_ARTICLE_HEADING.match(value.strip())
     label_matches = (re.match(prefix, value.strip(), re.I) if prefix
                      else heading and article_heading_label(heading) == key[0])
@@ -1433,7 +1522,7 @@ def _link_target(item, key, text, quote, phrase, supported_operation, v1_units, 
                 value, refs, _ = quote
                 if clauses and not points:
                     value = _aligned_clause(value, locators[0], clauses[0])
-                prefix = rf'^{re.escape(points[0])}(?:\)|\.\s)' if points else rf'^{re.escape(clauses[0])}\.' if clauses else rf'^Điều\s+{re.escape(locators[0])}(?:\s+mới)?\s*[.:]'
+                prefix = rf'^{re.escape(points[0])}(?:[)/]|\.\s)' if points else rf'^{re.escape(clauses[0])}\.' if clauses else rf'^Điều\s+{re.escape(locators[0])}(?:\s+mới)?\s*[.:]'
                 labelled = re.search(prefix, value.strip(), re.I)
                 clause_led_article = (not clauses and not points
                     and (_article_replacement_without_heading(text, locators[0], value, target['content'])
@@ -1575,6 +1664,147 @@ def _link_phrase_repeal(item, keys, old, v1_units):
                         after_text=_remove_phrase(target['content'], pattern), after_basis='DERIVED')
             part['evidence'].append({'document_id': 'v1', 'source_refs': target['source_refs'], 'quote': target['content']})
         outputs.append((part, reason))
+    return outputs
+
+
+def _link_phrase_series(item, series, v1_units):
+    """One reviewed item per place of every phrase edit; a title or lead-in is edited alone."""
+    outputs = []
+    for olds, new, side, places in series:
+        for key, kind, wording in places:
+            part = dict(item, operation='AMEND', instruction=dict(item['instruction']), evidence=list(item['evidence']),
+                        context=dict(item['context']))
+            if key is None:
+                part['target_locator'] = wording
+                outputs.append((part, ('UNSUPPORTED_LOCATOR', 'Chưa đối chiếu tên Mục, Chương; cần kiểm tra trực tiếp.')))
+                continue
+            part['target_locator'] = ' / '.join(f'{name} {label}' for name, label in zip(('Điều', 'khoản', 'điểm'), key) if label)
+            targets, reason = v1_units.get(key, []), None
+            if len(targets) != 1:
+                outputs.append((part, _target_location_issue(targets)))
+                continue
+            target = targets[0]
+            part.update(applicability='APPLIES', target_unit_ids=[target['unit_id']])
+            part['evidence'].append({'document_id': 'v1', 'source_refs': target['source_refs'], 'quote': target['content']})
+            line, newline, rest = target['content'].partition('\n')
+            before = after = line if kind else target['content']
+            for old in olds:
+                if new is None:
+                    pattern = re.compile(rf'[ \t]?(?<!\w){re.escape(old.strip())}(?!\w)')
+                    after = _remove_phrase(after, pattern) if pattern.search(after) else None
+                else:
+                    after = _apply_phrase(after, old, new, side)
+                if after is None:
+                    reason = ('PHRASE_NOT_UNIQUE', 'Cụm từ được chỉ dẫn không xuất hiện đúng một lần ở vị trí này; chưa áp dụng.')
+                    break
+            else:
+                if kind == 'lead':
+                    before, after = target['content'], after + newline + rest
+                part.update(before_text=before, after_text=after, after_basis='DERIVED')
+            outputs.append((part, reason))
+    return outputs
+
+
+# "Sửa đổi, bổ sung Mục 9 Chương II như sau:" reprints every Điều of that part.
+DIVISION = re.compile(
+    r'(?:Sửa đổi(?:,\s*bổ sung)?|Thay thế)\s+(?:toàn bộ\s+)?(?:Mục\s+(?P<section>\d+[a-zđ]?|[IVXLC]+)\b\s*,?\s*(?:(?:của|tại)\s+)?)?'
+    r'(?:Chương\s+(?P<chapter>\d+|[IVXLC]+)\b)?(?![^“”":]*\b(?:Điều|khoản|điểm|tên)\s)[^“”":]*?\s*\bnhư sau\s*:', re.I)
+DIVISION_HEADING = re.compile(r'^\s*(Mục|Chương|Phần)\s+(\d+[a-zđ]?|[IVXLC]+)\b[\s.:]*(.*)', re.I | re.S)
+
+
+# A heading on its own line, or run on after the last sentence of the Điều before it.
+PRINTED_ARTICLE = re.compile(
+    r'(?:^[ \t\xa0]*|(?<=[.;”"])[ \t\xa0]+)(?=Đ)(?:Điều)[ \t\xa0]+(\d+[ \t]*[a-zđ]*)[ \t]*[.](?=\s*[A-ZÀ-ỸĐ])', re.M)
+
+
+def _division_range(blocks, section, chapter):
+    """(start, end, title) of one Mục or Chương in the blocks of V1, or None unless it is unique."""
+    found, current, opened = [], None, None
+    for index, block in enumerate(blocks):
+        heading = DIVISION_HEADING.match(block['text'])
+        if not heading or ARTICLE_HEADING.match(block['text']):
+            continue
+        kind, label = heading[1].casefold(), heading[2].casefold()
+        if opened is not None and (kind != 'mục' or section):
+            found[opened][1], opened = index, None
+        if kind != 'mục':
+            current = label if kind == 'chương' else None
+        wanted = (kind == 'mục' and label == section and chapter in (None, current)) if section else (kind == 'chương' and label == chapter)
+        if wanted:
+            title = heading[3]
+            follow = blocks[index + 1]['text'] if index + 1 < len(blocks) else ''
+            if not title.strip() and not ARTICLE_HEADING.match(follow):
+                title = follow
+            found.append([index, len(blocks), title])
+            opened = len(found) - 1
+    return found[0] if len(found) == 1 else None
+
+
+def _payload_refs(blocks, refs, value):
+    """The cited blocks one part of a payload was read from."""
+    texts = {block['source_ref']: block['text'] for block in blocks if block['source_ref'] in set(refs)}
+    kept = list(refs)
+    for drop in (0, -1):
+        while len(kept) > 1:
+            fewer = kept[1:] if drop == 0 else kept[:-1]
+            if value not in '\n'.join(texts[ref] for ref in fewer):
+                break
+            kept = fewer
+    return kept
+
+
+def _link_division(item, division, quote, documents, v1_units):
+    """One item per Điều printed for a replaced Mục or Chương, or None to keep it held.
+
+    A printed Điều that V1 has must stand in that part of V1; one V1 lacks is
+    added. An Điều of V1 that S does not reprint, and a changed heading, get an
+    item of their own for review.
+    """
+    section, chapter = (value.casefold() if value else None for value in (division['section'], division['chapter']))
+    found = _division_range(documents['v1']['blocks'], section, chapter) if section or chapter else None
+    if not found or not quote:
+        return None
+    start, end, old_title = found
+    refs = {block['source_ref'] for block in documents['v1']['blocks'][start:end]}
+    old = [key[0] for key, units in v1_units.items() if not key[1] and len(units) == 1 and units[0]['source_refs'][0] in refs]
+    value = quote[0]
+    headings = list(PRINTED_ARTICLE.finditer(value))
+    labels = [article_heading_label(heading) for heading in headings]
+    order = [(int(re.match(r'\d+', label)[0]), label) for label in labels]
+    top = DIVISION_HEADING.match(value)
+    if (not old or not headings or not top or top[2].casefold() != (section or chapter)
+            or top[1].casefold() != ('mục' if section else 'chương')
+            or any(left >= right for left, right in zip(order, order[1:]))
+            or any(v1_units.get((label, None, None)) and label not in old for label in labels)):
+        return None
+    name = ' '.join(filter(None, (f"Mục {division['section']}" if section else '', f"Chương {division['chapter']}" if chapter else '')))
+    copy = lambda: dict(item, operation='AMEND', instruction=dict(item['instruction']), evidence=list(item['evidence']),
+                        context=dict(item['context']), target_locator=name)
+    outputs = []
+    new_title = DIVISION_HEADING.match(value[:headings[0].start()])[3]
+    if section and _normalize_identity(new_title) != _normalize_identity(old_title):
+        outputs.append((dict(copy(), target_locator=f'Tên {name}'),
+                        ('UNSUPPORTED_LOCATOR', 'S đổi tên của phần này; chưa đối chiếu tên Mục, Chương, cần kiểm tra trực tiếp.')))
+    bounds = [heading.start() for heading in headings] + [len(value)]
+    for label, left, right in zip(labels, bounds, bounds[1:]):
+        text = value[left:right].strip()
+        evidence = {'document_id': 's', 'source_refs': _payload_refs(documents['s']['blocks'], quote[1], text), 'quote': text}
+        part = dict(copy(), applicability='APPLIES', target_locator=f'Điều {label}', after_text=text, after_basis='QUOTED')
+        targets = v1_units.get((label, None, None), [])
+        if targets:
+            target = targets[0]
+            part.update(target_locator=target['id'], target_unit_ids=[target['unit_id']], before_text=target['content'])
+            part['evidence'].append({'document_id': 'v1', 'source_refs': target['source_refs'], 'quote': target['content']})
+        else:
+            part.update(operation='ADD', target_locator=f'Điều {label} (bổ sung vào {name})')
+        part['evidence'].append(evidence)
+        outputs.append((part, None))
+    for label in old:
+        if label not in labels:
+            target = v1_units[(label, None, None)][0]
+            part = dict(copy(), operation='UNRESOLVED', target_locator=target['id'])
+            part['evidence'].append({'document_id': 'v1', 'source_refs': target['source_refs'], 'quote': target['content']})
+            outputs.append((part, ('UNIT_NOT_REPRINTED', f"S thay {name} nhưng không in lại {target['id']} của V1; cần kiểm tra Điều này còn hay bị bỏ.")))
     return outputs
 
 
@@ -1880,6 +2110,11 @@ def link_amendments(boundary, *, verified_base_number=None):
             item['applicability'] = applicability
         elif article_issue:
             reason = article_issue
+        elif _needs_series(series := _phrase_series(text)):
+            outputs = _link_phrase_series(item, series, part)
+        elif (division := DIVISION.fullmatch(text)) and (
+                divided := _link_division(item, division, quote, documents, part)):
+            outputs = divided
         elif (edit and (edit[2] or not phrase or len(LOCATOR.findall(edit[3])) > 1 or LOCATOR_LIST.search(edit[3]))
               and (keys := locator_list(edit[3]))):
             outputs = _link_phrase_edit(item, keys, edit, part)
