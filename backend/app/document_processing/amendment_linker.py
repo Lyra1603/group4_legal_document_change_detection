@@ -344,7 +344,7 @@ def _quoted(blocks, index):
         return None
     # Cite only the blocks the payload was read from, so the quote is found in
     # them even when empty paragraphs or a page header sit in between.
-    return '\n'.join(chunks), used, last
+    return '\n'.join(chunks), list(dict.fromkeys(used)), last
 
 
 def _article_replacement_without_heading(text, article, value):
@@ -408,6 +408,38 @@ def _planning_text(text, parent):
     return text
 
 
+# PDF conversion can merge "…”; 2. Sửa đổi, bổ sung Điều 2 / “Điều 2. …" into
+# one block. Only a labelled command on its own line, followed by an opening
+# quote, marks a boundary.
+MERGED_COMMAND = re.compile(
+    r'(?:^|(?<=[\n\t]))[ \t]*\d+\.\s+(?:Sửa đổi|Bổ sung|Thay thế)\b[^\n“”"]*\n(?=[ \t]*“)', re.I)
+
+
+def _split_merged_commands(blocks):
+    """Give each command merged into a block, and its payload, a block of its own.
+
+    Parts are exact slices that keep the source_ref, so every quote is still
+    found in S. A command inside an open quotation is payload: a boundary needs
+    a closed quote, a colon or nothing before it.
+    """
+    parts = []
+    for block in blocks:
+        text, cuts = block['text'], set()
+        for match in MERGED_COMMAND.finditer(text):
+            before = text[:match.start()].rstrip()
+            if before and not re.search(r'(?:”\s*[.;]?|:)$', before):
+                continue
+            cuts |= {match.start(), match.end()}
+        edges = [0, *sorted(cuts - {0}), len(text)]
+        if len(edges) == 2:
+            parts.append(block)
+            continue
+        for start, end in zip(edges, edges[1:]):
+            # The newline between two parts comes back when they are joined.
+            parts.append(dict(block, text=text[start:end].removesuffix('\n')))
+    return parts
+
+
 def iter_directives(blocks, *, with_scope=False, with_parent=False):
     """Yield the same source-bound directives for lookup and pairwise linking."""
     parent = None
@@ -416,6 +448,7 @@ def iter_directives(blocks, *, with_scope=False, with_parent=False):
     inside_clause = False
     phrase_group = False
     consumed = -1
+    blocks = _split_merged_commands(blocks)
     for index, block in enumerate(blocks):
         raw, text = block['text'], _body(block['text'])
         if index <= consumed:

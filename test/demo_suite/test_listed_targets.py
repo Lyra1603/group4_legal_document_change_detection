@@ -166,6 +166,23 @@ class ListedTargetApiTests(unittest.TestCase):
                 self.assertIn(kept, result['after_text'])
                 self.assertIn('PAGE_NUMBER_UNVERIFIED', self.warning_codes())
 
+    def test_commands_merged_into_one_block_are_read_separately(self):
+        values = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.', 'Điều 5. Phí', '1. Phí cũ.', '2. Hai.'),
+                              '1. Sửa đổi, bổ sung khoản 1 Điều 3 \n\t“1. Mới một.”; \n'
+                              '\t2. Sửa đổi, bổ sung khoản 1 Điều 5 \n\t“1. Phí mới,', 'phần sau.”; ')
+        self.assertEqual([v['target_locator'].split(' (')[0] for v in values],
+                         ['Điều 3 / khoản 1', 'Điều 5 / khoản 1'])
+        self.assertEqual([v['after_text'] for v in values], ['1. Mới một.', '1. Phí mới,\nphần sau.'])
+        # Both commands still cite the one block they were printed in.
+        self.assertEqual(values[0]['instruction']['source_refs'], values[1]['instruction']['source_refs'])
+
+    def test_command_inside_an_open_quote_is_not_split_out(self):
+        value, = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.', 'Điều 5. Phí', '1. Phí cũ.'),
+                              'Sửa đổi khoản 1 Điều 3 như sau:',
+                              '“1. Mẫu lệnh gồm\n2. Sửa đổi khoản 1 Điều 5\n“1. Ví dụ.” là hết.”')
+        self.assertTrue(value['target_locator'].startswith('Điều 3 / khoản 1'))
+        self.assertIn('2. Sửa đổi khoản 1 Điều 5', value['after_text'])
+
     def test_unclosed_quote_does_not_swallow_the_commands_after_it(self):
         values = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.', '2. Hai.'),
                               '1. Sửa đổi, bổ sung khoản 1 Điều 3 như sau:', '“1. Mới, thiếu ngoặc đóng.',
