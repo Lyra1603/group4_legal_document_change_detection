@@ -17,11 +17,22 @@ from data.gold.eval.report import write_tables
 from data.gold.eval.metrics import bootstrap, measure, summarize
 
 
+def _commit_sha(ref, *, optional=False):
+    """A PR-only checkout may lack origin/main. Never substitute HEAD for it."""
+    result = subprocess.run(
+        ['git', 'rev-parse', '--verify', '--quiet', ref + '^{commit}'],
+        cwd=ROOT, stdout=subprocess.PIPE, text=True,
+    )
+    if optional and result.returncode == 1:
+        return None
+    result.check_returncode()
+    return result.stdout.strip()
+
+
 def evaluate(gold_dir=HERE, include_drafts=False, *, reviewed_preview=False, predict=predictions, check=readiness, split=None, detailed=False, layers=(), reports=None):
     if include_drafts and reviewed_preview:
         raise ValueError("Choose one preview mode")
     gold_dir = Path(gold_dir)
-    sha = lambda ref: subprocess.check_output(['git','rev-parse',ref], cwd=ROOT, text=True).strip()
     expected, actual, cases = [], [], []
     diagnostics, unmatched = [], []
     groups = load_groups(gold_dir)
@@ -76,7 +87,8 @@ def evaluate(gold_dir=HERE, include_drafts=False, *, reviewed_preview=False, pre
     counts = Counter(e for r in diagnostics for e in r['errors'])
     categories = ('MISSED_INSTRUCTION', 'WRONG_OPERATION', 'WRONG_TARGET', 'UNRESOLVED_TARGET',
                   'MISSING_TARGET', 'WRONG_BEFORE', 'WRONG_AFTER')
-    report = dict(main_sha=sha('origin/main'), evaluated_sha=sha('HEAD'), include_drafts=include_drafts,
+    report = dict(main_sha=_commit_sha('refs/remotes/origin/main', optional=True),
+                evaluated_sha=_commit_sha('HEAD'), include_drafts=include_drafts,
                 official=not (include_drafts or reviewed_preview),
                 base_number_source=None if include_drafts else "reviewed_v1_manifest",
                 mode='all_drafts_preview' if include_drafts else (

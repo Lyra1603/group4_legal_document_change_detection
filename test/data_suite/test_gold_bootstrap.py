@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
+import subprocess
 import unittest
 from unittest.mock import patch
 
@@ -22,6 +23,29 @@ class BootstrapTests(unittest.TestCase):
     def test_zero_denominator(self):
         ci = bootstrap({'a': scores([], 0)}, aggregate, samples=20, seed=7)
         self.assertEqual(ci['intervals']['strict.f1'], dict(low=None, high=None, defined=0))
+
+    def test_preview_without_remote_main_keeps_actual_head(self):
+        with TemporaryDirectory() as tmp, patch('data.gold.evaluate.load_groups', return_value={}):
+            root = Path(tmp)
+
+            def git(*args):
+                return subprocess.check_output(['git', *args], cwd=root, text=True).strip()
+
+            git('init', '-q')
+            git('-c', 'user.name=Test', '-c', 'user.email=test@example.org',
+                'commit', '-q', '--allow-empty', '-m', 'base')
+            base = git('rev-parse', 'HEAD')
+            with patch('data.gold.evaluate.ROOT', root):
+                preview = evaluate(root, include_drafts=True)
+                self.assertIsNone(preview['main_sha'])
+                self.assertEqual(preview['evaluated_sha'], base)
+                git('update-ref', 'refs/remotes/origin/main', base)
+                git('-c', 'user.name=Test', '-c', 'user.email=test@example.org',
+                    'commit', '-q', '--allow-empty', '-m', 'change')
+                preview = evaluate(root, include_drafts=True)
+                self.assertEqual(preview['main_sha'], base)
+                self.assertEqual(preview['evaluated_sha'], git('rev-parse', 'HEAD'))
+                self.assertNotEqual(preview['evaluated_sha'], base)
 
     def test_split_isolation_and_invalid_splits(self):
         with TemporaryDirectory() as tmp, patch('data.gold.evaluate.load_groups',
