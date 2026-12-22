@@ -1,0 +1,106 @@
+{
+  "case_id": "case_031",
+  "revision": "draft",
+  "sources": {
+    "v1": {
+      "number": "1179/2011/QĐ-UBND"
+    },
+    "s": {
+      "number": "3869/2011/QĐ-UBND"
+    },
+    "vbhn": {
+      "number": null
+    }
+  },
+  "scope_note": "Cấp Giấy chứng nhận, tỉnh Quảng Ninh. Hai điểm nằm trong Quy định kèm theo V1. Nội dung mới trong S không mang nhãn điểm và không có dấu ngoặc mở; nhãn giữ “b)” của V1 (DERIVED).",
+  "directives": [
+    {
+      "amendment_id": "case_031:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:12",
+          "block:13"
+        ],
+        "quote": "1. Sửa đổi lại Điểm b, Khoản 1, Điều 13 như sau:\nBản sao giấy tờ chứng minh thuộc đối tượng được sở hữu nhà ở gắn liền với quyền sử dụng đất ở tại Việt Nam (áp dụng đối với trường hợp người Việt Nam định cư ở nước ngoài)\"."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 13 / khoản 1 / điểm b",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": "b) Bản photocopy hộ khẩu thường trú, chứng minh thư nhân dân. Đối với người Việt Nam định cư ở nước ngoài phải có bản sao giấy tờ chứng minh thuộc đối tượng được sở hữu nhà ở gắn liền với quyền sử dụng đất ở tại Việt Nam;",
+      "after_text": "b) Bản sao giấy tờ chứng minh thuộc đối tượng được sở hữu nhà ở gắn liền với quyền sử dụng đất ở tại Việt Nam (áp dụng đối với trường hợp người Việt Nam định cư ở nước ngoài)",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:12",
+            "block:13"
+          ],
+          "quote": "1. Sửa đổi lại Điểm b, Khoản 1, Điều 13 như sau:\nBản sao giấy tờ chứng minh thuộc đối tượng được sở hữu nhà ở gắn liền với quyền sử dụng đất ở tại Việt Nam (áp dụng đối với trường hợp người Việt Nam định cư ở nước ngoài)\"."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:114"
+          ],
+          "quote": "b) Bản photocopy hộ khẩu thường trú, chứng minh thư nhân dân. Đối với người Việt Nam định cư ở nước ngoài phải có bản sao giấy tờ chứng minh thuộc đối tượng được sở hữu nhà ở gắn liền với quyền sử dụng đất ở tại Việt Nam;"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": true,
+      "review_reason": "Đơn vị nằm trong Quy định kèm theo V1; parser tại thời điểm gán nhãn chưa tách phần này nên chưa có unit_id để gắn."
+    },
+    {
+      "amendment_id": "case_031:2",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:14",
+          "block:15"
+        ],
+        "quote": "2. Sửa đổi lại Điểm b, Khoản 1, Điều 15 như sau:\nBản sao giấy tờ chứng minh thuộc đối tượng được sở hữu nhà ở gắn liền với quyền sử dụng đất ở tại Việt Nam (áp dụng đối với trường hợp người Việt Nam định cư ở nước ngoài)."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 15 / khoản 1 / điểm b",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": "b) Bản photocopy hộ khẩu thường trú, giấy chứng minh thư nhân dân. Đối với người Việt Nam định cư ở nước ngoài phải có bản sao giấy tờ chứng minh thuộc đối tượng được sở hữu nhà ở gắn liền với quyền sử dụng đất ở tại Việt Nam;",
+      "after_text": "b) Bản sao giấy tờ chứng minh thuộc đối tượng được sở hữu nhà ở gắn liền với quyền sử dụng đất ở tại Việt Nam (áp dụng đối với trường hợp người Việt Nam định cư ở nước ngoài).",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:14",
+            "block:15"
+          ],
+          "quote": "2. Sửa đổi lại Điểm b, Khoản 1, Điều 15 như sau:\nBản sao giấy tờ chứng minh thuộc đối tượng được sở hữu nhà ở gắn liền với quyền sử dụng đất ở tại Việt Nam (áp dụng đối với trường hợp người Việt Nam định cư ở nước ngoài)."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:169"
+          ],
+          "quote": "b) Bản photocopy hộ khẩu thường trú, giấy chứng minh thư nhân dân. Đối với người Việt Nam định cư ở nước ngoài phải có bản sao giấy tờ chứng minh thuộc đối tượng được sở hữu nhà ở gắn liền với quyền sử dụng đất ở tại Việt Nam;"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": true,
+      "review_reason": "Đơn vị nằm trong Quy định kèm theo V1; parser tại thời điểm gán nhãn chưa tách phần này nên chưa có unit_id để gắn."
+    }
+  ]
+}

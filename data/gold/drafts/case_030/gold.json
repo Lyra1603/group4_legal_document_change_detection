@@ -1,0 +1,229 @@
+{
+  "case_id": "case_030",
+  "revision": "draft",
+  "sources": {
+    "v1": {
+      "number": "10/2020/TT-BTP"
+    },
+    "s": {
+      "number": "10/2025/TT-BTP"
+    },
+    "vbhn": {
+      "number": null
+    }
+  },
+  "scope_note": "Mẫu sổ nuôi con nuôi. S sửa Thông tư 10/2020 đã được sửa năm 2023, còn V1 là bản gốc năm 2020; nhãn áp dụng lệnh lên đúng chữ của V1. Vì vậy khoản 5 Điều 2 sau khi thay còn “Cục Con nuôi, Cục Hành chính tư pháp…”, người duyệt cần chốt. Khoản 3 Điều 7 của V1 không có cụm từ “Bộ Tư pháp” nên phần đó không gán nhãn. Khi bỏ “Ủy ban nhân dân cấp huyện”, nhãn bỏ luôn một dấu phẩy thừa. Phụ lục không gán nhãn.",
+  "directives": [
+    {
+      "amendment_id": "case_030:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:14",
+          "block:15",
+          "block:16"
+        ],
+        "quote": "1. Sửa đổi, bổ sung Điều 3 của Thông tư số 10/2020/TT-BTP được sửa đổi, bổ sung năm 2023 như sau:\n\"Điều 3. Ban hành mẫu Sổ, mẫu giấy tờ\n1. Ban hành kèm theo Thông tư này:\na) 02 mẫu Sổ (Phụ lục I);\nb) 06 mẫu giấy tờ dùng cho việc đăng ký nuôi con nuôi trong nước (Phụ lục II);\nc) 19 mẫu giấy tờ dùng cho việc đăng ký nuôi con nuôi có yếu tố nước ngoài (Phụ lục III);\nd) 07 mẫu giấy tờ dùng chung cho việc đăng ký nuôi con nuôi trong nước và nuôi con nuôi có yếu tố nước ngoài (Phụ lục IV);\nđ) Bản điện tử Giấy chứng nhận nuôi con nuôi trong nước (Phụ lục V).\n2. Tiêu chuẩn về kích thước, màu sắc, chi tiết kỹ thuật của mẫu Sổ và mẫu giấy tờ được mô tả cụ thể trong các Phụ lục ban hành kèm theo Thông tư này.\n3. Thông tin tại các mẫu đơn, tờ khai đồng thời được sử dụng để xây dựng biểu mẫu điện tử tương tác khi cơ quan quản lý nhà nước cung cấp dịch vụ công trực tuyến. Người thực hiện thủ tục hành chính ký chữ ký số vào mẫu đơn, tờ khai điện tử.\n4. Người ký bản điện tử của các giấy tờ là kết quả giải quyết thủ tục hành chính thực hiện ký số theo quy định pháp luật.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 3",
+      "target_unit_ids": [
+        "v1:n11"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 3. Ban hành mẫu Sổ, mẫu giấy tờ\n1. Ban hành kèm theo Thông tư này:\na) 02 mẫu Sổ (Phụ lục 1);\nb) 07 mẫu giấy tờ dùng cho việc đăng ký nuôi con nuôi trong nước (Phụ lục 2);\nc) 14 mẫu giấy tờ dùng cho việc đăng ký nuôi con nuôi có yếu tố nước ngoài (Phụ lục 3);\nd) 06 mẫu giấy tờ dùng chung cho việc đăng ký nuôi con nuôi trong nước và nuôi con nuôi có yếu tố nước ngoài (Phụ lục 4).\n2. Tiêu chuẩn về kích thước, màu sắc, chi tiết kỹ thuật của mẫu Sổ và mẫu giấy tờ được mô tả cụ thể trong các Phụ lục ban hành kèm theo Thông tư này.",
+      "after_text": "Điều 3. Ban hành mẫu Sổ, mẫu giấy tờ\n1. Ban hành kèm theo Thông tư này:\na) 02 mẫu Sổ (Phụ lục I);\nb) 06 mẫu giấy tờ dùng cho việc đăng ký nuôi con nuôi trong nước (Phụ lục II);\nc) 19 mẫu giấy tờ dùng cho việc đăng ký nuôi con nuôi có yếu tố nước ngoài (Phụ lục III);\nd) 07 mẫu giấy tờ dùng chung cho việc đăng ký nuôi con nuôi trong nước và nuôi con nuôi có yếu tố nước ngoài (Phụ lục IV);\nđ) Bản điện tử Giấy chứng nhận nuôi con nuôi trong nước (Phụ lục V).\n2. Tiêu chuẩn về kích thước, màu sắc, chi tiết kỹ thuật của mẫu Sổ và mẫu giấy tờ được mô tả cụ thể trong các Phụ lục ban hành kèm theo Thông tư này.\n3. Thông tin tại các mẫu đơn, tờ khai đồng thời được sử dụng để xây dựng biểu mẫu điện tử tương tác khi cơ quan quản lý nhà nước cung cấp dịch vụ công trực tuyến. Người thực hiện thủ tục hành chính ký chữ ký số vào mẫu đơn, tờ khai điện tử.\n4. Người ký bản điện tử của các giấy tờ là kết quả giải quyết thủ tục hành chính thực hiện ký số theo quy định pháp luật.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:14",
+            "block:15",
+            "block:16"
+          ],
+          "quote": "1. Sửa đổi, bổ sung Điều 3 của Thông tư số 10/2020/TT-BTP được sửa đổi, bổ sung năm 2023 như sau:\n\"Điều 3. Ban hành mẫu Sổ, mẫu giấy tờ\n1. Ban hành kèm theo Thông tư này:\na) 02 mẫu Sổ (Phụ lục I);\nb) 06 mẫu giấy tờ dùng cho việc đăng ký nuôi con nuôi trong nước (Phụ lục II);\nc) 19 mẫu giấy tờ dùng cho việc đăng ký nuôi con nuôi có yếu tố nước ngoài (Phụ lục III);\nd) 07 mẫu giấy tờ dùng chung cho việc đăng ký nuôi con nuôi trong nước và nuôi con nuôi có yếu tố nước ngoài (Phụ lục IV);\nđ) Bản điện tử Giấy chứng nhận nuôi con nuôi trong nước (Phụ lục V).\n2. Tiêu chuẩn về kích thước, màu sắc, chi tiết kỹ thuật của mẫu Sổ và mẫu giấy tờ được mô tả cụ thể trong các Phụ lục ban hành kèm theo Thông tư này.\n3. Thông tin tại các mẫu đơn, tờ khai đồng thời được sử dụng để xây dựng biểu mẫu điện tử tương tác khi cơ quan quản lý nhà nước cung cấp dịch vụ công trực tuyến. Người thực hiện thủ tục hành chính ký chữ ký số vào mẫu đơn, tờ khai điện tử.\n4. Người ký bản điện tử của các giấy tờ là kết quả giải quyết thủ tục hành chính thực hiện ký số theo quy định pháp luật.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:20",
+            "block:21",
+            "block:22",
+            "block:23",
+            "block:24",
+            "block:25",
+            "block:26"
+          ],
+          "quote": "Điều 3. Ban hành mẫu Sổ, mẫu giấy tờ\n1. Ban hành kèm theo Thông tư này:\na) 02 mẫu Sổ (Phụ lục 1);\nb) 07 mẫu giấy tờ dùng cho việc đăng ký nuôi con nuôi trong nước (Phụ lục 2);\nc) 14 mẫu giấy tờ dùng cho việc đăng ký nuôi con nuôi có yếu tố nước ngoài (Phụ lục 3);\nd) 06 mẫu giấy tờ dùng chung cho việc đăng ký nuôi con nuôi trong nước và nuôi con nuôi có yếu tố nước ngoài (Phụ lục 4).\n2. Tiêu chuẩn về kích thước, màu sắc, chi tiết kỹ thuật của mẫu Sổ và mẫu giấy tờ được mô tả cụ thể trong các Phụ lục ban hành kèm theo Thông tư này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_030:2",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:17",
+          "block:18",
+          "block:19",
+          "block:20",
+          "block:21",
+          "block:22"
+        ],
+        "quote": "2. Sửa đổi, bổ sung Điều 5 của Thông tư số 10/2020/TT-BTP được sửa đổi, bổ sung năm 2023 như sau:\n\"Điều 5. Yêu cầu đối với việc ghi và cách ghi Sổ đăng ký nuôi con nuôi, Sổ cấp, gia hạn, sửa đổi Giấy phép hoạt động của tổ chức con nuôi nước ngoài tại Việt Nam và giấy tờ nuôi con nuôi\n1. Công chức cấp xã, công chức Sở Tư pháp, viên chức ngoại giao, lãnh sự, công chức Cục Hành chính tư pháp thuộc Bộ Tư pháp (sau đây gọi là người làm công tác đăng ký nuôi con nuôi) là người thực hiện thủ tục phải trực tiếp ghi vào Sổ đăng ký nuôi con nuôi, Sổ cấp, gia hạn, sửa đổi Giấy phép hoạt động của tổ chức con nuôi nước ngoài tại Việt Nam và giấy tờ nuôi con nuôi.\nNội dung ghi phải chính xác, chữ viết phải rõ ràng, đủ nét, không viết tắt, không tẩy xóa, viết cùng một màu mực, không dùng mực đỏ.\nViệc ghi vào Sổ cấp, gia hạn, sửa đổi Giấy phép hoạt động của tổ chức con nuôi nước ngoài tại Việt Nam được thực hiện trên máy tính.\n2. Họ, chữ đệm, tên của cha, mẹ nuôi, con nuôi và người giao con nuôi phải ghi bằng chữ in hoa theo đúng Thẻ căn cước/Căn cước điện tử/Hộ chiếu/Giấy khai sinh hoặc giấy tờ có giá trị thay thế khác có dán ảnh và thông tin cá nhân do cơ quan có thẩm quyền cấp, còn giá trị sử dụng.\n3. Mục Nơi sinh của con nuôi ghi đầy đủ theo Giấy khai sinh.\n4. Mục Nơi cư trú được ghi như sau:\na) Trường hợp cha, mẹ nuôi là công dân Việt Nam cư trú ở trong nước, hoặc người nước ngoài thường trú ở Việt Nam thì ghi theo địa chỉ đăng ký thường trú và ghi đủ 02 cấp hành chính (cấp xã, cấp tỉnh). Trường hợp cha dượng nhận con riêng của vợ, mẹ kế nhận con riêng của chồng hoặc cô, cậu, dì, chú, bác ruột nhận cháu làm con nuôi, nếu không có nơi đăng ký thường trú thì ghi theo địa chỉ đăng ký tạm trú.\nb) Trường hợp cha, mẹ nuôi là người nước ngoài thường trú ở nước ngoài thì ghi theo địa chỉ thường trú ở nước ngoài. Trường hợp cha, mẹ nuôi là người nước ngoài đang làm việc, học tập ở Việt Nam trong thời gian ít nhất là 01 năm mà chưa được cấp thẻ thường trú thì ghi đồng thời cả địa chỉ thường trú ở nước ngoài và địa chỉ tạm trú ở Việt Nam.\nc) Nơi cư trú của con nuôi ghi theo địa chỉ đăng ký thường trú của con nuôi và ghi đủ 02 cấp hành chính (cấp xã, cấp tỉnh). Trường hợp không có nơi đăng ký thường trú thì ghi theo địa chỉ đăng ký tạm trú; trường hợp không có nơi đăng ký thường trú và nơi đăng ký tạm trú thì ghi theo địa chỉ nơi đang thực tế sinh sống.\nTrường hợp con nuôi sống ở cơ sở nuôi dưỡng thì ghi tên và địa chỉ trụ sở của cơ sở nuôi dưỡng. Trường hợp cơ sở nuôi dưỡng có nhiều cơ sở trực thuộc thì ghi tên và địa chỉ trụ sở của cơ sở trực thuộc nơi trẻ em sống.\n5. Mục Cơ quan đăng ký việc nuôi con nuôi được ghi như sau:\na) Trường hợp việc nuôi con nuôi trong nước được đăng ký ở trong nước thì ghi tên Ủy ban nhân dân cấp xã và tên địa danh cấp tỉnh nơi đăng ký.\nb) Trường hợp việc nuôi con nuôi trong nước được đăng ký tại Cơ quan đại diện Việt Nam ở nước ngoài thì ghi tên Cơ quan đại diện Việt Nam ở nước ngoài.\nc) Trường hợp đăng ký việc nuôi con nuôi có yếu tố nước ngoài thì ghi tên Sở Tư pháp nơi đăng ký.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 5",
+      "target_unit_ids": [
+        "v1:n23"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 5. Yêu cầu đối với việc ghi và cách ghi Sổ đăng ký nuôi con nuôi, Sổ cấp, gia hạn, sửa đổi Giấy phép hoạt động của tổ chức con nuôi nước ngoài tại Việt Nam và giấy tờ nuôi con nuôi\n1. Công chức tư pháp - hộ tịch cấp xã, người làm công tác hộ tịch tại Phòng Tư pháp cấp huyện, công chức Sở Tư pháp, viên chức ngoại giao, lãnh sự, công chức Cục Con nuôi, Bộ Tư pháp (sau đây gọi là người làm công tác đăng ký nuôi con nuôi) là người thực hiện thủ tục phải trực tiếp ghi vào Sổ đăng ký nuôi con nuôi và giấy tờ nuôi con nuôi. Nội dung ghi phải chính xác; chữ viết phải rõ ràng, đủ nét, không viết tắt, không tẩy xóa; viết cùng một màu mực; không dùng mực đỏ.\nViệc ghi vào Sổ cấp, gia hạn, sửa đổi Giấy phép hoạt động của tổ chức con nuôi nước ngoài tại Việt Nam được thực hiện trên máy tính.\n2. Họ, chữ đệm, tên của cha, mẹ nuôi và con nuôi phải ghi bằng chữ in hoa theo đúng Chứng minh nhân dân/Thẻ căn cước công dân/Hộ chiếu/Giấy khai sinh hoặc giấy tờ có giá trị thay thế khác có dán ảnh và thông tin cá nhân do cơ quan có thẩm quyền cấp, còn giá trị sử dụng.\n3. Mục Nơi sinh ghi đầy đủ theo Giấy khai sinh của người được nhận làm con nuôi.\n4. Mục Giấy tờ tùy thân ghi rõ số, cơ quan cấp, ngày cấp Chứng minh nhân dân/Thẻ căn cước công dân/Hộ chiếu hoặc giấy tờ có giá trị thay thế khác có dán ảnh và thông tin cá nhân do cơ quan có thẩm quyền cấp, còn giá trị sử dụng.\nVí dụ: Chứng minh nhân dân số 00108912345, do Công an thành phố Hà Nội cấp ngày 20/10/2014; Hộ chiếu số 503705379, do Bộ Ngoại giao Hoa Kỳ cấp ngày 23/12/2019.\n5. Mục Nơi cư trú được ghi như sau:\na) Trường hợp cha, mẹ nuôi là công dân Việt Nam cư trú ở trong nước, hoặc người nước ngoài thường trú ở Việt Nam thì ghi theo địa chỉ đăng ký thường trú và ghi đủ 03 cấp hành chính (xã, huyện, tỉnh). Trường hợp cha dượng nhận con riêng của vợ, mẹ kế nhận con riêng của chồng hoặc cô, cậu, dì, chú bác ruột nhận cháu làm con nuôi, nếu không có nơi đăng ký thường trú thì ghi theo địa chỉ đăng ký tạm trú; trường hợp không có nơi đăng ký thường trú và nơi đăng ký tạm trú thì ghi theo địa chỉ nơi đang sinh sống.\nb) Trường hợp cha, mẹ nuôi là người nước ngoài thường trú ở nước ngoài thì ghi theo địa chỉ thường trú ở nước ngoài. Trường hợp người nước ngoài đang làm việc, học tập ở Việt Nam trong thời gian ít nhất là 01 năm thì ghi đồng thời cả địa chỉ thường trú ở nước ngoài và địa chỉ tạm trú ở Việt Nam.\nc) Nơi cư trú của con nuôi ghi theo địa chỉ đăng ký thường trú của con nuôi và ghi đủ 03 cấp hành chính (xã, huyện, tỉnh). Nếu con nuôi sống ở cơ sở nuôi dưỡng thì ghi tên và địa chỉ trụ sở của cơ sở nuôi dưỡng.\n6. Mục Cơ quan đăng ký việc nuôi con nuôi được ghi như sau:\na) Trường hợp việc nuôi con nuôi trong nước được đăng ký ở trong nước thì ghi đủ 03 cấp hành chính (xã, huyện, tỉnh) nơi đăng ký.\nb) Trường hợp việc nuôi con nuôi trong nước được đăng ký tại Cơ quan đại diện Việt Nam ở nước ngoài thì ghi tên Cơ quan đại diện Việt Nam ở nước ngoài (ví dụ: Đại sứ quán CHXHCN Việt Nam tại Berlin).\nc) Trường hợp ghi vào Sổ việc nuôi con nuôi đã được giải quyết tại cơ quan có thẩm quyền nước ngoài thì ghi đủ 02 cấp hành chính (huyện, tỉnh).\nd) Trường hợp đăng ký việc nuôi con nuôi có yếu tố nước ngoài thì ghi tên Sở Tư pháp nơi đăng ký.",
+      "after_text": "Điều 5. Yêu cầu đối với việc ghi và cách ghi Sổ đăng ký nuôi con nuôi, Sổ cấp, gia hạn, sửa đổi Giấy phép hoạt động của tổ chức con nuôi nước ngoài tại Việt Nam và giấy tờ nuôi con nuôi\n1. Công chức cấp xã, công chức Sở Tư pháp, viên chức ngoại giao, lãnh sự, công chức Cục Hành chính tư pháp thuộc Bộ Tư pháp (sau đây gọi là người làm công tác đăng ký nuôi con nuôi) là người thực hiện thủ tục phải trực tiếp ghi vào Sổ đăng ký nuôi con nuôi, Sổ cấp, gia hạn, sửa đổi Giấy phép hoạt động của tổ chức con nuôi nước ngoài tại Việt Nam và giấy tờ nuôi con nuôi.\nNội dung ghi phải chính xác, chữ viết phải rõ ràng, đủ nét, không viết tắt, không tẩy xóa, viết cùng một màu mực, không dùng mực đỏ.\nViệc ghi vào Sổ cấp, gia hạn, sửa đổi Giấy phép hoạt động của tổ chức con nuôi nước ngoài tại Việt Nam được thực hiện trên máy tính.\n2. Họ, chữ đệm, tên của cha, mẹ nuôi, con nuôi và người giao con nuôi phải ghi bằng chữ in hoa theo đúng Thẻ căn cước/Căn cước điện tử/Hộ chiếu/Giấy khai sinh hoặc giấy tờ có giá trị thay thế khác có dán ảnh và thông tin cá nhân do cơ quan có thẩm quyền cấp, còn giá trị sử dụng.\n3. Mục Nơi sinh của con nuôi ghi đầy đủ theo Giấy khai sinh.\n4. Mục Nơi cư trú được ghi như sau:\na) Trường hợp cha, mẹ nuôi là công dân Việt Nam cư trú ở trong nước, hoặc người nước ngoài thường trú ở Việt Nam thì ghi theo địa chỉ đăng ký thường trú và ghi đủ 02 cấp hành chính (cấp xã, cấp tỉnh). Trường hợp cha dượng nhận con riêng của vợ, mẹ kế nhận con riêng của chồng hoặc cô, cậu, dì, chú, bác ruột nhận cháu làm con nuôi, nếu không có nơi đăng ký thường trú thì ghi theo địa chỉ đăng ký tạm trú.\nb) Trường hợp cha, mẹ nuôi là người nước ngoài thường trú ở nước ngoài thì ghi theo địa chỉ thường trú ở nước ngoài. Trường hợp cha, mẹ nuôi là người nước ngoài đang làm việc, học tập ở Việt Nam trong thời gian ít nhất là 01 năm mà chưa được cấp thẻ thường trú thì ghi đồng thời cả địa chỉ thường trú ở nước ngoài và địa chỉ tạm trú ở Việt Nam.\nc) Nơi cư trú của con nuôi ghi theo địa chỉ đăng ký thường trú của con nuôi và ghi đủ 02 cấp hành chính (cấp xã, cấp tỉnh). Trường hợp không có nơi đăng ký thường trú thì ghi theo địa chỉ đăng ký tạm trú; trường hợp không có nơi đăng ký thường trú và nơi đăng ký tạm trú thì ghi theo địa chỉ nơi đang thực tế sinh sống.\nTrường hợp con nuôi sống ở cơ sở nuôi dưỡng thì ghi tên và địa chỉ trụ sở của cơ sở nuôi dưỡng. Trường hợp cơ sở nuôi dưỡng có nhiều cơ sở trực thuộc thì ghi tên và địa chỉ trụ sở của cơ sở trực thuộc nơi trẻ em sống.\n5. Mục Cơ quan đăng ký việc nuôi con nuôi được ghi như sau:\na) Trường hợp việc nuôi con nuôi trong nước được đăng ký ở trong nước thì ghi tên Ủy ban nhân dân cấp xã và tên địa danh cấp tỉnh nơi đăng ký.\nb) Trường hợp việc nuôi con nuôi trong nước được đăng ký tại Cơ quan đại diện Việt Nam ở nước ngoài thì ghi tên Cơ quan đại diện Việt Nam ở nước ngoài.\nc) Trường hợp đăng ký việc nuôi con nuôi có yếu tố nước ngoài thì ghi tên Sở Tư pháp nơi đăng ký.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:17",
+            "block:18",
+            "block:19",
+            "block:20",
+            "block:21",
+            "block:22"
+          ],
+          "quote": "2. Sửa đổi, bổ sung Điều 5 của Thông tư số 10/2020/TT-BTP được sửa đổi, bổ sung năm 2023 như sau:\n\"Điều 5. Yêu cầu đối với việc ghi và cách ghi Sổ đăng ký nuôi con nuôi, Sổ cấp, gia hạn, sửa đổi Giấy phép hoạt động của tổ chức con nuôi nước ngoài tại Việt Nam và giấy tờ nuôi con nuôi\n1. Công chức cấp xã, công chức Sở Tư pháp, viên chức ngoại giao, lãnh sự, công chức Cục Hành chính tư pháp thuộc Bộ Tư pháp (sau đây gọi là người làm công tác đăng ký nuôi con nuôi) là người thực hiện thủ tục phải trực tiếp ghi vào Sổ đăng ký nuôi con nuôi, Sổ cấp, gia hạn, sửa đổi Giấy phép hoạt động của tổ chức con nuôi nước ngoài tại Việt Nam và giấy tờ nuôi con nuôi.\nNội dung ghi phải chính xác, chữ viết phải rõ ràng, đủ nét, không viết tắt, không tẩy xóa, viết cùng một màu mực, không dùng mực đỏ.\nViệc ghi vào Sổ cấp, gia hạn, sửa đổi Giấy phép hoạt động của tổ chức con nuôi nước ngoài tại Việt Nam được thực hiện trên máy tính.\n2. Họ, chữ đệm, tên của cha, mẹ nuôi, con nuôi và người giao con nuôi phải ghi bằng chữ in hoa theo đúng Thẻ căn cước/Căn cước điện tử/Hộ chiếu/Giấy khai sinh hoặc giấy tờ có giá trị thay thế khác có dán ảnh và thông tin cá nhân do cơ quan có thẩm quyền cấp, còn giá trị sử dụng.\n3. Mục Nơi sinh của con nuôi ghi đầy đủ theo Giấy khai sinh.\n4. Mục Nơi cư trú được ghi như sau:\na) Trường hợp cha, mẹ nuôi là công dân Việt Nam cư trú ở trong nước, hoặc người nước ngoài thường trú ở Việt Nam thì ghi theo địa chỉ đăng ký thường trú và ghi đủ 02 cấp hành chính (cấp xã, cấp tỉnh). Trường hợp cha dượng nhận con riêng của vợ, mẹ kế nhận con riêng của chồng hoặc cô, cậu, dì, chú, bác ruột nhận cháu làm con nuôi, nếu không có nơi đăng ký thường trú thì ghi theo địa chỉ đăng ký tạm trú.\nb) Trường hợp cha, mẹ nuôi là người nước ngoài thường trú ở nước ngoài thì ghi theo địa chỉ thường trú ở nước ngoài. Trường hợp cha, mẹ nuôi là người nước ngoài đang làm việc, học tập ở Việt Nam trong thời gian ít nhất là 01 năm mà chưa được cấp thẻ thường trú thì ghi đồng thời cả địa chỉ thường trú ở nước ngoài và địa chỉ tạm trú ở Việt Nam.\nc) Nơi cư trú của con nuôi ghi theo địa chỉ đăng ký thường trú của con nuôi và ghi đủ 02 cấp hành chính (cấp xã, cấp tỉnh). Trường hợp không có nơi đăng ký thường trú thì ghi theo địa chỉ đăng ký tạm trú; trường hợp không có nơi đăng ký thường trú và nơi đăng ký tạm trú thì ghi theo địa chỉ nơi đang thực tế sinh sống.\nTrường hợp con nuôi sống ở cơ sở nuôi dưỡng thì ghi tên và địa chỉ trụ sở của cơ sở nuôi dưỡng. Trường hợp cơ sở nuôi dưỡng có nhiều cơ sở trực thuộc thì ghi tên và địa chỉ trụ sở của cơ sở trực thuộc nơi trẻ em sống.\n5. Mục Cơ quan đăng ký việc nuôi con nuôi được ghi như sau:\na) Trường hợp việc nuôi con nuôi trong nước được đăng ký ở trong nước thì ghi tên Ủy ban nhân dân cấp xã và tên địa danh cấp tỉnh nơi đăng ký.\nb) Trường hợp việc nuôi con nuôi trong nước được đăng ký tại Cơ quan đại diện Việt Nam ở nước ngoài thì ghi tên Cơ quan đại diện Việt Nam ở nước ngoài.\nc) Trường hợp đăng ký việc nuôi con nuôi có yếu tố nước ngoài thì ghi tên Sở Tư pháp nơi đăng ký.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:35",
+            "block:36",
+            "block:37",
+            "block:38",
+            "block:39",
+            "block:40",
+            "block:41",
+            "block:42",
+            "block:43",
+            "block:44",
+            "block:45",
+            "block:46",
+            "block:47",
+            "block:48",
+            "block:49",
+            "block:50"
+          ],
+          "quote": "Điều 5. Yêu cầu đối với việc ghi và cách ghi Sổ đăng ký nuôi con nuôi, Sổ cấp, gia hạn, sửa đổi Giấy phép hoạt động của tổ chức con nuôi nước ngoài tại Việt Nam và giấy tờ nuôi con nuôi\n1. Công chức tư pháp - hộ tịch cấp xã, người làm công tác hộ tịch tại Phòng Tư pháp cấp huyện, công chức Sở Tư pháp, viên chức ngoại giao, lãnh sự, công chức Cục Con nuôi, Bộ Tư pháp (sau đây gọi là người làm công tác đăng ký nuôi con nuôi) là người thực hiện thủ tục phải trực tiếp ghi vào Sổ đăng ký nuôi con nuôi và giấy tờ nuôi con nuôi. Nội dung ghi phải chính xác; chữ viết phải rõ ràng, đủ nét, không viết tắt, không tẩy xóa; viết cùng một màu mực; không dùng mực đỏ.\nViệc ghi vào Sổ cấp, gia hạn, sửa đổi Giấy phép hoạt động của tổ chức con nuôi nước ngoài tại Việt Nam được thực hiện trên máy tính.\n2. Họ, chữ đệm, tên của cha, mẹ nuôi và con nuôi phải ghi bằng chữ in hoa theo đúng Chứng minh nhân dân/Thẻ căn cước công dân/Hộ chiếu/Giấy khai sinh hoặc giấy tờ có giá trị thay thế khác có dán ảnh và thông tin cá nhân do cơ quan có thẩm quyền cấp, còn giá trị sử dụng.\n3. Mục Nơi sinh ghi đầy đủ theo Giấy khai sinh của người được nhận làm con nuôi.\n4. Mục Giấy tờ tùy thân ghi rõ số, cơ quan cấp, ngày cấp Chứng minh nhân dân/Thẻ căn cước công dân/Hộ chiếu hoặc giấy tờ có giá trị thay thế khác có dán ảnh và thông tin cá nhân do cơ quan có thẩm quyền cấp, còn giá trị sử dụng.\nVí dụ: Chứng minh nhân dân số 00108912345, do Công an thành phố Hà Nội cấp ngày 20/10/2014; Hộ chiếu số 503705379, do Bộ Ngoại giao Hoa Kỳ cấp ngày 23/12/2019.\n5. Mục Nơi cư trú được ghi như sau:\na) Trường hợp cha, mẹ nuôi là công dân Việt Nam cư trú ở trong nước, hoặc người nước ngoài thường trú ở Việt Nam thì ghi theo địa chỉ đăng ký thường trú và ghi đủ 03 cấp hành chính (xã, huyện, tỉnh). Trường hợp cha dượng nhận con riêng của vợ, mẹ kế nhận con riêng của chồng hoặc cô, cậu, dì, chú bác ruột nhận cháu làm con nuôi, nếu không có nơi đăng ký thường trú thì ghi theo địa chỉ đăng ký tạm trú; trường hợp không có nơi đăng ký thường trú và nơi đăng ký tạm trú thì ghi theo địa chỉ nơi đang sinh sống.\nb) Trường hợp cha, mẹ nuôi là người nước ngoài thường trú ở nước ngoài thì ghi theo địa chỉ thường trú ở nước ngoài. Trường hợp người nước ngoài đang làm việc, học tập ở Việt Nam trong thời gian ít nhất là 01 năm thì ghi đồng thời cả địa chỉ thường trú ở nước ngoài và địa chỉ tạm trú ở Việt Nam.\nc) Nơi cư trú của con nuôi ghi theo địa chỉ đăng ký thường trú của con nuôi và ghi đủ 03 cấp hành chính (xã, huyện, tỉnh). Nếu con nuôi sống ở cơ sở nuôi dưỡng thì ghi tên và địa chỉ trụ sở của cơ sở nuôi dưỡng.\n6. Mục Cơ quan đăng ký việc nuôi con nuôi được ghi như sau:\na) Trường hợp việc nuôi con nuôi trong nước được đăng ký ở trong nước thì ghi đủ 03 cấp hành chính (xã, huyện, tỉnh) nơi đăng ký.\nb) Trường hợp việc nuôi con nuôi trong nước được đăng ký tại Cơ quan đại diện Việt Nam ở nước ngoài thì ghi tên Cơ quan đại diện Việt Nam ở nước ngoài (ví dụ: Đại sứ quán CHXHCN Việt Nam tại Berlin).\nc) Trường hợp ghi vào Sổ việc nuôi con nuôi đã được giải quyết tại cơ quan có thẩm quyền nước ngoài thì ghi đủ 02 cấp hành chính (huyện, tỉnh).\nd) Trường hợp đăng ký việc nuôi con nuôi có yếu tố nước ngoài thì ghi tên Sở Tư pháp nơi đăng ký."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_030:3",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:25"
+        ],
+        "quote": "a) Thay thế cụm từ \"Bộ Tư pháp\" tại khoản 5 Điều 2 và khoản 3 Điều 7 của Thông tư số 10/2020/TT-BTP được sửa đổi, bổ sung năm 2023 bằng cụm từ \"Cục Hành chính tư pháp thuộc Bộ Tư pháp\"."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 2 / khoản 5",
+      "target_unit_ids": [
+        "v1:n8"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "5. Cục Con nuôi, Bộ Tư pháp;",
+      "after_text": "5. Cục Con nuôi, Cục Hành chính tư pháp thuộc Bộ Tư pháp;",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:25"
+          ],
+          "quote": "a) Thay thế cụm từ \"Bộ Tư pháp\" tại khoản 5 Điều 2 và khoản 3 Điều 7 của Thông tư số 10/2020/TT-BTP được sửa đổi, bổ sung năm 2023 bằng cụm từ \"Cục Hành chính tư pháp thuộc Bộ Tư pháp\"."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:17"
+          ],
+          "quote": "5. Cục Con nuôi, Bộ Tư pháp;"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_030:4",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:26"
+        ],
+        "quote": "b) Bãi bỏ cụm từ \"Ủy ban nhân dân cấp huyện\" tại khoản 3 Điều 7 của Thông tư số 10/2020/TT-BTP được sửa đổi, bổ sung năm 2023."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 7 / khoản 3",
+      "target_unit_ids": [
+        "v1:n44"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "3. Cục Con nuôi, Cơ quan đại diện Việt Nam ở nước ngoài, Ủy ban nhân dân cấp xã, Ủy ban nhân dân cấp huyện, Sở Tư pháp có trách nhiệm lưu trữ, bảo quản, khai thác sử dụng Sổ, hồ sơ nuôi con nuôi, hồ sơ cấp, gia hạn, sửa đổi Giấy phép hoạt động của tổ chức con nuôi nước ngoài tại Việt Nam theo đúng quy định của pháp luật; thực hiện các biện pháp phòng chống bão lụt, cháy, ẩm ướt, mối mọt để bảo đảm an toàn.",
+      "after_text": "3. Cục Con nuôi, Cơ quan đại diện Việt Nam ở nước ngoài, Ủy ban nhân dân cấp xã, Sở Tư pháp có trách nhiệm lưu trữ, bảo quản, khai thác sử dụng Sổ, hồ sơ nuôi con nuôi, hồ sơ cấp, gia hạn, sửa đổi Giấy phép hoạt động của tổ chức con nuôi nước ngoài tại Việt Nam theo đúng quy định của pháp luật; thực hiện các biện pháp phòng chống bão lụt, cháy, ẩm ướt, mối mọt để bảo đảm an toàn.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:26"
+          ],
+          "quote": "b) Bãi bỏ cụm từ \"Ủy ban nhân dân cấp huyện\" tại khoản 3 Điều 7 của Thông tư số 10/2020/TT-BTP được sửa đổi, bổ sung năm 2023."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:61"
+          ],
+          "quote": "3. Cục Con nuôi, Cơ quan đại diện Việt Nam ở nước ngoài, Ủy ban nhân dân cấp xã, Ủy ban nhân dân cấp huyện, Sở Tư pháp có trách nhiệm lưu trữ, bảo quản, khai thác sử dụng Sổ, hồ sơ nuôi con nuôi, hồ sơ cấp, gia hạn, sửa đổi Giấy phép hoạt động của tổ chức con nuôi nước ngoài tại Việt Nam theo đúng quy định của pháp luật; thực hiện các biện pháp phòng chống bão lụt, cháy, ẩm ướt, mối mọt để bảo đảm an toàn."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ]
+}

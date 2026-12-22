@@ -4,15 +4,24 @@
       "case_017",
       "case_018",
       "case_019",
-      "case_020"
-    ],
-    "test": [
+      "case_020",
       "case_021",
       "case_022",
       "case_023",
       "case_024",
       "case_025",
       "case_026"
+    ],
+    "test": [
+      "case_027",
+      "case_028",
+      "case_029",
+      "case_030",
+      "case_031",
+      "case_032",
+      "case_033",
+      "case_034",
+      "case_035"
     ]
   },
   "bootstrap": {
