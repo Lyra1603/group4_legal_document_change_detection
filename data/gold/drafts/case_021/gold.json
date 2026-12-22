@@ -71,8 +71,8 @@
       ],
       "applicability": "APPLIES",
       "before_text": "2. Mức kinh phí hỗ trợ: 1.000.000.000 đồng/năm (Một tỷ đồng/năm).",
-      "after_text": "Mức kinh phí hỗ trợ: 2.500.000.000 đồng/năm (Hai tỷ, năm trăm triệu đồng/năm)",
-      "after_basis": "QUOTED",
+      "after_text": "2. Mức kinh phí hỗ trợ: 2.500.000.000 đồng/năm (Hai tỷ, năm trăm triệu đồng/năm)",
+      "after_basis": "DERIVED",
       "evidence": [
         {
           "document_id": "s",
