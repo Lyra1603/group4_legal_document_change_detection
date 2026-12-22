@@ -278,6 +278,19 @@ def _unverified_page_numbers(blocks, refs):
             and positions[r] not in _page_sequence(blocks)]
 
 
+def _never_closes(blocks, start):
+    """Whether the curly quote opening a block has no closing mark of its own."""
+    if not _text(blocks, start).startswith('“'):
+        return False  # Straight quotes do not say which mark closes which.
+    depth = 0
+    for block in blocks[start:start + 80]:
+        for mark in re.findall('[“”]', block['text']):
+            depth += 1 if mark == '“' else -1
+            if depth == 0:
+                return False
+    return True
+
+
 def _quoted(blocks, index):
     selected = []
     chunks = []
@@ -291,6 +304,11 @@ def _quoted(blocks, index):
             continue
         if position == index + 1 and re.fullmatch(r'như sau\s*:', text, re.I):
             continue
+        # A labelled command naming a document, under a quote that never closes,
+        # belongs to S. Do not run on to the end of some later quotation.
+        if (selected and re.match(r'^(?:Điều\s+\d+|\d+[.)])\s*', text) and ACTION.search(_body(text))
+                and DOC_CODE.search(text) and _never_closes(blocks, blocks.index(selected[0]))):
+            return None
         # A new amendment command ends the replacement payload.
         if selected and ACTION.search(_body(text)) and re.match(r'^(?:Điều\s+\d+|\d+[.)])\s*', text) and re.search(r'như sau\s*:', text):
             break

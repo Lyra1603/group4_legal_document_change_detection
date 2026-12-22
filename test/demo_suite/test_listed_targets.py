@@ -166,6 +166,24 @@ class ListedTargetApiTests(unittest.TestCase):
                 self.assertIn(kept, result['after_text'])
                 self.assertIn('PAGE_NUMBER_UNVERIFIED', self.warning_codes())
 
+    def test_unclosed_quote_does_not_swallow_the_commands_after_it(self):
+        values = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.', '2. Hai.'),
+                              '1. Sửa đổi, bổ sung khoản 1 Điều 3 như sau:', '“1. Mới, thiếu ngoặc đóng.',
+                              'Điều 2. Bãi bỏ một số quy định tại Thông tư số 22/2019/TT-NHNN',
+                              '1. Bãi bỏ khoản 2 Điều 3 Thông tư số 22/2019/TT-NHNN.',
+                              'Phụ lục', 'Ghi cụm từ: “Dùng cho thực phẩm”.')
+        self.assertFalse(any('Bãi bỏ' in (v['after_text'] or '') for v in values))
+        # The unit is located, but its new text stays unknown rather than guessed.
+        self.assertEqual([(v['after_text'], v['after_basis']) for v in values
+                          if v['target_locator'].startswith('Điều 3 / khoản 1')], [(None, 'UNRESOLVED')])
+        self.assertTrue(any(v['instruction']['quote'].startswith('1. Bãi bỏ khoản 2 Điều 3') for v in values))
+
+    def test_closed_quote_may_contain_a_command_naming_a_document(self):
+        value, = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.'),
+                              'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Hiệu lực:',
+                              '1. Bãi bỏ khoản 2 Điều 3 Thông tư số 22/2019/TT-NHNN.', 'Hết.”')
+        self.assertIn('Bãi bỏ khoản 2 Điều 3 Thông tư', value['after_text'])
+
     def test_number_that_breaks_the_page_run_is_kept_for_review(self):
         header = 'CÔNG BÁO/Số 295 + 296/Ngày 05-3-2015'
         result, = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.'),
