@@ -813,8 +813,8 @@ def _link_whole_phrase(boundary, block, text, scope, base_header, base_numbers, 
         else:
             # Choose the deepest uniquely parsed owner of the source block;
             # never duplicate matches at both Article and Clause levels.
-            owners=[(sum(v is not None for v in key),unit) for key,values in boundary.units['v1'].items()
-                    for unit in values if source['source_ref'] in unit['source_refs']]
+            owners=[(sum(v is not None for v in key),unit) for part in [boundary.units['v1'],*(row['units'] for row in boundary.attachments)]
+                    for key,values in part.items() for unit in values if source['source_ref'] in unit['source_refs']]
             deepest=max((level for level,unit in owners),default=0)
             owners=[unit for level,unit in owners if level==deepest]
             item['target_locator']=f"{source['source_ref']} · ký tự {left}:{right}"
@@ -1359,20 +1359,93 @@ def _hold_unsourced(item, documents, clauses, warnings):
     validate_amendment(item, documents, clauses)
 
 
+def _attached_name(title):
+    """Pattern for a command naming the attached regulation, not the verb "quy định"."""
+    kind = re.sub(r'^qu[yi]\s+', r'qu[yi]\\s+', ' '.join(title.split()).casefold()).replace(' ', r'\s+')
+    capital = f'{kind[0].upper()}(?i:{kind[1:]})'
+    return re.compile(
+        rf'(?i:\b(?:của|tại|trong|bản)\s+(?:bản\s+)?{kind}\b)'
+        rf'|\b(?i:sửa đổi|bổ sung|bãi bỏ|thay thế|số|Điều\s+\d+\w*|(?:Chương|Mục|Phần)\s+\w+)\s*,?\s+{capital}\b'
+        rf'|(?i:\b{kind}\b[^“”"]*?\b(?:ban\s+hành\s+)?kèm\s+theo\b)')
+
+
+def _v1_part(boundary, text, scope):
+    """The units of V1 a command may touch: the main text, the attached regulation, or both.
+
+    A Quyết định and the Quy định it issues both have an Điều 2. The command
+    says which one it means. When it does not, an address found in both keeps
+    both candidates, so it is held as not unique instead of guessed.
+    """
+    main, attached = boundary.units['v1'], boundary.attachments
+    if not attached:
+        return main
+
+    def named(value):
+        value = re.split(r'\bnhư sau\s*:', QUOTED_TEXT.sub(' ', value), maxsplit=1, flags=re.I)[0]
+        return [part for part in attached if _attached_name(part['title']).search(value)]
+
+    def joined(parts):
+        units = {}
+        for part in parts:
+            for key, values in part.items():
+                units.setdefault(key, []).extend(values)
+        return units
+
+    by_text, by_scope = named(text), named(scope)
+    if by_text:
+        return joined(part['units'] for part in by_text)
+    names_document = bool(DOC_CODE.search(QUOTED_TEXT.sub(' ', text)))
+    if by_scope and not names_document:
+        return joined(part['units'] for part in by_scope)
+    everything = joined([main, *(part['units'] for part in attached)])
+    kinds = '|'.join(re.sub(r'(?i)^qu[yi]', 'qu[yi]', part['title']).replace(' ', r'\s+') for part in attached)
+    if by_scope or re.search(rf'\bban\s+hành\b[^“”"]{{0,40}}?\b(?:{kinds})\b', f'{scope} {text}', re.I):
+        return everything
+    # Only the document is named: its own articles come first, and an article
+    # it does not have can only be one of the attached regulation.
+    articles = {key[0] for key in main}
+    return {key: main[key] if key in main else values for key, values in everything.items()
+            if key in main or key[0] not in articles}
+
+
+def _mark_attached(item, boundary, part):
+    """Say in the locator that this Điều belongs to the attached regulation."""
+    if part is boundary.units['v1'] or not item['target_locator'].startswith('Điều '):
+        return
+    label = LOCATOR.match(item['target_locator'])
+    article = label[1].casefold() if label else None
+    for attachment in boundary.attachments:
+        ids = {unit['unit_id'] for values in attachment['units'].values() for unit in values}
+        if item['target_unit_ids']:
+            inside = set(item['target_unit_ids']) <= ids
+        else:  # a new unit has no id yet: its Điều, or the whole part, places it
+            found = [unit['unit_id'] for unit in part.get((article, None, None), [])]
+            inside = set(found) <= ids and (found or all(
+                unit['unit_id'] in ids for values in part.values() for unit in values))
+        if inside and part:
+            place, dot, rest = item['target_locator'].partition(' · ')
+            item['target_locator'] = f"{place} ({attachment['title'].capitalize()} kèm theo){dot}{rest}"
+            return
+
+
 def link_amendments(boundary, *, verified_base_number=None):
-    documents, units = boundary.documents, boundary.units
+    documents = boundary.documents
     base_header, base_numbers = base_document_numbers(documents['v1']['blocks'])
     if not base_numbers and verified_base_number:
         base_numbers = [verified_base_number]
     items, warnings = [], []
 
+    part = boundary.units['v1']
+
     def validate_amendment(item, *_):
+        _mark_attached(item, boundary, part)
         _hold_unsourced(item, documents, boundary.clauses, warnings)
 
     for block, text, scope, quote, scope_block, parent in iter_directives(documents['s']['blocks'], with_parent=True):
         if parent:
             text = _full_address(text, parent)
         instruction = instruction_ref(block)
+        part = _v1_part(boundary, text, f"{scope or ''} {parent[1]['text'] if parent else ''}")
         scope_evidence = []
         if scope_block is not None and scope_block is not block and analyze_target_hint(text, scope)[3]:
             scope_evidence.append(dict(document_id='s', source_refs=[scope_block['source_ref']],
@@ -1392,7 +1465,7 @@ def link_amendments(boundary, *, verified_base_number=None):
         phrase, edit = PHRASE.fullmatch(text), _phrase_edit(text)
         if phrase and applicability == 'APPLIES':
             multiple = _link_multiple_phrase_locations(
-                phrase, instruction, units['v1'], lambda offset: f's:amendment_{len(items)+offset+1}')
+                phrase, instruction, part, lambda offset: f's:amendment_{len(items)+offset+1}')
             if multiple:
                 planned, issues = multiple
                 for value in planned:
@@ -1408,7 +1481,7 @@ def link_amendments(boundary, *, verified_base_number=None):
         if atomic is not None:
             planned, issues = link_plans(atomic, instruction=instruction,
                 applicability=applicability, document=document, identity_reason=reason,
-                units=units['v1'], quote=quote, make_issue=issue,
+                units=part, quote=quote, make_issue=issue,
                 next_id=lambda offset: f's:amendment_{len(items)+offset+1}')
             for value in planned:
                 value['evidence'].extend(scope_evidence)
@@ -1446,10 +1519,10 @@ def link_amendments(boundary, *, verified_base_number=None):
             reason = article_issue
         elif (edit and (edit[2] or not phrase or len(LOCATOR.findall(edit[3])) > 1 or LOCATOR_LIST.search(edit[3]))
               and (keys := locator_list(edit[3]))):
-            outputs = _link_phrase_edit(item, keys, edit, units['v1'])
+            outputs = _link_phrase_edit(item, keys, edit, part)
         elif (partial_repeal and (removed := PHRASE_REPEAL.match(text))
               and (keys := locator_list(removed['locator']))):
-            outputs = _link_phrase_repeal(item, keys, removed['old'], units['v1'])
+            outputs = _link_phrase_repeal(item, keys, removed['old'], part)
         elif partial_repeal:
             reason = ('UNSUPPORTED_PARTIAL_REPEAL',
                       'Lệnh bãi bỏ một phần nội dung (cụm từ, câu, đoạn) chưa được dựng; '
@@ -1466,18 +1539,18 @@ def link_amendments(boundary, *, verified_base_number=None):
                             or re.search(r'\b(?:cụm\s+)?từ\s*[“"]', text, re.I)) \
                 else locator_list(locator_text)
             if keys and len(keys) > 1:
-                outputs = _link_listed(item, keys, text, quote, supported_operation, units['v1'], identified)
+                outputs = _link_listed(item, keys, text, quote, supported_operation, part, identified)
             elif (named := _appendices(locator_text))[1] and not phrase and not re.search(r'\b(?:cụm\s+)?từ\s*[“"]', text, re.I):
-                outputs = _link_appendices(item, named, text, quote, supported_operation, units['v1'], identified)
+                outputs = _link_appendices(item, named, text, quote, supported_operation, part, identified)
             else:
                 reason = ('UNSUPPORTED_LOCATOR', 'Demo cần đúng một Điều, tùy chọn một khoản và một điểm; chưa hỗ trợ nhiều đích.')
         else:
             key = (locators[0].casefold(), clauses[0].casefold() if clauses else None, points[0].casefold() if points else None)
-            added = None if phrase or item['operation'] != 'ADD' else _added_clauses(key, text, quote, units['v1'])
+            added = None if phrase or item['operation'] != 'ADD' else _added_clauses(key, text, quote, part)
             if added:
-                outputs = _link_listed(item, added, text, quote, supported_operation, units['v1'], identified)
+                outputs = _link_listed(item, added, text, quote, supported_operation, part, identified)
             else:
-                reason = _link_target(item, key, text, quote, phrase, supported_operation, units['v1'], identified)
+                reason = _link_target(item, key, text, quote, phrase, supported_operation, part, identified)
         for offset, (item, reason) in enumerate(outputs or [(item, reason)]):
             aid = item['amendment_id'] = f"s:amendment_{len(items)+1}"
             if reason:

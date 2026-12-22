@@ -1,6 +1,6 @@
 """Chuyển ParsedDocument (runner) hoặc dict của parse_docx sang BoundaryData theo schemas."""
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from ..schemas.contracts import Clause
 from ..schemas.report_validation import validate_payload
@@ -12,6 +12,9 @@ class BoundaryData:
     documents: dict
     clauses: dict
     units: dict
+    # Attached regulations of V1: [{title, units}]. They number their articles from 1
+    # again, so their units never share a dictionary with those of the main text.
+    attachments: list = field(default_factory=list)
 
 
 def _get(obj, name, default=None):
@@ -34,6 +37,7 @@ def _normalize(parsed):
             "filename": parsed["filename"],
             "source_blocks": parsed["source_blocks"],
             "articles": parsed.get("articles", []),
+            "attachments": parsed.get("attachments", []),
         }
     doc = _get(parsed, "document")
     tree = _get(parsed, "tree")
@@ -53,6 +57,7 @@ def _normalize(parsed):
             {"source_ref": _get(b, "source_ref"), "text": _get(b, "text")} for b in blocks
         ],
         "articles": _get(tree, "articles", []),
+        "attachments": _get(tree, "attachments", []),
     }
 
 
@@ -102,7 +107,7 @@ def adapt_documents(parsed_list, roles=None) -> BoundaryData:
         elif not n["role"]:
             n["role"] = "BASE" if i == 0 else "AMENDMENT" if i == 1 else "REFERENCE"
 
-    documents, clauses, units = {}, {}, {}
+    documents, clauses, units, attachments = {}, {}, {}, []
     for n in normalized:
         did = n["document_id"]
         document = _extracted(n)
@@ -111,7 +116,7 @@ def adapt_documents(parsed_list, roles=None) -> BoundaryData:
         clauses[did], units[did] = [], {}
         positions = {b["source_ref"]: i for i, b in enumerate(document["blocks"])}
 
-        def walk(node, article=None, clause=None):
+        def walk(node, into, article=None, clause=None):
             kind, label = node["kind"], node.get("label")
             if kind == "ARTICLE":
                 article, clause = label, None
@@ -136,11 +141,15 @@ def adapt_documents(parsed_list, roles=None) -> BoundaryData:
                 }
                 validate_payload(Clause, value)
                 clauses[did].append(value)
-                units[did].setdefault(key, []).append(value)
+                into.setdefault(key, []).append(value)
             for child in node.get("children", []):
                 if child["kind"] not in {"QUOTATION", "QUOTED_CONTENT"}:
-                    walk(child, article, clause)
+                    walk(child, into, article, clause)
 
         for article in n["articles"]:
-            walk(article)
-    return BoundaryData(documents, clauses, units)
+            walk(article, units[did])
+        for attachment in n["attachments"] if n["role"] == "BASE" else []:
+            attachments.append({"title": attachment["title"], "units": {}})
+            for article in attachment["articles"]:
+                walk(article, attachments[-1]["units"])
+    return BoundaryData(documents, clauses, units, attachments)

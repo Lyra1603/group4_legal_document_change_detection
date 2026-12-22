@@ -7,9 +7,11 @@ API:
     from backend.app.document_processing.parser.legal_structure_parser import parse_docx
     result = parse_docx("input.docx")
 
-Đầu ra schema_version=1.0: articles, outside, source_blocks, warnings, summary.
+Đầu ra schema_version=1.0: articles, attachments, outside, source_blocks, warnings, summary.
 Thân văn bản được cắt tại 'Nơi nhận' hoặc 'PHỤ LỤC' đầu tiên sau Điều cuối;
 phần sau đó đưa vào outside với region AFTER_BODY, không gán vào Điều nào.
+"Quy định/Quy chế/Điều lệ" ban hành kèm theo đánh số lại từ Điều 1, nên các Điều
+của nó nằm riêng trong attachments, không trộn với Điều của văn bản ban hành.
 Khối trích dẫn “…” được đóng theo cặp ngoặc. Nếu nguồn không đóng ngoặc, parser
 đóng khối trước tiêu đề Điều hoặc khoản hết hiệu lực và ghi UNCLOSED_QUOTATION.
 """
@@ -29,7 +31,7 @@ NS = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
 W = "{" + NS["w"] + "}"
 LETTERS = "aăâbcdđeêghiklmnoôơpqrstuưvxy"
 SUFFIX = f"[{LETTERS}]"
-ARTICLE = re.compile(rf"^Điều\s+([0-9]+{SUFFIX}*)\.\s*(.*)$", re.IGNORECASE)
+ARTICLE = re.compile(rf"^Điều\s+([0-9]+{SUFFIX}*)\s*[.:]\s*(.*)$", re.IGNORECASE)
 CLAUSE = re.compile(rf"^([0-9]+{SUFFIX}*)\.\s+(.*)$", re.IGNORECASE)
 POINT = re.compile(rf"^([{LETTERS}][0-9]*)\)\s*(.*)$", re.IGNORECASE)
 NUMERIC_POINT = re.compile(r"^(\d+\.\d+)\.\s+(.*)$")
@@ -138,9 +140,55 @@ def read_docx_blocks(path):
 _read_docx = read_docx_blocks  # Compatibility for prior parser users.
 
 
+ATTACHED_TITLE = re.compile(r"^(?:QU[YI] ĐỊNH|QU[YI] CHẾ|ĐIỀU LỆ|QU[YI] TRÌNH|NỘI QUY)$")
+
+
+def _outer_articles(lines):
+    """(line index, label) of article headings outside curly quotes."""
+    depth, found = 0, []
+    for i, text in enumerate(lines):
+        match = ARTICLE.match(unicodedata.normalize("NFC", text.strip())) if depth <= 0 else None
+        if match:
+            found.append((i, match[1]))
+        depth = max(0, depth + text.count("“") - text.count("”"))
+    return found
+
+
+def _resumes(articles, i):
+    """True when the articles go on counting after line i.
+
+    "TM. ỦY BAN NHÂN DÂN" or "Nơi nhận:" printed as a sample inside Điều 14 is
+    followed by Điều 15. The real signature is followed by nothing, or by an
+    attachment that starts again at Điều 1.
+    """
+    before = [label for at, label in articles if at < i]
+    after = [label for at, label in articles if at > i]
+    return bool(before and after) and after[0] == str(int(re.match(r"\d+", before[-1])[0]) + 1)
+
+
+def _attachment_starts(blocks):
+    """Indexes of attached regulations: a title line, then Điều 1 again."""
+    texts = [b["text"] if b["kind"] == "PARAGRAPH" else "" for b in blocks]
+    firsts = [next((line.strip() for line in text.splitlines() if line.strip()), "") for text in texts]
+    articles = _outer_articles(texts)
+    starts, depth = [], 0
+    for i, first in enumerate(firsts):
+        first = unicodedata.normalize("NFC", first)
+        if depth <= 0 and ANNEX.match(first):
+            break  # a model charter inside a Phụ lục is not the attached regulation
+        following = next((label for at, label in articles if at > i), None)
+        if depth <= 0 and ATTACHED_TITLE.match(first) and following == "1" and any(at < i for at, _ in articles):
+            starts.append(i)
+        depth = max(0, depth + texts[i].count("“") - texts[i].count("”"))
+    # Two titles before the same Điều 1 ("QUY ĐỊNH" on a cover page) are one attachment.
+    return [i for n, i in enumerate(starts)
+            if n == 0 or any(starts[n - 1] < at < i for at, _ in articles)]
+
+
 def _cut_at_annex(blocks):
     """Cắt tại Nơi nhận/PHỤ LỤC đầu tiên xuất hiện ngoài trích dẫn."""
     quote_depth = 0
+    articles = _outer_articles([b["text"] for b in blocks])
 
     for i, block in enumerate(blocks):
         text = block["text"]
@@ -163,7 +211,7 @@ def _cut_at_annex(blocks):
                 elif char == "”":
                     depth_at_match -= 1
 
-            if depth_at_match <= 0:
+            if depth_at_match <= 0 and not _resumes(articles, i):
                 return blocks[:i], blocks[i:]
 
         # Cập nhật trạng thái ngoặc cho block kế tiếp.
@@ -264,6 +312,7 @@ class _Parser:
         outside = []
         article = clause = point = None
         section_title_pending = False
+        outer = [] if quoted else _outer_articles([x["text"] for x in lines])
         i = 0
         while i < len(lines):
             raw = lines[i]
@@ -275,7 +324,7 @@ class _Parser:
                 continue
 
             # Phần ký tên và nội dung phía sau thuộc AFTER_BODY, không thuộc Điều cuối.
-            if not quoted and article is not None and SIGNATURE.match(t):
+            if not quoted and article is not None and SIGNATURE.match(t) and not _resumes(outer, i):
                 outside.extend(
                     {"region": "AFTER_BODY", **part}
                     for part in lines[i:]
@@ -428,7 +477,10 @@ def parse_docx(input_path: str | Path, document_id: str | None = None) -> dict:
             raise ValueError(f"{path.name} là con trỏ Git LFS. Hãy chạy git lfs pull để tải DOCX.")
     document_id = document_id or "doc_" + hashlib.sha256(path.read_bytes()).hexdigest()[:16]
     blocks, warnings = read_docx_blocks(path)
-    body, tail = _cut_at_annex(blocks)
+    starts = _attachment_starts(blocks)
+    end = starts[0] if starts else len(blocks)
+    body, tail = _cut_at_annex(blocks[:end])
+    tail = tail + blocks[end:]
     parser = _Parser(blocks, document_id)
     root, outside = parser.parse(_lines(body))
     outside.extend({"region": "AFTER_BODY", **x} for b in tail for x in _lines([b]))
@@ -438,6 +490,15 @@ def parse_docx(input_path: str | Path, document_id: str | None = None) -> dict:
     if not articles:
         parser.warn("NO_ARTICLES", "Không tìm thấy Điều dạng 'Điều N.' trong thân chính.", [])
     warnings.extend(parser.warnings)
+    attachments = []
+    for start, stop in zip(starts, starts[1:] + [len(blocks)]):
+        parser.warnings = []
+        attached, _ = parser.parse(_lines(_cut_at_annex(blocks[start:stop])[0]))
+        parser.finish(attached)
+        attachments.append({"title": next(x.strip() for x in blocks[start]["text"].splitlines() if x.strip()),
+                            "source_ref": blocks[start]["source_ref"],
+                            "articles": [n for n in attached["children"] if n["kind"] == "ARTICLE"],
+                            "warnings": parser.warnings})
 
     def count(nodes):
         result = {"articles": 0, "clauses": 0, "points": 0, "quotations": 0}
@@ -452,7 +513,7 @@ def parse_docx(input_path: str | Path, document_id: str | None = None) -> dict:
 
     return {"schema_version": "1.0", "document_id": document_id, "filename": path.name,
             "status": "FAILED" if not articles else ("PARTIAL" if warnings else "SUCCESS"),
-            "articles": articles, "outside": outside, "source_blocks": blocks,
+            "articles": articles, "attachments": attachments, "outside": outside, "source_blocks": blocks,
             "warnings": warnings, "summary": count(articles)}
 
 
