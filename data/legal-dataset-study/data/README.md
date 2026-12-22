@@ -547,6 +547,7 @@ python -B -m unittest discover -s test/data_suite -v
 
 - `fallback_sources.csv` ghi 50 ID đã chạy thử cùng số hiệu, mã lỗi nguồn gốc, nhà cung cấp (`vbpl` hoặc `congbao`), URL trang/tệp, đường dẫn tương đối và SHA-256 của PDF/DOCX, thời điểm tải UTC, converter, mã kết quả/lý do và `review_status`.
 - `official_sources_batch_01.csv` dùng cùng cột, ghi nguồn PDF của 66 văn bản đã nhập ở đợt 1. Bảng 50 ID ở trên giữ nguyên làm lịch sử.
+- `../pdf-replacements-batch-01.csv` ghi 65 văn bản đã thử bù từ PDF chính thức: bản đã thay, bản giữ tệp cũ, hash và lý do.
 - Kết quả lô 50 ID (`runtime/fallback-batch-02/`): **31/50 ID** tạo DOCX đọc được (tối thiểu 3.659 ký tự/tệp, gồm 12 bản từ VBPL và 19 bản từ Công báo) và cả **31/31** đạt `READY_FOR_SOURCE_REVIEW` khi đóng lô qua `stage_corpus_batch.py`; **19/50 ID** còn lại giữ nguyên trạng thái `NEEDS_SOURCE` kèm lý do cụ thể (`5 pdf_scan_unsupported`, `4 pdf_text_unreadable`, `4 pdf_conversion_failed` bao gồm chặn PDF scan chỉ có con dấu chữ ký số, `2 pdf_too_many_pages`, `2 not_a_pdf`, `2 no_official_pdf`). PDF, DOCX và lô chờ duyệt chỉ nằm trong `runtime/`, chưa nhập vào kho chính.
 
 ## Git LFS cho kho DOCX và metadata.csv

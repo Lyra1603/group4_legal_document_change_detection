@@ -1,6 +1,6 @@
 {
   "format": "pocs-civil-data-version-v1",
-  "version": "civil-data-2026.12.23",
+  "version": "civil-data-2026.12.23-r1",
   "dataset": "th1nhng0/vietnamese-legal-documents",
   "dataset_revision": "8977887f17be2defae4c5171d55562e1cde7d695",
   "scope": [
@@ -12,7 +12,7 @@
   "signature": {
     "docx": {
       "count": 3887,
-      "sha256": "8d69cb675f3667c22b3396a8b54404b04bb36ba984fc8dea894771ef3a685aa8"
+      "sha256": "53cf52ac222e142e8e0fd20786433a9a7be1b7e8aa3aeda66f229b704b18d182"
     },
     "candidate_rows": 4223,
     "download_status": {
@@ -30,8 +30,9 @@
       "data/legal-dataset-study/data/official_sources_batch_01.csv": "add938d3a5b71a5a22526bd549e0be6cf7708cf2d2a84b1520f9c6b72d841f38",
       "data/legal-dataset-study/data/short_source_review.csv": "3601daaabd0fe23a61b8605335d4006acf3771cee815969f1f71569c40610c1d",
       "data/legal-dataset-study/data/thong_ke_linh_vuc.csv": "b95343b07e874458db84d7b183594a716be043f6db047d52811416ed4a5ed6c9",
-      "data/legal-dataset-study/data/ung_vien_dan_su.csv": "a6118a3582b6e5e255d338c2938cce4bc3941ca4011d36b3d815dce25c916ca3",
-      "data/legal-dataset-study/data/ung_vien_dan_su_luot2_evidence.csv": "f07e514a1b70cffc5aa92b877edc812be1fe5fa46acfc155d6e3a3d3897bfdca"
+      "data/legal-dataset-study/data/ung_vien_dan_su.csv": "f6e861909f19186c270d6278b373925f7dc359517e669ba787eb7e30ff3550ac",
+      "data/legal-dataset-study/data/ung_vien_dan_su_luot2_evidence.csv": "f07e514a1b70cffc5aa92b877edc812be1fe5fa46acfc155d6e3a3d3897bfdca",
+      "data/legal-dataset-study/pdf-replacements-batch-01.csv": "c48a2646989697bdd97536b6de2756388dcc864dd2c03f0c671ff000aab46806"
     },
     "tool_files": {
       "backend/app/context/corpus_document_graph.py": "1554e72e34d0e002b16008de4ea5b520ef39771420f2b6e3df177e510274a2e8",

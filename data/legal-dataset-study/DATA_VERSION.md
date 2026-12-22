@@ -1,6 +1,12 @@
 # Phiên bản dữ liệu dân sự
 
-Mốc `civil-data-2026.12.23` được ghi tại DATA_VERSION.json. Phiên bản này gồm nội dung/tên 3.887 DOCX trong kho, 12 CSV nguồn và 29 tệp công cụ của luồng tải, chuyển đổi, audit, hàng đợi, nhập kho chờ duyệt, đồ thị và index. Số liệu danh mục: 4.223 ID, 3.882 success, 341 failed. Không đồng nhất trạng thái success với đã duyệt pháp lý.
+Mốc `civil-data-2026.12.23-r1` được ghi tại DATA_VERSION.json. Phiên bản này gồm nội dung/tên 3.887 DOCX trong kho, 13 CSV nguồn và 29 tệp công cụ của luồng tải, chuyển đổi, audit, hàng đợi, nhập kho chờ duyệt, đồ thị và index. Số liệu danh mục: 4.223 ID, 3.882 success, 341 failed. Không đồng nhất trạng thái success với đã duyệt pháp lý.
+
+Bản r1 là đề xuất, chưa được người duyệt. Bản này thay 21 DOCX thiếu nội dung bằng bản chuyển từ PDF chính thức:
+- Đã xét 65 văn bản thiếu nội dung có PDF chính thức: thay 21, giữ tệp cũ 44. Lý do từng bản, SHA-256 cũ và mới, nguồn PDF nằm ở [pdf-replacements-batch-01.csv](pdf-replacements-batch-01.csv).
+- Tên tệp, ID và số lượng DOCX giữ nguyên. Các DOCX còn lại không đổi.
+- Kiểm kê vẫn là 3.258 PASS, 623 REVIEW, 6 HOLD. 21 bản đã thay hết báo `CHECK_ATTACHMENT`, nhưng còn REVIEW vì `AUDIT_STALE`: hash trong `corpus_quality_audit.csv` là của tệp cũ. Bảng đó là lịch sử nên không sửa. ID 97649 có thêm `ARTICLE_GAP` vì chính PDF không có Điều 13.
+- Muốn bỏ đề xuất này, `git revert` đúng một commit của bản r1.
 
 Bản 2026.12.23 thêm 193 DOCX của đợt 1:
 - 63 văn bản trước đây tải lỗi, đã phục hồi từ HTML snapshot hoặc PDF chính thức.
