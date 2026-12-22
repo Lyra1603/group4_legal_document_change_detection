@@ -81,6 +81,11 @@ def pack_context_blocks(settings):
 
 
 INDEX_IDLE_SECONDS = 600
+CONTEXT_MESSAGES = {
+    'REAL_SERVICE_CONFIGURATION_REQUIRED': 'Chưa cấu hình đủ thông tin kết nối LightRAG.',
+    'DEMO_BUSY': 'Dịch vụ đang xử lý lượt khác. Hãy thử lại sau.',
+    'DOCKER_UNAVAILABLE': 'Không thể khởi động LightRAG vì Docker chưa sẵn sàng.',
+}
 
 
 class SharedContextService:
@@ -311,7 +316,11 @@ class SharedContextService:
                                  'amendment_id': aid}]))
             artifact['state'] = 'READY' if artifact['items'] and all(x['verified'] for x in artifact['items']) and not artifact['issues'] else 'PARTIAL'
             for code in artifact['issues']:
-                outcome.warnings.append(issue('context', code, 'LightRAG chưa xác minh được; xem trạng thái Context.'))
+                message = CONTEXT_MESSAGES.get(code, 'LightRAG chưa xác minh được; xem trạng thái Context.')
+                outcome.warnings.append(issue('context', code, message))
+            if any(w['code'] == 'RETRIEVAL_NO_ELIGIBLE_AMENDMENT' for w in outcome.warnings):
+                artifact['state'] = 'NOT_RUN'
+                artifact['issues'].append('RETRIEVAL_NO_ELIGIBLE_AMENDMENT')
             return outcome
         finally:
             if (server and key and outcome is not None and client and client.ready

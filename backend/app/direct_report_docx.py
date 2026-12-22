@@ -126,6 +126,12 @@ def build_direct_report_docx(report):
         if index:
             document.add_page_break()
         document.add_heading(target['target_id'], level=1)
+        retrieval = target.get('retrieval') or {}
+        if not retrieval.get('retrieval_attempted'):
+            reasons = {'LIGHTRAG_DISABLED', *(retrieval.get('issues') or [])}
+            for warning in (target.get('report') or {}).get('warnings', []):
+                if warning.get('code') in reasons and warning.get('message'):
+                    document.add_paragraph('Ngữ cảnh truy xuất — ' + warning['message'])
         summary = summaries.get(target['target_id'])
         if not summary or not summary['statistics']['compared']:
             document.add_paragraph('Chưa có kết quả đối chiếu văn bản này.')

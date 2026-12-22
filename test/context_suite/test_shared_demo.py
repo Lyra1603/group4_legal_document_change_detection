@@ -256,12 +256,52 @@ class SharedDemoTests(unittest.TestCase):
         self.assertEqual(DoubleOwnedServer.instances[-1].client.state['comparison_id'],report['comparison_id'])
         self.assertEqual(self.client.post('/api/demo/corpus/query',json={'query':'test'}).status_code,200)
 
+    def test_no_eligible_change_skips_retrieval_without_claiming_disabled(self):
+        for operation, paragraphs in [
+            ('REPEAL', ('Bãi bỏ Điều 2.',)),
+            ('ADD', ('Bổ sung Điều 2a vào sau Điều 2:', '“Điều 2a. Mới', '1. Quy định mới.”')),
+        ]:
+            with self.subTest(operation=operation):
+                response = self.client.post('/api/compare', files={
+                    'doc_v1': ('v1.docx', base_docx('Điều 2. Thời hạn', 'Phải báo cáo trong 30 ngày.')),
+                    'doc_s': ('s.docx', amendment_docx(*paragraphs))})
+                self.assertEqual(response.status_code, 200, response.text)
+                report = response.json()
+                validate_report(report)
+                self.assertEqual(report['results'][0]['amendment']['operation'], operation)
+                codes = {w['code'] for w in report['warnings']}
+                self.assertIn('RETRIEVAL_NO_ELIGIBLE_AMENDMENT', codes)
+                self.assertNotIn('LIGHTRAG_DISABLED', codes)
+                context = self.service.context(report['comparison_id'])
+                self.assertFalse(context['retrieval_attempted'])
+                self.assertEqual(context['state'], 'NOT_RUN')
+                self.assertIn('RETRIEVAL_NO_ELIGIBLE_AMENDMENT', context['issues'])
+                self.assertEqual(DoubleOwnedServer.instances, [])
+
+    def test_configuration_and_busy_are_not_disabled(self):
+        for code in ('REAL_SERVICE_CONFIGURATION_REQUIRED', 'DEMO_BUSY'):
+            with self.subTest(code=code):
+                if code == 'DEMO_BUSY':
+                    self.service.gate.acquire()
+                else:
+                    self.service.settings = {}
+                try:
+                    report = self.compare()
+                finally:
+                    if code == 'DEMO_BUSY':
+                        self.service.gate.release()
+                codes = {w['code'] for w in report['warnings']}
+                self.assertIn(code, codes)
+                self.assertNotIn('LIGHTRAG_DISABLED', codes)
+                self.assertIsNotNone(report['results'][0]['text_diff'])
+
     def test_provider_failure_keeps_text_diff_and_reports_issue(self):
         DoubleOwnedServer.startup_failure='DOCKER_UNAVAILABLE'
         report=self.compare()
         self.assertEqual(report['status'],'PARTIAL')
         self.assertIsNotNone(report['results'][0]['text_diff'])
         self.assertIn('DOCKER_UNAVAILABLE',{v['code'] for v in report['warnings']})
+        self.assertNotIn('LIGHTRAG_DISABLED',{v['code'] for v in report['warnings']})
         state=self.client.get('/api/demo/contexts/'+report['comparison_id']).json()
         self.assertFalse(state['items'][0]['verified'])
         self.assertEqual(state['state'],'PARTIAL')

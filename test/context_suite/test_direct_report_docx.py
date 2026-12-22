@@ -21,8 +21,14 @@ class DirectReportDocxTests(unittest.TestCase):
         ], direct_conclusion={'targets': [], 'statistics': {
             'targets_with_diff': 1, 'target_count': 1, 'compared': 1, 'unresolved_instructions': 0,
         }})
+        target = report['targets'][0]
+        target['retrieval'].update(state='NOT_RUN', retrieval_attempted=False,
+                                   issues=['RETRIEVAL_NO_ELIGIBLE_AMENDMENT'])
+        target['report']['warnings'] = [
+            dict(code='RETRIEVAL_NO_ELIGIBLE_AMENDMENT', message='Không có mục đủ điều kiện.')]
         document = Document(BytesIO(build_direct_report_docx(report)))
         paragraphs = [p.text for p in document.paragraphs]
+        self.assertIn('Ngữ cảnh truy xuất — Không có mục đủ điều kiện.', paragraphs)
         self.assertIn('Nguồn đối chiếu trực tiếp', paragraphs)
         self.assertIn('Điều 16 / khoản 5', paragraphs)
         self.assertIn('s · block:17', paragraphs)

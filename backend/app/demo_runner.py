@@ -108,9 +108,13 @@ def run_demo_analysis(parsed, comparison_id, deadline, *, context_client=None, c
                                 changes=[{k: c[k] for k in ('old_start', 'old_end', 'new_start', 'new_end')}
                                          for c in diffs[key]['changes']]))
     notify('TEXT_READY', preview=preview, diff_count=len(diffs))
-    if open_index is not None and any(i['operation'] == 'AMEND' and i['amendment_id'] in diffs for i in items):
-        context_client = open_index()
-    if context_client is None and context_provider is None:
+    if open_index is not None:
+        if any(i['operation'] == 'AMEND' and i['amendment_id'] in diffs for i in items):
+            context_client = open_index()
+        else:
+            warnings.append(issue('context', 'RETRIEVAL_NO_ELIGIBLE_AMENDMENT',
+                                  'Không có mục sửa đổi (AMEND) đủ điều kiện tính Text Diff để truy xuất.'))
+    elif context_client is None and context_provider is None:
         warnings.append(issue('context', 'LIGHTRAG_DISABLED', 'LightRAG chưa bật; đang dùng nguồn cục bộ, không giả lập retrieval.'))
     if semantic_model is None or semantic_model.mode == 'LOCAL_BASELINE':
         warnings.append(issue('semantic', 'LOCAL_BASELINE_ONLY', 'Demo quy tắc cục bộ; model chưa bật, ngữ cảnh và mức tác động có thể cần review.'))

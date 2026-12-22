@@ -1664,6 +1664,12 @@ function renderTargets() {
       section.append(node('summary','Ngữ cảnh và đoạn nguồn của đích này'));
       if (!retrieval?.retrieval_attempted) {
         section.append(node('p','Chưa truy xuất được ngữ cảnh. Báo cáo trước–sau vẫn có thể xem.'));
+        const codes = new Set(['LIGHTRAG_DISABLED', ...(retrieval?.issues || [])]);
+        for (const warning of target.report.warnings || []) {
+          if (codes.has(warning.code) && warning.message) {
+            section.append(node('p', warning.message, 'review-reason'));
+          }
+        }
       } else {
         section.append(node('p','Trạng thái truy xuất: ' + retrieval.state));
         if (retrieval.index_scope === 'SELECTED_DOCX_BLOCKS_ONLY') section.append(node('p','Đã kiểm tra nguồn theo snapshot; chưa xác nhận độ liên quan hoặc đủ ngữ cảnh toàn văn.','review-reason'));
