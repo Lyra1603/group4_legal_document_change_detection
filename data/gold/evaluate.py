@@ -11,9 +11,9 @@ sys.path.insert(0, str(ROOT))
 
 from data.gold.eval.loader import load_groups, readiness, predictions, MIN_REVIEWED_CASES
 from data.gold.eval.match import diagnose, classify
-from data.gold.eval.layers.detection import scores
+from data.gold.eval.layers.detection import aggregate, scores
 from data.gold.eval.report import write_tables
-from data.gold.eval.metrics import measure, summarize
+from data.gold.eval.metrics import bootstrap, measure, summarize
 
 
 def evaluate(gold_dir=HERE, include_drafts=False, *, reviewed_preview=False, predict=predictions, check=readiness, split=None, detailed=False):
@@ -31,8 +31,13 @@ def evaluate(gold_dir=HERE, include_drafts=False, *, reviewed_preview=False, pre
         raise ValueError(f"Official baseline blocked: {gate['reviewed_cases']}/{MIN_REVIEWED_CASES} "
                          "valid reviewed cases. Run --check-readiness for details or --include-drafts for preview.")
     eligible = groups.keys() if include_drafts else gate['reviewed_case_ids']
+    if detailed or split:
+        config = json.loads((gold_dir/'eval_config.json').read_bytes())
     if split:
-        splits = json.loads((gold_dir/'eval_config.json').read_bytes())['splits']
+        splits = config['splits']
+        for ids in (splits['dev'], splits['test']):
+            if not isinstance(ids, list) or len(ids) != len(set(ids)):
+                raise ValueError('Invalid or duplicate case IDs in split')
         if set(splits['dev']) & set(splits['test']):
             raise ValueError('Overlapping dev/test cases')
         if not splits[split] or set(splits[split]) - set(eligible):
@@ -76,7 +81,8 @@ def evaluate(gold_dir=HERE, include_drafts=False, *, reviewed_preview=False, pre
     if detailed:
         total = sum(v['matches'] for v in report['by_operation'].values())
         report['A'] = dict(mode=report['mode'], split=split, overall=scores(rows, total),
-                           by_case=per_case, items=rows)
+                           by_case=per_case, items=rows,
+                           ci95=bootstrap(per_case, aggregate, **config['bootstrap']))
     return report
 
 

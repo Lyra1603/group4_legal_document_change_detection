@@ -40,4 +40,12 @@ def write_tables(folder, layer, baseline=None):
     for case, m in layer['by_case'].items():
         lines.append(f"| {case} | {m['loose']['tp']} | {m['wrong']} | {m['held']} | "
                      f"{m['missed']} | {percent(m['loose']['f1'])} | {percent(m['strict']['f1'])} |")
+    ci = layer['ci95']
+    lines.extend(['', f"## Khoảng tin cậy 95% trên {len(layer['by_case'])} ca",
+                  '', f"Bootstrap theo ca, {ci['samples']} lần, seed {ci['seed']}.",
+                  '', '| Chỉ số | Cận dưới | Cận trên | Lượt có mẫu số |',
+                  '|---|---:|---:|---:|'])
+    for key, interval in ci['intervals'].items():
+        lines.append(f"| {key} | {percent(interval['low'])} | {percent(interval['high'])} | "
+                     f"{interval['defined']}/{ci['samples']} |")
     (folder/'summary.md').write_text('\n'.join(lines)+'\n', encoding='utf8')

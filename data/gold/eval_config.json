@@ -14,5 +14,9 @@
       "case_016"
     ],
     "test": []
+  },
+  "bootstrap": {
+    "samples": 1000,
+    "seed": 20261222
   }
 }

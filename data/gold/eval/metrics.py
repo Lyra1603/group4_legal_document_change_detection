@@ -1,4 +1,5 @@
 from collections import Counter
+from random import Random
 from data.gold.eval.match import scored_sides
 
 
@@ -40,3 +41,30 @@ def prf(tp, predicted, expected):
 
 
 METRICS = {'prf': prf}
+
+
+def bootstrap(by_case, aggregate, *, samples, seed):
+    """Resample whole cases and retain the number of defined replicates per metric."""
+    if not by_case or samples < 1:
+        raise ValueError('Bootstrap requires cases and a positive sample count')
+    rng = Random(seed)
+    cases = [by_case[key] for key in sorted(by_case)]
+    values = {name: [] for name in aggregate(cases)}
+    for _ in range(samples):
+        for name, value in aggregate(rng.choices(cases, k=len(cases))).items():
+            if value is not None:
+                values[name].append(value)
+
+    def percentile(data, q):
+        if not data:
+            return None
+        rank = (len(data)-1)*q
+        low = int(rank)
+        return data[low] + (data[min(low+1, len(data)-1)]-data[low])*(rank-low)
+
+    intervals = {}
+    for key, data in values.items():
+        data.sort()
+        intervals[key] = dict(low=percentile(data, .025), high=percentile(data, .975),
+                              defined=len(data))
+    return dict(samples=samples, seed=seed, unit='case', intervals=intervals)
