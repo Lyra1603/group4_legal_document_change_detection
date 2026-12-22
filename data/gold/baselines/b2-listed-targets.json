@@ -1,0 +1,4861 @@
+{
+  "main_sha": "fb8519cd1590689a741deaf16e55f29d9dba7523",
+  "evaluated_sha": "1f06a091c6ca5c78af8e5381e9398139c0e49dc8",
+  "include_drafts": false,
+  "official": false,
+  "base_number_source": "reviewed_v1_manifest",
+  "mode": "reviewed_preview",
+  "cases": [
+    "case_006",
+    "case_007",
+    "case_008",
+    "case_009",
+    "case_010",
+    "case_011",
+    "case_012",
+    "case_013",
+    "case_014",
+    "case_015",
+    "case_016"
+  ],
+  "by_operation": {
+    "ADD": {
+      "matches": 29,
+      "expected": 29,
+      "predicted": 32,
+      "precision": 0.90625,
+      "recall": 1.0
+    },
+    "AMEND": {
+      "matches": 48,
+      "expected": 48,
+      "predicted": 98,
+      "precision": 0.4897959183673469,
+      "recall": 1.0
+    },
+    "REPEAL": {
+      "matches": 5,
+      "expected": 5,
+      "predicted": 7,
+      "precision": 0.7142857142857143,
+      "recall": 1.0
+    }
+  },
+  "missed": [],
+  "extra": [
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 4 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 1 Điều 40 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 46 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 47 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 1 Điều 48 như sau:"
+    ],
+    [
+      "case_012",
+      "ADD",
+      "Bổ sung Điều 49a vào sau Điều 49 trong Mục 1 Chương IV như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Mục 3 Chương IV như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Mục 4 Chương IV như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung tên Mục 5 Chương IV như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 62 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 8 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung các khoản 11, 12, 13 và 14 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 80 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 81 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 83 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 93 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 2 Điều 95 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 96 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 1 Điều 124 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 1 Điều 125 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 1 Điều 127 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 1 Điều 128 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 2 Điều 147 như sau:"
+    ],
+    [
+      "case_012",
+      "REPEAL",
+      "Bãi bỏ Mục 2 Chương IV, Điều 63, Điều 79, Điều 82, khoản 2 Điều 122,"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 2 Điều 44 của Luật Hàng không dân dụng"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung một số khoản của Điều 11 của Luật Bảo vệ bí mật nhà"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung điểm e khoản 1 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung điểm đ khoản 2 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 3 Điều 36 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Thay thế cụm từ “Tòa án nhân dân cấp huyện” bằng cụm từ “Tòa án nhân"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Thay thế cụm từ “Tòa án nhân dân cấp huyện” bằng cụm từ “Tòa án nhân"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 2 Điều 64 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 3 Điều 65 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 14 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 2 Điều 60 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 35 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung điểm đ khoản 1 Điều 48 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 1 Điều 63 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 170 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 3 Điều 16 của Luật Phòng, chống tham nhũng"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 38 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 1 Điều 39 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 40 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 1 Điều 42 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 2 Điều 43 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung khoản 1 Điều 44 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 45 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 54 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 55 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 56 như sau:"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Sửa đổi, bổ sung Điều 68 như sau:"
+    ],
+    [
+      "case_012",
+      "REPEAL",
+      "Điều 63 / khoản 2"
+    ],
+    [
+      "case_012",
+      "AMEND",
+      "Thay thế cụm từ “Tòa án nhân dân cấp huyện” bằng cụm từ “Tòa án nhân dân"
+    ],
+    [
+      "case_015",
+      "ADD",
+      "Điều 7 / khoản 1 / điểm v"
+    ],
+    [
+      "case_015",
+      "ADD",
+      "Điều 7 / khoản 1 / điểm o"
+    ]
+  ],
+  "content_by_operation": {
+    "ADD": {
+      "compared": 20,
+      "denominators": {
+        "after": 20
+      },
+      "before": null,
+      "after": 19,
+      "unit_matches": 19,
+      "both": null
+    },
+    "AMEND": {
+      "compared": 34,
+      "denominators": {
+        "before": 34,
+        "after": 34
+      },
+      "before": 34,
+      "after": 29,
+      "unit_matches": 29,
+      "both": 29
+    },
+    "REPEAL": {
+      "compared": 4,
+      "denominators": {
+        "before": 4
+      },
+      "before": 4,
+      "after": null,
+      "unit_matches": 4,
+      "both": null
+    }
+  },
+  "error_counts": {
+    "MISSED_INSTRUCTION": 24,
+    "WRONG_OPERATION": 0,
+    "WRONG_TARGET": 0,
+    "UNRESOLVED_TARGET": 0,
+    "MISSING_TARGET": 0,
+    "WRONG_BEFORE": 0,
+    "WRONG_AFTER": 6
+  },
+  "diagnostics": [
+    {
+      "case": "case_006",
+      "id": "case_006:1",
+      "block": "block:105",
+      "operation": "AMEND",
+      "locator": "Điều 8",
+      "prediction": "s:amendment_21",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 8",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_007",
+      "id": "case_007:1",
+      "block": "block:21",
+      "operation": "AMEND",
+      "locator": "Điều 3",
+      "prediction": "s:amendment_1",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 3",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_007",
+      "id": "case_007:2",
+      "block": "block:26",
+      "operation": "AMEND",
+      "locator": "Điều 4",
+      "prediction": "s:amendment_2",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 4",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_007",
+      "id": "case_007:3",
+      "block": "block:28",
+      "operation": "AMEND",
+      "locator": "Điều 5 / khoản 2",
+      "prediction": "s:amendment_3",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 5 / khoản 2",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_007",
+      "id": "case_007:4",
+      "block": "block:30",
+      "operation": "AMEND",
+      "locator": "Điều 6 / khoản 3 / điểm c",
+      "prediction": "s:amendment_4",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 6 / khoản 3 / điểm c",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_007",
+      "id": "case_007:5",
+      "block": "block:32",
+      "operation": "ADD",
+      "locator": "Điều 7 / khoản 7",
+      "prediction": "s:amendment_5",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 7 / khoản 7",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:1",
+      "block": "block:16",
+      "operation": "AMEND",
+      "locator": "Điều 4",
+      "prediction": "s:amendment_1",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 4",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:2",
+      "block": "block:22",
+      "operation": "AMEND",
+      "locator": "Điều 5",
+      "prediction": "s:amendment_2",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 5",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after_review": {
+        "basis": "S",
+        "start": 42,
+        "end": 3010,
+        "reason": "Điều 5: khác cụm làm đơn yêu cầu và dấu câu. Chấm nội dung dựng theo phần được trích trong S. Giữ riêng nguyên văn VBHN."
+      },
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "vbhn_comparison": {
+        "match": false,
+        "reason": "DIFFERENT",
+        "offset": 1685,
+        "expected": "ịnh đó biết để làm đơn yêu cầu, thi hành án trong thời hạn 30 ngày, kể từ ngày nhận được t",
+        "actual": "ịnh đó biết để làm đơn yêu cầu thi hành án trong thời hạn 30 ngày, kể từ ngày nhận được th"
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:3",
+      "block": "block:32",
+      "operation": "AMEND",
+      "locator": "Điều 6",
+      "prediction": "s:amendment_3",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 6",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:4",
+      "block": "block:51",
+      "operation": "ADD",
+      "locator": "Điều 8a",
+      "prediction": "s:amendment_4",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 8a",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:5",
+      "block": "block:57",
+      "operation": "ADD",
+      "locator": "Điều 8b",
+      "prediction": "s:amendment_5",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 8b",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:6",
+      "block": "block:68",
+      "operation": "ADD",
+      "locator": "Điều 8c",
+      "prediction": "s:amendment_6",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 8c",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:7",
+      "block": "block:77",
+      "operation": "AMEND",
+      "locator": "Điều 14",
+      "prediction": "s:amendment_7",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 14",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:8",
+      "block": "block:84",
+      "operation": "AMEND",
+      "locator": "Điều 15",
+      "prediction": "s:amendment_8",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 15",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:9",
+      "block": "block:89",
+      "operation": "ADD",
+      "locator": "Điều 15a",
+      "prediction": "s:amendment_9",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 15a",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:10",
+      "block": "block:99",
+      "operation": "ADD",
+      "locator": "Điều 15b",
+      "prediction": "s:amendment_10",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 15b",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:11",
+      "block": "block:103",
+      "operation": "ADD",
+      "locator": "Điều 17a",
+      "prediction": "s:amendment_11",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 17a",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after_review": {
+        "basis": "S",
+        "start": 31,
+        "end": 2295,
+        "reason": "Điều 17a: khác chữ hoa Thi/thi. Chấm nội dung dựng theo phần được trích trong S. Giữ riêng nguyên văn VBHN."
+      },
+      "vbhn_comparison": {
+        "match": false,
+        "reason": "DIFFERENT",
+        "offset": 1977,
+        "expected": "i điểm c khoản 1 Điều 51 Luật thi hành án dân sự. 3. Trước khi giảm giá tài sản, Chấp hành",
+        "actual": "i điểm c khoản 1 Điều 51 Luật Thi hành án dân sự. 3. Trước khi giảm giá tài sản, Chấp hành"
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:12",
+      "block": "block:112",
+      "operation": "AMEND",
+      "locator": "Điều 18",
+      "prediction": "s:amendment_12",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 18",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:13",
+      "block": "block:120",
+      "operation": "ADD",
+      "locator": "Điều 24a",
+      "prediction": "s:amendment_13",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 24a",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after_review": {
+        "basis": "S",
+        "start": 31,
+        "end": 775,
+        "reason": "Điều 24a: khác dấu câu và Toà/Tòa. Chấm nội dung dựng theo phần được trích trong S. Giữ riêng nguyên văn VBHN."
+      },
+      "vbhn_comparison": {
+        "match": false,
+        "reason": "DIFFERENT",
+        "offset": 360,
+        "expected": "ưỡng chế thi hành án hay không, số tiền còn lại được thanh toán cho những người được thi h",
+        "actual": "ưỡng chế thi hành án hay không. Số tiền còn lại được thanh toán cho những người được thi h"
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:14",
+      "block": "block:124",
+      "operation": "ADD",
+      "locator": "Điều 24b",
+      "prediction": "s:amendment_14",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 24b",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:15",
+      "block": "block:131",
+      "operation": "AMEND",
+      "locator": "Điều 26 / khoản 1",
+      "prediction": "s:amendment_15",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 26 / khoản 1",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:16",
+      "block": "block:135",
+      "operation": "AMEND",
+      "locator": "Điều 34 / khoản 5",
+      "prediction": "s:amendment_16",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 34 / khoản 5",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:17",
+      "block": "block:135",
+      "operation": "ADD",
+      "locator": "Điều 34 / khoản 6",
+      "prediction": "s:amendment_17",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 34 / khoản 6",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:18",
+      "block": "block:135",
+      "operation": "ADD",
+      "locator": "Điều 34 / khoản 7",
+      "prediction": "s:amendment_18",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 34 / khoản 7",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:19",
+      "block": "block:140",
+      "operation": "ADD",
+      "locator": "Điều 34a",
+      "prediction": "s:amendment_19",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 34a",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after_review": {
+        "basis": "S",
+        "start": 31,
+        "end": 3179,
+        "reason": "Tiêu đề Điều 34a trong VBHN thiếu cụm dân sự. Chấm nội dung dựng theo phần được trích trong S. Giữ riêng nguyên văn VBHN."
+      },
+      "vbhn_comparison": {
+        "match": false,
+        "reason": "DIFFERENT",
+        "offset": 56,
+        "expected": "p về dân sự trong thi hành án 1. Yêu cầu nước ngoài tương trợ tư pháp về dân sự trong thi ",
+        "actual": "p về dân sự trong thi hành án dân sự 1. Yêu cầu nước ngoài tương trợ tư pháp về dân sự tro"
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_008",
+      "id": "case_008:20",
+      "block": "block:154",
+      "operation": "ADD",
+      "locator": "Điều 34b",
+      "prediction": "s:amendment_20",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 34b",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_009",
+      "id": "case_009:1",
+      "block": "block:22",
+      "operation": "AMEND",
+      "locator": "Điều 4 / khoản 2",
+      "prediction": "s:amendment_1",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 4 / khoản 2",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [
+        "WRONG_AFTER"
+      ],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": false,
+        "reason": "DIFFERENT",
+        "offset": 163,
+        "expected": "ng vào Quỹ bảo hiểm xe cơ giới.",
+        "actual": "ng vào Quỹ bảo hiểm xe cơ giới"
+      }
+    },
+    {
+      "case": "case_009",
+      "id": "case_009:2",
+      "block": "block:24",
+      "operation": "AMEND",
+      "locator": "Điều 20 / khoản 9",
+      "prediction": "s:amendment_2",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 20 / khoản 9",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_009",
+      "id": "case_009:3",
+      "block": "block:26",
+      "operation": "AMEND",
+      "locator": "Điều 21 / khoản 5",
+      "prediction": "s:amendment_3",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 21 / khoản 5",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_010",
+      "id": "case_010:1",
+      "block": "block:16",
+      "operation": "ADD",
+      "locator": "Điều 3 / khoản 9",
+      "prediction": "s:amendment_1",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 3 / khoản 9",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_010",
+      "id": "case_010:2",
+      "block": "block:18",
+      "operation": "ADD",
+      "locator": "Điều 5a",
+      "prediction": "s:amendment_2",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 5a",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_010",
+      "id": "case_010:3",
+      "block": "block:24",
+      "operation": "AMEND",
+      "locator": "Điều 9 / khoản 3",
+      "prediction": "s:amendment_3",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 9 / khoản 3",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_010",
+      "id": "case_010:4",
+      "block": "block:29",
+      "operation": "AMEND",
+      "locator": "Điều 14",
+      "prediction": "s:amendment_4",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 14",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_010",
+      "id": "case_010:5",
+      "block": "block:38",
+      "operation": "AMEND",
+      "locator": "Điều 15",
+      "prediction": "s:amendment_5",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 15",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_010",
+      "id": "case_010:6",
+      "block": "block:44",
+      "operation": "AMEND",
+      "locator": "Điều 16 / khoản 1",
+      "prediction": "s:amendment_6",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 16 / khoản 1",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_011",
+      "id": "case_011:1",
+      "block": "block:17",
+      "operation": "AMEND",
+      "locator": "Điều 2 / khoản 3",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_011",
+      "id": "case_011:2",
+      "block": "block:17",
+      "operation": "ADD",
+      "locator": "Điều 2 / khoản 4",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_011",
+      "id": "case_011:3",
+      "block": "block:22",
+      "operation": "AMEND",
+      "locator": "Điều 10 / khoản 2",
+      "prediction": "s:amendment_3",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 10 / khoản 2",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [
+        "WRONG_AFTER"
+      ],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": false,
+        "reason": "DIFFERENT",
+        "offset": 247,
+        "expected": " kết của tổ chức tín dụng khác.",
+        "actual": " kết của tổ chức tín dụng khác"
+      }
+    },
+    {
+      "case": "case_011",
+      "id": "case_011:4",
+      "block": "block:24",
+      "operation": "AMEND",
+      "locator": "Điều 12",
+      "prediction": "s:amendment_4",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 12",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [
+        "WRONG_AFTER"
+      ],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": false,
+        "reason": "DIFFERENT",
+        "offset": 918,
+        "expected": "ng lai là ngân hàng thương mại: (i) Trong Giấy phép thành lập và hoạt động hoặc tại văn bả",
+        "actual": "ng lai là ngân hàng thương mại (i) Trong Giấy phép thành lập và hoạt động hoặc tại văn bản"
+      }
+    },
+    {
+      "case": "case_011",
+      "id": "case_011:5",
+      "block": "block:50",
+      "operation": "AMEND",
+      "locator": "Điều 34 / khoản 1 / điểm b",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_011",
+      "id": "case_011:6",
+      "block": "block:50",
+      "operation": "AMEND",
+      "locator": "Điều 34 / khoản 2 / điểm b",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_011",
+      "id": "case_011:7",
+      "block": "block:55",
+      "operation": "REPEAL",
+      "locator": "Điều 22",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_012",
+      "id": "case_012:1",
+      "block": "block:447",
+      "operation": "AMEND",
+      "locator": "Điều 7 / khoản 3",
+      "prediction": "s:amendment_25",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 7 / khoản 3",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_013",
+      "id": "case_013:1",
+      "block": "block:17",
+      "operation": "AMEND",
+      "locator": "Điều 9 / khoản 2",
+      "prediction": "s:amendment_1",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 9 / khoản 2",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [
+        "WRONG_AFTER"
+      ],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": false,
+        "reason": "DIFFERENT",
+        "offset": 2801,
+        "expected": "hu được vào ngân sách nhà nước.",
+        "actual": "hu được vào ngân sách nhà nước"
+      }
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:1",
+      "block": "block:16",
+      "operation": "AMEND",
+      "locator": "Điều 1",
+      "prediction": "s:amendment_1",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 1",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:2",
+      "block": "block:19",
+      "operation": "AMEND",
+      "locator": "Điều 2 / khoản 3",
+      "prediction": "s:amendment_2",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 2 / khoản 3",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:3",
+      "block": "block:21",
+      "operation": "AMEND",
+      "locator": "Điều 5",
+      "prediction": "s:amendment_3",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 5",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:4",
+      "block": "block:25",
+      "operation": "ADD",
+      "locator": "Điều 5a",
+      "prediction": "s:amendment_4",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 5a",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [
+        "WRONG_AFTER"
+      ],
+      "after": {
+        "match": false,
+        "reason": "DIFFERENT",
+        "offset": 92,
+        "expected": "u cầu đăng ký nhằm công khai hóa thông tin thì Trung tâm Đăng ký thực hiện việc đăng ký hợ",
+        "actual": "u cầu đăng ký nhằm công khai hoá thông tin thì Trung tâm Đăng ký thực hiện việc đăng ký hợ"
+      }
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:5",
+      "block": "block:28",
+      "operation": "AMEND",
+      "locator": "Điều 6 / khoản 3",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:6",
+      "block": "block:28",
+      "operation": "AMEND",
+      "locator": "Điều 6 / khoản 7",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:7",
+      "block": "block:28",
+      "operation": "AMEND",
+      "locator": "Điều 6 / khoản 8",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:8",
+      "block": "block:36",
+      "operation": "ADD",
+      "locator": "Điều 7a",
+      "prediction": "s:amendment_8",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 7a",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:9",
+      "block": "block:40",
+      "operation": "AMEND",
+      "locator": "Điều 9 / khoản 1",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:10",
+      "block": "block:40",
+      "operation": "AMEND",
+      "locator": "Điều 9 / khoản 2",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:11",
+      "block": "block:40",
+      "operation": "ADD",
+      "locator": "Điều 9 / khoản 6",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:12",
+      "block": "block:40",
+      "operation": "ADD",
+      "locator": "Điều 9 / khoản 7",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:13",
+      "block": "block:47",
+      "operation": "AMEND",
+      "locator": "Điều 11 / khoản 1",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:14",
+      "block": "block:47",
+      "operation": "AMEND",
+      "locator": "Điều 11 / khoản 2",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:15",
+      "block": "block:47",
+      "operation": "ADD",
+      "locator": "Điều 11 / khoản 3",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:16",
+      "block": "block:47",
+      "operation": "ADD",
+      "locator": "Điều 11 / khoản 4",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:17",
+      "block": "block:55",
+      "operation": "AMEND",
+      "locator": "Điều 12 / khoản 1",
+      "prediction": "s:amendment_17",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 12 / khoản 1",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:18",
+      "block": "block:58",
+      "operation": "AMEND",
+      "locator": "Điều 13 / khoản 2",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:19",
+      "block": "block:58",
+      "operation": "ADD",
+      "locator": "Điều 13 / khoản 4",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:20",
+      "block": "block:58",
+      "operation": "ADD",
+      "locator": "Điều 13 / khoản 5",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:21",
+      "block": "block:58",
+      "operation": "ADD",
+      "locator": "Điều 13 / khoản 6",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:22",
+      "block": "block:65",
+      "operation": "AMEND",
+      "locator": "Điều 17 / khoản 1",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:23",
+      "block": "block:65",
+      "operation": "AMEND",
+      "locator": "Điều 17 / khoản 2",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:24",
+      "block": "block:65",
+      "operation": "AMEND",
+      "locator": "Điều 17 / khoản 3",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:25",
+      "block": "block:65",
+      "operation": "ADD",
+      "locator": "Điều 17 / khoản 4",
+      "errors": [
+        "MISSED_INSTRUCTION"
+      ]
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:26",
+      "block": "block:75",
+      "operation": "AMEND",
+      "locator": "Điều 22 / khoản 1",
+      "prediction": "s:amendment_28",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 22 / khoản 1",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:27",
+      "block": "block:78",
+      "operation": "ADD",
+      "locator": "Điều 24 / khoản 4",
+      "prediction": "s:amendment_29",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 24 / khoản 4",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:28",
+      "block": "block:72",
+      "operation": "AMEND",
+      "locator": "Điều 20 / khoản 1 / điểm a",
+      "prediction": "s:amendment_26",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 20 / khoản 1 / điểm a",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:29",
+      "block": "block:72",
+      "operation": "AMEND",
+      "locator": "Điều 20 / khoản 1 / điểm b",
+      "prediction": "s:amendment_27",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 20 / khoản 1 / điểm b",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:30",
+      "block": "block:80",
+      "operation": "REPEAL",
+      "locator": "Điều 6 / khoản 7 / điểm b",
+      "prediction": "s:amendment_30",
+      "predicted_operation": "REPEAL",
+      "predicted_locator": "Điều 6 / khoản 7 / điểm b",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_014",
+      "id": "case_014:31",
+      "block": "block:80",
+      "operation": "REPEAL",
+      "locator": "Điều 12 / khoản 2",
+      "prediction": "s:amendment_31",
+      "predicted_operation": "REPEAL",
+      "predicted_locator": "Điều 12 / khoản 2",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_015",
+      "id": "case_015:1",
+      "block": "block:52",
+      "operation": "AMEND",
+      "locator": "Điều 4 / khoản 3",
+      "prediction": "s:amendment_8",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 4 / khoản 3",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [
+        "WRONG_AFTER"
+      ],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": false,
+        "reason": "DIFFERENT",
+        "offset": 317,
+        "expected": "lệ theo quy định của pháp luật.",
+        "actual": "lệ theo quy định của pháp luật"
+      }
+    },
+    {
+      "case": "case_015",
+      "id": "case_015:2",
+      "block": "block:54",
+      "operation": "ADD",
+      "locator": "Điều 7 / khoản 1 / điểm c",
+      "prediction": "s:amendment_9",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 7 / khoản 1 / điểm c",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_015",
+      "id": "case_015:3",
+      "block": "block:57",
+      "operation": "ADD",
+      "locator": "Điều 13 / khoản 1a",
+      "prediction": "s:amendment_12",
+      "predicted_operation": "ADD",
+      "predicted_locator": "Điều 13 / khoản 1a",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_015",
+      "id": "case_015:4",
+      "block": "block:59",
+      "operation": "AMEND",
+      "locator": "Điều 17 / khoản 4 / điểm a",
+      "prediction": "s:amendment_13",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 17 / khoản 4 / điểm a",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_015",
+      "id": "case_015:5",
+      "block": "block:59",
+      "operation": "AMEND",
+      "locator": "Điều 17 / khoản 4 / điểm b",
+      "prediction": "s:amendment_14",
+      "predicted_operation": "AMEND",
+      "predicted_locator": "Điều 17 / khoản 4 / điểm b",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      },
+      "after": {
+        "match": true,
+        "notes_ignored": 1
+      }
+    },
+    {
+      "case": "case_016",
+      "id": "case_016:1",
+      "block": "block:112",
+      "operation": "REPEAL",
+      "locator": "Điều 1 / khoản 1 / điểm b",
+      "prediction": "s:amendment_22",
+      "predicted_operation": "REPEAL",
+      "predicted_locator": "Điều 1 / khoản 1 / điểm b",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    },
+    {
+      "case": "case_016",
+      "id": "case_016:2",
+      "block": "block:112",
+      "operation": "REPEAL",
+      "locator": "Điều 7",
+      "prediction": "s:amendment_23",
+      "predicted_operation": "REPEAL",
+      "predicted_locator": "Điều 7",
+      "applicability": "APPLIES",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý.",
+      "errors": [],
+      "before": {
+        "match": true,
+        "notes_ignored": 0
+      }
+    }
+  ],
+  "unmatched_predictions": [
+    {
+      "case": "case_011",
+      "id": "s:amendment_1",
+      "blocks": [
+        "block:18"
+      ],
+      "operation": "AMEND",
+      "locator": "Điều 2 / khoản 3",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_011",
+      "id": "s:amendment_2",
+      "blocks": [
+        "block:20"
+      ],
+      "operation": "ADD",
+      "locator": "Điều 2 / khoản 4",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_011",
+      "id": "s:amendment_5",
+      "blocks": [
+        "block:51"
+      ],
+      "operation": "AMEND",
+      "locator": "Điều 34 / khoản 1 / điểm b",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_011",
+      "id": "s:amendment_6",
+      "blocks": [
+        "block:53"
+      ],
+      "operation": "AMEND",
+      "locator": "Điều 34 / khoản 2 / điểm b",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_011",
+      "id": "s:amendment_7",
+      "blocks": [
+        "block:56"
+      ],
+      "operation": "REPEAL",
+      "locator": "Điều 22",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_1",
+      "blocks": [
+        "block:15"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 4 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_2",
+      "blocks": [
+        "block:49"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 1 Điều 40 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_3",
+      "blocks": [
+        "block:64"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 46 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_4",
+      "blocks": [
+        "block:95"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 47 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_5",
+      "blocks": [
+        "block:112"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 1 Điều 48 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_6",
+      "blocks": [
+        "block:117"
+      ],
+      "operation": "ADD",
+      "locator": "Bổ sung Điều 49a vào sau Điều 49 trong Mục 1 Chương IV như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_7",
+      "blocks": [
+        "block:129"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Mục 3 Chương IV như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_8",
+      "blocks": [
+        "block:192"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Mục 4 Chương IV như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_9",
+      "blocks": [
+        "block:232"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung tên Mục 5 Chương IV như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_10",
+      "blocks": [
+        "block:235"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 62 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_11",
+      "blocks": [
+        "block:245"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 8 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_12",
+      "blocks": [
+        "block:252"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung các khoản 11, 12, 13 và 14 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_13",
+      "blocks": [
+        "block:277"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 80 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_14",
+      "blocks": [
+        "block:302"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 81 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_15",
+      "blocks": [
+        "block:322"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 83 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_16",
+      "blocks": [
+        "block:335"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 93 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_17",
+      "blocks": [
+        "block:368"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 2 Điều 95 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_18",
+      "blocks": [
+        "block:381"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 96 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_19",
+      "blocks": [
+        "block:411"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 1 Điều 124 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_20",
+      "blocks": [
+        "block:414"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 1 Điều 125 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_21",
+      "blocks": [
+        "block:418"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 1 Điều 127 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_22",
+      "blocks": [
+        "block:432"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 1 Điều 128 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_23",
+      "blocks": [
+        "block:438"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 2 Điều 147 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_24",
+      "blocks": [
+        "block:444"
+      ],
+      "operation": "REPEAL",
+      "locator": "Bãi bỏ Mục 2 Chương IV, Điều 63, Điều 79, Điều 82, khoản 2 Điều 122,",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_26",
+      "blocks": [
+        "block:455"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 2 Điều 44 của Luật Hàng không dân dụng",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_27",
+      "blocks": [
+        "block:466"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung một số khoản của Điều 11 của Luật Bảo vệ bí mật nhà",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_28",
+      "blocks": [
+        "block:468"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung điểm e khoản 1 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_29",
+      "blocks": [
+        "block:471"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung điểm đ khoản 2 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_30",
+      "blocks": [
+        "block:477"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 3 Điều 36 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_31",
+      "blocks": [
+        "block:494"
+      ],
+      "operation": "AMEND",
+      "locator": "Thay thế cụm từ “Tòa án nhân dân cấp huyện” bằng cụm từ “Tòa án nhân",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_33",
+      "blocks": [
+        "block:523"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 2 Điều 64 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_34",
+      "blocks": [
+        "block:529"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 3 Điều 65 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_35",
+      "blocks": [
+        "block:539"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 14 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_36",
+      "blocks": [
+        "block:557"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 2 Điều 60 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_38",
+      "blocks": [
+        "block:576"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 35 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_39",
+      "blocks": [
+        "block:627"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung điểm đ khoản 1 Điều 48 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_40",
+      "blocks": [
+        "block:631"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 1 Điều 63 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_41",
+      "blocks": [
+        "block:636"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 170 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_42",
+      "blocks": [
+        "block:691"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 3 Điều 16 của Luật Phòng, chống tham nhũng",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_43",
+      "blocks": [
+        "block:699"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 38 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_44",
+      "blocks": [
+        "block:709"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 1 Điều 39 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_45",
+      "blocks": [
+        "block:718"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 40 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_46",
+      "blocks": [
+        "block:773"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 1 Điều 42 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_47",
+      "blocks": [
+        "block:779"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 2 Điều 43 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_48",
+      "blocks": [
+        "block:786"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung khoản 1 Điều 44 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_49",
+      "blocks": [
+        "block:800"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 45 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_50",
+      "blocks": [
+        "block:810"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 54 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_51",
+      "blocks": [
+        "block:823"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 55 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_52",
+      "blocks": [
+        "block:881"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 56 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_53",
+      "blocks": [
+        "block:887"
+      ],
+      "operation": "AMEND",
+      "locator": "Sửa đổi, bổ sung Điều 68 như sau:",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_54",
+      "blocks": [
+        "block:904"
+      ],
+      "operation": "REPEAL",
+      "locator": "Điều 63 / khoản 2",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_55",
+      "blocks": [
+        "block:905"
+      ],
+      "operation": "AMEND",
+      "locator": "Thay thế cụm từ “Tòa án nhân dân cấp huyện” bằng cụm từ “Tòa án nhân",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_012",
+      "id": "s:amendment_56",
+      "blocks": [
+        "block:908"
+      ],
+      "operation": "AMEND",
+      "locator": "Thay thế cụm từ “Tòa án nhân dân cấp huyện” bằng cụm từ “Tòa án nhân dân",
+      "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_5",
+      "blocks": [
+        "block:29"
+      ],
+      "operation": "AMEND",
+      "locator": "Điều 6 / khoản 3",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_6",
+      "blocks": [
+        "block:31"
+      ],
+      "operation": "AMEND",
+      "locator": "Điều 6 / khoản 7",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_7",
+      "blocks": [
+        "block:34"
+      ],
+      "operation": "AMEND",
+      "locator": "Điều 6 / khoản 8",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_9",
+      "blocks": [
+        "block:41"
+      ],
+      "operation": "AMEND",
+      "locator": "Điều 9 / khoản 1",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_10",
+      "blocks": [
+        "block:41"
+      ],
+      "operation": "AMEND",
+      "locator": "Điều 9 / khoản 2",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_11",
+      "blocks": [
+        "block:44"
+      ],
+      "operation": "ADD",
+      "locator": "Điều 9 / khoản 6",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_12",
+      "blocks": [
+        "block:44"
+      ],
+      "operation": "ADD",
+      "locator": "Điều 9 / khoản 7",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_13",
+      "blocks": [
+        "block:48"
+      ],
+      "operation": "AMEND",
+      "locator": "Điều 11 / khoản 1",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_14",
+      "blocks": [
+        "block:48"
+      ],
+      "operation": "AMEND",
+      "locator": "Điều 11 / khoản 2",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_15",
+      "blocks": [
+        "block:52"
+      ],
+      "operation": "ADD",
+      "locator": "Điều 11 / khoản 3",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_16",
+      "blocks": [
+        "block:52"
+      ],
+      "operation": "ADD",
+      "locator": "Điều 11 / khoản 4",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_18",
+      "blocks": [
+        "block:59"
+      ],
+      "operation": "AMEND",
+      "locator": "Điều 13 / khoản 2",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_19",
+      "blocks": [
+        "block:61"
+      ],
+      "operation": "ADD",
+      "locator": "Điều 13 / khoản 4",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_20",
+      "blocks": [
+        "block:61"
+      ],
+      "operation": "ADD",
+      "locator": "Điều 13 / khoản 5",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_21",
+      "blocks": [
+        "block:61"
+      ],
+      "operation": "ADD",
+      "locator": "Điều 13 / khoản 6",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_22",
+      "blocks": [
+        "block:66"
+      ],
+      "operation": "AMEND",
+      "locator": "Điều 17 / khoản 1",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_23",
+      "blocks": [
+        "block:66"
+      ],
+      "operation": "AMEND",
+      "locator": "Điều 17 / khoản 2",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_24",
+      "blocks": [
+        "block:66"
+      ],
+      "operation": "AMEND",
+      "locator": "Điều 17 / khoản 3",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_014",
+      "id": "s:amendment_25",
+      "blocks": [
+        "block:70"
+      ],
+      "operation": "ADD",
+      "locator": "Điều 17 / khoản 4",
+      "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+    },
+    {
+      "case": "case_015",
+      "id": "s:amendment_10",
+      "blocks": [
+        "block:54"
+      ],
+      "operation": "ADD",
+      "locator": "Điều 7 / khoản 1 / điểm v",
+      "reason": "Chưa có nội dung thay thế trích dẫn khớp địa chỉ thao tác này."
+    },
+    {
+      "case": "case_015",
+      "id": "s:amendment_11",
+      "blocks": [
+        "block:54"
+      ],
+      "operation": "ADD",
+      "locator": "Điều 7 / khoản 1 / điểm o",
+      "reason": "Chưa có nội dung thay thế trích dẫn khớp địa chỉ thao tác này."
+    }
+  ],
+  "A": {
+    "mode": "reviewed_preview",
+    "split": null,
+    "overall": {
+      "legacy": {
+        "tp": 82,
+        "predicted": 137,
+        "expected": 82,
+        "precision": 0.5985401459854015,
+        "recall": 1.0,
+        "f1": 0.7488584474885844
+      },
+      "loose": {
+        "tp": 82,
+        "predicted": 82,
+        "expected": 82,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "strict": {
+        "tp": 65,
+        "predicted": 82,
+        "expected": 82,
+        "precision": 0.7926829268292683,
+        "recall": 0.7926829268292683,
+        "f1": 0.7926829268292683
+      },
+      "normalized": {
+        "tp": 81,
+        "predicted": 82,
+        "expected": 82,
+        "precision": 0.9878048780487805,
+        "recall": 0.9878048780487805,
+        "f1": 0.9878048780487805
+      },
+      "held": 55,
+      "held_rate": 0.40145985401459855,
+      "held_on_gold": 0,
+      "held_no_gold": 55,
+      "wrong": 0,
+      "missed": 0
+    },
+    "by_case": {
+      "case_006": {
+        "legacy": {
+          "tp": 1,
+          "predicted": 1,
+          "expected": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "loose": {
+          "tp": 1,
+          "predicted": 1,
+          "expected": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "strict": {
+          "tp": 1,
+          "predicted": 1,
+          "expected": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "tp": 1,
+          "predicted": 1,
+          "expected": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "held": 0,
+        "held_rate": 0.0,
+        "held_on_gold": 0,
+        "held_no_gold": 0,
+        "wrong": 0,
+        "missed": 0
+      },
+      "case_007": {
+        "legacy": {
+          "tp": 5,
+          "predicted": 5,
+          "expected": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "loose": {
+          "tp": 5,
+          "predicted": 5,
+          "expected": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "strict": {
+          "tp": 5,
+          "predicted": 5,
+          "expected": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "tp": 5,
+          "predicted": 5,
+          "expected": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "held": 0,
+        "held_rate": 0.0,
+        "held_on_gold": 0,
+        "held_no_gold": 0,
+        "wrong": 0,
+        "missed": 0
+      },
+      "case_008": {
+        "legacy": {
+          "tp": 20,
+          "predicted": 20,
+          "expected": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "loose": {
+          "tp": 20,
+          "predicted": 20,
+          "expected": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "strict": {
+          "tp": 20,
+          "predicted": 20,
+          "expected": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "tp": 20,
+          "predicted": 20,
+          "expected": 20,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "held": 0,
+        "held_rate": 0.0,
+        "held_on_gold": 0,
+        "held_no_gold": 0,
+        "wrong": 0,
+        "missed": 0
+      },
+      "case_009": {
+        "legacy": {
+          "tp": 3,
+          "predicted": 3,
+          "expected": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "loose": {
+          "tp": 3,
+          "predicted": 3,
+          "expected": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "strict": {
+          "tp": 2,
+          "predicted": 3,
+          "expected": 3,
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666
+        },
+        "normalized": {
+          "tp": 3,
+          "predicted": 3,
+          "expected": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "held": 0,
+        "held_rate": 0.0,
+        "held_on_gold": 0,
+        "held_no_gold": 0,
+        "wrong": 0,
+        "missed": 0
+      },
+      "case_010": {
+        "legacy": {
+          "tp": 6,
+          "predicted": 6,
+          "expected": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "loose": {
+          "tp": 6,
+          "predicted": 6,
+          "expected": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "strict": {
+          "tp": 6,
+          "predicted": 6,
+          "expected": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "tp": 6,
+          "predicted": 6,
+          "expected": 6,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "held": 0,
+        "held_rate": 0.0,
+        "held_on_gold": 0,
+        "held_no_gold": 0,
+        "wrong": 0,
+        "missed": 0
+      },
+      "case_011": {
+        "legacy": {
+          "tp": 7,
+          "predicted": 7,
+          "expected": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "loose": {
+          "tp": 7,
+          "predicted": 7,
+          "expected": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "strict": {
+          "tp": 1,
+          "predicted": 7,
+          "expected": 7,
+          "precision": 0.14285714285714285,
+          "recall": 0.14285714285714285,
+          "f1": 0.14285714285714285
+        },
+        "normalized": {
+          "tp": 7,
+          "predicted": 7,
+          "expected": 7,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "held": 0,
+        "held_rate": 0.0,
+        "held_on_gold": 0,
+        "held_no_gold": 0,
+        "wrong": 0,
+        "missed": 0
+      },
+      "case_012": {
+        "legacy": {
+          "tp": 1,
+          "predicted": 54,
+          "expected": 1,
+          "precision": 0.018518518518518517,
+          "recall": 1.0,
+          "f1": 0.03636363636363636
+        },
+        "loose": {
+          "tp": 1,
+          "predicted": 1,
+          "expected": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "strict": {
+          "tp": 1,
+          "predicted": 1,
+          "expected": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "tp": 1,
+          "predicted": 1,
+          "expected": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "held": 53,
+        "held_rate": 0.9814814814814815,
+        "held_on_gold": 0,
+        "held_no_gold": 53,
+        "wrong": 0,
+        "missed": 0
+      },
+      "case_013": {
+        "legacy": {
+          "tp": 1,
+          "predicted": 1,
+          "expected": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "loose": {
+          "tp": 1,
+          "predicted": 1,
+          "expected": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "strict": {
+          "tp": 0,
+          "predicted": 1,
+          "expected": 1,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0
+        },
+        "normalized": {
+          "tp": 1,
+          "predicted": 1,
+          "expected": 1,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "held": 0,
+        "held_rate": 0.0,
+        "held_on_gold": 0,
+        "held_no_gold": 0,
+        "wrong": 0,
+        "missed": 0
+      },
+      "case_014": {
+        "legacy": {
+          "tp": 31,
+          "predicted": 31,
+          "expected": 31,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "loose": {
+          "tp": 31,
+          "predicted": 31,
+          "expected": 31,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "strict": {
+          "tp": 23,
+          "predicted": 31,
+          "expected": 31,
+          "precision": 0.7419354838709677,
+          "recall": 0.7419354838709677,
+          "f1": 0.7419354838709677
+        },
+        "normalized": {
+          "tp": 30,
+          "predicted": 31,
+          "expected": 31,
+          "precision": 0.967741935483871,
+          "recall": 0.967741935483871,
+          "f1": 0.967741935483871
+        },
+        "held": 0,
+        "held_rate": 0.0,
+        "held_on_gold": 0,
+        "held_no_gold": 0,
+        "wrong": 0,
+        "missed": 0
+      },
+      "case_015": {
+        "legacy": {
+          "tp": 5,
+          "predicted": 7,
+          "expected": 5,
+          "precision": 0.7142857142857143,
+          "recall": 1.0,
+          "f1": 0.8333333333333334
+        },
+        "loose": {
+          "tp": 5,
+          "predicted": 5,
+          "expected": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "strict": {
+          "tp": 4,
+          "predicted": 5,
+          "expected": 5,
+          "precision": 0.8,
+          "recall": 0.8,
+          "f1": 0.8
+        },
+        "normalized": {
+          "tp": 5,
+          "predicted": 5,
+          "expected": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "held": 2,
+        "held_rate": 0.2857142857142857,
+        "held_on_gold": 0,
+        "held_no_gold": 2,
+        "wrong": 0,
+        "missed": 0
+      },
+      "case_016": {
+        "legacy": {
+          "tp": 2,
+          "predicted": 2,
+          "expected": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "loose": {
+          "tp": 2,
+          "predicted": 2,
+          "expected": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "strict": {
+          "tp": 2,
+          "predicted": 2,
+          "expected": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "normalized": {
+          "tp": 2,
+          "predicted": 2,
+          "expected": 2,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        "held": 0,
+        "held_rate": 0.0,
+        "held_on_gold": 0,
+        "held_no_gold": 0,
+        "wrong": 0,
+        "missed": 0
+      }
+    },
+    "items": [
+      {
+        "case": "case_006",
+        "group": "MATCH",
+        "gold_id": "case_006:1",
+        "prediction": "s:amendment_21",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 8",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_007",
+        "group": "MATCH",
+        "gold_id": "case_007:1",
+        "prediction": "s:amendment_1",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 3",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_007",
+        "group": "MATCH",
+        "gold_id": "case_007:2",
+        "prediction": "s:amendment_2",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 4",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_007",
+        "group": "MATCH",
+        "gold_id": "case_007:3",
+        "prediction": "s:amendment_3",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 5 / khoản 2",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_007",
+        "group": "MATCH",
+        "gold_id": "case_007:4",
+        "prediction": "s:amendment_4",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 6 / khoản 3 / điểm c",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_007",
+        "group": "MATCH",
+        "gold_id": "case_007:5",
+        "prediction": "s:amendment_5",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 7 / khoản 7",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:1",
+        "prediction": "s:amendment_1",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 4",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:2",
+        "prediction": "s:amendment_2",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 5",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:3",
+        "prediction": "s:amendment_3",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 6",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:4",
+        "prediction": "s:amendment_4",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 8a",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:5",
+        "prediction": "s:amendment_5",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 8b",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:6",
+        "prediction": "s:amendment_6",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 8c",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:7",
+        "prediction": "s:amendment_7",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 14",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:8",
+        "prediction": "s:amendment_8",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 15",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:9",
+        "prediction": "s:amendment_9",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 15a",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:10",
+        "prediction": "s:amendment_10",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 15b",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:11",
+        "prediction": "s:amendment_11",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 17a",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:12",
+        "prediction": "s:amendment_12",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 18",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:13",
+        "prediction": "s:amendment_13",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 24a",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:14",
+        "prediction": "s:amendment_14",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 24b",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:15",
+        "prediction": "s:amendment_15",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 26 / khoản 1",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:16",
+        "prediction": "s:amendment_16",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 34 / khoản 5",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:17",
+        "prediction": "s:amendment_17",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 34 / khoản 6",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:18",
+        "prediction": "s:amendment_18",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 34 / khoản 7",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:19",
+        "prediction": "s:amendment_19",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 34a",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_008",
+        "group": "MATCH",
+        "gold_id": "case_008:20",
+        "prediction": "s:amendment_20",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 34b",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_009",
+        "group": "MATCH",
+        "gold_id": "case_009:2",
+        "prediction": "s:amendment_2",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 20 / khoản 9",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_009",
+        "group": "MATCH",
+        "gold_id": "case_009:3",
+        "prediction": "s:amendment_3",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 21 / khoản 5",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_009",
+        "group": "MATCH",
+        "gold_id": "case_009:1",
+        "prediction": "s:amendment_1",
+        "strict": false,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "WRONG_AFTER",
+        "locator": "Điều 4 / khoản 2",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_010",
+        "group": "MATCH",
+        "gold_id": "case_010:1",
+        "prediction": "s:amendment_1",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 3 / khoản 9",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_010",
+        "group": "MATCH",
+        "gold_id": "case_010:2",
+        "prediction": "s:amendment_2",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 5a",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_010",
+        "group": "MATCH",
+        "gold_id": "case_010:3",
+        "prediction": "s:amendment_3",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 9 / khoản 3",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_010",
+        "group": "MATCH",
+        "gold_id": "case_010:4",
+        "prediction": "s:amendment_4",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 14",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_010",
+        "group": "MATCH",
+        "gold_id": "case_010:5",
+        "prediction": "s:amendment_5",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 15",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_010",
+        "group": "MATCH",
+        "gold_id": "case_010:6",
+        "prediction": "s:amendment_6",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 16 / khoản 1",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_011",
+        "group": "MATCH",
+        "gold_id": "case_011:7",
+        "prediction": "s:amendment_7",
+        "strict": true,
+        "normalized": true,
+        "operation": "REPEAL",
+        "errors": "",
+        "locator": "Điều 22",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_011",
+        "group": "MATCH",
+        "gold_id": "case_011:1",
+        "prediction": "s:amendment_1",
+        "strict": false,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "WRONG_AFTER",
+        "locator": "Điều 2 / khoản 3",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_011",
+        "group": "MATCH",
+        "gold_id": "case_011:2",
+        "prediction": "s:amendment_2",
+        "strict": false,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "WRONG_AFTER",
+        "locator": "Điều 2 / khoản 4",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_011",
+        "group": "MATCH",
+        "gold_id": "case_011:3",
+        "prediction": "s:amendment_3",
+        "strict": false,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "WRONG_AFTER",
+        "locator": "Điều 10 / khoản 2",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_011",
+        "group": "MATCH",
+        "gold_id": "case_011:4",
+        "prediction": "s:amendment_4",
+        "strict": false,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "WRONG_AFTER",
+        "locator": "Điều 12",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_011",
+        "group": "MATCH",
+        "gold_id": "case_011:5",
+        "prediction": "s:amendment_5",
+        "strict": false,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "WRONG_AFTER",
+        "locator": "Điều 34 / khoản 1 / điểm b",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_011",
+        "group": "MATCH",
+        "gold_id": "case_011:6",
+        "prediction": "s:amendment_6",
+        "strict": false,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "WRONG_AFTER",
+        "locator": "Điều 34 / khoản 2 / điểm b",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_012",
+        "group": "MATCH",
+        "gold_id": "case_012:1",
+        "prediction": "s:amendment_25",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 7 / khoản 3",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_1",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 4 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_2",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 1 Điều 40 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_3",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 46 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_4",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 47 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_5",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 1 Điều 48 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_6",
+        "strict": false,
+        "normalized": false,
+        "operation": "ADD",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Bổ sung Điều 49a vào sau Điều 49 trong Mục 1 Chương IV như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_7",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Mục 3 Chương IV như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_8",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Mục 4 Chương IV như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_9",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung tên Mục 5 Chương IV như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_10",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 62 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_11",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 8 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_12",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung các khoản 11, 12, 13 và 14 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_13",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 80 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_14",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 81 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_15",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 83 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_16",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 93 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_17",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 2 Điều 95 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_18",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 96 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_19",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 1 Điều 124 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_20",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 1 Điều 125 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_21",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 1 Điều 127 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_22",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 1 Điều 128 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_23",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 2 Điều 147 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_24",
+        "strict": false,
+        "normalized": false,
+        "operation": "REPEAL",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Bãi bỏ Mục 2 Chương IV, Điều 63, Điều 79, Điều 82, khoản 2 Điều 122,",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_26",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 2 Điều 44 của Luật Hàng không dân dụng",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_27",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung một số khoản của Điều 11 của Luật Bảo vệ bí mật nhà",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_28",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung điểm e khoản 1 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_29",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung điểm đ khoản 2 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_30",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 3 Điều 36 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_31",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Thay thế cụm từ “Tòa án nhân dân cấp huyện” bằng cụm từ “Tòa án nhân",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_33",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 2 Điều 64 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_34",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 3 Điều 65 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_35",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 14 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_36",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 2 Điều 60 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_38",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 35 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_39",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung điểm đ khoản 1 Điều 48 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_40",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 1 Điều 63 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_41",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 170 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_42",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 3 Điều 16 của Luật Phòng, chống tham nhũng",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_43",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 38 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_44",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 1 Điều 39 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_45",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 40 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_46",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 1 Điều 42 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_47",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 2 Điều 43 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_48",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung khoản 1 Điều 44 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_49",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 45 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_50",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 54 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_51",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 55 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_52",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 56 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_53",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Sửa đổi, bổ sung Điều 68 như sau:",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_54",
+        "strict": false,
+        "normalized": false,
+        "operation": "REPEAL",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Điều 63 / khoản 2",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_55",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Thay thế cụm từ “Tòa án nhân dân cấp huyện” bằng cụm từ “Tòa án nhân",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_012",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_56",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Thay thế cụm từ “Tòa án nhân dân cấp huyện” bằng cụm từ “Tòa án nhân dân",
+        "reason": "Chưa đủ căn cứ xác minh văn bản đích là V1; giữ chỉ dẫn, không áp dụng theo số Điều trùng nhau.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_013",
+        "group": "MATCH",
+        "gold_id": "case_013:1",
+        "prediction": "s:amendment_1",
+        "strict": false,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "WRONG_AFTER",
+        "locator": "Điều 9 / khoản 2",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:1",
+        "prediction": "s:amendment_1",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 1",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:2",
+        "prediction": "s:amendment_2",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 2 / khoản 3",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:3",
+        "prediction": "s:amendment_3",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 5",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:7",
+        "prediction": "s:amendment_7",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 6 / khoản 8",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:8",
+        "prediction": "s:amendment_8",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 7a",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:11",
+        "prediction": "s:amendment_11",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 9 / khoản 6",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:12",
+        "prediction": "s:amendment_12",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 9 / khoản 7",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:13",
+        "prediction": "s:amendment_13",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 11 / khoản 1",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:15",
+        "prediction": "s:amendment_15",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 11 / khoản 3",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:17",
+        "prediction": "s:amendment_17",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 12 / khoản 1",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:19",
+        "prediction": "s:amendment_19",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 13 / khoản 4",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:20",
+        "prediction": "s:amendment_20",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 13 / khoản 5",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:21",
+        "prediction": "s:amendment_21",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 13 / khoản 6",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:22",
+        "prediction": "s:amendment_22",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 17 / khoản 1",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:23",
+        "prediction": "s:amendment_23",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 17 / khoản 2",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:24",
+        "prediction": "s:amendment_24",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 17 / khoản 3",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:25",
+        "prediction": "s:amendment_25",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 17 / khoản 4",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:28",
+        "prediction": "s:amendment_26",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 20 / khoản 1 / điểm a",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:29",
+        "prediction": "s:amendment_27",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 20 / khoản 1 / điểm b",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:26",
+        "prediction": "s:amendment_28",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 22 / khoản 1",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:27",
+        "prediction": "s:amendment_29",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 24 / khoản 4",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:30",
+        "prediction": "s:amendment_30",
+        "strict": true,
+        "normalized": true,
+        "operation": "REPEAL",
+        "errors": "",
+        "locator": "Điều 6 / khoản 7 / điểm b",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:31",
+        "prediction": "s:amendment_31",
+        "strict": true,
+        "normalized": true,
+        "operation": "REPEAL",
+        "errors": "",
+        "locator": "Điều 12 / khoản 2",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:4",
+        "prediction": "s:amendment_4",
+        "strict": false,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "WRONG_AFTER",
+        "locator": "Điều 5a",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:5",
+        "prediction": "s:amendment_5",
+        "strict": false,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "WRONG_AFTER",
+        "locator": "Điều 6 / khoản 3",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:9",
+        "prediction": "s:amendment_9",
+        "strict": false,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "WRONG_AFTER",
+        "locator": "Điều 9 / khoản 1",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:10",
+        "prediction": "s:amendment_10",
+        "strict": false,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "WRONG_AFTER",
+        "locator": "Điều 9 / khoản 2",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:14",
+        "prediction": "s:amendment_14",
+        "strict": false,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "WRONG_AFTER",
+        "locator": "Điều 11 / khoản 2",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:16",
+        "prediction": "s:amendment_16",
+        "strict": false,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "WRONG_AFTER",
+        "locator": "Điều 11 / khoản 4",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:18",
+        "prediction": "s:amendment_18",
+        "strict": false,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "WRONG_AFTER",
+        "locator": "Điều 13 / khoản 2",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_014",
+        "group": "MATCH",
+        "gold_id": "case_014:6",
+        "prediction": "s:amendment_6",
+        "strict": false,
+        "normalized": false,
+        "operation": "AMEND",
+        "errors": "WRONG_AFTER",
+        "locator": "Điều 6 / khoản 7",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_015",
+        "group": "MATCH",
+        "gold_id": "case_015:2",
+        "prediction": "s:amendment_9",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 7 / khoản 1 / điểm c",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_015",
+        "group": "MATCH",
+        "gold_id": "case_015:3",
+        "prediction": "s:amendment_12",
+        "strict": true,
+        "normalized": true,
+        "operation": "ADD",
+        "errors": "",
+        "locator": "Điều 13 / khoản 1a",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_015",
+        "group": "MATCH",
+        "gold_id": "case_015:4",
+        "prediction": "s:amendment_13",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 17 / khoản 4 / điểm a",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_015",
+        "group": "MATCH",
+        "gold_id": "case_015:5",
+        "prediction": "s:amendment_14",
+        "strict": true,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "",
+        "locator": "Điều 17 / khoản 4 / điểm b",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_015",
+        "group": "MATCH",
+        "gold_id": "case_015:1",
+        "prediction": "s:amendment_8",
+        "strict": false,
+        "normalized": true,
+        "operation": "AMEND",
+        "errors": "WRONG_AFTER",
+        "locator": "Điều 4 / khoản 3",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_015",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_10",
+        "strict": false,
+        "normalized": false,
+        "operation": "ADD",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Điều 7 / khoản 1 / điểm v",
+        "reason": "Chưa có nội dung thay thế trích dẫn khớp địa chỉ thao tác này.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_015",
+        "group": "HELD",
+        "gold_id": "",
+        "prediction": "s:amendment_11",
+        "strict": false,
+        "normalized": false,
+        "operation": "ADD",
+        "errors": "UNRESOLVED_TARGET",
+        "locator": "Điều 7 / khoản 1 / điểm o",
+        "reason": "Chưa có nội dung thay thế trích dẫn khớp địa chỉ thao tác này.",
+        "held_kind": "NO_GOLD"
+      },
+      {
+        "case": "case_016",
+        "group": "MATCH",
+        "gold_id": "case_016:1",
+        "prediction": "s:amendment_22",
+        "strict": true,
+        "normalized": true,
+        "operation": "REPEAL",
+        "errors": "",
+        "locator": "Điều 1 / khoản 1 / điểm b",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      },
+      {
+        "case": "case_016",
+        "group": "MATCH",
+        "gold_id": "case_016:2",
+        "prediction": "s:amendment_23",
+        "strict": true,
+        "normalized": true,
+        "operation": "REPEAL",
+        "errors": "",
+        "locator": "Điều 7",
+        "reason": "Chưa xác minh đầy đủ ngữ cảnh và hiệu lực pháp lý."
+      }
+    ],
+    "ci95": {
+      "samples": 1000,
+      "seed": 20261222,
+      "unit": "case",
+      "intervals": {
+        "legacy.precision": {
+          "low": 0.22049224862358738,
+          "high": 1.0,
+          "defined": 1000
+        },
+        "legacy.recall": {
+          "low": 1.0,
+          "high": 1.0,
+          "defined": 1000
+        },
+        "legacy.f1": {
+          "low": 0.36131652114531,
+          "high": 1.0,
+          "defined": 1000
+        },
+        "loose.precision": {
+          "low": 1.0,
+          "high": 1.0,
+          "defined": 1000
+        },
+        "loose.recall": {
+          "low": 1.0,
+          "high": 1.0,
+          "defined": 1000
+        },
+        "loose.f1": {
+          "low": 1.0,
+          "high": 1.0,
+          "defined": 1000
+        },
+        "strict.precision": {
+          "low": 0.5666304347826087,
+          "high": 0.9534973166368516,
+          "defined": 1000
+        },
+        "strict.recall": {
+          "low": 0.5666304347826087,
+          "high": 0.9534973166368516,
+          "defined": 1000
+        },
+        "strict.f1": {
+          "low": 0.5666304347826087,
+          "high": 0.9534973166368516,
+          "defined": 1000
+        },
+        "normalized.precision": {
+          "low": 0.975,
+          "high": 1.0,
+          "defined": 1000
+        },
+        "normalized.recall": {
+          "low": 0.975,
+          "high": 1.0,
+          "defined": 1000
+        },
+        "normalized.f1": {
+          "low": 0.975,
+          "high": 1.0,
+          "defined": 1000
+        },
+        "held_rate": {
+          "low": 0.0,
+          "high": 0.7795077513764126,
+          "defined": 1000
+        }
+      }
+    }
+  }
+}
