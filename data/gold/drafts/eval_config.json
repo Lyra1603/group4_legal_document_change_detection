@@ -1,12 +1,12 @@
 {
   "splits": {
-    "dev": [],
-    "test": [
+    "dev": [
       "case_017",
       "case_018",
       "case_019",
       "case_020"
-    ]
+    ],
+    "test": []
   },
   "bootstrap": {
     "samples": 1000,

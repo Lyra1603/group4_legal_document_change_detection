@@ -86,12 +86,42 @@ class ListedTargetApiTests(unittest.TestCase):
         self.assertTrue(values)
         self.assertFalse(any(v['operation'] == 'REPEAL' and v['applicability'] == 'APPLIES' for v in values))
 
+    def test_partial_repeal_in_any_quote_style_is_held_as_one_item(self):
+        base = base_docx('Điều 7. Cũ', '3. Theo mẫu A.', '4. Theo mẫu A.')
+        for command in ('Bãi bỏ cụm từ “mẫu A” tại khoản 3, 4 Điều 7 của Văn bản mẫu A.',
+                        'Bãi bỏ cụm từ "mẫu A" tại khoản 3, 4 Điều 7 của Văn bản mẫu A.',
+                        'Bãi bỏ cụm từ ‘mẫu A’ tại khoản 3, 4 Điều 7 của Văn bản mẫu A.',
+                        'Bãi bỏ cụm từ «mẫu A» tại khoản 3, 4 Điều 7 của Văn bản mẫu A.',
+                        'Bãi bỏ nội dung “mẫu A” tại khoản 3, 4 Điều 7 của Văn bản mẫu A.',
+                        'Bãi bỏ cụm từ “mẫu A” tại khoản 3 Điều 7 của Văn bản mẫu A.'):
+            with self.subTest(command=command):
+                value, = self.compare(base, command)
+                self.assertEqual((value['operation'], value['applicability']), ('UNRESOLVED', 'UNRESOLVED'))
+
+    def test_whole_unit_repeal_still_applies(self):
+        value, = self.compare(base_docx('Điều 7. Cũ', '3. Ba.', '4. Bốn.'),
+                              'Bãi bỏ khoản 3 Điều 7 của Văn bản mẫu A.')
+        self.assertEqual((value['operation'], value['applicability']), ('REPEAL', 'APPLIES'))
+
     def test_quote_across_a_printed_page_break_cites_only_its_own_blocks(self):
         values = self.compare(base_docx('Điều 3. Phí', '1. Cũ.'),
                               'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Phần đầu của câu', '',
                               'CÔNG BÁO/Số 695 + 696/Ngày 18-5-2025\t73', 'và phần sau.”')
         value, = values
         self.assertEqual(value['after_text'], '1. Phần đầu của câu\nvà phần sau.')
+
+    def test_a_number_alone_in_a_quote_is_payload(self):
+        for value in ('30', '2025', '15%', '5.000.000'):
+            with self.subTest(value=value):
+                result, = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.'),
+                                       'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Thời hạn là', value, 'ngày.”')
+                self.assertEqual(result['after_text'], f'1. Thời hạn là\n{value}\nngày.')
+
+    def test_page_number_beside_a_running_header_is_skipped(self):
+        result, = self.compare(base_docx('Điều 3. Phí', '1. Cũ.'),
+                               'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Phần đầu của câu', '74', '',
+                               'CÔNG BÁO/Số 695 + 696/Ngày 18-5-2025', 'và phần sau.”')
+        self.assertEqual(result['after_text'], '1. Phần đầu của câu\nvà phần sau.')
 
     def test_article_said_to_be_supplemented_gains_the_quoted_clause(self):
         values = self.compare(base_docx('Điều 7. Sổ', '1. Có.', '6. Sáu.'),

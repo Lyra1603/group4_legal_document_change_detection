@@ -63,8 +63,8 @@
     "evidence": [],
     "references": []
    },
-   "needs_review": false,
-   "review_reason": ""
+   "needs_review": true,
+   "review_reason": "Parser V1 chưa tách được điểm d khoản 2 Điều 5 thành đơn vị riêng; before_text cắt nguyên văn từ V1 theo mốc chữ."
   },
   {
    "amendment_id": "case_020:2",

@@ -36,7 +36,12 @@ DOCUMENT_NAME = re.compile(
 DOCUMENT_REFERENCE = re.compile(r'\b(?:văn bản|thông tư|nghị định|quyết định|pháp lệnh|luật)\b', re.I)
 REFERENCE_CLAUSE = re.compile(
     r'\b(?:theo\s+quy\s+định\s+tại|dẫn\s+chiếu\s+(?:đến|tới)|căn\s+cứ\s+vào)\b', re.I)
-QUOTED_TEXT = re.compile(r'“[^”]*”|"[^"]*"')
+QUOTED_TEXT = re.compile(r'“[^”]*”|"[^"]*"|‘[^’]*’|«[^»]*»')
+# What a repeal removes: a structural unit, or only part of a unit's wording
+# (a phrase, a sentence, quoted content). Only the first can make a unit ABSENT.
+PARTIAL_REPEAL = re.compile(
+    r'^Bãi bỏ\s+(?:các\s+|một số\s+|toàn bộ\s+)?(?:cụm\s+từ|từ\s+ngữ|từ|chữ|nội\s+dung|đoạn|câu|phần|ý|dấu|cụm)\b'
+    r'|^Bãi bỏ\b[^\n]*?[“"‘«\']', re.I)
 
 
 def issue(code, message, aid=None):
@@ -174,9 +179,33 @@ def _operation(text):
     return 'UNRESOLVED', False
 
 
-# A printed page break inside a quote leaves the gazette's running header (or a
-# bare page number) between two halves of one sentence. It is not payload.
-RUNNING_HEADER = re.compile(r'^(?:\d+\s+)?CÔNG BÁO/Số\b[^\n]*$|^CÔNG BÁO/Số\b[^\n]*\s\d+$|^\d{1,4}$')
+# A printed page break inside a quote leaves the gazette's running header
+# between two halves of one sentence. It is not payload.
+RUNNING_HEADER = re.compile(r'^(?:\d+\s+)?CÔNG BÁO/Số\b[^\n]*$|^CÔNG BÁO/Số\b[^\n]*\s\d+$')
+PAGE_NUMBER = re.compile(r'^\d{1,4}$')
+
+
+def _page_furniture(blocks, position):
+    """A running header, or a bare page number printed beside one.
+
+    A block of digits alone is payload ("30" days, an amount, a year) unless
+    the nearest non-empty neighbour is the gazette's running header.
+    """
+    def text(i):
+        return unicodedata.normalize('NFC', blocks[i]['text'].strip())
+
+    current = text(position)
+    if RUNNING_HEADER.fullmatch(current):
+        return True
+    if not PAGE_NUMBER.fullmatch(current):
+        return False
+    for step in (-1, 1):
+        i = position + step
+        while 0 <= i < len(blocks) and not text(i):
+            i += step
+        if 0 <= i < len(blocks) and RUNNING_HEADER.fullmatch(text(i)):
+            return True
+    return False
 
 
 def _quoted(blocks, index):
@@ -188,7 +217,7 @@ def _quoted(blocks, index):
         text = blocks[position]['text'].strip()
         if not text:
             continue
-        if selected and RUNNING_HEADER.fullmatch(unicodedata.normalize('NFC', text)):
+        if selected and _page_furniture(blocks, position):
             continue
         if position == index + 1 and re.fullmatch(r'như sau\s*:', text, re.I):
             continue
@@ -816,10 +845,17 @@ def link_amendments(boundary, *, verified_base_number=None):
         item['operation'], supported_operation = _operation(text)
         if phrase:
             item['operation'], supported_operation = 'AMEND', True
+        partial_repeal = item['operation'] == 'REPEAL' and bool(PARTIAL_REPEAL.search(text))
+        if partial_repeal:
+            item['operation'] = 'UNRESOLVED'
         if applicability != 'APPLIES':
             item['applicability'] = applicability
         elif article_issue:
             reason = article_issue
+        elif partial_repeal:
+            reason = ('UNSUPPORTED_PARTIAL_REPEAL',
+                      'Lệnh bãi bỏ một phần nội dung (cụm từ, câu, đoạn) chưa được dựng; '
+                      'giữ chỉ dẫn để kiểm tra, không coi là bãi bỏ cả đơn vị.')
         elif not PHRASE.search(text) and len(re.findall(r'\b(?:sửa đổi|bổ sung|bãi bỏ)\s+',text,re.I)) > 1:
             item['operation'] = 'UNRESOLVED'
             reason = ('UNSUPPORTED_COMPOUND_INSTRUCTION', 'Chưa tách chắc chắn thao tác hỗn hợp và nội dung tương ứng; giữ chỉ dẫn để kiểm tra.')

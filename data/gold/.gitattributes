@@ -1,2 +1,7 @@
 */gold.json text eol=lf
 */*.docx binary
+drafts/*/gold.json text eol=lf
+drafts/*/*.docx binary
+drafts/manifest.csv text eol=lf
+drafts/case_usage.csv text eol=lf
+drafts/eval_config.json text eol=lf

@@ -1,0 +1,5 @@
+case_id,split,used_for_linker_development,commit,use
+case_017,dev,yes,b2e67f8,"Ca từng làm linker lỗi HTTP 500 khi trích dẫn qua ngắt trang Công báo; lỗi này được sửa trong commit."
+case_018,dev,yes,b2e67f8,"Ca từng làm linker lỗi HTTP 500 khi trích dẫn qua ngắt trang Công báo; lỗi bãi bỏ cụm từ tại nhiều khoản (Điều 7) bị biến thành REPEAL cả khoản cũng được sửa theo ca này."
+case_019,dev,yes,b2e67f8,"Ca từng làm linker lỗi HTTP 500 khi trích dẫn qua ngắt trang Công báo; lỗi này được sửa trong commit."
+case_020,dev,yes,b2e67f8,"Ca từng làm linker lỗi HTTP 500 khi trích dẫn qua ngắt trang Công báo; lỗi này được sửa trong commit."
