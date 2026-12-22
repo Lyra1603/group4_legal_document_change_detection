@@ -97,3 +97,7 @@ chỉ dẫn nhắm tới văn bản khác hoặc thiếu chỉ dẫn. Không tí
 vào nhãn, không suy diễn nội dung sau sửa khi VBHN thiếu.
 
 [Lô dân sự đầu tiên và ghi chú rà soát độc lập](batch-01-review.md).
+
+## Gán nhãn và đánh giá tầng B, C
+
+Xem [hướng dẫn gán nhãn, phân xử và chạy evaluator](ANNOTATION.md).
