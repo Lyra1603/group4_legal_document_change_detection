@@ -159,6 +159,8 @@ def _quoted(blocks, index):
         text = blocks[position]['text'].strip()
         if not text:
             continue
+        if position == index + 1 and re.fullmatch(r'như sau\s*:', text, re.I):
+            continue
         # A new amendment command ends the replacement payload.
         if selected and ACTION.search(_body(text)) and re.match(r'^(?:Điều\s+\d+|\d+[.)])\s*', text) and re.search(r'như sau\s*:', text):
             break
@@ -170,12 +172,16 @@ def _quoted(blocks, index):
         joined = '\n'.join(b['text'] for b in selected)
         if len(joined) > 30000:
             return None
-        closing = re.search(r'[”"]\s*[.;]?\s*$', text)
+        end_quote = r'[”"]\s*[.;]?\s*$'
+        if joined.lstrip().startswith('"') and not re.search(end_quote, text):
+            # Some DOCX sources encode a closing double quote as two apostrophes.
+            end_quote = r"''\s*[.;]\s*$"
+        closing = re.search(end_quote, text)
         if closing:
             value = joined.strip()
             if value.startswith(('“', '"')):
                 value = value[1:]
-            value = re.sub(r'[”"]\s*[.;]?\s*$', '', value)
+            value = re.sub(end_quote, '', value)
             chunks.append(value)
             selected = []
             last = position
@@ -275,6 +281,15 @@ def iter_directives(blocks, *, with_scope=False, with_parent=False):
             phrase_group = bool(PHRASE_GROUP_HEADING.fullmatch(text))
             clause_scope = None
         if not (ACTION.search(text) or (point and phrase_group and PHRASE.fullmatch(text))):
+            continue
+        # A subtitle followed by recitals is not a second operative command.
+        if (not article_scope and not inside_clause and not ARTICLE_HEADING.match(raw)
+                and index + 1 < len(blocks) and not text.endswith(':')
+                and DOC_CODE.search(text.splitlines()[0])
+                and re.match(r'^Căn cứ\b', blocks[index + 1]['text'].strip(), re.I)
+                and any(ARTICLE_HEADING.match(other['text']) and
+                        _body(other['text']).casefold().startswith(text.splitlines()[0].casefold() + ' ')
+                        for other in blocks[index + 2:])):
             continue
         active_scope = (clause_scope if point and inside_clause else None) or article_scope
         scope, scope_block = active_scope or ('', None)
@@ -479,6 +494,27 @@ def _target_location_issue(targets):
     return ('TARGET_NOT_UNIQUE', message)
 
 
+def _aligned_clause(value, article, clause):
+    """Strip a contextual article title only for one explicitly matching clause."""
+    title, _, body = value.partition('\n')
+    if not re.fullmatch(rf'Điều\s+{re.escape(article)}\s*[.:]\s*.*', title, re.I):
+        return value
+    labels = re.findall(r'(?im)^\s*(\d+[a-zđ]?)[.)]\s+', body)
+    if (labels == [clause] and not re.search(r'(?im)^\s*Điều\s+\d+', body)
+            and not CLAUSE.search(title) and not POINT.search(title) and len(LOCATOR.findall(title)) == 1):
+        return body
+    return value
+
+
+def _article_body(content, article):
+    title, _, body = content.partition('\n')
+    if (re.fullmatch(rf'Điều\s+{re.escape(article)}\s*[.:]\s*.*', title, re.I)
+            and not re.search(r'\b1\.\s+', title)
+            and re.match(r'^1\.\s+', body)):
+        return body
+    return content
+
+
 def link_amendments(boundary, *, verified_base_number=None):
     documents, units = boundary.documents, boundary.units
     base_header, base_numbers = base_document_numbers(documents['v1']['blocks'])
@@ -571,7 +607,12 @@ def link_amendments(boundary, *, verified_base_number=None):
                 item.update(applicability='APPLIES', target_locator=target['id'], target_unit_ids=[target['unit_id']])
                 item['evidence'].append({'document_id': 'v1', 'source_refs': target['source_refs'],
                                          'quote': target['content']})
-                if not supported_operation:
+                if (item['operation'] == 'REPEAL' and not clauses and not points
+                        and re.fullmatch(r'Bãi bỏ Điều\s+\d+[a-zđ]?\s+của\s+(?:Thông tư|Nghị định|Luật)\s+số\s+.+', text, re.I)
+                        and len(DOC_CODE.findall(text)) == 1
+                        and not re.search(r'\b(?:trừ|ngoại trừ|riêng|một phần|kể từ|nếu|trong trường hợp|từ ngày|nhưng)\b', text, re.I)):
+                    item.update(before_text=target['content'], after_basis='ABSENT')
+                elif not supported_operation:
                     reason = ('UNSUPPORTED_OPERATION', 'Demo chưa hỗ trợ thao tác này; giữ chỉ dẫn và đích, không tự chuyển thành AMEND.')
                 else:
                     if phrase and target['content'].count(phrase['old']) == 1:
@@ -580,6 +621,8 @@ def link_amendments(boundary, *, verified_base_number=None):
                         reason = ('PHRASE_NOT_UNIQUE', 'Cụm từ cũ không xuất hiện đúng một lần ở đích; chưa áp dụng sửa đổi.')
                     elif quote:
                         value, refs, _ = quote
+                        if clauses and not points:
+                            value = _aligned_clause(value, locators[0], clauses[0])
                         prefix = rf'^{re.escape(points[0])}\)' if points else rf'^{re.escape(clauses[0])}\.' if clauses else rf'^Điều\s+{re.escape(locators[0])}\s*[.:]'
                         labelled = re.search(prefix, value.strip(), re.I)
                         clause_led_article = (not clauses and not points
@@ -587,10 +630,25 @@ def link_amendments(boundary, *, verified_base_number=None):
                                  or (re.fullmatch(r'Sửa đổi Điều\s+' + re.escape(locators[0]) + r'\s+như sau\s*:', text, re.I)
                                      and not re.search(r'(?m)^Điều\s+\d+', value)
                                      and not re.match(r'^\d+[.)]', value.strip()))))
-                        if not labelled and not clause_led_article:
+                        # A single unnumbered sentence may replace a numbered clause.
+                        # Retain only the verified V1 label, never invent a source quotation.
+                        old_label = re.match(r'^(\d+[a-zđ]?\.\s+)', target['content'], re.I)
+                        if (clauses and not points and old_label
+                                and old_label[1].strip() == clauses[0] + '.'
+                                and re.fullmatch(r'Sửa đổi khoản\s+\d+[a-zđ]?\s+Điều\s+\d+[a-zđ]?\s+như sau:', text, re.I)
+                                and not ACTION.search(value) and not LOCATOR.search(value)
+                                and value[:1].isupper() and re.fullmatch(r'[^.\n]+[.]', value)
+                                and not re.match(r'(?i)(?:Điều|Khoản|Điểm|Mục|Chương)\b|[a-zđ]\)', value)):
+                            item.update(before_text=target['content'], after_text=old_label[1]+value,
+                                        after_basis='DERIVED')
+                            item['evidence'].append({'document_id': 's', 'source_refs': refs, 'quote': value})
+                        elif not labelled and not clause_led_article:
                             reason = ('QUOTED_TARGET_MISMATCH', 'Nhãn của nội dung trích dẫn không khớp đơn vị đích; chưa hỗ trợ đánh lại số.')
                         else:
-                            item.update(before_text=target['content'], after_text=value, after_basis='QUOTED')
+                            before = target['content']
+                            if clause_led_article and _article_replacement_without_heading(text, locators[0], value):
+                                before = _article_body(before, locators[0])
+                            item.update(before_text=before, after_text=value, after_basis='QUOTED')
                             item['evidence'].append({'document_id': 's', 'source_refs': refs, 'quote': value})
                     else:
                         reason = ('UNSUPPORTED_INSTRUCTION', 'Chưa nhận được một lệnh thay cụm từ hoặc đoạn thay thế trích nguyên văn đóng/mở đầy đủ.')
