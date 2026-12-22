@@ -73,7 +73,7 @@ def plan(text, quote):
     pending = []
     for index, action in enumerate(actions):
         end = actions[index + 1].start() if index + 1 < len(actions) else len(head)
-        tail = head[action.end():end].strip().rstrip(',').strip()
+        tail = head[action.end():end].strip().rstrip(',;').strip()
         tail = re.sub(r'\s+và$', '', tail, flags=re.I).strip()
         operation = operations[action.group(1).casefold()]
         clause_list = re.fullmatch(rf'(?:các\s+)?khoản\s+({LABEL}(?:\s*(?:,|và)\s*(?:khoản\s+)?{LABEL})*)', tail, re.I)
