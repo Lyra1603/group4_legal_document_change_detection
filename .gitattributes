@@ -16,3 +16,4 @@ data/conversion-experiments/list-label-recovery/input-html/*.html -text -whitesp
 
 # Keep the large civil corpus in Git LFS while preserving exact DOCX bytes.
 data/legal-dataset-study/data/lightrag/*.docx filter=lfs diff=lfs merge=lfs -text
+data/legal-dataset-study/data/metadata.csv filter=lfs diff=lfs merge=lfs -text

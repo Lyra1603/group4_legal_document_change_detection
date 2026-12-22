@@ -35,7 +35,7 @@ jobs:
           restore-keys: civil-lfs-v1-
       - name: Fetch only missing corpus objects for this commit
         run: |
-          git lfs fetch --include="data/legal-dataset-study/data/lightrag/*.docx" origin HEAD
+          git lfs fetch --include="data/legal-dataset-study/data/lightrag/*.docx,data/legal-dataset-study/data/metadata.csv" origin HEAD
           git lfs fsck --objects HEAD
 
   tests:

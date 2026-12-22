@@ -13,6 +13,8 @@ class CorpusNamingTests(unittest.TestCase):
             ("05/2011/QĐ-UBND", uuid),
             ("Không số", "999"),
             (None, uuid),
+            ("01/2021/NQ-HĐTP", "hhtquyetdinh_657"),
+            (None, "hhtquyetdinh_678"),
             ("01/2021/TTLT-" + "BTC-" * 25 + "BTP", uuid),
         ]:
             with self.subTest(number=number, identity=identity):
@@ -22,6 +24,11 @@ class CorpusNamingTests(unittest.TestCase):
                 if number and len(number) > 100:
                     self.assertEqual(len(name), 100)
                     self.assertTrue(name.endswith("~-" + uuid + ".docx"))
+
+    def test_known_text_id_with_hyphens(self):
+        identity = "old-record-657"
+        name = dataset_docx_filename("01/2021/NQ-HĐTP", identity)
+        self.assertEqual(parse_dataset_id(name, {"657", identity}), identity)
 
     def test_registered_suffix(self):
         self.assertEqual(parse_dataset_id("a-old-23.docx", {"23", "old-23"}), "old-23")
