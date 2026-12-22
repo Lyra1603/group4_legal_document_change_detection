@@ -12,7 +12,7 @@
       "number": null
     }
   },
-  "scope_note": "Nghị định 98/2020 (xử phạt trong thương mại). S sửa bản đã được Nghị định 17/2022 sửa, còn V1 trong kho là bản gốc 2020, nên một số đích không có hoặc khác chữ trong V1. Nhãn áp dụng đúng địa chỉ S nêu lên V1 đang có. Không gán nhãn vì V1 không đủ căn cứ: điểm i, k, l khoản 3 Điều 64 (V1 không có điểm h để chèn sau); điểm d khoản 5 và điểm đ khoản 6 Điều 85, điểm đ khoản 6 Điều 86, khoản 6a Điều 88 (V1 không có đơn vị này); cụm từ tại khoản 12 Điều 3, điểm a khoản 1 Điều 62, khoản 3 Điều 87 (V1 không có đúng cụm từ, hoặc có nhiều chỗ). Điểm c khoản 3 Điều 86: S nêu điểm c nhưng nội dung mới in nhãn d); nhãn theo địa chỉ trong câu lệnh, giữ nguyên chữ in, cần người duyệt chốt. Khoản 5 Điều 1 của S thay cả Mục 9 Chương II: nhãn tách theo từng Điều được in lại; Điều 54 của V1 không được in lại nên cần người duyệt chốt. Tên Mục 9 và Mục 1 Chương II không gán nhãn vì định dạng gold chỉ có Điều, khoản, điểm. Điểm d khoản 4 Điều 85: V1 là nội dung khác (tịch thu tang vật), người duyệt cần kiểm tra.",
+  "scope_note": "Nghị định 98/2020 (xử phạt trong thương mại). S sửa bản đã được Nghị định 17/2022 sửa, còn V1 trong kho là bản gốc 2020, nên một số đích không có hoặc khác chữ trong V1. Nhãn áp dụng đúng địa chỉ S nêu lên V1 đang có. Không gán nhãn vì V1 không đủ căn cứ: điểm i, k, l khoản 3 Điều 64 (V1 không có điểm h để chèn sau); điểm d khoản 5 và điểm đ khoản 6 Điều 85, điểm đ khoản 6 Điều 86, khoản 6a Điều 88 (V1 không có đơn vị này); cụm từ tại khoản 12 Điều 3, điểm a khoản 1 Điều 62, khoản 3 Điều 87 (V1 không có đúng cụm từ, hoặc có nhiều chỗ). Điểm c khoản 3 Điều 86: S nêu điểm c nhưng nội dung mới in nhãn d); nhãn theo địa chỉ trong câu lệnh, giữ nguyên chữ in, cần người duyệt chốt. Khoản 5 Điều 1 của S thay cả Mục 9 Chương II: nhãn tách theo từng Điều được in lại; Điều 46b, Điều 54 và Điều 61 của S in liền trong đoạn của Điều đứng trước. Tên Mục 9 và Mục 1 Chương II không gán nhãn vì định dạng gold chỉ có Điều, khoản, điểm. Điểm d khoản 4 Điều 85: V1 là nội dung khác (tịch thu tang vật), người duyệt cần kiểm tra.",
   "directives": [
     {
       "amendment_id": "case_036:1",
@@ -971,7 +971,7 @@
       "target_unit_ids": [],
       "applicability": "APPLIES",
       "before_text": null,
-      "after_text": "Điều 53a. Hành vi vi phạm trong giao dịch trên không gian mạng\n 1. Phạt tiền từ 50.000.000 đồng đến 70.000.000 đồng đối với chủ thể kinh doanh thiết lập, vận hành, cung cấp dịch vụ nền tảng số có một trong các hành vi vi phạm sau đây:\n a) Ép buộc hoặc ngăn cản người tiêu dùng đăng ký sử dụng hoặc sử dụng nền tảng số trung gian khác như là điều kiện bắt buộc để sử dụng dịch vụ;\n b) Hạn chế quyền lựa chọn của người tiêu dùng thông qua việc sắp xếp ưu tiên lựa chọn sản phẩm, hàng hóa, dịch vụ giữa các tổ chức, cá nhân kinh doanh cung cấp trên nền tảng số mà không công khai tiêu chí lựa chọn;\n c) Sử dụng biện pháp ngăn hiển thị hoặc hiển thị không trung thực kết quả phản hồi, đánh giá của người tiêu dùng về sản phẩm, hàng hóa, dịch vụ, tổ chức, cá nhân kinh doanh trên nền tảng số, trừ trường hợp phản hồi, đánh giá đó vi phạm quy định của pháp luật, trái đạo đức xã hội;\n d) Sử dụng biện pháp ngăn cản đăng ký, hoạt động, đánh giá, hiển thị phản hồi của tổ chức xã hội tham gia bảo vệ quyền lợi người tiêu dùng;\n đ) Ngăn cản người tiêu dùng gỡ bỏ phần mềm, ứng dụng cài đặt sẵn mà không ảnh hưởng đến tính năng kỹ thuật cơ bản giúp nền tảng số vận hành bình thường hoặc buộc người tiêu dùng cài đặt phần mềm, ứng dụng kèm theo trên nền tảng số;\n e) Lừa dối hoặc gây nhầm lẫn cho người tiêu dùng thông qua việc cung cấp thông tin sai lệch, không đầy đủ, không chính xác về một trong các nội dung quy định tại điểm a khoản 1 Điều 10 Luật Bảo vệ quyền lợi người tiêu dùng;\n g) Quấy rối người tiêu dùng thông qua hành vi tiếp xúc trực tiếp hoặc gián tiếp trái với ý muốn của người tiêu dùng để giới thiệu về sản phẩm, hàng hóa, dịch vụ, tổ chức, cá nhân kinh doanh hoặc đề nghị giao kết hợp đồng;\n h) Ép buộc người tiêu dùng mua sản phẩm, hàng hóa, dịch vụ trái với ý muốn của người tiêu dùng thông qua việc thực hiện hành vi dùng vũ lực, đe dọa dùng vũ lực hoặc hành vi khác có tính chất tương tự;\n i) Yêu cầu hoặc ép buộc người tiêu dùng thanh toán cho sản phẩm, hàng hóa, dịch vụ đã cung cấp mà không có thỏa thuận trước với người tiêu dùng;\n k) Không đền bù, trả lại tiền hoặc đổi lại sản phẩm, hàng hóa, dịch vụ cho người tiêu dùng do nhầm lẫn của tổ chức, cá nhân kinh doanh;\n l) Không đền bù, trả lại tiền hoặc đổi lại sản phẩm, hàng hóa, dịch vụ cho người tiêu dùng do sản phẩm, hàng hóa, dịch vụ không đúng với đăng ký, thông báo, công bố, niêm yết, quảng cáo, giới thiệu, giao kết, cam kết của tổ chức, cá nhân kinh doanh;\n m) Đánh tráo, gian lận sản phẩm, hàng hóa, dịch vụ khi giao hàng, cung cấp dịch vụ cho người tiêu dùng;\n n) Không thông báo trước hoặc không công khai cho người tiêu dùng việc tài trợ cho người có ảnh hưởng dưới mọi hình thức để sử dụng hình ảnh, lời khuyên, khuyến nghị của người này nhằm xúc tiến thương mại hoặc khuyến khích người tiêu dùng mua, sử dụng sản phẩm, hàng hóa, dịch vụ;\n o) Ngăn cản người tiêu dùng kiểm tra về sản phẩm, hàng hóa, dịch vụ, trừ trường hợp pháp luật có quy định khác;\n p) Yêu cầu người tiêu dùng phải mua thêm sản phẩm, hàng hóa, dịch vụ như là điều kiện bắt buộc để giao kết hợp đồng trái với ý muốn của người tiêu dùng;\n q) Quy định điều khoản không được phép quy định trong hợp đồng giao kết với người tiêu dùng, hợp đồng theo mẫu, điều kiện giao dịch chung theo quy định;\n r) Không lập văn bản để thực hiện ủy quyền hoặc thuê bên thứ ba thực hiện việc thu thập, lưu trữ, sử dụng, chỉnh sửa, cập nhật, hủy bỏ thông tin của người tiêu dùng theo quy định;\n s) Lập văn bản ủy quyền hoặc thuê bên thứ ba thực hiện việc thu thập, lưu trữ, sử dụng, chỉnh sửa, cập nhật, hủy bỏ thông tin của người tiêu dùng nhưng nội dung văn bản không quy định hoặc quy định không rõ phạm vi, trách nhiệm của mỗi bên trong việc bảo vệ thông tin của người tiêu dùng theo quy định của Luật Bảo vệ quyền lợi người tiêu dùng và pháp luật có liên quan;\n t) Ủy quyền hoặc thuê bên thứ ba thực hiện việc thu thập, lưu trữ, sử dụng, chỉnh sửa, cập nhật, hủy bỏ thông tin của người tiêu dùng nhưng chưa được sự đồng ý của người tiêu dùng.\n 2. Phạt tiền từ 100.000.000 đồng đến 200.000.000 đồng đối với tổ chức thiết lập, vận hành nền tảng số trung gian có một trong các hành vi vi phạm sau đây:\n a) Hành vi quy định tại khoản 1 Điều này;\n b) Không chỉ định, công bố công khai đầu mối liên hệ, người đại diện được ủy quyền phối hợp với cơ quan nhà nước có thẩm quyền trong việc giải quyết các vấn đề liên quan đến bảo vệ quyền lợi người tiêu dùng;\n c) Không xây dựng hoặc xây dựng mà không phân định trách nhiệm của các bên tham gia giao dịch hoặc không công bố công khai quy chế hoạt động của nền tảng số trung gian cho người tiêu dùng;\n d) Không cung cấp thông tin về tổ chức, cá nhân kinh doanh hoạt động trên nền tảng số trung gian khi người tiêu dùng giao dịch với tổ chức, cá nhân kinh doanh đó có yêu cầu;\n đ) Không cho phép người tiêu dùng phản hồi, đánh giá về tổ chức, cá nhân kinh doanh, sản phẩm, hàng hóa, dịch vụ do tổ chức, cá nhân kinh doanh bán, cung cấp hoặc không hiển thị đầy đủ, chính xác kết quả phản hồi, đánh giá theo quy định;\n e) Không hiển thị đầy đủ, minh bạch thông tin sản phẩm, hàng hóa, dịch vụ do tổ chức, cá nhân kinh doanh bán, cung cấp, bao gồm các nội dung bắt buộc thể hiện trên nhãn hàng hóa theo quy định của pháp luật về nhãn hàng hóa, trừ các thông tin có tính chất riêng biệt theo quy định;\n g) Không chỉ định hoặc không công bố công khai đầu mối tiếp nhận và giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng liên quan đến sản phẩm, hàng hóa, dịch vụ, nội dung thông tin trên nền tảng số trung gian;\n h) Không tiếp nhận hoặc không giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng đối với tổ chức thiết lập, vận hành nền tảng số trung gian;\n i) Không có biện pháp cho phép hiển thị ưu tiên đánh giá, phản ánh, kiến nghị của tổ chức xã hội tham gia bảo vệ quyền lợi người tiêu dùng hoặc tổ chức đánh giá tín nhiệm theo quy định của pháp luật;\n k) Không trực tiếp lưu trữ thông tin hoặc cung cấp giải pháp lưu trữ thông tin về sản phẩm, hàng hóa, dịch vụ và các giao dịch liên quan theo quy định tại điểm h khoản 3 Điều 39 Luật Bảo vệ quyền lợi người tiêu dùng;\n l) Không minh bạch hoạt động quảng cáo trên không gian mạng theo quy định của pháp luật trong trường hợp có hoạt động quảng cáo;\n m) Không cung cấp báo cáo hoặc báo cáo không đầy đủ, không chính xác về các hoạt động kiểm duyệt nội dung đã thực hiện theo yêu cầu của cơ quan nhà nước có thẩm quyền;\n n) Không duy trì tài khoản báo cáo trực tuyến, cung cấp không chính xác, đầy đủ thông tin, dữ liệu cập nhật đến thời điểm được yêu cầu báo cáo để phục vụ hoạt động thanh tra, kiểm tra của cơ quan quản lý nhà nước có thẩm quyền theo quy định;\n o) Không xác thực danh tính tổ chức, cá nhân bán sản phẩm, hàng hóa, cung cấp dịch vụ trên nền tảng số trung gian của mình;\n p) Không chịu trách nhiệm với người tiêu dùng theo quy định của pháp luật về thương mại điện tử trong trường hợp tổ chức, cá nhân kinh doanh trong nước và nước ngoài bán, cung cấp sản phẩm, hàng hóa, dịch vụ cho người tiêu dùng trên lãnh thổ Việt Nam.\n 3. Phạt tiền từ 300.000.000 đồng đến 400.000.000 đồng đối với tổ chức thiết lập, vận hành nền tảng số lớn có một trong các hành vi vi phạm sau đây:\n a) Hành vi quy định tại khoản 2 Điều này;\n b) Không thiết lập kho lưu trữ quảng cáo có sử dụng thuật toán để hướng đến người tiêu dùng, nhóm người tiêu dùng cụ thể;\n c) Không đánh giá định kỳ hoạt động kiểm duyệt nội dung, việc sử dụng hệ thống thuật toán và quảng cáo hướng đến người tiêu dùng, nhóm người tiêu dùng cụ thể;\n d) Không đánh giá định kỳ việc thực hiện quy định xử lý tài khoản giả, việc sử dụng trí tuệ nhân tạo, các giải pháp tự động toàn bộ hoặc tự động một phần;\n đ) Không công bố công khai tiêu chí xác định ưu tiên hiển thị sản phẩm, hàng hóa, dịch vụ nếu nền tảng số có chức năng tìm kiếm;\n e) Không công khai việc nội dung hiển thị là nội dung có thu phí hoặc được tài trợ tại kết quả tìm kiếm sản phẩm, hàng hóa, dịch vụ. Điều 54. Hành vi vi phạm về cung cấp dịch vụ liên tục\n 1. Phạt tiền từ 30.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n a) Không chỉ định đại diện theo ủy quyền tại Việt Nam trong trường hợp không có đại diện theo pháp luật tại Việt Nam;\n b) Không thông báo công khai về đại diện theo pháp luật tại Việt Nam hoặc đại diện theo ủy quyền tại Việt Nam trong trường hợp không có đại diện theo pháp luật tại Việt Nam theo quy định;\n c) Yêu cầu người tiêu dùng thanh toán tiền trước khi dịch vụ được cung cấp đến người tiêu dùng, trừ trường hợp các bên có thỏa thuận khác;\n d) Đơn phương chấm dứt hợp đồng hoặc ngừng cung cấp dịch vụ không đúng hợp đồng hoặc trái quy định của pháp luật;\n đ) Không thông báo trước cho người tiêu dùng về thời gian ngừng cung cấp dịch vụ và thời gian cung cấp lại dịch vụ chậm nhất là 03 ngày làm việc trước ngày ngừng cung cấp dịch vụ trong trường hợp cần sửa chữa, bảo trì hoặc vì lý do khác, trừ trường hợp bất khả kháng;\n e) Không thực hiện việc kiểm tra thường xuyên chất lượng dịch vụ mà mình cung cấp, bảo đảm chất lượng dịch vụ như đã cam kết với người tiêu dùng theo quy định;\n g) Không ký hợp đồng cung cấp dịch vụ liên tục bằng văn bản hoặc không cung cấp cho người tiêu dùng một bản hợp đồng theo quy định;\n h) Từ chối hoặc gây cản trở người tiêu dùng chấm dứt hợp đồng cung cấp dịch vụ theo quy định;\n i) Buộc người tiêu dùng phải thanh toán chi phí đối với phần dịch vụ chưa sử dụng.\n 2. Phạt tiền gấp hai lần mức tiền phạt đối với các hành vi vi phạm quy định tại khoản 1 Điều này trong trường hợp hành vi vi phạm được thực hiện trong giao dịch trên không gian mạng.\n 3. Biện pháp khắc phục hậu quả: Buộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c, điểm i khoản 1 Điều này, bao gồm cả hành vi vi phạm quy định tại điểm c, điểm i khoản 1 Điều này được thực hiện trong trường hợp quy định tại khoản 2 Điều này.",
+      "after_text": "Điều 53a. Hành vi vi phạm trong giao dịch trên không gian mạng\n 1. Phạt tiền từ 50.000.000 đồng đến 70.000.000 đồng đối với chủ thể kinh doanh thiết lập, vận hành, cung cấp dịch vụ nền tảng số có một trong các hành vi vi phạm sau đây:\n a) Ép buộc hoặc ngăn cản người tiêu dùng đăng ký sử dụng hoặc sử dụng nền tảng số trung gian khác như là điều kiện bắt buộc để sử dụng dịch vụ;\n b) Hạn chế quyền lựa chọn của người tiêu dùng thông qua việc sắp xếp ưu tiên lựa chọn sản phẩm, hàng hóa, dịch vụ giữa các tổ chức, cá nhân kinh doanh cung cấp trên nền tảng số mà không công khai tiêu chí lựa chọn;\n c) Sử dụng biện pháp ngăn hiển thị hoặc hiển thị không trung thực kết quả phản hồi, đánh giá của người tiêu dùng về sản phẩm, hàng hóa, dịch vụ, tổ chức, cá nhân kinh doanh trên nền tảng số, trừ trường hợp phản hồi, đánh giá đó vi phạm quy định của pháp luật, trái đạo đức xã hội;\n d) Sử dụng biện pháp ngăn cản đăng ký, hoạt động, đánh giá, hiển thị phản hồi của tổ chức xã hội tham gia bảo vệ quyền lợi người tiêu dùng;\n đ) Ngăn cản người tiêu dùng gỡ bỏ phần mềm, ứng dụng cài đặt sẵn mà không ảnh hưởng đến tính năng kỹ thuật cơ bản giúp nền tảng số vận hành bình thường hoặc buộc người tiêu dùng cài đặt phần mềm, ứng dụng kèm theo trên nền tảng số;\n e) Lừa dối hoặc gây nhầm lẫn cho người tiêu dùng thông qua việc cung cấp thông tin sai lệch, không đầy đủ, không chính xác về một trong các nội dung quy định tại điểm a khoản 1 Điều 10 Luật Bảo vệ quyền lợi người tiêu dùng;\n g) Quấy rối người tiêu dùng thông qua hành vi tiếp xúc trực tiếp hoặc gián tiếp trái với ý muốn của người tiêu dùng để giới thiệu về sản phẩm, hàng hóa, dịch vụ, tổ chức, cá nhân kinh doanh hoặc đề nghị giao kết hợp đồng;\n h) Ép buộc người tiêu dùng mua sản phẩm, hàng hóa, dịch vụ trái với ý muốn của người tiêu dùng thông qua việc thực hiện hành vi dùng vũ lực, đe dọa dùng vũ lực hoặc hành vi khác có tính chất tương tự;\n i) Yêu cầu hoặc ép buộc người tiêu dùng thanh toán cho sản phẩm, hàng hóa, dịch vụ đã cung cấp mà không có thỏa thuận trước với người tiêu dùng;\n k) Không đền bù, trả lại tiền hoặc đổi lại sản phẩm, hàng hóa, dịch vụ cho người tiêu dùng do nhầm lẫn của tổ chức, cá nhân kinh doanh;\n l) Không đền bù, trả lại tiền hoặc đổi lại sản phẩm, hàng hóa, dịch vụ cho người tiêu dùng do sản phẩm, hàng hóa, dịch vụ không đúng với đăng ký, thông báo, công bố, niêm yết, quảng cáo, giới thiệu, giao kết, cam kết của tổ chức, cá nhân kinh doanh;\n m) Đánh tráo, gian lận sản phẩm, hàng hóa, dịch vụ khi giao hàng, cung cấp dịch vụ cho người tiêu dùng;\n n) Không thông báo trước hoặc không công khai cho người tiêu dùng việc tài trợ cho người có ảnh hưởng dưới mọi hình thức để sử dụng hình ảnh, lời khuyên, khuyến nghị của người này nhằm xúc tiến thương mại hoặc khuyến khích người tiêu dùng mua, sử dụng sản phẩm, hàng hóa, dịch vụ;\n o) Ngăn cản người tiêu dùng kiểm tra về sản phẩm, hàng hóa, dịch vụ, trừ trường hợp pháp luật có quy định khác;\n p) Yêu cầu người tiêu dùng phải mua thêm sản phẩm, hàng hóa, dịch vụ như là điều kiện bắt buộc để giao kết hợp đồng trái với ý muốn của người tiêu dùng;\n q) Quy định điều khoản không được phép quy định trong hợp đồng giao kết với người tiêu dùng, hợp đồng theo mẫu, điều kiện giao dịch chung theo quy định;\n r) Không lập văn bản để thực hiện ủy quyền hoặc thuê bên thứ ba thực hiện việc thu thập, lưu trữ, sử dụng, chỉnh sửa, cập nhật, hủy bỏ thông tin của người tiêu dùng theo quy định;\n s) Lập văn bản ủy quyền hoặc thuê bên thứ ba thực hiện việc thu thập, lưu trữ, sử dụng, chỉnh sửa, cập nhật, hủy bỏ thông tin của người tiêu dùng nhưng nội dung văn bản không quy định hoặc quy định không rõ phạm vi, trách nhiệm của mỗi bên trong việc bảo vệ thông tin của người tiêu dùng theo quy định của Luật Bảo vệ quyền lợi người tiêu dùng và pháp luật có liên quan;\n t) Ủy quyền hoặc thuê bên thứ ba thực hiện việc thu thập, lưu trữ, sử dụng, chỉnh sửa, cập nhật, hủy bỏ thông tin của người tiêu dùng nhưng chưa được sự đồng ý của người tiêu dùng.\n 2. Phạt tiền từ 100.000.000 đồng đến 200.000.000 đồng đối với tổ chức thiết lập, vận hành nền tảng số trung gian có một trong các hành vi vi phạm sau đây:\n a) Hành vi quy định tại khoản 1 Điều này;\n b) Không chỉ định, công bố công khai đầu mối liên hệ, người đại diện được ủy quyền phối hợp với cơ quan nhà nước có thẩm quyền trong việc giải quyết các vấn đề liên quan đến bảo vệ quyền lợi người tiêu dùng;\n c) Không xây dựng hoặc xây dựng mà không phân định trách nhiệm của các bên tham gia giao dịch hoặc không công bố công khai quy chế hoạt động của nền tảng số trung gian cho người tiêu dùng;\n d) Không cung cấp thông tin về tổ chức, cá nhân kinh doanh hoạt động trên nền tảng số trung gian khi người tiêu dùng giao dịch với tổ chức, cá nhân kinh doanh đó có yêu cầu;\n đ) Không cho phép người tiêu dùng phản hồi, đánh giá về tổ chức, cá nhân kinh doanh, sản phẩm, hàng hóa, dịch vụ do tổ chức, cá nhân kinh doanh bán, cung cấp hoặc không hiển thị đầy đủ, chính xác kết quả phản hồi, đánh giá theo quy định;\n e) Không hiển thị đầy đủ, minh bạch thông tin sản phẩm, hàng hóa, dịch vụ do tổ chức, cá nhân kinh doanh bán, cung cấp, bao gồm các nội dung bắt buộc thể hiện trên nhãn hàng hóa theo quy định của pháp luật về nhãn hàng hóa, trừ các thông tin có tính chất riêng biệt theo quy định;\n g) Không chỉ định hoặc không công bố công khai đầu mối tiếp nhận và giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng liên quan đến sản phẩm, hàng hóa, dịch vụ, nội dung thông tin trên nền tảng số trung gian;\n h) Không tiếp nhận hoặc không giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng đối với tổ chức thiết lập, vận hành nền tảng số trung gian;\n i) Không có biện pháp cho phép hiển thị ưu tiên đánh giá, phản ánh, kiến nghị của tổ chức xã hội tham gia bảo vệ quyền lợi người tiêu dùng hoặc tổ chức đánh giá tín nhiệm theo quy định của pháp luật;\n k) Không trực tiếp lưu trữ thông tin hoặc cung cấp giải pháp lưu trữ thông tin về sản phẩm, hàng hóa, dịch vụ và các giao dịch liên quan theo quy định tại điểm h khoản 3 Điều 39 Luật Bảo vệ quyền lợi người tiêu dùng;\n l) Không minh bạch hoạt động quảng cáo trên không gian mạng theo quy định của pháp luật trong trường hợp có hoạt động quảng cáo;\n m) Không cung cấp báo cáo hoặc báo cáo không đầy đủ, không chính xác về các hoạt động kiểm duyệt nội dung đã thực hiện theo yêu cầu của cơ quan nhà nước có thẩm quyền;\n n) Không duy trì tài khoản báo cáo trực tuyến, cung cấp không chính xác, đầy đủ thông tin, dữ liệu cập nhật đến thời điểm được yêu cầu báo cáo để phục vụ hoạt động thanh tra, kiểm tra của cơ quan quản lý nhà nước có thẩm quyền theo quy định;\n o) Không xác thực danh tính tổ chức, cá nhân bán sản phẩm, hàng hóa, cung cấp dịch vụ trên nền tảng số trung gian của mình;\n p) Không chịu trách nhiệm với người tiêu dùng theo quy định của pháp luật về thương mại điện tử trong trường hợp tổ chức, cá nhân kinh doanh trong nước và nước ngoài bán, cung cấp sản phẩm, hàng hóa, dịch vụ cho người tiêu dùng trên lãnh thổ Việt Nam.\n 3. Phạt tiền từ 300.000.000 đồng đến 400.000.000 đồng đối với tổ chức thiết lập, vận hành nền tảng số lớn có một trong các hành vi vi phạm sau đây:\n a) Hành vi quy định tại khoản 2 Điều này;\n b) Không thiết lập kho lưu trữ quảng cáo có sử dụng thuật toán để hướng đến người tiêu dùng, nhóm người tiêu dùng cụ thể;\n c) Không đánh giá định kỳ hoạt động kiểm duyệt nội dung, việc sử dụng hệ thống thuật toán và quảng cáo hướng đến người tiêu dùng, nhóm người tiêu dùng cụ thể;\n d) Không đánh giá định kỳ việc thực hiện quy định xử lý tài khoản giả, việc sử dụng trí tuệ nhân tạo, các giải pháp tự động toàn bộ hoặc tự động một phần;\n đ) Không công bố công khai tiêu chí xác định ưu tiên hiển thị sản phẩm, hàng hóa, dịch vụ nếu nền tảng số có chức năng tìm kiếm;\n e) Không công khai việc nội dung hiển thị là nội dung có thu phí hoặc được tài trợ tại kết quả tìm kiếm sản phẩm, hàng hóa, dịch vụ.",
       "after_basis": "QUOTED",
       "evidence": [
         {
@@ -994,6 +994,63 @@
     },
     {
       "amendment_id": "case_036:20",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:49",
+          "block:65"
+        ],
+        "quote": "5. Sửa đổi, bổ sung Mục 9 Chương II như sau:\nĐiều 53a. Hành vi vi phạm trong giao dịch trên không gian mạng\n 1. Phạt tiền từ 50.000.000 đồng đến 70.000.000 đồng đối với chủ thể kinh doanh thiết lập, vận hành, cung cấp dịch vụ nền tảng số có một trong các hành vi vi phạm sau đây:\n a) Ép buộc hoặc ngăn cản người tiêu dùng đăng ký sử dụng hoặc sử dụng nền tảng số trung gian khác như là điều kiện bắt buộc để sử dụng dịch vụ;\n b) Hạn chế quyền lựa chọn của người tiêu dùng thông qua việc sắp xếp ưu tiên lựa chọn sản phẩm, hàng hóa, dịch vụ giữa các tổ chức, cá nhân kinh doanh cung cấp trên nền tảng số mà không công khai tiêu chí lựa chọn;\n c) Sử dụng biện pháp ngăn hiển thị hoặc hiển thị không trung thực kết quả phản hồi, đánh giá của người tiêu dùng về sản phẩm, hàng hóa, dịch vụ, tổ chức, cá nhân kinh doanh trên nền tảng số, trừ trường hợp phản hồi, đánh giá đó vi phạm quy định của pháp luật, trái đạo đức xã hội;\n d) Sử dụng biện pháp ngăn cản đăng ký, hoạt động, đánh giá, hiển thị phản hồi của tổ chức xã hội tham gia bảo vệ quyền lợi người tiêu dùng;\n đ) Ngăn cản người tiêu dùng gỡ bỏ phần mềm, ứng dụng cài đặt sẵn mà không ảnh hưởng đến tính năng kỹ thuật cơ bản giúp nền tảng số vận hành bình thường hoặc buộc người tiêu dùng cài đặt phần mềm, ứng dụng kèm theo trên nền tảng số;\n e) Lừa dối hoặc gây nhầm lẫn cho người tiêu dùng thông qua việc cung cấp thông tin sai lệch, không đầy đủ, không chính xác về một trong các nội dung quy định tại điểm a khoản 1 Điều 10 Luật Bảo vệ quyền lợi người tiêu dùng;\n g) Quấy rối người tiêu dùng thông qua hành vi tiếp xúc trực tiếp hoặc gián tiếp trái với ý muốn của người tiêu dùng để giới thiệu về sản phẩm, hàng hóa, dịch vụ, tổ chức, cá nhân kinh doanh hoặc đề nghị giao kết hợp đồng;\n h) Ép buộc người tiêu dùng mua sản phẩm, hàng hóa, dịch vụ trái với ý muốn của người tiêu dùng thông qua việc thực hiện hành vi dùng vũ lực, đe dọa dùng vũ lực hoặc hành vi khác có tính chất tương tự;\n i) Yêu cầu hoặc ép buộc người tiêu dùng thanh toán cho sản phẩm, hàng hóa, dịch vụ đã cung cấp mà không có thỏa thuận trước với người tiêu dùng;\n k) Không đền bù, trả lại tiền hoặc đổi lại sản phẩm, hàng hóa, dịch vụ cho người tiêu dùng do nhầm lẫn của tổ chức, cá nhân kinh doanh;\n l) Không đền bù, trả lại tiền hoặc đổi lại sản phẩm, hàng hóa, dịch vụ cho người tiêu dùng do sản phẩm, hàng hóa, dịch vụ không đúng với đăng ký, thông báo, công bố, niêm yết, quảng cáo, giới thiệu, giao kết, cam kết của tổ chức, cá nhân kinh doanh;\n m) Đánh tráo, gian lận sản phẩm, hàng hóa, dịch vụ khi giao hàng, cung cấp dịch vụ cho người tiêu dùng;\n n) Không thông báo trước hoặc không công khai cho người tiêu dùng việc tài trợ cho người có ảnh hưởng dưới mọi hình thức để sử dụng hình ảnh, lời khuyên, khuyến nghị của người này nhằm xúc tiến thương mại hoặc khuyến khích người tiêu dùng mua, sử dụng sản phẩm, hàng hóa, dịch vụ;\n o) Ngăn cản người tiêu dùng kiểm tra về sản phẩm, hàng hóa, dịch vụ, trừ trường hợp pháp luật có quy định khác;\n p) Yêu cầu người tiêu dùng phải mua thêm sản phẩm, hàng hóa, dịch vụ như là điều kiện bắt buộc để giao kết hợp đồng trái với ý muốn của người tiêu dùng;\n q) Quy định điều khoản không được phép quy định trong hợp đồng giao kết với người tiêu dùng, hợp đồng theo mẫu, điều kiện giao dịch chung theo quy định;\n r) Không lập văn bản để thực hiện ủy quyền hoặc thuê bên thứ ba thực hiện việc thu thập, lưu trữ, sử dụng, chỉnh sửa, cập nhật, hủy bỏ thông tin của người tiêu dùng theo quy định;\n s) Lập văn bản ủy quyền hoặc thuê bên thứ ba thực hiện việc thu thập, lưu trữ, sử dụng, chỉnh sửa, cập nhật, hủy bỏ thông tin của người tiêu dùng nhưng nội dung văn bản không quy định hoặc quy định không rõ phạm vi, trách nhiệm của mỗi bên trong việc bảo vệ thông tin của người tiêu dùng theo quy định của Luật Bảo vệ quyền lợi người tiêu dùng và pháp luật có liên quan;\n t) Ủy quyền hoặc thuê bên thứ ba thực hiện việc thu thập, lưu trữ, sử dụng, chỉnh sửa, cập nhật, hủy bỏ thông tin của người tiêu dùng nhưng chưa được sự đồng ý của người tiêu dùng.\n 2. Phạt tiền từ 100.000.000 đồng đến 200.000.000 đồng đối với tổ chức thiết lập, vận hành nền tảng số trung gian có một trong các hành vi vi phạm sau đây:\n a) Hành vi quy định tại khoản 1 Điều này;\n b) Không chỉ định, công bố công khai đầu mối liên hệ, người đại diện được ủy quyền phối hợp với cơ quan nhà nước có thẩm quyền trong việc giải quyết các vấn đề liên quan đến bảo vệ quyền lợi người tiêu dùng;\n c) Không xây dựng hoặc xây dựng mà không phân định trách nhiệm của các bên tham gia giao dịch hoặc không công bố công khai quy chế hoạt động của nền tảng số trung gian cho người tiêu dùng;\n d) Không cung cấp thông tin về tổ chức, cá nhân kinh doanh hoạt động trên nền tảng số trung gian khi người tiêu dùng giao dịch với tổ chức, cá nhân kinh doanh đó có yêu cầu;\n đ) Không cho phép người tiêu dùng phản hồi, đánh giá về tổ chức, cá nhân kinh doanh, sản phẩm, hàng hóa, dịch vụ do tổ chức, cá nhân kinh doanh bán, cung cấp hoặc không hiển thị đầy đủ, chính xác kết quả phản hồi, đánh giá theo quy định;\n e) Không hiển thị đầy đủ, minh bạch thông tin sản phẩm, hàng hóa, dịch vụ do tổ chức, cá nhân kinh doanh bán, cung cấp, bao gồm các nội dung bắt buộc thể hiện trên nhãn hàng hóa theo quy định của pháp luật về nhãn hàng hóa, trừ các thông tin có tính chất riêng biệt theo quy định;\n g) Không chỉ định hoặc không công bố công khai đầu mối tiếp nhận và giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng liên quan đến sản phẩm, hàng hóa, dịch vụ, nội dung thông tin trên nền tảng số trung gian;\n h) Không tiếp nhận hoặc không giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng đối với tổ chức thiết lập, vận hành nền tảng số trung gian;\n i) Không có biện pháp cho phép hiển thị ưu tiên đánh giá, phản ánh, kiến nghị của tổ chức xã hội tham gia bảo vệ quyền lợi người tiêu dùng hoặc tổ chức đánh giá tín nhiệm theo quy định của pháp luật;\n k) Không trực tiếp lưu trữ thông tin hoặc cung cấp giải pháp lưu trữ thông tin về sản phẩm, hàng hóa, dịch vụ và các giao dịch liên quan theo quy định tại điểm h khoản 3 Điều 39 Luật Bảo vệ quyền lợi người tiêu dùng;\n l) Không minh bạch hoạt động quảng cáo trên không gian mạng theo quy định của pháp luật trong trường hợp có hoạt động quảng cáo;\n m) Không cung cấp báo cáo hoặc báo cáo không đầy đủ, không chính xác về các hoạt động kiểm duyệt nội dung đã thực hiện theo yêu cầu của cơ quan nhà nước có thẩm quyền;\n n) Không duy trì tài khoản báo cáo trực tuyến, cung cấp không chính xác, đầy đủ thông tin, dữ liệu cập nhật đến thời điểm được yêu cầu báo cáo để phục vụ hoạt động thanh tra, kiểm tra của cơ quan quản lý nhà nước có thẩm quyền theo quy định;\n o) Không xác thực danh tính tổ chức, cá nhân bán sản phẩm, hàng hóa, cung cấp dịch vụ trên nền tảng số trung gian của mình;\n p) Không chịu trách nhiệm với người tiêu dùng theo quy định của pháp luật về thương mại điện tử trong trường hợp tổ chức, cá nhân kinh doanh trong nước và nước ngoài bán, cung cấp sản phẩm, hàng hóa, dịch vụ cho người tiêu dùng trên lãnh thổ Việt Nam.\n 3. Phạt tiền từ 300.000.000 đồng đến 400.000.000 đồng đối với tổ chức thiết lập, vận hành nền tảng số lớn có một trong các hành vi vi phạm sau đây:\n a) Hành vi quy định tại khoản 2 Điều này;\n b) Không thiết lập kho lưu trữ quảng cáo có sử dụng thuật toán để hướng đến người tiêu dùng, nhóm người tiêu dùng cụ thể;\n c) Không đánh giá định kỳ hoạt động kiểm duyệt nội dung, việc sử dụng hệ thống thuật toán và quảng cáo hướng đến người tiêu dùng, nhóm người tiêu dùng cụ thể;\n d) Không đánh giá định kỳ việc thực hiện quy định xử lý tài khoản giả, việc sử dụng trí tuệ nhân tạo, các giải pháp tự động toàn bộ hoặc tự động một phần;\n đ) Không công bố công khai tiêu chí xác định ưu tiên hiển thị sản phẩm, hàng hóa, dịch vụ nếu nền tảng số có chức năng tìm kiếm;\n e) Không công khai việc nội dung hiển thị là nội dung có thu phí hoặc được tài trợ tại kết quả tìm kiếm sản phẩm, hàng hóa, dịch vụ. Điều 54. Hành vi vi phạm về cung cấp dịch vụ liên tục\n 1. Phạt tiền từ 30.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n a) Không chỉ định đại diện theo ủy quyền tại Việt Nam trong trường hợp không có đại diện theo pháp luật tại Việt Nam;\n b) Không thông báo công khai về đại diện theo pháp luật tại Việt Nam hoặc đại diện theo ủy quyền tại Việt Nam trong trường hợp không có đại diện theo pháp luật tại Việt Nam theo quy định;\n c) Yêu cầu người tiêu dùng thanh toán tiền trước khi dịch vụ được cung cấp đến người tiêu dùng, trừ trường hợp các bên có thỏa thuận khác;\n d) Đơn phương chấm dứt hợp đồng hoặc ngừng cung cấp dịch vụ không đúng hợp đồng hoặc trái quy định của pháp luật;\n đ) Không thông báo trước cho người tiêu dùng về thời gian ngừng cung cấp dịch vụ và thời gian cung cấp lại dịch vụ chậm nhất là 03 ngày làm việc trước ngày ngừng cung cấp dịch vụ trong trường hợp cần sửa chữa, bảo trì hoặc vì lý do khác, trừ trường hợp bất khả kháng;\n e) Không thực hiện việc kiểm tra thường xuyên chất lượng dịch vụ mà mình cung cấp, bảo đảm chất lượng dịch vụ như đã cam kết với người tiêu dùng theo quy định;\n g) Không ký hợp đồng cung cấp dịch vụ liên tục bằng văn bản hoặc không cung cấp cho người tiêu dùng một bản hợp đồng theo quy định;\n h) Từ chối hoặc gây cản trở người tiêu dùng chấm dứt hợp đồng cung cấp dịch vụ theo quy định;\n i) Buộc người tiêu dùng phải thanh toán chi phí đối với phần dịch vụ chưa sử dụng.\n 2. Phạt tiền gấp hai lần mức tiền phạt đối với các hành vi vi phạm quy định tại khoản 1 Điều này trong trường hợp hành vi vi phạm được thực hiện trong giao dịch trên không gian mạng.\n 3. Biện pháp khắc phục hậu quả: Buộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c, điểm i khoản 1 Điều này, bao gồm cả hành vi vi phạm quy định tại điểm c, điểm i khoản 1 Điều này được thực hiện trong trường hợp quy định tại khoản 2 Điều này."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 54",
+      "target_unit_ids": [
+        "v1:n787"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 54. Hành vi vi phạm về cung cấp dịch vụ liên tục\n1. Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với thương nhân kinh doanh cung cấp dịch vụ liên tục tới người tiêu dùng có một trong các hành vi vi phạm sau đây:\na) Không cung cấp đầy đủ, rõ ràng các thông tin theo quy định;\nb) Không ký hợp đồng bằng văn bản hoặc không cung cấp cho người tiêu dùng một bản hợp đồng theo quy định;\nc) Yêu cầu người tiêu dùng thanh toán tiền trước khi dịch vụ được cung cấp đến người tiêu dùng, trừ trường hợp các bên có thỏa thuận khác;\nd) Không thông báo trước cho người tiêu dùng chậm nhất là 03 ngày làm việc trước ngày ngừng cung cấp dịch vụ trong trường hợp sửa chữa, bảo trì hoặc nguyên nhân khác theo quy định, trừ trường hợp bất khả kháng hoặc pháp luật có quy định khác;\nđ) Không kịp thời kiểm tra, giải quyết trong trường hợp người tiêu dùng thông báo sự cố về chất lượng dịch vụ theo quy định;\ne) Đơn phương chấm dứt hợp đồng, ngừng cung cấp dịch vụ mà không có lý do chính đáng;\ng) Từ chối hoặc gây cản trở người tiêu dùng chấm dứt hợp đồng cung cấp dịch vụ theo quy định;\nh) Buộc người tiêu dùng phải thanh toán chi phí đối với phần dịch vụ chưa sử dụng.\n2. Biện pháp khắc phục hậu quả:\nBuộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm h khoản 1 Điều này.",
+      "after_text": "Điều 54. Hành vi vi phạm về cung cấp dịch vụ liên tục\n 1. Phạt tiền từ 30.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n a) Không chỉ định đại diện theo ủy quyền tại Việt Nam trong trường hợp không có đại diện theo pháp luật tại Việt Nam;\n b) Không thông báo công khai về đại diện theo pháp luật tại Việt Nam hoặc đại diện theo ủy quyền tại Việt Nam trong trường hợp không có đại diện theo pháp luật tại Việt Nam theo quy định;\n c) Yêu cầu người tiêu dùng thanh toán tiền trước khi dịch vụ được cung cấp đến người tiêu dùng, trừ trường hợp các bên có thỏa thuận khác;\n d) Đơn phương chấm dứt hợp đồng hoặc ngừng cung cấp dịch vụ không đúng hợp đồng hoặc trái quy định của pháp luật;\n đ) Không thông báo trước cho người tiêu dùng về thời gian ngừng cung cấp dịch vụ và thời gian cung cấp lại dịch vụ chậm nhất là 03 ngày làm việc trước ngày ngừng cung cấp dịch vụ trong trường hợp cần sửa chữa, bảo trì hoặc vì lý do khác, trừ trường hợp bất khả kháng;\n e) Không thực hiện việc kiểm tra thường xuyên chất lượng dịch vụ mà mình cung cấp, bảo đảm chất lượng dịch vụ như đã cam kết với người tiêu dùng theo quy định;\n g) Không ký hợp đồng cung cấp dịch vụ liên tục bằng văn bản hoặc không cung cấp cho người tiêu dùng một bản hợp đồng theo quy định;\n h) Từ chối hoặc gây cản trở người tiêu dùng chấm dứt hợp đồng cung cấp dịch vụ theo quy định;\n i) Buộc người tiêu dùng phải thanh toán chi phí đối với phần dịch vụ chưa sử dụng.\n 2. Phạt tiền gấp hai lần mức tiền phạt đối với các hành vi vi phạm quy định tại khoản 1 Điều này trong trường hợp hành vi vi phạm được thực hiện trong giao dịch trên không gian mạng.\n 3. Biện pháp khắc phục hậu quả: Buộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c, điểm i khoản 1 Điều này, bao gồm cả hành vi vi phạm quy định tại điểm c, điểm i khoản 1 Điều này được thực hiện trong trường hợp quy định tại khoản 2 Điều này.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:49",
+            "block:65"
+          ],
+          "quote": "5. Sửa đổi, bổ sung Mục 9 Chương II như sau:\nĐiều 53a. Hành vi vi phạm trong giao dịch trên không gian mạng\n 1. Phạt tiền từ 50.000.000 đồng đến 70.000.000 đồng đối với chủ thể kinh doanh thiết lập, vận hành, cung cấp dịch vụ nền tảng số có một trong các hành vi vi phạm sau đây:\n a) Ép buộc hoặc ngăn cản người tiêu dùng đăng ký sử dụng hoặc sử dụng nền tảng số trung gian khác như là điều kiện bắt buộc để sử dụng dịch vụ;\n b) Hạn chế quyền lựa chọn của người tiêu dùng thông qua việc sắp xếp ưu tiên lựa chọn sản phẩm, hàng hóa, dịch vụ giữa các tổ chức, cá nhân kinh doanh cung cấp trên nền tảng số mà không công khai tiêu chí lựa chọn;\n c) Sử dụng biện pháp ngăn hiển thị hoặc hiển thị không trung thực kết quả phản hồi, đánh giá của người tiêu dùng về sản phẩm, hàng hóa, dịch vụ, tổ chức, cá nhân kinh doanh trên nền tảng số, trừ trường hợp phản hồi, đánh giá đó vi phạm quy định của pháp luật, trái đạo đức xã hội;\n d) Sử dụng biện pháp ngăn cản đăng ký, hoạt động, đánh giá, hiển thị phản hồi của tổ chức xã hội tham gia bảo vệ quyền lợi người tiêu dùng;\n đ) Ngăn cản người tiêu dùng gỡ bỏ phần mềm, ứng dụng cài đặt sẵn mà không ảnh hưởng đến tính năng kỹ thuật cơ bản giúp nền tảng số vận hành bình thường hoặc buộc người tiêu dùng cài đặt phần mềm, ứng dụng kèm theo trên nền tảng số;\n e) Lừa dối hoặc gây nhầm lẫn cho người tiêu dùng thông qua việc cung cấp thông tin sai lệch, không đầy đủ, không chính xác về một trong các nội dung quy định tại điểm a khoản 1 Điều 10 Luật Bảo vệ quyền lợi người tiêu dùng;\n g) Quấy rối người tiêu dùng thông qua hành vi tiếp xúc trực tiếp hoặc gián tiếp trái với ý muốn của người tiêu dùng để giới thiệu về sản phẩm, hàng hóa, dịch vụ, tổ chức, cá nhân kinh doanh hoặc đề nghị giao kết hợp đồng;\n h) Ép buộc người tiêu dùng mua sản phẩm, hàng hóa, dịch vụ trái với ý muốn của người tiêu dùng thông qua việc thực hiện hành vi dùng vũ lực, đe dọa dùng vũ lực hoặc hành vi khác có tính chất tương tự;\n i) Yêu cầu hoặc ép buộc người tiêu dùng thanh toán cho sản phẩm, hàng hóa, dịch vụ đã cung cấp mà không có thỏa thuận trước với người tiêu dùng;\n k) Không đền bù, trả lại tiền hoặc đổi lại sản phẩm, hàng hóa, dịch vụ cho người tiêu dùng do nhầm lẫn của tổ chức, cá nhân kinh doanh;\n l) Không đền bù, trả lại tiền hoặc đổi lại sản phẩm, hàng hóa, dịch vụ cho người tiêu dùng do sản phẩm, hàng hóa, dịch vụ không đúng với đăng ký, thông báo, công bố, niêm yết, quảng cáo, giới thiệu, giao kết, cam kết của tổ chức, cá nhân kinh doanh;\n m) Đánh tráo, gian lận sản phẩm, hàng hóa, dịch vụ khi giao hàng, cung cấp dịch vụ cho người tiêu dùng;\n n) Không thông báo trước hoặc không công khai cho người tiêu dùng việc tài trợ cho người có ảnh hưởng dưới mọi hình thức để sử dụng hình ảnh, lời khuyên, khuyến nghị của người này nhằm xúc tiến thương mại hoặc khuyến khích người tiêu dùng mua, sử dụng sản phẩm, hàng hóa, dịch vụ;\n o) Ngăn cản người tiêu dùng kiểm tra về sản phẩm, hàng hóa, dịch vụ, trừ trường hợp pháp luật có quy định khác;\n p) Yêu cầu người tiêu dùng phải mua thêm sản phẩm, hàng hóa, dịch vụ như là điều kiện bắt buộc để giao kết hợp đồng trái với ý muốn của người tiêu dùng;\n q) Quy định điều khoản không được phép quy định trong hợp đồng giao kết với người tiêu dùng, hợp đồng theo mẫu, điều kiện giao dịch chung theo quy định;\n r) Không lập văn bản để thực hiện ủy quyền hoặc thuê bên thứ ba thực hiện việc thu thập, lưu trữ, sử dụng, chỉnh sửa, cập nhật, hủy bỏ thông tin của người tiêu dùng theo quy định;\n s) Lập văn bản ủy quyền hoặc thuê bên thứ ba thực hiện việc thu thập, lưu trữ, sử dụng, chỉnh sửa, cập nhật, hủy bỏ thông tin của người tiêu dùng nhưng nội dung văn bản không quy định hoặc quy định không rõ phạm vi, trách nhiệm của mỗi bên trong việc bảo vệ thông tin của người tiêu dùng theo quy định của Luật Bảo vệ quyền lợi người tiêu dùng và pháp luật có liên quan;\n t) Ủy quyền hoặc thuê bên thứ ba thực hiện việc thu thập, lưu trữ, sử dụng, chỉnh sửa, cập nhật, hủy bỏ thông tin của người tiêu dùng nhưng chưa được sự đồng ý của người tiêu dùng.\n 2. Phạt tiền từ 100.000.000 đồng đến 200.000.000 đồng đối với tổ chức thiết lập, vận hành nền tảng số trung gian có một trong các hành vi vi phạm sau đây:\n a) Hành vi quy định tại khoản 1 Điều này;\n b) Không chỉ định, công bố công khai đầu mối liên hệ, người đại diện được ủy quyền phối hợp với cơ quan nhà nước có thẩm quyền trong việc giải quyết các vấn đề liên quan đến bảo vệ quyền lợi người tiêu dùng;\n c) Không xây dựng hoặc xây dựng mà không phân định trách nhiệm của các bên tham gia giao dịch hoặc không công bố công khai quy chế hoạt động của nền tảng số trung gian cho người tiêu dùng;\n d) Không cung cấp thông tin về tổ chức, cá nhân kinh doanh hoạt động trên nền tảng số trung gian khi người tiêu dùng giao dịch với tổ chức, cá nhân kinh doanh đó có yêu cầu;\n đ) Không cho phép người tiêu dùng phản hồi, đánh giá về tổ chức, cá nhân kinh doanh, sản phẩm, hàng hóa, dịch vụ do tổ chức, cá nhân kinh doanh bán, cung cấp hoặc không hiển thị đầy đủ, chính xác kết quả phản hồi, đánh giá theo quy định;\n e) Không hiển thị đầy đủ, minh bạch thông tin sản phẩm, hàng hóa, dịch vụ do tổ chức, cá nhân kinh doanh bán, cung cấp, bao gồm các nội dung bắt buộc thể hiện trên nhãn hàng hóa theo quy định của pháp luật về nhãn hàng hóa, trừ các thông tin có tính chất riêng biệt theo quy định;\n g) Không chỉ định hoặc không công bố công khai đầu mối tiếp nhận và giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng liên quan đến sản phẩm, hàng hóa, dịch vụ, nội dung thông tin trên nền tảng số trung gian;\n h) Không tiếp nhận hoặc không giải quyết phản ánh, yêu cầu, khiếu nại của người tiêu dùng đối với tổ chức thiết lập, vận hành nền tảng số trung gian;\n i) Không có biện pháp cho phép hiển thị ưu tiên đánh giá, phản ánh, kiến nghị của tổ chức xã hội tham gia bảo vệ quyền lợi người tiêu dùng hoặc tổ chức đánh giá tín nhiệm theo quy định của pháp luật;\n k) Không trực tiếp lưu trữ thông tin hoặc cung cấp giải pháp lưu trữ thông tin về sản phẩm, hàng hóa, dịch vụ và các giao dịch liên quan theo quy định tại điểm h khoản 3 Điều 39 Luật Bảo vệ quyền lợi người tiêu dùng;\n l) Không minh bạch hoạt động quảng cáo trên không gian mạng theo quy định của pháp luật trong trường hợp có hoạt động quảng cáo;\n m) Không cung cấp báo cáo hoặc báo cáo không đầy đủ, không chính xác về các hoạt động kiểm duyệt nội dung đã thực hiện theo yêu cầu của cơ quan nhà nước có thẩm quyền;\n n) Không duy trì tài khoản báo cáo trực tuyến, cung cấp không chính xác, đầy đủ thông tin, dữ liệu cập nhật đến thời điểm được yêu cầu báo cáo để phục vụ hoạt động thanh tra, kiểm tra của cơ quan quản lý nhà nước có thẩm quyền theo quy định;\n o) Không xác thực danh tính tổ chức, cá nhân bán sản phẩm, hàng hóa, cung cấp dịch vụ trên nền tảng số trung gian của mình;\n p) Không chịu trách nhiệm với người tiêu dùng theo quy định của pháp luật về thương mại điện tử trong trường hợp tổ chức, cá nhân kinh doanh trong nước và nước ngoài bán, cung cấp sản phẩm, hàng hóa, dịch vụ cho người tiêu dùng trên lãnh thổ Việt Nam.\n 3. Phạt tiền từ 300.000.000 đồng đến 400.000.000 đồng đối với tổ chức thiết lập, vận hành nền tảng số lớn có một trong các hành vi vi phạm sau đây:\n a) Hành vi quy định tại khoản 2 Điều này;\n b) Không thiết lập kho lưu trữ quảng cáo có sử dụng thuật toán để hướng đến người tiêu dùng, nhóm người tiêu dùng cụ thể;\n c) Không đánh giá định kỳ hoạt động kiểm duyệt nội dung, việc sử dụng hệ thống thuật toán và quảng cáo hướng đến người tiêu dùng, nhóm người tiêu dùng cụ thể;\n d) Không đánh giá định kỳ việc thực hiện quy định xử lý tài khoản giả, việc sử dụng trí tuệ nhân tạo, các giải pháp tự động toàn bộ hoặc tự động một phần;\n đ) Không công bố công khai tiêu chí xác định ưu tiên hiển thị sản phẩm, hàng hóa, dịch vụ nếu nền tảng số có chức năng tìm kiếm;\n e) Không công khai việc nội dung hiển thị là nội dung có thu phí hoặc được tài trợ tại kết quả tìm kiếm sản phẩm, hàng hóa, dịch vụ. Điều 54. Hành vi vi phạm về cung cấp dịch vụ liên tục\n 1. Phạt tiền từ 30.000.000 đồng đến 50.000.000 đồng đối với một trong các hành vi vi phạm sau đây:\n a) Không chỉ định đại diện theo ủy quyền tại Việt Nam trong trường hợp không có đại diện theo pháp luật tại Việt Nam;\n b) Không thông báo công khai về đại diện theo pháp luật tại Việt Nam hoặc đại diện theo ủy quyền tại Việt Nam trong trường hợp không có đại diện theo pháp luật tại Việt Nam theo quy định;\n c) Yêu cầu người tiêu dùng thanh toán tiền trước khi dịch vụ được cung cấp đến người tiêu dùng, trừ trường hợp các bên có thỏa thuận khác;\n d) Đơn phương chấm dứt hợp đồng hoặc ngừng cung cấp dịch vụ không đúng hợp đồng hoặc trái quy định của pháp luật;\n đ) Không thông báo trước cho người tiêu dùng về thời gian ngừng cung cấp dịch vụ và thời gian cung cấp lại dịch vụ chậm nhất là 03 ngày làm việc trước ngày ngừng cung cấp dịch vụ trong trường hợp cần sửa chữa, bảo trì hoặc vì lý do khác, trừ trường hợp bất khả kháng;\n e) Không thực hiện việc kiểm tra thường xuyên chất lượng dịch vụ mà mình cung cấp, bảo đảm chất lượng dịch vụ như đã cam kết với người tiêu dùng theo quy định;\n g) Không ký hợp đồng cung cấp dịch vụ liên tục bằng văn bản hoặc không cung cấp cho người tiêu dùng một bản hợp đồng theo quy định;\n h) Từ chối hoặc gây cản trở người tiêu dùng chấm dứt hợp đồng cung cấp dịch vụ theo quy định;\n i) Buộc người tiêu dùng phải thanh toán chi phí đối với phần dịch vụ chưa sử dụng.\n 2. Phạt tiền gấp hai lần mức tiền phạt đối với các hành vi vi phạm quy định tại khoản 1 Điều này trong trường hợp hành vi vi phạm được thực hiện trong giao dịch trên không gian mạng.\n 3. Biện pháp khắc phục hậu quả: Buộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm c, điểm i khoản 1 Điều này, bao gồm cả hành vi vi phạm quy định tại điểm c, điểm i khoản 1 Điều này được thực hiện trong trường hợp quy định tại khoản 2 Điều này."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:847",
+            "block:848",
+            "block:849",
+            "block:850",
+            "block:851",
+            "block:852",
+            "block:853",
+            "block:854",
+            "block:855",
+            "block:856",
+            "block:857",
+            "block:858"
+          ],
+          "quote": "Điều 54. Hành vi vi phạm về cung cấp dịch vụ liên tục\n1. Phạt tiền từ 10.000.000 đồng đến 20.000.000 đồng đối với thương nhân kinh doanh cung cấp dịch vụ liên tục tới người tiêu dùng có một trong các hành vi vi phạm sau đây:\na) Không cung cấp đầy đủ, rõ ràng các thông tin theo quy định;\nb) Không ký hợp đồng bằng văn bản hoặc không cung cấp cho người tiêu dùng một bản hợp đồng theo quy định;\nc) Yêu cầu người tiêu dùng thanh toán tiền trước khi dịch vụ được cung cấp đến người tiêu dùng, trừ trường hợp các bên có thỏa thuận khác;\nd) Không thông báo trước cho người tiêu dùng chậm nhất là 03 ngày làm việc trước ngày ngừng cung cấp dịch vụ trong trường hợp sửa chữa, bảo trì hoặc nguyên nhân khác theo quy định, trừ trường hợp bất khả kháng hoặc pháp luật có quy định khác;\nđ) Không kịp thời kiểm tra, giải quyết trong trường hợp người tiêu dùng thông báo sự cố về chất lượng dịch vụ theo quy định;\ne) Đơn phương chấm dứt hợp đồng, ngừng cung cấp dịch vụ mà không có lý do chính đáng;\ng) Từ chối hoặc gây cản trở người tiêu dùng chấm dứt hợp đồng cung cấp dịch vụ theo quy định;\nh) Buộc người tiêu dùng phải thanh toán chi phí đối với phần dịch vụ chưa sử dụng.\n2. Biện pháp khắc phục hậu quả:\nBuộc nộp lại số lợi bất hợp pháp có được do thực hiện hành vi vi phạm quy định tại điểm h khoản 1 Điều này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_036:21",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -1049,7 +1106,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:21",
+      "amendment_id": "case_036:22",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -1109,7 +1166,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:22",
+      "amendment_id": "case_036:23",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -1163,7 +1220,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:23",
+      "amendment_id": "case_036:24",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -1219,7 +1276,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:24",
+      "amendment_id": "case_036:25",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -1268,7 +1325,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:25",
+      "amendment_id": "case_036:26",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -1321,7 +1378,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:26",
+      "amendment_id": "case_036:27",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -1389,7 +1446,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:27",
+      "amendment_id": "case_036:28",
       "operation": "ADD",
       "instruction": {
         "document_id": "s",
@@ -1426,7 +1483,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:28",
+      "amendment_id": "case_036:29",
       "operation": "ADD",
       "instruction": {
         "document_id": "s",
@@ -1465,7 +1522,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:29",
+      "amendment_id": "case_036:30",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -1513,7 +1570,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:30",
+      "amendment_id": "case_036:31",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -1561,7 +1618,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:31",
+      "amendment_id": "case_036:32",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -1609,7 +1666,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:32",
+      "amendment_id": "case_036:33",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -1657,7 +1714,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:33",
+      "amendment_id": "case_036:34",
       "operation": "ADD",
       "instruction": {
         "document_id": "s",
@@ -1696,7 +1753,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:34",
+      "amendment_id": "case_036:35",
       "operation": "ADD",
       "instruction": {
         "document_id": "s",
@@ -1735,7 +1792,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:35",
+      "amendment_id": "case_036:36",
       "operation": "ADD",
       "instruction": {
         "document_id": "s",
@@ -1774,7 +1831,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:36",
+      "amendment_id": "case_036:37",
       "operation": "ADD",
       "instruction": {
         "document_id": "s",
@@ -1813,7 +1870,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:37",
+      "amendment_id": "case_036:38",
       "operation": "ADD",
       "instruction": {
         "document_id": "s",
@@ -1852,7 +1909,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:38",
+      "amendment_id": "case_036:39",
       "operation": "ADD",
       "instruction": {
         "document_id": "s",
@@ -1891,7 +1948,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:39",
+      "amendment_id": "case_036:40",
       "operation": "ADD",
       "instruction": {
         "document_id": "s",
@@ -1930,7 +1987,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:40",
+      "amendment_id": "case_036:41",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -1978,7 +2035,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:41",
+      "amendment_id": "case_036:42",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2026,7 +2083,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:42",
+      "amendment_id": "case_036:43",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2072,7 +2129,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:43",
+      "amendment_id": "case_036:44",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2120,7 +2177,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:44",
+      "amendment_id": "case_036:45",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2168,7 +2225,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:45",
+      "amendment_id": "case_036:46",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2216,7 +2273,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:46",
+      "amendment_id": "case_036:47",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2264,7 +2321,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:47",
+      "amendment_id": "case_036:48",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2312,7 +2369,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:48",
+      "amendment_id": "case_036:49",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2360,7 +2417,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:49",
+      "amendment_id": "case_036:50",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2408,7 +2465,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:50",
+      "amendment_id": "case_036:51",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2456,7 +2513,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:51",
+      "amendment_id": "case_036:52",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2504,7 +2561,7 @@
       "review_reason": "Câu lệnh của S và V1 trong kho không khớp hẳn; xem scope_note."
     },
     {
-      "amendment_id": "case_036:52",
+      "amendment_id": "case_036:53",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2552,7 +2609,7 @@
       "review_reason": "Câu lệnh của S và V1 trong kho không khớp hẳn; xem scope_note."
     },
     {
-      "amendment_id": "case_036:53",
+      "amendment_id": "case_036:54",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2600,7 +2657,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:54",
+      "amendment_id": "case_036:55",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2648,7 +2705,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:55",
+      "amendment_id": "case_036:56",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2696,7 +2753,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:56",
+      "amendment_id": "case_036:57",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2742,7 +2799,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:57",
+      "amendment_id": "case_036:58",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2790,7 +2847,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:58",
+      "amendment_id": "case_036:59",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2836,7 +2893,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:59",
+      "amendment_id": "case_036:60",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2899,7 +2956,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:60",
+      "amendment_id": "case_036:61",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2945,7 +3002,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:61",
+      "amendment_id": "case_036:62",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -2993,7 +3050,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:62",
+      "amendment_id": "case_036:63",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -3039,7 +3096,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:63",
+      "amendment_id": "case_036:64",
       "operation": "AMEND",
       "instruction": {
         "document_id": "s",
@@ -3085,7 +3142,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:64",
+      "amendment_id": "case_036:65",
       "operation": "REPEAL",
       "instruction": {
         "document_id": "s",
@@ -3129,7 +3186,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:65",
+      "amendment_id": "case_036:66",
       "operation": "REPEAL",
       "instruction": {
         "document_id": "s",
@@ -3249,7 +3306,7 @@
       "review_reason": ""
     },
     {
-      "amendment_id": "case_036:66",
+      "amendment_id": "case_036:67",
       "operation": "REPEAL",
       "instruction": {
         "document_id": "s",

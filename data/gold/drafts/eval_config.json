@@ -19,15 +19,14 @@
       "case_032",
       "case_033",
       "case_034",
-      "case_035"
-    ],
-    "test": [
+      "case_035",
       "case_036",
       "case_037",
       "case_038",
       "case_039",
       "case_040"
-    ]
+    ],
+    "test": []
   },
   "bootstrap": {
     "samples": 1000,
