@@ -144,6 +144,22 @@ class ListedTargetApiTests(unittest.TestCase):
                          '1. Thời hạn là\n30\nngày.')
         self.assertIn('PAGE_NUMBER_UNVERIFIED', self.warning_codes())
 
+    def test_page_numbers_on_their_own_lines_are_dropped_when_they_run_on(self):
+        header = 'CÔNG BÁO/Số 295 + 296/Ngày 05-3-2015'
+        result, = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.'),
+                               'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Thời hạn là', header, '71',
+                               'ba mươi', header, '72', 'ngày.”')
+        self.assertEqual(result['after_text'], '1. Thời hạn là\nba mươi\nngày.')
+        self.assertNotIn('PAGE_NUMBER_UNVERIFIED', self.warning_codes())
+
+    def test_number_that_breaks_the_page_run_is_kept_for_review(self):
+        header = 'CÔNG BÁO/Số 295 + 296/Ngày 05-3-2015'
+        result, = self.compare(base_docx('Điều 3. Hạn', '1. Cũ.'),
+                               'Sửa đổi khoản 1 Điều 3 như sau:', '“1. Thời hạn là', '30', header, '71',
+                               'hoặc', header, '72', 'ngày.”')
+        self.assertEqual(result['after_text'], '1. Thời hạn là\n30\nhoặc\nngày.')
+        self.assertIn('PAGE_NUMBER_UNVERIFIED', self.warning_codes())
+
     def test_article_said_to_be_supplemented_gains_the_quoted_clause(self):
         values = self.compare(base_docx('Điều 7. Sổ', '1. Có.', '6. Sáu.'),
                               'Điều 7 được bổ sung như sau:', '“7. Bảy mới.”')
