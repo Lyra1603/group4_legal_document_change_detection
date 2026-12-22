@@ -1,5 +1,7 @@
 from collections import defaultdict
 
+from data.gold.eval.presentation import presentation
+
 
 def normalize(text):
     return None if text is None else ' '.join(text.split())
@@ -34,7 +36,7 @@ def scored_sides(operation):
     return {'ADD': ('after',), 'REPEAL': ('before',)}.get(operation, ('before', 'after'))
 
 
-def compare_sides(gold, d, pred, rec):
+def compare_sides(gold, d, pred, rec, *, with_normalized=False):
     errors = rec["errors"]
     review = gold.get('after_review', {}).get(d['amendment_id'])
     if review:
@@ -57,6 +59,11 @@ def compare_sides(gold, d, pred, rec):
                 notes = ()
                 rec['vbhn_comparison'] = compare_text(d[key], pred[key])
             rec[side] = compare_text(expected, pred[key], notes)
+            if with_normalized:
+                actual = pred[key]
+                rec[side]['normalized'] = rec[side]['match'] or (
+                    bool(actual and expected) and presentation(actual) in
+                    {presentation(expected), presentation(without_notes(expected, notes))})
             if not rec[side]['match']:
                 errors.append('WRONG_'+side.upper())
 
@@ -124,14 +131,14 @@ def classify(case, gold, found, diagnostics):
     by_pred = {r['prediction']: r['errors'] for r in diagnostics if 'prediction' in r}
     rows = []
 
-    def emit(group, d=None, p=None, errors=(), strict=False):
+    def emit(group, d=None, p=None, errors=(), strict=False, normalized=False):
         rows.append(dict(case=case, group=group, gold_id=d['amendment_id'] if d else '',
-                         prediction=p['amendment_id'] if p else '', strict=strict,
+                         prediction=p['amendment_id'] if p else '', strict=strict, normalized=normalized,
                          operation=(d or p)['operation'], errors='|'.join(errors),
                          locator=d['target_locator'] if d else p['locator'],
                          reason=p.get('review_reason') if p else ''))
 
-    for require_text in (True, False):
+    for priority in ('strict', 'normalized', 'loose'):
         for i, p in list(pending.items()):
             if p['applicability'] != 'APPLIES':
                 continue
@@ -139,11 +146,13 @@ def classify(case, gold, found, diagnostics):
                 if (p['operation'], p['locator']) != (d['operation'], d['target_locator']):
                     continue
                 rec = {'errors': []}
-                compare_sides(gold, d, p, rec)
+                compare_sides(gold, d, p, rec, with_normalized=True)
                 exact = all(rec.get(side, {}).get('match') for side in scored_sides(d['operation']))
-                if require_text and not exact:
+                normalized = all(rec.get(side, {}).get('normalized', False)
+                                 for side in scored_sides(d['operation']))
+                if (priority == 'strict' and not exact) or (priority == 'normalized' and not normalized):
                     continue
-                emit('MATCH', d, p, rec['errors'], exact)
+                emit('MATCH', d, p, rec['errors'], exact, normalized)
                 del remaining[j], pending[i]
                 break
     for p in pending.values():

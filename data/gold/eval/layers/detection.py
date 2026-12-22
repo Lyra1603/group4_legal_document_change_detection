@@ -11,16 +11,18 @@ def scores(rows, legacy_matches):
     predicted = tp + counts['WRONG']
     total = predicted + counts['HELD']
     strict = sum(r['strict'] for r in rows)
+    normalized = sum(r.get('normalized', r['strict']) for r in rows)
     return dict(legacy=METRICS['prf'](legacy_matches, total, expected),
                 loose=METRICS['prf'](tp, predicted, expected),
                 strict=METRICS['prf'](strict, predicted, expected),
+                normalized=METRICS['prf'](normalized, predicted, expected),
                 held=counts['HELD'], held_rate=counts['HELD']/total if total else None,
                 wrong=counts['WRONG'], missed=counts['MISSED'])
 
 
 def aggregate(cases):
     result = {}
-    for name in ('legacy', 'loose', 'strict'):
+    for name in ('legacy', 'loose', 'strict', 'normalized'):
         metrics = METRICS['prf'](*(sum(c[name][key] for c in cases)
                                    for key in ('tp', 'predicted', 'expected')))
         for key in ('precision', 'recall', 'f1'):

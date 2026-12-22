@@ -10,7 +10,7 @@ def write_tables(folder, layer, baseline=None):
     rows = layer['items']
     with (folder/'items.csv').open('w', encoding='utf-8-sig', newline='') as out:
         writer = csv.DictWriter(out, fieldnames=['case', 'gold_id', 'prediction', 'group',
-                                'operation', 'locator', 'strict', 'errors', 'reason'])
+                                'operation', 'locator', 'strict', 'normalized', 'errors', 'reason'])
         writer.writeheader()
         writer.writerows(rows)
     scores = layer['overall']
@@ -28,18 +28,22 @@ def write_tables(folder, layer, baseline=None):
             ops = list(data['by_operation'].values())
             den = sum(o['predicted'] + o['expected'] for o in ops)
             previous['legacy'] = {'f1': 2*sum(o['matches'] for o in ops)/den if den else None}
-    for name in ('legacy', 'loose', 'strict'):
+    for name in ('legacy', 'loose', 'strict', 'normalized'):
         m = scores[name]
         old = previous.get(name, {}).get('f1')
         delta = '—' if None in (old, m['f1']) else f"{100*(m['f1']-old):+.2f} pp"
         lines.append(f"| {name} | {m['tp']} | {m['predicted']} | {m['expected']} | "
                      f"{percent(m['precision'])} | {percent(m['recall'])} | {percent(m['f1'])} | {delta} |")
     lines.extend(['', f"HELD {scores['held']}/{scores['legacy']['predicted']} ({percent(scores['held_rate'])})",
-                  '', '| Ca | Khớp | Sai | Giữ lại | Thiếu | F1 lỏng | F1 chặt |',
-                  '|---|---:|---:|---:|---:|---:|---:|'])
+                  '', '| Ca | Khớp | Sai | Giữ lại | Thiếu | F1 lỏng | F1 chặt | F1 chuẩn hóa |',
+                  '|---|---:|---:|---:|---:|---:|---:|---:|'])
     for case, m in layer['by_case'].items():
         lines.append(f"| {case} | {m['loose']['tp']} | {m['wrong']} | {m['held']} | "
-                     f"{m['missed']} | {percent(m['loose']['f1'])} | {percent(m['strict']['f1'])} |")
+                     f"{m['missed']} | {percent(m['loose']['f1'])} | {percent(m['strict']['f1'])} | {percent(m['normalized']['f1'])} |")
+    lines.extend(['', 'F1 chuẩn hóa giữ cùng thao tác, vị trí và các phía cần so sánh như F1 chặt. '
+                  'Chỉ chuẩn hóa Unicode NFC, vị trí dấu thanh ở cuối âm tiết oa/oe/uy, '
+                  'dấu chấm hoặc chấm phẩy cuối đoạn và dấu hai chấm trước (i) sau chữ cái. '
+                  'Chỉ số này không xác nhận tương đương pháp lý.'])
     ci = layer['ci95']
     lines.extend(['', f"## Khoảng tin cậy 95% trên {len(layer['by_case'])} ca",
                   '', f"Bootstrap theo ca, {ci['samples']} lần, seed {ci['seed']}.",
