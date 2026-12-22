@@ -68,3 +68,12 @@ def bootstrap(by_case, aggregate, *, samples, seed):
         intervals[key] = dict(low=percentile(data, .025), high=percentile(data, .975),
                               defined=len(data))
     return dict(samples=samples, seed=seed, unit='case', intervals=intervals)
+
+
+def kappa(pairs):
+    """Cohen's kappa. Undefined when expected agreement equals one."""
+    n = len(pairs)
+    a, b = Counter(x for x, _ in pairs), Counter(y for _, y in pairs)
+    chance = sum(a[k]*b[k] for k in a)
+    equal = sum(x == y for x, y in pairs)
+    return (n*equal-chance)/(n*n-chance) if n*n != chance else None
