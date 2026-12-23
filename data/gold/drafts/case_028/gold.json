@@ -1,0 +1,1060 @@
+{
+  "case_id": "case_028",
+  "revision": "draft",
+  "sources": {
+    "v1": {
+      "number": "04/2000/NĐ-CP"
+    },
+    "s": {
+      "number": "66/2001/NĐ-CP"
+    },
+    "vbhn": {
+      "number": null
+    }
+  },
+  "scope_note": "Thi hành Luật Đất đai. Bản S không in dấu ngoặc mở, chỉ còn dấu đóng ở cuối nhiều nội dung mới. Khoản 12 Điều 1 của S in lại tên Điều 27 khác tên trong V1, nhưng lệnh chỉ nêu khoản 2 và khoản 4; nhãn chỉ gồm hai khoản này. Ở khoản 14, “đền bù thiệt hại” xuất hiện hai lần trong Điều 20; nhãn thay mọi chỗ, chờ người duyệt chốt quy ước (giống case_023:3). Lệnh chèn cụm từ vào khoản 2 Điều 4 được dựng theo đúng nguyên văn lệnh, không tự thêm dấu phẩy.",
+  "directives": [
+    {
+      "amendment_id": "case_028:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:11",
+          "block:12",
+          "block:13"
+        ],
+        "quote": "1. Điều 1 được sửa đổi, bổ sung như sau:\nĐiều 1. Phạm vi điều chỉnh.\nNghị định này quy định việc thi hành Luật sửa đổi, bổ sung một số điều của Luật Đất đai ngày 02 tháng 12 năm 1998 và Luật sửa đổi, bổ sung một số điều của Luật Đất đai ngày 29 tháng 6 năm 2001 (sau đây gọi chung là Luật Đất đai)''."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 1",
+      "target_unit_ids": [
+        "v1:n2"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 1. Phạm vi điều chỉnh.\nNghị định này quy định việc thi hành Luật sửa đổi, bổ sung một số điều của Luật Đất đai ngày 02 tháng 12 năm 1998.",
+      "after_text": "Điều 1. Phạm vi điều chỉnh.\nNghị định này quy định việc thi hành Luật sửa đổi, bổ sung một số điều của Luật Đất đai ngày 02 tháng 12 năm 1998 và Luật sửa đổi, bổ sung một số điều của Luật Đất đai ngày 29 tháng 6 năm 2001 (sau đây gọi chung là Luật Đất đai)",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:11",
+            "block:12",
+            "block:13"
+          ],
+          "quote": "1. Điều 1 được sửa đổi, bổ sung như sau:\nĐiều 1. Phạm vi điều chỉnh.\nNghị định này quy định việc thi hành Luật sửa đổi, bổ sung một số điều của Luật Đất đai ngày 02 tháng 12 năm 1998 và Luật sửa đổi, bổ sung một số điều của Luật Đất đai ngày 29 tháng 6 năm 2001 (sau đây gọi chung là Luật Đất đai)''."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:11",
+            "block:12"
+          ],
+          "quote": "Điều 1. Phạm vi điều chỉnh.\nNghị định này quy định việc thi hành Luật sửa đổi, bổ sung một số điều của Luật Đất đai ngày 02 tháng 12 năm 1998."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:2",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:14",
+          "block:15",
+          "block:16",
+          "block:17",
+          "block:18",
+          "block:19",
+          "block:20",
+          "block:21",
+          "block:22",
+          "block:23",
+          "block:24",
+          "block:25",
+          "block:26",
+          "block:27",
+          "block:28",
+          "block:29",
+          "block:30",
+          "block:31"
+        ],
+        "quote": "2. Điều 2 được sửa đổi, bổ sung như sau:\nĐiều 2. Thẩm quyền giao đất, cho thuê đất.\nThẩm quyền giao đất, cho thuê đất được quy định như sau:\n1. Thẩm quyền giao đất, cho thuê đất để sử dụng vào mục đích không phải sản xuất nông nghiệp, lâm nghiệp, làm muối được thực hiện theo quy định tại Điều 23 và Điều 80 của Luật Đất đai như sau:\na) Chính phủ quyết định giao đất trong các trường hợp sau đây:\nGiao đất có thu tiền sử dụng đất để tạo vốn xây dựng cơ sở hạ tầng theo dự án;\nGiao đất để sử dụng vào mục đích quốc phòng, an ninh.\nb) Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương quyết định giao đất, cho thuê đất cho các đối tượng sau đây:\nTổ chức sử dụng đất;\nHộ gia đình, cá nhân sử dụng đất tại nội thành, nội thị xã;\nCơ quan đại diện ngoại giao, cơ quan lãnh sự, cơ quan đại diện khác có chức năng ngoại giao của nước ngoài tại Việt Nam; cơ quan đại diện các tổ chức của Liên hiệp quốc; cơ quan, tổ chức liên Chính phủ, cơ quan đại diện của tổ chức liên Chính phủ tại Việt Nam;\nTổ chức, cá nhân nước ngoài và người Việt Nam định cư ở nước ngoài đầu tư vào Việt Nam.\nc) Ủy ban nhân dân huyện, thị xã, thành phố thuộc tỉnh quyết định giao đất, cho thuê đất cho hộ gia đình, cá nhân, trừ trường hợp quy định tại điểm b khoản này.\n2. Thẩm quyền giao đất, cho thuê đất để sử dụng vào mục đích sản xuất nông nghiệp, lâm nghiệp, làm muối được thực hiện theo quy định tại Điều 24 của Luật Đất đai như sau:\na) Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương quyết định giao đất, cho thuê đất cho tổ chức kinh tế sử dụng đất;\nb) Ủy ban nhân dân huyện, quận, thị xã, thành phố thuộc tỉnh quyết định giao đất, cho thuê đất cho hộ gia đình, cá nhân;\nc) Ủy ban nhân dân xã, phường, thị trấn cho thuê đất thuộc quỹ đất công ích của xã, phường, thị trấn.\n3. Trường hợp tổ chức, hộ gia đình, cá nhân sử dụng đất đã có quyết định giao đất, cho thuê đất trước ngày 01 tháng 10 năm 2001 của cơ quan nhà nước có thẩm quyền mà có điều chỉnh, bổ sung thì thẩm quyền điều chỉnh, bổ sung quyết định giao đất cho thuê đất được thực hiện theo thẩm quyền giao đất, cho thuê đất quy định tại khoản 1 và khoản 2 Điều này''."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 2",
+      "target_unit_ids": [
+        "v1:n3"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 2. Thẩm quyền cho thuê đất.\n1. Cơ quan có thẩm quyền giao đất quy định tại khoản 3 Điều 23 và Điều 24 của Luật Đất đai là cơ quan có thẩm quyền cho thuê đất.\nTrong trường hợp cho thuê đất sử dụng vào mục đích nông nghiệp, nuôi trồng thuỷ sản, làm muối, thì thực hiện theo quy định tại khoản 5 Điều 1 của Nghị định số 85/1999/NĐ-CP ngày 28 tháng 8 năm 1999 của Chính phủ về sửa đổi, bổ sung một số điều của bản Quy định về việc giao đất nông nghiệp cho hộ gia đình, cá nhân sử dụng ổn định, lâu dài vào mục đích sản xuất nông nghiệp và bổ sung việc giao đất làm muối cho hộ gia đình và cá nhân sử dụng ổn định lâu dài (gọi tắt là Nghị định số 85/1999/NĐ-CP của Chính phủ); trong trường hợp cho thuê đất sử dụng vào mục đích lâm nghiệp, thì được thực hiện theo quy định tại Điều 16 của Nghị định số 163/1999/NĐ-CP ngày 16 tháng 11 năm 1999 của Chính phủ về việc giao đất, cho thuê đất lâm nghiệp cho tổ chức, hộ gia đình và cá nhân sử dụng ổn định, lâu dài vào mục đích lâm nghiệp (gọi tắt là Nghị định số 163/1999/NĐ-CP của Chính phủ).\n2. Trình tự cho thuê đất để thực hiện dự án như trình tự giao đất quy định tại Điều 19 và Điều 20 của Nghị định này.",
+      "after_text": "Điều 2. Thẩm quyền giao đất, cho thuê đất.\nThẩm quyền giao đất, cho thuê đất được quy định như sau:\n1. Thẩm quyền giao đất, cho thuê đất để sử dụng vào mục đích không phải sản xuất nông nghiệp, lâm nghiệp, làm muối được thực hiện theo quy định tại Điều 23 và Điều 80 của Luật Đất đai như sau:\na) Chính phủ quyết định giao đất trong các trường hợp sau đây:\nGiao đất có thu tiền sử dụng đất để tạo vốn xây dựng cơ sở hạ tầng theo dự án;\nGiao đất để sử dụng vào mục đích quốc phòng, an ninh.\nb) Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương quyết định giao đất, cho thuê đất cho các đối tượng sau đây:\nTổ chức sử dụng đất;\nHộ gia đình, cá nhân sử dụng đất tại nội thành, nội thị xã;\nCơ quan đại diện ngoại giao, cơ quan lãnh sự, cơ quan đại diện khác có chức năng ngoại giao của nước ngoài tại Việt Nam; cơ quan đại diện các tổ chức của Liên hiệp quốc; cơ quan, tổ chức liên Chính phủ, cơ quan đại diện của tổ chức liên Chính phủ tại Việt Nam;\nTổ chức, cá nhân nước ngoài và người Việt Nam định cư ở nước ngoài đầu tư vào Việt Nam.\nc) Ủy ban nhân dân huyện, thị xã, thành phố thuộc tỉnh quyết định giao đất, cho thuê đất cho hộ gia đình, cá nhân, trừ trường hợp quy định tại điểm b khoản này.\n2. Thẩm quyền giao đất, cho thuê đất để sử dụng vào mục đích sản xuất nông nghiệp, lâm nghiệp, làm muối được thực hiện theo quy định tại Điều 24 của Luật Đất đai như sau:\na) Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương quyết định giao đất, cho thuê đất cho tổ chức kinh tế sử dụng đất;\nb) Ủy ban nhân dân huyện, quận, thị xã, thành phố thuộc tỉnh quyết định giao đất, cho thuê đất cho hộ gia đình, cá nhân;\nc) Ủy ban nhân dân xã, phường, thị trấn cho thuê đất thuộc quỹ đất công ích của xã, phường, thị trấn.\n3. Trường hợp tổ chức, hộ gia đình, cá nhân sử dụng đất đã có quyết định giao đất, cho thuê đất trước ngày 01 tháng 10 năm 2001 của cơ quan nhà nước có thẩm quyền mà có điều chỉnh, bổ sung thì thẩm quyền điều chỉnh, bổ sung quyết định giao đất cho thuê đất được thực hiện theo thẩm quyền giao đất, cho thuê đất quy định tại khoản 1 và khoản 2 Điều này",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:14",
+            "block:15",
+            "block:16",
+            "block:17",
+            "block:18",
+            "block:19",
+            "block:20",
+            "block:21",
+            "block:22",
+            "block:23",
+            "block:24",
+            "block:25",
+            "block:26",
+            "block:27",
+            "block:28",
+            "block:29",
+            "block:30",
+            "block:31"
+          ],
+          "quote": "2. Điều 2 được sửa đổi, bổ sung như sau:\nĐiều 2. Thẩm quyền giao đất, cho thuê đất.\nThẩm quyền giao đất, cho thuê đất được quy định như sau:\n1. Thẩm quyền giao đất, cho thuê đất để sử dụng vào mục đích không phải sản xuất nông nghiệp, lâm nghiệp, làm muối được thực hiện theo quy định tại Điều 23 và Điều 80 của Luật Đất đai như sau:\na) Chính phủ quyết định giao đất trong các trường hợp sau đây:\nGiao đất có thu tiền sử dụng đất để tạo vốn xây dựng cơ sở hạ tầng theo dự án;\nGiao đất để sử dụng vào mục đích quốc phòng, an ninh.\nb) Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương quyết định giao đất, cho thuê đất cho các đối tượng sau đây:\nTổ chức sử dụng đất;\nHộ gia đình, cá nhân sử dụng đất tại nội thành, nội thị xã;\nCơ quan đại diện ngoại giao, cơ quan lãnh sự, cơ quan đại diện khác có chức năng ngoại giao của nước ngoài tại Việt Nam; cơ quan đại diện các tổ chức của Liên hiệp quốc; cơ quan, tổ chức liên Chính phủ, cơ quan đại diện của tổ chức liên Chính phủ tại Việt Nam;\nTổ chức, cá nhân nước ngoài và người Việt Nam định cư ở nước ngoài đầu tư vào Việt Nam.\nc) Ủy ban nhân dân huyện, thị xã, thành phố thuộc tỉnh quyết định giao đất, cho thuê đất cho hộ gia đình, cá nhân, trừ trường hợp quy định tại điểm b khoản này.\n2. Thẩm quyền giao đất, cho thuê đất để sử dụng vào mục đích sản xuất nông nghiệp, lâm nghiệp, làm muối được thực hiện theo quy định tại Điều 24 của Luật Đất đai như sau:\na) Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương quyết định giao đất, cho thuê đất cho tổ chức kinh tế sử dụng đất;\nb) Ủy ban nhân dân huyện, quận, thị xã, thành phố thuộc tỉnh quyết định giao đất, cho thuê đất cho hộ gia đình, cá nhân;\nc) Ủy ban nhân dân xã, phường, thị trấn cho thuê đất thuộc quỹ đất công ích của xã, phường, thị trấn.\n3. Trường hợp tổ chức, hộ gia đình, cá nhân sử dụng đất đã có quyết định giao đất, cho thuê đất trước ngày 01 tháng 10 năm 2001 của cơ quan nhà nước có thẩm quyền mà có điều chỉnh, bổ sung thì thẩm quyền điều chỉnh, bổ sung quyết định giao đất cho thuê đất được thực hiện theo thẩm quyền giao đất, cho thuê đất quy định tại khoản 1 và khoản 2 Điều này''."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:13",
+            "block:14",
+            "block:15",
+            "block:16"
+          ],
+          "quote": "Điều 2. Thẩm quyền cho thuê đất.\n1. Cơ quan có thẩm quyền giao đất quy định tại khoản 3 Điều 23 và Điều 24 của Luật Đất đai là cơ quan có thẩm quyền cho thuê đất.\nTrong trường hợp cho thuê đất sử dụng vào mục đích nông nghiệp, nuôi trồng thuỷ sản, làm muối, thì thực hiện theo quy định tại khoản 5 Điều 1 của Nghị định số 85/1999/NĐ-CP ngày 28 tháng 8 năm 1999 của Chính phủ về sửa đổi, bổ sung một số điều của bản Quy định về việc giao đất nông nghiệp cho hộ gia đình, cá nhân sử dụng ổn định, lâu dài vào mục đích sản xuất nông nghiệp và bổ sung việc giao đất làm muối cho hộ gia đình và cá nhân sử dụng ổn định lâu dài (gọi tắt là Nghị định số 85/1999/NĐ-CP của Chính phủ); trong trường hợp cho thuê đất sử dụng vào mục đích lâm nghiệp, thì được thực hiện theo quy định tại Điều 16 của Nghị định số 163/1999/NĐ-CP ngày 16 tháng 11 năm 1999 của Chính phủ về việc giao đất, cho thuê đất lâm nghiệp cho tổ chức, hộ gia đình và cá nhân sử dụng ổn định, lâu dài vào mục đích lâm nghiệp (gọi tắt là Nghị định số 163/1999/NĐ-CP của Chính phủ).\n2. Trình tự cho thuê đất để thực hiện dự án như trình tự giao đất quy định tại Điều 19 và Điều 20 của Nghị định này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:3",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:32",
+          "block:33",
+          "block:34"
+        ],
+        "quote": "3. Bổ sung Điều 2a như sau:\nĐiều 2a. Thẩm quyền chấp thuận về địa điểm, diện tích đất đối với những dự án đầu tư không sử dụng vốn ngân sách nhà nước quy định tại Điều 19 của Luật Đất đai.\nCơ quan có thẩm quyền chấp thuận về địa điểm, diện tích đất đối với những dự án đầu tư không sử dụng vốn ngân sách nhà nước để làm căn cứ quyết định giao đất, cho thuê đất là cơ quan nhà nước có thẩm quyền giao đất, cho thuê đất quy định tại khoản 2 Điều này\"."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 2a",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "Điều 2a. Thẩm quyền chấp thuận về địa điểm, diện tích đất đối với những dự án đầu tư không sử dụng vốn ngân sách nhà nước quy định tại Điều 19 của Luật Đất đai.\nCơ quan có thẩm quyền chấp thuận về địa điểm, diện tích đất đối với những dự án đầu tư không sử dụng vốn ngân sách nhà nước để làm căn cứ quyết định giao đất, cho thuê đất là cơ quan nhà nước có thẩm quyền giao đất, cho thuê đất quy định tại khoản 2 Điều này",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:32",
+            "block:33",
+            "block:34"
+          ],
+          "quote": "3. Bổ sung Điều 2a như sau:\nĐiều 2a. Thẩm quyền chấp thuận về địa điểm, diện tích đất đối với những dự án đầu tư không sử dụng vốn ngân sách nhà nước quy định tại Điều 19 của Luật Đất đai.\nCơ quan có thẩm quyền chấp thuận về địa điểm, diện tích đất đối với những dự án đầu tư không sử dụng vốn ngân sách nhà nước để làm căn cứ quyết định giao đất, cho thuê đất là cơ quan nhà nước có thẩm quyền giao đất, cho thuê đất quy định tại khoản 2 Điều này\"."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:4",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:35",
+          "block:36",
+          "block:37",
+          "block:38",
+          "block:39",
+          "block:40",
+          "block:41",
+          "block:42",
+          "block:43"
+        ],
+        "quote": "4. Khoản 3 và khoản 4 Điều 3 được sửa đổi, bổ sung như sau:\n3. Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Tổ chức trong nước sử dụng đất;\nb) Nhà chùa, nhà thờ, thánh thất tôn giáo;\nc) Tổ chức, cá nhân nước ngoài sử dụng đất tại Việt Nam.\n4. ủy ban nhân dân huyện, quận, thị xã, thành phố thuộc tỉnh cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Hộ gia đình, cá nhân sử dụng đất;\nb) Cộng đồng dân cư sử dụng đất có các công trình như: đình, đền, miếu, am, từ đường, nhà thờ họ hoặc các công trình khác phục vụ lợi ích công cộng của cộng đồng;\nc) Người Việt Nam định cư ở nước ngoài được phép mua nhà ở gắn liền với quyền sử dụng đất ở tại Việt Nam''."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 3 / khoản 3",
+      "target_unit_ids": [
+        "v1:n9"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "3. Uỷ ban nhân dân cấp tỉnh cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Tổ chức sử dụng đất;\nb) Hộ gia đình, cá nhân sử dụng các loại đất tại nội thành phố, nội thị xã và đất ở, đất chuyên dùng tại thị trấn;\nc) Nhà thờ, nhà chùa, thánh thất tôn giáo;\nd) Cộng đồng dân cư sử dụng đất có công trình như: đình, đền, miếu, am, từ đường, nhà thờ họ tại đô thị.",
+      "after_text": "3. Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Tổ chức trong nước sử dụng đất;\nb) Nhà chùa, nhà thờ, thánh thất tôn giáo;\nc) Tổ chức, cá nhân nước ngoài sử dụng đất tại Việt Nam.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:35",
+            "block:36",
+            "block:37",
+            "block:38",
+            "block:39",
+            "block:40",
+            "block:41",
+            "block:42",
+            "block:43"
+          ],
+          "quote": "4. Khoản 3 và khoản 4 Điều 3 được sửa đổi, bổ sung như sau:\n3. Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Tổ chức trong nước sử dụng đất;\nb) Nhà chùa, nhà thờ, thánh thất tôn giáo;\nc) Tổ chức, cá nhân nước ngoài sử dụng đất tại Việt Nam.\n4. ủy ban nhân dân huyện, quận, thị xã, thành phố thuộc tỉnh cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Hộ gia đình, cá nhân sử dụng đất;\nb) Cộng đồng dân cư sử dụng đất có các công trình như: đình, đền, miếu, am, từ đường, nhà thờ họ hoặc các công trình khác phục vụ lợi ích công cộng của cộng đồng;\nc) Người Việt Nam định cư ở nước ngoài được phép mua nhà ở gắn liền với quyền sử dụng đất ở tại Việt Nam''."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:22",
+            "block:23",
+            "block:24",
+            "block:25",
+            "block:26"
+          ],
+          "quote": "3. Uỷ ban nhân dân cấp tỉnh cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Tổ chức sử dụng đất;\nb) Hộ gia đình, cá nhân sử dụng các loại đất tại nội thành phố, nội thị xã và đất ở, đất chuyên dùng tại thị trấn;\nc) Nhà thờ, nhà chùa, thánh thất tôn giáo;\nd) Cộng đồng dân cư sử dụng đất có công trình như: đình, đền, miếu, am, từ đường, nhà thờ họ tại đô thị."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:5",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:35",
+          "block:36",
+          "block:37",
+          "block:38",
+          "block:39",
+          "block:40",
+          "block:41",
+          "block:42",
+          "block:43"
+        ],
+        "quote": "4. Khoản 3 và khoản 4 Điều 3 được sửa đổi, bổ sung như sau:\n3. Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Tổ chức trong nước sử dụng đất;\nb) Nhà chùa, nhà thờ, thánh thất tôn giáo;\nc) Tổ chức, cá nhân nước ngoài sử dụng đất tại Việt Nam.\n4. ủy ban nhân dân huyện, quận, thị xã, thành phố thuộc tỉnh cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Hộ gia đình, cá nhân sử dụng đất;\nb) Cộng đồng dân cư sử dụng đất có các công trình như: đình, đền, miếu, am, từ đường, nhà thờ họ hoặc các công trình khác phục vụ lợi ích công cộng của cộng đồng;\nc) Người Việt Nam định cư ở nước ngoài được phép mua nhà ở gắn liền với quyền sử dụng đất ở tại Việt Nam''."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 3 / khoản 4",
+      "target_unit_ids": [
+        "v1:n14"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "4. ủy ban nhân dân cấp huyện cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Hộ gia đình, cá nhân sử dụng đất vào mục đích sản xuất nông nghiệp, lâm nghiệp, nuôi trồng thuỷ sản, làm muối tại nông thôn và tại thị trấn;\nb) Hộ gia đình, cá nhân sử dụng đất ở, đất chuyên dùng tại nông thôn;\nc) Cộng đồng dân cư sử dụng đất có công trình như: đình, đền, miếu, am, từ đường, nhà thờ họ tại nông thôn.",
+      "after_text": "4. ủy ban nhân dân huyện, quận, thị xã, thành phố thuộc tỉnh cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Hộ gia đình, cá nhân sử dụng đất;\nb) Cộng đồng dân cư sử dụng đất có các công trình như: đình, đền, miếu, am, từ đường, nhà thờ họ hoặc các công trình khác phục vụ lợi ích công cộng của cộng đồng;\nc) Người Việt Nam định cư ở nước ngoài được phép mua nhà ở gắn liền với quyền sử dụng đất ở tại Việt Nam",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:35",
+            "block:36",
+            "block:37",
+            "block:38",
+            "block:39",
+            "block:40",
+            "block:41",
+            "block:42",
+            "block:43"
+          ],
+          "quote": "4. Khoản 3 và khoản 4 Điều 3 được sửa đổi, bổ sung như sau:\n3. Ủy ban nhân dân tỉnh, thành phố trực thuộc Trung ương cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Tổ chức trong nước sử dụng đất;\nb) Nhà chùa, nhà thờ, thánh thất tôn giáo;\nc) Tổ chức, cá nhân nước ngoài sử dụng đất tại Việt Nam.\n4. ủy ban nhân dân huyện, quận, thị xã, thành phố thuộc tỉnh cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Hộ gia đình, cá nhân sử dụng đất;\nb) Cộng đồng dân cư sử dụng đất có các công trình như: đình, đền, miếu, am, từ đường, nhà thờ họ hoặc các công trình khác phục vụ lợi ích công cộng của cộng đồng;\nc) Người Việt Nam định cư ở nước ngoài được phép mua nhà ở gắn liền với quyền sử dụng đất ở tại Việt Nam''."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:27",
+            "block:28",
+            "block:29",
+            "block:30"
+          ],
+          "quote": "4. ủy ban nhân dân cấp huyện cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Hộ gia đình, cá nhân sử dụng đất vào mục đích sản xuất nông nghiệp, lâm nghiệp, nuôi trồng thuỷ sản, làm muối tại nông thôn và tại thị trấn;\nb) Hộ gia đình, cá nhân sử dụng đất ở, đất chuyên dùng tại nông thôn;\nc) Cộng đồng dân cư sử dụng đất có công trình như: đình, đền, miếu, am, từ đường, nhà thờ họ tại nông thôn."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:6",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:44",
+          "block:45",
+          "block:46"
+        ],
+        "quote": "5. Điểm c khoản 2 Điều 5 được bổ sung như sau:\nc) Trường hợp tổ chức kinh tế, hộ gia đình, cá nhân nhận chuyển nhượng quyền sử dụng đất nông nghiệp, đất nuôi trồng thủy sản, đất lâm nghiệp, đất làm muối, kèm theo chuyển mục đích sử dụng đất được cơ quan nhà nước có thẩm quyền cho phép thì thời hạn sử dụng đất được tính theo thời hạn của dự án được cơ quan nhà nước có thẩm quyền phê duyệt hoặc chấp thuận nhưng không quá 50 năm. Riêng trường hợp hộ gia đình, cá nhân nhận chuyển nhượng quyền sử dụng đất nông nghiệp, đất lâm nghiệp được cơ quan nhà nước có thẩm quyền cho phép chuyển mục đích sang làm đất ở hoặc đất chuyên dùng thì thời hạn sử dụng đất là ổn định lâu dài.\nĐối với diện tích đất nông nghiệp vượt hạn mức của hộ gia đình do nhận chuyển quyền sử dụng đất quy định tại Điều 22 của Luật Đất đai thì thời hạn thuê đất được thực hiện theo hợp đồng thuê đất nhưng không quá 20 năm đối với đất nông nghiệp trồng cây hàng năm, đất nuôi trồng thủy sản và 50 năm đối với đất nông nghiệp trồng cây lâu năm''."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 5 / khoản 2 / điểm c",
+      "target_unit_ids": [
+        "v1:n30"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "c) Trường hợp tổ chức kinh tế, hộ gia đình, cá nhân nhận chuyển nhượng quyền sử dụng đất nông nghiệp, đất lâm nghiệp, kèm theo chuyển mục đích sử dụng đất được cơ quan nhà nước có thẩm quyền cho phép thì thời hạn sử dụng đất được tính theo thời hạn của dự án được cơ quan nhà nước có thẩm quyền phê duyệt hoặc chấp thuận nhưng không quá 50 năm. Riêng trường hợp hộ gia đình, cá nhân nhận chuyển nhượng quyền sử dụng đất nông nghiệp, đất lâm nghiệp được cơ quan nhà nước có thẩm quyền cho phép chuyển mục đích sang làm đất ở thì thời hạn sử dụng đất là ổn định lâu dài.",
+      "after_text": "c) Trường hợp tổ chức kinh tế, hộ gia đình, cá nhân nhận chuyển nhượng quyền sử dụng đất nông nghiệp, đất nuôi trồng thủy sản, đất lâm nghiệp, đất làm muối, kèm theo chuyển mục đích sử dụng đất được cơ quan nhà nước có thẩm quyền cho phép thì thời hạn sử dụng đất được tính theo thời hạn của dự án được cơ quan nhà nước có thẩm quyền phê duyệt hoặc chấp thuận nhưng không quá 50 năm. Riêng trường hợp hộ gia đình, cá nhân nhận chuyển nhượng quyền sử dụng đất nông nghiệp, đất lâm nghiệp được cơ quan nhà nước có thẩm quyền cho phép chuyển mục đích sang làm đất ở hoặc đất chuyên dùng thì thời hạn sử dụng đất là ổn định lâu dài.\nĐối với diện tích đất nông nghiệp vượt hạn mức của hộ gia đình do nhận chuyển quyền sử dụng đất quy định tại Điều 22 của Luật Đất đai thì thời hạn thuê đất được thực hiện theo hợp đồng thuê đất nhưng không quá 20 năm đối với đất nông nghiệp trồng cây hàng năm, đất nuôi trồng thủy sản và 50 năm đối với đất nông nghiệp trồng cây lâu năm",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:44",
+            "block:45",
+            "block:46"
+          ],
+          "quote": "5. Điểm c khoản 2 Điều 5 được bổ sung như sau:\nc) Trường hợp tổ chức kinh tế, hộ gia đình, cá nhân nhận chuyển nhượng quyền sử dụng đất nông nghiệp, đất nuôi trồng thủy sản, đất lâm nghiệp, đất làm muối, kèm theo chuyển mục đích sử dụng đất được cơ quan nhà nước có thẩm quyền cho phép thì thời hạn sử dụng đất được tính theo thời hạn của dự án được cơ quan nhà nước có thẩm quyền phê duyệt hoặc chấp thuận nhưng không quá 50 năm. Riêng trường hợp hộ gia đình, cá nhân nhận chuyển nhượng quyền sử dụng đất nông nghiệp, đất lâm nghiệp được cơ quan nhà nước có thẩm quyền cho phép chuyển mục đích sang làm đất ở hoặc đất chuyên dùng thì thời hạn sử dụng đất là ổn định lâu dài.\nĐối với diện tích đất nông nghiệp vượt hạn mức của hộ gia đình do nhận chuyển quyền sử dụng đất quy định tại Điều 22 của Luật Đất đai thì thời hạn thuê đất được thực hiện theo hợp đồng thuê đất nhưng không quá 20 năm đối với đất nông nghiệp trồng cây hàng năm, đất nuôi trồng thủy sản và 50 năm đối với đất nông nghiệp trồng cây lâu năm''."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:44"
+          ],
+          "quote": "c) Trường hợp tổ chức kinh tế, hộ gia đình, cá nhân nhận chuyển nhượng quyền sử dụng đất nông nghiệp, đất lâm nghiệp, kèm theo chuyển mục đích sử dụng đất được cơ quan nhà nước có thẩm quyền cho phép thì thời hạn sử dụng đất được tính theo thời hạn của dự án được cơ quan nhà nước có thẩm quyền phê duyệt hoặc chấp thuận nhưng không quá 50 năm. Riêng trường hợp hộ gia đình, cá nhân nhận chuyển nhượng quyền sử dụng đất nông nghiệp, đất lâm nghiệp được cơ quan nhà nước có thẩm quyền cho phép chuyển mục đích sang làm đất ở thì thời hạn sử dụng đất là ổn định lâu dài."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:7",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:47",
+          "block:48",
+          "block:49",
+          "block:50"
+        ],
+        "quote": "6. Điều 11 được sửa đổi, bổ sung như sau:\nĐiều 11. Quản lý, sử dụng đất hoang hóa, đất chưa sử dụng.\nĐối với những xã, phường, thị trấn có diện tích đất thùng đào, thùng đấu, các đoạn sông cụt, kênh, rạch, đê, đập, đường giao thông, sân phơi, nhà kho, nhà xưởng, trại chăn nuôi và các loại đất chuyên dùng khác không sử dụng, đất mới bồi ven sông, ven biển, đất hoang hóa, đất chưa sử dụng, thì ủy ban nhân dân cấp xã có trách nhiệm quản lý diện tích đất đó để đưa vào sử dụng theo quy hoạch, kế hoạch sử dụng đất đai.\nThẩm quyền giao đất, cho thuê đất này vào mục đích sản xuất kinh doanh, làm nhà ở thực hiện theo quy định tại khoản 2 Điều này; thời hạn sử dụng đất được xác định theo dự án đầu tư, hoặc đơn xin giao đất, thuê đất''."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 11",
+      "target_unit_ids": [
+        "v1:n67"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 11. Quản lý, sử dụng đất hoang hoá, đất chưa sử dụng.\nĐối với những xã, phường, thị trấn có diện tích đất thùng đào, thùng đấu, các đoạn sông cụt, kênh, rạch, đê, đập, đường giao thông không sử dụng, đất mới bồi ven sông, ven biển, đất hoang hóa, đất chưa sử dụng, thì ủy ban nhân dân cấp xã có trách nhiệm quản lý diện tích đất đó.\nThẩm quyền giao đất, cho thuê đất, thời hạn sử dụng đất này vào mục đích sản xuất, kinh doanh thực hiện theo quy định tại Điều 20, 23, 24 của Luật Đất đai và Điều 2, Điều 5 của Nghị định này.",
+      "after_text": "Điều 11. Quản lý, sử dụng đất hoang hóa, đất chưa sử dụng.\nĐối với những xã, phường, thị trấn có diện tích đất thùng đào, thùng đấu, các đoạn sông cụt, kênh, rạch, đê, đập, đường giao thông, sân phơi, nhà kho, nhà xưởng, trại chăn nuôi và các loại đất chuyên dùng khác không sử dụng, đất mới bồi ven sông, ven biển, đất hoang hóa, đất chưa sử dụng, thì ủy ban nhân dân cấp xã có trách nhiệm quản lý diện tích đất đó để đưa vào sử dụng theo quy hoạch, kế hoạch sử dụng đất đai.\nThẩm quyền giao đất, cho thuê đất này vào mục đích sản xuất kinh doanh, làm nhà ở thực hiện theo quy định tại khoản 2 Điều này; thời hạn sử dụng đất được xác định theo dự án đầu tư, hoặc đơn xin giao đất, thuê đất",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:47",
+            "block:48",
+            "block:49",
+            "block:50"
+          ],
+          "quote": "6. Điều 11 được sửa đổi, bổ sung như sau:\nĐiều 11. Quản lý, sử dụng đất hoang hóa, đất chưa sử dụng.\nĐối với những xã, phường, thị trấn có diện tích đất thùng đào, thùng đấu, các đoạn sông cụt, kênh, rạch, đê, đập, đường giao thông, sân phơi, nhà kho, nhà xưởng, trại chăn nuôi và các loại đất chuyên dùng khác không sử dụng, đất mới bồi ven sông, ven biển, đất hoang hóa, đất chưa sử dụng, thì ủy ban nhân dân cấp xã có trách nhiệm quản lý diện tích đất đó để đưa vào sử dụng theo quy hoạch, kế hoạch sử dụng đất đai.\nThẩm quyền giao đất, cho thuê đất này vào mục đích sản xuất kinh doanh, làm nhà ở thực hiện theo quy định tại khoản 2 Điều này; thời hạn sử dụng đất được xác định theo dự án đầu tư, hoặc đơn xin giao đất, thuê đất''."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:85",
+            "block:86",
+            "block:87"
+          ],
+          "quote": "Điều 11. Quản lý, sử dụng đất hoang hoá, đất chưa sử dụng.\nĐối với những xã, phường, thị trấn có diện tích đất thùng đào, thùng đấu, các đoạn sông cụt, kênh, rạch, đê, đập, đường giao thông không sử dụng, đất mới bồi ven sông, ven biển, đất hoang hóa, đất chưa sử dụng, thì ủy ban nhân dân cấp xã có trách nhiệm quản lý diện tích đất đó.\nThẩm quyền giao đất, cho thuê đất, thời hạn sử dụng đất này vào mục đích sản xuất, kinh doanh thực hiện theo quy định tại Điều 20, 23, 24 của Luật Đất đai và Điều 2, Điều 5 của Nghị định này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:8",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:51",
+          "block:52",
+          "block:53",
+          "block:54"
+        ],
+        "quote": "7. Điều 12 được sửa đổi, bổ sung như sau:\nĐiều 12. Quyền của tổ chức được Nhà nước giao đất không thu tiền sử dụng đất.\n1. Tổ chức được Nhà nước giao đất không thu tiền sử dụng đất được hưởng các quyền quy định tại các khoản 1, 2, 4, 5, 6 và 8 Điều 73 của Luật Đất đai. Đối với tổ chức kinh tế sử dụng đất quy định tại điểm d khoản 1 Điều 7 của Nghị định số 04/2000/NĐ-CP ngày 11 tháng 02 năm 2000 của Chính phủ còn có quyền thế chấp, bảo lãnh bằng tài sản thuộc sở hữu của mình gắn liền với quyền sử dụng đất để vay vốn tại tổ chức tín dụng được phép hoạt động tại Việt Nam.\n2. Đối với doanh nghiệp nhà nước sử dụng đất nông nghiệp, đất lâm nghiệp, đất nuôi trồng thủy sản, đất làm muối do Nhà nước giao trước ngày 01 tháng 01 năm 1999, ngoài các quyền quy định tại khoản 1 Điều này còn có quyền thế chấp tài sản thuộc sở hữu của mình gắn liền với quyền sử dụng đất đó tại tổ chức tín dụng được phép hoạt động tại Việt Nam để vay vốn sản xuất, kinh doanh; góp vốn bằng giá trị quyền sử dụng đất để hợp tác sản xuất, kinh doanh với tổ chức, cá nhân trong nước, tổ chức, cá nhân nước ngoài để tiếp tục sử dụng vào mục đích sản xuất nông nghiệp, lâm nghiệp, nuôi trồng thủy sản, làm muối, mở rộng công nghiệp chế biến, dịch vụ nhằm phát triển sản xuất''."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 12",
+      "target_unit_ids": [
+        "v1:n68"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 12. Quyền của tổ chức được Nhà nước giao đất không thu tiền sử dụng đất.\n1. Tổ chức được Nhà nước giao đất không thu tiền sử dụng đất được hưởng các quyền quy định tại các khoản 1, 2, 4, 5, 6 và 8 Điều 73 của Luật Đất đai. Đối với tổ chức kinh tế sử dụng đất quy định tại điểm d khoản 1 Điều 7 của Nghị định này còn có quyền thế chấp giá trị tài sản thuộc sở hữu của mình gắn liền với quyền sử dụng đất để vay vốn theo quy định của pháp luật.\n2. Đối với doanh nghiệp nhà nước sử dụng đất nông nghiệp, lâm nghiệp, nuôi trồng thuỷ sản, làm muối do Nhà nước giao trước ngày 01 tháng 01 năm 1999, ngoài các quyền quy định tại khoản 1 Điều này còn có quyền thế chấp tài sản thuộc sở hữu của mình gắn liền với quyền sử dụng đất đó tại tổ chức tín dụng Việt Nam để vay vốn sản xuất, kinh doanh; góp vốn bằng giá trị quyền sử dụng đất để hợp tác sản xuất, kinh doanh với tổ chức, cá nhân trong nước, tổ chức, cá nhân nước ngoài để tiếp tục sử dụng vào mục đích sản xuất nông nghiệp, lâm nghiệp, nuôi trồng thuỷ sản, làm muối, mở rộng công nghiệp chế biến, dịch vụ nhằm phát triển sản xuất.",
+      "after_text": "Điều 12. Quyền của tổ chức được Nhà nước giao đất không thu tiền sử dụng đất.\n1. Tổ chức được Nhà nước giao đất không thu tiền sử dụng đất được hưởng các quyền quy định tại các khoản 1, 2, 4, 5, 6 và 8 Điều 73 của Luật Đất đai. Đối với tổ chức kinh tế sử dụng đất quy định tại điểm d khoản 1 Điều 7 của Nghị định số 04/2000/NĐ-CP ngày 11 tháng 02 năm 2000 của Chính phủ còn có quyền thế chấp, bảo lãnh bằng tài sản thuộc sở hữu của mình gắn liền với quyền sử dụng đất để vay vốn tại tổ chức tín dụng được phép hoạt động tại Việt Nam.\n2. Đối với doanh nghiệp nhà nước sử dụng đất nông nghiệp, đất lâm nghiệp, đất nuôi trồng thủy sản, đất làm muối do Nhà nước giao trước ngày 01 tháng 01 năm 1999, ngoài các quyền quy định tại khoản 1 Điều này còn có quyền thế chấp tài sản thuộc sở hữu của mình gắn liền với quyền sử dụng đất đó tại tổ chức tín dụng được phép hoạt động tại Việt Nam để vay vốn sản xuất, kinh doanh; góp vốn bằng giá trị quyền sử dụng đất để hợp tác sản xuất, kinh doanh với tổ chức, cá nhân trong nước, tổ chức, cá nhân nước ngoài để tiếp tục sử dụng vào mục đích sản xuất nông nghiệp, lâm nghiệp, nuôi trồng thủy sản, làm muối, mở rộng công nghiệp chế biến, dịch vụ nhằm phát triển sản xuất",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:51",
+            "block:52",
+            "block:53",
+            "block:54"
+          ],
+          "quote": "7. Điều 12 được sửa đổi, bổ sung như sau:\nĐiều 12. Quyền của tổ chức được Nhà nước giao đất không thu tiền sử dụng đất.\n1. Tổ chức được Nhà nước giao đất không thu tiền sử dụng đất được hưởng các quyền quy định tại các khoản 1, 2, 4, 5, 6 và 8 Điều 73 của Luật Đất đai. Đối với tổ chức kinh tế sử dụng đất quy định tại điểm d khoản 1 Điều 7 của Nghị định số 04/2000/NĐ-CP ngày 11 tháng 02 năm 2000 của Chính phủ còn có quyền thế chấp, bảo lãnh bằng tài sản thuộc sở hữu của mình gắn liền với quyền sử dụng đất để vay vốn tại tổ chức tín dụng được phép hoạt động tại Việt Nam.\n2. Đối với doanh nghiệp nhà nước sử dụng đất nông nghiệp, đất lâm nghiệp, đất nuôi trồng thủy sản, đất làm muối do Nhà nước giao trước ngày 01 tháng 01 năm 1999, ngoài các quyền quy định tại khoản 1 Điều này còn có quyền thế chấp tài sản thuộc sở hữu của mình gắn liền với quyền sử dụng đất đó tại tổ chức tín dụng được phép hoạt động tại Việt Nam để vay vốn sản xuất, kinh doanh; góp vốn bằng giá trị quyền sử dụng đất để hợp tác sản xuất, kinh doanh với tổ chức, cá nhân trong nước, tổ chức, cá nhân nước ngoài để tiếp tục sử dụng vào mục đích sản xuất nông nghiệp, lâm nghiệp, nuôi trồng thủy sản, làm muối, mở rộng công nghiệp chế biến, dịch vụ nhằm phát triển sản xuất''."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:92",
+            "block:93",
+            "block:94"
+          ],
+          "quote": "Điều 12. Quyền của tổ chức được Nhà nước giao đất không thu tiền sử dụng đất.\n1. Tổ chức được Nhà nước giao đất không thu tiền sử dụng đất được hưởng các quyền quy định tại các khoản 1, 2, 4, 5, 6 và 8 Điều 73 của Luật Đất đai. Đối với tổ chức kinh tế sử dụng đất quy định tại điểm d khoản 1 Điều 7 của Nghị định này còn có quyền thế chấp giá trị tài sản thuộc sở hữu của mình gắn liền với quyền sử dụng đất để vay vốn theo quy định của pháp luật.\n2. Đối với doanh nghiệp nhà nước sử dụng đất nông nghiệp, lâm nghiệp, nuôi trồng thuỷ sản, làm muối do Nhà nước giao trước ngày 01 tháng 01 năm 1999, ngoài các quyền quy định tại khoản 1 Điều này còn có quyền thế chấp tài sản thuộc sở hữu của mình gắn liền với quyền sử dụng đất đó tại tổ chức tín dụng Việt Nam để vay vốn sản xuất, kinh doanh; góp vốn bằng giá trị quyền sử dụng đất để hợp tác sản xuất, kinh doanh với tổ chức, cá nhân trong nước, tổ chức, cá nhân nước ngoài để tiếp tục sử dụng vào mục đích sản xuất nông nghiệp, lâm nghiệp, nuôi trồng thuỷ sản, làm muối, mở rộng công nghiệp chế biến, dịch vụ nhằm phát triển sản xuất."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:9",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:55",
+          "block:56",
+          "block:57"
+        ],
+        "quote": "8. Điều 14 được sửa đổi, bổ sung như sau:\nĐiều 14. Quyền của hộ gia đình, cá nhân được Nhà nước giao đất không thu tiền sử dụng đất.\nHộ gia đình, cá nhân được Nhà nước giao đất không thu tiền sử dụng đất có các quyền quy định tại các khoản 1, 2, 4, 5, 6 và 8 Điều 73 của Luật Đất đai, có quyền chuyển đổi, chuyển nhượng, cho thuê, cho thuê lại, thừa kế, thế chấp hoặc bảo lãnh bằng giá trị quyền sử dụng đất theo quy định của pháp luật về đất đai, ngoài ra còn có quyền góp vốn bằng giá trị quyền sử dụng đất trong thời hạn được giao đất để hợp tác sản xuất kinh doanh với tổ chức, cá nhân trong nước; trường hợp góp vốn bằng giá trị quyền sử dụng đất để hợp tác sản xuất, kinh doanh với tổ chức, cá nhân trong nước mà làm thay đổi mục đích sử dụng đất thì phải được cơ quan nhà nước có thẩm quyền quy định tại Điều 24a của Luật Đất đai cho phép và phải nộp tiền chuyển mục đích sử dụng đất, không phải chuyển sang thuê đất; nếu không nộp tiền chuyển nhượng mục đích sử dụng đất thì phải chuyển sang thuê đất''."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 14",
+      "target_unit_ids": [
+        "v1:n74"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 14. Quyền của hộ gia đình, cá nhân được Nhà nước giao đất không thu tiền sử dụng đất.\nHộ gia đình, cá nhân được Nhà nước giao đất không thu tiền sử dụng đất có các quyền quy định tại các khoản 1, 2, 4, 5, 6 và 8 Điều 73 của Luật Đất đai, có quyền chuyển đổi, chuyển nhượng, cho thuê, cho thuê lại, thừa kế, thế chấp quyền sử dụng đất theo quy định của pháp luật về đất đai, ngoài ra còn có quyền góp vốn bằng giá trị quyền sử dụng đất trong thời hạn được giao đất để hợp tác sản xuất, kinh doanh với tổ chức, cá nhân trong nước; trường hợp góp vốn bằng giá trị quyền sử dụng đất để hợp tác sản xuất, kinh doanh với tổ chức, cá nhân trong nước để phát triển công nghiệp chế biến, dịch vụ, thì phải được ủy ban nhân dân cấp tỉnh cho phép và phải chuyển sang thuê đất.",
+      "after_text": "Điều 14. Quyền của hộ gia đình, cá nhân được Nhà nước giao đất không thu tiền sử dụng đất.\nHộ gia đình, cá nhân được Nhà nước giao đất không thu tiền sử dụng đất có các quyền quy định tại các khoản 1, 2, 4, 5, 6 và 8 Điều 73 của Luật Đất đai, có quyền chuyển đổi, chuyển nhượng, cho thuê, cho thuê lại, thừa kế, thế chấp hoặc bảo lãnh bằng giá trị quyền sử dụng đất theo quy định của pháp luật về đất đai, ngoài ra còn có quyền góp vốn bằng giá trị quyền sử dụng đất trong thời hạn được giao đất để hợp tác sản xuất kinh doanh với tổ chức, cá nhân trong nước; trường hợp góp vốn bằng giá trị quyền sử dụng đất để hợp tác sản xuất, kinh doanh với tổ chức, cá nhân trong nước mà làm thay đổi mục đích sử dụng đất thì phải được cơ quan nhà nước có thẩm quyền quy định tại Điều 24a của Luật Đất đai cho phép và phải nộp tiền chuyển mục đích sử dụng đất, không phải chuyển sang thuê đất; nếu không nộp tiền chuyển nhượng mục đích sử dụng đất thì phải chuyển sang thuê đất",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:55",
+            "block:56",
+            "block:57"
+          ],
+          "quote": "8. Điều 14 được sửa đổi, bổ sung như sau:\nĐiều 14. Quyền của hộ gia đình, cá nhân được Nhà nước giao đất không thu tiền sử dụng đất.\nHộ gia đình, cá nhân được Nhà nước giao đất không thu tiền sử dụng đất có các quyền quy định tại các khoản 1, 2, 4, 5, 6 và 8 Điều 73 của Luật Đất đai, có quyền chuyển đổi, chuyển nhượng, cho thuê, cho thuê lại, thừa kế, thế chấp hoặc bảo lãnh bằng giá trị quyền sử dụng đất theo quy định của pháp luật về đất đai, ngoài ra còn có quyền góp vốn bằng giá trị quyền sử dụng đất trong thời hạn được giao đất để hợp tác sản xuất kinh doanh với tổ chức, cá nhân trong nước; trường hợp góp vốn bằng giá trị quyền sử dụng đất để hợp tác sản xuất, kinh doanh với tổ chức, cá nhân trong nước mà làm thay đổi mục đích sử dụng đất thì phải được cơ quan nhà nước có thẩm quyền quy định tại Điều 24a của Luật Đất đai cho phép và phải nộp tiền chuyển mục đích sử dụng đất, không phải chuyển sang thuê đất; nếu không nộp tiền chuyển nhượng mục đích sử dụng đất thì phải chuyển sang thuê đất''."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:100",
+            "block:101"
+          ],
+          "quote": "Điều 14. Quyền của hộ gia đình, cá nhân được Nhà nước giao đất không thu tiền sử dụng đất.\nHộ gia đình, cá nhân được Nhà nước giao đất không thu tiền sử dụng đất có các quyền quy định tại các khoản 1, 2, 4, 5, 6 và 8 Điều 73 của Luật Đất đai, có quyền chuyển đổi, chuyển nhượng, cho thuê, cho thuê lại, thừa kế, thế chấp quyền sử dụng đất theo quy định của pháp luật về đất đai, ngoài ra còn có quyền góp vốn bằng giá trị quyền sử dụng đất trong thời hạn được giao đất để hợp tác sản xuất, kinh doanh với tổ chức, cá nhân trong nước; trường hợp góp vốn bằng giá trị quyền sử dụng đất để hợp tác sản xuất, kinh doanh với tổ chức, cá nhân trong nước để phát triển công nghiệp chế biến, dịch vụ, thì phải được ủy ban nhân dân cấp tỉnh cho phép và phải chuyển sang thuê đất."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:10",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:58",
+          "block:59"
+        ],
+        "quote": "9. Khoản 3 Điều 16 sửa đổi, bổ sung như sau:\n3. Thế chấp hoặc bảo lãnh bằng giá trị quyền sử dụng đất, tài sản thuộc sở hữu của mình gắn liền với đất đó tại tổ chức tín dụng được phép hoạt động tại Việt Nam''."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 16 / khoản 3",
+      "target_unit_ids": [
+        "v1:n79"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "3. Thế chấp giá trị quyền sử dụng đất tại tổ chức tín dụng Việt Nam để vay vốn sản xuất, kinh doanh theo quy định của pháp luật;",
+      "after_text": "3. Thế chấp hoặc bảo lãnh bằng giá trị quyền sử dụng đất, tài sản thuộc sở hữu của mình gắn liền với đất đó tại tổ chức tín dụng được phép hoạt động tại Việt Nam",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:58",
+            "block:59"
+          ],
+          "quote": "9. Khoản 3 Điều 16 sửa đổi, bổ sung như sau:\n3. Thế chấp hoặc bảo lãnh bằng giá trị quyền sử dụng đất, tài sản thuộc sở hữu của mình gắn liền với đất đó tại tổ chức tín dụng được phép hoạt động tại Việt Nam''."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:111"
+          ],
+          "quote": "3. Thế chấp giá trị quyền sử dụng đất tại tổ chức tín dụng Việt Nam để vay vốn sản xuất, kinh doanh theo quy định của pháp luật;"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:11",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:60",
+          "block:61",
+          "block:62"
+        ],
+        "quote": "10. Điểm c và điểm e khoản 1 Điều 23 được sửa đổi, bổ sung như sau:\nc) Trình Chính phủ giao đất để xây dựng công trình cơ sở hạ tầng, thực hiện dự án đầu tư dùng quỹ đất để tạo vốn xây dựng cơ sở hạ tầng;\ne) Hướng dẫn việc lập dự án đầu tư trên khu đất trả cho nhà đầu tư theo quy hoạch được duyệt và trình Chính phủ giao đất cho chủ đầu tư''."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 23 / khoản 1 / điểm c",
+      "target_unit_ids": [
+        "v1:n107"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "c) Giao đất hoặc trình Thủ tướng Chính phủ giao đất để xây dựng công trình cơ sở hạ tầng theo thẩm quyền quy định tại Điều 23 của Luật Đất đai;",
+      "after_text": "c) Trình Chính phủ giao đất để xây dựng công trình cơ sở hạ tầng, thực hiện dự án đầu tư dùng quỹ đất để tạo vốn xây dựng cơ sở hạ tầng;",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:60",
+            "block:61",
+            "block:62"
+          ],
+          "quote": "10. Điểm c và điểm e khoản 1 Điều 23 được sửa đổi, bổ sung như sau:\nc) Trình Chính phủ giao đất để xây dựng công trình cơ sở hạ tầng, thực hiện dự án đầu tư dùng quỹ đất để tạo vốn xây dựng cơ sở hạ tầng;\ne) Hướng dẫn việc lập dự án đầu tư trên khu đất trả cho nhà đầu tư theo quy hoạch được duyệt và trình Chính phủ giao đất cho chủ đầu tư''."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:156"
+          ],
+          "quote": "c) Giao đất hoặc trình Thủ tướng Chính phủ giao đất để xây dựng công trình cơ sở hạ tầng theo thẩm quyền quy định tại Điều 23 của Luật Đất đai;"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:12",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:60",
+          "block:61",
+          "block:62"
+        ],
+        "quote": "10. Điểm c và điểm e khoản 1 Điều 23 được sửa đổi, bổ sung như sau:\nc) Trình Chính phủ giao đất để xây dựng công trình cơ sở hạ tầng, thực hiện dự án đầu tư dùng quỹ đất để tạo vốn xây dựng cơ sở hạ tầng;\ne) Hướng dẫn việc lập dự án đầu tư trên khu đất trả cho nhà đầu tư theo quy hoạch được duyệt và trình Chính phủ giao đất cho chủ đầu tư''."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 23 / khoản 1 / điểm e",
+      "target_unit_ids": [
+        "v1:n110"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "e) Hướng dẫn việc lập và trình cấp có thẩm quyền phê duyệt dự án xây dựng cơ sở hạ tầng trên khu đất trả cho chủ đầu tư và quyết định giao đất hoặc trình Thủ tướng Chính phủ giao đất cho chủ đầu tư theo thẩm quyền quy định tại Điều 23 của Luật Đất đai.",
+      "after_text": "e) Hướng dẫn việc lập dự án đầu tư trên khu đất trả cho nhà đầu tư theo quy hoạch được duyệt và trình Chính phủ giao đất cho chủ đầu tư",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:60",
+            "block:61",
+            "block:62"
+          ],
+          "quote": "10. Điểm c và điểm e khoản 1 Điều 23 được sửa đổi, bổ sung như sau:\nc) Trình Chính phủ giao đất để xây dựng công trình cơ sở hạ tầng, thực hiện dự án đầu tư dùng quỹ đất để tạo vốn xây dựng cơ sở hạ tầng;\ne) Hướng dẫn việc lập dự án đầu tư trên khu đất trả cho nhà đầu tư theo quy hoạch được duyệt và trình Chính phủ giao đất cho chủ đầu tư''."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:159"
+          ],
+          "quote": "e) Hướng dẫn việc lập và trình cấp có thẩm quyền phê duyệt dự án xây dựng cơ sở hạ tầng trên khu đất trả cho chủ đầu tư và quyết định giao đất hoặc trình Thủ tướng Chính phủ giao đất cho chủ đầu tư theo thẩm quyền quy định tại Điều 23 của Luật Đất đai."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:13",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:63",
+          "block:64",
+          "block:65",
+          "block:66"
+        ],
+        "quote": "11. Điều 26 được sửa đổi, bổ sung như sau:\nĐiều 26. Hộ gia đình, cá nhân chuyển mục đích sử dụng đất nông nghiệp, lâm nghiệp, nuôi trồng thủy sản, làm muối.\nHộ gia đình, cá nhân sử dụng đất nông nghiệp, lâm nghiệp, nuôi trồng thủy sản, làm muối, khi được cơ quan nhà nước có thẩm quyền quy định tại Điều 24a của Luật Đất đai cho phép chuyển mục đích sử dụng, thì không phải chuyển sang thuê đất nhưng phải nộp tiền chuyển mục đích sử dụng đất theo quy định của pháp luật; trường hợp không nộp tiền chuyển mục đích sử dụng đất thì phải chuyển sang thuê đất.\nMức thu tiền chuyển mục đích sử dụng từ đất nông nghiệp, đất lâm nghiệp, đất nuôi trồng thủy sản, đất làm muối sang mục đích chuyên dùng được thực hiện theo quy định tại điểm a và điểm b khoản 1 Điều 6 của Nghị định số 38/2000/NĐ-CP ngày 23 tháng 8 năm 2000 của Chính phủ về thu tiền sử dụng đất đối với toàn bộ diện tích đất được phép chuyển mục đích\"."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 26",
+      "target_unit_ids": [
+        "v1:n116"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 26. Hộ gia đình, cá nhân chuyển mục đích sử dụng đất nông nghiệp, lâm nghiệp, nuôi trồng thuỷ sản, làm muối.\nHộ gia đình, cá nhân sử dụng đất nông nghiệp, lâm nghiệp, nuôi trồng thủy sản, làm muối, khi được cơ quan nhà nước có thẩm quyền cho phép chuyển mục đích sử dụng, thì không phải chuyển sang thuê đất và được tiếp tục sử dụng theo thời hạn quy định đối với các loại đất đó.",
+      "after_text": "Điều 26. Hộ gia đình, cá nhân chuyển mục đích sử dụng đất nông nghiệp, lâm nghiệp, nuôi trồng thủy sản, làm muối.\nHộ gia đình, cá nhân sử dụng đất nông nghiệp, lâm nghiệp, nuôi trồng thủy sản, làm muối, khi được cơ quan nhà nước có thẩm quyền quy định tại Điều 24a của Luật Đất đai cho phép chuyển mục đích sử dụng, thì không phải chuyển sang thuê đất nhưng phải nộp tiền chuyển mục đích sử dụng đất theo quy định của pháp luật; trường hợp không nộp tiền chuyển mục đích sử dụng đất thì phải chuyển sang thuê đất.\nMức thu tiền chuyển mục đích sử dụng từ đất nông nghiệp, đất lâm nghiệp, đất nuôi trồng thủy sản, đất làm muối sang mục đích chuyên dùng được thực hiện theo quy định tại điểm a và điểm b khoản 1 Điều 6 của Nghị định số 38/2000/NĐ-CP ngày 23 tháng 8 năm 2000 của Chính phủ về thu tiền sử dụng đất đối với toàn bộ diện tích đất được phép chuyển mục đích",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:63",
+            "block:64",
+            "block:65",
+            "block:66"
+          ],
+          "quote": "11. Điều 26 được sửa đổi, bổ sung như sau:\nĐiều 26. Hộ gia đình, cá nhân chuyển mục đích sử dụng đất nông nghiệp, lâm nghiệp, nuôi trồng thủy sản, làm muối.\nHộ gia đình, cá nhân sử dụng đất nông nghiệp, lâm nghiệp, nuôi trồng thủy sản, làm muối, khi được cơ quan nhà nước có thẩm quyền quy định tại Điều 24a của Luật Đất đai cho phép chuyển mục đích sử dụng, thì không phải chuyển sang thuê đất nhưng phải nộp tiền chuyển mục đích sử dụng đất theo quy định của pháp luật; trường hợp không nộp tiền chuyển mục đích sử dụng đất thì phải chuyển sang thuê đất.\nMức thu tiền chuyển mục đích sử dụng từ đất nông nghiệp, đất lâm nghiệp, đất nuôi trồng thủy sản, đất làm muối sang mục đích chuyên dùng được thực hiện theo quy định tại điểm a và điểm b khoản 1 Điều 6 của Nghị định số 38/2000/NĐ-CP ngày 23 tháng 8 năm 2000 của Chính phủ về thu tiền sử dụng đất đối với toàn bộ diện tích đất được phép chuyển mục đích\"."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:169",
+            "block:170"
+          ],
+          "quote": "Điều 26. Hộ gia đình, cá nhân chuyển mục đích sử dụng đất nông nghiệp, lâm nghiệp, nuôi trồng thuỷ sản, làm muối.\nHộ gia đình, cá nhân sử dụng đất nông nghiệp, lâm nghiệp, nuôi trồng thủy sản, làm muối, khi được cơ quan nhà nước có thẩm quyền cho phép chuyển mục đích sử dụng, thì không phải chuyển sang thuê đất và được tiếp tục sử dụng theo thời hạn quy định đối với các loại đất đó."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:14",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:67",
+          "block:68",
+          "block:69",
+          "block:70",
+          "block:71",
+          "block:72"
+        ],
+        "quote": "12. Sửa đổi, bổ sung khoản 2 và bổ sung khoản 4 của Điều 27 như sau:\nĐiều 27. Tổ chức kinh tế đã nhận chuyển nhượng quyền sử dụng đất, chuyển mục đích sử dụng đất.\n2. Tổ chức kinh tế nhận chuyển nhượng quyền sử dụng đất nông nghiệp, đất lâm nghiệp, đất nuôi trồng thủy sản, đất làm muối mà tiền nhận chuyển nhượng đó không có nguồn gốc từ ngân sách nhà nước, khi được cơ quan nhà nước có thẩm quyền cho phép chuyển sang sử dụng vào mục đích chuyên dùng thì không phải chuyển sang thuê đất nhưng phải nộp tiền chuyển mục đích sử dụng đất theo quy định của pháp luật; trường hợp không nộp tiền chuyển mục đích sử dụng đất thì phải chuyển sang thuê đất. Thời hạn sử dụng đất được tính theo thời hạn của dự án đầu tư được cơ quan nhà nước có thẩm quyền phê duyệt nhưng không quá 50 năm.\n4. Tổ chức kinh tế đã được nhà nước giao đất không thu tiền sử dụng đất để sử dụng vào mục đích sản xuất nông nghiệp, lâm nghiệp, nuôi trồng thủy sản, làm muối, khi được Ủy ban nhân dân cấp tỉnh cho phép chuyển sang sử dụng vào mục đích khác thì thực hiện theo quy định sau :\na) Trường hợp xây dựng nhà ở để bán hoặc cho thuê thì phải nộp tiền sử dụng đất theo quy định của pháp luật;\nb) Trường hợp sản xuất, kinh doanh thì phải chuyển sang thuê đất và thời hạn thuê đất theo thời hạn của dự án đầu tư được cơ quan nhà nước có thẩm quyền phê duyệt nhưng không quá 50 năm, trừ trường hợp chuyển mục đích sử dụng vào mục đích công cộng quy định tại Điều 4 của Nghị định số 04/2000/NĐ-CP\"."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 27 / khoản 2",
+      "target_unit_ids": [
+        "v1:n119"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "2. Tổ chức kinh tế đã nhận chuyển nhượng quyền sử dụng đất nông nghiệp, đất lâm nghiệp kèm theo chuyển mục đích sử dụng đất được cơ quan nhà nước có thẩm quyền cho phép mà tiền đã trả cho việc nhận chuyển nhượng, chuyển mục đích sử dụng đất không có nguồn gốc từ ngân sách nhà nước, thì không phải chuyển sang thuê đất và thời hạn sử dụng đất được tính theo thời hạn của dự án được cơ quan nhà nước có thẩm quyền phê duyệt nhưng không quá 50 năm.",
+      "after_text": "2. Tổ chức kinh tế nhận chuyển nhượng quyền sử dụng đất nông nghiệp, đất lâm nghiệp, đất nuôi trồng thủy sản, đất làm muối mà tiền nhận chuyển nhượng đó không có nguồn gốc từ ngân sách nhà nước, khi được cơ quan nhà nước có thẩm quyền cho phép chuyển sang sử dụng vào mục đích chuyên dùng thì không phải chuyển sang thuê đất nhưng phải nộp tiền chuyển mục đích sử dụng đất theo quy định của pháp luật; trường hợp không nộp tiền chuyển mục đích sử dụng đất thì phải chuyển sang thuê đất. Thời hạn sử dụng đất được tính theo thời hạn của dự án đầu tư được cơ quan nhà nước có thẩm quyền phê duyệt nhưng không quá 50 năm.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:67",
+            "block:68",
+            "block:69",
+            "block:70",
+            "block:71",
+            "block:72"
+          ],
+          "quote": "12. Sửa đổi, bổ sung khoản 2 và bổ sung khoản 4 của Điều 27 như sau:\nĐiều 27. Tổ chức kinh tế đã nhận chuyển nhượng quyền sử dụng đất, chuyển mục đích sử dụng đất.\n2. Tổ chức kinh tế nhận chuyển nhượng quyền sử dụng đất nông nghiệp, đất lâm nghiệp, đất nuôi trồng thủy sản, đất làm muối mà tiền nhận chuyển nhượng đó không có nguồn gốc từ ngân sách nhà nước, khi được cơ quan nhà nước có thẩm quyền cho phép chuyển sang sử dụng vào mục đích chuyên dùng thì không phải chuyển sang thuê đất nhưng phải nộp tiền chuyển mục đích sử dụng đất theo quy định của pháp luật; trường hợp không nộp tiền chuyển mục đích sử dụng đất thì phải chuyển sang thuê đất. Thời hạn sử dụng đất được tính theo thời hạn của dự án đầu tư được cơ quan nhà nước có thẩm quyền phê duyệt nhưng không quá 50 năm.\n4. Tổ chức kinh tế đã được nhà nước giao đất không thu tiền sử dụng đất để sử dụng vào mục đích sản xuất nông nghiệp, lâm nghiệp, nuôi trồng thủy sản, làm muối, khi được Ủy ban nhân dân cấp tỉnh cho phép chuyển sang sử dụng vào mục đích khác thì thực hiện theo quy định sau :\na) Trường hợp xây dựng nhà ở để bán hoặc cho thuê thì phải nộp tiền sử dụng đất theo quy định của pháp luật;\nb) Trường hợp sản xuất, kinh doanh thì phải chuyển sang thuê đất và thời hạn thuê đất theo thời hạn của dự án đầu tư được cơ quan nhà nước có thẩm quyền phê duyệt nhưng không quá 50 năm, trừ trường hợp chuyển mục đích sử dụng vào mục đích công cộng quy định tại Điều 4 của Nghị định số 04/2000/NĐ-CP\"."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:173"
+          ],
+          "quote": "2. Tổ chức kinh tế đã nhận chuyển nhượng quyền sử dụng đất nông nghiệp, đất lâm nghiệp kèm theo chuyển mục đích sử dụng đất được cơ quan nhà nước có thẩm quyền cho phép mà tiền đã trả cho việc nhận chuyển nhượng, chuyển mục đích sử dụng đất không có nguồn gốc từ ngân sách nhà nước, thì không phải chuyển sang thuê đất và thời hạn sử dụng đất được tính theo thời hạn của dự án được cơ quan nhà nước có thẩm quyền phê duyệt nhưng không quá 50 năm."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:15",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:67",
+          "block:68",
+          "block:69",
+          "block:70",
+          "block:71",
+          "block:72"
+        ],
+        "quote": "12. Sửa đổi, bổ sung khoản 2 và bổ sung khoản 4 của Điều 27 như sau:\nĐiều 27. Tổ chức kinh tế đã nhận chuyển nhượng quyền sử dụng đất, chuyển mục đích sử dụng đất.\n2. Tổ chức kinh tế nhận chuyển nhượng quyền sử dụng đất nông nghiệp, đất lâm nghiệp, đất nuôi trồng thủy sản, đất làm muối mà tiền nhận chuyển nhượng đó không có nguồn gốc từ ngân sách nhà nước, khi được cơ quan nhà nước có thẩm quyền cho phép chuyển sang sử dụng vào mục đích chuyên dùng thì không phải chuyển sang thuê đất nhưng phải nộp tiền chuyển mục đích sử dụng đất theo quy định của pháp luật; trường hợp không nộp tiền chuyển mục đích sử dụng đất thì phải chuyển sang thuê đất. Thời hạn sử dụng đất được tính theo thời hạn của dự án đầu tư được cơ quan nhà nước có thẩm quyền phê duyệt nhưng không quá 50 năm.\n4. Tổ chức kinh tế đã được nhà nước giao đất không thu tiền sử dụng đất để sử dụng vào mục đích sản xuất nông nghiệp, lâm nghiệp, nuôi trồng thủy sản, làm muối, khi được Ủy ban nhân dân cấp tỉnh cho phép chuyển sang sử dụng vào mục đích khác thì thực hiện theo quy định sau :\na) Trường hợp xây dựng nhà ở để bán hoặc cho thuê thì phải nộp tiền sử dụng đất theo quy định của pháp luật;\nb) Trường hợp sản xuất, kinh doanh thì phải chuyển sang thuê đất và thời hạn thuê đất theo thời hạn của dự án đầu tư được cơ quan nhà nước có thẩm quyền phê duyệt nhưng không quá 50 năm, trừ trường hợp chuyển mục đích sử dụng vào mục đích công cộng quy định tại Điều 4 của Nghị định số 04/2000/NĐ-CP\"."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 27 / khoản 4",
+      "target_unit_ids": [
+        "v1:n117"
+      ],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "4. Tổ chức kinh tế đã được nhà nước giao đất không thu tiền sử dụng đất để sử dụng vào mục đích sản xuất nông nghiệp, lâm nghiệp, nuôi trồng thủy sản, làm muối, khi được Ủy ban nhân dân cấp tỉnh cho phép chuyển sang sử dụng vào mục đích khác thì thực hiện theo quy định sau :\na) Trường hợp xây dựng nhà ở để bán hoặc cho thuê thì phải nộp tiền sử dụng đất theo quy định của pháp luật;\nb) Trường hợp sản xuất, kinh doanh thì phải chuyển sang thuê đất và thời hạn thuê đất theo thời hạn của dự án đầu tư được cơ quan nhà nước có thẩm quyền phê duyệt nhưng không quá 50 năm, trừ trường hợp chuyển mục đích sử dụng vào mục đích công cộng quy định tại Điều 4 của Nghị định số 04/2000/NĐ-CP",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:67",
+            "block:68",
+            "block:69",
+            "block:70",
+            "block:71",
+            "block:72"
+          ],
+          "quote": "12. Sửa đổi, bổ sung khoản 2 và bổ sung khoản 4 của Điều 27 như sau:\nĐiều 27. Tổ chức kinh tế đã nhận chuyển nhượng quyền sử dụng đất, chuyển mục đích sử dụng đất.\n2. Tổ chức kinh tế nhận chuyển nhượng quyền sử dụng đất nông nghiệp, đất lâm nghiệp, đất nuôi trồng thủy sản, đất làm muối mà tiền nhận chuyển nhượng đó không có nguồn gốc từ ngân sách nhà nước, khi được cơ quan nhà nước có thẩm quyền cho phép chuyển sang sử dụng vào mục đích chuyên dùng thì không phải chuyển sang thuê đất nhưng phải nộp tiền chuyển mục đích sử dụng đất theo quy định của pháp luật; trường hợp không nộp tiền chuyển mục đích sử dụng đất thì phải chuyển sang thuê đất. Thời hạn sử dụng đất được tính theo thời hạn của dự án đầu tư được cơ quan nhà nước có thẩm quyền phê duyệt nhưng không quá 50 năm.\n4. Tổ chức kinh tế đã được nhà nước giao đất không thu tiền sử dụng đất để sử dụng vào mục đích sản xuất nông nghiệp, lâm nghiệp, nuôi trồng thủy sản, làm muối, khi được Ủy ban nhân dân cấp tỉnh cho phép chuyển sang sử dụng vào mục đích khác thì thực hiện theo quy định sau :\na) Trường hợp xây dựng nhà ở để bán hoặc cho thuê thì phải nộp tiền sử dụng đất theo quy định của pháp luật;\nb) Trường hợp sản xuất, kinh doanh thì phải chuyển sang thuê đất và thời hạn thuê đất theo thời hạn của dự án đầu tư được cơ quan nhà nước có thẩm quyền phê duyệt nhưng không quá 50 năm, trừ trường hợp chuyển mục đích sử dụng vào mục đích công cộng quy định tại Điều 4 của Nghị định số 04/2000/NĐ-CP\"."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:16",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:73",
+          "block:74"
+        ],
+        "quote": "13. Điểm a khoản 3 Điều 30 được sửa đổi, bổ sung như sau:\na) Thế chấp hoặc bảo lãnh bằng giá trị quyền sử dụng đất thuê lại và tài sản thuộc sở hữu của mình có trên đất thuê lại tại tổ chức tín dụng được phép hoạt động tại Việt Nam để vay vốn sản xuất, kinh doanh theo quy định của pháp luật;"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 30 / khoản 3 / điểm a",
+      "target_unit_ids": [
+        "v1:n129"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "a) Thế chấp giá trị quyền sử dụng đất thuê lại và tài sản thuộc sở hữu của mình có trên đất thuê lại tại tổ chức tín dụng Việt Nam;",
+      "after_text": "a) Thế chấp hoặc bảo lãnh bằng giá trị quyền sử dụng đất thuê lại và tài sản thuộc sở hữu của mình có trên đất thuê lại tại tổ chức tín dụng được phép hoạt động tại Việt Nam để vay vốn sản xuất, kinh doanh theo quy định của pháp luật;",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:73",
+            "block:74"
+          ],
+          "quote": "13. Điểm a khoản 3 Điều 30 được sửa đổi, bổ sung như sau:\na) Thế chấp hoặc bảo lãnh bằng giá trị quyền sử dụng đất thuê lại và tài sản thuộc sở hữu của mình có trên đất thuê lại tại tổ chức tín dụng được phép hoạt động tại Việt Nam để vay vốn sản xuất, kinh doanh theo quy định của pháp luật;"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:185"
+          ],
+          "quote": "a) Thế chấp giá trị quyền sử dụng đất thuê lại và tài sản thuộc sở hữu của mình có trên đất thuê lại tại tổ chức tín dụng Việt Nam;"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:17",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:75"
+        ],
+        "quote": "14. Cụm từ \"đền bù thiệt hại\" tại Điều 3 và Điều 20, cụm từ \"đền bù\" tại Điều 19 của Nghị định số 04/2000/NĐ-CP được thay bằng cụm từ \"bồi thường\"."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 3",
+      "target_unit_ids": [
+        "v1:n6"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 3. Cấp giấy chứng nhận quyền sử dụng đất.\n1. Tổ chức, hộ gia đình, cá nhân đang sử dụng đất có một trong các loại giấy tờ quy định tại khoản 2 Điều 3 của Nghị định số 17/1999/NĐ-CP ngày 29 tháng 3 năm 1999 của Chính phủ về thủ tục chuyển đổi, chuyển nhượng, cho thuê, cho thuê lại, thừa kế quyền sử dụng đất và thế chấp, góp vốn bằng giá trị quyền sử dụng đất (gọi tắt là Nghị định số 17/1999/NĐ-CP của Chính phủ), thì được cấp giấy chứng nhận quyền sử dụng đất.\nTrong trường hợp tổ chức, hộ gia đình, cá nhân sử dụng đất nêu tại khoản này mà đất đó nằm trong quy hoạch xây dựng đã được cơ quan nhà nước có thẩm quyền phê duyệt nhưng chưa có quyết định thu hồi đất để thực hiện quy hoạch đó thì vẫn được cấp giấy chứng nhận quyền sử dụng đất nhưng phải chấp hành đúng các quy định về xây dựng. Khi Nhà nước thu hồi đất để thực hiện quy hoạch xây dựng thì tổ chức, hộ gia đình, cá nhân phải chấp hành quyết định thu hồi đất của cơ quan nhà nước có thẩm quyền và được đền bù thiệt hại về đất, tài sản có trên đất theo quy định của pháp luật.\n2. Tổ chức, hộ gia đình, cá nhân đang sử dụng đất mà không có các giấy tờ nêu tại khoản 1 Điều này, được ủy ban nhân dân cấp xã xác nhận là đất đó không có tranh chấp thì được xem xét để cấp giấy chứng nhận quyền sử dụng đất.\nTrong trường hợp tổ chức, hộ gia đình, cá nhân sử dụng đất không có giấy tờ nêu tại khoản này mà đất đó nằm trong quy hoạch xây dựng đã được cơ quan nhà nước có thẩm quyền phê duyệt thì không được cấp giấy chứng nhận quyền sử dụng đất.\n3. Uỷ ban nhân dân cấp tỉnh cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Tổ chức sử dụng đất;\nb) Hộ gia đình, cá nhân sử dụng các loại đất tại nội thành phố, nội thị xã và đất ở, đất chuyên dùng tại thị trấn;\nc) Nhà thờ, nhà chùa, thánh thất tôn giáo;\nd) Cộng đồng dân cư sử dụng đất có công trình như: đình, đền, miếu, am, từ đường, nhà thờ họ tại đô thị.\n4. ủy ban nhân dân cấp huyện cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Hộ gia đình, cá nhân sử dụng đất vào mục đích sản xuất nông nghiệp, lâm nghiệp, nuôi trồng thuỷ sản, làm muối tại nông thôn và tại thị trấn;\nb) Hộ gia đình, cá nhân sử dụng đất ở, đất chuyên dùng tại nông thôn;\nc) Cộng đồng dân cư sử dụng đất có công trình như: đình, đền, miếu, am, từ đường, nhà thờ họ tại nông thôn.",
+      "after_text": "Điều 3. Cấp giấy chứng nhận quyền sử dụng đất.\n1. Tổ chức, hộ gia đình, cá nhân đang sử dụng đất có một trong các loại giấy tờ quy định tại khoản 2 Điều 3 của Nghị định số 17/1999/NĐ-CP ngày 29 tháng 3 năm 1999 của Chính phủ về thủ tục chuyển đổi, chuyển nhượng, cho thuê, cho thuê lại, thừa kế quyền sử dụng đất và thế chấp, góp vốn bằng giá trị quyền sử dụng đất (gọi tắt là Nghị định số 17/1999/NĐ-CP của Chính phủ), thì được cấp giấy chứng nhận quyền sử dụng đất.\nTrong trường hợp tổ chức, hộ gia đình, cá nhân sử dụng đất nêu tại khoản này mà đất đó nằm trong quy hoạch xây dựng đã được cơ quan nhà nước có thẩm quyền phê duyệt nhưng chưa có quyết định thu hồi đất để thực hiện quy hoạch đó thì vẫn được cấp giấy chứng nhận quyền sử dụng đất nhưng phải chấp hành đúng các quy định về xây dựng. Khi Nhà nước thu hồi đất để thực hiện quy hoạch xây dựng thì tổ chức, hộ gia đình, cá nhân phải chấp hành quyết định thu hồi đất của cơ quan nhà nước có thẩm quyền và được bồi thường về đất, tài sản có trên đất theo quy định của pháp luật.\n2. Tổ chức, hộ gia đình, cá nhân đang sử dụng đất mà không có các giấy tờ nêu tại khoản 1 Điều này, được ủy ban nhân dân cấp xã xác nhận là đất đó không có tranh chấp thì được xem xét để cấp giấy chứng nhận quyền sử dụng đất.\nTrong trường hợp tổ chức, hộ gia đình, cá nhân sử dụng đất không có giấy tờ nêu tại khoản này mà đất đó nằm trong quy hoạch xây dựng đã được cơ quan nhà nước có thẩm quyền phê duyệt thì không được cấp giấy chứng nhận quyền sử dụng đất.\n3. Uỷ ban nhân dân cấp tỉnh cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Tổ chức sử dụng đất;\nb) Hộ gia đình, cá nhân sử dụng các loại đất tại nội thành phố, nội thị xã và đất ở, đất chuyên dùng tại thị trấn;\nc) Nhà thờ, nhà chùa, thánh thất tôn giáo;\nd) Cộng đồng dân cư sử dụng đất có công trình như: đình, đền, miếu, am, từ đường, nhà thờ họ tại đô thị.\n4. ủy ban nhân dân cấp huyện cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Hộ gia đình, cá nhân sử dụng đất vào mục đích sản xuất nông nghiệp, lâm nghiệp, nuôi trồng thuỷ sản, làm muối tại nông thôn và tại thị trấn;\nb) Hộ gia đình, cá nhân sử dụng đất ở, đất chuyên dùng tại nông thôn;\nc) Cộng đồng dân cư sử dụng đất có công trình như: đình, đền, miếu, am, từ đường, nhà thờ họ tại nông thôn.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:75"
+          ],
+          "quote": "14. Cụm từ \"đền bù thiệt hại\" tại Điều 3 và Điều 20, cụm từ \"đền bù\" tại Điều 19 của Nghị định số 04/2000/NĐ-CP được thay bằng cụm từ \"bồi thường\"."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:17",
+            "block:18",
+            "block:19",
+            "block:20",
+            "block:21",
+            "block:22",
+            "block:23",
+            "block:24",
+            "block:25",
+            "block:26",
+            "block:27",
+            "block:28",
+            "block:29",
+            "block:30"
+          ],
+          "quote": "Điều 3. Cấp giấy chứng nhận quyền sử dụng đất.\n1. Tổ chức, hộ gia đình, cá nhân đang sử dụng đất có một trong các loại giấy tờ quy định tại khoản 2 Điều 3 của Nghị định số 17/1999/NĐ-CP ngày 29 tháng 3 năm 1999 của Chính phủ về thủ tục chuyển đổi, chuyển nhượng, cho thuê, cho thuê lại, thừa kế quyền sử dụng đất và thế chấp, góp vốn bằng giá trị quyền sử dụng đất (gọi tắt là Nghị định số 17/1999/NĐ-CP của Chính phủ), thì được cấp giấy chứng nhận quyền sử dụng đất.\nTrong trường hợp tổ chức, hộ gia đình, cá nhân sử dụng đất nêu tại khoản này mà đất đó nằm trong quy hoạch xây dựng đã được cơ quan nhà nước có thẩm quyền phê duyệt nhưng chưa có quyết định thu hồi đất để thực hiện quy hoạch đó thì vẫn được cấp giấy chứng nhận quyền sử dụng đất nhưng phải chấp hành đúng các quy định về xây dựng. Khi Nhà nước thu hồi đất để thực hiện quy hoạch xây dựng thì tổ chức, hộ gia đình, cá nhân phải chấp hành quyết định thu hồi đất của cơ quan nhà nước có thẩm quyền và được đền bù thiệt hại về đất, tài sản có trên đất theo quy định của pháp luật.\n2. Tổ chức, hộ gia đình, cá nhân đang sử dụng đất mà không có các giấy tờ nêu tại khoản 1 Điều này, được ủy ban nhân dân cấp xã xác nhận là đất đó không có tranh chấp thì được xem xét để cấp giấy chứng nhận quyền sử dụng đất.\nTrong trường hợp tổ chức, hộ gia đình, cá nhân sử dụng đất không có giấy tờ nêu tại khoản này mà đất đó nằm trong quy hoạch xây dựng đã được cơ quan nhà nước có thẩm quyền phê duyệt thì không được cấp giấy chứng nhận quyền sử dụng đất.\n3. Uỷ ban nhân dân cấp tỉnh cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Tổ chức sử dụng đất;\nb) Hộ gia đình, cá nhân sử dụng các loại đất tại nội thành phố, nội thị xã và đất ở, đất chuyên dùng tại thị trấn;\nc) Nhà thờ, nhà chùa, thánh thất tôn giáo;\nd) Cộng đồng dân cư sử dụng đất có công trình như: đình, đền, miếu, am, từ đường, nhà thờ họ tại đô thị.\n4. ủy ban nhân dân cấp huyện cấp giấy chứng nhận quyền sử dụng đất cho các đối tượng sau đây:\na) Hộ gia đình, cá nhân sử dụng đất vào mục đích sản xuất nông nghiệp, lâm nghiệp, nuôi trồng thuỷ sản, làm muối tại nông thôn và tại thị trấn;\nb) Hộ gia đình, cá nhân sử dụng đất ở, đất chuyên dùng tại nông thôn;\nc) Cộng đồng dân cư sử dụng đất có công trình như: đình, đền, miếu, am, từ đường, nhà thờ họ tại nông thôn."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:18",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:75"
+        ],
+        "quote": "14. Cụm từ \"đền bù thiệt hại\" tại Điều 3 và Điều 20, cụm từ \"đền bù\" tại Điều 19 của Nghị định số 04/2000/NĐ-CP được thay bằng cụm từ \"bồi thường\"."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 20",
+      "target_unit_ids": [
+        "v1:n95"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 20. Tổ chức thực hiện quyết định giao đất.\nViệc tổ chức thực hiện quyết định giao đất được quy định như sau:\n1. Sau khi có quyết định giao đất của cơ quan nhà nước có thẩm quyền, tổ chức kinh tế được giao đất phải thực hiện đền bù thiệt hại cho người có đất bị thu hồi theo phương án đền bù được cơ quan nhà nước có thẩm quyền phê duyệt và nộp tiền sử dụng đất theo quy định của pháp luật;\n2. ủy ban nhân dân cấp huyện có trách nhiệm tổ chức đền bù thiệt hại và triển khai việc giải phóng mặt bằng trong phạm vi địa phương mình quản lý;\n3. Sở Địa chính hoặc Sở Địa chính - Nhà đất chủ trì phối hợp cùng với Phòng Địa chính, ủy ban nhân dân cấp xã tổ chức bàn giao mốc giới khu đất trên thực địa theo quyết định giao đất của cơ quan nhà nước có thẩm quyền cho tổ chức kinh tế.",
+      "after_text": "Điều 20. Tổ chức thực hiện quyết định giao đất.\nViệc tổ chức thực hiện quyết định giao đất được quy định như sau:\n1. Sau khi có quyết định giao đất của cơ quan nhà nước có thẩm quyền, tổ chức kinh tế được giao đất phải thực hiện bồi thường cho người có đất bị thu hồi theo phương án đền bù được cơ quan nhà nước có thẩm quyền phê duyệt và nộp tiền sử dụng đất theo quy định của pháp luật;\n2. ủy ban nhân dân cấp huyện có trách nhiệm tổ chức bồi thường và triển khai việc giải phóng mặt bằng trong phạm vi địa phương mình quản lý;\n3. Sở Địa chính hoặc Sở Địa chính - Nhà đất chủ trì phối hợp cùng với Phòng Địa chính, ủy ban nhân dân cấp xã tổ chức bàn giao mốc giới khu đất trên thực địa theo quyết định giao đất của cơ quan nhà nước có thẩm quyền cho tổ chức kinh tế.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:75"
+          ],
+          "quote": "14. Cụm từ \"đền bù thiệt hại\" tại Điều 3 và Điều 20, cụm từ \"đền bù\" tại Điều 19 của Nghị định số 04/2000/NĐ-CP được thay bằng cụm từ \"bồi thường\"."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:138",
+            "block:139",
+            "block:140",
+            "block:141",
+            "block:142"
+          ],
+          "quote": "Điều 20. Tổ chức thực hiện quyết định giao đất.\nViệc tổ chức thực hiện quyết định giao đất được quy định như sau:\n1. Sau khi có quyết định giao đất của cơ quan nhà nước có thẩm quyền, tổ chức kinh tế được giao đất phải thực hiện đền bù thiệt hại cho người có đất bị thu hồi theo phương án đền bù được cơ quan nhà nước có thẩm quyền phê duyệt và nộp tiền sử dụng đất theo quy định của pháp luật;\n2. ủy ban nhân dân cấp huyện có trách nhiệm tổ chức đền bù thiệt hại và triển khai việc giải phóng mặt bằng trong phạm vi địa phương mình quản lý;\n3. Sở Địa chính hoặc Sở Địa chính - Nhà đất chủ trì phối hợp cùng với Phòng Địa chính, ủy ban nhân dân cấp xã tổ chức bàn giao mốc giới khu đất trên thực địa theo quyết định giao đất của cơ quan nhà nước có thẩm quyền cho tổ chức kinh tế."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:19",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:75"
+        ],
+        "quote": "14. Cụm từ \"đền bù thiệt hại\" tại Điều 3 và Điều 20, cụm từ \"đền bù\" tại Điều 19 của Nghị định số 04/2000/NĐ-CP được thay bằng cụm từ \"bồi thường\"."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 19",
+      "target_unit_ids": [
+        "v1:n85"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 19. Lập hồ sơ xin giao đất, trình tự xét duyệt hồ sơ xin giao đất.\n1. Hồ sơ xin giao đất gồm:\na) Đơn xin giao đất;\nb) Quyết định của cơ quan nhà nước có thẩm quyền phê duyệt dự án đầu tư xây dựng nhà ở để bán hoặc cho thuê;\nc) Phương án đền bù giải phóng mặt bằng;\nd) Trích lục bản đồ địa chính hoặc trích đo địa chính khu đất hoặc bản đồ khu đất trong đó xác định rõ ranh giới, diện tích khu đất do Sở Địa chính hoặc Sở Địa chính - Nhà đất nơi có đất đó xác nhận.\nHồ sơ xin giao đất được lập thành hai bộ đối với trường hợp thuộc thẩm quyền giao đất của ủy ban nhân dân cấp tỉnh, lập thành bốn bộ đối với trường hợp thuộc thẩm quyền giao đất của Chính phủ và gửi đến Sở Địa chính hoặc Sở Địa chính - Nhà đất nơi có đất.\n2. Trình tự xét duyệt hồ sơ xin giao đất :\na) Trong thời hạn 20 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ quy định tại khoản 1 Điều này, Sở Địa chính hoặc Sở Địa chính - Nhà đất hoàn thành các công việc sau đây:\n- Tổ chức thẩm tra và xác minh tại thực địa, lập biên bản thẩm tra hồ sơ xin giao đất;\n- Lập tờ trình và trình hồ sơ xin giao đất lên ủy ban nhân dân cấp tỉnh để xem xét, quyết định.\nb) Trong thời hạn 10 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ do Sở Địa chính hoặc Sở Địa chính - Nhà đất trình, ủy ban nhân dân cấp tỉnh quyết định giao đất đối với trường hợp thuộc thẩm quyền hoặc lập tờ trình trình Thủ tướng Chính phủ và gửi kèm hai bộ hồ sơ xin giao đất đến Tổng cục Địa chính đối với trường hợp thuộc thẩm quyền giao đất của Chính phủ.\nc) Trong thời hạn 10 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ do ủy ban nhân dân cấp tỉnh gửi đến, Tổng cục Địa chính thẩm định hồ sơ xin giao đất và trình Thủ tướng Chính phủ quyết định.",
+      "after_text": "Điều 19. Lập hồ sơ xin giao đất, trình tự xét duyệt hồ sơ xin giao đất.\n1. Hồ sơ xin giao đất gồm:\na) Đơn xin giao đất;\nb) Quyết định của cơ quan nhà nước có thẩm quyền phê duyệt dự án đầu tư xây dựng nhà ở để bán hoặc cho thuê;\nc) Phương án bồi thường giải phóng mặt bằng;\nd) Trích lục bản đồ địa chính hoặc trích đo địa chính khu đất hoặc bản đồ khu đất trong đó xác định rõ ranh giới, diện tích khu đất do Sở Địa chính hoặc Sở Địa chính - Nhà đất nơi có đất đó xác nhận.\nHồ sơ xin giao đất được lập thành hai bộ đối với trường hợp thuộc thẩm quyền giao đất của ủy ban nhân dân cấp tỉnh, lập thành bốn bộ đối với trường hợp thuộc thẩm quyền giao đất của Chính phủ và gửi đến Sở Địa chính hoặc Sở Địa chính - Nhà đất nơi có đất.\n2. Trình tự xét duyệt hồ sơ xin giao đất :\na) Trong thời hạn 20 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ quy định tại khoản 1 Điều này, Sở Địa chính hoặc Sở Địa chính - Nhà đất hoàn thành các công việc sau đây:\n- Tổ chức thẩm tra và xác minh tại thực địa, lập biên bản thẩm tra hồ sơ xin giao đất;\n- Lập tờ trình và trình hồ sơ xin giao đất lên ủy ban nhân dân cấp tỉnh để xem xét, quyết định.\nb) Trong thời hạn 10 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ do Sở Địa chính hoặc Sở Địa chính - Nhà đất trình, ủy ban nhân dân cấp tỉnh quyết định giao đất đối với trường hợp thuộc thẩm quyền hoặc lập tờ trình trình Thủ tướng Chính phủ và gửi kèm hai bộ hồ sơ xin giao đất đến Tổng cục Địa chính đối với trường hợp thuộc thẩm quyền giao đất của Chính phủ.\nc) Trong thời hạn 10 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ do ủy ban nhân dân cấp tỉnh gửi đến, Tổng cục Địa chính thẩm định hồ sơ xin giao đất và trình Thủ tướng Chính phủ quyết định.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:75"
+          ],
+          "quote": "14. Cụm từ \"đền bù thiệt hại\" tại Điều 3 và Điều 20, cụm từ \"đền bù\" tại Điều 19 của Nghị định số 04/2000/NĐ-CP được thay bằng cụm từ \"bồi thường\"."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:125",
+            "block:126",
+            "block:127",
+            "block:128",
+            "block:129",
+            "block:130",
+            "block:131",
+            "block:132",
+            "block:133",
+            "block:134",
+            "block:135",
+            "block:136",
+            "block:137"
+          ],
+          "quote": "Điều 19. Lập hồ sơ xin giao đất, trình tự xét duyệt hồ sơ xin giao đất.\n1. Hồ sơ xin giao đất gồm:\na) Đơn xin giao đất;\nb) Quyết định của cơ quan nhà nước có thẩm quyền phê duyệt dự án đầu tư xây dựng nhà ở để bán hoặc cho thuê;\nc) Phương án đền bù giải phóng mặt bằng;\nd) Trích lục bản đồ địa chính hoặc trích đo địa chính khu đất hoặc bản đồ khu đất trong đó xác định rõ ranh giới, diện tích khu đất do Sở Địa chính hoặc Sở Địa chính - Nhà đất nơi có đất đó xác nhận.\nHồ sơ xin giao đất được lập thành hai bộ đối với trường hợp thuộc thẩm quyền giao đất của ủy ban nhân dân cấp tỉnh, lập thành bốn bộ đối với trường hợp thuộc thẩm quyền giao đất của Chính phủ và gửi đến Sở Địa chính hoặc Sở Địa chính - Nhà đất nơi có đất.\n2. Trình tự xét duyệt hồ sơ xin giao đất :\na) Trong thời hạn 20 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ quy định tại khoản 1 Điều này, Sở Địa chính hoặc Sở Địa chính - Nhà đất hoàn thành các công việc sau đây:\n- Tổ chức thẩm tra và xác minh tại thực địa, lập biên bản thẩm tra hồ sơ xin giao đất;\n- Lập tờ trình và trình hồ sơ xin giao đất lên ủy ban nhân dân cấp tỉnh để xem xét, quyết định.\nb) Trong thời hạn 10 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ do Sở Địa chính hoặc Sở Địa chính - Nhà đất trình, ủy ban nhân dân cấp tỉnh quyết định giao đất đối với trường hợp thuộc thẩm quyền hoặc lập tờ trình trình Thủ tướng Chính phủ và gửi kèm hai bộ hồ sơ xin giao đất đến Tổng cục Địa chính đối với trường hợp thuộc thẩm quyền giao đất của Chính phủ.\nc) Trong thời hạn 10 ngày, kể từ ngày nhận đủ hồ sơ hợp lệ do ủy ban nhân dân cấp tỉnh gửi đến, Tổng cục Địa chính thẩm định hồ sơ xin giao đất và trình Thủ tướng Chính phủ quyết định."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_028:20",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:76"
+        ],
+        "quote": "Bổ sung cụm từ \"điểm bưu điện - văn hoá xã\" vào sau cụm từ \"công trình văn hoá\" tại khoản 2 Điều 4 của Nghị định số 04/2000/NĐ-CP."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 4 / khoản 2",
+      "target_unit_ids": [
+        "v1:n20"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "2. Đất sử dụng để xây dựng các công trình công cộng khác bao gồm đất xây dựng nhà máy điện, trạm biến thế điện, hồ thuỷ điện, đường dây thông tin, đường dây tải điện, đường ống dẫn xăng dầu, đường ống dẫn khí, đài khí tượng thuỷ văn, các trạm quan trắc phục vụ nghiên cứu và dịch vụ công cộng, công trình thuỷ lợi, bến tàu, bến xe, bến phà, sân ga, vườn quốc gia, khu an dưỡng, khu nuôi dưỡng trẻ em có hoàn cảnh khó khăn, cơ sở huấn luyện, tập luyện thể dục, thể thao, cơ sở phục hồi chức năng cho trẻ em khuyết tật, trung tâm dạy nghề, công trình văn hoá, tượng đài, bia tưởng niệm, câu lạc bộ, nhà hát, bảo tàng, triển lãm, rạp chiếu phim, rạp xiếc, trung tâm cai nghiện ma tuý, trại giáo dưỡng, trại phục hồi nhân phẩm, nghĩa trang, nghĩa địa, khu xử lý chất thải, bãi rác.",
+      "after_text": "2. Đất sử dụng để xây dựng các công trình công cộng khác bao gồm đất xây dựng nhà máy điện, trạm biến thế điện, hồ thuỷ điện, đường dây thông tin, đường dây tải điện, đường ống dẫn xăng dầu, đường ống dẫn khí, đài khí tượng thuỷ văn, các trạm quan trắc phục vụ nghiên cứu và dịch vụ công cộng, công trình thuỷ lợi, bến tàu, bến xe, bến phà, sân ga, vườn quốc gia, khu an dưỡng, khu nuôi dưỡng trẻ em có hoàn cảnh khó khăn, cơ sở huấn luyện, tập luyện thể dục, thể thao, cơ sở phục hồi chức năng cho trẻ em khuyết tật, trung tâm dạy nghề, công trình văn hoá điểm bưu điện - văn hoá xã, tượng đài, bia tưởng niệm, câu lạc bộ, nhà hát, bảo tàng, triển lãm, rạp chiếu phim, rạp xiếc, trung tâm cai nghiện ma tuý, trại giáo dưỡng, trại phục hồi nhân phẩm, nghĩa trang, nghĩa địa, khu xử lý chất thải, bãi rác.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:76"
+          ],
+          "quote": "Bổ sung cụm từ \"điểm bưu điện - văn hoá xã\" vào sau cụm từ \"công trình văn hoá\" tại khoản 2 Điều 4 của Nghị định số 04/2000/NĐ-CP."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:33"
+          ],
+          "quote": "2. Đất sử dụng để xây dựng các công trình công cộng khác bao gồm đất xây dựng nhà máy điện, trạm biến thế điện, hồ thuỷ điện, đường dây thông tin, đường dây tải điện, đường ống dẫn xăng dầu, đường ống dẫn khí, đài khí tượng thuỷ văn, các trạm quan trắc phục vụ nghiên cứu và dịch vụ công cộng, công trình thuỷ lợi, bến tàu, bến xe, bến phà, sân ga, vườn quốc gia, khu an dưỡng, khu nuôi dưỡng trẻ em có hoàn cảnh khó khăn, cơ sở huấn luyện, tập luyện thể dục, thể thao, cơ sở phục hồi chức năng cho trẻ em khuyết tật, trung tâm dạy nghề, công trình văn hoá, tượng đài, bia tưởng niệm, câu lạc bộ, nhà hát, bảo tàng, triển lãm, rạp chiếu phim, rạp xiếc, trung tâm cai nghiện ma tuý, trại giáo dưỡng, trại phục hồi nhân phẩm, nghĩa trang, nghĩa địa, khu xử lý chất thải, bãi rác."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ]
+}

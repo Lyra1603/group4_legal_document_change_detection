@@ -345,6 +345,15 @@ _LOCAL_AUTHORITY = re.compile(
     r'(?P<name>[^\W_]+(?:[ \t]+[^\W_]+){0,5})',
     re.I,
 )
+# "của Ủy ban nhân dân tỉnh" without a name.
+_BARE_LOCAL_AUTHORITY = re.compile(
+    r'(?P<body>ủy ban nhân dân|uỷ ban nhân dân|ubnd|hội đồng nhân dân|hđnd)\s+'
+    r'(?P<level>tỉnh|thành phố|huyện|quận|xã|phường|thị xã|thị trấn)\b', re.I)
+# A title broken over two paragraphs can end inside the name: "của Ủy ban nhân".
+_CUT_AUTHORITY = re.compile(r'(?:(?:ủy|uỷ)(?:\s+ban(?:\s+nhân)?)?|hội(?:\s+đồng(?:\s+nhân)?)?)\s*$', re.I)
+# One place name, several spellings: "Hoà/Hòa Bình", "Đăk/Đắk Nông".
+_SPELLINGS = {'oà': 'òa', 'oá': 'óa', 'oả': 'ỏa', 'oã': 'õa', 'oạ': 'ọa', 'uỷ': 'ủy', 'uý': 'úy',
+              'đăk': 'đắk', 'đắc': 'đắk', 'lăk': 'lắk', 'lắc': 'lắk', 'cạn': 'kạn'}
 _CITED_ISSUER = re.compile(r'^\s*,?\s*(?:của|do|(?:được\s+)?ban\s+hành\s+bởi)\s+', re.I)
 _CITED_DATE = re.compile(
     r'^\s*,?\s*ngày\s+(?:\d{1,2}\s+tháng\s+\d{1,2}\s+năm\s+\d{4}|\d{1,2}/\d{1,2}/\d{4})',
@@ -364,6 +373,7 @@ _CENTRAL_ISSUER_TITLE = re.compile(r'^(?:bộ trưởng (?=bộ )|thống đốc
 def _local_issuer(value):
     text = ' '.join(unicodedata.normalize('NFC', value).split())
     text = re.split(r'\bcộng hoà\b|\bcộng hòa\b', text, maxsplit=1, flags=re.I)[0]
+    text = re.sub(r'(?<=\w)\s*[-–]\s*(?=\w)', ' ', text)
     match = _LOCAL_AUTHORITY.match(text)
     if not match:
         return ''
@@ -374,8 +384,28 @@ def _local_issuer(value):
         names.append(word.casefold())
     if not names:
         return ''
-    body = 'UBND' if match['body'].casefold() in {'ủy ban nhân dân', 'uỷ ban nhân dân', 'ubnd'} else 'HĐND'
-    return f'{body} {match["level"].casefold()} {" ".join(names)}'
+    name = ' '.join(names)
+    for spelling, usual in _SPELLINGS.items():
+        name = re.sub(spelling + r'\b', usual, name)
+    return f'{_body(match)} {match["level"].casefold()} {name}'
+
+
+def _body(match):
+    return 'UBND' if match['body'].casefold() in {'ủy ban nhân dân', 'uỷ ban nhân dân', 'ubnd'} else 'HĐND'
+
+
+def _own_authority(value, s_issuer):
+    """Read "Ủy ban nhân dân tỉnh" as the province that issued S, or ''.
+
+    A province amending its own decision leaves its name out. This only fills in
+    the name S states about itself; V1 must still show the same authority. A
+    decision of a huyện citing "tỉnh" says nothing about which one, so no guess.
+    """
+    bare = _BARE_LOCAL_AUTHORITY.match(' '.join(unicodedata.normalize('NFC', value).split()))
+    own = re.fullmatch(r'(?:UBND|HĐND) (tỉnh|thành phố|huyện|quận|xã|phường|thị xã|thị trấn) (.+)', s_issuer or '')
+    if not bare or not own or bare['level'].casefold() != own[1]:
+        return ''
+    return f'{_body(bare)} {own[1]} {own[2]}'
 
 
 def _issuer(value):
@@ -388,7 +418,7 @@ def _issuer(value):
     return match[0].casefold().removesuffix(' việt nam') if match else ''
 
 
-def _citation_identity(number, citations):
+def _citation_identity(number, citations, s_issuer=''):
     issuers, dates = set(), set()
     unrecognized_issuer = False
     for text in citations:
@@ -407,10 +437,10 @@ def _citation_identity(number, citations):
             issuer_prefix = _CITED_ISSUER.match(suffix)
             if issuer_prefix:
                 issuer_text = suffix[issuer_prefix.end():]
-                issuer = _issuer(issuer_text)
+                issuer = _issuer(issuer_text) or _own_authority(issuer_text, s_issuer)
                 if issuer:
                     issuers.add(issuer)
-                else:
+                elif not _CUT_AUTHORITY.match(issuer_text):
                     unrecognized_issuer = True
                 # Some citations give the authority before the date.
                 prefix = re.match(r'^[^,;:.\d]{1,100}?(?=\s*,?\s*ngày\s+\d)', issuer_text, re.I)
@@ -472,7 +502,26 @@ def _conflicts(value, expected):
     return bool(value and expected and value not in expected)
 
 
+def _enacting_issuer(blocks):
+    """The authority on the line of its own just before "Căn cứ ...", or ''.
+
+    Many source files lost the letterhead but keep "ỦY BAN NHÂN DÂN TỈNH X".
+    """
+    for block in blocks[:20]:
+        for line in block['text'].splitlines():
+            line = unicodedata.normalize('NFC', line.strip())
+            if re.match(r'Căn\s+cứ|Xét\s+đề\s+nghị|Theo\s+đề\s+nghị|Điều\s+1\b', line, re.I):
+                return ''
+            if line.isupper() and _LOCAL_AUTHORITY.match(line):
+                return _local_issuer(line)
+    return ''
+
+
 def _header_issuer(blocks):
+    return _letterhead_issuer(blocks) or _enacting_issuer(blocks)
+
+
+def _letterhead_issuer(blocks):
     previous = ''
     for block in blocks[:12]:
         for line in block['text'].splitlines():
@@ -511,7 +560,8 @@ def verify_comparison_base(base, amendment, catalog=None, *, expected_number=Non
         numbers, _, _, used_scope = analyze_target_hint(text, scope)
         if numbers == [actual]:
             citations.append(scope if used_scope else text)
-    issuers, dates, unrecognized_issuer = _citation_identity(actual, citations)
+    issuers, dates, unrecognized_issuer = _citation_identity(
+        actual, citations, _header_issuer(amendment.tree['source_blocks']))
     if unrecognized_issuer:
         raise PipelineInputError('V1_ISSUER_UNVERIFIED', _unverified_cited_issuer(actual))
     if len(issuers) > 1 or len(dates) > 1:
@@ -573,6 +623,7 @@ def discover_targets(parsed, catalog, *, by_number=None):
     fixture = file_digest(parsed.document.path) == DEMO_AMENDMENT
     s_date_iso = extract_document_date(parsed.tree['source_blocks'])
     s_date = parse_vn_date(s_date_iso)
+    s_issuer = _header_issuer(parsed.tree['source_blocks'])
 
     groups, prior_by_target, unresolved = {}, {}, []
     for block, text, scope, _, scope_block in iter_directives(parsed.tree['source_blocks'], with_scope=True):
@@ -612,7 +663,7 @@ def discover_targets(parsed, catalog, *, by_number=None):
     targets = []
     for number, instructions in groups.items():
         issuers, dates, unrecognized_issuer = _citation_identity(
-            number, (ins.get('scope_quote', ins['quote']) for ins in instructions))
+            number, (ins.get('scope_quote', ins['quote']) for ins in instructions), s_issuer)
         matches = by_number.get(number, [])
         compatible = [
             entry for entry in matches

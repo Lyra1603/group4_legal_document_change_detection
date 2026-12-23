@@ -1,0 +1,363 @@
+{
+  "case_id": "case_023",
+  "revision": "draft",
+  "sources": {
+    "v1": {
+      "number": "23/2014/TT-BTNMT"
+    },
+    "s": {
+      "number": "02/2023/TT-BTNMT"
+    },
+    "vbhn": {
+      "number": null
+    }
+  },
+  "scope_note": "Giấy chứng nhận quyền sử dụng đất. Khoản 2 Điều 1 của S sửa khoản 3 Điều 17, nhưng Điều 17 trong V1 chỉ có khoản 1 và 2 (khoản 3 do văn bản trung gian thêm); không gán nhãn, hệ thống nên giữ lại. Điều 2 và khoản 3 Điều 3 của S sửa văn bản khác. Điều 14 của V1 có mẫu khối ký “TM. ỦY BAN NHÂN DÂN…” làm parser cắt mất phần còn lại của văn bản, nên Điều 19 và khoản 1 Điều 25 chưa gắn được target_unit_ids. Cuối Điều 19 mới, S chỉ có một dấu ngoặc đóng cho cả cụm trích bên trong và nội dung sửa; nhãn giữ dấu này cho cụm bên trong, người duyệt cần chốt.",
+  "directives": [
+    {
+      "amendment_id": "case_023:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:10",
+          "block:11",
+          "block:12",
+          "block:13",
+          "block:14",
+          "block:15",
+          "block:16",
+          "block:17",
+          "block:18",
+          "block:19",
+          "block:20",
+          "block:21",
+          "block:22",
+          "block:23",
+          "block:24",
+          "block:25",
+          "block:26",
+          "block:27",
+          "block:28",
+          "block:29",
+          "block:30",
+          "block:31",
+          "block:32",
+          "block:33",
+          "block:34",
+          "block:35",
+          "block:36",
+          "block:37",
+          "block:38",
+          "block:39",
+          "block:40",
+          "block:41",
+          "block:42",
+          "block:43",
+          "block:44",
+          "block:45",
+          "block:46",
+          "block:47",
+          "block:48",
+          "block:49",
+          "block:50",
+          "block:51",
+          "block:52",
+          "block:53",
+          "block:54",
+          "block:55",
+          "block:56",
+          "block:57",
+          "block:58",
+          "block:59",
+          "block:60",
+          "block:61",
+          "block:62",
+          "block:63",
+          "block:64",
+          "block:65",
+          "block:66",
+          "block:67",
+          "block:68",
+          "block:69"
+        ],
+        "quote": "1. Sửa đổi, bổ sung Điều 14 như sau:\n\"Điều 14. Phần ký Giấy chứng nhận và ghi số vào sổ cấp Giấy chứng nhận\n1. Thể hiện nội dung phần ký Giấy chứng nhận như sau:\na) Ghi địa danh nơi cấp Giấy chứng nhận và ngày tháng năm ký Giấy chứng nhận;\nb) Trường hợp cơ quan cấp Giấy chứng nhận là Ủy ban nhân dân cấp tỉnh, cấp huyện thì ghi như sau:\nTrường hợp cơ quan làm việc theo chế độ tập thể thì ghi:\nTM. ỦY BAN NHÂN DÂN… (ghi tên đơn vị hành chính cấp thẩm quyền cấp Giấy chứng nhận)\nCHỦ TỊCH\nChữ ký, đóng dấu của Ủy ban nhân dân và họ tên người ký;\nhoặc\nTM. ỦY BAN NHÂN DÂN… (ghi tên đơn vị hành chính cấp thẩm quyền cấp Giấy chứng nhận)\nKT. CHỦ TỊCH\nPHÓ CHỦ TỊCH\nChữ ký, đóng dấu của Ủy ban nhân dân và họ tên người ký;\nTrường hợp cơ quan làm việc theo chế độ thủ trưởng thì ghi:\nỦY BAN NHÂN DÂN… (ghi tên đơn vị hành chính cấp thẩm quyền cấp Giấy chứng nhận)\nCHỦ TỊCH\nChữ ký, đóng dấu của Ủy ban nhân dân và họ tên người ký;\nhoặc\nỦY BAN NHÂN DÂN… (ghi tên đơn vị hành chính cấp thẩm quyền cấp Giấy chứng nhận)\nKT. CHỦ TỊCH\nPHÓ CHỦ TỊCH\nChữ ký, đóng dấu của Ủy ban nhân dân và họ tên người ký;\nc) Trường hợp Sở Tài nguyên và Môi trường được Ủy ban nhân dân cấp tỉnh uỷ quyền ký cấp Giấy chứng nhận thì ghi như sau:\nTM. ỦY BAN NHÂN DÂN… (ghi tên đơn vị hành chính cấp tỉnh)\nTUQ. CHỦ TỊCH\nGIÁM ĐỐC SỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG\nChữ ký, đóng dấu của Sở Tài nguyên và Môi trường và họ tên người ký;\nd) Trường hợp Sở Tài nguyên và Môi trường ký cấp Giấy chứng nhận theo thẩm quyền thì ghi như sau:\nSỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG… (ghi tên đơn vị hành chính cấp tỉnh)\nGIÁM ĐỐC\nChữ ký, đóng dấu của Sở Tài nguyên và Môi trường và họ tên người ký.\nTrường hợp Phó Giám đốc Sở ký Giấy chứng nhận thì ghi như sau:\nSỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG… (ghi tên đơn vị hành chính cấp tỉnh)\nKT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC\nChữ ký, đóng dấu của Sở Tài nguyên và Môi trường và họ tên người ký;\nđ) Trường hợp Văn phòng đăng ký đất đai ký cấp Giấy chứng nhận theo thẩm quyền thì ghi như sau:\nVĂN PHÒNG ĐĂNG KÝ ĐẤT ĐAI… (ghi tên Văn phòng đăng ký đất đai)\nGIÁM ĐỐC\nChữ ký, đóng dấu của Văn phòng đăng ký đất đai và họ tên người ký.\nTrường hợp Phó Giám đốc Văn phòng đăng ký đất đai ký Giấy chứng nhận thì ghi như sau:\nVĂN PHÒNG ĐĂNG KÝ ĐẤT ĐAI… (ghi tên Văn phòng đăng ký đất đai)\nKT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC\nChữ ký, đóng dấu của Văn phòng đăng ký đất đai và họ tên người ký;\ne) Trường hợp Chi nhánh Văn phòng đăng ký đất đai ký cấp Giấy chứng nhận theo thẩm quyền thì ghi như sau:\nCHI NHÁNH VĂN PHÒNG ĐĂNG KÝ ĐẤT ĐAI …… (ghi tên Chi nhánh Văn phòng đăng ký đất đai)\nGIÁM ĐỐC\nChữ ký, đóng dấu của Chi nhánh Văn phòng đăng ký đất đai và họ tên người ký.\nTrường hợp Phó Giám đốc Chi nhánh Văn phòng đăng ký đất đai ký Giấy chứng nhận thì ghi như sau:\nCHI NHÁNH VĂN PHÒNG ĐĂNG KÝ ĐẤT ĐAI… (ghi tên Chi nhánh Văn phòng đăng ký đất đai)\nKT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC\nChữ ký, đóng dấu của Chi nhánh Văn phòng đăng ký đất đai và họ tên người ký.\n2. Số vào sổ cấp Giấy chứng nhận được ghi bằng chữ và số (là số thứ tự vào sổ cấp Giấy chứng nhận) theo quy định như sau:\na) Đối với Giấy chứng nhận do Ủy ban nhân dân cấp huyện cấp thì ghi chữ \"CH\", tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận, gồm 5 chữ số và được ghi tiếp theo số thứ tự Giấy chứng nhận đã cấp theo Thông tư số 17/2009/TT- BTNMT ngày 21 tháng 10 năm 2009 của Bộ trưởng Bộ Tài nguyên và Môi trường quy định về Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất (sau đây gọi là Thông tư số 17/2009/TT-BTNMT);\nb) Đối với Giấy chứng nhận do Ủy ban nhân dân cấp tỉnh hoặc Sở Tài nguyên và Môi trường cấp thì ghi chữ \"CT\", tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận gồm 5 chữ số được lập theo từng đơn vị hành chính cấp tỉnh và được ghi tiếp theo số thứ tự Giấy chứng nhận đã cấp theo Thông tư số 17/2009/TT-BTNMT; trường hợp Văn phòng đăng ký đất đai cấp Giấy chứng nhận theo quy định tại điểm a khoản 1 Điều 37 của Nghị định số 43/2014/NĐ- CP (được sửa đổi, bổ sung tại khoản 5 Điều 1 của Nghị định số 10/2023/NĐ- CP) thì ghi chữ \"CT\", tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận gồm 5 chữ số được lập theo từng đơn vị hành chính cấp tỉnh và được ghi tiếp theo hệ thống số thứ tự vào sổ cấp Giấy chứng nhận quy định tại điểm này.\nc) Đối với Giấy chứng nhận do Văn phòng đăng ký đất đai cấp theo quy định tại điểm b khoản 1 Điều 37 của Nghị định số 43/2014/NĐ-CP (được sửa đổi, bổ sung tại khoản 5 Điều 1 của Nghị định số 10/2023/NĐ-CP) thì ghi chữ \"VP\", tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận gồm 5 chữ số được lập theo từng đơn vị hành chính cấp xã và được ghi tiếp theo hệ thống số thứ tự vào sổ cấp Giấy chứng nhận cho các trường hợp do Ủy ban nhân dân cấp huyện cấp quy định tại điểm a khoản này;\nd) Đối với Giấy chứng nhận do Chi nhánh Văn phòng đăng ký đất đai cấp theo quy định tại điểm b khoản 1 Điều 37 của Nghị định số 43/2014/NĐ-CP (được sửa đổi, bổ sung tại khoản 5 Điều 1 của Nghị định số 10/2023/NĐ-CP) thì ghi chữ \"CN\", tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận gồm 5 chữ số được lập theo từng đơn vị hành chính cấp xã và được ghi tiếp theo hệ thống số thứ tự vào sổ cấp Giấy chứng nhận cho các trường hợp do Ủy ban nhân dân cấp huyện cấp quy định tại điểm a khoản này.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 14",
+      "target_unit_ids": [
+        "v1:n173"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 14. Phần ký Giấy chứng nhận và ghi số vào sổ cấp Giấy chứng nhận\n1. Thể hiện nội dung phần ký Giấy chứng nhận như sau:\na) Ghi địa danh nơi cấp Giấy chứng nhận và ngày tháng năm ký Giấy chứng nhận;\nb) Trường hợp cơ quan cấp Giấy chứng nhận là Ủy ban nhân dân cấp tỉnh, cấp huyện thì ghi như sau:\nTM. ỦY BAN NHÂN DÂN... (ghi tên đơn vị hành chính cấp thẩm quyền cấp giấy)\nCHỦ TỊCH\nChữ ký, đóng dấu của Ủy ban nhân dân và họ tên người ký;\nc) Trường hợp Sở Tài nguyên và Môi trường được Ủy ban nhân dân cấp tỉnh ủy quyền ký cấp Giấy chứng nhận thì ghi như sau:\nTM. ỦY BAN NHÂN DÂN... (ghi tên đơn vị hành chính cấp tỉnh)\nTUQ. CHỦ TỊCH\nGIÁM ĐỐC SỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG\nChữ ký, đóng dấu của Sở Tài nguyên và Môi trường và họ tên người ký;\nd) Trường hợp Sở Tài nguyên và Môi trường ký cấp Giấy chứng nhận theo thẩm quyền thì ghi như sau:\nSỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG... (ghi tên đơn vị hành chính cấp tỉnh)\nGIÁM ĐỐC\nChữ ký, đóng dấu của Sở Tài nguyên và Môi trường và họ tên người ký.\n2. Số vào sổ cấp Giấy chứng nhận được ghi bằng chữ và số (là số thứ tự vào sổ cấp Giấy chứng nhận) theo quy định như sau:\na) Đối với Giấy chứng nhận do Ủy ban nhân dân cấp huyện cấp thì ghi chữ “CH”, tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận, gồm 5 chữ số và được ghi tiếp theo số thứ tự Giấy chứng nhận đã cấp theo Thông tư số 17/2009/TT-BTNMT ngày 21 tháng 10 năm 2009 của Bộ trưởng Bộ Tài nguyên và Môi trường quy định về Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất (sau đây gọi là Thông tư số 17/2009/TT-BTNMT);\nb) Đối với Giấy chứng nhận do Ủy ban nhân dân cấp tỉnh hoặc Sở Tài nguyên và Môi trường cấp thì ghi chữ “CT”, tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận gồm 5 chữ số được lập theo từng đơn vị hành chính cấp tỉnh và được ghi tiếp theo số thứ tự Giấy chứng nhận đã cấp theo Thông tư số 17/2009/TT-BTNMT.\nTrường hợp Sở Tài nguyên và Môi trường cấp Giấy chứng nhận cho hộ gia đình, cá nhân, cộng đồng dân cư, người Việt Nam định cư ở nước ngoài được sở hữu nhà ở tại Việt Nam thì ghi chữ “CS”, tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận gồm 5 chữ số được lập theo đơn vị hành chính cấp xã cùng với hệ thống số thứ tự vào sổ cấp Giấy chứng nhận cho các trường hợp do Ủy ban nhân dân cấp huyện cấp quy định tại Điểm a Khoản này.",
+      "after_text": "Điều 14. Phần ký Giấy chứng nhận và ghi số vào sổ cấp Giấy chứng nhận\n1. Thể hiện nội dung phần ký Giấy chứng nhận như sau:\na) Ghi địa danh nơi cấp Giấy chứng nhận và ngày tháng năm ký Giấy chứng nhận;\nb) Trường hợp cơ quan cấp Giấy chứng nhận là Ủy ban nhân dân cấp tỉnh, cấp huyện thì ghi như sau:\nTrường hợp cơ quan làm việc theo chế độ tập thể thì ghi:\nTM. ỦY BAN NHÂN DÂN… (ghi tên đơn vị hành chính cấp thẩm quyền cấp Giấy chứng nhận)\nCHỦ TỊCH\nChữ ký, đóng dấu của Ủy ban nhân dân và họ tên người ký;\nhoặc\nTM. ỦY BAN NHÂN DÂN… (ghi tên đơn vị hành chính cấp thẩm quyền cấp Giấy chứng nhận)\nKT. CHỦ TỊCH\nPHÓ CHỦ TỊCH\nChữ ký, đóng dấu của Ủy ban nhân dân và họ tên người ký;\nTrường hợp cơ quan làm việc theo chế độ thủ trưởng thì ghi:\nỦY BAN NHÂN DÂN… (ghi tên đơn vị hành chính cấp thẩm quyền cấp Giấy chứng nhận)\nCHỦ TỊCH\nChữ ký, đóng dấu của Ủy ban nhân dân và họ tên người ký;\nhoặc\nỦY BAN NHÂN DÂN… (ghi tên đơn vị hành chính cấp thẩm quyền cấp Giấy chứng nhận)\nKT. CHỦ TỊCH\nPHÓ CHỦ TỊCH\nChữ ký, đóng dấu của Ủy ban nhân dân và họ tên người ký;\nc) Trường hợp Sở Tài nguyên và Môi trường được Ủy ban nhân dân cấp tỉnh uỷ quyền ký cấp Giấy chứng nhận thì ghi như sau:\nTM. ỦY BAN NHÂN DÂN… (ghi tên đơn vị hành chính cấp tỉnh)\nTUQ. CHỦ TỊCH\nGIÁM ĐỐC SỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG\nChữ ký, đóng dấu của Sở Tài nguyên và Môi trường và họ tên người ký;\nd) Trường hợp Sở Tài nguyên và Môi trường ký cấp Giấy chứng nhận theo thẩm quyền thì ghi như sau:\nSỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG… (ghi tên đơn vị hành chính cấp tỉnh)\nGIÁM ĐỐC\nChữ ký, đóng dấu của Sở Tài nguyên và Môi trường và họ tên người ký.\nTrường hợp Phó Giám đốc Sở ký Giấy chứng nhận thì ghi như sau:\nSỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG… (ghi tên đơn vị hành chính cấp tỉnh)\nKT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC\nChữ ký, đóng dấu của Sở Tài nguyên và Môi trường và họ tên người ký;\nđ) Trường hợp Văn phòng đăng ký đất đai ký cấp Giấy chứng nhận theo thẩm quyền thì ghi như sau:\nVĂN PHÒNG ĐĂNG KÝ ĐẤT ĐAI… (ghi tên Văn phòng đăng ký đất đai)\nGIÁM ĐỐC\nChữ ký, đóng dấu của Văn phòng đăng ký đất đai và họ tên người ký.\nTrường hợp Phó Giám đốc Văn phòng đăng ký đất đai ký Giấy chứng nhận thì ghi như sau:\nVĂN PHÒNG ĐĂNG KÝ ĐẤT ĐAI… (ghi tên Văn phòng đăng ký đất đai)\nKT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC\nChữ ký, đóng dấu của Văn phòng đăng ký đất đai và họ tên người ký;\ne) Trường hợp Chi nhánh Văn phòng đăng ký đất đai ký cấp Giấy chứng nhận theo thẩm quyền thì ghi như sau:\nCHI NHÁNH VĂN PHÒNG ĐĂNG KÝ ĐẤT ĐAI …… (ghi tên Chi nhánh Văn phòng đăng ký đất đai)\nGIÁM ĐỐC\nChữ ký, đóng dấu của Chi nhánh Văn phòng đăng ký đất đai và họ tên người ký.\nTrường hợp Phó Giám đốc Chi nhánh Văn phòng đăng ký đất đai ký Giấy chứng nhận thì ghi như sau:\nCHI NHÁNH VĂN PHÒNG ĐĂNG KÝ ĐẤT ĐAI… (ghi tên Chi nhánh Văn phòng đăng ký đất đai)\nKT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC\nChữ ký, đóng dấu của Chi nhánh Văn phòng đăng ký đất đai và họ tên người ký.\n2. Số vào sổ cấp Giấy chứng nhận được ghi bằng chữ và số (là số thứ tự vào sổ cấp Giấy chứng nhận) theo quy định như sau:\na) Đối với Giấy chứng nhận do Ủy ban nhân dân cấp huyện cấp thì ghi chữ \"CH\", tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận, gồm 5 chữ số và được ghi tiếp theo số thứ tự Giấy chứng nhận đã cấp theo Thông tư số 17/2009/TT- BTNMT ngày 21 tháng 10 năm 2009 của Bộ trưởng Bộ Tài nguyên và Môi trường quy định về Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất (sau đây gọi là Thông tư số 17/2009/TT-BTNMT);\nb) Đối với Giấy chứng nhận do Ủy ban nhân dân cấp tỉnh hoặc Sở Tài nguyên và Môi trường cấp thì ghi chữ \"CT\", tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận gồm 5 chữ số được lập theo từng đơn vị hành chính cấp tỉnh và được ghi tiếp theo số thứ tự Giấy chứng nhận đã cấp theo Thông tư số 17/2009/TT-BTNMT; trường hợp Văn phòng đăng ký đất đai cấp Giấy chứng nhận theo quy định tại điểm a khoản 1 Điều 37 của Nghị định số 43/2014/NĐ- CP (được sửa đổi, bổ sung tại khoản 5 Điều 1 của Nghị định số 10/2023/NĐ- CP) thì ghi chữ \"CT\", tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận gồm 5 chữ số được lập theo từng đơn vị hành chính cấp tỉnh và được ghi tiếp theo hệ thống số thứ tự vào sổ cấp Giấy chứng nhận quy định tại điểm này.\nc) Đối với Giấy chứng nhận do Văn phòng đăng ký đất đai cấp theo quy định tại điểm b khoản 1 Điều 37 của Nghị định số 43/2014/NĐ-CP (được sửa đổi, bổ sung tại khoản 5 Điều 1 của Nghị định số 10/2023/NĐ-CP) thì ghi chữ \"VP\", tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận gồm 5 chữ số được lập theo từng đơn vị hành chính cấp xã và được ghi tiếp theo hệ thống số thứ tự vào sổ cấp Giấy chứng nhận cho các trường hợp do Ủy ban nhân dân cấp huyện cấp quy định tại điểm a khoản này;\nd) Đối với Giấy chứng nhận do Chi nhánh Văn phòng đăng ký đất đai cấp theo quy định tại điểm b khoản 1 Điều 37 của Nghị định số 43/2014/NĐ-CP (được sửa đổi, bổ sung tại khoản 5 Điều 1 của Nghị định số 10/2023/NĐ-CP) thì ghi chữ \"CN\", tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận gồm 5 chữ số được lập theo từng đơn vị hành chính cấp xã và được ghi tiếp theo hệ thống số thứ tự vào sổ cấp Giấy chứng nhận cho các trường hợp do Ủy ban nhân dân cấp huyện cấp quy định tại điểm a khoản này.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:10",
+            "block:11",
+            "block:12",
+            "block:13",
+            "block:14",
+            "block:15",
+            "block:16",
+            "block:17",
+            "block:18",
+            "block:19",
+            "block:20",
+            "block:21",
+            "block:22",
+            "block:23",
+            "block:24",
+            "block:25",
+            "block:26",
+            "block:27",
+            "block:28",
+            "block:29",
+            "block:30",
+            "block:31",
+            "block:32",
+            "block:33",
+            "block:34",
+            "block:35",
+            "block:36",
+            "block:37",
+            "block:38",
+            "block:39",
+            "block:40",
+            "block:41",
+            "block:42",
+            "block:43",
+            "block:44",
+            "block:45",
+            "block:46",
+            "block:47",
+            "block:48",
+            "block:49",
+            "block:50",
+            "block:51",
+            "block:52",
+            "block:53",
+            "block:54",
+            "block:55",
+            "block:56",
+            "block:57",
+            "block:58",
+            "block:59",
+            "block:60",
+            "block:61",
+            "block:62",
+            "block:63",
+            "block:64",
+            "block:65",
+            "block:66",
+            "block:67",
+            "block:68",
+            "block:69"
+          ],
+          "quote": "1. Sửa đổi, bổ sung Điều 14 như sau:\n\"Điều 14. Phần ký Giấy chứng nhận và ghi số vào sổ cấp Giấy chứng nhận\n1. Thể hiện nội dung phần ký Giấy chứng nhận như sau:\na) Ghi địa danh nơi cấp Giấy chứng nhận và ngày tháng năm ký Giấy chứng nhận;\nb) Trường hợp cơ quan cấp Giấy chứng nhận là Ủy ban nhân dân cấp tỉnh, cấp huyện thì ghi như sau:\nTrường hợp cơ quan làm việc theo chế độ tập thể thì ghi:\nTM. ỦY BAN NHÂN DÂN… (ghi tên đơn vị hành chính cấp thẩm quyền cấp Giấy chứng nhận)\nCHỦ TỊCH\nChữ ký, đóng dấu của Ủy ban nhân dân và họ tên người ký;\nhoặc\nTM. ỦY BAN NHÂN DÂN… (ghi tên đơn vị hành chính cấp thẩm quyền cấp Giấy chứng nhận)\nKT. CHỦ TỊCH\nPHÓ CHỦ TỊCH\nChữ ký, đóng dấu của Ủy ban nhân dân và họ tên người ký;\nTrường hợp cơ quan làm việc theo chế độ thủ trưởng thì ghi:\nỦY BAN NHÂN DÂN… (ghi tên đơn vị hành chính cấp thẩm quyền cấp Giấy chứng nhận)\nCHỦ TỊCH\nChữ ký, đóng dấu của Ủy ban nhân dân và họ tên người ký;\nhoặc\nỦY BAN NHÂN DÂN… (ghi tên đơn vị hành chính cấp thẩm quyền cấp Giấy chứng nhận)\nKT. CHỦ TỊCH\nPHÓ CHỦ TỊCH\nChữ ký, đóng dấu của Ủy ban nhân dân và họ tên người ký;\nc) Trường hợp Sở Tài nguyên và Môi trường được Ủy ban nhân dân cấp tỉnh uỷ quyền ký cấp Giấy chứng nhận thì ghi như sau:\nTM. ỦY BAN NHÂN DÂN… (ghi tên đơn vị hành chính cấp tỉnh)\nTUQ. CHỦ TỊCH\nGIÁM ĐỐC SỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG\nChữ ký, đóng dấu của Sở Tài nguyên và Môi trường và họ tên người ký;\nd) Trường hợp Sở Tài nguyên và Môi trường ký cấp Giấy chứng nhận theo thẩm quyền thì ghi như sau:\nSỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG… (ghi tên đơn vị hành chính cấp tỉnh)\nGIÁM ĐỐC\nChữ ký, đóng dấu của Sở Tài nguyên và Môi trường và họ tên người ký.\nTrường hợp Phó Giám đốc Sở ký Giấy chứng nhận thì ghi như sau:\nSỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG… (ghi tên đơn vị hành chính cấp tỉnh)\nKT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC\nChữ ký, đóng dấu của Sở Tài nguyên và Môi trường và họ tên người ký;\nđ) Trường hợp Văn phòng đăng ký đất đai ký cấp Giấy chứng nhận theo thẩm quyền thì ghi như sau:\nVĂN PHÒNG ĐĂNG KÝ ĐẤT ĐAI… (ghi tên Văn phòng đăng ký đất đai)\nGIÁM ĐỐC\nChữ ký, đóng dấu của Văn phòng đăng ký đất đai và họ tên người ký.\nTrường hợp Phó Giám đốc Văn phòng đăng ký đất đai ký Giấy chứng nhận thì ghi như sau:\nVĂN PHÒNG ĐĂNG KÝ ĐẤT ĐAI… (ghi tên Văn phòng đăng ký đất đai)\nKT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC\nChữ ký, đóng dấu của Văn phòng đăng ký đất đai và họ tên người ký;\ne) Trường hợp Chi nhánh Văn phòng đăng ký đất đai ký cấp Giấy chứng nhận theo thẩm quyền thì ghi như sau:\nCHI NHÁNH VĂN PHÒNG ĐĂNG KÝ ĐẤT ĐAI …… (ghi tên Chi nhánh Văn phòng đăng ký đất đai)\nGIÁM ĐỐC\nChữ ký, đóng dấu của Chi nhánh Văn phòng đăng ký đất đai và họ tên người ký.\nTrường hợp Phó Giám đốc Chi nhánh Văn phòng đăng ký đất đai ký Giấy chứng nhận thì ghi như sau:\nCHI NHÁNH VĂN PHÒNG ĐĂNG KÝ ĐẤT ĐAI… (ghi tên Chi nhánh Văn phòng đăng ký đất đai)\nKT. GIÁM ĐỐC\nPHÓ GIÁM ĐỐC\nChữ ký, đóng dấu của Chi nhánh Văn phòng đăng ký đất đai và họ tên người ký.\n2. Số vào sổ cấp Giấy chứng nhận được ghi bằng chữ và số (là số thứ tự vào sổ cấp Giấy chứng nhận) theo quy định như sau:\na) Đối với Giấy chứng nhận do Ủy ban nhân dân cấp huyện cấp thì ghi chữ \"CH\", tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận, gồm 5 chữ số và được ghi tiếp theo số thứ tự Giấy chứng nhận đã cấp theo Thông tư số 17/2009/TT- BTNMT ngày 21 tháng 10 năm 2009 của Bộ trưởng Bộ Tài nguyên và Môi trường quy định về Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất (sau đây gọi là Thông tư số 17/2009/TT-BTNMT);\nb) Đối với Giấy chứng nhận do Ủy ban nhân dân cấp tỉnh hoặc Sở Tài nguyên và Môi trường cấp thì ghi chữ \"CT\", tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận gồm 5 chữ số được lập theo từng đơn vị hành chính cấp tỉnh và được ghi tiếp theo số thứ tự Giấy chứng nhận đã cấp theo Thông tư số 17/2009/TT-BTNMT; trường hợp Văn phòng đăng ký đất đai cấp Giấy chứng nhận theo quy định tại điểm a khoản 1 Điều 37 của Nghị định số 43/2014/NĐ- CP (được sửa đổi, bổ sung tại khoản 5 Điều 1 của Nghị định số 10/2023/NĐ- CP) thì ghi chữ \"CT\", tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận gồm 5 chữ số được lập theo từng đơn vị hành chính cấp tỉnh và được ghi tiếp theo hệ thống số thứ tự vào sổ cấp Giấy chứng nhận quy định tại điểm này.\nc) Đối với Giấy chứng nhận do Văn phòng đăng ký đất đai cấp theo quy định tại điểm b khoản 1 Điều 37 của Nghị định số 43/2014/NĐ-CP (được sửa đổi, bổ sung tại khoản 5 Điều 1 của Nghị định số 10/2023/NĐ-CP) thì ghi chữ \"VP\", tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận gồm 5 chữ số được lập theo từng đơn vị hành chính cấp xã và được ghi tiếp theo hệ thống số thứ tự vào sổ cấp Giấy chứng nhận cho các trường hợp do Ủy ban nhân dân cấp huyện cấp quy định tại điểm a khoản này;\nd) Đối với Giấy chứng nhận do Chi nhánh Văn phòng đăng ký đất đai cấp theo quy định tại điểm b khoản 1 Điều 37 của Nghị định số 43/2014/NĐ-CP (được sửa đổi, bổ sung tại khoản 5 Điều 1 của Nghị định số 10/2023/NĐ-CP) thì ghi chữ \"CN\", tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận gồm 5 chữ số được lập theo từng đơn vị hành chính cấp xã và được ghi tiếp theo hệ thống số thứ tự vào sổ cấp Giấy chứng nhận cho các trường hợp do Ủy ban nhân dân cấp huyện cấp quy định tại điểm a khoản này.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:256",
+            "block:257",
+            "block:258",
+            "block:259",
+            "block:260",
+            "block:261",
+            "block:262",
+            "block:263",
+            "block:264",
+            "block:265",
+            "block:266",
+            "block:267",
+            "block:268",
+            "block:269",
+            "block:270",
+            "block:271",
+            "block:272",
+            "block:273",
+            "block:274",
+            "block:275"
+          ],
+          "quote": "Điều 14. Phần ký Giấy chứng nhận và ghi số vào sổ cấp Giấy chứng nhận\n1. Thể hiện nội dung phần ký Giấy chứng nhận như sau:\na) Ghi địa danh nơi cấp Giấy chứng nhận và ngày tháng năm ký Giấy chứng nhận;\nb) Trường hợp cơ quan cấp Giấy chứng nhận là Ủy ban nhân dân cấp tỉnh, cấp huyện thì ghi như sau:\nTM. ỦY BAN NHÂN DÂN... (ghi tên đơn vị hành chính cấp thẩm quyền cấp giấy)\nCHỦ TỊCH\nChữ ký, đóng dấu của Ủy ban nhân dân và họ tên người ký;\nc) Trường hợp Sở Tài nguyên và Môi trường được Ủy ban nhân dân cấp tỉnh ủy quyền ký cấp Giấy chứng nhận thì ghi như sau:\nTM. ỦY BAN NHÂN DÂN... (ghi tên đơn vị hành chính cấp tỉnh)\nTUQ. CHỦ TỊCH\nGIÁM ĐỐC SỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG\nChữ ký, đóng dấu của Sở Tài nguyên và Môi trường và họ tên người ký;\nd) Trường hợp Sở Tài nguyên và Môi trường ký cấp Giấy chứng nhận theo thẩm quyền thì ghi như sau:\nSỞ TÀI NGUYÊN VÀ MÔI TRƯỜNG... (ghi tên đơn vị hành chính cấp tỉnh)\nGIÁM ĐỐC\nChữ ký, đóng dấu của Sở Tài nguyên và Môi trường và họ tên người ký.\n2. Số vào sổ cấp Giấy chứng nhận được ghi bằng chữ và số (là số thứ tự vào sổ cấp Giấy chứng nhận) theo quy định như sau:\na) Đối với Giấy chứng nhận do Ủy ban nhân dân cấp huyện cấp thì ghi chữ “CH”, tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận, gồm 5 chữ số và được ghi tiếp theo số thứ tự Giấy chứng nhận đã cấp theo Thông tư số 17/2009/TT-BTNMT ngày 21 tháng 10 năm 2009 của Bộ trưởng Bộ Tài nguyên và Môi trường quy định về Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất (sau đây gọi là Thông tư số 17/2009/TT-BTNMT);\nb) Đối với Giấy chứng nhận do Ủy ban nhân dân cấp tỉnh hoặc Sở Tài nguyên và Môi trường cấp thì ghi chữ “CT”, tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận gồm 5 chữ số được lập theo từng đơn vị hành chính cấp tỉnh và được ghi tiếp theo số thứ tự Giấy chứng nhận đã cấp theo Thông tư số 17/2009/TT-BTNMT.\nTrường hợp Sở Tài nguyên và Môi trường cấp Giấy chứng nhận cho hộ gia đình, cá nhân, cộng đồng dân cư, người Việt Nam định cư ở nước ngoài được sở hữu nhà ở tại Việt Nam thì ghi chữ “CS”, tiếp theo ghi số thứ tự vào sổ cấp Giấy chứng nhận gồm 5 chữ số được lập theo đơn vị hành chính cấp xã cùng với hệ thống số thứ tự vào sổ cấp Giấy chứng nhận cho các trường hợp do Ủy ban nhân dân cấp huyện cấp quy định tại Điểm a Khoản này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_023:2",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:73",
+          "block:74",
+          "block:75",
+          "block:76",
+          "block:77",
+          "block:78",
+          "block:79"
+        ],
+        "quote": "3. Sửa đổi, bổ sung Điều 19 như sau:\n\"Điều 19. Cơ quan thực hiện việc xác nhận thay đổi vào Giấy chứng nhận đã cấp\n1. Cơ quan thực hiện việc xác nhận thay đổi vào Giấy chứng nhận đã cấp theo quy định như sau:\na) Trường hợp thay đổi quy định tại khoản 1 Điều 17 của Thông tư này và không thuộc trường hợp quy định tại điểm b khoản này do cơ quan quy định tại khoản 1 Điều 37 của Nghị định số 43/2014/NĐ-CP (được sửa đổi, bổ sung tại khoản 5 Điều 1 của Nghị định số 10/2023/NĐ-CP) thực hiện.\nĐối với địa phương chưa thành lập Văn phòng đăng ký đất đai theo quy định tại các điểm a và b khoản 1 Điều 5 của Nghị định số 43/2014/NĐ-CP (được sửa đổi, bổ sung tại khoản 4 Điều 2 của Nghị định số 01/2017/NĐ-CP) thì Văn phòng đăng ký quyền sử dụng đất được thành lập theo quy định của pháp luật đất đai 2003 tiếp tục thực hiện việc xác nhận thay đổi vào Giấy chứng nhận đã cấp theo chức năng, nhiệm vụ đã được giao.\nb) Trường hợp đính chính nội dung sai sót vào Giấy chứng nhận đã cấp do cơ quan có thẩm quyền cấp Giấy chứng nhận theo quy định tại Điều 105 của Luật Đất đai và Điều 37 của Nghị định số 43/2014/NĐ-CP (được sửa đổi, bổ sung tại khoản 5 Điều 1 của Nghị định số 10/2023/NĐ-CP) thực hiện. Trường hợp chứng nhận bổ sung quyền sở hữu tài sản gắn liền với đất vào Giấy chứng nhận đã cấp do cơ quan có thẩm quyền cấp Giấy chứng nhận theo quy định tại Điều 37 của Nghị định số 43/2014/NĐ-CP (được sửa đổi, bổ sung tại khoản 5 Điều 1 của Nghị định số 10/2023/NĐ-CP) thực hiện.\n2. Cơ quan quy định tại khoản 1 Điều này ghi ngày tháng năm; ký tên, đóng dấu và ghi họ tên và chức vụ người ký vào cột \"Xác nhận của cơ quan có thẩm quyền.\""
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 19",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": "Điều 19. Cơ quan thực hiện việc xác nhận thay đổi vào Giấy chứng nhận đã cấp\n1. Cơ quan thực hiện việc xác nhận thay đổi vào Giấy chứng nhận đã cấp theo quy định như sau:\na) Trường hợp thay đổi quy định tại Khoản 1 Điều 17 của Thông tư này và không thuộc trường hợp quy định tại Điểm b Khoản này do Văn phòng đăng ký đất đai, Chi nhánh Văn phòng đăng ký đất đai xác nhận theo thẩm quyền do Ủy ban nhân dân cấp tỉnh quyết định.\nĐối với nơi chưa thành lập Văn phòng đăng ký đất đai thì Văn phòng đăng ký quyền sử dụng đất tiếp tục thực hiện việc xác nhận vào Giấy chứng nhận đã cấp theo chức năng, nhiệm vụ đã được giao trước ngày Thông tư này có hiệu lực thi hành.\nb) Trường hợp đính chính nội dung sai sót và trường hợp chứng nhận bổ sung quyền sở hữu tài sản gắn liền với đất vào Giấy chứng nhận đã cấp do cơ quan có thẩm quyền cấp Giấy chứng nhận theo quy định tại Điều 105 của Luật Đất đai và Điều 37 của Nghị định số 43/2014/NĐ-CP thực hiện.\n2. Cơ quan quy định tại Khoản 1 Điều này ghi ngày tháng năm; ký tên, đóng dấu và ghi họ tên và chức vụ người ký vào cột “Xác nhận của cơ quan có thẩm quyền”.",
+      "after_text": "Điều 19. Cơ quan thực hiện việc xác nhận thay đổi vào Giấy chứng nhận đã cấp\n1. Cơ quan thực hiện việc xác nhận thay đổi vào Giấy chứng nhận đã cấp theo quy định như sau:\na) Trường hợp thay đổi quy định tại khoản 1 Điều 17 của Thông tư này và không thuộc trường hợp quy định tại điểm b khoản này do cơ quan quy định tại khoản 1 Điều 37 của Nghị định số 43/2014/NĐ-CP (được sửa đổi, bổ sung tại khoản 5 Điều 1 của Nghị định số 10/2023/NĐ-CP) thực hiện.\nĐối với địa phương chưa thành lập Văn phòng đăng ký đất đai theo quy định tại các điểm a và b khoản 1 Điều 5 của Nghị định số 43/2014/NĐ-CP (được sửa đổi, bổ sung tại khoản 4 Điều 2 của Nghị định số 01/2017/NĐ-CP) thì Văn phòng đăng ký quyền sử dụng đất được thành lập theo quy định của pháp luật đất đai 2003 tiếp tục thực hiện việc xác nhận thay đổi vào Giấy chứng nhận đã cấp theo chức năng, nhiệm vụ đã được giao.\nb) Trường hợp đính chính nội dung sai sót vào Giấy chứng nhận đã cấp do cơ quan có thẩm quyền cấp Giấy chứng nhận theo quy định tại Điều 105 của Luật Đất đai và Điều 37 của Nghị định số 43/2014/NĐ-CP (được sửa đổi, bổ sung tại khoản 5 Điều 1 của Nghị định số 10/2023/NĐ-CP) thực hiện. Trường hợp chứng nhận bổ sung quyền sở hữu tài sản gắn liền với đất vào Giấy chứng nhận đã cấp do cơ quan có thẩm quyền cấp Giấy chứng nhận theo quy định tại Điều 37 của Nghị định số 43/2014/NĐ-CP (được sửa đổi, bổ sung tại khoản 5 Điều 1 của Nghị định số 10/2023/NĐ-CP) thực hiện.\n2. Cơ quan quy định tại khoản 1 Điều này ghi ngày tháng năm; ký tên, đóng dấu và ghi họ tên và chức vụ người ký vào cột \"Xác nhận của cơ quan có thẩm quyền.\"",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:73",
+            "block:74",
+            "block:75",
+            "block:76",
+            "block:77",
+            "block:78",
+            "block:79"
+          ],
+          "quote": "3. Sửa đổi, bổ sung Điều 19 như sau:\n\"Điều 19. Cơ quan thực hiện việc xác nhận thay đổi vào Giấy chứng nhận đã cấp\n1. Cơ quan thực hiện việc xác nhận thay đổi vào Giấy chứng nhận đã cấp theo quy định như sau:\na) Trường hợp thay đổi quy định tại khoản 1 Điều 17 của Thông tư này và không thuộc trường hợp quy định tại điểm b khoản này do cơ quan quy định tại khoản 1 Điều 37 của Nghị định số 43/2014/NĐ-CP (được sửa đổi, bổ sung tại khoản 5 Điều 1 của Nghị định số 10/2023/NĐ-CP) thực hiện.\nĐối với địa phương chưa thành lập Văn phòng đăng ký đất đai theo quy định tại các điểm a và b khoản 1 Điều 5 của Nghị định số 43/2014/NĐ-CP (được sửa đổi, bổ sung tại khoản 4 Điều 2 của Nghị định số 01/2017/NĐ-CP) thì Văn phòng đăng ký quyền sử dụng đất được thành lập theo quy định của pháp luật đất đai 2003 tiếp tục thực hiện việc xác nhận thay đổi vào Giấy chứng nhận đã cấp theo chức năng, nhiệm vụ đã được giao.\nb) Trường hợp đính chính nội dung sai sót vào Giấy chứng nhận đã cấp do cơ quan có thẩm quyền cấp Giấy chứng nhận theo quy định tại Điều 105 của Luật Đất đai và Điều 37 của Nghị định số 43/2014/NĐ-CP (được sửa đổi, bổ sung tại khoản 5 Điều 1 của Nghị định số 10/2023/NĐ-CP) thực hiện. Trường hợp chứng nhận bổ sung quyền sở hữu tài sản gắn liền với đất vào Giấy chứng nhận đã cấp do cơ quan có thẩm quyền cấp Giấy chứng nhận theo quy định tại Điều 37 của Nghị định số 43/2014/NĐ-CP (được sửa đổi, bổ sung tại khoản 5 Điều 1 của Nghị định số 10/2023/NĐ-CP) thực hiện.\n2. Cơ quan quy định tại khoản 1 Điều này ghi ngày tháng năm; ký tên, đóng dấu và ghi họ tên và chức vụ người ký vào cột \"Xác nhận của cơ quan có thẩm quyền.\""
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:367",
+            "block:368",
+            "block:369",
+            "block:370",
+            "block:371",
+            "block:372"
+          ],
+          "quote": "Điều 19. Cơ quan thực hiện việc xác nhận thay đổi vào Giấy chứng nhận đã cấp\n1. Cơ quan thực hiện việc xác nhận thay đổi vào Giấy chứng nhận đã cấp theo quy định như sau:\na) Trường hợp thay đổi quy định tại Khoản 1 Điều 17 của Thông tư này và không thuộc trường hợp quy định tại Điểm b Khoản này do Văn phòng đăng ký đất đai, Chi nhánh Văn phòng đăng ký đất đai xác nhận theo thẩm quyền do Ủy ban nhân dân cấp tỉnh quyết định.\nĐối với nơi chưa thành lập Văn phòng đăng ký đất đai thì Văn phòng đăng ký quyền sử dụng đất tiếp tục thực hiện việc xác nhận vào Giấy chứng nhận đã cấp theo chức năng, nhiệm vụ đã được giao trước ngày Thông tư này có hiệu lực thi hành.\nb) Trường hợp đính chính nội dung sai sót và trường hợp chứng nhận bổ sung quyền sở hữu tài sản gắn liền với đất vào Giấy chứng nhận đã cấp do cơ quan có thẩm quyền cấp Giấy chứng nhận theo quy định tại Điều 105 của Luật Đất đai và Điều 37 của Nghị định số 43/2014/NĐ-CP thực hiện.\n2. Cơ quan quy định tại Khoản 1 Điều này ghi ngày tháng năm; ký tên, đóng dấu và ghi họ tên và chức vụ người ký vào cột “Xác nhận của cơ quan có thẩm quyền”."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": true,
+      "review_reason": "V1 có đơn vị này trong nội dung gốc, nhưng parser dừng ở mẫu khối ký “TM. ỦY BAN NHÂN DÂN…” trong Điều 14 nên chưa có unit_id để gắn."
+    },
+    {
+      "amendment_id": "case_023:3",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:116"
+        ],
+        "quote": "2. Thay thế cụm từ \"Tổng cục Quản lý đất đai\" thành \"Cục Đăng ký và Dữ liệu thông tin đất đai\" tại Điều 4 và khoản 1 Điều 25 của Thông tư số 23/2014/TT-BTNMT ngày 19 tháng 5 năm 2014 quy định về Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 4",
+      "target_unit_ids": [
+        "v1:n15"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 4. In ấn, phát hành và quản lý việc sử dụng phôi Giấy chứng nhận\n1. Tổng cục Quản lý đất đai có trách nhiệm:\na) Tổ chức việc in ấn, phát hành phôi Giấy chứng nhận cho Văn phòng đăng ký đất đai hoặc Văn phòng đăng ký quyền sử dụng đất các cấp sử dụng;\nb) Lập và quản lý sổ theo dõi phát hành phôi Giấy chứng nhận;\nc) Kiểm tra, hướng dẫn việc quản lý, sử dụng phôi Giấy chứng nhận ở các địa phương.\n2. Sở Tài nguyên và Môi trường có trách nhiệm:\na) Lập kế hoạch sử dụng phôi Giấy chứng nhận của địa phương gửi về Tổng cục Quản lý đất đai trước ngày 31 tháng 10 hàng năm;\nb) Kiểm tra, hướng dẫn việc quản lý, sử dụng phôi Giấy chứng nhận ở địa phương;\nc) Tổ chức tiêu hủy phôi Giấy chứng nhận, Giấy chứng nhận đã in hoặc viết bị hư hỏng theo quy định của pháp luật về lưu trữ;\nd) Báo cáo định kỳ tình hình tiếp nhận, quản lý, sử dụng phôi Giấy chứng nhận của địa phương về Tổng cục Quản lý đất đai trước ngày 25 tháng 12 hàng năm.\n3. Phòng Tài nguyên và Môi trường ở nơi chưa thành lập Văn phòng đăng ký đất đai có trách nhiệm:\na) Lập kế hoạch về sử dụng phôi Giấy chứng nhận của địa phương gửi về Sở Tài nguyên và Môi trường trước ngày 20 tháng 10 hàng năm;\nb) Kiểm tra việc quản lý, sử dụng phôi Giấy chứng nhận đối với Văn phòng đăng ký quyền sử dụng đất cấp huyện.\n4. Văn phòng đăng ký đất đai hoặc Văn phòng đăng ký quyền sử dụng đất các cấp có trách nhiệm:\na) Báo cáo cơ quan tài nguyên và môi trường về nhu cầu sử dụng phôi Giấy chứng nhận trước ngày 15 tháng 10 hàng năm;\nb) Tiếp nhận, quản lý, lập sổ theo dõi nhận, cấp phát và sử dụng phôi Giấy chứng nhận đã phát hành về địa phương;\nc) Kiểm tra thường xuyên việc quản lý, sử dụng phôi Giấy chứng nhận trong đơn vị để bảo đảm sự thống nhất giữa sổ theo dõi và phôi Giấy chứng nhận thực tế đang quản lý, đã sử dụng;\nd) Tập hợp, quản lý các phôi Giấy chứng nhận, Giấy chứng nhận đã in hoặc viết bị hư hỏng để tiêu hủy;\nđ) Báo cáo tình hình tiếp nhận, quản lý, sử dụng phôi Giấy chứng nhận về Sở Tài nguyên và Môi trường định kỳ 06 tháng trước ngày 20 tháng 6, định kỳ hàng năm trước ngày 20 tháng 12 hàng năm.\n5. Nội dung và hình thức Sổ theo dõi phát hành phôi Giấy chứng nhận; Sổ theo dõi nhận, cấp phát và sử dụng phôi Giấy chứng nhận; Báo cáo tình hình tiếp nhận, quản lý, sử dụng phôi Giấy chứng nhận theo mẫu tại Phụ lục số 01 ban hành kèm theo Thông tư này.",
+      "after_text": "Điều 4. In ấn, phát hành và quản lý việc sử dụng phôi Giấy chứng nhận\n1. Cục Đăng ký và Dữ liệu thông tin đất đai có trách nhiệm:\na) Tổ chức việc in ấn, phát hành phôi Giấy chứng nhận cho Văn phòng đăng ký đất đai hoặc Văn phòng đăng ký quyền sử dụng đất các cấp sử dụng;\nb) Lập và quản lý sổ theo dõi phát hành phôi Giấy chứng nhận;\nc) Kiểm tra, hướng dẫn việc quản lý, sử dụng phôi Giấy chứng nhận ở các địa phương.\n2. Sở Tài nguyên và Môi trường có trách nhiệm:\na) Lập kế hoạch sử dụng phôi Giấy chứng nhận của địa phương gửi về Cục Đăng ký và Dữ liệu thông tin đất đai trước ngày 31 tháng 10 hàng năm;\nb) Kiểm tra, hướng dẫn việc quản lý, sử dụng phôi Giấy chứng nhận ở địa phương;\nc) Tổ chức tiêu hủy phôi Giấy chứng nhận, Giấy chứng nhận đã in hoặc viết bị hư hỏng theo quy định của pháp luật về lưu trữ;\nd) Báo cáo định kỳ tình hình tiếp nhận, quản lý, sử dụng phôi Giấy chứng nhận của địa phương về Cục Đăng ký và Dữ liệu thông tin đất đai trước ngày 25 tháng 12 hàng năm.\n3. Phòng Tài nguyên và Môi trường ở nơi chưa thành lập Văn phòng đăng ký đất đai có trách nhiệm:\na) Lập kế hoạch về sử dụng phôi Giấy chứng nhận của địa phương gửi về Sở Tài nguyên và Môi trường trước ngày 20 tháng 10 hàng năm;\nb) Kiểm tra việc quản lý, sử dụng phôi Giấy chứng nhận đối với Văn phòng đăng ký quyền sử dụng đất cấp huyện.\n4. Văn phòng đăng ký đất đai hoặc Văn phòng đăng ký quyền sử dụng đất các cấp có trách nhiệm:\na) Báo cáo cơ quan tài nguyên và môi trường về nhu cầu sử dụng phôi Giấy chứng nhận trước ngày 15 tháng 10 hàng năm;\nb) Tiếp nhận, quản lý, lập sổ theo dõi nhận, cấp phát và sử dụng phôi Giấy chứng nhận đã phát hành về địa phương;\nc) Kiểm tra thường xuyên việc quản lý, sử dụng phôi Giấy chứng nhận trong đơn vị để bảo đảm sự thống nhất giữa sổ theo dõi và phôi Giấy chứng nhận thực tế đang quản lý, đã sử dụng;\nd) Tập hợp, quản lý các phôi Giấy chứng nhận, Giấy chứng nhận đã in hoặc viết bị hư hỏng để tiêu hủy;\nđ) Báo cáo tình hình tiếp nhận, quản lý, sử dụng phôi Giấy chứng nhận về Sở Tài nguyên và Môi trường định kỳ 06 tháng trước ngày 20 tháng 6, định kỳ hàng năm trước ngày 20 tháng 12 hàng năm.\n5. Nội dung và hình thức Sổ theo dõi phát hành phôi Giấy chứng nhận; Sổ theo dõi nhận, cấp phát và sử dụng phôi Giấy chứng nhận; Báo cáo tình hình tiếp nhận, quản lý, sử dụng phôi Giấy chứng nhận theo mẫu tại Phụ lục số 01 ban hành kèm theo Thông tư này.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:116"
+          ],
+          "quote": "2. Thay thế cụm từ \"Tổng cục Quản lý đất đai\" thành \"Cục Đăng ký và Dữ liệu thông tin đất đai\" tại Điều 4 và khoản 1 Điều 25 của Thông tư số 23/2014/TT-BTNMT ngày 19 tháng 5 năm 2014 quy định về Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:30",
+            "block:31",
+            "block:32",
+            "block:33",
+            "block:34",
+            "block:35",
+            "block:36",
+            "block:37",
+            "block:38",
+            "block:39",
+            "block:40",
+            "block:41",
+            "block:42",
+            "block:43",
+            "block:44",
+            "block:45",
+            "block:46",
+            "block:47",
+            "block:48",
+            "block:49"
+          ],
+          "quote": "Điều 4. In ấn, phát hành và quản lý việc sử dụng phôi Giấy chứng nhận\n1. Tổng cục Quản lý đất đai có trách nhiệm:\na) Tổ chức việc in ấn, phát hành phôi Giấy chứng nhận cho Văn phòng đăng ký đất đai hoặc Văn phòng đăng ký quyền sử dụng đất các cấp sử dụng;\nb) Lập và quản lý sổ theo dõi phát hành phôi Giấy chứng nhận;\nc) Kiểm tra, hướng dẫn việc quản lý, sử dụng phôi Giấy chứng nhận ở các địa phương.\n2. Sở Tài nguyên và Môi trường có trách nhiệm:\na) Lập kế hoạch sử dụng phôi Giấy chứng nhận của địa phương gửi về Tổng cục Quản lý đất đai trước ngày 31 tháng 10 hàng năm;\nb) Kiểm tra, hướng dẫn việc quản lý, sử dụng phôi Giấy chứng nhận ở địa phương;\nc) Tổ chức tiêu hủy phôi Giấy chứng nhận, Giấy chứng nhận đã in hoặc viết bị hư hỏng theo quy định của pháp luật về lưu trữ;\nd) Báo cáo định kỳ tình hình tiếp nhận, quản lý, sử dụng phôi Giấy chứng nhận của địa phương về Tổng cục Quản lý đất đai trước ngày 25 tháng 12 hàng năm.\n3. Phòng Tài nguyên và Môi trường ở nơi chưa thành lập Văn phòng đăng ký đất đai có trách nhiệm:\na) Lập kế hoạch về sử dụng phôi Giấy chứng nhận của địa phương gửi về Sở Tài nguyên và Môi trường trước ngày 20 tháng 10 hàng năm;\nb) Kiểm tra việc quản lý, sử dụng phôi Giấy chứng nhận đối với Văn phòng đăng ký quyền sử dụng đất cấp huyện.\n4. Văn phòng đăng ký đất đai hoặc Văn phòng đăng ký quyền sử dụng đất các cấp có trách nhiệm:\na) Báo cáo cơ quan tài nguyên và môi trường về nhu cầu sử dụng phôi Giấy chứng nhận trước ngày 15 tháng 10 hàng năm;\nb) Tiếp nhận, quản lý, lập sổ theo dõi nhận, cấp phát và sử dụng phôi Giấy chứng nhận đã phát hành về địa phương;\nc) Kiểm tra thường xuyên việc quản lý, sử dụng phôi Giấy chứng nhận trong đơn vị để bảo đảm sự thống nhất giữa sổ theo dõi và phôi Giấy chứng nhận thực tế đang quản lý, đã sử dụng;\nd) Tập hợp, quản lý các phôi Giấy chứng nhận, Giấy chứng nhận đã in hoặc viết bị hư hỏng để tiêu hủy;\nđ) Báo cáo tình hình tiếp nhận, quản lý, sử dụng phôi Giấy chứng nhận về Sở Tài nguyên và Môi trường định kỳ 06 tháng trước ngày 20 tháng 6, định kỳ hàng năm trước ngày 20 tháng 12 hàng năm.\n5. Nội dung và hình thức Sổ theo dõi phát hành phôi Giấy chứng nhận; Sổ theo dõi nhận, cấp phát và sử dụng phôi Giấy chứng nhận; Báo cáo tình hình tiếp nhận, quản lý, sử dụng phôi Giấy chứng nhận theo mẫu tại Phụ lục số 01 ban hành kèm theo Thông tư này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_023:4",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:116"
+        ],
+        "quote": "2. Thay thế cụm từ \"Tổng cục Quản lý đất đai\" thành \"Cục Đăng ký và Dữ liệu thông tin đất đai\" tại Điều 4 và khoản 1 Điều 25 của Thông tư số 23/2014/TT-BTNMT ngày 19 tháng 5 năm 2014 quy định về Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 25 / khoản 1",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": "1. Tổng cục Quản lý đất đai có trách nhiệm kiểm tra việc thực hiện Thông tư này.",
+      "after_text": "1. Cục Đăng ký và Dữ liệu thông tin đất đai có trách nhiệm kiểm tra việc thực hiện Thông tư này.",
+      "after_basis": "DERIVED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:116"
+          ],
+          "quote": "2. Thay thế cụm từ \"Tổng cục Quản lý đất đai\" thành \"Cục Đăng ký và Dữ liệu thông tin đất đai\" tại Điều 4 và khoản 1 Điều 25 của Thông tư số 23/2014/TT-BTNMT ngày 19 tháng 5 năm 2014 quy định về Giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:401"
+          ],
+          "quote": "1. Tổng cục Quản lý đất đai có trách nhiệm kiểm tra việc thực hiện Thông tư này."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": true,
+      "review_reason": "V1 có đơn vị này trong nội dung gốc, nhưng parser dừng ở mẫu khối ký “TM. ỦY BAN NHÂN DÂN…” trong Điều 14 nên chưa có unit_id để gắn."
+    }
+  ]
+}

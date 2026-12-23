@@ -40,6 +40,7 @@ class ProviderSettingsTests(unittest.TestCase):
                 self.assertEqual(config['EMBEDDING_BINDING_HOST'], 'https://api.jina.ai/v1/embeddings')
                 self.assertEqual(config['EMBEDDING_BINDING_API_KEY'], SETTINGS['JINA_API_KEY'])
                 self.assertEqual(config['MAX_GLEANING'], '0')
+                self.assertEqual((config['MAX_ASYNC_LLM'], config['MAX_PARALLEL_INSERT']), ('1', '1'))
                 self.assertNotIn(SETTINGS['OPENAI_API_KEY'], config.values())
                 self.assertNotIn(config['LIGHTRAG_API_KEY'], (SETTINGS['GROQ_API_KEY'], SETTINGS['JINA_API_KEY']))
             return '127.0.0.1:29999' if args[0] == 'port' else 'sha256:fake-image'

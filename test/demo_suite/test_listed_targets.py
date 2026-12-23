@@ -32,13 +32,19 @@ class LocatorListTests(unittest.TestCase):
         self.assertEqual(locator_list('Sửa đổi, bổ sung điểm a, điểm b khoản 4 Điều 17 như sau:'),
                          [('17', '4', 'a'), ('17', '4', 'b')])
 
+    def test_a_point_after_a_clause_binds_to_the_next_clause(self):
+        self.assertEqual(locator_list('Bãi bỏ điểm b khoản 1, điểm b khoản 2 và khoản 5 Điều 34 Thông tư số 11/2022/TT-NHNN.'),
+                         [('34', '1', 'b'), ('34', '2', 'b'), ('34', '5', None)])
+        self.assertEqual(locator_list('Bãi bỏ khoản 1, điểm a khoản 2 Điều 3.'), [('3', '1', None), ('3', '2', 'a')])
+
     def test_bare_labels_repeat_the_level_before_them(self):
         self.assertEqual(locator_list('Sửa đổi, bổ sung các khoản 5, 6, 7 Điều 34 như sau:'),
                          [('34', '5', None), ('34', '6', None), ('34', '7', None)])
 
     def test_unreadable_lists_are_not_guessed(self):
         for text in ('Sửa đổi khoản 1 đến khoản 3 Điều 2', 'Sửa đổi điểm a Điều 3',
-                     'Sửa đổi khoản 1, điểm a khoản 2 Điều 3', 'Sửa đổi khoản 2 Điều 3 Mục 2'):
+                     'Sửa đổi khoản 1 điểm a Điều 3', 'Sửa đổi khoản 2 Điều 3 Mục 2',
+                     'Bãi bỏ Điều 3 của Quyết định số 71/2011/QĐ-UBND và các Điều 5, Điều 7'):
             with self.subTest(text=text):
                 self.assertIsNone(locator_list(text))
 
