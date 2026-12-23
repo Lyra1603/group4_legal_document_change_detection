@@ -11,7 +11,7 @@ class ManifestNumberTests(unittest.TestCase):
             seen.append(verified_base_number)
             return []
 
-        report = evaluate(HERE/'drafts', include_drafts=True, predict=predict, split='test', **options)
+        report = evaluate(HERE/'drafts', include_drafts=True, predict=predict, split='dev', **options)
         return report['base_number_source'], seen
 
     def test_drafts_get_the_recorded_v1_number_only_on_request(self):

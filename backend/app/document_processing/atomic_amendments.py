@@ -124,7 +124,7 @@ def plan(text, quote):
         if not quote or ARTICLE_HEADING.search(quote[0]):
             return None
         value = quote[0]
-        headings = list(re.finditer(rf'(?m)^({LABEL}(?:\.\d+)?|[a-zđ]\d*)[.)]\s+', value, re.I))
+        headings = list(re.finditer(rf'(?m)^[ \t\xa0]*({LABEL}(?:\.\d+)?|[a-zđ]\d*)[.)]\s+', value, re.I))
         starts = [heading for heading in headings if heading[1].casefold() in needed]
         if not starts or starts[0].start() != 0:
             return None
@@ -147,7 +147,11 @@ def plan(text, quote):
         # missing replacements as their own unresolved operations.
         for index, start in enumerate(starts):
             end = starts[index+1].start() if index+1 < len(starts) else len(value)
-            payloads[start[1].casefold()] = value[start.start():end].rstrip()
+            text = value[start.start():end].strip()
+            # A listed unit printed inside this line ("…; g) …") would be swallowed by it.
+            if any(re.search(rf'[.;:]\s*{re.escape(label)}[.)]\s', text, re.I) for label in needed if label not in labels):
+                return None
+            payloads[start[1].casefold()] = text
     elif quote:
         return None
     # A point S places after another one needs that other point in V1.

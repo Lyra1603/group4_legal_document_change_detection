@@ -140,7 +140,18 @@ def read_docx_blocks(path):
 _read_docx = read_docx_blocks  # Compatibility for prior parser users.
 
 
-ATTACHED_TITLE = re.compile(r"^(?:QU[YI] ĐỊNH|QU[YI] CHẾ|ĐIỀU LỆ|QU[YI] TRÌNH|NỘI QUY)$")
+ATTACHED_KIND = r"(QU[YI] ĐỊNH|QU[YI] CHẾ|ĐIỀU LỆ|QU[YI] TRÌNH|NỘI QUY)"
+# The kind alone on its line, or the whole title in capitals: "QUY ĐỊNH VỀ QUẢN LÝ …".
+ATTACHED_TITLE = re.compile(rf"^{ATTACHED_KIND}(?=$|\s)")
+# Each recital is a paragraph of its own: a quote left open in one ("Về thi hành
+# Luật…” closed by a straight mark) does not swallow the articles after it.
+RECITAL = re.compile(r"^\s*(?:Căn cứ|Xét|Theo đề nghị)\s", re.IGNORECASE)
+
+
+def _attached_kind(line):
+    line = unicodedata.normalize("NFC", line)
+    match = ATTACHED_TITLE.match(line)
+    return match[1] if match and line.isupper() else None
 
 
 def _outer_articles(lines):
@@ -150,7 +161,7 @@ def _outer_articles(lines):
         match = ARTICLE.match(unicodedata.normalize("NFC", text.strip())) if depth <= 0 else None
         if match:
             found.append((i, match[1]))
-        depth = max(0, depth + text.count("“") - text.count("”"))
+        depth = max(0, depth + text.count("“") - text.count("”")) if found or not RECITAL.match(text) else 0
     return found
 
 
@@ -177,9 +188,10 @@ def _attachment_starts(blocks):
         if depth <= 0 and ANNEX.match(first):
             break  # a model charter inside a Phụ lục is not the attached regulation
         following = next((label for at, label in articles if at > i), None)
-        if depth <= 0 and ATTACHED_TITLE.match(first) and following == "1" and any(at < i for at, _ in articles):
+        if depth <= 0 and _attached_kind(first) and following == "1" and any(at < i for at, _ in articles):
             starts.append(i)
-        depth = max(0, depth + texts[i].count("“") - texts[i].count("”"))
+        recital = RECITAL.match(texts[i]) and not any(at < i for at, _ in articles)
+        depth = 0 if recital else max(0, depth + texts[i].count("“") - texts[i].count("”"))
     # Two titles before the same Điều 1 ("QUY ĐỊNH" on a cover page) are one attachment.
     return [i for n, i in enumerate(starts)
             if n == 0 or any(starts[n - 1] < at < i for at, _ in articles)]
@@ -220,6 +232,8 @@ def _cut_at_annex(blocks):
                 quote_depth += 1
             elif char == "”":
                 quote_depth -= 1
+        if RECITAL.match(text) and not any(at < i for at, _ in articles):
+            quote_depth = 0
 
     return blocks, []
 
@@ -505,7 +519,8 @@ def parse_docx(input_path: str | Path, document_id: str | None = None) -> dict:
         parser.warnings = []
         attached, _ = parser.parse(_lines(_cut_at_annex(blocks[start:stop])[0]))
         parser.finish(attached)
-        attachments.append({"title": next(x.strip() for x in blocks[start]["text"].splitlines() if x.strip()),
+        title = next(x.strip() for x in blocks[start]["text"].splitlines() if x.strip())
+        attachments.append({"title": _attached_kind(title),
                             "source_ref": blocks[start]["source_ref"],
                             "articles": [n for n in attached["children"] if n["kind"] == "ARTICLE"],
                             "warnings": parser.warnings})

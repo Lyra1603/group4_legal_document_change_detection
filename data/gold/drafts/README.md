@@ -1,8 +1,8 @@
-# Bộ ca nháp: case_017–026 (dev) và case_027–035 (test)
+# Bộ ca nháp: case_017–040 (đều là dev)
 
 ## Dev: case_017–020
 
-Đây là bốn cặp S–V1 mới, ban đầu dự định làm tập test độc lập. Cả bốn ca đã được dùng để sửa linker trong commit b2e67f8: trước khi sửa, linker lỗi HTTP 500 ở cả bốn ca khi trích dẫn qua ngắt trang Công báo, và case_018 làm lộ lỗi bãi bỏ cụm từ tại nhiều khoản. Vì vậy cả bốn ca đã được chuyển sang `dev`. Lịch sử sử dụng từng ca ghi trong `case_usage.csv`. Điểm chấm trên các ca này không còn là điểm test độc lập. Bộ ca test hiện tại là case_027–035 bên dưới. Nguồn là bản PDF Công báo trong `data/raw/case_05`–`case_08`, chuyển sang DOCX bằng `backend/app/document_processing/pdf_to_docx.py` (pdf2docx 0.5.13) và không sửa chữ. Nhãn được làm bằng cách đọc S và V1 rồi cắt vùng chữ thủ công (xem `preparation_log` trong `manifest.csv`). Khi gán nhãn không chạy linker.
+Đây là bốn cặp S–V1 mới, ban đầu dự định làm tập test độc lập. Cả bốn ca đã được dùng để sửa linker trong commit b2e67f8: trước khi sửa, linker lỗi HTTP 500 ở cả bốn ca khi trích dẫn qua ngắt trang Công báo, và case_018 làm lộ lỗi bãi bỏ cụm từ tại nhiều khoản. Vì vậy cả bốn ca đã được chuyển sang `dev`. Lịch sử sử dụng từng ca ghi trong `case_usage.csv`. Điểm chấm trên các ca này không còn là điểm test độc lập. Hiện không còn ca test độc lập nào (xem case_036–040 bên dưới). Nguồn là bản PDF Công báo trong `data/raw/case_05`–`case_08`, chuyển sang DOCX bằng `backend/app/document_processing/pdf_to_docx.py` (pdf2docx 0.5.13) và không sửa chữ. Nhãn được làm bằng cách đọc S và V1 rồi cắt vùng chữ thủ công (xem `preparation_log` trong `manifest.csv`). Khi gán nhãn không chạy linker.
 
 Thư mục này tách khỏi `data/gold/case_*` vì còn thiếu hai thứ, nên chưa thể đưa vào gói gold chính:
 
@@ -44,9 +44,9 @@ Cách chọn: từ các cặp được để dành (chưa dùng khi sửa linker
 
 Chi tiết phần chưa gán nhãn và chỗ người duyệt cần chốt nằm trong `scope_note` của từng `gold.json`. Hai việc còn thiếu (VBHN, kiểm duyệt độc lập) giống nhóm dev.
 
-## Test: case_027–035
+## Dev: case_027–035
 
-Chín cặp S–V1 lấy từ cùng tập để dành, chép nguyên file DOCX, tổng cộng 83 chỉ dẫn. Đây là các ca để đo, không dùng để sửa linker.
+Chín cặp S–V1 lấy từ cùng tập để dành, chép nguyên file DOCX, tổng cộng 83 chỉ dẫn. Ban đầu đây là bộ test: trước khi xem từng lỗi, linker ở main 7b6f00c đạt 62/83 đúng vị trí (F1 84,4%) và 48/83 đúng nội dung (F1 65,3%). Đó là điểm độc lập cuối cùng. Sau đó các lỗi còn lại đã được dùng để sửa linker (commit a6e3a7f trên nhánh `bachdung/linker-held-cases`), nên cả chín ca chuyển sang `dev`. Điểm sau khi sửa cho biết các ca này đã được xử lý, không cho biết linker làm tốt đến đâu trên văn bản mới.
 
 Cách chọn: bỏ cặp có V1 khác cơ quan ban hành, cặp chỉ bãi bỏ cả văn bản và cặp đã có trong bộ gold chính. Từ phần còn lại, người gán nhãn chọn các văn bản trung ương và địa phương có độ dài và cách viết khác nhau; việc chọn này không ngẫu nhiên. Không xem kết quả linker của từng cặp trước khi gán nhãn. Trước đó các cặp để dành chỉ được dùng để đếm tổng số chỉ dẫn dựng được và lỗi hệ thống. case_033, case_034 và case_035 được thêm sau khi đã thấy điểm tổng của sáu ca đầu. Hai cặp bị loại sau khi đọc:
 
@@ -72,9 +72,31 @@ Chi tiết và chỗ người duyệt cần chốt nằm trong `scope_note` củ
 Chấm thử (không phải số chính thức):
 
 ```powershell
-python data/gold/evaluate.py --include-drafts --manifest-numbers --gold-dir data/gold/drafts --split test --report runtime/eval/drafts/test.json
+python data/gold/evaluate.py --include-drafts --manifest-numbers --gold-dir data/gold/drafts --split dev --report runtime/eval/drafts/dev.json
 ```
 
 `--manifest-numbers` truyền số hiệu V1 ghi trong `manifest.csv` cho linker, giống ứng dụng khi lấy số hiệu từ danh mục văn bản. Nhiều file V1 trong kho không in số hiệu trong nội dung; nếu không có tùy chọn này, linker phải tự đọc số hiệu từ V1 và sẽ giữ lại mọi chỉ dẫn của các ca đó.
 
 Quy tắc cho ca mới: nếu dùng lỗi của một ca test để sửa linker, phải chuyển ca đó sang `dev` trong cả `eval_config.json` và cột `split` của `manifest.csv`, rồi thêm một dòng vào `case_usage.csv`. `test/data_suite/test_gold_drafts.py` sẽ báo lỗi nếu ca có `used_for_linker_development=yes` mà vẫn nằm ở test.
+
+## Dev: case_036–040
+
+Năm cặp S–V1 lấy từ cùng tập để dành, chép nguyên file DOCX, tổng cộng 75 chỉ dẫn. Ban đầu đây là bộ test. Nhãn được gán bằng cách đọc S và V1, xong mới chạy linker. Lần chấm đầu dùng linker ở commit 457f628; sau đó lỗi của nhóm ca này đã được dùng để sửa linker (nhánh `bachdung/linker-held-cases`), nên cả năm ca chuyển sang `dev`.
+
+Cách chọn: xếp ngẫu nhiên các cặp chưa dùng (`seed 20261223`), bỏ trước các cặp đã từng xem kết quả linker, rồi lấy lần lượt năm cặp đầu tiên gán nhãn được. Mười cặp rút trúng nhưng bị loại sau khi đọc: năm cặp bãi bỏ cả văn bản; các cặp còn lại có V1 không chia Điều, S chỉ sửa một dòng của bảng, S không sửa V1, V1 của tỉnh khác, hoặc file V1 thiếu Quy định kèm theo.
+
+| Ca | V1 | S | Chỉ dẫn gán nhãn | Phần chưa gán nhãn |
+|---|---|---|---:|---|
+| case_036 | 98/2020/NĐ-CP | 24/2025/NĐ-CP | 67 | Đích không có hoặc khác chữ trong V1 (V1 là bản gốc, chưa có sửa đổi của Nghị định 17/2022), tên Mục |
+| case_037 | 78/2014/QĐ-UBND | 37/2018/QĐ-UBND | 4 | Khoản 3 Điều 9 được nhập vào khoản 2 |
+| case_038 | 61/2024/QĐ-UBND | 100/2025/QĐ-UBND | 2 | |
+| case_039 | 71/2017/QĐ-UBND | 64/2019/QĐ-UBND | 1 | |
+| case_040 | 90/2007/QĐ-UBND | 58/2008/QĐ-UBND | 1 | |
+
+Điểm độc lập, đo trước khi sửa linker: đúng vị trí 36/75 (F1 63,7%), đúng nội dung 33/75 (F1 58,4%). case_036 chiếm 67/75 chỉ dẫn, trong đó 21 chỉ dẫn thuộc một lệnh thay cả Mục, nên cần xem thêm điểm từng ca. Điểm sau khi sửa chỉ cho biết các ca này đã được xử lý.
+
+Nhãn được sửa một chỗ sau lần chấm đầu: Điều 54 của S in liền trong đoạn của Điều 53a và ban đầu bị gộp vào Điều 53a. Nhãn nay tách thành hai chỉ dẫn (trước khi sửa nhãn là 74 chỉ dẫn, F1 64,3% và 58,9%).
+
+```bash
+python data/gold/evaluate.py --include-drafts --manifest-numbers --gold-dir data/gold/drafts --split dev
+```

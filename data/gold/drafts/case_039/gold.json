@@ -1,0 +1,67 @@
+{
+  "case_id": "case_039",
+  "revision": "draft",
+  "sources": {
+    "v1": {
+      "number": "71/2017/QĐ-UBND"
+    },
+    "s": {
+      "number": "64/2019/QĐ-UBND"
+    },
+    "vbhn": {
+      "number": null
+    }
+  },
+  "scope_note": "Nội dung mới của khoản 2 gồm một bảng giá; file nguồn của S không có dấu ngoặc đóng. Trong bảng, vài ô số tầng của S bị mất chữ (“5”, “7” thay cho khoảng số tầng) ngay từ file nguồn.",
+  "directives": [
+    {
+      "amendment_id": "case_039:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:16",
+          "block:17",
+          "block:18"
+        ],
+        "quote": "Điều 1. Sửa đổi, bổ sung Khoản 2, Điều 2, Quyết định số 71/2017/QĐ-UBND ngày 28/11/2017 của UBND tỉnh Nghệ An quy định giá tính lệ phí trước bạ đối với nhà khi đăng ký quyền sở hữu, quyền sử dụng trên địa bàn tỉnh Nghệ An, như sau:\n\"2. Những loại nhà chưa được quy định tại Khoản 1, Điều này thì áp dụng theo mức giá sau: \nSTT\tcông trình\t Đơn vị\tMức giá ( đồng)\nI\tNhà chung, kết cấu các nhà cao tầng khác\t\t\n1\tNhà chung cư cấp III, kết cấu các nhà cao tầng khác (≤ 7 tầng)\t\t\n1.1\t≤ 5 tầng\tM 2 sàn\t6.370.000\n1.2\t5\tM 2 sàn\t8.240.000\n2\tNhà chung cư cấp II, kết cấu các nhà cao tầng khác (7 < số tầng ≤ 25)\t\t\n2.1\t7\tM 2 sàn\t8.490.000\n2.2\t10\tM 2 sàn\t8.880.000\n2.3\t15\tM 2 sàn\t9.520.000\n2.4\t18\tM 2 sàn\t9.920.000\n2,5\t20\tM 2 sàn\t11.050.000\n3\tNhà chung cư cấp I, kết cấu dạng nhà cao tầng khác (Số tầng > 25)\t\t\n3.1\t25\tM 2 sàn\t11.600.000\n3.2\t30\tM 2 sàn\t12.690.000\n3.3\t35\tM 2 sàn\t13.630.000\n3.4\t40\tM2 sàn\t14.580.000\n3.5\t45\tM2 sàn\t15.520.000\nII\tNhà biệt thự\t\t\n1\tBiệt thự song lập (Biệt thự song đôi)\tM2 sàn\t6.370.000\n2\tBiệt thự đơn lập (Biệt thự riêng biệt)\tM2 sàn\t6.970.000\n3\tBiệt thự cao cấp\tM2 sàn\t8.760.000"
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 2 / khoản 2",
+      "target_unit_ids": [
+        "v1:n9"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "2. Những loại nhà chưa được quy định tại khoản 1 điều này thì áp dụng theo mức giá sau: \nTT\tLoại công trình\tĐơn vị\tMức giá (đồng)\n1.\tNhà chung cư\t\t\n-\tSố tầng ≤ 5 tầng\tM2 sàn\t6.230.000\n-\t5 < số tầng ≤ 7\tM2 sàn\t8.060.000\n-\t7 < số tầng ≤ 10\tM2 sàn\t8.300.000\n-\t10 < số tầng ≤ 15\tM2 sàn\t8.690.000\n-\t15 < số tầng ≤ 18\tM2 sàn\t9.320.000\n-\t18 < số tầng ≤ 20\tM2 sàn\t9.710.000\n-\t20 < số tầng ≤ 25\tM2 sàn\t10.810.000\n-\t25 < số tầng ≤ 30\tM2 sàn\t11.350.000\n-\t30 < số tầng ≤ 35\tM2 sàn\t12.410.000\n\t35 < số tầng ≤ 40\tM2 sàn\t13.340.000\n\t40 < số tầng ≤ 45\tM2 sàn\t14.260.000\n-\t45 < số tầng ≤ 50\tM2 sàn\t15.190.000\n2\tNhà khác\t\t\n-\tNhà cấp III\tM2 sàn\t7.145.000\n-\tNhà cấp II\tM2 sàn\t9.005.000\n-\tNhà cấp I\tM2 sàn\t13.000.000\n3.\tBiệt thự\t\t\n-\tBiệt thự song đôi\tM2 sàn\t6.230.000\n-\tBiệt thự riêng biệt\tM2 sàn\t6.810.000\n-\tBiệt thự cao cấp\tM2 sàn\t8.560.000",
+      "after_text": "2. Những loại nhà chưa được quy định tại Khoản 1, Điều này thì áp dụng theo mức giá sau: \nSTT\tcông trình\t Đơn vị\tMức giá ( đồng)\nI\tNhà chung, kết cấu các nhà cao tầng khác\t\t\n1\tNhà chung cư cấp III, kết cấu các nhà cao tầng khác (≤ 7 tầng)\t\t\n1.1\t≤ 5 tầng\tM 2 sàn\t6.370.000\n1.2\t5\tM 2 sàn\t8.240.000\n2\tNhà chung cư cấp II, kết cấu các nhà cao tầng khác (7 < số tầng ≤ 25)\t\t\n2.1\t7\tM 2 sàn\t8.490.000\n2.2\t10\tM 2 sàn\t8.880.000\n2.3\t15\tM 2 sàn\t9.520.000\n2.4\t18\tM 2 sàn\t9.920.000\n2,5\t20\tM 2 sàn\t11.050.000\n3\tNhà chung cư cấp I, kết cấu dạng nhà cao tầng khác (Số tầng > 25)\t\t\n3.1\t25\tM 2 sàn\t11.600.000\n3.2\t30\tM 2 sàn\t12.690.000\n3.3\t35\tM 2 sàn\t13.630.000\n3.4\t40\tM2 sàn\t14.580.000\n3.5\t45\tM2 sàn\t15.520.000\nII\tNhà biệt thự\t\t\n1\tBiệt thự song lập (Biệt thự song đôi)\tM2 sàn\t6.370.000\n2\tBiệt thự đơn lập (Biệt thự riêng biệt)\tM2 sàn\t6.970.000\n3\tBiệt thự cao cấp\tM2 sàn\t8.760.000",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:16",
+            "block:17",
+            "block:18"
+          ],
+          "quote": "Điều 1. Sửa đổi, bổ sung Khoản 2, Điều 2, Quyết định số 71/2017/QĐ-UBND ngày 28/11/2017 của UBND tỉnh Nghệ An quy định giá tính lệ phí trước bạ đối với nhà khi đăng ký quyền sở hữu, quyền sử dụng trên địa bàn tỉnh Nghệ An, như sau:\n\"2. Những loại nhà chưa được quy định tại Khoản 1, Điều này thì áp dụng theo mức giá sau: \nSTT\tcông trình\t Đơn vị\tMức giá ( đồng)\nI\tNhà chung, kết cấu các nhà cao tầng khác\t\t\n1\tNhà chung cư cấp III, kết cấu các nhà cao tầng khác (≤ 7 tầng)\t\t\n1.1\t≤ 5 tầng\tM 2 sàn\t6.370.000\n1.2\t5\tM 2 sàn\t8.240.000\n2\tNhà chung cư cấp II, kết cấu các nhà cao tầng khác (7 < số tầng ≤ 25)\t\t\n2.1\t7\tM 2 sàn\t8.490.000\n2.2\t10\tM 2 sàn\t8.880.000\n2.3\t15\tM 2 sàn\t9.520.000\n2.4\t18\tM 2 sàn\t9.920.000\n2,5\t20\tM 2 sàn\t11.050.000\n3\tNhà chung cư cấp I, kết cấu dạng nhà cao tầng khác (Số tầng > 25)\t\t\n3.1\t25\tM 2 sàn\t11.600.000\n3.2\t30\tM 2 sàn\t12.690.000\n3.3\t35\tM 2 sàn\t13.630.000\n3.4\t40\tM2 sàn\t14.580.000\n3.5\t45\tM2 sàn\t15.520.000\nII\tNhà biệt thự\t\t\n1\tBiệt thự song lập (Biệt thự song đôi)\tM2 sàn\t6.370.000\n2\tBiệt thự đơn lập (Biệt thự riêng biệt)\tM2 sàn\t6.970.000\n3\tBiệt thự cao cấp\tM2 sàn\t8.760.000"
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:25",
+            "block:26"
+          ],
+          "quote": "2. Những loại nhà chưa được quy định tại khoản 1 điều này thì áp dụng theo mức giá sau: \nTT\tLoại công trình\tĐơn vị\tMức giá (đồng)\n1.\tNhà chung cư\t\t\n-\tSố tầng ≤ 5 tầng\tM2 sàn\t6.230.000\n-\t5 < số tầng ≤ 7\tM2 sàn\t8.060.000\n-\t7 < số tầng ≤ 10\tM2 sàn\t8.300.000\n-\t10 < số tầng ≤ 15\tM2 sàn\t8.690.000\n-\t15 < số tầng ≤ 18\tM2 sàn\t9.320.000\n-\t18 < số tầng ≤ 20\tM2 sàn\t9.710.000\n-\t20 < số tầng ≤ 25\tM2 sàn\t10.810.000\n-\t25 < số tầng ≤ 30\tM2 sàn\t11.350.000\n-\t30 < số tầng ≤ 35\tM2 sàn\t12.410.000\n\t35 < số tầng ≤ 40\tM2 sàn\t13.340.000\n\t40 < số tầng ≤ 45\tM2 sàn\t14.260.000\n-\t45 < số tầng ≤ 50\tM2 sàn\t15.190.000\n2\tNhà khác\t\t\n-\tNhà cấp III\tM2 sàn\t7.145.000\n-\tNhà cấp II\tM2 sàn\t9.005.000\n-\tNhà cấp I\tM2 sàn\t13.000.000\n3.\tBiệt thự\t\t\n-\tBiệt thự song đôi\tM2 sàn\t6.230.000\n-\tBiệt thự riêng biệt\tM2 sàn\t6.810.000\n-\tBiệt thự cao cấp\tM2 sàn\t8.560.000"
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ]
+}

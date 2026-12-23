@@ -1,0 +1,55 @@
+{
+  "case_id": "case_040",
+  "revision": "draft",
+  "sources": {
+    "v1": {
+      "number": "90/2007/QĐ-UBND"
+    },
+    "s": {
+      "number": "58/2008/QĐ-UBND"
+    },
+    "vbhn": {
+      "number": null
+    }
+  },
+  "scope_note": "S viết nhãn điểm mới là “d/” và không dùng ngoặc kép.",
+  "directives": [
+    {
+      "amendment_id": "case_040:1",
+      "operation": "ADD",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:13",
+          "block:14"
+        ],
+        "quote": "Điều 1. Bổ sung điểm d vào khoản 2, Điều 2, Quyết định số 90/2007/QĐ-UBND ngày 24/9/2007 của Ủy ban nhân dân tỉnh về việc quy định mức thu, chế độ thu, nộp, quản lý và sử dụng lệ phí đăng ký và phí cung cấp thông tin về giao dịch bảo đảm như sau:\nd/ Đăng ký và cung cấp thông tin về giao dịch bảo đảm đối với tài sản kê biên để thi hành án khi cơ quan thi hành án thông báo về việc kê biên tài sản thi hành án tại Trung tâm Đăng ký giao dịch, tài sản."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 2 / khoản 2 / điểm d",
+      "target_unit_ids": [],
+      "applicability": "APPLIES",
+      "before_text": null,
+      "after_text": "d/ Đăng ký và cung cấp thông tin về giao dịch bảo đảm đối với tài sản kê biên để thi hành án khi cơ quan thi hành án thông báo về việc kê biên tài sản thi hành án tại Trung tâm Đăng ký giao dịch, tài sản.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:13",
+            "block:14"
+          ],
+          "quote": "Điều 1. Bổ sung điểm d vào khoản 2, Điều 2, Quyết định số 90/2007/QĐ-UBND ngày 24/9/2007 của Ủy ban nhân dân tỉnh về việc quy định mức thu, chế độ thu, nộp, quản lý và sử dụng lệ phí đăng ký và phí cung cấp thông tin về giao dịch bảo đảm như sau:\nd/ Đăng ký và cung cấp thông tin về giao dịch bảo đảm đối với tài sản kê biên để thi hành án khi cơ quan thi hành án thông báo về việc kê biên tài sản thi hành án tại Trung tâm Đăng ký giao dịch, tài sản."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "case_id": "case_037",
+  "revision": "draft",
+  "sources": {
+    "v1": {
+      "number": "78/2014/QĐ-UBND"
+    },
+    "s": {
+      "number": "37/2018/QĐ-UBND"
+    },
+    "vbhn": {
+      "number": null
+    }
+  },
+  "scope_note": "Đích nằm trong Quy định kèm theo V1. S nhập khoản 2 và khoản 3 Điều 9 thành khoản 2: nhãn chỉ ghi khoản 1 và khoản 2; việc khoản 3 cũ không còn là khoản riêng cần người duyệt chốt cách ghi.",
+  "directives": [
+    {
+      "amendment_id": "case_037:1",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:13",
+          "block:14",
+          "block:15"
+        ],
+        "quote": "1. Sửa đổi, bổ sung Điều 1 như sau:\n“Điều 1. Phạm vi điều chỉnh\nQuy định này quy định về việc giao đất ở không qua đấu giá quyền sử dụng đất; đăng ký, cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất (sau đây gọi tắt là Giấy chứng nhận) cho hộ gia đình, cá nhân trên địa bàn tỉnh Nghệ An (trừ giao đất ở liên quan đến bồi thường, hỗ trợ và tái định cư khi Nhà nước thu hồi đất của hộ gia đình, cá nhân)”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 1",
+      "target_unit_ids": [
+        "v1:n6"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "Điều 1. Phạm vi điều chỉnh\nQuy định này quy định về việc giao đất ở không qua đấu giá quyền sử dụng đất; đăng ký, cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất (sau đây gọi tắt là Giấy chứng nhận) cho hộ gia đình, cá nhân trên địa bàn tỉnh Nghệ An.",
+      "after_text": "Điều 1. Phạm vi điều chỉnh\nQuy định này quy định về việc giao đất ở không qua đấu giá quyền sử dụng đất; đăng ký, cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất (sau đây gọi tắt là Giấy chứng nhận) cho hộ gia đình, cá nhân trên địa bàn tỉnh Nghệ An (trừ giao đất ở liên quan đến bồi thường, hỗ trợ và tái định cư khi Nhà nước thu hồi đất của hộ gia đình, cá nhân)",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:13",
+            "block:14",
+            "block:15"
+          ],
+          "quote": "1. Sửa đổi, bổ sung Điều 1 như sau:\n“Điều 1. Phạm vi điều chỉnh\nQuy định này quy định về việc giao đất ở không qua đấu giá quyền sử dụng đất; đăng ký, cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất (sau đây gọi tắt là Giấy chứng nhận) cho hộ gia đình, cá nhân trên địa bàn tỉnh Nghệ An (trừ giao đất ở liên quan đến bồi thường, hỗ trợ và tái định cư khi Nhà nước thu hồi đất của hộ gia đình, cá nhân)”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:23",
+            "block:24"
+          ],
+          "quote": "Điều 1. Phạm vi điều chỉnh\nQuy định này quy định về việc giao đất ở không qua đấu giá quyền sử dụng đất; đăng ký, cấp giấy chứng nhận quyền sử dụng đất, quyền sở hữu nhà ở và tài sản khác gắn liền với đất (sau đây gọi tắt là Giấy chứng nhận) cho hộ gia đình, cá nhân trên địa bàn tỉnh Nghệ An."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_037:2",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:16",
+          "block:17"
+        ],
+        "quote": "2. Sửa đổi, bổ sung điểm c Khoản 2 Điều 7 như sau:\n“c) Chưa có nhà ở, đất ở trên địa bàn huyện, thành phố, thị xã nơi xin giao đất và chưa được giao đất ở theo hình thức định giá trên địa bàn tỉnh Nghệ An”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 7 / khoản 2 / điểm c",
+      "target_unit_ids": [
+        "v1:n56"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "c) Chưa có nhà ở, đất ở trên địa bàn huyện, thành phố, thị xã nơi xin giao đất.",
+      "after_text": "c) Chưa có nhà ở, đất ở trên địa bàn huyện, thành phố, thị xã nơi xin giao đất và chưa được giao đất ở theo hình thức định giá trên địa bàn tỉnh Nghệ An",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:16",
+            "block:17"
+          ],
+          "quote": "2. Sửa đổi, bổ sung điểm c Khoản 2 Điều 7 như sau:\n“c) Chưa có nhà ở, đất ở trên địa bàn huyện, thành phố, thị xã nơi xin giao đất và chưa được giao đất ở theo hình thức định giá trên địa bàn tỉnh Nghệ An”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:85"
+          ],
+          "quote": "c) Chưa có nhà ở, đất ở trên địa bàn huyện, thành phố, thị xã nơi xin giao đất."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_037:3",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:18",
+          "block:19",
+          "block:20",
+          "block:21",
+          "block:22"
+        ],
+        "quote": "3. Sửa đổi, bổ sung Khoản 1 Điều 9; sửa đổi, bổ sung Khoản 2, Khoản 3 Điều 9 và nhập thành Khoản 2 như sau:\n“1. Phê duyệt quỹ đất giao đất ở\nCăn cứ quy hoạch sử dụng đất đã được phê duyệt, nhu cầu về đất ở và quỹ đất cụ thể của địa phương, Phòng Tài nguyên và Môi trường chủ trì, phối hợp với các phòng, đơn vị liên quan và UBND cấp xã tham mưu trình UBND cấp huyện phê duyệt quỹ đất giao đất ở không qua đấu giá quyền sử dụng đất và quỹ đất giao đất ở theo hình thức đấu giá quyền sử dụng đất.\n2. Lựa chọn địa điểm quy hoạch chia lô đất ở; lập, thẩm định và phê duyệt quy hoạch chi tiết chia lô đất ở.\nThực hiện theo Quy định phân công, phân cấp quản lý quy hoạch xây dựng trên địa bàn tỉnh Nghệ An ban hành kèm theo Quyết định số 36/2017/QĐ-UBND ngày 16/3/2017 của UBND tỉnh”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 9 / khoản 1",
+      "target_unit_ids": [
+        "v1:n69"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "1. Phê duyệt quỹ đất giao đất ở.\nCăn cứ kế hoạch sử dụng đất hàng năm của huyện, thành phố, thị xã được UBND tỉnh phê duyệt; Phòng Tài nguyên và Môi trường chủ trì, phối hợp với các phòng, đơn vị và UBND cấp xã có liên quan, tham mưu trình UBND cấp huyện phê duyệt quỹ đất ở để giao đất qua đấu giá và không qua đấu giá quyền sử dụng đất.\nTrên cơ sở quỹ đất ở giao đất không qua đấu giá quyền sử dụng đất, UBND cấp huyện có Văn bản giao trách nhiệm cho Chủ đầu tư và UBND cấp xã nơi có đất.",
+      "after_text": "1. Phê duyệt quỹ đất giao đất ở\nCăn cứ quy hoạch sử dụng đất đã được phê duyệt, nhu cầu về đất ở và quỹ đất cụ thể của địa phương, Phòng Tài nguyên và Môi trường chủ trì, phối hợp với các phòng, đơn vị liên quan và UBND cấp xã tham mưu trình UBND cấp huyện phê duyệt quỹ đất giao đất ở không qua đấu giá quyền sử dụng đất và quỹ đất giao đất ở theo hình thức đấu giá quyền sử dụng đất.",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:18",
+            "block:19",
+            "block:20",
+            "block:21",
+            "block:22"
+          ],
+          "quote": "3. Sửa đổi, bổ sung Khoản 1 Điều 9; sửa đổi, bổ sung Khoản 2, Khoản 3 Điều 9 và nhập thành Khoản 2 như sau:\n“1. Phê duyệt quỹ đất giao đất ở\nCăn cứ quy hoạch sử dụng đất đã được phê duyệt, nhu cầu về đất ở và quỹ đất cụ thể của địa phương, Phòng Tài nguyên và Môi trường chủ trì, phối hợp với các phòng, đơn vị liên quan và UBND cấp xã tham mưu trình UBND cấp huyện phê duyệt quỹ đất giao đất ở không qua đấu giá quyền sử dụng đất và quỹ đất giao đất ở theo hình thức đấu giá quyền sử dụng đất.\n2. Lựa chọn địa điểm quy hoạch chia lô đất ở; lập, thẩm định và phê duyệt quy hoạch chi tiết chia lô đất ở.\nThực hiện theo Quy định phân công, phân cấp quản lý quy hoạch xây dựng trên địa bàn tỉnh Nghệ An ban hành kèm theo Quyết định số 36/2017/QĐ-UBND ngày 16/3/2017 của UBND tỉnh”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:102",
+            "block:103",
+            "block:104"
+          ],
+          "quote": "1. Phê duyệt quỹ đất giao đất ở.\nCăn cứ kế hoạch sử dụng đất hàng năm của huyện, thành phố, thị xã được UBND tỉnh phê duyệt; Phòng Tài nguyên và Môi trường chủ trì, phối hợp với các phòng, đơn vị và UBND cấp xã có liên quan, tham mưu trình UBND cấp huyện phê duyệt quỹ đất ở để giao đất qua đấu giá và không qua đấu giá quyền sử dụng đất.\nTrên cơ sở quỹ đất ở giao đất không qua đấu giá quyền sử dụng đất, UBND cấp huyện có Văn bản giao trách nhiệm cho Chủ đầu tư và UBND cấp xã nơi có đất."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    },
+    {
+      "amendment_id": "case_037:4",
+      "operation": "AMEND",
+      "instruction": {
+        "document_id": "s",
+        "source_refs": [
+          "block:18",
+          "block:19",
+          "block:20",
+          "block:21",
+          "block:22"
+        ],
+        "quote": "3. Sửa đổi, bổ sung Khoản 1 Điều 9; sửa đổi, bổ sung Khoản 2, Khoản 3 Điều 9 và nhập thành Khoản 2 như sau:\n“1. Phê duyệt quỹ đất giao đất ở\nCăn cứ quy hoạch sử dụng đất đã được phê duyệt, nhu cầu về đất ở và quỹ đất cụ thể của địa phương, Phòng Tài nguyên và Môi trường chủ trì, phối hợp với các phòng, đơn vị liên quan và UBND cấp xã tham mưu trình UBND cấp huyện phê duyệt quỹ đất giao đất ở không qua đấu giá quyền sử dụng đất và quỹ đất giao đất ở theo hình thức đấu giá quyền sử dụng đất.\n2. Lựa chọn địa điểm quy hoạch chia lô đất ở; lập, thẩm định và phê duyệt quy hoạch chi tiết chia lô đất ở.\nThực hiện theo Quy định phân công, phân cấp quản lý quy hoạch xây dựng trên địa bàn tỉnh Nghệ An ban hành kèm theo Quyết định số 36/2017/QĐ-UBND ngày 16/3/2017 của UBND tỉnh”."
+      },
+      "target_document": "v1",
+      "target_locator": "Điều 9 / khoản 2",
+      "target_unit_ids": [
+        "v1:n70"
+      ],
+      "applicability": "APPLIES",
+      "before_text": "2. Lựa chọn địa điểm quy hoạch khu dân cư.\nChủ đầu tư và UBND xã nơi có đất phối hợp Phòng Tài nguyên và Môi trường và phòng, đơn vị có liên quan lập hồ sơ theo quy định chuyên ngành xây dựng, trình cơ quan thẩm quyền cho phép khảo sát lựa chọn địa điểm quy hoạch khu dân cư. Cụ thể:\na) Đối với trường hợp thuộc thẩm quyền UBND tỉnh quyết định:\n- Thời hạn không quá 03 ngày làm việc, kể từ ngày nhận được Văn bản đề nghị của Chủ đầu tư; Phòng Tài nguyên và Môi trường tham mưu cho UBND cấp huyện có tờ trình, kèm hồ sơ nộp tại Sở Xây dựng.\n- Trong thời hạn không quá 03 ngày làm việc, kể từ ngày nhận được Tờ trình, kèm theo hồ sơ do chủ đầu tư nộp; Sở Xây dựng có Văn bản đề nghị Sở Tài nguyên và Môi trường và các Sở, ngành có liên quan (nếu có) cho ý kiến về lựa chọn địa điểm quy hoạch khu dân cư.\n- Trong thời hạn không quá 07 ngày làm việc, kể từ ngày nhận được Văn bản của Sở Xây dựng, kèm theo hồ sơ; Sở Tài nguyên và Môi trường, các Sở, ngành liên quan (nếu có) có văn bản trả lời Sở Xây dựng.\n- Trong thời hạn không quá 05 ngày, kể từ ngày hết hạn xin ý kiến của các Sở, ngành liên quan; Sở Xây dựng có Tờ trình, trình UBND tỉnh xem xét, quyết định cho khảo sát, lựa chọn địa điểm quy hoạch khu dân cư.\n- UBND tỉnh phê duyệt không quá 03 ngày làm việc, kể từ ngày nhận được văn bản đề nghị của Sở Xây dựng.\nb) Đối với trường hợp thuộc thẩm quyền UBND cấp huyện:\n- Thời hạn không quá 07 ngày làm việc, kể từ ngày nhận được văn bản đề nghị của Chủ đầu tư; Phòng Tài nguyên và Môi trường phối hợp với các phòng, đơn vị có liên quan tham mưu UBND cấp huyện xem xét, quyết định cho khảo sát, lựa chọn địa điểm quy hoạch khu dân cư.\n- UBND cấp huyện phê duyệt không quá 03 ngày làm việc, kể từ ngày nhận được Văn bản đề nghị của Phòng Tài nguyên và Môi trường.",
+      "after_text": "2. Lựa chọn địa điểm quy hoạch chia lô đất ở; lập, thẩm định và phê duyệt quy hoạch chi tiết chia lô đất ở.\nThực hiện theo Quy định phân công, phân cấp quản lý quy hoạch xây dựng trên địa bàn tỉnh Nghệ An ban hành kèm theo Quyết định số 36/2017/QĐ-UBND ngày 16/3/2017 của UBND tỉnh",
+      "after_basis": "QUOTED",
+      "evidence": [
+        {
+          "document_id": "s",
+          "source_refs": [
+            "block:18",
+            "block:19",
+            "block:20",
+            "block:21",
+            "block:22"
+          ],
+          "quote": "3. Sửa đổi, bổ sung Khoản 1 Điều 9; sửa đổi, bổ sung Khoản 2, Khoản 3 Điều 9 và nhập thành Khoản 2 như sau:\n“1. Phê duyệt quỹ đất giao đất ở\nCăn cứ quy hoạch sử dụng đất đã được phê duyệt, nhu cầu về đất ở và quỹ đất cụ thể của địa phương, Phòng Tài nguyên và Môi trường chủ trì, phối hợp với các phòng, đơn vị liên quan và UBND cấp xã tham mưu trình UBND cấp huyện phê duyệt quỹ đất giao đất ở không qua đấu giá quyền sử dụng đất và quỹ đất giao đất ở theo hình thức đấu giá quyền sử dụng đất.\n2. Lựa chọn địa điểm quy hoạch chia lô đất ở; lập, thẩm định và phê duyệt quy hoạch chi tiết chia lô đất ở.\nThực hiện theo Quy định phân công, phân cấp quản lý quy hoạch xây dựng trên địa bàn tỉnh Nghệ An ban hành kèm theo Quyết định số 36/2017/QĐ-UBND ngày 16/3/2017 của UBND tỉnh”."
+        },
+        {
+          "document_id": "v1",
+          "source_refs": [
+            "block:105",
+            "block:106",
+            "block:107",
+            "block:108",
+            "block:109",
+            "block:110",
+            "block:111",
+            "block:112",
+            "block:113",
+            "block:114",
+            "block:115"
+          ],
+          "quote": "2. Lựa chọn địa điểm quy hoạch khu dân cư.\nChủ đầu tư và UBND xã nơi có đất phối hợp Phòng Tài nguyên và Môi trường và phòng, đơn vị có liên quan lập hồ sơ theo quy định chuyên ngành xây dựng, trình cơ quan thẩm quyền cho phép khảo sát lựa chọn địa điểm quy hoạch khu dân cư. Cụ thể:\na) Đối với trường hợp thuộc thẩm quyền UBND tỉnh quyết định:\n- Thời hạn không quá 03 ngày làm việc, kể từ ngày nhận được Văn bản đề nghị của Chủ đầu tư; Phòng Tài nguyên và Môi trường tham mưu cho UBND cấp huyện có tờ trình, kèm hồ sơ nộp tại Sở Xây dựng.\n- Trong thời hạn không quá 03 ngày làm việc, kể từ ngày nhận được Tờ trình, kèm theo hồ sơ do chủ đầu tư nộp; Sở Xây dựng có Văn bản đề nghị Sở Tài nguyên và Môi trường và các Sở, ngành có liên quan (nếu có) cho ý kiến về lựa chọn địa điểm quy hoạch khu dân cư.\n- Trong thời hạn không quá 07 ngày làm việc, kể từ ngày nhận được Văn bản của Sở Xây dựng, kèm theo hồ sơ; Sở Tài nguyên và Môi trường, các Sở, ngành liên quan (nếu có) có văn bản trả lời Sở Xây dựng.\n- Trong thời hạn không quá 05 ngày, kể từ ngày hết hạn xin ý kiến của các Sở, ngành liên quan; Sở Xây dựng có Tờ trình, trình UBND tỉnh xem xét, quyết định cho khảo sát, lựa chọn địa điểm quy hoạch khu dân cư.\n- UBND tỉnh phê duyệt không quá 03 ngày làm việc, kể từ ngày nhận được văn bản đề nghị của Sở Xây dựng.\nb) Đối với trường hợp thuộc thẩm quyền UBND cấp huyện:\n- Thời hạn không quá 07 ngày làm việc, kể từ ngày nhận được văn bản đề nghị của Chủ đầu tư; Phòng Tài nguyên và Môi trường phối hợp với các phòng, đơn vị có liên quan tham mưu UBND cấp huyện xem xét, quyết định cho khảo sát, lựa chọn địa điểm quy hoạch khu dân cư.\n- UBND cấp huyện phê duyệt không quá 03 ngày làm việc, kể từ ngày nhận được Văn bản đề nghị của Phòng Tài nguyên và Môi trường."
+        }
+      ],
+      "effect_info": [],
+      "context": {
+        "general_context": "",
+        "evidence": [],
+        "references": []
+      },
+      "needs_review": false,
+      "review_reason": ""
+    }
+  ]
+}
