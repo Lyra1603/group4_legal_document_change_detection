@@ -16,8 +16,9 @@ from ..document_processing.parser.legal_structure_parser import parse_docx
 from ..schemas.contracts import ExtractedDocument
 from ..schemas.report_validation import validate_payload
 from .corpus_snapshot import capture_binding, require_binding, verify_manifest_binding
-from .chunk_builder import SourceChunk, build_chunks, pack_adjacent_chunks
+from .chunk_builder import SourceChunk, build_chunks, pack_adjacent_chunks, split_long_chunks
 from .lightrag_client import LightRAGClient, RetrievalError, UPSTREAM_COMMIT, lock_file, unlock_file
+from .source_registry import literal_evidence
 
 FORMAT = "pocs-lightrag-corpus-v1"
 
@@ -93,6 +94,14 @@ def parse_corpus_file(root: Path, relative: str, path: Path, digest: str,
     parsed = parse_docx(path, document_id=document_id)
     if sha256_file(path) != digest:
         raise ValueError("CORPUS_CHANGED_DURING_READ")
+    chunks = _corpus_chunks(parsed, document_id, relative, digest, corpus_id, max_chunk_chars)
+    return ParsedCorpusFile(relative, document_id, digest, chunks,
+                            sorted({str(w.get("code", "PARSER_WARNING"))
+                                    for w in parsed.get("warnings", [])}))
+
+
+def _corpus_chunks(parsed, document_id, relative, digest, corpus_id, max_chunk_chars):
+    """Reproduce exactly the same segment boundaries at ingestion and retrieval."""
     blocks = [{"source_ref": item["source_ref"], "text": item["text"]}
               for item in parsed.get("source_blocks", [])]
     if not blocks or not any(block["text"].strip() for block in blocks):
@@ -106,11 +115,8 @@ def parse_corpus_file(root: Path, relative: str, path: Path, digest: str,
     }
     validate_payload(ExtractedDocument, document)
     chunks = build_chunks(corpus_id, [document], {document_id: digest},
-                          max_chunks=max(1, len(blocks)), max_chars=max_chunk_chars)
-    chunks = pack_adjacent_chunks(chunks, max_chunk_chars)
-    return ParsedCorpusFile(relative, document_id, digest, chunks,
-                            sorted({str(w.get("code", "PARSER_WARNING"))
-                                    for w in parsed.get("warnings", [])}))
+                          max_chunks=len(blocks), max_chars=max(len(b["text"]) for b in blocks))
+    return split_long_chunks(pack_adjacent_chunks(chunks, max_chunk_chars), max_chunk_chars)
 
 
 def source_map_entry(parsed: ParsedCorpusFile) -> list[dict]:
@@ -187,6 +193,9 @@ class CorpusEvidenceRegistry:
     def __init__(self, root: Path, manifest: dict, tracks: list[dict] | None = None):
         self.root = root.resolve(strict=True)
         self.snapshot_id = manifest["snapshot_id"]
+        self.max_chunk_chars = manifest.get("max_chunk_chars", 12000)
+        if type(self.max_chunk_chars) is not int or self.max_chunk_chars <= 0:
+            raise ValueError("SOURCE_MAP_INVALID")
         self.sources = {}
         self.files = manifest["files"]
         self.batch_for_source = {}
@@ -204,11 +213,40 @@ class CorpusEvidenceRegistry:
                 self.sources[key] = (relative, entry, source)
 
     def evidence(self, retrieved: dict) -> dict:
+        return self._evidence(retrieved, {})
+
+    def evidence_batch(self, hits: list[dict]) -> list[dict]:
+        # Keep parsed data only for this query. Repeated queries must reopen
+        # and revalidate the file, even if the provider response was cached.
+        documents, evidence = {}, []
+        for hit in hits:
+            ref = self._evidence(hit, documents)
+            if ref not in evidence:
+                evidence.append(ref)
+        return evidence
+
+    def _evidence(self, retrieved, documents):
         source = retrieved.get("file_path") if isinstance(retrieved, dict) else None
         content = retrieved.get("content") if isinstance(retrieved, dict) else None
         if not isinstance(source, str) or source not in self.sources or not isinstance(content, str):
             raise ValueError("RETRIEVAL_SOURCE_REJECTED")
         relative, entry, metadata = self.sources[source]
+        if relative not in documents:
+            documents[relative] = self._reopen(relative, entry)
+        blocks, chunks = documents[relative]
+        chunk = chunks.get(source)
+        if (chunk is None or metadata.get("document_id") != entry["document_id"]
+                or metadata.get("version") != entry["version"]
+                or metadata.get("source_refs") != list(chunk.source_refs)):
+            raise ValueError("SOURCE_MAP_INVALID")
+        try:
+            evidence = literal_evidence(chunk, content, blocks)
+        except ValueError:
+            raise ValueError("RETRIEVAL_QUOTE_NOT_LITERAL_SOURCE") from None
+        return dict(**evidence, relative_path=relative, version=entry["version"],
+                    batch_id=self.batch_for_source.get(source))
+
+    def _reopen(self, relative, entry):
         try:
             path = (self.root / Path(*relative.split("/"))).resolve(strict=True)
         except OSError:
@@ -223,40 +261,15 @@ class CorpusEvidenceRegistry:
             raise ValueError("SOURCE_VERSION_MISMATCH")
         try:
             parsed = parse_docx(path, document_id=entry["document_id"])
+            current_digest = sha256_file(path)
         except Exception:
             raise ValueError("SOURCE_REOPEN_FAILED") from None
+        if current_digest != digest:
+            raise ValueError("SOURCE_VERSION_MISMATCH")
         blocks = {block["source_ref"]: block["text"] for block in parsed["source_blocks"]}
-        identity = {"comparison": "corpus_" + self.snapshot_id[:24],
-                    "document_id": entry["document_id"], "role": "REFERENCE",
-                    "version": entry["version"]}
-        if len(metadata["source_refs"]) == 1:
-            identity["source_ref"] = metadata["source_refs"][0]
-        else:
-            identity["source_refs"] = tuple(metadata["source_refs"])
-        header = "POCS_SOURCE " + json.dumps(identity, ensure_ascii=False) + "\n"
-        if (metadata.get("document_id") != entry["document_id"]
-                or metadata.get("version") != entry["version"]
-                or not metadata.get("source_refs")):
-            raise ValueError("SOURCE_MAP_INVALID")
-        quote = content.removeprefix(header).strip()
-        if not quote or (content.startswith("POCS_SOURCE ") and not content.startswith(header)):
-            raise ValueError("RETRIEVAL_QUOTE_NOT_LITERAL_SOURCE")
-        # LightRAG may return part of a packed chunk. Accept it only when literal
-        # text can be located in one of the source blocks represented by it.
-        for ref in metadata["source_refs"]:
-            block = blocks.get(ref)
-            if block and quote in block:
-                return {"document_id": entry["document_id"], "source_refs": [ref],
-                        "quote": quote, "relative_path": relative,
-                        "version": entry["version"],
-                        "batch_id": self.batch_for_source.get(source)}
-        combined = "\n".join(blocks.get(ref, "") for ref in metadata["source_refs"])
-        if quote and quote in combined:
-            return {"document_id": entry["document_id"],
-                    "source_refs": list(metadata["source_refs"]), "quote": quote,
-                    "relative_path": relative, "version": entry["version"],
-                    "batch_id": self.batch_for_source.get(source)}
-        raise ValueError("RETRIEVAL_QUOTE_NOT_LITERAL_SOURCE")
+        chunks = _corpus_chunks(parsed, entry["document_id"], relative, digest,
+                                "corpus_" + self.snapshot_id[:24], self.max_chunk_chars)
+        return blocks, {c.file_source: c for c in chunks}
 
 
 def query_indexed_corpus(root, manifest_path, config, query, *, catalog=None, expected_binding=None,
@@ -308,11 +321,12 @@ def query_indexed_corpus(root, manifest_path, config, query, *, catalog=None, ex
             chunks = None
             if query_cache is not None:
                 key = (snapshot, manifest["endpoint_hash"], config.workspace,
+                       config.mode, config.top_k, config.max_tokens,
                        (expected_binding or {}).get("snapshot_id"), hashlib.sha256(query.encode()).digest())
                 chunks = query_cache.get(key)
             if chunks is None:
                 chunks = client.query(query)["chunks"]
-            evidence = [registry.evidence(chunk) for chunk in chunks]
+            evidence = registry.evidence_batch(chunks)
             if not evidence:
                 raise RetrievalError("RETRIEVAL_EMPTY")
             if catalog is not None:
@@ -467,11 +481,9 @@ def _run_corpus_ingest(root, manifest_path, report_path, config, batch_size,
         report["indexed_segments"] = sum(entry.get("indexed_chunks", 0)
                                           for entry in manifest["files"].values())
         report["indexed_source_blocks"] = sum(
-            len(source.get("source_refs", []))
-            for entry in manifest["files"].values()
-            for index, source in enumerate(entry.get("source_map", []))
-            if index < entry.get("indexed_chunks", 0)
-        )
+            len({ref for source in entry.get("source_map", [])[:entry.get("indexed_chunks", 0)]
+                 for ref in source.get("source_refs", [])})
+            for entry in manifest["files"].values())
         report["ingestion_batches"] = [
             {"track_id": track.get("track_id"), "source_count": len(track.get("sources", [])),
              "status": track.get("phase")}
@@ -498,7 +510,7 @@ def _run_corpus_ingest(root, manifest_path, report_path, config, batch_size,
             try:
                 raw = client.query(query)
                 registry = CorpusEvidenceRegistry(root, manifest, client.tracks)
-                retrieval["evidence"] = [registry.evidence(chunk) for chunk in raw["chunks"]]
+                retrieval["evidence"] = registry.evidence_batch(raw["chunks"])
                 retrieval["verified"] = bool(retrieval["evidence"])
                 retrieval["distinct_documents"] = len({e["document_id"] for e in retrieval["evidence"]})
                 retrieval["distinct_batches"] = len({e["batch_id"] for e in retrieval["evidence"] if e["batch_id"]})

@@ -52,6 +52,8 @@ class SourceChunk:
 
 def split_long_chunks(chunks: list[SourceChunk], max_chars: int) -> list[SourceChunk]:
     """Use literal spans from oversized blocks, retaining their source locator."""
+    if max_chars <= 0:
+        raise ValueError("Chunk size must be positive")
     output = []
     for chunk in chunks:
         if len(chunk.text) <= max_chars:

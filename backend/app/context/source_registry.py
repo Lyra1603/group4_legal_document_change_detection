@@ -8,6 +8,39 @@ from ..schemas.report_validation import validate_sources
 from .chunk_builder import SourceChunk
 
 
+def literal_evidence(chunk: SourceChunk, content: str, blocks: dict[str, str]) -> dict:
+    """Resolve a LightRAG excerpt to the Reader blocks it actually touches."""
+    header = chunk.indexed_text[:-len(chunk.text)]
+    quote = content.removeprefix(header).strip()
+    if (not quote or quote not in chunk.text
+            or (content.startswith("POCS_SOURCE ") and not content.startswith(header))):
+        raise ValueError("Retrieval quote is not literal source text")
+    refs = chunk.source_refs
+    if len(refs) > 1:
+        # A Reader block may itself contain newlines. Use its original length,
+        # not splitlines(), when locating each end of a returned excerpt.
+        combined = "\n".join(blocks[ref] for ref in refs)
+        first, last = combined.find(quote), combined.rfind(quote)
+        if first < 0:
+            raise ValueError("Retrieval quote is not literal source text")
+
+        def covering(start):
+            offset = 0
+            result = []
+            for ref in refs:
+                end = offset + len(blocks[ref])
+                if offset < start + len(quote) and end > start:
+                    result.append(ref)
+                offset = end + 1
+            return result
+
+        matched = covering(first)
+        if first != last and matched != covering(last):
+            raise ValueError("Ambiguous retrieval quote across source blocks")
+        refs = matched
+    return {"document_id": chunk.document_id, "source_refs": list(refs), "quote": quote}
+
+
 class SourceRegistry:
     def __init__(self, chunks: list[SourceChunk], documents: list[dict]):
         self.chunks = {c.file_source: c for c in chunks}
@@ -16,12 +49,18 @@ class SourceRegistry:
             raise ValueError("Ambiguous source identities")
         if len({c.comparison_id for c in chunks}) != 1:
             raise ValueError("Registry must belong to exactly one comparison")
+        self._blocks = {did: {b["source_ref"]: b["text"] for b in d["blocks"]}
+                        for did, d in self.documents.items()}
+        if any(len(self._blocks[did]) != len(d["blocks"]) for did, d in self.documents.items()):
+            raise ValueError("Ambiguous Reader block identities")
         for c in chunks:
             document = self.documents.get(c.document_id)
             if document is None or document["role"] != c.role:
                 raise ValueError("Registry role/document mismatch")
-            validate_sources({"document_id": c.document_id, "source_refs": list(c.source_refs),
-                              "quote": c.text}, self.documents)
+            blocks = self._blocks[c.document_id]
+            if (not c.text or any(ref not in blocks for ref in c.source_refs)
+                    or c.text not in "\n".join(blocks[ref] for ref in c.source_refs)):
+                raise ValueError("Registry chunk does not match source text")
 
     def evidence(self, retrieved: dict) -> dict:
         # Do NOT match by basename: that would accept a forged foreign path.
@@ -31,13 +70,7 @@ class SourceRegistry:
         if not isinstance(source, str) or source not in self.chunks or not isinstance(content, str):
             raise ValueError("Unknown retrieval source")
         chunk = self.chunks[source]
-        # Strip only this record's exact header; never accept model paraphrases.
-        header = chunk.indexed_text[:-len(chunk.text)]
-        quote = content.removeprefix(header).strip()
-        if not quote or quote not in chunk.text:
-            raise ValueError("Retrieval quote is not literal source text")
-        evidence = {"document_id": chunk.document_id,
-                    "source_refs": list(chunk.source_refs), "quote": quote}
+        evidence = literal_evidence(chunk, content, self._blocks[chunk.document_id])
         validate_sources(evidence, self.documents)
         return evidence
 
