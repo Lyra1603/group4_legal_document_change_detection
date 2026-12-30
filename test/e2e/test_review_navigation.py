@@ -47,6 +47,13 @@ class ReviewNavigation(TestCase):
         self.errors = []
         self.page.on('pageerror', lambda error: self.errors.append(str(error)))
         self.page.goto(self.base)
+        self.wait_for_config()
+
+    def wait_for_config(self):
+        # The two ES modules read config independently. A reload on the
+        # browser load event alone can cancel the second fetch on CI.
+        expect(self.page.locator('#target-lookup')).to_be_attached()
+        expect(self.page.locator('#results > .shared-context')).to_be_attached()
 
     def tearDown(self):
         self.assertEqual(self.errors, [])
@@ -57,6 +64,7 @@ class ReviewNavigation(TestCase):
         self.page.evaluate("""id => sessionStorage.setItem('pocs.analysis.resume.v1',
             JSON.stringify({analysisId: id, step: 'diff'}))""", report['analysis_id'])
         self.page.reload()
+        self.wait_for_config()
         expect(self.page.locator('#results')).to_be_visible()
 
     def test_filter_and_keyboard_regions(self):
@@ -94,6 +102,7 @@ class ReviewNavigation(TestCase):
         expect(page.locator('#report-items')).to_be_empty()
         expect(page.locator('#s-file')).to_be_focused()
         page.reload()
+        self.wait_for_config()
         expect(page.locator('#s-file')).to_be_enabled()
         expect(page.locator('[data-analysis-step="diff"]')).to_be_disabled()
 
