@@ -452,6 +452,11 @@ export function mountDocumentGraph(make, request, {retrievalEnabled = false} = {
     }
   }
 
+  input.addEventListener('input', () => {
+    // A delayed response must never repopulate matches for a previous query.
+    searchRun++;
+    results.replaceChildren();
+  });
   form.addEventListener('submit', event => {
     event.preventDefault();
     const query = input.value.trim();

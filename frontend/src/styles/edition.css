@@ -116,6 +116,15 @@ main {max-width:1240px;gap:13px}
 .text-content {padding:clamp(12px,2.2vw,20px);font-size:.94rem;line-height:1.75}
 .old-mark {background:#f3ded6;color:#752f28}
 .new-mark {background:#d7edda;color:#205638}
+.diff-regions {display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;margin-top:.8rem}
+.diff-regions [role=status] {margin-inline-end:auto;font-weight:600;font-size:.85rem}
+.diff-regions .secondary {min-height:36px;padding:6px 12px}
+.diff-regions + .diff-grid {margin-top:.55rem}
+.active-region {outline:2px solid currentColor;outline-offset:2px;font-weight:700}
+@media (max-width:480px) {
+  .diff-regions [role=status] {width:100%}
+  .diff-regions .secondary {flex:1;min-height:42px}
+}
 .evidence,.report-processing-notes {background:#f1f5ed}
 .reviewer-workbench,.case-desk {
   border-color:#e0dbc9;background:#f8f5eb;border-radius:10px;

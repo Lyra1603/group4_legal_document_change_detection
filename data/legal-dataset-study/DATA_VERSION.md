@@ -1,6 +1,8 @@
 # Phiên bản dữ liệu dân sự
 
-Mốc `civil-data-2026.12.23-r1` được ghi tại DATA_VERSION.json. Phiên bản này gồm nội dung/tên 3.887 DOCX trong kho, 13 CSV nguồn và 29 tệp công cụ của luồng tải, chuyển đổi, audit, hàng đợi, nhập kho chờ duyệt, đồ thị và index. Số liệu danh mục: 4.223 ID, 3.882 success, 341 failed. Không đồng nhất trạng thái success với đã duyệt pháp lý.
+Mốc `civil-data-2026.12.23-r2` được ghi tại DATA_VERSION.json. Phiên bản này gồm nội dung/tên 3.887 DOCX trong kho, 13 CSV nguồn và 30 tệp công cụ của luồng tải, chuyển đổi, audit, hàng đợi, nhập kho chờ duyệt, đồ thị và index. Số liệu danh mục: 4.223 ID, 3.882 success, 341 failed. Không đồng nhất trạng thái success với đã duyệt pháp lý.
+
+Bản r2 chỉ cập nhật mã công cụ dựng và so sánh đồ thị, kiểm tra bản chụp và nạp kho. So với r1, 3.887 DOCX và toàn bộ CSV giữ nguyên. Cần dựng lại đồ thị để nhận quy tắc trích xuất mới. Việc cập nhật công cụ không thay đổi trạng thái phê duyệt của r1.
 
 Bản r1 là đề xuất, chưa được người duyệt. Bản này thay 21 DOCX thiếu nội dung bằng bản chuyển từ PDF chính thức:
 - Đã xét 65 văn bản thiếu nội dung có PDF chính thức: thay 21, giữ tệp cũ 44. Lý do từng bản, SHA-256 cũ và mới, nguồn PDF nằm ở [pdf-replacements-batch-01.csv](pdf-replacements-batch-01.csv).

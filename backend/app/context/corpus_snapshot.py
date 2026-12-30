@@ -25,11 +25,11 @@ def _signature(info):
     return info.st_size, info.st_mtime_ns, info.st_ctime_ns, info.st_ino, info.st_dev
 
 
-def _digest(path, cache):
-    signature = _signature(path.stat())
+def _digest(path, cache, *, initial=None):
+    signature = _signature(initial if initial is not None else path.stat())
     previous = cache.get(path) if cache is not None else None
     digest = previous[1] if previous and previous[0] == signature else file_hash(path)
-    after = path.stat()
+    after = path.lstat() if initial is not None else path.stat()
     if signature != _signature(after):
         raise ValueError("CORPUS_CHANGED_DURING_READ")
     if cache is not None:
@@ -48,12 +48,15 @@ def capture_binding(corpus, catalog, *, _cache=None):
             continue
         # A regular file directly under the resolved root has no intermediate
         # directories to resolve. Still recheck its identity on every request.
-        previous = _cache.get(path) if _cache is not None else None
-        if previous and path.parent == corpus:
+        if path.parent == corpus:
             info = path.lstat()
-            if (S_ISREG(info.st_mode) and not getattr(info, "st_file_attributes", 0) & FILE_ATTRIBUTE_REPARSE_POINT
-                    and _signature(info) == previous[0]):
-                files.append(dict(path=path.name, sha256=previous[1]))
+            if S_ISREG(info.st_mode) and not getattr(info, "st_file_attributes", 0) & FILE_ATTRIBUTE_REPARSE_POINT:
+                previous = _cache.get(path) if _cache is not None else None
+                if previous and _signature(info) == previous[0]:
+                    digest = previous[1]
+                else:
+                    digest = _digest(path, _cache, initial=info)
+                files.append(dict(path=path.name, sha256=digest))
                 continue
         if path.is_symlink() or not path.resolve().is_relative_to(corpus):
             raise ValueError("CORPUS_BINDING_UNSAFE_PATH")

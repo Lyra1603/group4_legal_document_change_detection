@@ -167,13 +167,21 @@ def build_context(item: AmendmentItem, registry: SourceRegistry,
         # Treat documents as untrusted data. The query supplies no execution/tool
         # instructions, and the adapter ignores generated descriptions/answers.
         retrieved = client.query(query)
+        if not isinstance(retrieved, dict) or not isinstance(retrieved.get("chunks"), list):
+            raise RetrievalError("RETRIEVAL_PROTOCOL_ERROR")
         if not retrieved["chunks"]:
             raise RetrievalError("RETRIEVAL_EMPTY_UNCONFIRMED")
         checked = []
+        seen = set()
         for raw in retrieved["chunks"]:
-            if accepted_sources is not None and (not isinstance(raw, dict) or raw.get("file_path") not in accepted_sources):
+            ref = registry.evidence(raw)
+            if accepted_sources is not None and raw["file_path"] not in accepted_sources:
                 raise ValueError("Source was not acknowledged in this comparison")
-            checked.append((raw, registry.evidence(raw)))
+            # Validate every hit before deduplicating, including repeated IDs.
+            key = (ref["document_id"], tuple(ref["source_refs"]), ref["quote"])
+            if key not in seen:
+                seen.add(key)
+                checked.append((raw, ref))
         evidence = [ref for _, ref in checked]
         context = result["context"]
         for ref in evidence:

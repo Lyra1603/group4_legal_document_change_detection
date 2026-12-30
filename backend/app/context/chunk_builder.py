@@ -52,6 +52,8 @@ class SourceChunk:
 
 def split_long_chunks(chunks: list[SourceChunk], max_chars: int) -> list[SourceChunk]:
     """Use literal spans from oversized blocks, retaining their source locator."""
+    if max_chars <= 0:
+        raise ValueError("Chunk size must be positive")
     output = []
     for chunk in chunks:
         if len(chunk.text) <= max_chars:
@@ -72,8 +74,13 @@ def split_long_chunks(chunks: list[SourceChunk], max_chars: int) -> list[SourceC
             text = chunk.text[start:end].strip()
             if text:
                 token = hashlib.sha256(f"{chunk.file_source}:{start}:{end}".encode()).hexdigest()
+                # LightRAG deduplicates by content. Repeated clauses at
+                # different offsets must remain distinct index records.
+                metadata = json.loads(header.removeprefix("POCS_SOURCE "))
+                metadata["segment_start"] = start + len(chunk.text[start:end]) - len(chunk.text[start:end].lstrip())
+                segment_header = json.dumps(metadata, ensure_ascii=False)
                 output.append(replace(chunk, file_source=f"pocs_{token}.txt", text=text,
-                                      indexed_text=header + text))
+                                      indexed_text=f"POCS_SOURCE {segment_header}\n{text}"))
             start = end
     return output
 

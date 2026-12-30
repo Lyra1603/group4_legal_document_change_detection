@@ -50,8 +50,17 @@ def compute_text_diff(item: AmendmentItem) -> TextDiffResult | None:
         return None
     if before == after:
         return {'amendment_id': item['amendment_id'], 'changes': []}
+    # If the complete shorter text starts at zero in both inputs, this is
+    # necessarily the earliest longest match, even for repetitive clauses.
+    # Do not trim arbitrary prefixes: that can change SequenceMatcher offsets.
+    if after.startswith(before):
+        ops = [('insert', len(before), len(before), len(before), len(after))]
+    elif before.startswith(after):
+        ops = [('delete', len(after), len(before), len(after), len(after))]
+    else:
+        ops = SequenceMatcher(None, before, after, autojunk=False).get_opcodes()
     changes = []
-    for tag, i, j, a, b in SequenceMatcher(None, before, after, autojunk=False).get_opcodes():
+    for tag, i, j, a, b in ops:
         if tag != 'equal':
             changes.append({'type': tag.upper(), 'old_text': before[i:j], 'new_text': after[a:b],
                             'old_start': i, 'old_end': j, 'new_start': a, 'new_end': b})

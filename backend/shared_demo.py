@@ -111,7 +111,10 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
                            for key, value in env.items() if key.startswith('POCS_INDIRECT_')}
         impact_model = SemanticModel.from_settings(impact_settings)
 
+    lookup_state = 'ON_DEMAND' if lookup_cache_path is None else 'WARMING'
+
     def preload():
+        nonlocal lookup_state
         started = monotonic()
         logger = logging.getLogger('uvicorn.error')
         directory = ROOT / CORPUS_DIR
@@ -119,8 +122,10 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
             binding_verifier.restore(directory, lookup_cache_path)
             warm_lookup()
         except Exception:
-            logger.exception('V1 lookup preload failed. Lookup will retry on demand.')
+            lookup_state = 'RETRY_ON_DEMAND'
+            logger.warning('V1 lookup preload failed. Lookup will retry on demand.')
             return
+        lookup_state = 'READY'
         logger.info('V1 lookup ready in %.2f s', monotonic() - started)
         try:
             binding_verifier.save(directory, lookup_cache_path)
@@ -227,15 +232,17 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
         if binding is None:
             return None, None
         nodes = {node['id']: node for node in data['nodes']}
+        if len(nodes) != len(data['nodes']):
+            raise ValueError('Duplicate graph node ID')
         for edge in data['edges']:
             if edge['relation'] != 'SEMANTIC' and (
                     edge['source_id'] not in nodes or edge['target_id'] not in nodes):
                 raise ValueError('Graph edge has an unknown endpoint')
         return binding, VersionHistory(nodes, data['edges'])
 
-    def graph_revision():
-        info = graph_path.stat()
-        return info.st_size, info.st_mtime_ns, info.st_ctime_ns, info.st_ino
+    def graph_revision(path=graph_path):
+        info = path.stat()
+        return info.st_size, info.st_mtime_ns, info.st_ctime_ns, info.st_ino, info.st_dev
 
     def document_version_history():
         try:
@@ -261,6 +268,8 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
     @app.get('/health')
     def health():
         return dict(api='ok', mode='SHARED_CONTEXT', provider_configured=service.configured,
+                    lookup_preload=lookup_state,
+                    graph_artifact='PRESENT' if graph_path.is_file() else 'MISSING',
                     corpus_state='ATTACHED' if indexed_corpus is not None else service.status()['state'],
                     semantic_mode=semantic_mode)
 
@@ -410,32 +419,49 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
             raise HTTPException(422, detail=dict(code='V1_IDENTITY_MISMATCH', message=message))
         return dict(document_number=actual)
 
-    @lru_cache(maxsize=1)
-    def load_document_graph(revision):
-        return DocumentGraphView(graph_path, semantic_path=semantic_graph_cases, root=snapshot_root,
-                                 knowledge_results=knowledge_results)
+    graph_lock = Lock()
+    graph_files = [graph_path] + ([semantic_graph_cases] if semantic_graph_cases else [])
+    if knowledge_results is not None:
+        graph_files.extend(knowledge_results / name for name in
+                           ('attribute-index.json', 'relations.json', 'nodes.json', 'attributes.jsonl'))
+
+    def artifact_revision():
+        versions = []
+        for path in graph_files:
+            try:
+                versions.append(graph_revision(path))
+            except FileNotFoundError:
+                versions.append(None)
+        return tuple(versions)
+
+    cached_revision = cached_graph = None
 
     def require_document_graph():
+        nonlocal cached_revision, cached_graph
         try:
-            paths = [graph_path] + ([semantic_graph_cases] if semantic_graph_cases else [])
-            if knowledge_results is not None:
-                paths.extend(knowledge_results / name for name in
-                             ('attribute-index.json', 'relations.json', 'nodes.json', 'attributes.jsonl'))
-            revision = tuple((str(path), path.stat().st_size, path.stat().st_mtime_ns)
-                             if path.exists() else (str(path), None, None) for path in paths)
-            graph = load_document_graph(revision)
-            if graph.corpus_binding is None:
-                graph.summary['snapshot_status'] = 'UNVERIFIED'
-                graph.summary['corpus_snapshot_id'] = None
-            else:
-                try:
-                    current = binding_verifier.current(snapshot_root / CORPUS_DIR, snapshot_catalog)
-                except OSError:
-                    raise ValueError('CORPUS_SNAPSHOT_MISMATCH') from None
-                require_binding(graph.corpus_binding, current)
-                graph.summary['snapshot_status'] = 'MATCHED'
-                graph.summary['corpus_snapshot_id'] = graph.corpus_binding['snapshot_id']
-            return graph
+            # Publish only after verifying the DOCX. A failed first load may
+            # have skipped semantic edges while a source file was unavailable.
+            with graph_lock:
+                revision = artifact_revision()
+                graph = cached_graph if revision == cached_revision else None
+                if graph is None:
+                    graph = DocumentGraphView(graph_path, semantic_path=semantic_graph_cases,
+                                              root=snapshot_root, knowledge_results=knowledge_results)
+                if graph.corpus_binding is None:
+                    graph.summary['snapshot_status'] = 'UNVERIFIED'
+                    graph.summary['corpus_snapshot_id'] = None
+                else:
+                    try:
+                        current = binding_verifier.current(snapshot_root / CORPUS_DIR, snapshot_catalog)
+                    except OSError:
+                        raise ValueError('CORPUS_SNAPSHOT_MISMATCH') from None
+                    require_binding(graph.corpus_binding, current)
+                    graph.summary['snapshot_status'] = 'MATCHED'
+                    graph.summary['corpus_snapshot_id'] = graph.corpus_binding['snapshot_id']
+                if revision != artifact_revision():
+                    raise ValueError('Graph changed during verification')
+                cached_revision, cached_graph = revision, graph
+                return graph
         except FileNotFoundError:
             raise HTTPException(503, detail=dict(code='DOCUMENT_GRAPH_NOT_BUILT',
                                 message='Chưa dựng đồ thị. Chạy python -m backend.document_graph_cli --mode corpus, rồi khởi động demo với --document-graph-file.')) from None
@@ -444,7 +470,7 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
                 raise failure(RetrievalError(str(exc))) from None
             raise HTTPException(503, detail=dict(code='DOCUMENT_GRAPH_INVALID',
                                 message='Không đọc được dữ liệu đồ thị.')) from None
-        except (OSError, TypeError, KeyError):
+        except (OSError, TypeError, KeyError, AttributeError, IndexError):
             raise HTTPException(503, detail=dict(code='DOCUMENT_GRAPH_INVALID',
                                 message='Không đọc được dữ liệu đồ thị.')) from None
 
@@ -523,7 +549,9 @@ def create_app(*, settings=None, runtime=None, service=None, document_graph_path
 
     @app.get('/api/demo/document-graph/overview')
     def document_graph_overview():
-        return require_document_graph().overview
+        graph = require_document_graph()
+        return Response(graph.overview_json, media_type='application/json',
+                        headers={'Cache-Control': 'private, no-cache'})
 
     @app.get('/api/demo/document-graph/attributes')
     def document_graph_attributes(

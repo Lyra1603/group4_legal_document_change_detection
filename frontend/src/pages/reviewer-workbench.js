@@ -49,7 +49,7 @@ export function mountReviewerWorkbench({ container, rows }) {
   const empty = make('p', 'Không có mục phù hợp với bộ lọc. Hãy xóa bộ lọc hoặc thử từ khóa khác.');
   empty.className = 'reviewer-workbench-empty';
   panel.append(controls, status, empty);
-  container.append(panel);
+  container.prepend(panel);
 
   const index = rows.map(({ element, operation: type, needsReview, searchText }) => ({
     element, type, needsReview,
