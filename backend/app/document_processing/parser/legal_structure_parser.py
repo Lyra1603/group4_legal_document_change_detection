@@ -76,6 +76,13 @@ class DOCXResourceLimitError(ValueError):
     """The document package exceeds a budget before XML parsing."""
 
 
+class _DocumentTree(ET.TreeBuilder):
+    # WordprocessingML has no need for DTDs. Reject declarations before
+    # expanding any entities, including in UTF-16 input.
+    def doctype(self, name, pubid, system):
+        raise ValueError("DOCX chứa khai báo DTD không được hỗ trợ.")
+
+
 def _bounded_document_xml(archive: zipfile.ZipFile) -> bytes:
     entries = archive.infolist()
     if len(entries) > MAX_DOCX_ENTRIES:
@@ -95,8 +102,13 @@ def _bounded_document_xml(archive: zipfile.ZipFile) -> bytes:
         raise ValueError("DOCX không có mục word/document.xml.")
     if document.file_size > MAX_DOCX_DOCUMENT_XML_BYTES:
         raise DOCXResourceLimitError("DOCX có word/document.xml vượt giới hạn kích thước.")
-    with archive.open(document) as stream:
-        raw = stream.read(MAX_DOCX_DOCUMENT_XML_BYTES + 1)
+    if document.flag_bits & 1:
+        raise ValueError("Không thể đọc DOCX được mã hóa.")
+    try:
+        with archive.open(document) as stream:
+            raw = stream.read(MAX_DOCX_DOCUMENT_XML_BYTES + 1)
+    except NotImplementedError:
+        raise ValueError("DOCX dùng phương thức nén không được hỗ trợ.") from None
     if len(raw) > MAX_DOCX_DOCUMENT_XML_BYTES:
         raise DOCXResourceLimitError("DOCX có word/document.xml vượt giới hạn kích thước.")
     return raw
@@ -106,7 +118,8 @@ def read_docx_blocks(path):
     """Read bounded source blocks from a DOCX path or binary file object."""
     blocks, warnings = [], []
     with zipfile.ZipFile(path) as archive:
-        body = ET.fromstring(_bounded_document_xml(archive)).find("w:body", NS)
+        parser = ET.XMLParser(target=_DocumentTree())
+        body = ET.fromstring(_bounded_document_xml(archive), parser=parser).find("w:body", NS)
         if body is None:
             raise ValueError("DOCX không có w:body.")
         if body.find(".//w:del", NS) is not None or body.find(".//w:ins", NS) is not None:
@@ -133,7 +146,10 @@ def read_docx_blocks(path):
                         blocks.append({"source_ref": f"block:{len(blocks) + 1}", "kind": "UNSUPPORTED", "text": _text(el)})
                         warnings.append({"code": "UNSUPPORTED_BLOCK", "message": "Giữ chữ của khối Word chưa hỗ trợ; không tách cấu trúc khối này.", "source_refs": [blocks[-1]["source_ref"]]})
 
-        read_children(body)
+        try:
+            read_children(body)
+        except RecursionError:
+            raise DOCXResourceLimitError("Cấu trúc XML của DOCX lồng quá sâu.") from None
     return blocks, warnings
 
 

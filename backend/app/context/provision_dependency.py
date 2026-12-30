@@ -73,13 +73,15 @@ def build_provision_dependencies(direct_edges, nodes, root):
     counts = Counter()
     admitted = {}
 
+    def eligible(node):
+        number = node.get("number")
+        return (node.get("full_text_status") == "AVAILABLE" and number
+                and by_number[number] == 1 and not node.get("aliases"))
+
     @lru_cache(maxsize=64)
     def load(node_id):
         node = nodes[node_id]
-        number = node.get("number")
-        if (node.get("full_text_status") != "AVAILABLE" or not number
-                or by_number[number] != 1 or node.get("aliases")):
-            return None
+        number = node["number"]
         try:
             path = (root / node["source"]["path"]).resolve(strict=True)
             digest = node["version"]["snapshot_sha256"]
@@ -104,9 +106,17 @@ def build_provision_dependencies(direct_edges, nodes, root):
                 ref = seg["source_ref"]
                 if ref in blocks and ref not in excluded:
                     source_locations[ref].append((locator, seg))
-        supported_refs = {(row["target_number"], row["evidence"][0]["source_refs"][0])
-                          for row in _relations(node_id, number, tree["source_blocks"], track_inline_quotes=True)
-                          if row.get("relation") == "CITES"}
+
+        # A target-only document needs its locator and quote checked, but
+        # rerunning the outgoing citation extractor there serves no purpose.
+        source_blocks = tree["source_blocks"]
+
+        @lru_cache(maxsize=1)
+        def supported_refs():
+            return {(row["target_number"], row["evidence"][0]["source_refs"][0])
+                    for row in _relations(node_id, number, source_blocks, track_inline_quotes=True)
+                    if row.get("relation") == "CITES"}
+
         return blocks, units, source_locations, supported_refs, digest, node["source"]["path"]
 
     def excerpt(doc, node_id, locator, seg):
@@ -132,15 +142,17 @@ def build_provision_dependencies(direct_edges, nodes, root):
         counts["explicit_candidates"] += 1
         number, locator, verb = found
         source_id, target_id = row["source_id"], row["target_id"]
-        if source_id == target_id or nodes[target_id].get("number") != number:
+        if (source_id == target_id or nodes[target_id].get("number") != number
+                or not eligible(nodes[source_id]) or not eligible(nodes[target_id])):
             counts["review_candidates"] += 1
             continue
         source, target = load(source_id), load(target_id)
         ref = evidence["source_refs"][0]
-        if (not source or not target or (number, ref) not in source[3]
+        if (not source or not target
                 or source[0].get(ref, {}).get("text") != evidence["quote"]
                 or evidence.get("document_id") != source_id
-                or len(source[2].get(ref, [])) != 1 or not _unique_locator(target[1], locator)):
+                or len(source[2].get(ref, [])) != 1 or not _unique_locator(target[1], locator)
+                or (number, ref) not in source[3]()):
             counts["review_candidates"] += 1
             continue
         source_loc, source_seg = source[2][ref][0]

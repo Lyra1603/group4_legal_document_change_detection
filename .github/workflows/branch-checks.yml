@@ -108,6 +108,9 @@ jobs:
       - name: Check DOCX demo
         run: python -m unittest discover -s test/demo_suite -v
 
+      - name: Exercise offline benchmark output (no timing gate)
+        run: python -m scripts.benchmark_offline --samples 2 --output "$RUNNER_TEMP/offline.json"
+
       - name: Check handoff fixtures
         run: python -m unittest discover -s test/handoff_suite -v
 
@@ -183,6 +186,8 @@ jobs:
           python -m test.ci.web_smoke
           --graph-file "$RUNNER_TEMP/graph-pilot/document-graph.json"
           --output-dir "$RUNNER_TEMP/web-check"
+      - name: Verify keyboard navigation, restored sessions and stale searches
+        run: python -m unittest test.e2e.test_review_navigation -v
       - name: Verify pinned graph retrieval and per-target report with and without retrieval
         run: python -m test.ci.pinned_web_smoke --output-dir "$RUNNER_TEMP/pinned-web-check"
       - uses: actions/upload-artifact@v4

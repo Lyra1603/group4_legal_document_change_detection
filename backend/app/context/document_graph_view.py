@@ -3,6 +3,7 @@ from collections import Counter, defaultdict
 from functools import cached_property
 from hashlib import sha256
 import json
+import re
 import unicodedata
 from xml.etree.ElementTree import ParseError
 from zipfile import BadZipFile
@@ -16,7 +17,8 @@ from ..document_processing.parser.legal_structure_parser import parse_docx
 
 def search_key(text):
     normalized = unicodedata.normalize('NFD', text.casefold().replace('đ', 'd'))
-    return ''.join(char for char in normalized if not unicodedata.combining(char))
+    plain = ''.join(char for char in normalized if not unicodedata.combining(char))
+    return re.sub(r'\s*([/-])\s*', r'\1', plain.replace('–', '-').replace('—', '-'))
 
 
 SEMANTIC_CASES = {
@@ -113,6 +115,8 @@ class DocumentGraphView:
         graph = json.loads(path.read_text(encoding='utf-8'))
         self.corpus_binding = graph.get('corpus_binding')
         self.nodes = {node['id']: node for node in graph['nodes']}
+        if len(self.nodes) != len(graph['nodes']) or not all(isinstance(k, str) and k for k in self.nodes):
+            raise ValueError('Duplicate or invalid graph node ID')
         self.edges = [edge for edge in graph['edges'] if edge['relation'] != 'SEMANTIC']
         self.semantic_review = (['SEMANTIC: USE_VERIFIED_CASE_FILE']
                                 if len(self.edges) != len(graph['edges']) else [])
@@ -197,11 +201,11 @@ class DocumentGraphView:
             )
         self.default_id = ('dataset:56666' if 'dataset:56666' in self.nodes
                            else next(iter(self.incident), next(iter(self.nodes), None)))
-        self.index = [
-            (search_key(' '.join(node.get(field) or '' for field in
-                                 ('number', 'number_raw', 'title', 'id'))), node)
-            for node in self.nodes.values()
-        ]
+        self.index = []
+        for node in self.nodes.values():
+            identifiers = tuple(search_key(node.get(field) or '') for field in ('number', 'number_raw', 'id'))
+            title = search_key(node.get('title') or '')
+            self.index.append((' '.join((*identifiers, title)), identifiers, node))
 
     @cached_property
     def overview(self):
@@ -220,6 +224,11 @@ class DocumentGraphView:
             ],
         }
 
+    @cached_property
+    def overview_json(self):
+        return json.dumps(self.overview, ensure_ascii=False, allow_nan=False,
+                          separators=(',', ':')).encode('utf-8')
+
     def selection(self, node_id, offset, limit, *, relations=None):
         node = self.nodes[node_id]
         edges = self.incident.get(node_id, [])
@@ -233,7 +242,16 @@ class DocumentGraphView:
                     edges=page, total=len(edges), semantic_count=semantic_count, offset=offset, limit=limit)
 
     def search(self, query, offset, limit):
-        terms = search_key(query).split()
-        matches = [node for key, node in self.index if all(term in key for term in terms)]
+        needle = search_key(query).strip()
+        terms = needle.split()
+        # Preserve partial and title matches, including alternative editions.
+        # An exact identifier must outrank a suffix of a different number.
+        exact, rest = [], []
+        for key, identifiers, node in self.index:
+            if needle and needle in identifiers:
+                exact.append(node)
+            elif all(term in key for term in terms):
+                rest.append(node)
+        matches = exact + rest
         return dict(matches=matches[offset:offset + limit], total=len(matches),
                     offset=offset, limit=limit)
