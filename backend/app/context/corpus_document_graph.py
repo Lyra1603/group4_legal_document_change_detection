@@ -9,7 +9,7 @@ from zipfile import BadZipFile
 
 from .corpus_snapshot import capture_binding, require_binding
 from .document_graph import (
-    CATALOG_PATH, CORPUS_DIR, DATASET, REVISION, _metadata_node, _number, _relations,
+    CATALOG_PATH, CORPUS_DIR, DATASET, EXTRACTION_VERSION, REVISION, _metadata_node, _number, _relations,
 )
 from ..document_processing.parser.legal_structure_parser import parse_docx
 
@@ -56,7 +56,7 @@ def build_corpus_graph(root):
     for key in sorted(duplicate_ids):
         file_issues.append(dict(reason='MISSING_OR_DUPLICATE_DATASET_ID', dataset_id=key,
                                 records=len(by_id[key])))
-    nodes, files, blocks_by_node, row_nodes = {}, [], {}, {}
+    nodes, files, records_by_node, row_nodes = {}, [], {}, {}
     hashes = defaultdict(list)
     input_count = 0
     warning_counts = Counter()
@@ -86,7 +86,7 @@ def build_corpus_graph(root):
             blocks = parsed['source_blocks']
             if not any(block['text'].strip() for block in blocks):
                 raise ValueError('No readable source blocks')
-        except (OSError, BadZipFile, ParseError, KeyError, ValueError) as exc:
+        except (OSError, BadZipFile, ParseError, KeyError, ValueError, RecursionError) as exc:
             node['full_text_status'] = 'READ_ERROR'
             node['version']['snapshot_sha256'] = digest
             file.update(status='READ_ERROR', sha256=digest)
@@ -106,12 +106,11 @@ def build_corpus_graph(root):
         if node['number'] is None:
             file_issues.append(dict(reason='UNNORMALIZED_DOCUMENT_NUMBER', dataset_id=row['id'],
                                     number_raw=node['number_raw'], path=relative))
-        # Merge only same bytes + same known number. A different reported issue date
-        # may denote a distinct record/version and stays unresolved.
+        # Conflicting reported dates/status must not silently inherit the
+        # canonical record's version, even when the DOCX bytes match.
         same_number = [n for n in hashes[digest] if nodes[n]['number'] == node['number']
                        and node['number'] is not None
-                       and nodes[n]['version']['issued_date_reported'] ==
-                       node['version']['issued_date_reported']]
+                       and nodes[n]['version'] == node['version']]
         if same_number:
             canonical = same_number[0]
             nodes[canonical].setdefault('aliases', []).append(
@@ -127,7 +126,8 @@ def build_corpus_graph(root):
         hashes[digest].append(node['id'])
         nodes[node['id']] = node
         row_nodes[row['id']] = node['id']
-        blocks_by_node[node['id']] = blocks
+        # Keep only references and their original quotes until aliases have resolved.
+        records_by_node[node['id']] = list(_relations(node['id'], node['number'], blocks))
 
     number_nodes = {number: {row_nodes.get(row['id'], f'dataset:{row["id"]}') for row in group}
                     for number, group in by_number.items()}
@@ -138,8 +138,8 @@ def build_corpus_graph(root):
         if len(candidates) > 1 or any(row['id'] in duplicate_ids for row in by_number[number])
     )
     edges, review = [], []
-    for source_id, blocks in blocks_by_node.items():
-        for record in _relations(source_id, nodes[source_id]['number'], blocks, track_inline_quotes=True):
+    for source_id, records in records_by_node.items():
+        for record in records:
             if 'reason' in record:
                 review.append(dict(source_id=source_id, **record))
                 continue
@@ -180,7 +180,8 @@ def build_corpus_graph(root):
                    parser_warnings_by_code=dict(warning_counts),
                    elapsed_seconds=round(monotonic() - started, 2))
     require_binding(binding, capture_binding(corpus, catalog))
-    graph = dict(corpus_binding=binding, dataset=DATASET, revision=REVISION, catalog_path=CATALOG_PATH,
+    graph = dict(corpus_binding=binding, dataset=DATASET, revision=REVISION,
+                 extraction_version=EXTRACTION_VERSION, catalog_path=CATALOG_PATH,
                  catalog_sha256=sha256(snapshot).hexdigest(), legal_effect_verified=False,
                  summary=summary, nodes=list(nodes.values()), edges=edges)
     return graph, dict(summary=summary, files=files, file_issues=file_issues,

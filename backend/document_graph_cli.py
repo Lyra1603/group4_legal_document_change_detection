@@ -10,6 +10,7 @@ from .app.context.case_runner import retrieve_candidates
 from .app.context.corpus_document_graph import GRAPH_FILENAME, build_corpus_graph
 from .app.context.corpus_frontier import write_frontier
 from .app.context.document_graph import prepare_pilot
+from .app.context.document_graph_diff import compare_corpus_graphs
 from .app.context.lightrag_client import RetrievalError, UPSTREAM_COMMIT
 from .app.context.owned_server import OwnedLightRAG, read_provider_env
 from .app.context.shared_service import graph_view
@@ -75,11 +76,27 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--selection', type=Path, default=DEFAULT_SELECTION)
     parser.add_argument('--output-dir', type=Path, required=True)
-    parser.add_argument('--mode', choices=['graph', 'corpus', 'real'], default='graph')
+    parser.add_argument('--mode', choices=['graph', 'corpus', 'real', 'diff'], default='graph')
+    parser.add_argument('--before', type=Path, help='Earlier corpus document-graph.json for diff mode')
+    parser.add_argument('--after', type=Path, help='Later corpus document-graph.json for diff mode')
     parser.add_argument('--provider-env-file', type=Path)
     parser.add_argument('--runtime-dir', type=Path, default=ROOT / 'runtime/lightrag/document-graph-sessions')
     parser.add_argument('--budget', type=int, default=600)
     args = parser.parse_args()
+    if args.mode == 'diff':
+        if not args.before or not args.after:
+            parser.error('--mode diff requires --before and --after')
+        try:
+            delta = compare_corpus_graphs(json.loads(args.before.read_text(encoding='utf-8-sig')),
+                                          json.loads(args.after.read_text(encoding='utf-8-sig')))
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
+        args.output_dir.mkdir(parents=True, exist_ok=False)
+        _write_json(args.output_dir / 'document-graph-diff.json', delta)
+        print(json.dumps(delta['summary'], ensure_ascii=False), flush=True)
+        return 0
+    if args.before or args.after:
+        parser.error('--before and --after require --mode diff')
     if args.mode == 'real' and args.provider_env_file is None:
         parser.error('--mode real requires --provider-env-file')
     if not 30 <= args.budget <= 1800:
