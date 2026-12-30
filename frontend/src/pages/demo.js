@@ -148,6 +148,8 @@ for (const button of stepButtons) {
 
 function clearReport() {
   state.report = null;
+  renderDiffReturnBar();
+  renderDiffTargetSwitcher();
   for (const id of ['report-meta', 'report-summary', 'report-issues', 'report-items']) {
     document.getElementById(id).replaceChildren();
   }
@@ -180,7 +182,13 @@ function renderFiles() {
       remove.type = 'button';
       remove.disabled = state.busy;
       remove.setAttribute('aria-label', 'Bỏ phiên phân tích đã khôi phục');
-      remove.addEventListener('click', () => {resetLookup(); renderFiles(); message();});
+      remove.addEventListener('click', () => {
+        if (state.busy || !mayReplaceAnalysis()) return;
+        invalidateInputs();
+        renderFiles();
+        message('Đã đóng phiên trên trình duyệt. Bạn vẫn có thể mở lại phiên đã lưu trên máy chủ.');
+        $('#s-file').focus();
+      });
       row.append(remove); list.append(row);
     }
   }
@@ -289,12 +297,54 @@ function pane(title, text, changes, side) {
     if (end > start) {
       const highlight = node('mark',characters.slice(start,end).join(''),side === 'old' ? 'old-mark' : 'new-mark');
       highlight.title = `Vùng thay đổi ${index + 1}`;
+      highlight.dataset.region = String(index + 1);
       content.append(highlight);
     }
     cursor = end;
   }
   content.append(document.createTextNode(characters.slice(cursor).join('')));
   box.append(content); return box;
+}
+
+// Insertions and deletions may have a mark on just one side. Keep the original
+// region numbers so they agree with the explanations and exported report.
+function addRegionNavigation(card, grid) {
+  const regions = new Map();
+  for (const mark of grid.querySelectorAll('mark[data-region]')) {
+    const number = Number(mark.dataset.region);
+    if (!regions.has(number)) regions.set(number, []);
+    regions.get(number).push(mark);
+  }
+  if (!regions.size) return;
+  const numbers = [...regions.keys()].sort((a,b) => a-b);
+  const bar = node('div', undefined, 'diff-regions');
+  const status = node('span', `${numbers.length} vùng thay đổi`);
+  status.setAttribute('role', 'status');
+  const prev = node('button', '← Trước', 'secondary');
+  const next = node('button', 'Sau →', 'secondary');
+  prev.type = next.type = 'button';
+  prev.setAttribute('aria-label', 'Vùng thay đổi trước');
+  next.setAttribute('aria-label', 'Vùng thay đổi tiếp theo');
+  let active = -1;
+  function move(step) {
+    const previous = regions.get(numbers[active]) || [];
+    previous.forEach(mark => mark.classList.remove('active-region'));
+    active = active < 0 ? (step > 0 ? 0 : numbers.length - 1)
+      : (active + step + numbers.length) % numbers.length;
+    const selected = regions.get(numbers[active]);
+    const side = selected.length > 1 ? 'cả hai bản' : selected[0].classList.contains('old-mark') ? 'bản cũ' : 'bản mới';
+    status.textContent = `Vùng ${numbers[active]}/${numbers.at(-1)} · ${side}`;
+    for (const mark of selected) {
+      mark.classList.add('active-region');
+      const pane = mark.parentElement;
+      // Scroll inside each pane without moving keyboard focus or the page.
+      pane.scrollTop += mark.getBoundingClientRect().top - pane.getBoundingClientRect().top - pane.clientHeight / 3;
+    }
+  }
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+  bar.append(status, prev, next);
+  card.append(bar);
 }
 
 const impactLevels = {LOW: 'Thấp', MEDIUM: 'Trung bình', HIGH: 'Cao', CRITICAL: 'Nghiêm trọng'};
@@ -318,6 +368,13 @@ function regionRanges(indices) {
   return ranges.map(([first, last]) => first === last ? first : `${first}–${last}`).join(', ');
 }
 
+function requiresReview(result) {
+  return Boolean(result.amendment.needs_review || result.semantic_diff?.needs_review
+    || result.scoring?.some(score => score.needs_review)
+    || result.semantic_diff?.coverage?.unexplained_indices?.length
+    || (!result.text_diff && !isOtherDocument(result)));
+}
+
 function renderItem(result, warnings, identities, index) {
   const item = result.amendment;
   const semantic = result.semantic_diff;
@@ -336,9 +393,7 @@ function renderItem(result, warnings, identities, index) {
   badges.append(node('span', operations[item.operation] || item.operation, 'badge'));
   if (item.applicability === 'OTHER_DOCUMENT') badges.append(node('span', 'Văn bản khác', 'badge warning'));
   else if (item.applicability === 'UNRESOLVED') badges.append(node('span', 'Đích chưa rõ', 'badge error'));
-  const needsReview = item.needs_review || semantic?.needs_review
-    || [...scores.values()].some(score => score.needs_review)
-    || Boolean(coverage?.unexplained_indices?.length);
+  const needsReview = requiresReview(result);
   if (needsReview) badges.append(node('span', 'Cần kiểm tra', 'badge warning'));
   header.append(badges);
   card.append(header);
@@ -352,6 +407,7 @@ function renderItem(result, warnings, identities, index) {
         : 'S · Nội dung thay thế trích nguyên văn',
         item.after_text ?? 'Nội dung bị bãi bỏ.', item.after_text === null ? [] : result.text_diff.changes, 'new')
     );
+    addRegionNavigation(card, diff);
     card.append(diff);
   }
 
@@ -496,12 +552,25 @@ function renderDiffReturnBar() {
   const backBtn = node('button', '← Quay lại Kết luận', 'secondary compact-btn');
   backBtn.type = 'button';
   backBtn.addEventListener('click', () => {
-    const savedY = state.returnToConclusion?.scrollY ?? 0;
+    const {scrollY, trigger} = state.returnToConclusion;
     state.returnToConclusion = null;
     renderDiffReturnBar();
-    selectStep('conclusion'); window.scrollTo(0, savedY);
+    selectStep('conclusion',{focus:!trigger?.isConnected});
+    if (trigger?.isConnected) trigger.focus({preventScroll:true});
+    window.scrollTo(0, scrollY);
   });
   bar.append(backBtn);
+}
+
+function switchDiffTarget(target) {
+  // A manual switch leaves the evidence link that led to the previous target.
+  state.returnToConclusion = null;
+  if (target.report) {
+    showReport(target.report, {autoSwitch:false, targetId:target.target_id, withContext:!state.lookup.analysis_id});
+  } else {
+    renderEmptyTargetDiff(target);
+  }
+  $('#diff-target-bar [aria-pressed="true"]')?.focus();
 }
 
 function renderDiffTargetSwitcher() {
@@ -530,14 +599,7 @@ function renderDiffTargetSwitcher() {
     const btn = node('button', `${target.document_number} (${tag})`, `target-chip${isSelected ? ' active' : ''}`);
     btn.type = 'button';
     btn.setAttribute('aria-pressed', String(isSelected));
-    btn.addEventListener('click', () => {
-      state.activeDiffTargetId = target.target_id;
-      if (target.report) {
-        renderReport(target.report, {autoSwitch: false, targetId: target.target_id});
-      } else {
-        renderEmptyTargetDiff(target);
-      }
-    });
+    btn.addEventListener('click', () => switchDiffTarget(target));
     list.append(btn);
   }
   bar.append(list);
@@ -546,6 +608,8 @@ function renderDiffTargetSwitcher() {
 function renderEmptyTargetDiff(target) {
   state.activeDiffTargetId = target.target_id;
   state.report = null;
+  $('#download-json').disabled = true;
+  window.dispatchEvent(new Event('pocs:clear-report'));
   renderDiffReturnBar();
   renderDiffTargetSwitcher();
   const meta = $('#report-meta'); meta.replaceChildren();
@@ -648,9 +712,9 @@ function renderReport(report, {autoSwitch = false, targetId = null} = {}) {
       element.append(renderSemanticB(target,{interactive:true,amendmentId:result.amendment.amendment_id}));
     }
     items.append(element);
-    return {element, operation:result.amendment.operation, needsReview:Boolean(result.amendment.needs_review || result.semantic_diff?.needs_review || !result.text_diff)};
+    return {element, operation:result.amendment.operation, needsReview:requiresReview(result)};
   });
-  mountReviewerWorkbench({container:items,rows});
+  if (rows.length) mountReviewerWorkbench({container:items,rows});
   const viewedTarget = state.lookup ? state.activeDiffTargetId : null;
   const unresolvedHere = [], unresolvedElsewhere = [];
   for (const item of state.lookup?.unresolved_amendments || []) {
@@ -724,11 +788,7 @@ function renderOtherDocumentBlock(results, unresolved, warnings, identities, vie
     if (target) {
       const open = node('button', `Xem đối chiếu của ${target.document_number} →`, 'secondary compact-btn');
       open.type = 'button';
-      open.addEventListener('click', () => {
-        state.activeDiffTargetId = target.target_id;
-        if (target.report) renderReport(target.report, {autoSwitch: false, targetId: target.target_id});
-        else renderEmptyTargetDiff(target);
-      });
+      open.addEventListener('click', () => switchDiffTarget(target));
       section.append(open);
     }
     group.results.forEach(({result, index}) => section.append(renderItem(result, warnings, identities, index)));
@@ -752,19 +812,22 @@ function showReport(report, {withContext = true, autoSwitch = true, targetId = n
     : new Event('pocs:clear-report'));
 }
 
-function jumpToDiffEvidence({targetId = null, targetNumber = null, amendmentId = null, locator = null, label = ''} = {}) {
+function jumpToDiffEvidence({targetId = null, targetNumber = null, amendmentId = null, locator = null, label = ''}, trigger) {
+  $('#analysis-conclusion-content .jump-error')?.remove();
   const targets = state.lookup?.targets || [];
   let chosenTarget = null;
   if (targets.length) {
-    chosenTarget = targets.find(t => (targetId && t.target_id === targetId) || (targetNumber && t.document_number === targetNumber))
-;
+    chosenTarget = targets.find(t => targetId ? t.target_id === targetId : targetNumber && t.document_number === targetNumber);
     if (!chosenTarget && (targetId || targetNumber)) {
-      message('Không tìm thấy đúng văn bản đích của dẫn chứng.', true);
+      const warning = node('p', 'Không tìm thấy đúng văn bản đích của dẫn chứng.', 'message error jump-error');
+      warning.setAttribute('role', 'alert');
+      trigger.after(warning);
       return;
     }
     chosenTarget ||= targets.find(t => reportHasTextDiff(t.report)) || targets[0];
   }
   state.returnToConclusion = {
+    trigger,
     scrollY: window.scrollY,
     label: label || [targetNumber || targetId, locator].filter(Boolean).join(' · '),
   };
@@ -780,6 +843,8 @@ function jumpToDiffEvidence({targetId = null, targetNumber = null, amendmentId =
   }
   selectStep('diff',{focus:true});
 
+  // A single-pair summary links to the report as a whole.
+  if (!amendmentId && !locator) return;
   const cards = Array.from(document.querySelectorAll('#report-items article.result-card'));
   cards.forEach(c => c.classList.remove('jump-highlight'));
   let matchCard = null;
@@ -787,8 +852,9 @@ function jumpToDiffEvidence({targetId = null, targetNumber = null, amendmentId =
     matchCard = cards.find(c => c.dataset.amendmentId === amendmentId);
   }
   const wanted = locatorKey(locator);
-  if (!matchCard && wanted) {
-    matchCard = cards.find(c => locatorKey(c.dataset.targetLocator) === wanted);
+  if (!amendmentId && wanted) {
+    const matches = cards.filter(c => locatorKey(c.dataset.targetLocator) === wanted);
+    if (matches.length === 1) matchCard = matches[0];
   }
   if (matchCard) {
     // A card folded under "thuộc văn bản đích khác" must be opened before it can be shown.
@@ -796,13 +862,17 @@ function jumpToDiffEvidence({targetId = null, targetNumber = null, amendmentId =
       folded.open = true;
     }
     matchCard.classList.add('jump-highlight');
-    matchCard.scrollIntoView({behavior: 'smooth', block: 'center'});
+    matchCard.tabIndex = -1;
+    matchCard.focus({preventScroll:true});
+    matchCard.scrollIntoView({block:'start'});
     return;
   }
   // Never fall back to the first card: that would show evidence of another operation
   // as if it belonged to this statement.
-  message('Chưa xác định được thao tác tương ứng với nhận định này trong bước Trước – sau'
-    + (label ? ` (${label})` : '') + '. Hãy tự đối chiếu trong danh sách bên dưới.', true);
+  const warning = node('p', 'Chưa xác định được thao tác tương ứng với nhận định này'
+    + (label ? ` (${label})` : '') + '. Hãy kiểm tra danh sách bên dưới.', 'message error');
+  warning.setAttribute('role', 'alert');
+  $('#diff-return-bar').append(warning);
 }
 
 // Read a provision address written in either order into one comparable key, so
@@ -819,7 +889,7 @@ function locatorKey(text) {
 function makeJumpToDiffButton(opts) {
   const btn = node('button', 'Xem đối chiếu trước – sau →', 'secondary compact-btn jump-diff-btn');
   btn.type = 'button';
-  btn.addEventListener('click', () => jumpToDiffEvidence(opts));
+  btn.addEventListener('click', () => jumpToDiffEvidence(opts, btn));
   return btn;
 }
 
