@@ -49,6 +49,13 @@ def _index(graph):
                 or source == target or relation not in RELATIONS or len(evidence) != required
                 or any(not _source_evidence(item, source) for item in evidence)):
             raise ValueError('Invalid direct edge or source evidence')
+        expected = 'OUTSIDE_CATALOG' if target.startswith('number:') else 'MATCHED_CATALOG_NUMBER'
+        if edge['target_resolution'] != expected:
+            raise ValueError('Resolution disagrees with target identity')
+        if required == 2:
+            instruction, heading = (int(e['source_refs'][0].split(':')[1]) for e in evidence)
+            if heading >= instruction:
+                raise ValueError('Heading must precede its scoped instruction')
         scope = edge['scope']
         if scope is not None and (not isinstance(scope, list) or not all(isinstance(x, str) for x in scope)):
             raise ValueError('Invalid direct edge scope')

@@ -41,6 +41,23 @@ class GroundingTests(unittest.TestCase):
         self.assertEqual(len(rows), 5)
         self.assertTrue(all('reason' in row for row in rows))
 
+    def test_quoted_target_and_subsequent_sentence_do_not_redirect_repeal(self):
+        for child in [
+            '1. Bãi bỏ khoản 1 Điều 2 của “Nghị định số 01/2020/NĐ-CP”.',
+            '1. Bãi bỏ cụm từ “và” tại khoản 1 Điều 2. Thực hiện theo Nghị định số 05/2020/NĐ-CP.',
+        ]:
+            _, review = extract('Điều 1. Sửa đổi, bổ sung Nghị định số 03/2023/NĐ-CP', child)
+            self.assertEqual(review['reason'], 'RELATION_OR_TARGET_UNRESOLVED')
+            self.assertEqual(review['evidence'][0]['quote'], child)
+
+    def test_semicolon_in_scope_list_and_letter_digit_point(self):
+        row, = extract('3. Bãi bỏ điểm d khoản 4 Điều 5; điểm c khoản 4 Điều 6 của Thông tư số 03/2017/TT-BTP.')
+        self.assertEqual(row['target_number'], '03/2017/TT-BTP')
+        self.assertIn('điểm c', row['scope'])
+        _, child = extract('Điều 1. Sửa đổi, bổ sung Nghị định số 03/2023/NĐ-CP',
+                           'b) Bổ sung điểm d1 vào sau điểm d như sau:')
+        self.assertEqual(child['scope'], ['điểm d1', 'điểm d'])
+
     def test_tables_never_join_cues_and_targets_across_cells(self):
         row, = _relations('dataset:A', None, [
             dict(kind='TABLE', source_ref='block:1', text='Bổ sung Điều 3\tLuật số 01/2023/QH15')
@@ -134,6 +151,18 @@ class GraphDiffTests(unittest.TestCase):
         self.assertEqual({node['id'] for node in graph['nodes'] if node['full_text_status'] == 'AVAILABLE'},
                          {'dataset:A', 'dataset:B'})
         self.assertIn('02/2023/NĐ-CP', report['ambiguous_catalog_numbers'])
+
+    def test_invalid_heading_or_resolution_rejected(self):
+        other = deepcopy(self.graph)
+        edge = other['edges'][0]
+        edge['basis'] = 'SCOPED_BY_HEADING'
+        edge['evidence'] *= 2
+        with self.assertRaisesRegex(ValueError, 'Heading'):
+            compare_corpus_graphs(self.graph, other)
+        other = deepcopy(self.graph)
+        other['edges'][0]['target_resolution'] = 'MATCHED_CATALOG_NUMBER'
+        with self.assertRaisesRegex(ValueError, 'Resolution'):
+            compare_corpus_graphs(self.graph, other)
 
     def test_scope_is_part_of_relation_identity(self):
         other = deepcopy(self.graph)

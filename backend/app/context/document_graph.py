@@ -36,9 +36,9 @@ _CITES = re.compile(r'\b(?:theo|quy định tại|dẫn chiếu đến|viện d�
 # cannot safely inherit its parent article's target.
 _OTHER_INSTRUMENT = re.compile(rf'\b(?:{_DOC_TYPE})\b', re.I)
 _UNIT = r'\d+[a-zđ]?\b'
-_POINT = r'(?:[a-zđ]|\d+(?:\.\d+)*)\b'
-_SCOPE = re.compile(rf'\b(?:(?:Điều|khoản)\s+{_UNIT}(?:\s*(?:,|và|đến)\s*{_UNIT})*|'
-                    rf'điểm\s+{_POINT}(?:\s*(?:,|và|đến)\s*{_POINT})*)', re.I)
+_POINT = r'(?:[a-zđ]\d*|\d+(?:\.\d+)*)\b'
+_SCOPE = re.compile(rf'\b(?:(?:Điều|khoản)\s+{_UNIT}(?:\s*(?:,|và\b|đến\b)\s*{_UNIT})*|'
+                    rf'điểm\s+{_POINT}(?:\s*(?:,|và\b|đến\b)\s*{_POINT})*)', re.I)
 
 
 def _number(raw):
@@ -114,6 +114,7 @@ def _relations(document_id, own_number, blocks, *, track_inline_quotes=True):
                 yield dict(reason='NON_PARAGRAPH_REFERENCE', evidence=[_evidence(document_id, block)],
                            mentioned_numbers=numbers)
             continue
+        original = text
         started_inside = bool(quote_stack)
         unquoted = _unquoted(text, quote_stack)
         if not track_inline_quotes and not started_inside and not text.startswith(('“', '"', '«')):
@@ -144,6 +145,18 @@ def _relations(document_id, own_number, blocks, *, track_inline_quotes=True):
         scoped_evidence = None
         locators = []
         if action:
+            # A later sentence may cite a completely different instrument.
+            # A quoted title may itself be the target, unlike quoted words
+            # to be replaced. Neither can safely inherit the heading.
+            quoted_target = re.search(rf'\b(?:của|tại|theo)\s*[“"«]\s*(?:{_DOC_TYPE})\b',
+                                      original, re.I)
+            separate = re.search(r'\.\s+\S', boundary) or any(
+                _ACTION_ANY.search(part) or _CITES.search(part) or _BASIS.match(part.strip())
+                for part in boundary.split(';')[1:])
+            if quoted_target or separate:
+                yield dict(reason='RELATION_OR_TARGET_UNRESOLVED', evidence=[evidence],
+                           mentioned_numbers=[n for _, n in cites])
+                continue
             relation = _ACTIONS[action[1].casefold()]
             action_text = boundary[action.end():cites[0][0].start() if cites else len(boundary)]
             # A collective article heading can establish scope without asserting each operation.

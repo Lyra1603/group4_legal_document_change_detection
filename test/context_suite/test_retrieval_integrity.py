@@ -69,6 +69,15 @@ class ComparisonEvidenceTests(unittest.TestCase):
             self.assertEqual(result.amendment["context"], item["context"])
             self.assertFalse(result.verified_evidence)
 
+    def test_repeated_segments_keep_distinct_index_content_and_literal_evidence(self):
+        document = dict(document_id="v1", role="BASE", file_type="DOCX", filename="gốc.docx",
+                        blocks=[dict(source_ref="block:1", text="A" * 192)])
+        chunks = split_long_chunks(build_chunks("c", [document], {"v1": "v"}), 64)
+        self.assertEqual(len({c.indexed_text for c in chunks}), 3)
+        registry = SourceRegistry(chunks, [document])
+        for chunk in chunks:
+            self.assertEqual(registry.evidence(hit(chunk))["quote"], "A" * 64)
+
     def test_invalid_split_limit_cannot_loop(self):
         with self.assertRaises(ValueError):
             split_long_chunks([self.chunk], 0)
