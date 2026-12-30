@@ -2,6 +2,10 @@
 
 PoCS hỗ trợ rà soát văn bản sửa đổi DOCX: đọc chỉ dẫn trong S, tìm văn bản gốc V1 theo từng đích, đối chiếu nội dung và hiển thị căn cứ để người dùng kiểm tra. Báo cáo không phải văn bản hợp nhất hay kết luận pháp lý về hiệu lực hoặc tác động.
 
+[Báo cáo kỹ thuật và số đo](docs/engineering/comprehensive-upgrade.md) · [Kiểm kê nguồn](data/legal-dataset-study/DATA_VERSION.md) · [Đồ thị văn bản](docs/document-relation-graph.md)
+
+Để kiểm tra nhanh sau khi cài thư viện, chạy `python -m scripts.benchmark_offline --samples 3` trên bộ ví dụ nhỏ và `python -m scripts.benchmark_citations` trên DOCX mẫu. Hai lệnh không cần khóa. Muốn đo trên cả kho, thêm `--graph <đường-dẫn-document-graph.json>` vào lệnh đầu. Báo cáo kỹ thuật có lệnh dựng, kiểm chứng nguyên văn và đối chiếu hai bản đồ thị.
+
 ## Chọn đúng bản demo
 
 | Chế độ | Mục đích |
